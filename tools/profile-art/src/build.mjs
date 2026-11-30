@@ -60,7 +60,7 @@ if (want('static')) {
 }
 
 if (want('cards')) {
-  for (const card of CARDS) gif(`assets/cards/${card.id}.gif`, CARD.W, CARD.H, card.frames ?? 36, card.delay ?? 80, drawCard(card), { colors: 64, transparent: true });
+  for (const card of CARDS.filter((c) => !c.still)) gif(`assets/cards/${card.id}.gif`, CARD.W, CARD.H, card.frames ?? 36, card.delay ?? 80, drawCard(card), { colors: 64, transparent: true });
 }
 
 if (want('posters')) {

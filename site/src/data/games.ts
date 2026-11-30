@@ -253,6 +253,29 @@ export const GAMES: Game[] = [
     platforms: ['desktop', 'mobile'],
     tech: ['Canvas 2D', 'TypeScript', 'Web Audio'],
   },
+  {
+    id: 'tidewrit',
+    title: 'TIDEWRIT',
+    tagline: 'Ledger of the Long Ebb',
+    description:
+      'A 3D open world where the tide is the clock, the map and the money. Rake salt and cut kelp while the sea is out, trade between four markets the flood keeps apart, borrow in floating scrip or issue notes in your own name — then find out who has been setting the Weir gates against the Low Rows.',
+    genre: ['3D Open world', 'Economic simulation', 'Narrative'],
+    thumbnail: './arcade/media/tidewrit-card.webp',
+    thumbnailAlt: 'Card XIV, Temperance: stilt houses stand over the wet mud at low water while a woman with a lantern walks past a banded tide pole under the moon',
+    status: 'playable',
+    playUrl: './games/tidewrit/',
+    sourceUrl: `${REPO}/tree/main/source/tidewrit`,
+    controls: [
+      { keys: ['W', 'A', 'S', 'D'], action: 'Walk / sail' },
+      { keys: ['Mouse'], action: 'Look' },
+      { keys: ['E'], action: 'Use, talk; hold to rake' },
+      { keys: ['F'], action: 'Board the mudskate' },
+      { keys: ['Tab'], action: 'Ledger and almanac' },
+      { keys: ['Esc'], action: 'Pause' },
+    ],
+    platforms: ['desktop'],
+    tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
+  },
 ];
 
 export const featuredGame = GAMES.find((g) => g.featured && g.status === 'playable') ?? GAMES.find((g) => g.status === 'playable');

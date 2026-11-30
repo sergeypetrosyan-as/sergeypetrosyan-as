@@ -1,5 +1,5 @@
 /**
- * The ten game cards. Each is a tarot card: numeral, an engraved night scene with
+ * The game cards. Each is a tarot card: numeral, an engraved night scene with
  * ONE main motion that loops seamlessly, and the game's real name.
  * Scenes draw in the art window's local coordinates (w × h) for t ∈ [0, 1).
  */
@@ -594,6 +594,84 @@ const scenes = {
     disc(g, w * 0.88, h * 0.9, 16, { phase: 0.75, glow: 0.1, shadow: P.night });
   },
 
+  // XIV Temperance — the Shelf at the turn of the tide: stilt houses over the wet mud,
+  // a banded tide pole, the moon that pulls the water. Drawn still (the hub shows no loop).
+  tidewrit(g, w, h) {
+    sky(g, 0, 0, w, h);
+    starfield(g, 0, 0, w, h * 0.55, { seed: 141, count: 60, alpha: 0.45, max: 1.3, color: P.ash });
+    grain(g, 0, 0, w, h, { seed: 143, density: 1.2, alpha: 0.07 });
+    disc(g, w * 0.26, h * 0.2, 28, { phase: 0.05, glow: 0.16, shadow: P.night });
+    // far headland and its light
+    mesa(g, w * 0.55, w + 10, h * 0.5, { seed: 145, height: 34, fill: mix(P.dusk, P.wine, 0.35), plateaus: 1, strataAlpha: 0.22, bottom: h * 0.52 });
+    g.fillStyle = P.bone;
+    g.fillRect(w * 0.86, h * 0.5 - 52, 6, 20);
+    g.fillStyle = rgba(P.bone, 0.18);
+    g.beginPath();
+    g.moveTo(w * 0.86 + 3, h * 0.5 - 46);
+    g.lineTo(w * 0.36, h * 0.5 - 70);
+    g.lineTo(w * 0.36, h * 0.5 - 40);
+    g.fill();
+    // the sea: flat water, then mud the ebb has left
+    const sea = h * 0.52;
+    const mud = h * 0.7;
+    const sg = g.createLinearGradient(0, sea, 0, mud);
+    sg.addColorStop(0, mix(P.dusk, P.night, 0.4));
+    sg.addColorStop(1, mix(P.night, P.wine, 0.25));
+    g.fillStyle = sg;
+    g.fillRect(0, sea, w, mud - sea);
+    g.strokeStyle = rgba(P.bone, 0.35);
+    for (let i = 0; i < 9; i++) {
+      const y = sea + 6 + i * ((mud - sea) / 9);
+      const x0 = (i * 53) % w;
+      g.beginPath();
+      g.moveTo(x0, y);
+      g.lineTo(Math.min(w, x0 + 30 + (i % 3) * 22), y);
+      g.stroke();
+    }
+    ground(g, w, h, mud, { seed: 146 });
+    // moon road on the water
+    g.fillStyle = rgba(P.bone, 0.25);
+    for (let i = 0; i < 7; i++) g.fillRect(w * 0.26 - 14 + (i % 2) * 6, sea + 4 + i * 9, 28 - i * 2, 2);
+    // the boardwalk and three stilt houses
+    const deck = h * 0.62;
+    g.fillStyle = P.ink;
+    g.fillRect(0, deck, w, 4);
+    for (let x = 6; x < w; x += 22) g.fillRect(x, deck, 3, mud - deck + 10);
+    const houses = [[0.16, 46, 30], [0.5, 54, 36], [0.78, 40, 26]];
+    for (const [fx, hw, hh] of houses) {
+      const x = w * fx;
+      const top = deck - 12 - hh;
+      g.fillStyle = mix(P.ink, P.wine, 0.35);
+      g.fillRect(x - hw / 2, top, hw, hh);
+      g.fillStyle = P.ink;
+      g.beginPath();
+      g.moveTo(x - hw / 2 - 5, top);
+      g.lineTo(x, top - hh * 0.55);
+      g.lineTo(x + hw / 2 + 5, top);
+      g.fill();
+      for (const sx of [-hw / 2 + 3, 0, hw / 2 - 5]) g.fillRect(x + sx, deck - 12, 3, mud - deck + 22);
+      g.fillRect(x - hw / 2 - 4, deck - 13, hw + 8, 3);
+      g.fillStyle = P.rose;
+      g.fillRect(x + hw * 0.12, top + hh * 0.35, 7, 9);
+    }
+    // the tide pole, banded by the metre
+    const px = w * 0.66;
+    for (let i = 0; i < 9; i++) {
+      g.fillStyle = i % 2 ? P.red : P.bone;
+      g.fillRect(px, h * 0.86 - i * 12, 5, 12);
+    }
+    stampStar(g, px + 2.5, h * 0.86 - 112, 6, { fill: P.rose, edge: P.bone });
+    // pools the ebb left behind, reflecting the moon
+    g.fillStyle = rgba(P.bone, 0.14);
+    for (const [x, y, rx] of [[0.2, 0.8, 26], [0.42, 0.9, 34], [0.86, 0.84, 22]]) {
+      g.beginPath();
+      g.ellipse(w * x, h * y, rx, 3.5, 0, 0, TAU);
+      g.fill();
+    }
+    // the wanderer with her lantern, on the mud
+    figure(g, w * 0.34, h * 0.86, 22, { lantern: true, coat: true });
+  },
+
   // XIX The Sun — the swarm circles; the Bulwark Field holds.
   'void-survivor'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: P.night });
@@ -656,6 +734,8 @@ export const CARDS = [
   { id: 'blackout-protocol', title: 'BLACKOUT PROTOCOL', n: 9, arcana: 'The Hermit' },
   { id: 'void-survivor', title: 'VOID SURVIVOR', n: 19, arcana: 'The Sun' },
   { id: 'mystical-western-jump', title: 'MYSTICAL WESTERN JUMP: CYBERWORLD', n: 0, arcana: 'The Fool' },
+  // A still card: it has no hover loop in the hub, so the `cards` group skips it.
+  { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance', still: true },
 ];
 
 /* ------------------------------------------------------------- card frame */

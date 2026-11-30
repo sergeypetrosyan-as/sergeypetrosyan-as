@@ -9,5 +9,5 @@ export const SITE = {
   githubProfile: 'https://github.com/sergeypetrosyan-as',
   repository: 'https://github.com/sergeypetrosyan-as/sergeypetrosyan-as',
   description:
-    'MYSTICAL WESTERN ARCADE: ten original browser games by Sergey Petrosyan — a time-lens puzzle, a 3D tank arena, a detective case, a stealth heist and more. Pick a card and play.',
+    'MYSTICAL WESTERN ARCADE: eleven original browser games by Sergey Petrosyan — a time-lens puzzle, a 3D tank arena, a tidal open-world economy, a detective case, a stealth heist and more. Pick a card and play.',
 };

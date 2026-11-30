@@ -1,0 +1,56 @@
+name: TIDEWRIT build check
+
+# Type-checks and builds TIDEWRIT. GitHub Pages serves this repository
+# straight from `main`, so this workflow never deploys — it only verifies that
+# the source compiles and that the committed `games/tidewrit/` bundle is current.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/tidewrit/**'
+      - 'games/tidewrit/**'
+      - '.github/workflows/tidewrit-build.yml'
+  pull_request:
+    paths:
+      - 'source/tidewrit/**'
+      - 'games/tidewrit/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/tidewrit
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/tidewrit/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:sim
+      - run: npm run build
+
+      - name: Check committed bundle is up to date
+        working-directory: .
+        run: |
+          if git status --porcelain -- games/tidewrit | grep -q .; then
+            echo "::warning::The committed games/tidewrit/ bundle differs from a fresh build. Run 'npm run build' in source/tidewrit and commit games/tidewrit/."
+            git status --short -- games/tidewrit
+          else
+            echo "games/tidewrit/ matches a fresh build."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tidewrit-dist
+          path: games/tidewrit
+          retention-days: 7

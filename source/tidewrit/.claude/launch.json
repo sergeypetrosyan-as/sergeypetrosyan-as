@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "vice-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../mystical-western-vice", "run", "dev"], "port": 5199 },
+    { "name": "tidewrit-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5210 }
+  ]
+}

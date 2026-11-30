@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite';
+
+// GitHub Pages serves this repository straight from `main`, so the production
+// bundle is written to `<repo>/games/tidewrit/` and committed. A relative base
+// keeps every asset URL valid under the repository subpath.
+export default defineConfig({
+  base: './',
+  build: {
+    outDir: '../../games/tidewrit',
+    emptyOutDir: true,
+    target: 'es2022',
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 1200,
+  },
+  server: { port: 5210, strictPort: true },
+});

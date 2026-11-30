@@ -1,0 +1,25 @@
+{
+  "name": "tidewrit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TIDEWRIT — Ledger of the Long Ebb. A 3D open-world economic drama on a tidal shelf where the sea is the clock, the map and the money.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test:sim": "node test/sim.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "5.1.0",
+    "@fontsource/dm-mono": "5.1.0",
+    "@types/node": "22.10.1",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}
