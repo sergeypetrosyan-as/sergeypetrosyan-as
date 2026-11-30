@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const KEEP = ['position', 'normal', 'uv'];
+const KEEP = ['position', 'normal', 'uv', 'color'];
 
 function normalise(geo: THREE.BufferGeometry, matrix: THREE.Matrix4): THREE.BufferGeometry {
   const g = (geo.index ? geo.toNonIndexed() : geo.clone()) as THREE.BufferGeometry;
   for (const name of Object.keys(g.attributes)) if (!KEEP.includes(name)) g.deleteAttribute(name);
   if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
   if (!g.attributes.normal) g.computeVertexNormals();
+  // Vertex-coloured and plain parts can share a material; plain ones merge as white.
+  if (!g.attributes.color || g.attributes.color.itemSize !== 3) {
+    g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3));
+  }
   g.applyMatrix4(matrix);
   return g;
 }

@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PALETTE } from '../game/GameConfig';
 import { CollisionWorld } from './CollisionWorld';
-import { additive, createBuildingMaterial, createGlowTexture, createGroundMaterial, createMysticalWesternSignTexture, createStreakTexture, type RoadLayout } from './Materials';
+import { additive, createBuildingMaterial, createFoliageMaterial, createGlowTexture, createGroundMaterial, createMysticalWesternSignTexture, createStreakTexture, type RoadLayout } from './Materials';
+import type { SignAnim, WorldLayout } from './WorldLayout';
+import { ANCHORS } from './WorldMap';
 import { buildCarModel } from '../vehicles/CarModel';
 import { staticBatch } from './batch';
 
@@ -23,31 +25,6 @@ export function mulberry32(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-export interface MysticalWesternSign {
-  material: THREE.MeshBasicMaterial;
-  base: THREE.Color;
-  mode: 'steady' | 'flicker' | 'pulse' | 'chase';
-  seed: number;
-}
-
-export interface CarSpot {
-  x: number;
-  z: number;
-  heading: number;
-  color: number;
-  accent: number;
-}
-
-export interface CityLayout {
-  playerStart: THREE.Vector3;
-  playerStartYaw: number;
-  drivableCars: CarSpot[];
-  lightSpots: Array<{ x: number; y: number; z: number; color: number; intensity: number; distance: number }>;
-  signs: MysticalWesternSign[];
-  blinkers: THREE.MeshBasicMaterial[];
-  steamVents: THREE.Vector3[];
 }
 
 type BuildingKind = 'mid' | 'tower' | 'hotel' | 'alley' | 'backdrop';
@@ -106,17 +83,14 @@ export class CityGenerator {
   private readonly glowTex = createGlowTexture();
   private readonly streakTex = createStreakTexture();
   private readonly pools: Array<{ x: number; z: number; color: number; size: number }> = [];
-  readonly layout: CityLayout = {
-    playerStart: new THREE.Vector3(25, 0, 21),
-    playerStartYaw: 0,
-    drivableCars: [],
-    lightSpots: [],
-    signs: [],
-    blinkers: [],
-    steamVents: [],
-  };
 
-  constructor(private readonly world: CollisionWorld) {}
+  constructor(private readonly world: CollisionWorld, private readonly layout: WorldLayout) {}
+
+  /** Registers an unlit material that should dim to `day` of its strength in daylight. */
+  private nightGlow(material: THREE.MeshBasicMaterial, day: number): THREE.MeshBasicMaterial {
+    this.layout.nightGlows.push({ material, base: material.color.clone(), day });
+    return material;
+  }
 
   private r(min: number, max: number): number {
     return min + (max - min) * this.rng();
@@ -126,7 +100,7 @@ export class CityGenerator {
     return arr[Math.floor(this.rng() * arr.length)];
   }
 
-  generate(): CityLayout {
+  generate(): void {
     this.defineProps();
     this.buildGround();
     for (let ix = 0; ix < 4; ix++) {
@@ -148,27 +122,27 @@ export class CityGenerator {
     this.buildBackdrop();
     this.buildBridge();
     this.buildParkedCars();
+    this.buildServices();
     // Merge every static one-off mesh (parked cars, garage, plaza pieces…) per material.
     staticBatch(this.group);
     this.emitBuildings();
     this.emitLightPools();
     this.props.build(this.group);
-    this.world.buildNav();
-    return this.layout;
   }
 
   // ---------------------------------------------------------------- ground
   private buildGround(): void {
     const layout: RoadLayout = { xs: ROADS, zs: ROADS, halfWidth: ROAD_HALF, sidewalk: SIDEWALK };
-    const geo = new THREE.PlaneGeometry(420, 420, 1, 1);
+    // One sheet for the city, the beach and the whole Red Basin (with a wide margin under the cliffs).
+    const geo = new THREE.PlaneGeometry(980, 1080, 1, 1);
     geo.rotateX(-Math.PI / 2);
-    geo.translate(-90, 0, 0);
+    geo.translate(-370, 0, 0);
     const ground = new THREE.Mesh(geo, createGroundMaterial(layout));
     ground.receiveShadow = true;
     this.group.add(ground);
 
     // Kerbs: thin raised strips along every sidewalk edge that read in the headlights.
-    const kerbMat = new THREE.MeshStandardMaterial({ color: 0x130606, roughness: 0.5 });
+    const kerbMat = new THREE.MeshStandardMaterial({ color: 0x5a4542, roughness: 0.7 });
     const kerb = new THREE.BoxGeometry(1, 1, 1);
     this.props.define('kerb', kerb, kerbMat, false);
     for (const rx of ROADS) {
@@ -201,6 +175,7 @@ export class CityGenerator {
     };
     this.buildings.push(spec);
     if (collide) this.world.addCentered(x, z, w, d, h, y0);
+    if (collide && y0 === 0) this.layout.mapBlocks.push({ x, z, w, d, kind: 'building' });
     return spec;
   }
 
@@ -277,7 +252,7 @@ export class CityGenerator {
       this.props.add('canopy', cx + 15.3, 3.4, z, 0, 2.6, 0.25, 6);
       this.world.addCentered(cx + 15.3, z, 2.6, 6, 0.25, 3.3, false);
     }
-    this.layout.lightSpots.push({ x: cx + 18, y: 5, z: cz, color: PALETTE.bone, intensity: 30, distance: 26 });
+    this.layout.lightSpots.push({ x: cx + 18, y: 5, z: cz, color: PALETTE.bone, intensity: 30, distance: 26, nightOnly: true });
   }
 
   private buildPlaza(cx: number, cz: number): void {
@@ -293,17 +268,17 @@ export class CityGenerator {
     this.group.add(deck);
 
     // Fountain: rim, water disc and glowing core.
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.8, 0.7, 28, 1, true), new THREE.MeshStandardMaterial({ color: 0x1a0708, roughness: 0.4, side: THREE.DoubleSide }));
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.8, 0.7, 28, 1, true), new THREE.MeshStandardMaterial({ color: 0x6a4f4a, roughness: 0.5, side: THREE.DoubleSide }));
     rim.position.set(cx, 0.35, cz);
     const water = new THREE.Mesh(new THREE.CircleGeometry(3.6, 28), new THREE.MeshStandardMaterial({ color: 0x0a0405, roughness: 0.02, metalness: 0.8, emissive: 0xb28182, emissiveIntensity: 0.35 }));
     water.rotation.x = -Math.PI / 2;
     water.position.set(cx, 0.55, cz);
-    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.5, 4.5, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.bone).multiplyScalar(1.6), toneMapped: false }));
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.5, 4.5, 10), this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.bone).multiplyScalar(1.6), toneMapped: false }), 0.45));
     core.position.set(cx, 2.25, cz);
     this.group.add(rim, water, core);
     this.world.addCentered(cx, cz, 6.6, 6.6, 0.7);
     this.world.addCentered(cx, cz, 1.2, 1.2, 4.5);
-    this.layout.lightSpots.push({ x: cx, y: 3.5, z: cz, color: PALETTE.ember, intensity: 45, distance: 30 });
+    this.layout.lightSpots.push({ x: cx, y: 3.5, z: cz, color: PALETTE.ember, intensity: 45, distance: 30, nightOnly: true });
 
     // Monument sign on the south edge.
     this.props.add('pylon', cx - 9, 0, cz + 13, 0, 1, 7, 1);
@@ -336,11 +311,12 @@ export class CityGenerator {
     }
     this.layout.playerStart.set(cx, 0, cz - 9.5);
     this.layout.playerStartYaw = 0;
+    this.buildArenaTotem();
   }
 
   private buildGarage(cx: number, cz: number): void {
     const H = 5.2;
-    const concrete = new THREE.MeshStandardMaterial({ color: 0x1d0709, roughness: 0.85 });
+    const concrete = new THREE.MeshStandardMaterial({ color: 0x54403c, roughness: 0.85 });
     const box = new THREE.BoxGeometry(1, 1, 1);
     const addSlab = (x: number, y: number, z: number, w: number, h: number, d: number, mat: THREE.Material = concrete, collide = true) => {
       const m = new THREE.Mesh(box, mat);
@@ -382,7 +358,7 @@ export class CityGenerator {
     this.addSign('P  LEVEL 1', cx + 15.1, 4.1, cz, Math.PI / 2, 6, 1.3, PALETTE.bone, 'flicker', false);
     this.addSign('MIDNIGHT PARKING', cx + 15.1, 8.2, cz, Math.PI / 2, 14, 2.4, PALETTE.blush, 'steady', true);
     this.layout.lightSpots.push({ x: cx, y: 4.2, z: cz, color: PALETTE.bone, intensity: 40, distance: 24 });
-    this.layout.drivableCars.push({ x: cx + 4, z: cz - 3, heading: Math.PI / 2, color: 0x0d0505, accent: PALETTE.bone });
+    this.layout.mapBlocks.push({ x: cx, z: cz, w: 30, d: 30, kind: 'structure' });
     for (const [px, pz] of [[-8, -11], [-4.4, 11], [8, 11]]) this.addParkedCar(cx + px, cz + pz, 0);
     for (const [px, pz] of [[-10, 2], [10, -1]]) this.addCrateStack(cx + px, cz + pz);
   }
@@ -410,8 +386,8 @@ export class CityGenerator {
     this.addSign('BACK ALLEY', cx - 2.94, 4.5, cz - 7, Math.PI / 2, 5.5, 1.5, PALETTE.saddle, 'flicker', false);
     this.addSign('NOODLE BAR', cx + 2.94, 4, cz + 8.5, -Math.PI / 2, 5.5, 1.5, PALETTE.tan, 'steady', false);
     this.addSign('NO EXIT', cx + 8, 3.6, cz - 2.94, 0, 4.5, 1.2, PALETTE.red, 'flicker', false);
-    this.layout.steamVents.push(new THREE.Vector3(cx - 0.5, 0, cz - 4), new THREE.Vector3(cx + 4, 0, cz + 0.5), new THREE.Vector3(cx - 6, 0, cz - 0.6));
-    this.layout.lightSpots.push({ x: cx, y: 5, z: cz, color: PALETTE.saddle, intensity: 32, distance: 20 });
+    for (const [vx, vz] of [[cx - 0.5, cz - 4], [cx + 4, cz + 0.5], [cx - 6, cz - 0.6]]) this.layout.emitters.push({ kind: 'steam', x: vx, y: 0.1, z: vz, scale: 1 });
+    this.layout.lightSpots.push({ x: cx, y: 5, z: cz, color: PALETTE.saddle, intensity: 32, distance: 20, nightOnly: true });
   }
 
   private buildParkingLot(cx: number, cz: number): void {
@@ -425,8 +401,7 @@ export class CityGenerator {
         this.group.add(m);
       }
     }
-    for (const [px, pz] of [[-6.4, -9], [3.2, -9], [-9.6, 9], [9.6, 9]]) this.addParkedCar(cx + px, cz + pz, 0);
-    this.layout.drivableCars.push({ x: cx + 3.2, z: cz + 9, heading: Math.PI, color: 0x460e13, accent: PALETTE.blush });
+    for (const [px, pz] of [[-6.4, -9], [3.2, -9], [9.6, 9]]) this.addParkedCar(cx + px, cz + pz, 0);
     // Retro diner kiosk.
     this.addBuilding('hotel', cx - 8, cz + 1, 9, 5, 4.2, 0, true, PALETTE.blush);
     this.addSign('MIDNIGHT DINER', cx - 8, 5.6, cz + 3.7, 0, 9, 2, PALETTE.blush, 'chase', true, 'OPEN 24/7');
@@ -489,50 +464,73 @@ export class CityGenerator {
     }
     for (let z = -95; z <= 95; z += 18) this.addBench(111, z, -Math.PI / 2);
     // Mystical Western guard rail along the sea wall.
-    const railMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.bone).multiplyScalar(1.6), toneMapped: false });
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 224), railMat);
-    rail.position.set(112.6, 1.05, 0);
-    this.group.add(rail);
-    for (let z = -110; z <= 110; z += 4) this.props.add('post', 112.6, 0, z, 0, 1, 1, 1);
+    // Guard rail in three runs; the gaps are the ways down to the beach.
+    const railMat = this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.bone).multiplyScalar(1.6), toneMapped: false }), 0.3);
+    const railGeo = new THREE.BoxGeometry(1, 1, 1);
+    for (const [z0, z1] of [[-112, -33], [-27, 37], [43, 112]]) {
+      const rail = new THREE.Mesh(railGeo, railMat);
+      rail.position.set(112.6, 1.05, (z0 + z1) / 2);
+      rail.scale.set(0.1, 0.08, z1 - z0);
+      this.group.add(rail);
+      this.world.addBox(112.5, 0, z0, 112.7, 1.05, z1);
+      for (let z = z0; z <= z1; z += 4) this.props.add('post', 112.6, 0, z, 0, 1, 1, 1);
+    }
+    this.buildBeachProps();
     // Lifeguard tower on the beach.
     this.props.add('tower', 117, 0, -30, 0, 1, 1, 1);
     this.addSign('LIFEGUARD', 117, 4.4, -28.7, 0, 3.2, 0.8, PALETTE.blush, 'steady', false);
-    this.layout.lightSpots.push({ x: 108, y: 5, z: 40, color: PALETTE.ember, intensity: 28, distance: 26 });
+    this.layout.lightSpots.push({ x: 108, y: 5, z: 40, color: PALETTE.ember, intensity: 28, distance: 26, nightOnly: true });
   }
 
   private buildBoundary(): void {
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x100506, roughness: 0.7 });
-    const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.ember).multiplyScalar(1.4), toneMapped: false });
+    // Adobe walls close the north and south edges; the west side is open to the Red Basin.
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x8a6058, roughness: 0.85 });
+    const glow = this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.ember).multiplyScalar(1.4), toneMapped: false }), 0.2);
     const box = new THREE.BoxGeometry(1, 1, 1);
-    const segs: Array<[number, number, number, number]> = [
-      [0, -110.5, 222, 1], [0, 110.5, 222, 1], [-110.5, 0, 1, 222],
-    ];
-    for (const [x, z, w, d] of segs) {
+    for (const z of [-110.5, 110.5]) {
       const wall = new THREE.Mesh(box, wallMat);
-      wall.position.set(x, 0.6, z);
-      wall.scale.set(w, 1.2, d);
+      wall.position.set(3.5, 1.5, z);
+      wall.scale.set(231, 3, 1);
+      wall.castShadow = true;
+      wall.receiveShadow = true;
       const strip = new THREE.Mesh(box, glow);
-      strip.position.set(x, 1.22, z);
-      strip.scale.set(w + 0.02, 0.06, d + 0.02);
+      strip.position.set(3.5, 3.03, z);
+      strip.scale.set(231.02, 0.06, 1.02);
       this.group.add(wall, strip);
+      this.world.addCentered(3.5, z, 231, 1, 3);
+      // Nothing walks behind the walls: the districts beyond are backdrop only.
+      const far = Math.sign(z) * 246;
+      this.world.addBox(-112, 0, Math.min(z, far), 119, 3, Math.max(z, far));
     }
+    this.buildCityGate();
+  }
+
+  /** Sign arch over Route 19 where the city gives way to the desert. */
+  private buildCityGate(): void {
+    const x = -109;
+    for (const z of [-8.6, 8.6]) {
+      this.props.add('pylon', x, 0, z, 0, 0.8, 7.6, 0.8);
+      this.world.addCentered(x, z, 0.8, 0.8, 7.6);
+    }
+    this.props.add('pylon', x, 7.6, 0, 0, 0.5, 0.5, 18);
+    this.props.add('pylon', x, 4.6, 0, 0, 0.2, 3, 13.4);
+    this.addSign('LEAVING VICE', x + 0.14, 6.1, 0, Math.PI / 2, 13, 2.8, PALETTE.tan, 'steady', false, 'RED BASIN AHEAD · NO LAW PAST DUSTWATER');
+    this.addSign('VICE CITY', x - 0.14, 6.1, 0, -Math.PI / 2, 13, 2.8, PALETTE.bone, 'pulse', false, 'THE CITY NEVER SLEEPS');
+    this.layout.lightSpots.push({ x: x + 3, y: 5, z: 0, color: PALETTE.tan, intensity: 26, distance: 22, nightOnly: true });
   }
 
   private buildBackdrop(): void {
-    // Surrounding districts: dense blocks just beyond the playable edge.
-    for (let i = 0; i < 70; i++) {
-      const side = Math.floor(this.rng() * 3);
-      const along = this.r(-150, 150);
+    // Surrounding districts beyond the north and south walls.
+    for (let i = 0; i < 52; i++) {
+      const south = this.rng() < 0.5;
       const depth = this.r(122, 175);
-      const x = side === 0 ? -depth : side === 1 ? Math.min(along, 105) : Math.min(along, 105);
-      const z = side === 0 ? along : side === 1 ? -depth : depth;
-      this.addBuilding('backdrop', x, z, this.r(10, 22), this.r(10, 22), this.r(15, 80), 0, false);
+      this.addBuilding('backdrop', this.r(-106, 105), south ? depth : -depth, this.r(10, 22), this.r(10, 22), this.r(15, 80), 0, false);
     }
-    // Far skyline ring for silhouette depth.
-    for (let i = 0; i < 90; i++) {
-      const a = this.r(Math.PI * 0.55, Math.PI * 1.45);
-      const dist = this.r(240, 380);
-      this.addBuilding('backdrop', Math.cos(a) * dist, Math.sin(a) * dist, this.r(16, 36), this.r(16, 36), this.r(30, 140), 0, false);
+    // Far skyline to the north-east and south-east only; the buttes own the western horizon.
+    for (let i = 0; i < 48; i++) {
+      const south = this.rng() < 0.5;
+      const dist = this.r(230, 380);
+      this.addBuilding('backdrop', this.r(-70, 110), south ? dist : -dist, this.r(16, 36), this.r(16, 36), this.r(30, 140), 0, false);
     }
   }
 
@@ -542,7 +540,7 @@ export class CityGenerator {
     const deck = new THREE.Mesh(new THREE.BoxGeometry(520, 1.2, 10), mat);
     deck.position.set(380, 7, -175);
     this.group.add(deck);
-    const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.blush).multiplyScalar(2), toneMapped: false });
+    const lightMat = this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.blush).multiplyScalar(2), toneMapped: false }), 0.1);
     const geo = new THREE.SphereGeometry(0.6, 6, 4);
     const lights = new THREE.InstancedMesh(geo, lightMat, 52);
     const m = new THREE.Matrix4();
@@ -569,8 +567,7 @@ export class CityGenerator {
   }
 
   private buildParkedCars(): void {
-    // Curbside parking on the avenues; the first spot holds the player's ride.
-    this.layout.drivableCars.unshift({ x: 25, z: 5.3, heading: Math.PI / 2, color: 0xc9b0ae, accent: PALETTE.ember });
+    // Static curbside parking; drivable cars are spawned by the runtime from VEHICLE_SPAWNS.
     const spots: Array<[number, number, number]> = [
       [-30, 5.3, Math.PI / 2], [-18, -5.3, -Math.PI / 2], [5.3, -30, Math.PI], [-5.3, 22, 0],
       [55.3, 70, 0], [44.7, -80, Math.PI], [-44.7, -30, Math.PI], [-55.3, 38, 0],
@@ -588,20 +585,22 @@ export class CityGenerator {
     // Streetlight: pole + arm merged, glowing head separate.
     const pole = new THREE.CylinderGeometry(0.09, 0.13, 6.5, 6).translate(0, 3.25, 0);
     const arm = new THREE.BoxGeometry(0.1, 0.1, 1.8).translate(0, 6.4, 0.9);
-    this.props.define('lightpole', mergeGeometries([pole, arm])!, std(0x150607, 0.4, 0.7));
-    this.props.define('lighthead', new THREE.BoxGeometry(0.5, 0.12, 0.8).translate(0, 6.3, 1.7), new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.tan).multiplyScalar(2), toneMapped: false }), false);
+    this.props.define('lightpole', mergeGeometries([pole, arm])!, std(0x3a2c2b, 0.45, 0.6));
+    this.props.define('lighthead', new THREE.BoxGeometry(0.5, 0.12, 0.8).translate(0, 6.3, 1.7), this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.tan).multiplyScalar(2), toneMapped: false }), 0.1), false);
 
-    this.props.define('spire', new THREE.CylinderGeometry(0.12, 0.45, 1, 6).translate(0, 0.5, 0), std(0x22080a, 0.4, 0.8));
-    this.props.define('canopy', box, new THREE.MeshStandardMaterial({ color: 0x0e0506, emissive: PALETTE.ember, emissiveIntensity: 0.2 }));
-    this.props.define('pylon', box, std(0x140607, 0.4, 0.6));
-    this.props.define('planter', box, std(0x190708, 0.8));
+    this.props.define('spire', new THREE.CylinderGeometry(0.12, 0.45, 1, 6).translate(0, 0.5, 0), std(0x3a2c2b, 0.4, 0.8));
+    this.props.define('canopy', box, new THREE.MeshStandardMaterial({ color: 0x4a1a1c, emissive: PALETTE.ember, emissiveIntensity: 0.12 }));
+    this.props.define('pylon', box, std(0x3a2c2b, 0.45, 0.6));
+    this.props.define('planter', box, std(0x6a4a44, 0.85));
+    this.props.define('plank', box, std(0x6e4638, 0.85));
+    this.props.define('paint', box, new THREE.MeshBasicMaterial({ color: PALETTE.ember }), false);
     this.props.define('post', new THREE.CylinderGeometry(0.05, 0.05, 1.05, 4).translate(0, 0.52, 0), std(0x503e3e, 0.3, 0.9), false);
     this.props.define('hydrant', new THREE.CylinderGeometry(0.18, 0.22, 0.8, 8).translate(0, 0.4, 0), std(PALETTE.wine, 0.5));
-    this.props.define('bin', new THREE.CylinderGeometry(0.32, 0.28, 1.05, 8).translate(0, 0.52, 0), std(0x1d0709, 0.6, 0.4));
+    this.props.define('bin', new THREE.CylinderGeometry(0.32, 0.28, 1.05, 8).translate(0, 0.52, 0), std(0x4a3835, 0.6, 0.4));
     this.props.define('barrel', new THREE.CylinderGeometry(0.38, 0.38, 1.1, 10).translate(0, 0.55, 0), std(0x976768, 0.5, 0.5));
     this.props.define('crate', box, std(0x6b3a3b, 0.9));
-    this.props.define('dumpster', box, std(0x21080a, 0.6, 0.3));
-    this.props.define('dumplid', box, std(0x150607, 0.6, 0.3));
+    this.props.define('dumpster', box, std(0x5a2a2a, 0.6, 0.3));
+    this.props.define('dumplid', box, std(0x3a2422, 0.6, 0.3));
 
     // Jersey barrier: trapezoid profile with a reflective stripe.
     const shape = new THREE.Shape();
@@ -616,7 +615,7 @@ export class CityGenerator {
       new THREE.BoxGeometry(0.1, 0.46, 0.5).translate(-0.9, 0.23, 0),
       new THREE.BoxGeometry(0.1, 0.46, 0.5).translate(0.9, 0.23, 0),
     ])!;
-    this.props.define('bench', bench, std(0x310b0e, 0.6, 0.2));
+    this.props.define('bench', bench, std(0x5a3028, 0.7, 0.1));
 
     const tower = mergeGeometries([
       new THREE.BoxGeometry(2.4, 0.2, 2.4).translate(0, 2.6, 0),
@@ -627,7 +626,7 @@ export class CityGenerator {
     this.props.define('tower', tower, std(0xd6bebb, 0.6));
 
     // Palm: curved, segmented trunk + drooping fronds, merged with vertex colours.
-    this.props.define('palm', this.createPalmGeometry(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }));
+    this.props.define('palm', this.createPalmGeometry(), createFoliageMaterial(0.2));
   }
 
   private createPalmGeometry(): THREE.BufferGeometry {
@@ -639,7 +638,7 @@ export class CityGenerator {
       geo.setAttribute('color', new THREE.BufferAttribute(arr, 3));
       return geo;
     };
-    const trunkCol = new THREE.Color(0x1d0709);
+    const trunkCol = new THREE.Color(0x4a3430);
     const segs = 7;
     let x = 0, y = 0;
     for (let i = 0; i < segs; i++) {
@@ -653,7 +652,7 @@ export class CityGenerator {
       x += Math.sin(lean * (i + 1) * 0.6) * h;
       y += Math.cos(lean * (i + 1) * 0.6) * h;
     }
-    const frondCol = new THREE.Color(0x400d11);
+    const frondCol = new THREE.Color(0x5a1a1e);
     const fronds = 9;
     for (let i = 0; i < fronds; i++) {
       const frond = new THREE.PlaneGeometry(0.75, 3.4, 1, 4);
@@ -743,7 +742,7 @@ export class CityGenerator {
   }
 
   /** Mystical Western sign plane with an optional streak "reflection" on the wet ground below. */
-  private addSign(text: string, x: number, y: number, z: number, rotY: number, w: number, h: number, color: number, mode: MysticalWesternSign['mode'], reflect: boolean, sub?: string, postBase?: number): void {
+  private addSign(text: string, x: number, y: number, z: number, rotY: number, w: number, h: number, color: number, mode: SignAnim['mode'], reflect: boolean, sub?: string, postBase?: number): void {
     const hex = '#' + new THREE.Color(color).getHexString();
     const aspect = w / h;
     const tex = createMysticalWesternSignTexture(text, hex, { width: 512, height: Math.max(64, Math.round(512 / aspect)), sub });
@@ -801,7 +800,7 @@ export class CityGenerator {
   /** All streetlight pools in one additive instanced draw. */
   private emitLightPools(): void {
     const geo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-    const mat = new THREE.MeshBasicMaterial({ map: this.glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0.38 });
+    const mat = this.nightGlow(new THREE.MeshBasicMaterial({ map: this.glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0.38 }), 0);
     const mesh = new THREE.InstancedMesh(geo, mat, this.pools.length);
     const m = new THREE.Matrix4();
     const c = new THREE.Color();
@@ -812,6 +811,77 @@ export class CityGenerator {
     });
     mesh.renderOrder = 1;
     this.group.add(mesh);
+  }
+
+  /** Plinth with a carved moon: the Nightfall Arena is started here. */
+  private buildArenaTotem(): void {
+    const a = ANCHORS.arenaTotem;
+    this.props.add('planter', a.x, 0, a.z, 0, 1, 1.25, 1);
+    this.props.add('pylon', a.x, 1.25, a.z, 0, 0.7, 0.9, 0.3);
+    this.world.addCentered(a.x, a.z, 1, 1, 2.1);
+    const moon = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 20).rotateX(Math.PI / 2), this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.bone).multiplyScalar(1.5), toneMapped: false }), 0.5));
+    moon.position.set(a.x, 1.72, a.z - 0.18);
+    this.group.add(moon);
+  }
+
+  private buildBeachProps(): void {
+    const frame = mergeGeometries([
+      new THREE.CylinderGeometry(0.04, 0.04, 2.3, 5).translate(0, 1.15, 0),
+      new THREE.ConeGeometry(1.5, 0.5, 8, 1, true).translate(0, 2.35, 0),
+    ])!;
+    this.props.define('umbrella', frame, new THREE.MeshStandardMaterial({ color: 0x8a5a54, roughness: 0.8, side: THREE.DoubleSide }));
+    for (const [x, z] of [[116, -12], [116.6, 14], [117, 58], [115.8, -64]]) {
+      this.props.add('umbrella', x, 0, z, this.r(0, 3));
+      this.world.addCentered(x, z, 0.2, 0.2, 2.3);
+    }
+    // Rowing boat hauled up the sand, and driftwood.
+    this.props.add('plank', 117.4, 0, 74, 0.5, 1.2, 0.45, 3.4);
+    this.props.add('plank', 117.4, 0.45, 74, 0.5, 1.3, 0.06, 0.3);
+    this.world.addCentered(117.4, 74, 2.6, 3.2, 0.5);
+    this.props.add('plank', 116, 0, -70, 1.1, 0.25, 0.22, 2.6);
+    this.props.add('plank', 118, 0, 30, -0.4, 0.2, 0.18, 2);
+    this.props.add('plank', 115.4, 0, 96, 2.2, 0.22, 0.2, 3);
+  }
+
+  /** Street-level services: diner counter, Doc Vane, the alley dealer, the tailor, Coyote Customs. */
+  private buildServices(): void {
+    // Diner: the cook stands between the kiosk and this counter.
+    this.props.add('plank', 67, 0, 80.5, 0, 3, 1.05, 0.6);
+    this.props.add('pylon', 67, 1.05, 80.5, 0, 3.2, 0.06, 0.75);
+    this.world.addCentered(67, 80.5, 3, 0.6, 1.1);
+    this.props.add('canopy', 67, 2.9, 80, 0, 4.4, 0.1, 2.6);
+
+    const doc = ANCHORS.docVane;
+    this.props.add('canopy', doc.x - 0.75, 2.6, doc.z, 0, 1.3, 0.1, 3.2);
+    this.addSign('DOC VANE', doc.x - 1.33, 3.2, doc.z, Math.PI / 2, 2.8, 0.9, PALETTE.blush, 'steady', false, 'STITCHES · NO QUESTIONS');
+    this.layout.lightSpots.push({ x: doc.x + 0.6, y: 2.3, z: doc.z, color: PALETTE.blush, intensity: 12, distance: 9, nightOnly: true, flicker: 0.1 });
+
+    // Dealer's plank table between him and the customer.
+    const dealer = ANCHORS.alleyDealer;
+    this.props.add('plank', dealer.x + 1, 0, dealer.z, 0, 0.6, 0.9, 1.2);
+    this.world.addCentered(dealer.x + 1, dealer.z, 0.6, 1.2, 0.9);
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.16), this.nightGlow(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffb27a).multiplyScalar(2), toneMapped: false }), 0.3));
+    lamp.position.set(dealer.x + 1, 1.02, dealer.z - 0.4);
+    this.group.add(lamp);
+
+    const tailor = ANCHORS.tailor;
+    this.addSign('LUMEN TAILORS', 89.1, 2.9, tailor.z + 2.9, Math.PI / 2, 2.6, 0.75, PALETTE.tan, 'steady', false, 'HATS · DUSTERS');
+    const mannequin = mergeGeometries([
+      new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5).translate(0, 0.55, 0),
+      new THREE.CylinderGeometry(0.2, 0.05, 0.06, 8).translate(0, 0.03, 0),
+      new THREE.BoxGeometry(0.46, 0.62, 0.24).translate(0, 1.4, 0),
+      new THREE.CylinderGeometry(0.3, 0.3, 0.03, 12).translate(0, 1.92, 0),
+      new THREE.CylinderGeometry(0.14, 0.16, 0.16, 10).translate(0, 2.0, 0),
+    ])!;
+    this.props.define('mannequin', mannequin, new THREE.MeshStandardMaterial({ color: 0xcdbcae, roughness: 0.8 }));
+    this.props.add('mannequin', 89.5, 0, tailor.z - 2.6, Math.PI / 2);
+    this.world.addCentered(89.5, tailor.z - 2.6, 0.5, 0.5, 2.1);
+
+    // Coyote Customs bay on level one of the garage.
+    const bay = ANCHORS.cityGarage;
+    for (const dz of [-1.5, 1.5]) this.props.add('paint', bay.x, 0.03, bay.z + dz, 0, 5.6, 0.02, 0.12);
+    for (const dx of [-2.8, 2.8]) this.props.add('paint', bay.x + dx, 0.03, bay.z, 0, 0.12, 0.02, 3.1);
+    this.addSign('COYOTE CUSTOMS', bay.x, 4.2, bay.z + 3.4, Math.PI, 5, 1.1, PALETTE.red, 'flicker', false, 'REPAIRS · PAINT');
   }
 
   private createPlazaTexture(): THREE.Texture {

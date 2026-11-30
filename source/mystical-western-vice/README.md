@@ -1,84 +1,95 @@
-# MYSTICAL WESTERN VICE — 3D NIGHTFALL
+# MYSTICAL WESTERN VICE
 
-A mystical-western-soaked, third-person 3D arcade shooter that runs in the browser. Explore a compact retro-futuristic coastal city at night, fight through six waves of hostiles, steal a sports car and drift down the oceanfront boulevard.
+A third-person open-world game that runs in the browser. Vice is the last city before the Red Basin, a desert of buttes, a frontier town, a freight line and a gang that wants all of it. Arrive as a drifter, take a room, and decide how the basin remembers you.
 
 **Play:** https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-vice/
 
 <img src="../../assets/cards/mystical-western-vice.gif" alt="MYSTICAL WESTERN VICE tarot card, XVI The Tower: a car drives through a frontier town at night" width="240" />
 
-> Inspired by the *atmosphere* of 1980s Miami, synthwave and classic open-city action games. Every character, location, vehicle, sign, sound and line of music here is original and generated procedurally. No third-party game assets are used.
+> Every character, place, vehicle, sign, sound and line of music is original and generated procedurally. No third-party game assets are used.
 
-## Mission 01 — Nightfall
+## The world
 
-Survive six escalating waves. Kills chain into combo multipliers (up to ×6), headshots pay a bonus, and clearing a wave awards bonus points and patches you up. Enemies drop health, armour, rifle ammo, cash and a temporary damage boost. Your best score, highest wave and recent runs are saved in this browser.
-
-| Hostile | Behaviour |
+| Place | What is there |
 |---|---|
-| **Street Enforcer** (ember-red visor) | Rushes in along the streets, swings a telegraphed haymaker at close range. |
-| **Mystical Western Gunner** (red visor) | Holds a 11–22 m band, strafes, and fires energy bolts. Its visor flares white just before it shoots. |
+| **Vice City** | Downtown towers, Palmwave Plaza, oceanfront hotels and a walkable beach, backstreet alleys, a parking garage with a Coyote Customs bay, a diner, a tailor, Doc Vane and a night-only arms dealer. |
+| **Moonglow Motor Inn** | Your safehouse: sleep to save, heal and skip to morning or dusk; change clothes at the wardrobe. |
+| **Dustwater** | A frontier crossroads with walk-in buildings: the Carved Moon Saloon, the mercantile, the gunsmith, the marshal's office and a garage. A shooting gallery out back, a duel line on Main Street. |
+| **The Red Basin** | Route 19 and the Rattlesnake Loop, a freight line with three level crossings, Last Drop Fuel, the Starlite Drive-In, Calloway Ranch, Hollow Rest chapel and graveyard, the Red Hand camp at Scorpion Gulch, Blackwater oil field and the stones of Moonfall Henge. |
 
-| Weapon | Behaviour |
-|---|---|
-| **Mystical Western Pistol** | Semi-auto, precise, infinite reserve, 12-round magazine. Big headshot multiplier. |
-| **Pulse Rifle** | Fully automatic energy bolts, spread bloom under sustained fire, limited ammo (refill from drops). |
+The clock runs a full day in 24 minutes. Weather drifts between clear skies, overcast, rain, thunderstorms, dust storms and the occasional blood moon; roads get wet and lose grip, dust cuts visibility, shops keep hours, and some things only happen after dark.
+
+## What you can do
+
+- **Story.** Seven missions from the first drive out of the city to the night the Red Hand comes for the plaza, with checkpoints, cinematics and world changes that stick.
+- **Side jobs and activities.** A fists-only bar clearance, timed deliveries, two time-trial races, a shooting gallery, a quick-draw duel at noon, repeatable bounties, a trial at the henge, and the Nightfall Arena wave survival with a local score table.
+- **Drive.** Seven vehicle types with their own handling: sports car, muscle car, sedan, taxi, pickup, buggy and marshal cruiser. Surfaces matter, cars take damage, smoke, burn and blow, and you can pull drivers out of traffic.
+- **Fight.** Revolver, repeater, coach gun, fists and thrown dynamite, with drawing and holstering, cover-respecting shots, dodge rolls and drive-by fire.
+- **Live among people.** Townsfolk walk the pavements, loiter, chat, greet you by reputation, flee gunfire, surrender at gunpoint and remember nothing good about it. Named characters run shops and hand out work.
+- **Get in trouble.** Witnessed crimes raise heat and bring marshals; lose them, pay the fine, or respray the car.
+- **Explore.** Fifteen places to discover and twenty moon shards that unlock perks.
+
+Progress saves to this browser (autosave plus sleeping at the safehouse).
 
 ## Controls (desktop, keyboard + mouse)
 
 | On foot | | Driving | |
 |---|---|---|---|
-| `W A S D` | Move | `W` / `S` | Throttle / brake & reverse |
-| `Shift` | Sprint | `A` / `D` | Steer |
-| `Space` | Jump | `Space` | Handbrake (drift) |
-| Mouse | Look / aim | `E` | Exit the car (below ~30 km/h) |
-| Left click | Fire | Mouse | Look around (auto-recentres) |
-| Right click | Over-the-shoulder aim | | |
+| `W A S D` | Move | `W` / `S` | Throttle / brake and reverse |
+| `Shift` | Sprint (uses stamina) | `A` / `D` | Steer |
+| `Space` | Jump | `Space` | Handbrake |
+| `C` | Crouch | `C` | Look back |
+| `Left Alt` | Dodge roll | Left click | Fire the revolver |
+| Mouse | Look / aim | `R` | Next radio station |
+| Left click | Fire, or punch when holstered | `H` | Horn |
+| Right click | Aim | `E` | Get out, or use a garage bay |
 | `R` | Reload | | |
-| `1` `2` / `Q` | Switch weapon | | |
-| Mouse wheel | Camera distance | | |
-| `E` | Enter a nearby car | | |
-| `Esc` / `P` | Pause (also releases the mouse) | | |
+| `1` `2` `3` / `Q` | Choose / cycle weapon | **General** | |
+| `H` | Holster or draw | `E` | Interact (hold where asked) |
+| `G` | Throw dynamite | `M` / `J` | Map / journal |
+| `F` | Drink a tonic | `Esc` / `P` | Pause |
+| `V` | Swap camera shoulder | `Enter` | Skip dialogue or a cinematic |
+| Wheel | Camera distance (`Shift` + wheel while standing: height) | `Backspace` (hold) | Abandon the current mission |
 
-The game captures the mouse (Pointer Lock) while you play. If the browser refuses or you alt-tab, it pauses and shows a **Click to engage** prompt.
+The game captures the mouse (Pointer Lock) while you play. If the browser refuses or you alt-tab, it pauses and shows a prompt.
 
-## Features
+## How it is built
 
-- **Third-person controller.** Camera-relative movement, sprint, jumping, stepping onto low props, wall sliding, and a procedurally animated articulated character (walk/run cycle, aim pose, recoil, landing, death fall).
-- **Camera.** Smoothed orbit with an over-the-shoulder aim mode, collision pull-in against buildings, mouse-wheel distance, speed-sensitive FOV while driving, and trauma-based shake (a *reduced shake* option is available).
-- **Combat.** Hitscan resolved in two passes: the crosshair ray picks the aim point, then a ray from the actual muzzle decides the hit, so cover is respected. Head and body hitboxes, spread and bloom, ammo and reloads, tracers, energy bolts, muzzle flashes, impact sparks, damage numbers and hit markers.
-- **AI.** Line-of-sight checks plus a shared BFS flow field over a navigation grid, recomputed a few times per second, so enemies route around buildings without per-agent path searches. Separation steering keeps groups from stacking. Spawns are telegraphed with light beams and prefer cells out of the player's sight.
-- **Driving.** Arcade model: world-space velocity split into forward and lateral components, tyre grip bleeds off slip (much less under handbrake, which gives drifts), and a speed-dependent steering and yaw cap. The hull is three collision circles with impact bounce and sparks. Cars have headlights, brake lights, mystical western underglow, wheel spin and steering, body pitch and roll, a procedural engine note and tyre screech. Enemies hit at speed are taken out.
-- **World.** About 200 × 220 m of city: mystical western downtown towers, oceanfront Art Deco hotels, an enclosed parking garage, backstreet alleys with steam vents, a mystical western plaza, a beach promenade with palms, ring-road traffic, a distant skyline and a cable bridge. Facades, roads, markings, crosswalks and wet puddles are computed in shaders, and buildings are a single instanced draw.
-- **Atmosphere.** Styled with the 19_mystical-western design system (Actual Solutions brand colours): a night frontier sky with an engraved, carved moon rising behind a low mesa horizon, quiet stars, an animated ocean, dusk haze, a restrained warm bloom, chromatic fringe, vignette, film grain, a brand-tinted environment map for wet reflections, flickering painted signs and drifting dust. Type is Rye for titles, Zilla Slab for labels and numbers, Public Sans for instructions (self-hosted via @fontsource).
-- **Audio.** An original synthwave loop (drums, bass, arpeggio with delay, pads, lead hook) sequenced with Web Audio, plus synthesized weapons, reloads, hits, footsteps, engine, tyres, pickups and UI sounds. Nothing plays before the first user gesture. There's a master mute and separate music and SFX volume.
-- **UI.** Title screen over the live city, how-to-play, settings (sensitivity, invert Y, volumes, quality, reduced shake, high-contrast HUD, reset records), pause menu, end screen with stats. The HUD has health and armour, weapon and ammo, score and combo, wave progress, a radar, a speedometer, interaction prompts, a kill feed and a damage-direction indicator.
+TypeScript, Three.js and Vite; all audio is synthesized with Web Audio.
 
-## Performance
+- **World.** The level design is data (`world/WorldMap.ts`); generators build geometry around it. Static meshes are merged per material and scatter is instanced in spatial chunks. Collision is axis-aligned boxes in a uniform grid with a 2 m navigation grid and a shared BFS flow field for pursuers.
+- **Sky and weather.** A keyframed day palette bent by blended weather drives the sky shader, sun and moon, fog, exposure and shared uniforms that time-aware materials read (lit windows, lamps, wet ground, wind sway).
+- **Rendering.** Bloom, a finishing pass (grade, light shafts, speed blur, vignette), pooled point lights reassigned to the nearest lamps, two-layer pooled particles, camera-relative rain and dust.
+- **Simulation.** Fixed sub-steps of at most 1/60 s. Systems share one context object; the orchestrator (`game/Game.ts`) wires them and owns only phases and the frame loop.
+- **Gameplay.** Missions are ordered steps with checkpoints (`missions/`); interactions go through one provider-based framework (`game/Interactions.ts`); shops are data (`game/Shops.ts`).
+- **Interface.** DOM HUD and menus behind a typed contract (`ui/UiApi.ts`): minimap and pause map drawn from the same world data, shop and dialogue overlays, native `<dialog>` confirms.
 
-- Instanced buildings, props and light pools. Static one-off meshes are merged per material at load, and character rigs merge same-material parts per bone.
-- Pooled particles, tracers, bolts, pickups and enemies, with no per-frame allocations in the hot paths.
-- Uniform-grid spatial hashing for collision and a grid DDA for ray casts.
-- Fixed sub-stepped simulation (≤ 1/60 s steps) for frame-rate-independent physics.
-- Quality presets: **Low** turns off bloom, grain and point lights and drops resolution. **High** turns on shadows and more traffic and particles. Adaptive resolution steps the render scale down when frame time stays above 25 ms.
-- Graceful messages if WebGL 2 is unavailable or the context is lost.
+### Performance
+
+- Quality presets from **Low** to **Ultra** scale resolution, shadows, bloom, light shafts, particles, traffic, crowd size and pooled lights. Adaptive resolution steps the render scale down when frame time stays above 25 ms.
+- Distant townsfolk think and animate at a third of the rate; far cars are not drawn; camps and crowds exist only near the player.
+- Measured on an Intel integrated GPU at 1280×720, High preset with shadows: about 12 ms per frame.
 
 ## Project structure
 
 ```
 source/mystical-western-vice/
 ├── index.html              # Shell: HUD + menus markup
-├── vite.config.ts          # Relative base, builds into ../../mystical-western-vice
+├── vite.config.ts          # Relative base, builds into ../../games/mystical-western-vice
 └── src/
-    ├── main.ts             # WebGL check, boot
-    ├── game/               # Game orchestrator, config, state, input, storage, pickups
-    ├── world/              # City generator, collision + nav grid, materials/shaders, environment
-    ├── characters/         # Procedural articulated humanoid rig
-    ├── player/             # Controller, combat, third-person camera
-    ├── enemies/            # Enemy archetypes, steering AI, wave spawner
-    ├── vehicles/           # Car models, driving physics, ambient traffic
-    ├── weapons/            # Weapon definitions/state, enemy projectiles
-    ├── effects/            # Particles, tracers/flashes, post-processing
-    ├── audio/              # Procedural music + SFX
-    ├── ui/                 # HUD and menus
+    ├── main.ts             # WebGL check, staged boot
+    ├── game/               # Orchestrator, context, rules, shops, wanted, save, HUD sync
+    ├── world/              # Map data, generators, collision, sky and weather, props, train
+    ├── characters/         # Procedural articulated rig and animation
+    ├── player/             # Controller, combat, camera
+    ├── npc/                # Townsfolk brain, named cast, lines
+    ├── enemies/            # Hostile types, steering AI, camps
+    ├── vehicles/           # Car models, driving physics, fleet, traffic
+    ├── weapons/            # Weapon data, projectiles, explosives
+    ├── missions/           # Mission runner, steps, story, activities, encounters
+    ├── effects/            # Particles, one-shot effects, post-processing, ambience
+    ├── audio/              # Music, ambience, loops and SFX
+    ├── ui/                 # HUD, menus, map
     └── styles/main.css
 ```
 
@@ -97,22 +108,18 @@ npm run preview      # serves the production build
 
 ## Deployment (GitHub Pages)
 
-This profile repository is published by GitHub Pages straight from the **`main` branch, `/` (root)**. That's how `/games/mystical-western-space-invaders/` (Mystical Western Space Invaders) is already served. MYSTICAL WESTERN VICE follows the same model, so no Pages settings need to change:
+This repository is published by GitHub Pages straight from the **`main` branch, `/` (root)**, so the built bundle is committed:
 
 1. `npm run build` writes the production bundle to `games/mystical-western-vice/`. `base: './'` keeps every asset URL relative, so it works under the `/sergeypetrosyan-as/` project subpath.
 2. Commit the updated `games/mystical-western-vice/` folder together with the source.
-3. Pages serves it at **https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-vice/**.
 
-Required repository setting (already in place for the existing game): *Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)`*.
-
-The workflow `.github/workflows/mystical-western-vice-build.yml` type-checks and builds the game on every change to it, and warns if the committed `games/mystical-western-vice/` bundle is stale. It deliberately does **not** deploy, so it can't interfere with the existing Pages setup.
-
-The source folder is also reachable on Pages. Its `index.html` redirects visitors at `/source/mystical-western-vice/` to the built game.
+The workflow `.github/workflows/mystical-western-vice-build.yml` type-checks and builds the game on every change to it, and warns if the committed bundle is stale. It deliberately does **not** deploy.
 
 ## Known limitations
 
-- **Desktop only.** It needs a keyboard, a mouse and Pointer Lock. On touch devices the title screen shows the live city and explains this.
-- **Local leaderboard.** Best score and records live in your browser's `localStorage`; they aren't shared between visitors, and clearing site data resets them. A global leaderboard would need a backend, which this static site intentionally doesn't have.
-- Integrated GPUs may run below 60 FPS at Medium. Adaptive resolution and the Low preset trade sharpness for frame rate.
-- Enemies don't drive, and you can't shoot from cars.
-- The README preview GIF shows the 3D render only. The HUD is HTML layered over the canvas, so it isn't in the captured frames.
+- **Desktop only.** It needs a keyboard, a mouse and Pointer Lock.
+- **Local saves.** Progress and the arena table live in this browser's `localStorage`.
+- The terrain is flat; buttes and cliffs are obstacles, not climbable ground.
+- Enemies and marshals travel on foot; only traffic and one scripted truck drive.
+- Vehicles return to their spawn points on load, and tuning upgrades apply to every car rather than one garage of owned cars.
+- Integrated GPUs may run below 60 FPS above 1080p; adaptive resolution and the lower presets trade sharpness for frame rate.

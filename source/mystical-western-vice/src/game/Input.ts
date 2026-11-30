@@ -21,7 +21,7 @@ export class Input {
   constructor(private readonly target: HTMLElement) {
     this.on(window, 'keydown', (e) => {
       const ev = e as KeyboardEvent;
-      if (this.enabled && ['Space', 'Tab', 'ArrowUp', 'ArrowDown'].includes(ev.code)) ev.preventDefault();
+      if (this.enabled && ['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'AltLeft', 'KeyF'].includes(ev.code)) ev.preventDefault();
       if (!this.down.has(ev.code)) this.pressed.add(ev.code);
       this.down.add(ev.code);
     });
@@ -69,6 +69,17 @@ export class Input {
 
   wasPressed(code: string): boolean {
     return this.enabled && this.pressed.has(code);
+  }
+
+  /** Like `wasPressed`, but swallows the press so nothing else reacts to it this frame. */
+  take(code: string): boolean {
+    if (!this.enabled || !this.pressed.has(code)) return false;
+    this.pressed.delete(code);
+    return true;
+  }
+
+  get sprintHeld(): boolean {
+    return this.isDown('ShiftLeft') || this.isDown('ShiftRight');
   }
 
   /** Axis in [-1, 1] from two key codes. */

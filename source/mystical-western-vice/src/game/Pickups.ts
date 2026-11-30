@@ -12,6 +12,7 @@ interface Pickup {
   life: number;
   active: boolean;
   phase: number;
+  value: number;
 }
 
 const COLORS: Record<PickupKind, number> = {
@@ -24,7 +25,7 @@ const COLORS: Record<PickupKind, number> = {
 
 export const PICKUP_LABEL: Record<PickupKind, string> = {
   health: '+40 HEALTH',
-  ammo: '+RIFLE AMMO',
+  ammo: '+AMMO',
   armor: '+25 ARMOR',
   boost: 'DAMAGE BOOST',
   cash: '+CASH',
@@ -54,22 +55,26 @@ export class Pickups {
       group.add(icon, ring);
       group.visible = false;
       this.group.add(group);
-      this.items.push({ kind, group, icon, ring, life: 0, active: false, phase: Math.random() * 6 });
+      this.items.push({ kind, group, icon, ring, life: 0, active: false, phase: Math.random() * 6, value: 0 });
     }
     this.geos = geos;
   }
 
   private readonly geos: Record<PickupKind, THREE.BufferGeometry>;
 
-  spawn(kind: PickupKind, x: number, z: number): void {
+  /** Amount carried by the pickup most recently collected (cash drops). */
+  lastValue = 0;
+
+  spawn(kind: PickupKind, x: number, z: number, value = 0): void {
     const p = this.items.find((it) => !it.active) ?? this.items.reduce((a, b) => (a.life < b.life ? a : b));
     p.kind = kind;
+    p.value = value;
     p.icon.geometry = this.geos[kind];
     const c = new THREE.Color(COLORS[kind]);
     (p.icon.material as THREE.MeshBasicMaterial).color.copy(c).multiplyScalar(1.7);
     (p.ring.material as THREE.MeshBasicMaterial).color.set(PALETTE.collectible); // every drop sits in a rose halo
     p.group.position.set(x, 0, z);
-    p.life = 20;
+    p.life = 30;
     p.active = true;
     p.group.visible = true;
   }
@@ -94,6 +99,7 @@ export class Pickups {
         const dx = p.group.position.x - px, dz = p.group.position.z - pz;
         if (dx * dx + dz * dz < collectRadius * collectRadius) {
           collected = p.kind;
+          this.lastValue = p.value;
           p.active = false;
           p.group.visible = false;
         }

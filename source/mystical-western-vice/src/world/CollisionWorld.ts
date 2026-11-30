@@ -1,4 +1,5 @@
 import { PLAYER } from '../game/GameConfig';
+import { BOUNDS, CITY } from './WorldMap';
 
 export interface Box {
   minX: number;
@@ -20,8 +21,13 @@ export interface RayHit {
 }
 
 const CELL = 8;
-const EXTENT = 136; // grid covers [-EXTENT, EXTENT] on x and z
-const DIM = Math.ceil((EXTENT * 2) / CELL);
+const GRID_X0 = BOUNDS.minX - 16;
+const GRID_Z0 = BOUNDS.minZ - 16;
+const DIM_X = Math.ceil((BOUNDS.maxX + 16 - GRID_X0) / CELL);
+const DIM_Z = Math.ceil((BOUNDS.maxZ + 16 - GRID_Z0) / CELL);
+/** East of this line the world is the city strip, closed to the north and south. */
+const CITY_WEST = -CITY.half - 2;
+const CITY_Z = CITY.half;
 
 /** Result object reused by `resolveCircle` to avoid per-frame allocation. */
 export interface PushResult {
@@ -37,21 +43,21 @@ export interface PushResult {
  */
 export class CollisionWorld {
   readonly boxes: Box[] = [];
-  private readonly cells: Box[][] = Array.from({ length: DIM * DIM }, () => []);
+  private readonly cells: Box[][] = Array.from({ length: DIM_X * DIM_Z }, () => []);
   private stamp = 1;
   private readonly scratch: Box[] = [];
 
   /** Navigation grid for enemy path finding (flow field toward the player). */
   readonly nav = new NavGrid();
 
-  bounds = { minX: -110, maxX: 112, minZ: -110, maxZ: 110 };
+  readonly bounds = BOUNDS;
 
   addBox(minX: number, minY: number, minZ: number, maxX: number, maxY: number, maxZ: number, solid = true): Box {
     const box: Box = { minX, minY, minZ, maxX, maxY, maxZ, solid, stamp: 0 };
     this.boxes.push(box);
-    const [c0, c1] = [this.cellIndex(minX), this.cellIndex(maxX)];
-    const [r0, r1] = [this.cellIndex(minZ), this.cellIndex(maxZ)];
-    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) this.cells[r * DIM + c].push(box);
+    const [c0, c1] = [this.cellX(minX), this.cellX(maxX)];
+    const [r0, r1] = [this.cellZ(minZ), this.cellZ(maxZ)];
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) this.cells[r * DIM_X + c].push(box);
     return box;
   }
 
@@ -60,8 +66,12 @@ export class CollisionWorld {
     return this.addBox(x - w / 2, y0, z - d / 2, x + w / 2, y0 + h, z + d / 2, solid);
   }
 
-  private cellIndex(v: number): number {
-    return Math.min(DIM - 1, Math.max(0, Math.floor((v + EXTENT) / CELL)));
+  private cellX(v: number): number {
+    return Math.min(DIM_X - 1, Math.max(0, Math.floor((v - GRID_X0) / CELL)));
+  }
+
+  private cellZ(v: number): number {
+    return Math.min(DIM_Z - 1, Math.max(0, Math.floor((v - GRID_Z0) / CELL)));
   }
 
   /** Collects unique boxes overlapping an XZ rectangle into the shared scratch array. */
@@ -69,11 +79,11 @@ export class CollisionWorld {
     const out = this.scratch;
     out.length = 0;
     const s = ++this.stamp;
-    const c0 = this.cellIndex(minX), c1 = this.cellIndex(maxX);
-    const r0 = this.cellIndex(minZ), r1 = this.cellIndex(maxZ);
+    const c0 = this.cellX(minX), c1 = this.cellX(maxX);
+    const r0 = this.cellZ(minZ), r1 = this.cellZ(maxZ);
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
-        const cell = this.cells[r * DIM + c];
+        const cell = this.cells[r * DIM_X + c];
         for (let i = 0; i < cell.length; i++) {
           const b = cell[i];
           if (b.stamp === s) continue;
@@ -137,6 +147,14 @@ export class CollisionWorld {
     if (pos.x > b.maxX - radius) { pos.x = b.maxX - radius; out.hit = true; out.nx -= 1; }
     if (pos.z < b.minZ + radius) { pos.z = b.minZ + radius; out.hit = true; out.nz += 1; }
     if (pos.z > b.maxZ - radius) { pos.z = b.maxZ - radius; out.hit = true; out.nz -= 1; }
+    // The districts north and south of the city are scenery: leave by the nearer edge.
+    const over = Math.abs(pos.z) + radius - CITY_Z;
+    const east = pos.x + radius - CITY_WEST;
+    if (over > 0 && east > 0) {
+      out.hit = true;
+      if (over < east) { const sz = Math.sign(pos.z); pos.z = sz * (CITY_Z - radius); out.nz -= sz; }
+      else { pos.x = CITY_WEST - radius; out.nx -= 1; }
+    }
     const len = Math.hypot(out.nx, out.nz);
     if (len > 0) { out.nx /= len; out.nz /= len; }
     return out;
@@ -171,19 +189,19 @@ export class CollisionWorld {
       }
     }
     const s = ++this.stamp;
-    let cx = this.cellIndex(ox), cz = this.cellIndex(oz);
+    let cx = this.cellX(ox), cz = this.cellZ(oz);
     const stepX = dx > 0 ? 1 : -1, stepZ = dz > 0 ? 1 : -1;
     const invDx = Math.abs(dx) > 1e-9 ? 1 / dx : Infinity;
     const invDz = Math.abs(dz) > 1e-9 ? 1 / dz : Infinity;
-    const nextBoundX = (cx + (stepX > 0 ? 1 : 0)) * CELL - EXTENT;
-    const nextBoundZ = (cz + (stepZ > 0 ? 1 : 0)) * CELL - EXTENT;
+    const nextBoundX = (cx + (stepX > 0 ? 1 : 0)) * CELL + GRID_X0;
+    const nextBoundZ = (cz + (stepZ > 0 ? 1 : 0)) * CELL + GRID_Z0;
     let tMaxX = invDx === Infinity ? Infinity : (nextBoundX - ox) * invDx;
     let tMaxZ = invDz === Infinity ? Infinity : (nextBoundZ - oz) * invDz;
     const tDeltaX = invDx === Infinity ? Infinity : CELL * Math.abs(invDx);
     const tDeltaZ = invDz === Infinity ? Infinity : CELL * Math.abs(invDz);
     let tCell = 0;
-    for (let guard = 0; guard < 128; guard++) {
-      const cell = this.cells[cz * DIM + cx];
+    for (let guard = 0; guard < 160; guard++) {
+      const cell = this.cells[cz * DIM_X + cx];
       for (let i = 0; i < cell.length; i++) {
         const b = cell[i];
         if (b.stamp === s) continue;
@@ -195,7 +213,7 @@ export class CollisionWorld {
       if (best <= tCell) break;
       if (tMaxX < tMaxZ) { tCell = tMaxX; tMaxX += tDeltaX; cx += stepX; }
       else { tCell = tMaxZ; tMaxZ += tDeltaZ; cz += stepZ; }
-      if (tCell > best || cx < 0 || cz < 0 || cx >= DIM || cz >= DIM) break;
+      if (tCell > best || cx < 0 || cz < 0 || cx >= DIM_X || cz >= DIM_Z) break;
     }
     if (found) out.dist = best;
     return found;
@@ -254,49 +272,48 @@ function rayBox(ox: number, oy: number, oz: number, invDx: number, dy: number, i
 }
 
 const NAV_CELL = 2;
-const NAV_MIN = -112;
-const NAV_DIM = 114;
+const NAV_X0 = BOUNDS.minX - 2;
+const NAV_Z0 = BOUNDS.minZ - 2;
+const NAV_W = Math.ceil((BOUNDS.maxX + 2 - NAV_X0) / NAV_CELL);
+const NAV_H = Math.ceil((BOUNDS.maxZ + 2 - NAV_Z0) / NAV_CELL);
 
 /**
  * Coarse occupancy grid + BFS distance field from the player's cell. Enemies
  * read the field to route around buildings without per-enemy path searches.
  */
 export class NavGrid {
-  readonly blocked = new Uint8Array(NAV_DIM * NAV_DIM);
-  readonly dist = new Uint16Array(NAV_DIM * NAV_DIM);
-  private readonly queue = new Int32Array(NAV_DIM * NAV_DIM);
-  readonly openCells: number[] = [];
+  readonly blocked = new Uint8Array(NAV_W * NAV_H);
+  readonly dist = new Uint16Array(NAV_W * NAV_H);
+  private readonly queue = new Int32Array(NAV_W * NAV_H);
 
   build(world: CollisionWorld): void {
     const r = 0.45;
-    for (let gz = 0; gz < NAV_DIM; gz++) {
-      for (let gx = 0; gx < NAV_DIM; gx++) {
-        const x0 = NAV_MIN + gx * NAV_CELL, z0 = NAV_MIN + gz * NAV_CELL;
+    for (let gz = 0; gz < NAV_H; gz++) {
+      for (let gx = 0; gx < NAV_W; gx++) {
+        const x0 = NAV_X0 + gx * NAV_CELL, z0 = NAV_Z0 + gz * NAV_CELL;
         const x1 = x0 + NAV_CELL, z1 = z0 + NAV_CELL;
         const b = world.bounds;
-        let blocked = x0 < b.minX || x1 > b.maxX || z0 < b.minZ || z1 > b.maxZ;
+        let blocked = x0 < b.minX || x1 > b.maxX || z0 < b.minZ || z1 > b.maxZ || (x1 > CITY_WEST && Math.max(Math.abs(z0), Math.abs(z1)) > CITY_Z);
         if (!blocked) {
           const boxes = world.query(x0 - r, z0 - r, x1 + r, z1 + r);
           for (const box of boxes) {
             if (box.solid && box.minY < 1.4 && box.maxY > PLAYER.stepHeight) { blocked = true; break; }
           }
         }
-        const i = gz * NAV_DIM + gx;
-        this.blocked[i] = blocked ? 1 : 0;
-        if (!blocked) this.openCells.push(i);
+        this.blocked[gz * NAV_W + gx] = blocked ? 1 : 0;
       }
     }
   }
 
   cellOf(x: number, z: number): number {
-    const gx = Math.min(NAV_DIM - 1, Math.max(0, Math.floor((x - NAV_MIN) / NAV_CELL)));
-    const gz = Math.min(NAV_DIM - 1, Math.max(0, Math.floor((z - NAV_MIN) / NAV_CELL)));
-    return gz * NAV_DIM + gx;
+    const gx = Math.min(NAV_W - 1, Math.max(0, Math.floor((x - NAV_X0) / NAV_CELL)));
+    const gz = Math.min(NAV_H - 1, Math.max(0, Math.floor((z - NAV_Z0) / NAV_CELL)));
+    return gz * NAV_W + gx;
   }
 
   cellCenter(i: number, out: { x: number; z: number }): void {
-    out.x = NAV_MIN + ((i % NAV_DIM) + 0.5) * NAV_CELL;
-    out.z = NAV_MIN + (Math.floor(i / NAV_DIM) + 0.5) * NAV_CELL;
+    out.x = NAV_X0 + ((i % NAV_W) + 0.5) * NAV_CELL;
+    out.z = NAV_Z0 + (Math.floor(i / NAV_W) + 0.5) * NAV_CELL;
   }
 
   /** Breadth-first distance field from the target position (8-connected, no corner cutting). */
@@ -311,17 +328,17 @@ export class NavGrid {
     this.queue[tail++] = start;
     while (head < tail) {
       const i = this.queue[head++];
-      const gx = i % NAV_DIM, gz = (i - gx) / NAV_DIM;
+      const gx = i % NAV_W, gz = (i - gx) / NAV_W;
       const d = dist[i];
       if (d > 140) continue; // far cells keep the sentinel; enemies there walk straight
       for (let oz = -1; oz <= 1; oz++) {
         for (let ox = -1; ox <= 1; ox++) {
           if (!ox && !oz) continue;
           const nx = gx + ox, nz = gz + oz;
-          if (nx < 0 || nz < 0 || nx >= NAV_DIM || nz >= NAV_DIM) continue;
-          const j = nz * NAV_DIM + nx;
+          if (nx < 0 || nz < 0 || nx >= NAV_W || nz >= NAV_H) continue;
+          const j = nz * NAV_W + nx;
           if (this.blocked[j] || dist[j] !== 0xffff) continue;
-          if (ox && oz && (this.blocked[gz * NAV_DIM + nx] || this.blocked[nz * NAV_DIM + gx])) continue;
+          if (ox && oz && (this.blocked[gz * NAV_W + nx] || this.blocked[nz * NAV_W + gx])) continue;
           dist[j] = d + 1;
           this.queue[tail++] = j;
         }
@@ -330,12 +347,12 @@ export class NavGrid {
   }
 
   private nearestOpen(i: number): number {
-    const gx = i % NAV_DIM, gz = Math.floor(i / NAV_DIM);
+    const gx = i % NAV_W, gz = Math.floor(i / NAV_W);
     for (let r = 1; r < 6; r++) {
       for (let oz = -r; oz <= r; oz++) for (let ox = -r; ox <= r; ox++) {
         const nx = gx + ox, nz = gz + oz;
-        if (nx < 0 || nz < 0 || nx >= NAV_DIM || nz >= NAV_DIM) continue;
-        const j = nz * NAV_DIM + nx;
+        if (nx < 0 || nz < 0 || nx >= NAV_W || nz >= NAV_H) continue;
+        const j = nz * NAV_W + nx;
         if (!this.blocked[j]) return j;
       }
     }
@@ -349,22 +366,22 @@ export class NavGrid {
   steer(x: number, z: number, out: { x: number; z: number }): boolean {
     const i = this.cellOf(x, z);
     const d0 = this.dist[i];
-    const gx = i % NAV_DIM, gz = (i - gx) / NAV_DIM;
+    const gx = i % NAV_W, gz = (i - gx) / NAV_W;
     let best = d0, bx = 0, bz = 0;
     for (let oz = -1; oz <= 1; oz++) {
       for (let ox = -1; ox <= 1; ox++) {
         if (!ox && !oz) continue;
         const nx = gx + ox, nz = gz + oz;
-        if (nx < 0 || nz < 0 || nx >= NAV_DIM || nz >= NAV_DIM) continue;
-        const j = nz * NAV_DIM + nx;
+        if (nx < 0 || nz < 0 || nx >= NAV_W || nz >= NAV_H) continue;
+        const j = nz * NAV_W + nx;
         if (this.blocked[j]) continue;
-        if (ox && oz && (this.blocked[gz * NAV_DIM + nx] || this.blocked[nz * NAV_DIM + gx])) continue;
+        if (ox && oz && (this.blocked[gz * NAV_W + nx] || this.blocked[nz * NAV_W + gx])) continue;
         if (this.dist[j] < best) { best = this.dist[j]; bx = ox; bz = oz; }
       }
     }
     if (best === 0xffff || (bx === 0 && bz === 0)) return false;
-    const tx = NAV_MIN + (gx + bx + 0.5) * NAV_CELL - x;
-    const tz = NAV_MIN + (gz + bz + 0.5) * NAV_CELL - z;
+    const tx = NAV_X0 + (gx + bx + 0.5) * NAV_CELL - x;
+    const tz = NAV_Z0 + (gz + bz + 0.5) * NAV_CELL - z;
     const len = Math.hypot(tx, tz) || 1;
     out.x = tx / len;
     out.z = tz / len;
@@ -373,5 +390,22 @@ export class NavGrid {
 
   distanceAt(x: number, z: number): number {
     return this.dist[this.cellOf(x, z)];
+  }
+
+  isOpen(x: number, z: number): boolean {
+    return this.blocked[this.cellOf(x, z)] === 0;
+  }
+
+  /** Picks a walkable cell in a ring around a point by rejection sampling. */
+  sampleRing(x: number, z: number, minR: number, maxR: number, out: { x: number; z: number }, tries = 24): boolean {
+    for (let n = 0; n < tries; n++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = minR + Math.random() * (maxR - minR);
+      const cell = this.cellOf(x + Math.cos(a) * r, z + Math.sin(a) * r);
+      if (this.blocked[cell]) continue;
+      this.cellCenter(cell, out);
+      return true;
+    }
+    return false;
   }
 }

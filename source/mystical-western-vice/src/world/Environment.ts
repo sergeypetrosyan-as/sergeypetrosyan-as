@@ -1,235 +1,275 @@
 import * as THREE from 'three';
-import { timeUniform } from './Materials';
+import { CLOCK } from '../game/GameConfig';
+import { Precipitation } from './sky/Precipitation';
+import { createOcean, createSkyDome, createSkyUniforms, type SkyUniforms } from './sky/Sky';
+import { createSkyState, sampleSky, type SkyState } from './sky/SkyPalette';
+import { Weather } from './sky/Weather';
+import { nightUniform, sunDirUniform, timeUniform, wetUniform, windUniform } from './Uniforms';
 
-// Colours are linear-light versions of the 19_mystical-western brand tints
-// (night #150607, dusk #320B0E, wine #72151D, saddle #AF7D7E, bone #F1EDE7).
-const SKY_GLSL = /* glsl */ `
-uniform vec3 uSunDir;
-vec3 skyColor(vec3 d) {
-  float h = d.y;
-  vec3 top = vec3(0.010, 0.0025, 0.003);
-  vec3 mid = vec3(0.045, 0.008, 0.010);
-  vec3 low = vec3(0.1, 0.014, 0.016);
-  vec3 hor = vec3(0.36, 0.15, 0.13);
-  float moonFacing = max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uSunDir.x, 0.0, uSunDir.z))), 0.0);
-  vec3 c = mix(mid, top, smoothstep(0.08, 0.6, h));
-  c = mix(low, c, smoothstep(-0.02, 0.18 + moonFacing * 0.1, h));
-  c = mix(c, hor, (1.0 - smoothstep(-0.02, 0.07, h)) * (0.25 + 0.75 * pow(moonFacing, 3.0)));
-  c = mix(c, vec3(0.012, 0.002, 0.003), smoothstep(0.0, -0.08, h));
-  return c;
+const SHADOW_HALF = 46;
+const _c = new THREE.Color();
+const _luma = (c: readonly number[]) => c[0] * 0.3 + c[1] * 0.5 + c[2] * 0.2;
+
+function mix3(out: [number, number, number], r: number, g: number, b: number, t: number): void {
+  out[0] += (r - out[0]) * t;
+  out[1] += (g - out[1]) * t;
+  out[2] += (b - out[2]) * t;
 }
-`;
 
+/**
+ * Sky, sun and moon, fog, weather and the clock. Samples the day palette,
+ * bends it by the blended weather, and pushes the result into lights, fog and
+ * the shared uniforms that every time-aware material reads.
+ */
 export class Environment {
-  // The carved moon hangs high enough over the sea to clear the hotel roofs.
-  readonly sunDir = new THREE.Vector3(1, 0.6, 0.2).normalize();
+  readonly weather = new Weather();
+  readonly state: SkyState = createSkyState();
+  readonly sunDir = new THREE.Vector3();
+  readonly moonDir = new THREE.Vector3();
+  /** Direction toward the body currently lighting the scene. */
+  readonly lightDir = new THREE.Vector3(0, 1, 0);
   readonly hemi: THREE.HemisphereLight;
-  readonly moon: THREE.DirectionalLight;
-  readonly rim: THREE.DirectionalLight;
-  private readonly ocean: THREE.Mesh;
+  readonly sun: THREE.DirectionalLight;
+  readonly precipitation: Precipitation;
+  hour: number = CLOCK.startHour;
+  day = 1;
+  /** Clock multiplier; time-lapses (sleeping, mission skips) raise it. */
+  rate = 1;
+  /** 0..1 how enclosed the camera is; dims sky light and hides rain. */
+  interior = 0;
+  exposure = 1;
+  /** Strength of direct light after weather and elevation, for effects that follow the sun. */
+  directLight = 0;
+  onThunder: ((distance01: number) => void) | null = null;
+  private readonly uniforms: SkyUniforms = createSkyUniforms();
   private readonly sky: THREE.Mesh;
-  private envTarget: THREE.WebGLRenderTarget | null = null;
+  private readonly ocean: THREE.Mesh;
+  private readonly fog: THREE.FogExp2;
+  private envNight: THREE.WebGLRenderTarget | null = null;
+  private envDay: THREE.WebGLRenderTarget | null = null;
+  private lapseTarget = -1;
+  private flash = 0;
+  private lightningTimer = 6;
+  private thunderDelay = -1;
+  private thunderDist = 0;
+  private windAngle = 0.6;
 
-  constructor(private readonly scene: THREE.Scene) {
-    scene.fog = new THREE.FogExp2(0x1f0709, 0.0085); // dusk haze
+  constructor(private readonly scene: THREE.Scene, rainDrops: number) {
+    this.fog = new THREE.FogExp2(0x1f0709, 0.006);
+    scene.fog = this.fog;
     scene.background = new THREE.Color(0x150607);
 
-    this.sky = this.createSky();
-    scene.add(this.sky);
-    this.ocean = this.createOcean();
-    scene.add(this.ocean);
+    this.sky = createSkyDome(this.uniforms);
+    this.ocean = createOcean(this.uniforms);
+    this.precipitation = new Precipitation(rainDrops);
+    scene.add(this.sky, this.ocean, this.precipitation.group);
 
-    this.hemi = new THREE.HemisphereLight(0x8f6263, 0x150607, 0.85);
-    scene.add(this.hemi);
-    scene.add(new THREE.AmbientLight(0x120506, 0.6));
-
-    this.moon = new THREE.DirectionalLight(0xf1ede7, 0.8);
-    this.moon.position.set(-40, 80, -30);
-    this.moon.shadow.mapSize.set(2048, 2048);
-    const sc = this.moon.shadow.camera;
-    sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 1; sc.far = 220;
-    this.moon.shadow.bias = -0.0006;
-    this.moon.shadow.normalBias = 0.04;
-    scene.add(this.moon, this.moon.target);
-
-    // Warm ember rim from the moonrise over the ocean.
-    this.rim = new THREE.DirectionalLight(0xaf7d7e, 0.6);
-    this.rim.position.copy(this.sunDir).multiplyScalar(100);
-    scene.add(this.rim);
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1);
+    this.sun = new THREE.DirectionalLight(0xffffff, 1);
+    const sc = this.sun.shadow.camera;
+    sc.left = -SHADOW_HALF; sc.right = SHADOW_HALF; sc.top = SHADOW_HALF; sc.bottom = -SHADOW_HALF; sc.near = 1; sc.far = 260;
+    this.sun.shadow.bias = -0.0006;
+    this.sun.shadow.normalBias = 0.05;
+    scene.add(this.hemi, this.sun, this.sun.target);
+    this.apply(0);
   }
 
-  private createSky(): THREE.Mesh {
-    const mat = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      fog: false,
-      uniforms: { uSunDir: { value: this.sunDir }, uTime: timeUniform },
-      vertexShader: /* glsl */ `
-        varying vec3 vDir;
-        void main() {
-          vDir = normalize(position);
-          vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          gl_Position = p.xyww;
-        }`,
-      fragmentShader: /* glsl */ `
-        uniform float uTime;
-        varying vec3 vDir;
-        ${SKY_GLSL}
-        float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-        // Low mesa skyline: flat-topped plateaus around the horizon (height in d.y units).
-        float mesaTop(float az) {
-          float t = 0.006 + 0.003 * sin(az * 5.0) + 0.002 * sin(az * 13.0);
-          for (int i = 0; i < 9; i++) {
-            float fi = float(i);
-            float cAz = fi * 0.698 + 0.25 * sin(fi * 3.1);
-            float w = 0.07 + 0.09 * fract(sin(fi * 12.9898) * 43758.5453);
-            float ht = 0.03 + 0.045 * fract(sin(fi * 78.233) * 12345.678);
-            float da = abs(mod(az - cAz + 3.14159, 6.28318) - 3.14159);
-            t = max(t, ht * (1.0 - smoothstep(w, w + 0.035, da)));
-          }
-          return t;
-        }
-        void main() {
-          vec3 d = normalize(vDir);
-          vec3 c = skyColor(d);
-          // Quiet stars: sparse, low contrast, bone.
-          vec3 sp = floor(d * 320.0);
-          float s = hash3(sp);
-          float tw = 0.75 + 0.25 * sin(uTime * (0.6 + s * 1.5) + s * 50.0);
-          c += vec3(0.62, 0.58, 0.54) * step(0.9982, s) * smoothstep(0.1, 0.45, d.y) * tw * 0.7;
-          // Carved moon: bone disc, engraved hatching on the lower-left, ember rings.
-          float sd = acos(clamp(dot(d, uSunDir), -1.0, 1.0));
-          float r = 0.11;
-          vec3 right = normalize(cross(uSunDir, vec3(0.0, 1.0, 0.0)));
-          vec3 up2 = cross(right, uSunDir);
-          vec2 q = vec2(dot(d, right), dot(d, up2)) / r;
-          float rho = length(q);
-          float disc = (1.0 - smoothstep(0.985, 1.0, rho)) * step(0.0, dot(d, uSunDir));
-          float shade = smoothstep(-0.1, 0.7, -(q.x * 0.55 + q.y * 0.85));
-          float lines = step(0.5, fract((q.x - q.y) * 6.5));
-          vec3 moon = vec3(0.72, 0.68, 0.62);
-          moon = mix(moon, vec3(0.17, 0.008, 0.012), shade * lines * 0.8);
-          // Waxing gibbous: the unlit limb is carved back into the night sky.
-          float lit = 1.0 - smoothstep(0.97, 1.03, length(q - vec2(0.42, 0.06)));
-          moon = mix(vec3(0.03, 0.006, 0.007), moon, lit);
-          float rings = (1.0 - smoothstep(0.0, 0.014, abs(rho - 0.9))) * 0.55 + (1.0 - smoothstep(0.0, 0.012, abs(rho - 0.8))) * 0.35;
-          moon = mix(moon, vec3(0.41, 0.004, 0.012), rings);
-          moon = mix(moon, vec3(0.41, 0.004, 0.012), smoothstep(0.95, 0.985, rho));
-          c = mix(c, moon, disc);
-          c += vec3(0.8, 0.7, 0.64) * exp(-sd * 7.0) * 0.1 * (1.0 - disc);
-          // Thin dust streaks low in the sky.
-          float band = smoothstep(0.02, 0.06, d.y) * (1.0 - smoothstep(0.1, 0.22, d.y));
-          float cl = sin(d.x * 18.0 + d.z * 9.0 + uTime * 0.02) * 0.5 + 0.5;
-          c = mix(c, vec3(0.13, 0.035, 0.035), band * cl * 0.35);
-          // Mesa silhouette in front of everything, with engraved strata and a moonlit rim.
-          float az = atan(d.z, d.x);
-          float mt = mesaTop(az);
-          float inMesa = (1.0 - smoothstep(mt - 0.0012, mt, d.y)) * step(-0.06, d.y);
-          float strata = step(0.72, fract(d.y * 340.0)) * 0.5;
-          vec3 mesaCol = mix(vec3(0.03, 0.0035, 0.005), vec3(0.075, 0.003, 0.009), strata);
-          float rim = (1.0 - smoothstep(0.0, 0.0025, mt - d.y)) * pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uSunDir.x, 0.0, uSunDir.z))), 0.0), 2.0);
-          mesaCol += vec3(0.32, 0.17, 0.16) * rim * 0.6;
-          c = mix(c, mesaCol, inMesa);
-          gl_FragColor = vec4(c, 1.0);
-          #include <colorspace_fragment>
-        }`,
-    });
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), mat);
-    mesh.frustumCulled = false;
-    mesh.renderOrder = -10;
-    return mesh;
+  /** 1 = deep night, 0 = day (also raised by heavy weather). */
+  get night(): number {
+    return nightUniform.value;
   }
 
-  private createOcean(): THREE.Mesh {
-    const geo = new THREE.PlaneGeometry(1400, 2400, 1, 1);
-    geo.rotateX(-Math.PI / 2);
-    geo.translate(120 + 700, -0.35, 0);
-    const mat = new THREE.ShaderMaterial({
-      fog: false,
-      uniforms: { uSunDir: { value: this.sunDir }, uTime: timeUniform },
-      vertexShader: /* glsl */ `
-        varying vec3 vWorld;
-        void main() {
-          vec4 w = modelMatrix * vec4(position, 1.0);
-          vWorld = w.xyz;
-          gl_Position = projectionMatrix * viewMatrix * w;
-        }`,
-      fragmentShader: /* glsl */ `
-        uniform float uTime;
-        varying vec3 vWorld;
-        ${SKY_GLSL}
-        void main() {
-          vec2 p = vWorld.xz;
-          float t = uTime;
-          vec3 n = vec3(0.0, 1.0, 0.0);
-          n.x += sin(p.x * 0.35 + t * 1.3) * 0.05 + sin(p.x * 1.7 - p.y * 0.6 + t * 2.1) * 0.025;
-          n.z += cos(p.y * 0.42 - t * 1.1) * 0.05 + sin(p.y * 2.3 + p.x * 0.4 + t * 2.7) * 0.02;
-          n = normalize(n);
-          vec3 v = normalize(vWorld - cameraPosition);
-          vec3 r = reflect(v, n);
-          r.y = abs(r.y);
-          float fres = pow(1.0 - max(dot(-v, n), 0.0), 3.0);
-          vec3 refl = skyColor(r);
-          float sunSpec = pow(max(dot(r, uSunDir), 0.0), 90.0) * 1.1;
-          float glitter = pow(max(dot(r, uSunDir), 0.0), 18.0) * step(0.55, fract(sin(dot(floor(p * 2.0), vec2(12.9, 78.2))) * 43758.5 + t)) * 0.5;
-          vec3 deep = vec3(0.006, 0.0015, 0.002);
-          vec3 c = mix(deep, refl, 0.25 + 0.65 * fres) + vec3(0.85, 0.76, 0.68) * (sunSpec + glitter);
-          float dist = length(vWorld.xz - cameraPosition.xz);
-          c = mix(c, skyColor(normalize(vec3(v.x, 0.01, v.z))), smoothstep(250.0, 900.0, dist));
-          // Shore foam line
-          c += vec3(0.42, 0.29, 0.27) * (1.0 - smoothstep(0.0, 2.5, vWorld.x - 120.0)) * (0.45 + 0.35 * sin(p.y * 0.5 + t * 2.0));
-          gl_FragColor = vec4(c, 1.0);
-          #include <colorspace_fragment>
-        }`,
-    });
-    return new THREE.Mesh(geo, mat);
+  get isNight(): boolean {
+    return this.state.night > 0.6;
   }
 
-  /** Bakes a warm, brand-tinted environment so glossy surfaces (wet asphalt, car paint) pick up colour. */
+  setTime(hour: number, day = this.day): void {
+    this.hour = ((hour % 24) + 24) % 24;
+    this.day = day;
+    this.lapseTarget = -1;
+    this.rate = 1;
+    this.apply(0);
+  }
+
+  /** Runs the clock fast until `hour`, taking roughly `seconds` of real time. */
+  lapseTo(hour: number, seconds: number): void {
+    const ahead = (((hour - this.hour) % 24) + 24) % 24;
+    this.lapseTarget = hour;
+    this.rate = Math.max(1, (ahead * CLOCK.hourSeconds) / Math.max(0.5, seconds));
+  }
+
+  get lapsing(): boolean {
+    return this.lapseTarget >= 0;
+  }
+
+  setShadows(enabled: boolean, mapSize: number): void {
+    this.sun.castShadow = enabled;
+    if (this.sun.shadow.mapSize.x !== mapSize) {
+      this.sun.shadow.mapSize.set(mapSize, mapSize);
+      this.sun.shadow.map?.dispose();
+      this.sun.shadow.map = null;
+    }
+  }
+
+  /** Bakes one environment map for night and one for day so glossy surfaces follow the cycle. */
   bakeEnvironment(renderer: THREE.WebGLRenderer): void {
+    const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
     const sky = this.sky.clone();
     sky.scale.setScalar(0.05);
     envScene.add(sky);
     const panel = new THREE.PlaneGeometry(1, 1);
-    const mysticalWestern: Array<[number, number, number, number, number, number]> = [
-      // color, x, y, z, w, h
-      [0xab0b1a, 30, 6, -12, 16, 4],
-      [0xf1ede7, -26, 8, 18, 14, 3],
-      [0x72151d, 10, 14, 32, 22, 6],
-      [0xaf7d7e, -14, 5, -30, 10, 3],
-      [0xd3b9b7, -34, 10, -6, 8, 8],
-      [0xd3b9b7, 22, 18, 24, 12, 5],
+    const lamps: THREE.Mesh[] = [];
+    const glow: Array<[number, number, number, number, number, number]> = [
+      [0xab0b1a, 30, 6, -12, 16, 4], [0xf1ede7, -26, 8, 18, 14, 3], [0x72151d, 10, 14, 32, 22, 6],
+      [0xaf7d7e, -14, 5, -30, 10, 3], [0xd3b9b7, -34, 10, -6, 8, 8], [0xd3b9b7, 22, 18, 24, 12, 5],
     ];
-    for (const [color, x, y, z, w, h] of mysticalWestern) {
+    for (const [color, x, y, z, w, h] of glow) {
       const m = new THREE.Mesh(panel, new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(1.7), side: THREE.DoubleSide }));
       m.position.set(x, y, z);
       m.scale.set(w, h, 1);
       m.lookAt(0, y, 0);
       envScene.add(m);
+      lamps.push(m);
     }
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    this.envTarget = pmrem.fromScene(envScene, 0.035);
-    this.scene.environment = this.envTarget.texture;
+    const hour = this.hour;
+    this.hour = 0;
+    this.apply(0);
+    this.envNight = pmrem.fromScene(envScene, 0.035);
+    for (const m of lamps) m.visible = false;
+    this.hour = 13;
+    this.apply(0);
+    this.envDay = pmrem.fromScene(envScene, 0.03);
+    this.hour = hour;
+    this.apply(0);
     pmrem.dispose();
     panel.dispose();
-    envScene.traverse((o) => {
-      if (o instanceof THREE.Mesh && o !== sky) (o.material as THREE.Material).dispose();
-    });
+    for (const m of lamps) (m.material as THREE.Material).dispose();
   }
 
-  setShadows(enabled: boolean): void {
-    this.moon.castShadow = enabled;
-  }
+  /** Advances the clock and weather, then refreshes every light and uniform. Returns in-game hours elapsed. */
+  update(dt: number, camera: THREE.Camera, focusX: number, focusZ: number): number {
+    let hours = (dt * this.rate) / CLOCK.hourSeconds;
+    if (this.lapseTarget >= 0) {
+      const left = (((this.lapseTarget - this.hour) % 24) + 24) % 24;
+      if (hours >= left) {
+        hours = left;
+        this.lapseTarget = -1;
+        this.rate = 1;
+      }
+    }
+    this.hour += hours;
+    if (this.hour >= 24) {
+      this.hour -= 24;
+      this.day++;
+    }
+    this.weather.update(dt * Math.min(this.rate, 40), hours, this.state.night > 0.6);
+    this.updateLightning(dt, camera);
+    this.apply(dt);
 
-  /** Keeps the sky dome on the camera and the shadow frustum centred on the action. */
-  follow(camera: THREE.Camera, x: number, z: number): void {
     this.sky.position.copy(camera.position);
-    this.moon.position.set(x - 40, 80, z - 30);
-    this.moon.target.position.set(x, 0, z);
+    const sx = Math.round(focusX * 2) / 2, sz = Math.round(focusZ * 2) / 2;
+    this.sun.position.set(sx + this.lightDir.x * 120, this.lightDir.y * 120, sz + this.lightDir.z * 120);
+    this.sun.target.position.set(sx, 0, sz);
+    this.precipitation.shelter = this.interior;
+    this.precipitation.update(dt, this.weather.now.rain, this.weather.now.dust, 1 - this.state.night * 0.7);
+    return hours;
+  }
+
+  private updateLightning(dt: number, camera: THREE.Camera): void {
+    this.flash = Math.max(0, this.flash - dt * 5);
+    if (this.thunderDelay >= 0) {
+      this.thunderDelay -= dt;
+      if (this.thunderDelay < 0) this.onThunder?.(this.thunderDist);
+    }
+    if (!this.weather.now.lightning) return;
+    this.lightningTimer -= dt;
+    if (this.lightningTimer > 0) return;
+    this.lightningTimer = 4 + Math.random() * 11;
+    this.flash = 1;
+    this.thunderDist = Math.random();
+    this.thunderDelay = 0.25 + this.thunderDist * 2.4;
+    this.precipitation.strike(camera.position, Math.random() * Math.PI * 2);
+  }
+
+  private apply(dt: number): void {
+    const s = sampleSky(this.hour, this.state);
+    const w = this.weather.now;
+    const a = ((this.hour - 6) / 12) * Math.PI;
+    this.sunDir.set(Math.cos(a), Math.sin(a), 0.28).normalize();
+    const b = ((this.hour - 18) / 12) * Math.PI;
+    this.moonDir.set(Math.cos(b), Math.sin(b) * 0.85, -0.3).normalize();
+    const day = this.sunDir.y > 0.02;
+    this.lightDir.copy(day ? this.sunDir : this.moonDir);
+    if (this.lightDir.y < 0.06) this.lightDir.setY(0.06).normalize();
+
+    // Weather bends the clear-sky palette.
+    const over = Math.max(0, w.cloud - 0.35) * 1.3;
+    const zl = _luma(s.zenith) * 0.85, hl = _luma(s.horizon) * 0.78;
+    mix3(s.zenith, zl * 1.02, zl * 0.94, zl * 0.98, Math.min(0.9, over));
+    mix3(s.horizon, hl * 1.04, hl * 0.95, hl * 0.95, Math.min(0.85, over));
+    const dustLight = 0.12 + (1 - s.night) * 0.55;
+    mix3(s.zenith, 0.62 * dustLight, 0.42 * dustLight, 0.33 * dustLight, w.dust * 0.8);
+    mix3(s.horizon, 0.8 * dustLight, 0.52 * dustLight, 0.38 * dustLight, w.dust * 0.85);
+    const blood = w.blood * s.night;
+    mix3(s.zenith, 0.05, 0.004, 0.006, blood * 0.7);
+    mix3(s.horizon, 0.3, 0.02, 0.02, blood * 0.7);
+    mix3(s.light, 1, 0.3, 0.24, blood * 0.75);
+    mix3(s.hemiSky, 0.42, 0.07, 0.07, blood * 0.6);
+
+    const elevation = THREE.MathUtils.smoothstep(day ? this.sunDir.y : this.moonDir.y, 0.01, 0.2);
+    const enclosed = this.interior;
+    this.directLight = s.lightI * elevation * (day ? w.sun : 0.6 + 0.4 * w.sun);
+    const night = Math.max(s.night, (1 - w.sun) * 0.55, enclosed * 0.6);
+
+    this.sun.color.setRGB(s.light[0], s.light[1], s.light[2]);
+    this.sun.intensity = this.directLight * (1 - enclosed * 0.85);
+    this.hemi.color.setRGB(s.hemiSky[0], s.hemiSky[1], s.hemiSky[2]);
+    this.hemi.groundColor.setRGB(s.hemiGround[0], s.hemiGround[1], s.hemiGround[2]);
+    this.hemi.intensity = s.hemiI * (0.55 + 0.45 * w.sun) * (1 - enclosed * 0.5) + this.flash * 2.6;
+    this.exposure = s.exposure;
+
+    this.fog.color.setRGB(s.horizon[0], s.horizon[1], s.horizon[2]);
+    this.fog.density = s.fog * w.fog;
+
+    const u = this.uniforms;
+    u.uSunDir.value.copy(this.sunDir);
+    u.uMoonDir.value.copy(this.moonDir);
+    u.uZenith.value.setRGB(s.zenith[0], s.zenith[1], s.zenith[2]);
+    u.uHorizon.value.setRGB(s.horizon[0], s.horizon[1], s.horizon[2]);
+    u.uGlow.value.setRGB(s.glow[0], s.glow[1], s.glow[2]).multiplyScalar(1 - Math.min(0.85, over));
+    const disc = day ? Math.min(1.6, s.lightI) * (1 - Math.min(0.92, w.cloud * 0.95)) * (1 - w.dust * 0.7) : 0.9;
+    u.uSunColor.value.setRGB(s.light[0], s.light[1], s.light[2]).multiplyScalar(disc);
+    u.uStars.value = s.night * (1 - Math.min(1, w.cloud * 1.1)) * (1 - w.dust);
+    u.uCloud.value = w.cloud;
+    const lit = 0.5 + this.directLight * 0.16;
+    u.uCloudLit.value.setRGB(s.horizon[0] * lit + s.light[0] * this.directLight * 0.1, s.horizon[1] * lit + s.light[1] * this.directLight * 0.1, s.horizon[2] * lit + s.light[2] * this.directLight * 0.1).multiplyScalar(1 - w.rain * 0.45);
+    u.uCloudDark.value.setRGB(s.zenith[0] * 0.5 + s.horizon[0] * 0.22, s.zenith[1] * 0.5 + s.horizon[1] * 0.2, s.zenith[2] * 0.5 + s.horizon[2] * 0.2).multiplyScalar(1 - w.rain * 0.4);
+    u.uBlood.value = blood;
+    u.uFlash.value = this.flash * 0.5;
+
+    nightUniform.value = night;
+    wetUniform.value = this.weather.wetness;
+    sunDirUniform.value.copy(this.lightDir);
+    this.windAngle += dt * 0.02 * (0.5 + w.wind);
+    const gust = 0.8 + 0.2 * Math.sin(timeUniform.value * 0.37) * Math.sin(timeUniform.value * 0.11 + 1.3);
+    windUniform.value.set(Math.cos(this.windAngle), w.wind * gust, Math.sin(this.windAngle));
+
+    if (this.envNight && this.envDay) {
+      const useNight = s.night > 0.5;
+      this.scene.environment = (useNight ? this.envNight : this.envDay).texture;
+      this.scene.environmentIntensity = (0.3 + 0.7 * Math.abs(s.night - 0.5) * 2) * (1 - w.cloud * 0.25) * (1 - enclosed * 0.4);
+    }
+    (this.scene.background as THREE.Color).copy(_c.setRGB(s.horizon[0], s.horizon[1], s.horizon[2]));
   }
 
   dispose(): void {
-    this.envTarget?.dispose();
+    this.envNight?.dispose();
+    this.envDay?.dispose();
+    this.precipitation.dispose();
+    for (const m of [this.sky, this.ocean]) {
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+    }
   }
 }

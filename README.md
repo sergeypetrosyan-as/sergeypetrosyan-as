@@ -112,9 +112,9 @@ Ten browser games, each built from scratch. Pick a card to play — every one ru
 
 </details>
 
-### MYSTICAL WESTERN VICE — 3D Nightfall
+### MYSTICAL WESTERN VICE
 
-*A 3D arcade shooter. Explore the city, take control of the streets, and survive the night.*
+*A 3D open-world game. Drive out of the last city before the Red Basin, take work in a frontier town, and be on the plaza when the blood moon rises.*
 
 **[Play MYSTICAL WESTERN VICE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-vice/)** · [Source code](./source/mystical-western-vice) · TypeScript · Three.js · Vite · Web Audio
 
@@ -122,22 +122,21 @@ Ten browser games, each built from scratch. Pick a card to play — every one ru
 <summary><b>How it plays · Controls</b></summary>
 <br/>
 
-- Third-person shooting with two weapons — Mystical Western Pistol and Pulse Rifle — headshots, reloads and combo multipliers
-- Two enemy archetypes: Street Enforcers rush you, Mystical Western Gunners keep their distance and fire telegraphed bolts
-- Drivable sports cars with underglow, handbrake drifts and a speedometer
-- A compact city: downtown towers, oceanfront hotels, a parking garage, backstreet alleys and a plaza
-- Six escalating waves, pickups, and a local best-score board
-- Original synthwave soundtrack and SFX, synthesized live with Web Audio
+- An open world: Vice City, the town of Dustwater with walk-in buildings, and a desert of buttes, roads and a freight line
+- A day/night cycle and weather — rain, thunderstorms, dust storms, blood moons
+- Seven story missions, side jobs, races, a shooting gallery, noon duels, bounties and a wave arena
+- Seven vehicle types with their own handling, damage and a garage; steal cars from traffic
+- Townsfolk who greet, chat, flee and surrender; shops, a wanted level, a safehouse and saves
+- Revolver, repeater, coach gun, fists and dynamite; original music and SFX synthesized live with Web Audio
 
 | Input | Action |
 |---|---|
 | `W` `A` `S` `D` | Move / drive |
-| `Shift` · `Space` | Sprint · Jump / handbrake |
-| Mouse · Left click | Aim · Fire |
-| Right click | Over-the-shoulder aim |
-| `R` · `1` `2` | Reload · Switch weapon |
-| `E` | Enter / exit a car |
-| `Esc` | Pause |
+| `Shift` · `Space` · `C` · `Alt` | Sprint · Jump / handbrake · Crouch · Dodge roll |
+| Mouse · Left click · Right click | Look · Fire or punch · Aim |
+| `R` · `1` `2` `3` · `H` · `G` · `F` | Reload / radio · Weapons · Holster / horn · Dynamite · Tonic |
+| `E` | Interact, enter / exit a car |
+| `M` · `J` · `Esc` | Map · Journal · Pause |
 
 </details>
 

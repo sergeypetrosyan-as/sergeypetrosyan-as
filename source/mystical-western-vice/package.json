@@ -1,8 +1,8 @@
 {
   "name": "mystical-western-vice-city",
   "private": true,
-  "version": "1.0.0",
-  "description": "MYSTICAL WESTERN VICE — 3D NIGHTFALL: a mystical-western-soaked third-person arcade shooter built with Three.js.",
+  "version": "2.0.0",
+  "description": "MYSTICAL WESTERN VICE — a third-person open-world game built with Three.js: a city, a desert, a story and everything in between.",
   "type": "module",
   "scripts": {
     "dev": "vite",

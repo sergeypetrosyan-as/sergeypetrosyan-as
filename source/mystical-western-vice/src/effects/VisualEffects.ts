@@ -50,6 +50,11 @@ export class VisualEffects {
   private readonly rings: Ring[] = [];
   readonly muzzleLight = new THREE.PointLight(0xe30116, 0, 7, 2);
   private muzzleLife = 0;
+  /** Second always-present light for blasts and other big flashes. */
+  readonly blastLight = new THREE.PointLight(0xffb070, 0, 30, 1.6);
+  private blastLife = 0;
+  private blastMax = 1;
+  private blastPeak = 0;
   private readonly glow = createGlowTexture();
   private readonly box = new THREE.BoxGeometry(1, 1, 1);
 
@@ -84,7 +89,7 @@ export class VisualEffects {
       this.group.add(mesh);
       this.rings.push({ mesh, life: 0, maxLife: 1, size: 1 });
     }
-    this.group.add(this.muzzleLight);
+    this.group.add(this.muzzleLight, this.blastLight);
   }
 
   /**
@@ -119,6 +124,15 @@ export class VisualEffects {
     this.muzzleLight.color.copy(color);
     this.muzzleLight.intensity = 3.5;
     this.muzzleLife = 0.06;
+  }
+
+  /** A bright light pulse that decays over `life` seconds (explosions, flares). */
+  flash(x: number, y: number, z: number, color: THREE.Color, intensity: number, distance: number, life: number): void {
+    this.blastLight.position.set(x, y, z);
+    this.blastLight.color.copy(color);
+    this.blastLight.distance = distance;
+    this.blastPeak = intensity;
+    this.blastLife = this.blastMax = life;
   }
 
   spawnBeam(x: number, z: number, color: THREE.Color): void {
@@ -171,6 +185,11 @@ export class VisualEffects {
       this.muzzleLife -= dt;
       if (this.muzzleLife <= 0) this.muzzleLight.intensity = 0;
     }
+    if (this.blastLife > 0) {
+      this.blastLife -= dt;
+      const k = Math.max(0, this.blastLife / this.blastMax);
+      this.blastLight.intensity = this.blastPeak * k * k;
+    }
     for (const b of this.beams) {
       if (b.life <= 0) continue;
       b.life -= dt;
@@ -195,6 +214,8 @@ export class VisualEffects {
     for (const b of this.beams) { b.life = 0; b.mesh.visible = false; }
     for (const r of this.rings) { r.life = 0; r.mesh.visible = false; }
     this.muzzleLight.intensity = 0;
+    this.blastLight.intensity = 0;
+    this.blastLife = 0;
   }
 }
 

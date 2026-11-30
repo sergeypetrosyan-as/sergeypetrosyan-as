@@ -36,13 +36,18 @@ export class ProjectileSystem {
   readonly group = new THREE.Group();
   private readonly bolts: Bolt[] = [];
 
-  constructor(private readonly world: CollisionWorld, color: number) {
+  private readonly coreMats: THREE.MeshBasicMaterial[];
+  private readonly haloColors: THREE.Color[];
+
+  /** @param colors one tint per shooter faction; `fire` picks by index */
+  constructor(private readonly world: CollisionWorld, colors: readonly number[]) {
     const geo = new THREE.CapsuleGeometry(0.07, 0.9, 2, 6).rotateX(Math.PI / 2);
-    const coreMat = additive(new THREE.Color(color).multiplyScalar(2.4), null, 1);
+    this.coreMats = colors.map((c) => additive(new THREE.Color(c).multiplyScalar(2.4), null, 1));
+    this.haloColors = colors.map((c) => new THREE.Color(c).multiplyScalar(1.6));
     const glow = createGlowTexture(64);
-    for (let i = 0; i < 40; i++) {
-      const core = new THREE.Mesh(geo, coreMat);
-      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: new THREE.Color(color).multiplyScalar(1.6), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true }));
+    for (let i = 0; i < 48; i++) {
+      const core = new THREE.Mesh(geo, this.coreMats[0]);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: this.haloColors[0].clone(), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true }));
       halo.scale.setScalar(0.9);
       core.visible = halo.visible = false;
       this.group.add(core, halo);
@@ -50,9 +55,11 @@ export class ProjectileSystem {
     }
   }
 
-  fire(from: THREE.Vector3, to: THREE.Vector3, speed: number, damage: number): void {
+  fire(from: THREE.Vector3, to: THREE.Vector3, speed: number, damage: number, tint = 0): void {
     const b = this.bolts.find((x) => !x.active);
     if (!b) return;
+    b.core.material = this.coreMats[tint] ?? this.coreMats[0];
+    b.halo.material.color.copy(this.haloColors[tint] ?? this.haloColors[0]);
     b.pos.copy(from);
     b.vel.subVectors(to, from).normalize().multiplyScalar(speed);
     b.life = 3;

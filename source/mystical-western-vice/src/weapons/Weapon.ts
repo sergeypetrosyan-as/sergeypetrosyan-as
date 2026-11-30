@@ -1,6 +1,7 @@
 import { PALETTE } from '../game/GameConfig';
+import type { WeaponId } from '../game/Types';
 
-export type WeaponId = 'pistol' | 'rifle';
+export type { WeaponId };
 
 export interface WeaponDef {
   id: WeaponId;
@@ -26,17 +27,23 @@ export interface WeaponDef {
   tracerSpeed: number;
   recoil: number;
   shake: number;
+  /** Projectiles per shot (buckshot). */
+  pellets: number;
+  /** Rounds granted when the weapon is first bought. */
+  starterReserve: number;
+  hudKey: string;
+  shortName: string;
 }
 
 export const WEAPONS: Record<WeaponId, WeaponDef> = {
   pistol: {
     id: 'pistol',
-    name: 'MYSTICAL WESTERN PISTOL',
+    name: 'CARVED MOON REVOLVER',
     damage: 34,
     headMultiplier: 2.4,
     interval: 0.2,
     automatic: false,
-    magSize: 12,
+    magSize: 8,
     reserveMax: Infinity,
     reloadTime: 1.05,
     spread: 0.012,
@@ -47,12 +54,16 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
     color: PALETTE.player,
     tracerWidth: 0.05,
     tracerSpeed: 0,
-    recoil: 0.025,
-    shake: 0.12,
+    recoil: 0.03,
+    shake: 0.13,
+    pellets: 1,
+    starterReserve: Infinity,
+    hudKey: '1',
+    shortName: 'REVOLVER',
   },
   rifle: {
     id: 'rifle',
-    name: 'PULSE RIFLE',
+    name: 'BASIN REPEATER',
     damage: 17,
     headMultiplier: 1.9,
     interval: 0.085,
@@ -70,8 +81,39 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
     tracerSpeed: 240,
     recoil: 0.012,
     shake: 0.07,
+    pellets: 1,
+    starterReserve: 64,
+    hudKey: '2',
+    shortName: 'REPEATER',
+  },
+  shotgun: {
+    id: 'shotgun',
+    name: 'COACH GUN',
+    damage: 13,
+    headMultiplier: 1.5,
+    interval: 0.42,
+    automatic: false,
+    magSize: 2,
+    reserveMax: 48,
+    reloadTime: 1.35,
+    spread: 0.085,
+    aimSpread: 0.06,
+    bloomPerShot: 0,
+    bloomMax: 0,
+    range: 38,
+    color: PALETTE.blush,
+    tracerWidth: 0.035,
+    tracerSpeed: 0,
+    recoil: 0.07,
+    shake: 0.3,
+    pellets: 9,
+    starterReserve: 16,
+    hudKey: '3',
+    shortName: 'COACH GUN',
   },
 };
+
+export const WEAPON_ORDER: readonly WeaponId[] = ['pistol', 'rifle', 'shotgun'];
 
 /** Runtime ammo / cooldown / reload state for one weapon. */
 export class WeaponState {
@@ -83,7 +125,7 @@ export class WeaponState {
 
   constructor(readonly def: WeaponDef) {
     this.mag = def.magSize;
-    this.reserve = def.reserveMax === Infinity ? Infinity : 64;
+    this.reserve = def.starterReserve;
   }
 
   get reloading(): boolean {
@@ -143,7 +185,7 @@ export class WeaponState {
 
   reset(): void {
     this.mag = this.def.magSize;
-    this.reserve = this.def.reserveMax === Infinity ? Infinity : 64;
+    this.reserve = this.def.starterReserve;
     this.cooldown = 0;
     this.reloadLeft = 0;
     this.bloom = 0;

@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#150607" />
-  <meta name="description" content="MYSTICAL WESTERN VICE — 3D NIGHTFALL. A third-person arcade shooter in a night frontier town under a carved moon: explore the streets, take the wheel, survive the night." />
-  <title>MYSTICAL WESTERN VICE — 3D Nightfall</title>
+  <meta name="description" content="MYSTICAL WESTERN VICE — an open-world frontier under a carved moon. Roam Vice City and the Red Basin on foot or behind the wheel, take jobs, and survive the night." />
+  <title>MYSTICAL WESTERN VICE</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <script>
     // The source folder is also served by GitHub Pages; send visitors to the built game.
@@ -15,6 +15,31 @@
   </script>
 </head>
 <body>
+  <!-- Icon sprite: one engraved line language for the whole interface. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 17l-5.9 3.5 1.6-6.6-5.2-4.5 6.8-.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="w-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="w-night" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="w-overcast" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.9 11.6 3.5 3.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.15A5.2 5.2 0 0 0 7.4 8.3 3.1 3.1 0 0 0 7 14.5zM8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/></symbol>
+    <symbol id="w-storm" viewBox="0 0 24 24"><path d="M7 13.5h10a3.6 3.6 0 0 0 .5-7.15A5.2 5.2 0 0 0 7.4 7.3 3.1 3.1 0 0 0 7 13.5zM13 14.5l-3 4h3.4l-2 3.5"/></symbol>
+    <symbol id="w-dust" viewBox="0 0 24 24"><path d="M3 8c3-2.5 5 2.5 8 0s5-2.5 8 0M5 13c3-2.5 5 2.5 8 0s4-2 6-.5M3 18c3-2.5 5 2.5 8 0s5-2.5 8 0"/></symbol>
+    <symbol id="w-bloodmoon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="10.2" stroke-dasharray="1.5 3"/></symbol>
+    <symbol id="m-objective" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"/></symbol>
+    <symbol id="m-talk" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5h-8.5L7 20v-4H4z"/></symbol>
+    <symbol id="m-shop" viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="m-enter" viewBox="0 0 24 24"><path d="M7 21V4h10v17M4 21h16M14 12.5v.1"/></symbol>
+    <symbol id="m-pickup" viewBox="0 0 24 24"><path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/></symbol>
+    <symbol id="m-enemy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></symbol>
+    <symbol id="m-vehicle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5.1 16l5.2-3M18.9 16l-5.2-3"/></symbol>
+    <symbol id="m-activity" viewBox="0 0 24 24"><path d="M6 21V3.5M6 4.5h12l-3 4 3 4H6"/></symbol>
+    <symbol id="i-dynamite" viewBox="0 0 24 24"><path d="M5 19L15 9l3 3L8 22zM16.5 7.5c1-2 2.5-1 3.5-3M20.5 2.5v.1"/></symbol>
+    <symbol id="i-tonic" viewBox="0 0 24 24"><path d="M10 2.5h4M10.5 2.5v5L7.5 11v10.5h9V11l-3-3.5v-5M7.5 15h9"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M9 18.5V5l10-2v13.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.500 2c0 6-8.5 11.500-8.500 11.500z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
   <div id="app">
     <canvas id="scene" aria-label="MYSTICAL WESTERN VICE game view"></canvas>
     <div class="fx-grain" aria-hidden="true"></div>
@@ -23,230 +48,328 @@
     <div class="fx-boost" id="boostVignette" aria-hidden="true"></div>
 
     <!-- ===================== HUD ===================== -->
-    <div id="hud" class="hud hidden" aria-live="polite">
-      <section class="hud-mission panel">
-        <div class="hud-kicker"><span class="dot"></span><span id="hudMission">MISSION 01 — NIGHTFALL</span></div>
-        <div class="hud-objective" id="hudObjective">Eliminate the hostiles</div>
-        <div class="hud-wave">
-          <span class="label">WAVE</span><strong id="hudWave">1</strong><span class="muted">/ 6</span>
-          <div class="wave-pips" id="wavePips"></div>
-        </div>
-        <div class="hud-enemies"><span class="label">HOSTILES</span><strong id="hudEnemies">0</strong></div>
-      </section>
-
-      <section class="hud-score">
-        <div class="score-label">SCORE</div>
-        <div class="score-value" id="hudScore">0</div>
-        <div class="score-best"><span>BEST</span> <span id="hudBest">0</span></div>
-        <div class="combo" id="hudCombo">
-          <span class="combo-x" id="hudComboValue">x2</span><span class="combo-label">COMBO</span>
-          <div class="combo-bar"><i id="hudComboBar"></i></div>
-        </div>
-      </section>
-
-      <div class="killfeed" id="killfeed"></div>
-
-      <section class="hud-vitals">
-        <canvas id="radar" width="148" height="148" aria-hidden="true"></canvas>
-        <div class="vitals panel">
-          <div class="bar-row">
-            <span class="bar-label">HP</span>
-            <div class="bar health"><i id="hudHealth"></i><b id="hudHealthGhost"></b></div>
-            <span class="bar-num" id="hudHealthNum">100</span>
+    <div id="hud" class="hud hidden" data-ctx="foot">
+      <!-- top-left: objective + arena -->
+      <div class="hud-tl">
+        <section class="objective hg off" id="hudObjective" aria-live="polite">
+          <div class="obj-mission" id="objMission"></div>
+          <div class="obj-text" id="objText"></div>
+          <div class="obj-meta">
+            <span class="obj-progress" id="objProgress"></span>
+            <span class="obj-timer" id="objTimer"></span>
+            <span class="obj-distance" id="objDistance"></span>
           </div>
-          <div class="bar-row">
-            <span class="bar-label">ARM</span>
-            <div class="bar armor"><i id="hudArmor"></i></div>
-            <span class="bar-num" id="hudArmorNum">0</span>
+        </section>
+        <section class="arena hg off" id="hudArena">
+          <div class="arena-row">
+            <span class="cap">WAVE</span><strong id="arenaWave">1</strong>
+            <div class="wave-pips" id="arenaPips"></div>
+            <span class="cap">HOSTILES</span><strong class="hot" id="arenaHostiles">0</strong>
           </div>
-          <div class="boost-tag hidden" id="hudBoost">DMG BOOST <span id="hudBoostTime">10</span>s</div>
+          <div class="arena-row">
+            <span class="cap">SCORE</span><strong id="arenaScore">0</strong>
+            <span class="cap dim">BEST <span id="arenaBest">0</span></span>
+            <span class="combo" id="arenaCombo"><b id="arenaComboValue">x2</b><i><u id="arenaComboBar"></u></i></span>
+          </div>
+        </section>
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+      </div>
+
+      <!-- top-right: cash + heat + feed -->
+      <div class="hud-tr hg">
+        <div class="cash"><span id="hudCash">$0</span><em class="cash-delta" id="hudCashDelta"></em></div>
+        <div class="heat off" id="hudHeat" aria-label="Wanted level">
+          <svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg>
+        </div>
+        <div class="boost-tag hidden" id="hudBoost">DAMAGE BOOST <span id="hudBoostTime">10</span>s</div>
+        <div class="killfeed" id="killfeed"></div>
+      </div>
+
+      <!-- bottom-left: minimap + vitals -->
+      <section class="hud-bl hg">
+        <div class="minimap">
+          <canvas id="radar" width="352" height="352" aria-hidden="true"></canvas>
+          <svg class="vital-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <path class="ring-track" d="M97 196.900A97 97 0 0 1 97 3.100" pathLength="100" />
+            <path class="ring-track" d="M103 196.900A97 97 0 0 0 103 3.100" pathLength="100" />
+            <path class="ring-health" id="vitHealth" d="M97 196.900A97 97 0 0 1 97 3.100" pathLength="100" />
+            <path class="ring-armor" id="vitArmor" d="M103 196.900A97 97 0 0 0 103 3.100" pathLength="100" />
+          </svg>
+        </div>
+        <div class="whereabouts">
+          <div class="stamina off" id="hudStamina"><i id="hudStaminaFill"></i></div>
+          <div class="zone" id="hudZone"></div>
+          <div class="clock">
+            <svg class="ico" id="hudWeather"><use href="#w-clear"/></svg>
+            <span id="hudClock">12:00 AM</span><span class="sep">·</span><span id="hudDay">DAY 1</span>
+          </div>
+          <div class="vital-nums"><svg class="ico"><use href="#i-heart"/></svg><b id="hudHealthNum">100</b><span class="arm" id="hudArmorNum"></span></div>
         </div>
       </section>
 
-      <section class="hud-weapon panel" id="hudWeaponPanel">
-        <div class="weapon-name" id="hudWeaponName">MYSTICAL WESTERN PISTOL</div>
-        <div class="ammo"><strong id="hudMag">12</strong><span>/</span><span id="hudReserve">∞</span></div>
-        <div class="reload-bar" id="hudReloadWrap"><i id="hudReload"></i><span>RELOADING</span></div>
-        <div class="slots">
-          <div class="slot active" id="slotPistol"><kbd>1</kbd> PISTOL</div>
-          <div class="slot" id="slotRifle"><kbd>2</kbd> PULSE RIFLE</div>
+      <!-- bottom-right: vehicle + weapon -->
+      <div class="hud-br hg">
+        <section class="vehicle off" id="hudVehicle">
+          <svg viewBox="0 0 200 112" aria-hidden="true">
+            <path d="M20 104 A80 80 0 0 1 180 104" class="speed-track" />
+            <path d="M20 104 A80 80 0 0 1 180 104" class="speed-fill" id="speedArc" pathLength="100" />
+          </svg>
+          <div class="speed-readout"><strong id="speedValue">0</strong><span>KM/H</span></div>
+          <div class="veh-name" id="speedCar"></div>
+          <div class="veh-health"><i id="vehHealth"></i></div>
+          <div class="veh-radio"><svg class="ico"><use href="#i-radio"/></svg><span id="vehRadio"></span></div>
+        </section>
+        <section class="weapon away" id="hudWeaponPanel">
+          <div class="weapon-name" id="hudWeaponName"></div>
+          <div class="ammo"><strong id="hudMag">0</strong><span class="slash">/</span><span id="hudReserve">∞</span></div>
+          <div class="reload-bar" id="hudReloadWrap"><i id="hudReload"></i><span>RELOADING</span></div>
+        </section>
+        <div class="loadout">
+          <div class="slots" id="hudSlots"></div>
+          <div class="consumables">
+            <span class="cons" id="hudDynamiteWrap"><svg class="ico"><use href="#i-dynamite"/></svg><kbd>G</kbd><b id="hudDynamite">0</b></span>
+            <span class="cons" id="hudTonicsWrap"><svg class="ico"><use href="#i-tonic"/></svg><kbd>F</kbd><b id="hudTonics">0</b></span>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section class="speedo hidden" id="speedo">
-        <svg viewBox="0 0 200 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="speedGrad" x1="0" x2="1">
-              <stop offset="0" stop-color="#D3B9B7" />
-              <stop offset="1" stop-color="#E30016" />
-            </linearGradient>
-          </defs>
-          <path d="M20 110 A80 80 0 0 1 180 110" class="speed-track" />
-          <path d="M20 110 A80 80 0 0 1 180 110" class="speed-fill" id="speedArc" />
-        </svg>
-        <div class="speed-readout"><strong id="speedValue">0</strong><span>KM/H</span></div>
-        <div class="speed-car" id="speedCar">SOLARA GT</div>
-      </section>
-
-      <div class="crosshair" id="crosshair" aria-hidden="true">
-        <i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="c"></i>
+      <!-- centre -->
+      <div class="crosshair hg hidden-x" id="crosshair" aria-hidden="true">
+        <i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="c"></i><i class="o"></i>
         <div class="hitmarker" id="hitmarker"><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="dmg-dir" id="dmgDir" aria-hidden="true"></div>
-      <div class="prompt hidden" id="prompt"></div>
-      <div class="banner" id="banner"><div class="banner-kicker" id="bannerKicker"></div><div class="banner-title" id="bannerTitle"></div><div class="banner-sub" id="bannerSub"></div></div>
-      <div class="damage-numbers" id="damageNumbers"></div>
-      <div class="fps" id="fps"></div>
+      <div class="dmg-dir hg" id="dmgDir" aria-hidden="true"></div>
+      <div class="prompt hg off" id="prompt"><span class="prompt-key" id="promptRing"><kbd id="promptKey">E</kbd></span><span id="promptLabel"></span></div>
+      <div class="duel off" id="duel"><div class="duel-state" id="duelState"></div><div class="duel-detail" id="duelDetail"></div></div>
+
+      <div class="banner" id="banner" data-tone="mission"><div class="banner-kicker" id="bannerKicker"></div><div class="banner-title" id="bannerTitle"></div><div class="banner-sub" id="bannerSub"></div></div>
+      <div class="subtitle off" id="subtitle" aria-live="polite"><b id="subSpeaker"></b><span id="subText"></span></div>
+
+      <div class="markers hg" id="markers" aria-hidden="true"></div>
+      <div class="barks hg" id="barks" aria-hidden="true"></div>
+      <div class="damage-numbers hg" id="damageNumbers" aria-hidden="true"></div>
+      <div class="fps hidden" id="fps"></div>
     </div>
+
+    <div class="letterbox" id="letterbox" aria-hidden="true"><i></i><i></i></div>
+    <div class="fade" id="fade" aria-hidden="true"></div>
 
     <!-- ===================== TITLE ===================== -->
     <div id="title" class="screen title-screen">
       <div class="title-grid" aria-hidden="true"></div>
       <div class="title-inner">
-        <p class="eyebrow">SERGEY PETROSYAN <span>/</span> MINI GAME 002 <span>/</span> 3D</p>
+        <p class="eyebrow">SERGEY PETROSYAN <span>/</span> AN OPEN FRONTIER <span>/</span> 3D</p>
         <h1 class="logo" aria-label="Mystical Western Vice">
           <span class="logo-mystical-western">MYSTICAL WESTERN</span>
           <span class="logo-vice">VICE</span>
         </h1>
-        <p class="tagline">THE CITY NEVER SLEEPS</p>
-        <p class="sub">3D NIGHTFALL · A FRONTIER-TOWN ARCADE SHOOTER</p>
-        <div class="menu" role="menu">
-          <button class="btn primary" id="btnStart" type="button">START MISSION <span aria-hidden="true">↗</span></button>
-          <button class="btn" id="btnHow" type="button">HOW TO PLAY</button>
+        <p class="tagline">THE BASIN REMEMBERS</p>
+        <p class="sub">VICE CITY · THE RED BASIN · ONE LONG NIGHT</p>
+        <div class="menu">
+          <button class="btn primary" id="btnContinue" type="button" hidden>CONTINUE <small id="continueSummary"></small></button>
+          <button class="btn primary" id="btnNewGame" type="button">NEW GAME</button>
           <button class="btn" id="btnSettings" type="button">SETTINGS</button>
+          <button class="btn" id="btnHow" type="button">CONTROLS</button>
         </div>
         <div class="title-meta">
-          <div class="best-card"><span>BEST SCORE</span><strong id="titleBest">0</strong><em id="titleWave">HIGHEST WAVE —</em></div>
-          <button class="btn ghost sound" id="btnSound" type="button" aria-pressed="true">♫ <span>SOUND ON</span></button>
+          <button class="btn ghost sound" id="btnSound" type="button" aria-pressed="true"><svg class="ico"><use href="#i-radio"/></svg><span>SOUND ON</span></button>
         </div>
         <p class="device-note" id="deviceNote">Desktop game · keyboard &amp; mouse required</p>
       </div>
       <aside class="records panel" id="recordsPanel">
-        <h3>LOCAL RECORDS</h3>
+        <h3>NIGHTFALL ARENA</h3>
+        <div class="records-best"><span>BEST SCORE</span><strong id="titleBest">0</strong><em id="titleWave">NO RUNS YET</em></div>
         <ol id="recordsList"></ol>
         <p class="records-note">Stored in this browser only.</p>
       </aside>
     </div>
 
-    <!-- ===================== HOW TO PLAY ===================== -->
-    <div id="how" class="screen modal hidden" role="dialog" aria-modal="true" aria-labelledby="howTitle">
-      <div class="modal-card panel">
-        <h2 id="howTitle">HOW TO PLAY</h2>
-        <p class="lead">Survive six waves of Nightfall. Chain kills for combo multipliers, grab drops, and steal a ride when the streets get hot.</p>
-        <div class="controls-grid">
-          <div>
-            <h4>ON FOOT</h4>
-            <dl>
-              <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
-              <dt><kbd>Shift</kbd></dt><dd>Sprint</dd>
-              <dt><kbd>Space</kbd></dt><dd>Jump</dd>
-              <dt>Mouse</dt><dd>Look / aim</dd>
-              <dt>Left click</dt><dd>Fire</dd>
-              <dt>Right click</dt><dd>Aim down shoulder</dd>
-              <dt><kbd>R</kbd></dt><dd>Reload</dd>
-              <dt><kbd>1</kbd> <kbd>2</kbd> / <kbd>Q</kbd></dt><dd>Switch weapon</dd>
-              <dt>Wheel</dt><dd>Camera distance</dd>
-            </dl>
+    <!-- ===================== PAUSE / SETTINGS PANEL ===================== -->
+    <div id="pause" class="screen modal hidden">
+      <div class="pause-card panel" role="group" aria-labelledby="pauseTitle">
+        <header class="pause-head">
+          <h2 id="pauseTitle">PAUSED</h2>
+          <div class="tabs" role="tablist" aria-label="Pause menu sections" id="pauseTabs">
+            <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="true">MAP</button>
+            <button type="button" role="tab" id="tab-journal" data-tab="journal" aria-selected="false" tabindex="-1">JOURNAL</button>
+            <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-selected="false" tabindex="-1">STATS</button>
+            <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1">SETTINGS</button>
+            <button type="button" role="tab" id="tab-controls" data-tab="controls" aria-selected="false" tabindex="-1">CONTROLS</button>
           </div>
-          <div>
-            <h4>DRIVING</h4>
-            <dl>
-              <dt><kbd>E</kbd></dt><dd>Enter / exit car</dd>
-              <dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Throttle / brake &amp; reverse</dd>
-              <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Steer</dd>
-              <dt><kbd>Space</kbd></dt><dd>Handbrake (drift)</dd>
-              <dt>Mouse</dt><dd>Look around</dd>
-            </dl>
-            <h4>GENERAL</h4>
-            <dl>
-              <dt><kbd>Esc</kbd></dt><dd>Pause / release mouse</dd>
-            </dl>
-          </div>
-        </div>
-        <ul class="tips">
-          <li><b class="c-enforcer">Street Enforcers</b> rush you — keep moving and use cover.</li>
-          <li><b class="c-gunner">Mystical Western Gunners</b> keep their distance; their visor flares white before they fire.</li>
-          <li>Headshots hit hard. Cars flatten anything in their path.</li>
-        </ul>
-        <button class="btn primary" data-close type="button">GOT IT</button>
-      </div>
-    </div>
+        </header>
 
-    <!-- ===================== SETTINGS ===================== -->
-    <div id="settings" class="screen modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <div class="modal-card panel">
-        <h2 id="settingsTitle">SETTINGS</h2>
-        <div class="settings-grid">
-          <label class="field"><span>Mouse sensitivity <output id="outSens">1.0</output></span><input type="range" id="setSens" min="0.2" max="3" step="0.1" /></label>
-          <label class="field"><span>Music volume <output id="outMusic">55</output></span><input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
-          <label class="field"><span>Effects volume <output id="outSfx">80</output></span><input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
-          <div class="field">
-            <span>Graphics quality</span>
-            <div class="segmented" role="radiogroup" aria-label="Graphics quality">
-              <button type="button" data-quality="low">LOW</button>
-              <button type="button" data-quality="medium">MEDIUM</button>
-              <button type="button" data-quality="high">HIGH</button>
+        <div class="pause-body">
+          <div role="tabpanel" id="panel-map" aria-labelledby="tab-map">
+            <div class="tab-inner map-tab">
+              <div class="map-wrap">
+                <canvas id="mapCanvas" tabindex="0" aria-label="World map. Click to set a waypoint, right-click to clear it."></canvas>
+              </div>
+              <aside class="map-side">
+                <div class="map-place"><h4 id="mapPlaceName">THE RED BASIN</h4><p id="mapPlaceBlurb">Hover a place to read about it. Click anywhere to set a waypoint.</p></div>
+                <ul class="legend" id="mapLegend"></ul>
+                <button class="btn ghost small" id="btnClearWaypoint" type="button" disabled>CLEAR WAYPOINT</button>
+              </aside>
             </div>
           </div>
-          <label class="toggle"><input type="checkbox" id="setMute" /><span>Mute all audio</span></label>
-          <label class="toggle"><input type="checkbox" id="setInvert" /><span>Invert mouse Y</span></label>
-          <label class="toggle"><input type="checkbox" id="setShake" /><span>Reduced screen shake</span></label>
-          <label class="toggle"><input type="checkbox" id="setContrast" /><span>High-contrast HUD</span></label>
+          <div role="tabpanel" id="panel-journal" aria-labelledby="tab-journal" hidden>
+            <div class="tab-inner journal" id="journalList"></div>
+          </div>
+          <div role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" hidden>
+            <div class="tab-inner"><dl class="stats-list" id="statsList"></dl></div>
+          </div>
+          <div role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+            <div class="tab-inner">
+              <div class="settings-grid">
+                <div class="set-col">
+                  <h4>CONTROLS</h4>
+                  <label class="field"><span>Mouse sensitivity <output id="outSens">1.0</output></span><input type="range" id="setSens" min="0.2" max="3" step="0.1" /></label>
+                  <label class="field"><span>Field of view <output id="outFov">70°</output></span><input type="range" id="setFov" min="55" max="90" step="1" /></label>
+                  <label class="toggle"><input type="checkbox" switch id="setInvert" /><span>Invert mouse Y</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setShake" /><span>Reduced camera shake</span></label>
+                  <h4>INTERFACE</h4>
+                  <label class="toggle"><input type="checkbox" switch id="setSubtitles" /><span>Subtitles</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setContrast" /><span>High-contrast HUD</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setFps" /><span>Show frame rate</span></label>
+                </div>
+                <div class="set-col">
+                  <h4>AUDIO</h4>
+                  <label class="field"><span>Music <output id="outMusic">50</output></span><input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
+                  <label class="field"><span>Effects <output id="outSfx">80</output></span><input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
+                  <label class="field"><span>Ambience <output id="outAmb">70</output></span><input type="range" id="setAmb" min="0" max="1" step="0.05" /></label>
+                  <label class="toggle"><input type="checkbox" switch id="setMute" /><span>Mute all audio</span></label>
+                  <h4>GRAPHICS</h4>
+                  <div class="field">
+                    <span id="qualityLabel">Quality</span>
+                    <div class="segmented" role="radiogroup" aria-labelledby="qualityLabel" id="qualityGroup">
+                      <button type="button" role="radio" data-quality="low" aria-checked="false">LOW</button>
+                      <button type="button" role="radio" data-quality="medium" aria-checked="true">MEDIUM</button>
+                      <button type="button" role="radio" data-quality="high" aria-checked="false">HIGH</button>
+                      <button type="button" role="radio" data-quality="ultra" aria-checked="false">ULTRA</button>
+                    </div>
+                    <small class="hint" id="qualityHint"></small>
+                  </div>
+                  <button class="btn ghost danger small" id="btnResetRecords" type="button">RESET ARENA RECORDS</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-controls" aria-labelledby="tab-controls" hidden>
+            <div class="tab-inner">
+              <div class="controls-grid">
+                <div>
+                  <h4>ON FOOT</h4>
+                  <dl>
+                    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
+                    <dt><kbd>Shift</kbd></dt><dd>Sprint</dd>
+                    <dt><kbd>Space</kbd></dt><dd>Jump</dd>
+                    <dt><kbd>C</kbd></dt><dd>Crouch</dd>
+                    <dt><kbd>Left Alt</kbd></dt><dd>Dodge roll</dd>
+                    <dt>Mouse</dt><dd>Look</dd>
+                    <dt>Left click</dt><dd>Fire · punch when unarmed</dd>
+                    <dt>Right click</dt><dd>Aim</dd>
+                    <dt><kbd>R</kbd></dt><dd>Reload</dd>
+                    <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Weapons</dd>
+                    <dt><kbd>Q</kbd></dt><dd>Next weapon</dd>
+                    <dt><kbd>H</kbd></dt><dd>Holster</dd>
+                    <dt><kbd>G</kbd></dt><dd>Throw dynamite</dd>
+                    <dt><kbd>F</kbd></dt><dd>Drink tonic</dd>
+                    <dt><kbd>E</kbd></dt><dd>Interact · enter vehicle</dd>
+                    <dt>Wheel</dt><dd>Camera distance</dd>
+                    <dt><kbd>V</kbd></dt><dd>Swap camera shoulder</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>DRIVING</h4>
+                  <dl>
+                    <dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Throttle · brake and reverse</dd>
+                    <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd>
+                    <dt><kbd>Space</kbd></dt><dd>Handbrake</dd>
+                    <dt>Left click</dt><dd>Drive-by fire</dd>
+                    <dt><kbd>R</kbd></dt><dd>Radio station</dd>
+                    <dt><kbd>H</kbd></dt><dd>Horn</dd>
+                    <dt><kbd>C</kbd></dt><dd>Look back</dd>
+                    <dt><kbd>E</kbd></dt><dd>Exit vehicle</dd>
+                  </dl>
+                  <h4>GENERAL</h4>
+                  <dl>
+                    <dt><kbd>M</kbd></dt><dd>Map</dd>
+                    <dt><kbd>J</kbd></dt><dd>Journal</dd>
+                    <dt><kbd>Esc</kbd></dt><dd>Pause · release the mouse</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="settings-footer">
-          <button class="btn ghost danger" id="btnResetRecords" type="button">RESET LOCAL RECORDS</button>
-          <button class="btn primary" data-close type="button">DONE</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- ===================== PAUSE ===================== -->
-    <div id="pause" class="screen modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
-      <div class="modal-card panel pause-card">
-        <p class="eyebrow">MISSION 01 — NIGHTFALL</p>
-        <h2 id="pauseTitle">PAUSED</h2>
-        <div class="menu">
+        <footer class="pause-foot">
           <button class="btn primary" id="btnResume" type="button">RESUME</button>
-          <button class="btn" id="btnRestart" type="button">RESTART MISSION</button>
-          <button class="btn" id="btnPauseSettings" type="button">SETTINGS</button>
-          <button class="btn" id="btnPauseHow" type="button">CONTROLS</button>
-          <button class="btn ghost" id="btnQuit" type="button">RETURN TO TITLE</button>
-        </div>
+          <button class="btn" id="btnSave" type="button">SAVE GAME</button>
+          <span class="save-note" id="saveNote"></span>
+          <button class="btn ghost" id="btnQuit" type="button">QUIT TO TITLE</button>
+          <button class="btn primary" id="btnPanelBack" type="button" hidden>BACK</button>
+        </footer>
       </div>
     </div>
 
-    <!-- ===================== END ===================== -->
-    <div id="end" class="screen modal hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
-      <div class="modal-card panel end-card">
-        <p class="eyebrow" id="endKicker">MISSION 01 — NIGHTFALL</p>
+    <!-- ===================== SHOP ===================== -->
+    <div id="shop" class="screen shop-screen hidden">
+      <div class="shop-card panel" role="group" aria-labelledby="shopTitle">
+        <header class="shop-head">
+          <div>
+            <h2 id="shopTitle"></h2>
+            <p class="shop-keeper"><b id="shopKeeper"></b><span id="shopBlurb"></span></p>
+          </div>
+          <div class="shop-cash"><span>CASH</span><strong id="shopCash">$0</strong></div>
+        </header>
+        <div class="shop-list" id="shopList"></div>
+        <footer class="shop-foot">
+          <span class="hint"><kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>Enter</kbd> buy · <kbd>Esc</kbd> leave</span>
+          <button class="btn" id="btnShopClose" type="button">LEAVE</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===================== DIALOGUE ===================== -->
+    <div id="dialogue" class="screen dialogue-screen hidden">
+      <div class="dialogue-card panel" role="group" aria-labelledby="dlgSpeaker">
+        <div class="dlg-who"><b id="dlgSpeaker"></b><span id="dlgRole"></span></div>
+        <p class="dlg-text" id="dlgText" aria-live="polite"></p>
+        <div class="dlg-choices" id="dlgChoices"></div>
+      </div>
+    </div>
+
+    <!-- ===================== ARENA RESULTS ===================== -->
+    <div id="end" class="screen modal hidden">
+      <div class="modal-card panel end-card" role="group" aria-labelledby="endTitle">
+        <p class="eyebrow" id="endKicker">NIGHTFALL ARENA</p>
         <h2 id="endTitle">FLATLINED</h2>
-        <div class="new-record hidden" id="endRecord">★ NEW PERSONAL BEST ★</div>
+        <div class="new-record hidden" id="endRecord">NEW PERSONAL BEST</div>
         <div class="final-score"><span>FINAL SCORE</span><strong id="endScore">0</strong></div>
         <div class="stats">
-          <div><span>ENEMIES DEFEATED</span><strong id="endKills">0</strong></div>
-          <div><span>WAVES SURVIVED</span><strong id="endWaves">0</strong></div>
+          <div><span>DEFEATED</span><strong id="endKills">0</strong></div>
+          <div><span>WAVES</span><strong id="endWaves">0</strong></div>
           <div><span>ACCURACY</span><strong id="endAccuracy">0%</strong></div>
           <div><span>HEADSHOTS</span><strong id="endHeads">0</strong></div>
           <div><span>BEST COMBO</span><strong id="endCombo">x1</strong></div>
           <div><span>TIME</span><strong id="endTime">0:00</strong></div>
+          <div class="wide"><span>PURSE</span><strong id="endCash">$0</strong></div>
         </div>
-        <div class="menu row">
-          <button class="btn primary" id="btnReplay" type="button">REPLAY MISSION</button>
-          <button class="btn ghost" id="btnEndTitle" type="button">TITLE SCREEN</button>
-        </div>
+        <div class="menu row"><button class="btn primary" id="btnEndContinue" type="button">CONTINUE</button></div>
       </div>
     </div>
 
     <!-- Pointer lock re-engage -->
     <div id="lockPrompt" class="screen lock hidden">
-      <button class="btn primary" id="btnLock" type="button">CLICK TO ENGAGE</button>
-      <p>The game needs to capture your mouse to aim. Press <kbd>Esc</kbd> anytime to pause.</p>
+      <button class="btn primary" id="btnLock" type="button">CLICK TO RIDE ON</button>
+      <p>The game captures your mouse to look around. Press <kbd>Esc</kbd> anytime to pause.</p>
     </div>
 
     <div id="loading" class="screen loading">
       <div class="loader-logo">MYSTICAL WESTERN VICE</div>
-      <div class="loader-bar"><i></i></div>
-      <p>BUILDING THE CITY…</p>
+      <div class="loader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderBar"><i id="loaderFill"></i></div>
+      <p class="loader-label" id="loaderLabel">RAISING THE BASIN…</p>
+      <p class="loader-tip" id="loaderTip"></p>
     </div>
 
     <div id="fatal" class="screen fatal hidden" role="alert">
@@ -257,6 +380,17 @@
       </div>
     </div>
   </div>
+
+  <dialog id="confirmDialog" class="confirm panel" aria-labelledby="confirmText">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="btn" value="no" autofocus>CANCEL</button>
+        <button class="btn primary danger" value="yes" id="confirmYes">CONFIRM</button>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

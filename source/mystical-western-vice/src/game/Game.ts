@@ -1,162 +1,305 @@
 import * as THREE from 'three';
 import { AudioManager } from '../audio/AudioManager';
+import { Ambient } from '../effects/Ambient';
 import { ParticleSystem } from '../effects/ParticleSystem';
-import { PostProcessing } from '../effects/PostProcessing';
+import { PostProcessing, type FrameLook } from '../effects/PostProcessing';
 import { VisualEffects } from '../effects/VisualEffects';
-import { Enemy } from '../enemies/Enemy';
-import { updateEnemy, type AIContext } from '../enemies/EnemyAI';
-import { EnemySpawner } from '../enemies/EnemySpawner';
-import { PlayerCombat, type CombatCallbacks, type ShotResult } from '../player/PlayerCombat';
+import { Hostiles } from '../enemies/Hostiles';
+import { ACTIVITIES } from '../missions/Activities';
+import { Encounters } from '../missions/Encounters';
+import { MissionSystem } from '../missions/MissionSystem';
+import { shotOf } from '../missions/Steps';
+import { STORY } from '../missions/Story';
+import { castDef } from '../npc/Cast';
+import { NpcSystem, type NpcFrame } from '../npc/NpcSystem';
+import { PlayerCombat } from '../player/PlayerCombat';
 import { PlayerController } from '../player/PlayerController';
-import { ThirdPersonCamera } from '../player/ThirdPersonCamera';
-import { HUD, type RadarBlip } from '../ui/HUD';
+import { ThirdPersonCamera, type CameraInput } from '../player/ThirdPersonCamera';
+import { HUD } from '../ui/HUD';
 import { Menus } from '../ui/Menus';
+import type { EndStats, MenuCallbacks, PauseTab } from '../ui/UiApi';
+import { Fleet } from '../vehicles/Fleet';
 import { TrafficSystem } from '../vehicles/TrafficSystem';
-import { Vehicle, type DriveInput } from '../vehicles/Vehicle';
-import { ProjectileSystem, type BoltTarget } from '../weapons/ProjectileSystem';
+import type { DriveInput } from '../vehicles/Vehicle';
+import { Explosives } from '../weapons/Explosives';
+import { ProjectileSystem } from '../weapons/ProjectileSystem';
 import { WEAPONS } from '../weapons/Weapon';
-import { CityWorld } from '../world/CityWorld';
-import { timeUniform } from '../world/Materials';
-import { MAX_FRAME_DT, MISSION, PALETTE, PLAYER, QUALITY_PRESETS, SIM_STEP } from './GameConfig';
-import { GameState } from './GameState';
+import { Props } from '../world/Props';
+import { Train } from '../world/Train';
+import { timeUniform, windUniform } from '../world/Uniforms';
+import { World } from '../world/World';
+import { ANCHORS, RAIL, surfaceAt } from '../world/WorldMap';
+import { CombatRules } from './CombatRules';
+import type { Ctx } from './Context';
+import { Director, you } from './Director';
+import { CLOCK, MAX_FRAME_DT, PALETTE, PLAYER, QUALITY_PRESETS, SIM_STEP } from './GameConfig';
+import { HudSync } from './HudSync';
 import { Input } from './Input';
-import { PICKUP_LABEL, Pickups, type PickupKind } from './Pickups';
-import { loadRecords, loadSettings, recordRun, resetRecords, saveSettings, type Records, type Settings } from './Storage';
+import { Interactions } from './Interactions';
+import { Pickups } from './Pickups';
+import { Progress } from './Progress';
+import { applyPerks, applySave, buildSave, summarise } from './SaveData';
+import { Social, type OverlayHost } from './Social';
+import { loadGame, loadRecords, loadSettings, recordRun, resetRecords, saveGame, saveSettings, type Records, type Settings } from './Storage';
+import { Wanted } from './Wanted';
 
-const CAR_NAMES = ['SOLARA GT', 'NIGHTRUNNER', 'VELVET VX'];
+type Phase = 'title' | 'playing' | 'paused' | 'overlay' | 'ended';
+
 const _v1 = new THREE.Vector3();
 const _v2 = new THREE.Vector3();
 const _col = new THREE.Color();
-const _p = { x: 0, z: 0 };
 const _honk = { x: 0, z: 0 };
+const TITLE_CENTRE = new THREE.Vector3(10, 12, -6);
+const AUTOSAVE_SECONDS = 150;
+
+/** Lets the browser paint and handle input between heavy loading stages. */
+async function yieldToMain(): Promise<void> {
+  const s = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  if (s && typeof s.yield === 'function') await s.yield();
+  else await new Promise<void>((resolve) => setTimeout(resolve, 0));
+}
 
 /**
- * Top-level orchestrator: owns the renderer and every subsystem, runs the
- * fixed-substep simulation, and routes gameplay events between combat, AI,
- * vehicles, effects, audio and UI.
+ * Top-level orchestrator: owns the renderer, builds every subsystem into the
+ * shared context, runs the fixed-substep simulation and moves between title,
+ * play, pause, overlays and results. The rules of the game live in the systems
+ * it wires together, not here.
  */
-export class Game {
-  private readonly renderer: THREE.WebGLRenderer;
-  private readonly scene = new THREE.Scene();
+export class Game implements OverlayHost {
+  private readonly c: Ctx;
   private readonly camera = new THREE.PerspectiveCamera(70, 1, 0.1, 1600);
   private readonly post: PostProcessing;
-  private readonly world: CityWorld;
-  private readonly input: Input;
-  private readonly cam: ThirdPersonCamera;
-  private readonly player = new PlayerController();
-  private readonly combat = new PlayerCombat();
-  private readonly vehicles: Vehicle[] = [];
-  private readonly traffic: TrafficSystem;
-  private readonly spawner: EnemySpawner;
-  private readonly bolts: ProjectileSystem;
-  private readonly fx = new VisualEffects();
-  private readonly particles = new ParticleSystem();
-  private readonly pickups = new Pickups();
-  private readonly audio = new AudioManager();
-  private readonly hud = new HUD();
-  private readonly menus: Menus;
-  private readonly state = new GameState();
+  private readonly rules: CombatRules;
+  private readonly social: Social;
+  private readonly hudSync: HudSync;
+  private readonly ambient: Ambient;
+  private readonly encounters: Encounters;
+  private readonly headlight = new THREE.SpotLight(0xfff1dd, 0, 70, 0.55, 0.65, 1.1);
+  private readonly look: FrameLook = { damage: 0, night: 1, saturation: 1, tint: new THREE.Vector3(1, 1, 1), sunU: 0.5, sunV: 0.5, rays: 0, blur: 0 };
+  private readonly camInput: CameraInput = { aiming: false, speed: 0, heading: 0, interior: 0, sprinting: false, lookBack: false, chaseDistance: 7.5, slip: 0, velX: 0, velZ: 0 };
+  private readonly drive: DriveInput = { throttle: 0, steer: 0, handbrake: false };
+  private readonly npcFrame: NpcFrame;
+  private readonly obstacles: Array<{ x: number; z: number }> = [];
+  private readonly crossingPoints = RAIL.crossings.map((z) => ({ x: RAIL.x, z }));
+  private phase: Phase = 'title';
   private settings: Settings;
   private records: Records;
-  private vehicle: Vehicle | null = null;
-  private readonly aiCtx: AIContext;
-  private readonly combatCb: CombatCallbacks;
-  private readonly targetVel = new THREE.Vector3();
-  private readonly lastTargetPos = new THREE.Vector3();
-  private time = 0;
   private lastFrame = 0;
   private raf = 0;
-  private dyingTimer = 0;
+  private deathTimer = -1;
+  private fade: { t: number; dur: number; mid: (() => void) | null } | null = null;
+  private endStats: EndStats | null = null;
+  private tonicTimer = -1;
+  private abandonHold = 0;
+  private autosave = AUTOSAVE_SECONDS;
+  private overlayClosedAt = 0;
+  private stepDust = 0;
   private resolutionScale = 1;
   private frameAccum = 0;
   private frameCount = 0;
-  private workAccum = 0;
   private slowWindows = 0;
-  private lastWork = 0;
   private fpsAccum = 0;
   private fpsFrames = 0;
-  private radarTimer = 0;
-  private steamTimer = 0;
-  private damagePulse = 0;
-  private readonly radarBlips: RadarBlip[] = [];
   private readonly cleanup: Array<() => void> = [];
   private disposed = false;
   /** Dev-only: lets automated browser tests run the simulation without pointer lock. */
   debugNoLock = false;
 
-  constructor(private readonly canvas: HTMLCanvasElement) {
-    this.settings = loadSettings();
-    this.records = loadRecords();
-    const preset = QUALITY_PRESETS[this.settings.quality];
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: preset.antialias, powerPreference: 'high-performance', stencil: false });
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    this.world = new CityWorld(this.scene);
-    this.world.environment.bakeEnvironment(this.renderer);
-    this.input = new Input(canvas);
-    this.cam = new ThirdPersonCamera(this.camera, this.world.collision);
-    this.post = new PostProcessing(this.renderer, this.scene, this.camera);
-
-    this.scene.add(this.player.character.root);
-    this.world.layout.drivableCars.forEach((spot, i) => {
-      const v = new Vehicle(spot.x, spot.z, spot.heading, spot.color, spot.accent, CAR_NAMES[i % CAR_NAMES.length]);
-      this.vehicles.push(v);
-      this.scene.add(v.model.group);
-    });
-    this.traffic = new TrafficSystem(QUALITY_PRESETS.high.trafficCars);
-    this.scene.add(this.traffic.group);
-    this.spawner = new EnemySpawner(this.world.collision);
-    this.scene.add(this.spawner.group);
-    this.bolts = new ProjectileSystem(this.world.collision, PALETTE.hostile);
-    this.scene.add(this.bolts.group, this.fx.group, this.particles.points, this.pickups.group);
-
-    this.aiCtx = {
-      world: this.world.collision,
-      target: this.player.position,
-      targetAlive: true,
-      targetInVehicle: false,
-      targetVel: this.targetVel,
-      projectiles: this.bolts,
-      enemies: this.spawner.pool,
-      onMelee: (e, dmg) => this.onMelee(e, dmg),
-      onShoot: (e) => this.audio.enemyShoot(e.position.distanceTo(this.player.position)),
-    };
-    this.combatCb = {
-      onShot: (s) => this.onShot(s),
-      onDryFire: () => this.audio.dryFire(),
-      onReloadStart: (id) => this.audio.reload(id),
-      onReloadDone: () => this.audio.reloadDone(),
-      onSwitch: (id) => {
-        this.audio.switchWeapon();
-        this.player.character.setWeapon(id);
-        this.player.character.setMysticalWestern(WEAPONS[id].color);
-      },
-    };
-
-    this.menus = new Menus(this.settings, {
-      onStart: () => this.startMission(),
-      onResume: () => this.resume(),
-      onRestart: () => this.startMission(),
-      onQuit: () => this.toTitle(),
-      onReplay: () => this.startMission(),
-      onSettings: (s) => this.applySettings(s),
-      onResetRecords: () => { this.records = resetRecords(); this.menus.setRecords(this.records); },
-      onLock: () => this.input.requestLock(),
-      onUiSound: (k) => (k === 'click' ? this.audio.uiClick() : this.audio.uiHover()),
+  /** Builds the world in stages (keeping the loading screen alive) and returns a ready game. */
+  static async create(canvas: HTMLCanvasElement): Promise<Game> {
+    const settings = loadSettings();
+    let game: Game | null = null;
+    const cb: MenuCallbacks = {
+      onNewGame: () => game?.newGame(),
+      onContinue: () => game?.continueGame(),
+      onResume: () => game?.resume(),
+      onSaveGame: () => { game?.saveNow('Game saved'); game?.refreshPause(); },
+      onQuit: () => game?.toTitle(),
+      onSettings: (s) => game?.applySettings(s),
+      onResetRecords: () => game?.resetArenaRecords(),
+      onLock: () => game?.c.input.requestLock(),
+      onUiSound: (k) => game?.uiSound(k),
       onGesture: () => {
-        this.audio.unlock();
-        this.audio.startMusic();
+        game?.c.audio.unlock();
+        game?.c.audio.startMusic();
+      },
+      onShopBuy: (id) => game?.social.buy(id),
+      onOverlayClose: () => game?.social.close(),
+      onDialogueChoice: (id) => game?.social.choose(id),
+      onWaypoint: (pos) => { if (game) game.c.waypoint = pos; },
+      onEndContinue: () => game?.closeResults(),
+    };
+    const menus = new Menus(settings, cb);
+    const preset = QUALITY_PRESETS[settings.quality];
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: preset.antialias, powerPreference: 'high-performance', stencil: false });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const scene = new THREE.Scene();
+    const world = new World(scene, QUALITY_PRESETS.ultra.rainDrops);
+    await world.build(async (fraction, label) => {
+      menus.setLoading(fraction, label);
+      await yieldToMain();
+    }, preset.poolLights);
+    menus.setLoading(0.8, 'Waking the townsfolk');
+    await yieldToMain();
+    game = new Game(canvas, renderer, scene, world, menus, settings);
+    menus.setLoading(0.95, 'Lighting the lamps');
+    await yieldToMain();
+    world.environment.bakeEnvironment(renderer);
+    menus.setLoading(1, 'Ready');
+    return game;
+  }
+
+  private constructor(private readonly canvas: HTMLCanvasElement, private readonly renderer: THREE.WebGLRenderer, scene: THREE.Scene, world: World, menus: Menus, settings: Settings) {
+    this.settings = settings;
+    this.records = loadRecords();
+    const collision = world.collision;
+    const c = {} as Ctx;
+    this.c = c;
+    c.scene = scene;
+    c.camera = this.camera;
+    c.world = world;
+    c.env = world.environment;
+    c.collision = collision;
+    c.input = new Input(canvas);
+    c.cam = new ThirdPersonCamera(this.camera, collision);
+    c.audio = new AudioManager();
+    c.hud = new HUD();
+    c.menus = menus;
+    c.progress = new Progress();
+    c.progress.reset();
+    c.player = new PlayerController(c.progress.outfit);
+    c.combat = new PlayerCombat();
+    c.particles = new ParticleSystem();
+    c.fx = new VisualEffects();
+    c.pickups = new Pickups();
+    c.explosives = new Explosives(collision);
+    c.bolts = new ProjectileSystem(collision, [PALETTE.hostile, PALETTE.bone]);
+    c.interactions = new Interactions();
+    c.time = 0;
+    c.waypoint = null;
+    c.boost = 0;
+    c.extraTargets = [];
+    c.listeners = { kill: new Set(), shot: new Set() };
+    this.bindServices();
+
+    this.rules = new CombatRules(c);
+    c.hostiles = new Hostiles(collision);
+    c.npcs = new NpcSystem(collision, this.rules.npc);
+    c.wanted = new Wanted(c.hostiles, c.npcs, collision, {
+      onLevel: (level, rose) => {
+        if (rose) {
+          c.audio.heat(level);
+          if (level === 1) c.hud.toast('The marshals are looking for you.', 'warn');
+        }
+      },
+      onCleared: () => {
+        c.audio.heatClear();
+        c.hud.toast('The heat is off.', 'good');
+      },
+      onLawSpawn: (x, z) => {
+        if (Math.hypot(x - c.player.position.x, z - c.player.position.z) < 60) c.audio.spawnWhoosh();
       },
     });
-    this.menus.setRecords(this.records);
-    this.applySettings(this.settings);
+    const ultra = QUALITY_PRESETS.ultra;
+    c.traffic = new TrafficSystem(ultra.cityTraffic, ultra.desertTraffic);
+    c.train = new Train(world.layout.crossings);
+    c.props = new Props(collision, this.rules.props);
+    c.fleet = new Fleet(c, this.rules.fleet);
+    c.director = new Director(c.hud, c.audio, c.npcs, (id) => castDef(id).pitch);
+    c.missions = new MissionSystem(c, [...STORY, ...ACTIVITIES]);
+    this.social = new Social(c, this);
+    this.hudSync = new HudSync(c);
+    this.ambient = new Ambient(c);
+    this.encounters = new Encounters(c);
+    this.rules.init();
+    c.hostiles.onCampCleared = (id) => {
+      c.hud.banner({ kicker: 'CAMP CLEARED', title: id === 'gulch' ? 'SCORPION GULCH' : 'BLACKWATER FIELD', sub: '+$200', tone: 'discover' });
+      c.addCash(200);
+      c.progress.addHonor(3);
+      c.progress.count('campsCleared');
+    };
+    c.explosives.onBlast = (b) => this.rules.onBlast(b);
+    c.explosives.onFuse = (x, y, z) => {
+      if (Math.random() < 0.5) c.particles.emit(x, y, z, (Math.random() - 0.5) * 2, 1.5, (Math.random() - 0.5) * 2, _col.setRGB(1, 0.7, 0.3), 0.07, 0.3, 6);
+    };
+    this.hudSync.onHour = (hour) => {
+      if (this.phase === 'playing') this.ambient.hourBell(c.player.position.x, c.player.position.z);
+      if (hour === 12 && this.phase === 'playing' && Math.hypot(c.player.position.x + 315, c.player.position.z) < 90) c.hud.toast('High noon. Someone on Main Street is looking for a duel.', 'info');
+    };
+    c.env.onThunder = (d) => c.audio.thunder(d);
 
+    this.npcFrame = {
+      px: 0, pz: 0, playerSpeed: 0, playerArmed: false, aiming: false, camX: 0, camZ: 0, fwdX: 0, fwdZ: 1, inVehicle: false, vehVX: 0, vehVZ: 0,
+      hour: 0, night: false, weather: 'clear', rain: 0, honor: 0, flags: c.progress.flags,
+    };
+
+    this.post = new PostProcessing(renderer, scene, this.camera);
+    scene.add(
+      c.player.character.root, c.fleet.group, c.traffic.group, c.train.group, c.hostiles.group, c.npcs.group, c.props.group,
+      c.bolts.group, c.fx.group, c.particles.group, c.pickups.group, c.explosives.group, this.headlight, this.headlight.target,
+    );
+    c.hud.setMapData({ blocks: world.layout.mapBlocks });
+    menus.setMapData({ blocks: world.layout.mapBlocks });
+    menus.setRecords(this.records);
+    this.applySettings(settings);
     this.bindEvents();
     this.resize();
     this.toTitle();
+  }
+
+  // -------------------------------------------------------------- services
+  private bindServices(): void {
+    const c = this.c;
+    c.addCash = (amount, label) => {
+      if (amount <= 0) return;
+      c.progress.cash += Math.round(amount);
+      c.progress.count('earned', amount);
+      c.audio.cash();
+      if (label) c.hud.toast(`${label}: +$${Math.round(amount)}`, 'cash');
+    };
+    c.noise = (x, z, radius) => {
+      c.npcs.alarm(x, z, radius * 0.95);
+      c.hostiles.alertNear(x, z, radius);
+      c.traffic.panic(x, z, radius);
+    };
+    c.crime = (points, x, z) => c.wanted.crime(points, x, z);
+    c.damagePlayer = (amount, fromX, fromZ) => this.damagePlayer(amount, fromX, fromZ);
+    c.teleport = (x, z, yaw) => {
+      if (c.fleet.current) c.fleet.exit(true);
+      c.player.position.set(x, 0, z);
+      c.player.velocity.set(0, 0, 0);
+      c.player.facing = yaw;
+      c.player.sync();
+      c.cam.snapTo(c.player.position, yaw + Math.PI);
+      this.rules.snapTarget();
+    };
+    c.openShop = (id) => this.social.openShop(id);
+    c.dialogue = (view, onChoice) => this.social.dialogue(view, onChoice);
+    c.talk = (castId) => this.social.talk(castId);
+    c.cinematic = (on) => {
+      c.player.frozen = on || this.social.overlayOpen;
+      c.hud.setContext(on ? 'cinematic' : c.fleet.current ? 'vehicle' : 'foot');
+    };
+    c.save = (reason) => this.saveNow(reason);
+    c.fadeThrough = (midpoint, seconds = 0.5) => {
+      this.fade = { t: 0, dur: seconds, mid: midpoint };
+      c.hud.fade(1, seconds);
+    };
+    c.refreshLoadout = () => this.hudSync.refreshLoadout();
+    c.setDesertTraffic = (on) => {
+      const preset = QUALITY_PRESETS[this.settings.quality];
+      c.traffic.setCounts(preset.cityTraffic, on ? preset.desertTraffic : 0);
+    };
+    c.arenaResults = (stats) => {
+      const { records, newBest } = recordRun({ score: stats.score, wave: stats.waves, kills: stats.kills, accuracy: stats.accuracy, completed: stats.won, date: new Date().toISOString() });
+      this.records = records;
+      c.progress.best('arenaBest', stats.score);
+      c.addCash(stats.cash);
+      this.endStats = { ...stats, newBest };
+      if (c.player.alive) this.showResults();
+    };
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -171,6 +314,7 @@ export class Game {
   }
 
   private bindEvents(): void {
+    const c = this.c;
     const on = (t: EventTarget, type: string, fn: (e: Event) => void) => {
       t.addEventListener(type, fn);
       this.cleanup.push(() => t.removeEventListener(type, fn));
@@ -180,21 +324,25 @@ export class Game {
     on(window, 'blur', () => this.pause());
     on(document, 'pointerlockchange', () => {
       if (document.pointerLockElement === this.canvas) {
-        if (this.state.phase === 'playing') this.menus.show('none');
-      } else if (this.state.phase === 'playing' && !this.debugNoLock) {
+        if (this.phase === 'playing') c.menus.show('none');
+      } else if (this.phase === 'playing' && !this.debugNoLock) {
         this.pause();
       }
     });
     on(document, 'pointerlockerror', () => {
-      if (this.state.phase === 'playing' && !this.debugNoLock) this.menus.show('lock');
+      if (this.phase === 'playing' && !this.debugNoLock) c.menus.show('lock');
     });
     on(this.canvas, 'click', () => {
-      if (this.state.phase === 'playing' && !this.input.locked) this.input.requestLock();
+      if (this.phase === 'playing' && !c.input.locked) c.input.requestLock();
     });
     on(window, 'keydown', (e) => {
       const k = e as KeyboardEvent;
-      if (k.code === 'Escape' && this.state.phase === 'playing' && !this.input.locked) this.pause();
-      else if (k.code === 'KeyP' && this.state.phase === 'playing') this.pause();
+      if (this.phase !== 'playing' || k.repeat) return;
+      // The Escape that just closed a shop or dialogue must not also open the pause menu.
+      if (k.code === 'Escape' && !c.input.locked && performance.now() - this.overlayClosedAt > 300) this.pause();
+      else if (k.code === 'KeyP') this.pause();
+      else if (k.code === 'KeyM') this.pause('map');
+      else if (k.code === 'KeyJ') this.pause('journal');
     });
     on(this.canvas, 'webglcontextlost', (e) => {
       e.preventDefault();
@@ -213,650 +361,689 @@ export class Game {
     this.post.setSize(w, h, pr);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.particles.setViewportHeight(h * pr);
+    this.c.particles.setViewportHeight(h * pr);
   }
 
   private applySettings(s: Settings): void {
+    const c = this.c;
     const qualityChanged = s.quality !== this.settings.quality;
     this.settings = s;
     saveSettings(s);
-    this.cam.sensitivity = s.sensitivity;
-    this.cam.invertY = s.invertY;
-    this.cam.reducedShake = s.reducedShake;
-    this.audio.setVolumes(s.musicVolume, s.sfxVolume, s.muted);
+    c.cam.sensitivity = s.sensitivity;
+    c.cam.invertY = s.invertY;
+    c.cam.reducedShake = s.reducedShake;
+    c.cam.baseFov = s.fov;
+    c.audio.setVolumes(s.musicVolume, s.sfxVolume, s.ambienceVolume, s.muted);
+    c.director.subtitles = s.subtitles;
     const preset = QUALITY_PRESETS[s.quality];
-    this.post.setBloom(preset.bloom);
-    this.particles.setLimit(preset.maxParticles);
-    this.traffic.setVisibleCount(preset.trafficCars);
+    this.post.setEffects(preset.bloom, preset.godRays);
+    c.particles.setLimit(preset.maxParticles);
+    c.traffic.setCounts(preset.cityTraffic, preset.desertTraffic);
+    c.npcs.setCrowdLimit(preset.crowd);
+    c.world.setPoolLights(preset.poolLights);
     document.body.classList.toggle('no-grain', !preset.grain);
     const shadowsChanged = this.renderer.shadowMap.enabled !== preset.shadows;
     this.renderer.shadowMap.enabled = preset.shadows;
-    this.world.environment.setShadows(preset.shadows);
-    this.world.setPointLights(s.quality !== 'low');
+    c.env.setShadows(preset.shadows, preset.shadowMap);
     if (shadowsChanged) {
-      this.scene.traverse((o) => {
+      c.scene.traverse((o) => {
         const m = (o as THREE.Mesh).material;
         if (Array.isArray(m)) m.forEach((x) => (x.needsUpdate = true));
         else if (m) m.needsUpdate = true;
       });
     }
+    if (!s.showFps) c.hud.setFps(null);
     if (qualityChanged) this.resolutionScale = 1;
     this.resize();
   }
 
+  private uiSound(kind: Parameters<MenuCallbacks['onUiSound']>[0]): void {
+    const a = this.c.audio;
+    if (kind === 'click') a.uiClick();
+    else if (kind === 'hover') a.uiHover();
+    else if (kind === 'open') a.uiOpen();
+    else if (kind === 'close') a.uiClose();
+    else if (kind === 'tab') a.uiTab();
+    else a.deny();
+  }
+
+  private resetArenaRecords(): void {
+    this.records = resetRecords();
+    this.c.menus.setRecords(this.records);
+  }
+
   // --------------------------------------------------------------- phases
+  private resetWorld(): void {
+    const c = this.c;
+    c.missions.reset();
+    c.director.cancel();
+    this.social.reset();
+    this.encounters.reset();
+    c.fleet.reset();
+    c.hostiles.reset();
+    c.npcs.reset();
+    c.wanted.reset();
+    c.bolts.clear();
+    c.fx.clear();
+    c.particles.clear();
+    c.pickups.clear();
+    c.explosives.clear();
+    c.props.reset();
+    c.train.reset();
+    c.interactions.reset();
+    c.extraTargets.length = 0;
+    c.listeners.kill.clear();
+    c.listeners.shot.clear();
+    c.waypoint = null;
+    c.boost = 0;
+    c.time = 0;
+    c.hud.resetTransient();
+    c.hud.setObjective(null);
+    c.hud.fade(0, 0);
+    c.hud.letterbox(false);
+    this.deathTimer = -1;
+    this.fade = null;
+    this.endStats = null;
+    this.tonicTimer = -1;
+    this.autosave = AUTOSAVE_SECONDS;
+    c.audio.setEngine(false, 0, 0, 0);
+    c.audio.siren(false);
+    c.audio.heartbeat(false);
+  }
+
   private toTitle(): void {
-    this.state.phase = 'title';
-    this.input.enabled = false;
-    this.input.exitLock();
-    this.resetWorldActors();
-    this.player.spawn(this.world.layout.playerStart, this.world.layout.playerStartYaw);
-    this.player.character.root.visible = true;
-    this.cam.mode = 'orbit';
-    this.hud.show(false);
-    this.menus.setRecords(this.records);
-    this.menus.show('title');
-    this.audio.setIntensity(0);
-    this.audio.setEngine(false, 0, 0, 0);
+    const c = this.c;
+    this.phase = 'title';
+    c.input.enabled = false;
+    c.input.exitLock();
+    this.resetWorld();
+    c.env.setTime(19.4, 1);
+    c.env.rate = 0;
+    c.env.weather.set('clear');
+    c.player.spawn(c.world.layout.playerStart, c.world.layout.playerStartYaw);
+    c.player.armed = false;
+    c.player.character.setWeapon(null);
+    c.cam.setOrbit(TITLE_CENTRE, 64, 15, 0.045);
+    c.cam.setMode('orbit', 0);
+    c.hud.show(false);
+    const save = loadGame();
+    c.menus.setSave(save ? summarise(save) : null);
+    c.menus.setRecords(this.records);
+    c.menus.show('title');
+    this.ambient.setMusic('title');
   }
 
-  private resetWorldActors(): void {
-    if (this.vehicle) this.vehicle.occupied = false;
-    this.vehicle = null;
-    for (const v of this.vehicles) v.reset();
-    this.spawner.reset();
-    this.bolts.clear();
-    this.fx.clear();
-    this.particles.clear();
-    this.pickups.clear();
+  private beginPlay(): void {
+    const c = this.c;
+    c.audio.unlock();
+    c.audio.startMusic();
+    this.phase = 'playing';
+    c.env.rate = 1;
+    c.player.armed = false;
+    c.player.character.setWeapon(null);
+    c.player.character.setMysticalWestern(WEAPONS[c.combat.current].color);
+    c.cam.setMode('foot', 0);
+    c.cam.snapTo(c.player.position, c.player.facing + Math.PI);
+    this.rules.snapTarget();
+    this.hudSync.reset();
+    this.hudSync.refreshLoadout();
+    c.hud.show(true);
+    c.hud.setContext('foot');
+    c.hud.setCash(c.progress.cash, true);
+    c.menus.show('none');
+    c.input.enabled = true;
+    c.input.releaseAll();
+    c.input.requestLock();
+    if (!c.input.locked && !this.debugNoLock) window.setTimeout(() => this.checkLock(), 400);
   }
 
-  private startMission(): void {
-    this.audio.unlock();
-    this.audio.startMusic();
-    this.resetWorldActors();
-    this.state.reset();
-    this.combat.reset();
-    this.player.spawn(this.world.layout.playerStart, this.world.layout.playerStartYaw);
-    this.player.character.setWeapon('pistol');
-    this.player.character.setMysticalWestern(WEAPONS.pistol.color);
-    this.cam.mode = 'foot';
-    this.cam.snapTo(this.player.position, this.world.layout.playerStartYaw);
-    this.hud.resetTransient();
-    this.hud.show(true);
-    this.hud.setWave(1, MISSION.totalWaves);
-    this.menus.show('none');
-    this.input.enabled = true;
-    this.input.releaseAll();
-    this.input.requestLock();
-    this.audio.setIntensity(1);
-    this.audio.missionStart();
-    this.hud.banner('MISSION 01', 'NIGHTFALL', 'SURVIVE SIX WAVES');
-    this.lastTargetPos.copy(this.player.position);
-    if (!this.input.locked && !this.debugNoLock) window.setTimeout(() => this.checkLock(), 400);
+  private newGame(): void {
+    const c = this.c;
+    this.resetWorld();
+    c.progress.reset();
+    c.combat.reset();
+    applyPerks(c);
+    c.env.setTime(CLOCK.startHour, 1);
+    c.env.weather.set('clear');
+    c.player.spawn(c.world.layout.playerStart, c.world.layout.playerStartYaw);
+    c.player.health = c.player.maxHealth;
+    c.player.armor = 0;
+    c.player.setOutfit(c.progress.outfit, 'pistol');
+    this.beginPlay();
+    // Arrival: a slow look across the plaza toward the western gate.
+    c.cinematic(true);
+    c.cam.playShot(shotOf([58, 20, 62], [40, 7, 34], [22, 2, 12], 7, 46), 0);
+    c.director.say([
+      you('Vice. Last city before the Red Basin.'),
+      you('Doc said a mechanic named Juno would have a car waiting. Start there.'),
+    ], () => {
+      c.cinematic(false);
+      c.cam.setMode('foot', 1.4);
+      c.hud.banner({ kicker: 'MYSTICAL WESTERN VICE', title: 'NIGHTFALL', sub: 'Day 1 · Palmwave Plaza', tone: 'mission' });
+    });
+  }
+
+  private continueGame(): void {
+    const c = this.c;
+    const save = loadGame();
+    if (!save) {
+      this.newGame();
+      return;
+    }
+    this.resetWorld();
+    c.player.spawn(c.world.layout.playerStart, 0);
+    applySave(c, save);
+    this.beginPlay();
   }
 
   private checkLock(): void {
-    if (this.state.phase === 'playing' && !this.input.locked && !this.debugNoLock && this.menus.screen === 'none') this.menus.show('lock');
+    if (this.phase === 'playing' && !this.c.input.locked && !this.debugNoLock && this.c.menus.screen === 'none') this.c.menus.show('lock');
   }
 
-  private pause(): void {
-    if (this.state.phase !== 'playing') return;
-    this.state.phase = 'paused';
-    this.input.enabled = false;
-    this.input.releaseAll();
-    this.input.exitLock();
-    this.audio.setEngine(false, 0, 0, 0);
-    this.menus.show('pause');
+  private canSave(): string | null {
+    const c = this.c;
+    if (c.missions.active) return 'Not during a mission';
+    if (c.wanted.level > 0) return 'Not while wanted';
+    if (!c.player.alive) return 'Not now';
+    return null;
+  }
+
+  private saveNow(reason: string): boolean {
+    const c = this.c;
+    if (this.canSave() !== null) return false;
+    if (!saveGame(buildSave(c))) return false;
+    this.autosave = AUTOSAVE_SECONDS;
+    c.hud.toast(reason, 'good');
+    c.audio.save();
+    return true;
+  }
+
+  private refreshPause(): void {
+    const c = this.c;
+    const blocked = this.canSave();
+    c.menus.setCanSave(blocked === null, blocked ?? undefined);
+    c.menus.setJournal(c.missions.journal());
+    c.menus.setStats(this.hudSync.stats());
+    c.menus.setMapState(this.hudSync.mapState());
+  }
+
+  private pause(tab?: PauseTab): void {
+    const c = this.c;
+    if (this.phase !== 'playing') return;
+    this.phase = 'paused';
+    c.input.enabled = false;
+    c.input.releaseAll();
+    c.input.exitLock();
+    c.audio.setEngine(false, 0, 0, 0);
+    this.refreshPause();
+    c.menus.openPause(tab);
   }
 
   private resume(): void {
-    if (this.state.phase !== 'paused') return;
-    this.state.phase = 'playing';
-    this.input.enabled = true;
-    this.menus.show('none');
-    this.input.requestLock();
+    const c = this.c;
+    if (this.phase !== 'paused') return;
+    this.phase = 'playing';
+    c.input.enabled = true;
+    c.menus.show('none');
+    c.input.requestLock();
     if (!this.debugNoLock) window.setTimeout(() => this.checkLock(), 400);
   }
 
-  private endMission(won: boolean): void {
-    this.state.phase = 'ended';
-    this.input.enabled = false;
-    this.input.exitLock();
-    this.audio.setEngine(false, 0, 0, 0);
-    this.audio.setIntensity(0);
-    const waves = won ? MISSION.totalWaves : Math.max(0, this.spawner.wave - 1);
-    const { records, newBest } = recordRun({
-      score: this.state.score,
-      wave: won ? MISSION.totalWaves : this.spawner.wave,
-      kills: this.state.kills,
-      accuracy: this.combat.accuracy,
-      completed: won,
-      date: new Date().toISOString(),
-    });
-    this.records = records;
-    this.hud.show(false);
-    this.menus.showEnd({
-      won,
-      score: this.state.score,
-      kills: this.state.kills,
-      waves,
-      accuracy: this.combat.accuracy,
-      headshots: this.state.headshots,
-      bestCombo: this.state.bestCombo,
-      time: this.state.elapsed,
-      newBest,
-    });
+  enterOverlay(): void {
+    const c = this.c;
+    if (this.phase !== 'playing') return;
+    this.phase = 'overlay';
+    c.input.enabled = false;
+    c.input.releaseAll();
+    c.input.exitLock();
+  }
+
+  exitOverlay(): void {
+    const c = this.c;
+    if (this.phase !== 'overlay') return;
+    this.phase = 'playing';
+    this.overlayClosedAt = performance.now();
+    c.menus.show('none');
+    c.input.enabled = true;
+    c.input.requestLock();
+    if (!this.debugNoLock) window.setTimeout(() => this.checkLock(), 400);
+  }
+
+  private showResults(): void {
+    const c = this.c;
+    if (!this.endStats) return;
+    this.phase = 'ended';
+    c.input.enabled = false;
+    c.input.releaseAll();
+    c.input.exitLock();
+    c.menus.setRecords(this.records);
+    c.menus.showEnd(this.endStats);
+    this.endStats = null;
+  }
+
+  private closeResults(): void {
+    if (this.phase !== 'ended') return;
+    this.phase = 'paused';
+    this.resume();
   }
 
   // ----------------------------------------------------------------- loop
   private frame(now: number): void {
+    const c = this.c;
     let dt = (now - this.lastFrame) / 1000;
     this.lastFrame = now;
     if (!(dt > 0)) return;
     dt = Math.min(dt, MAX_FRAME_DT);
-    this.trackPerformance(dt, this.lastWork);
+    this.trackPerformance(dt);
+    this.updateFade(dt);
 
-    const phase = this.state.phase;
-    const live = phase === 'playing' && (this.input.locked || this.debugNoLock);
-    const timeScale = phase === 'ended' && this.dyingTimer > 0 ? 0.35 : 1;
-    const simDt = dt * timeScale;
-
-    if (live) {
-      this.cam.rotate(this.input.mouseDX, this.input.mouseDY, this.input.wheel);
-    }
-    if (live || phase === 'title' || phase === 'ended') {
-      this.time += simDt;
+    const phase = this.phase;
+    const live = phase === 'playing' && (c.input.locked || this.debugNoLock);
+    const running = live || phase === 'overlay' || phase === 'title' || phase === 'ended';
+    const simDt = dt * (this.deathTimer > 0 ? 0.4 : 1);
+    if (live) c.cam.rotate(c.input.mouseDX, c.input.mouseDY, c.input.wheel, c.input.sprintHeld && c.fleet.current === null && c.player.velocity.lengthSq() < 0.5);
+    if (running) {
       const steps = Math.max(1, Math.ceil(simDt / SIM_STEP));
       const h = simDt / steps;
       for (let i = 0; i < steps; i++) this.simulate(h, live, i === 0);
-      this.frameVisuals(simDt, live);
+      this.visuals(simDt, live);
     }
-    timeUniform.value = this.time;
-    this.input.endFrame();
-    this.world.environment.follow(this.camera, this.cam.mode === 'orbit' ? 25 : this.player.position.x, this.cam.mode === 'orbit' ? 10 : this.player.position.z);
-    this.post.render(this.time, this.damagePulse);
-    this.lastWork = performance.now() - now;
+    timeUniform.value = c.time;
+    c.input.endFrame();
+    this.post.render(this.look);
   }
 
-  /** One fixed sub-step of gameplay. `first` gates once-per-frame edge inputs. */
+  private updateFade(dt: number): void {
+    const f = this.fade;
+    if (!f) return;
+    f.t += dt;
+    if (f.mid && f.t >= f.dur) {
+      const mid = f.mid;
+      f.mid = null;
+      mid();
+      this.c.hud.fade(0, f.dur);
+    }
+    if (f.t >= f.dur * 2) this.fade = null;
+  }
+
+  /** One fixed sub-step of the world. `first` gates once-per-frame edge inputs. */
   private simulate(dt: number, live: boolean, first: boolean): void {
-    const s = this.state;
-    // Traffic & ambient always run (title backdrop too).
-    const obstacles: Array<{ x: number; z: number }> = [this.player.position];
-    for (const v of this.vehicles) obstacles.push(v.position);
-    for (const e of this.spawner.pool) if (e.alive) obstacles.push(e.position);
-    this.traffic.update(dt, obstacles);
-    if (this.traffic.takeHonk(_honk) && s.phase === 'playing' && Math.hypot(_honk.x - this.player.position.x, _honk.z - this.player.position.z) < 30) this.audio.honk();
+    const c = this.c;
+    const title = this.phase === 'title';
+    const p = c.player;
+    c.time += dt;
 
-    if (!live) {
-      if (s.phase === 'ended') this.simulateCombatants(dt, false);
+    // Listener / focus point: the title camera's subject, otherwise the player.
+    const fx = title ? TITLE_CENTRE.x : p.position.x, fz = title ? TITLE_CENTRE.z : p.position.z;
+    const obstacles = this.obstacles;
+    obstacles.length = 0;
+    if (!title) obstacles.push(p.position);
+    for (const v of c.fleet.vehicles) obstacles.push(v.position);
+    for (const cp of this.crossingPoints) if (c.train.crossingClosed(cp.z)) obstacles.push(cp);
+    c.traffic.update(dt, obstacles, fx, fz, c.env.state.night);
+    if (c.traffic.takeHonk(_honk) && !title) {
+      const d = Math.hypot(_honk.x - p.position.x, _honk.z - p.position.z);
+      if (d < 40) c.audio.honk(d / 40);
+    }
+    if (c.train.update(dt, c.time, fx, fz)) c.audio.trainHorn(Math.min(1, Math.abs(c.train.headZ - fz) / 200));
+
+    const nf = this.npcFrame;
+    this.camera.getWorldDirection(_v1);
+    nf.camX = this.camera.position.x;
+    nf.camZ = this.camera.position.z;
+    nf.fwdX = _v1.x;
+    nf.fwdZ = _v1.z;
+    nf.hour = c.env.hour;
+    nf.night = c.env.isNight;
+    nf.weather = c.env.weather.kind;
+    nf.rain = c.env.weather.now.rain;
+    nf.honor = c.progress.honor;
+    if (title) {
+      nf.px = fx; nf.pz = fz;
+      nf.playerSpeed = 0;
+      nf.playerArmed = nf.aiming = nf.inVehicle = false;
+      c.npcs.update(dt, nf);
       return;
     }
 
-    s.update(dt);
-    this.combat.damageMultiplier = s.boostTimer > 0 ? 2 : 1;
+    const v = c.fleet.current;
+    if (first && live) this.handleKeys(dt);
+    const aiming = c.input.aimHeld && !v && p.alive && !p.frozen;
+    c.combat.damageMultiplier = c.boost > 0 ? 2 : 1;
 
-    // Vehicle enter/exit (edge-triggered).
-    if (first && this.input.wasPressed('KeyE')) this.toggleVehicle();
-
-    // Player / vehicle movement.
-    const aiming = this.input.aimHeld && !this.vehicle && this.player.alive;
-    if (this.vehicle) {
-      const v = this.vehicle;
-      const drive: DriveInput = {
-        throttle: this.input.axis('KeyS', 'KeyW', 'ArrowDown', 'ArrowUp'),
-        steer: this.input.axis('KeyD', 'KeyA', 'ArrowRight', 'ArrowLeft'),
-        handbrake: this.input.isDown('Space'),
-      };
-      const impact = v.update(dt, drive, this.world.collision);
-      if (impact) this.onCarImpact(impact.speed, impact.x, impact.z, impact.nx, impact.nz);
-      this.player.position.set(v.position.x, 0, v.position.z);
+    let drive: DriveInput | null = null;
+    if (v) {
+      drive = this.drive;
+      drive.throttle = c.input.axis('KeyS', 'KeyW', 'ArrowDown', 'ArrowUp');
+      drive.steer = c.input.axis('KeyD', 'KeyA', 'ArrowRight', 'ArrowLeft');
+      drive.handbrake = c.input.isDown('Space');
     } else {
-      const ev = this.player.update(dt, this.input, this.cam.yaw, this.cam.pitch, aiming, this.world.collision);
-      if (ev.footstep) this.audio.footstep(Math.hypot(this.player.velocity.x, this.player.velocity.z) > PLAYER.walkSpeed + 0.5);
-      if (ev.jumped) this.audio.jump();
-      if (ev.landed) this.audio.land();
-      this.combat.update(dt, this.input, first, this.camera, this.player, this.world.collision, this.spawner.pool, aiming, this.combatCb);
+      const ev = p.update(dt, c.input, c.cam.yaw, c.cam.pitch, aiming, c.collision);
+      const surface = surfaceAt(p.position.x, p.position.z);
+      if (ev.footstep) {
+        c.audio.footstep(p.sprinting, surface);
+        if (surface === 'sand' && p.sprinting && ++this.stepDust % 2 === 0) c.particles.dust(p.position.x, 0.1, p.position.z, 2, 0.4, _col.setRGB(0.55, 0.38, 0.32), 0.35, 0.25);
+      }
+      if (ev.jumped) c.audio.jump();
+      if (ev.rolled) {
+        c.audio.roll();
+        if (surface === 'sand' || surface === 'dirt') c.particles.dust(p.position.x, 0.1, p.position.z, 5, 0.9, _col.setRGB(0.55, 0.38, 0.32), 0.5, 0.3);
+      }
+      if (ev.landed) {
+        c.audio.land();
+        if (ev.hardLanding) c.cam.addTrauma(0.25);
+      }
     }
-    // Idle vehicles keep coasting/settling.
-    for (const v of this.vehicles) if (v !== this.vehicle) v.update(dt, null, this.world.collision);
-    this.resolveDynamicCollisions();
 
-    // Target velocity for enemy shot leading.
-    this.targetVel.subVectors(this.player.position, this.lastTargetPos).divideScalar(dt);
-    this.lastTargetPos.copy(this.player.position);
-
-    this.simulateCombatants(dt, true);
-    this.updateWaves(dt);
-
-    const collected = this.pickups.update(dt, this.time, this.player.position.x, this.player.position.z, this.player.alive, this.vehicle ? 2.6 : 1.4);
-    if (collected) this.onPickup(collected);
-
-    if (!this.player.alive && s.phase === 'playing') {
-      s.phase = 'ended';
-      this.dyingTimer = 2.8;
-      this.audio.gameOver();
-      this.hud.banner('SIGNAL LOST', 'FLATLINED', `${s.score.toLocaleString('en-US')} PTS`);
+    let driveBy: THREE.Vector3 | null = null;
+    if (v) {
+      _v2.copy(v.model.seat);
+      _v2.y = 1.2;
+      _v2.x += Math.sign(v.model.seat.x || 1) * 0.55;
+      driveBy = v.localToWorld(_v2, _v1);
     }
-  }
+    if (c.input.fireHeld || c.input.firePressed) this.rules.refreshTargets();
+    c.combat.update(dt, c.input, first, this.camera, p, c.collision, this.rules.targets, aiming, this.rules.combat, driveBy);
 
-  private simulateCombatants(dt: number, live: boolean): void {
-    this.aiCtx.targetAlive = this.player.alive && live;
-    this.aiCtx.targetInVehicle = this.vehicle !== null;
-    if (live) this.spawner.update(dt, this.player.position, {
-      onTelegraph: (x, z, kind) => {
-        _col.set(EnemySpawner.telegraphColor(kind));
-        this.fx.spawnBeam(x, z, _col);
-        this.fx.ring(x, 0.05, z, _col, 4, 0.9);
-        if (this.player.position.distanceTo(_v1.set(x, 0, z)) < 45) this.audio.spawnWhoosh();
+    c.fleet.update(dt, drive, c.env.weather.wetness, c.env.state.night);
+    this.rules.trackTarget(dt, true);
+    c.explosives.update(dt);
+    c.hostiles.update(dt, this.rules.ai, c.env.day, c.progress.flags);
+    c.bolts.update(dt, this.rules.boltTarget(), {
+      onHitTarget: (dmg, bx, bz) => {
+        if (c.fleet.current) c.fleet.current.hit(dmg * 0.5);
+        this.damagePlayer(c.fleet.current ? dmg * 0.6 : dmg, bx, bz);
       },
-      onSpawn: (e) => {
-        _col.set(EnemySpawner.telegraphColor(e.def.kind));
-        this.particles.burst(e.position.x, 1, e.position.z, 18, 6, _col, 0.14, 0.6, 2, 0.6);
-      },
+      onHitWorld: (x, y, z, nx, ny, nz) => c.particles.sparks(x, y, z, nx, ny, nz, 6, _col.set(PALETTE.ember)),
     });
-    for (const e of this.spawner.pool) {
-      if (!e.active) continue;
-      updateEnemy(e, dt, this.aiCtx);
+    c.wanted.update(dt, p.position.x, p.position.z, p.position.y, p.alive);
+
+    nf.px = p.position.x;
+    nf.pz = p.position.z;
+    nf.playerSpeed = Math.hypot(p.velocity.x, p.velocity.z);
+    nf.playerArmed = p.armed;
+    nf.aiming = aiming;
+    nf.inVehicle = v !== null;
+    nf.vehVX = v ? v.velocity.x : 0;
+    nf.vehVZ = v ? v.velocity.y : 0;
+    c.npcs.update(dt, nf);
+
+    const collected = c.pickups.update(dt, c.time, p.position.x, p.position.z, p.alive, v ? 2.6 : 1.4);
+    if (collected) this.rules.onPickup(collected, c.pickups.lastValue);
+    c.props.update(dt, c.time, p.position.x, p.position.z, p.alive, c.progress.shards, c.env.day);
+
+    // On foot on the rails when the freight comes through.
+    if (!v && p.alive && c.train.hits(p.position.x, p.position.z, PLAYER.radius)) {
+      const side = Math.sign(p.position.x - RAIL.x) || 1;
+      p.position.x = RAIL.x + side * 2.4;
+      p.velocity.set(side * 9, 4, c.train.velocityZ * 0.4);
+      this.damagePlayer(400, RAIL.x, p.position.z - c.train.velocityZ);
     }
-    const target = this.boltTarget();
-    this.bolts.update(dt, target, {
-      onHitTarget: (dmg, fx, fz) => this.damagePlayer(dmg, fx, fz),
-      onHitWorld: (x, y, z, nx, ny, nz) => this.particles.sparks(x, y, z, nx, ny, nz, 6, _col.set(PALETTE.ember)),
-    });
-  }
 
-  private boltTarget(): BoltTarget | null {
-    if (!this.player.alive || this.state.phase !== 'playing') return null;
-    const p = this.player.position;
-    if (this.vehicle) return { x: p.x, y0: 0, y1: 1.6, z: p.z, radius: 1.3 };
-    return { x: p.x, y0: p.y, y1: p.y + PLAYER.height, z: p.z, radius: PLAYER.radius + 0.08 };
-  }
+    c.missions.update(dt);
+    this.encounters.update(dt);
+    c.director.update(dt);
+    const facing = v ? v.heading : p.facing;
+    c.interactions.update(dt, p.position.x, p.position.z, facing, first && c.input.wasPressed('KeyE'), c.input.isDown('KeyE'), live && p.alive);
 
-  private updateWaves(dt: number): void {
-    const s = this.state;
-    const sp = this.spawner;
-    if (s.wavePhase === 'intro' || s.wavePhase === 'intermission') {
-      s.waveTimer -= dt;
-      const next = sp.wave + 1;
-      if (s.wavePhase === 'intro') this.hud.setObjective('Hostiles are moving in. Hold the plaza.');
-      else this.hud.setObjective(`Next wave in ${Math.ceil(Math.max(0, s.waveTimer))} — grab drops or find a ride`);
-      if (s.waveTimer <= 0) {
-        sp.startWave(next);
-        s.wavePhase = 'active';
-        this.hud.setWave(next, MISSION.totalWaves);
-        const final = next === MISSION.totalWaves;
-        this.hud.banner(final ? 'FINAL WAVE' : `WAVE ${next} / ${MISSION.totalWaves}`, final ? 'LAST STAND' : 'HOSTILES INBOUND', `${sp.spec.total} TARGETS`);
-        this.audio.missionStart();
-      }
-    } else {
-      this.hud.setObjective(sp.wave === MISSION.totalWaves ? 'Final wave — eliminate every hostile' : 'Eliminate the hostiles');
-      if (sp.waveCleared) {
-        s.wavesCleared = sp.wave;
-        const bonus = 250 * sp.wave + Math.round(this.player.health) * 2;
-        s.addScore(bonus);
-        this.player.heal(25);
-        this.audio.waveClear();
-        if (sp.isFinalWave) {
-          s.won = true;
-          s.addScore(2500);
-          this.audio.missionComplete();
-          this.hud.banner('MISSION COMPLETE', 'CITY SECURED', `+${bonus + 2500} BONUS`);
-          s.phase = 'ended';
-          this.dyingTimer = 3;
-        } else {
-          s.wavePhase = 'intermission';
-          s.waveTimer = 7;
-          this.hud.banner(`WAVE ${sp.wave} CLEARED`, 'STREETS QUIET', `+${bonus} BONUS · +25 HP`);
-        }
+    if (c.boost > 0) c.boost = Math.max(0, c.boost - dt);
+    if (this.tonicTimer > 0) {
+      this.tonicTimer -= dt;
+      if (this.tonicTimer <= 0) {
+        p.heal(50);
+        c.audio.pickup('health');
       }
     }
+    c.progress.count('playTime', dt);
+    if (v) c.progress.count('driven', v.velocity.length() * dt);
+    this.autosave -= dt;
+    if (this.autosave <= 0) {
+      this.autosave = AUTOSAVE_SECONDS;
+      if (live && !v) this.saveNow('Autosaved');
+    }
+    this.updateDeath(dt);
   }
 
-  // -------------------------------------------------------------- vehicles
-  private nearestVehicle(): Vehicle | null {
-    let best: Vehicle | null = null;
-    let bestD = 2.8;
-    for (const v of this.vehicles) {
-      for (let i = 0; i < v.hullCount; i++) {
-        v.hullPoint(i, _p);
-        const d = Math.hypot(_p.x - this.player.position.x, _p.z - this.player.position.z) - v.hullRadius;
-        if (d < bestD) { bestD = d; best = v; }
+  /** Edge-triggered keys that are not movement or weapons. */
+  private handleKeys(dt: number): void {
+    const c = this.c;
+    const input = c.input;
+    const p = c.player;
+    const v = c.fleet.current;
+    if (c.director.busy && (input.take('Enter') || (p.frozen && input.firePressed))) c.director.skip();
+    if (input.wasPressed('KeyV')) c.cam.swapShoulder();
+    if (v) {
+      if (input.wasPressed('KeyR')) {
+        const next = c.audio.station + 1 >= c.audio.stations.length ? -1 : c.audio.station + 1;
+        c.audio.setStation(next);
+        c.hud.toast(next < 0 ? 'Radio off' : c.audio.stations[next], 'info');
+      }
+      if (input.wasPressed('KeyH')) {
+        c.audio.honk(0);
+        c.npcs.honk(v.position.x, v.position.z, Math.sin(v.heading), Math.cos(v.heading));
+      }
+    } else if (input.wasPressed('KeyF') && p.alive && !p.busy && !p.frozen) {
+      if (c.progress.tonics <= 0) c.hud.toast('No tonic left.', 'warn');
+      else if (p.health >= p.maxHealth) c.hud.toast('You are in one piece.', 'info');
+      else {
+        c.progress.tonics--;
+        p.play('drink', 1.5);
+        this.tonicTimer = 1;
+        this.hudSync.refreshLoadout();
       }
     }
-    return best;
-  }
-
-  private toggleVehicle(): void {
-    if (!this.player.alive) return;
-    if (this.vehicle) {
-      const v = this.vehicle;
-      if (Math.abs(v.forwardSpeed) > 9) return;
-      const h = v.heading;
-      const rx = Math.cos(h), rz = -Math.sin(h), fx = Math.sin(h), fz = Math.cos(h);
-      const spots: Array<[number, number]> = [[rx * 2, rz * 2], [-rx * 2, -rz * 2], [-fx * 3.4, -fz * 3.4], [fx * 3.4, fz * 3.4]];
-      for (const [ox, oz] of spots) {
-        _v1.set(v.position.x + ox, 0, v.position.z + oz);
-        _v2.copy(_v1);
-        this.world.collision.resolveCircle(_v2, PLAYER.radius, PLAYER.stepHeight, PLAYER.height, { hit: false, nx: 0, nz: 0 });
-        if (_v2.distanceTo(_v1) < 0.05) {
-          v.occupied = false;
-          this.vehicle = null;
-          this.player.inVehicle = false;
-          this.player.position.copy(_v1);
-          this.player.velocity.set(0, 0, 0);
-          this.player.facing = h;
-          this.player.character.root.visible = true;
-          this.player.sync();
-          this.cam.mode = 'foot';
-          this.audio.carDoor();
-          this.audio.setEngine(false, 0, 0, 0);
-          return;
-        }
+    // Hold Backspace to walk away from the current mission.
+    if (c.missions.active && input.isDown('Backspace')) {
+      this.abandonHold += dt;
+      if (this.abandonHold > 1.2) {
+        this.abandonHold = 0;
+        c.missions.abandon();
       }
-      return;
-    }
-    const v = this.nearestVehicle();
-    if (!v) return;
-    this.vehicle = v;
-    v.occupied = true;
-    this.player.inVehicle = true;
-    this.player.character.root.visible = false;
-    this.combat.weapon.cancelReload();
-    this.cam.mode = 'vehicle';
-    this.audio.carDoor();
+    } else this.abandonHold = 0;
   }
 
-  private onCarImpact(speed: number, x: number, z: number, nx: number, nz: number): void {
-    this.particles.sparks(x - nx * 1, 0.6, z - nz * 1, nx, 0.2, nz, Math.min(24, Math.round(speed * 1.5)), _col.set(PALETTE.tan));
-    this.audio.crash(speed);
-    this.cam.addTrauma(Math.min(0.6, speed * 0.03));
-  }
-
-  /** Car vs traffic, enemies and the on-foot player; player vs idle cars. */
-  private resolveDynamicCollisions(): void {
-    const pv = this.vehicle;
-    // Player's car vs traffic.
-    if (pv) {
-      this.traffic.forEachHull((tx, tz, tr, idx) => {
-        for (let i = 0; i < pv.hullCount; i++) {
-          pv.hullPoint(i, _p);
-          const dx = _p.x - tx, dz = _p.z - tz;
-          const d = Math.hypot(dx, dz), min = tr + pv.hullRadius;
-          if (d < min && d > 1e-4) {
-            const nx = dx / d, nz = dz / d;
-            pv.position.x += nx * (min - d);
-            pv.position.z += nz * (min - d);
-            const imp = pv.bounce(nx, nz, _p.x, _p.z);
-            if (imp) { this.onCarImpact(imp.speed, imp.x, imp.z, nx, nz); this.traffic.knock(idx); }
-          }
-        }
-      });
-      // Ramming enemies.
-      const speed = Math.abs(pv.forwardSpeed);
-      for (const e of this.spawner.pool) {
-        if (!e.alive) continue;
-        for (let i = 0; i < pv.hullCount; i++) {
-          pv.hullPoint(i, _p);
-          const dx = e.position.x - _p.x, dz = e.position.z - _p.z;
-          const d = Math.hypot(dx, dz), min = pv.hullRadius + e.def.radius;
-          if (d >= min) continue;
-          if (speed > 6) {
-            e.velocity.set(pv.velocity.x * 0.6 + (dx / (d || 1)) * 4, 0, pv.velocity.y * 0.6 + (dz / (d || 1)) * 4);
-            e.kill();
-            this.onEnemyKilled(e, false, true);
-            pv.velocity.multiplyScalar(0.93);
-          } else if (d > 1e-4) {
-            e.position.x += (dx / d) * (min - d);
-            e.position.z += (dz / d) * (min - d);
-          }
-          break;
-        }
-      }
-    }
-    // Idle cars push characters out; traffic pushes the on-foot player.
-    const pushOut = (pos: THREE.Vector3, r: number) => {
-      for (const v of this.vehicles) {
-        if (v === pv) continue;
-        for (let i = 0; i < v.hullCount; i++) {
-          v.hullPoint(i, _p);
-          const dx = pos.x - _p.x, dz = pos.z - _p.z;
-          const d = Math.hypot(dx, dz), min = r + v.hullRadius;
-          if (d < min && d > 1e-4 && pos.y < 1.3) { pos.x += (dx / d) * (min - d); pos.z += (dz / d) * (min - d); }
-        }
-      }
-    };
-    if (!pv) {
-      pushOut(this.player.position, PLAYER.radius);
-      this.traffic.forEachHull((tx, tz, tr) => {
-        const dx = this.player.position.x - tx, dz = this.player.position.z - tz;
-        const d = Math.hypot(dx, dz), min = tr + PLAYER.radius;
-        if (d < min && d > 1e-4) { this.player.position.x += (dx / d) * (min - d); this.player.position.z += (dz / d) * (min - d); }
-      });
-    }
-    for (const e of this.spawner.pool) if (e.alive) pushOut(e.position, e.def.radius);
-  }
-
-  // ---------------------------------------------------------------- combat
-  private onShot(s: ShotResult): void {
-    const def = WEAPONS[s.weapon];
-    _col.set(def.color);
-    _v1.subVectors(s.to, s.from).normalize();
-    this.fx.muzzleFlash(s.from, _v1, _col, s.weapon === 'rifle' ? 0.42 : 0.34);
-    this.fx.tracer(s.from, s.to, _col, def.tracerWidth, def.tracerSpeed);
-    this.audio.shoot(s.weapon);
-    this.cam.addTrauma(def.shake);
-    this.cam.pitch -= def.recoil * (0.6 + Math.random() * 0.4);
-    if (s.hitWorld) {
-      this.particles.sparks(s.to.x, s.to.y, s.to.z, s.normal.x, s.normal.y, s.normal.z, s.weapon === 'rifle' ? 5 : 8, _col);
-    }
-    if (s.target instanceof Enemy) {
-      const e = s.target;
-      const killed = e.resolveDamage();
-      this.particles.burst(s.to.x, s.to.y, s.to.z, s.head ? 10 : 6, 4, _col.set(e.def.look.mysticalWestern), 0.09, 0.35, 8);
-      this.hud.damageNumber(s.to, s.damage, s.head);
-      this.audio.hitMarker(s.head);
-      this.hud.hitMarker(killed ? 'kill' : s.head ? 'head' : 'hit');
-      if (killed) this.onEnemyKilled(e, s.head, false);
-    }
-  }
-
-  private onEnemyKilled(e: Enemy, head: boolean, roadkill: boolean): void {
-    const pts = this.state.registerKill(e.def.score + (roadkill ? 75 : 0), head);
-    this.spawner.registerKill();
-    this.hud.feed(pts, e.def.label, roadkill ? 'ROADKILL' : head ? 'HEADSHOT' : this.state.multiplier > 1 ? `x${this.state.multiplier}` : '');
-    if (this.state.multiplier > 1) this.audio.combo(this.state.multiplier);
-    this.audio.enemyDie();
-    _col.set(e.def.look.mysticalWestern);
-    this.particles.burst(e.position.x, 1.1, e.position.z, 30, 7, _col, 0.16, 0.8, 9, 0.5);
-    this.fx.ring(e.position.x, 0.06, e.position.z, _col, 3.5, 0.5);
-    // Drops
-    const r = Math.random();
-    let kind: PickupKind | null = null;
-    if (this.player.health < 45 && r < 0.45) kind = 'health';
-    else if (r < 0.14) kind = 'health';
-    else if (r < 0.32) kind = 'ammo';
-    else if (r < 0.42) kind = 'armor';
-    else if (r < 0.47) kind = 'boost';
-    else if (r < 0.75) kind = 'cash';
-    if (kind) this.pickups.spawn(kind, e.position.x, e.position.z);
-  }
-
-  private onMelee(e: Enemy, dmg: number): void {
-    this.audio.melee();
-    this.damagePlayer(this.vehicle ? dmg * 0.5 : dmg, e.position.x, e.position.z);
-  }
-
-  private damagePlayer(dmg: number, fromX: number, fromZ: number): void {
-    if (!this.player.alive || this.state.phase !== 'playing') return;
-    const lost = this.player.damage(this.vehicle ? dmg * 0.6 : dmg);
-    const dx = fromX - this.player.position.x, dz = fromZ - this.player.position.z;
-    const yaw = this.cam.yaw;
+  private damagePlayer(amount: number, fromX: number, fromZ: number): void {
+    const c = this.c;
+    const p = c.player;
+    if (!p.alive || this.phase === 'title' || amount <= 0) return;
+    const lost = p.damage(amount, fromX, fromZ);
+    const dx = fromX - p.position.x, dz = fromZ - p.position.z;
+    const yaw = c.cam.yaw;
     const fwd = dx * -Math.sin(yaw) + dz * -Math.cos(yaw);
     const right = dx * Math.cos(yaw) + dz * -Math.sin(yaw);
-    this.hud.damage(lost / 40, Math.atan2(right, fwd));
-    this.damagePulse = Math.min(1, this.damagePulse + lost / 30);
-    this.cam.addTrauma(0.25);
-    this.audio.playerHurt();
+    c.hud.damage(lost / 40, Math.atan2(right, fwd));
+    this.rules.damagePulse = Math.min(1, this.rules.damagePulse + lost / 30);
+    c.cam.addTrauma(0.25);
+    c.audio.playerHurt();
   }
 
-  private onPickup(kind: PickupKind): void {
-    switch (kind) {
-      case 'health': this.player.heal(40); break;
-      case 'armor': this.player.addArmor(25); break;
-      case 'ammo': this.combat.weapons.rifle.addAmmo(64); break;
-      case 'boost': this.state.boostTimer = 10; break;
-      case 'cash': this.state.addScore(75 * this.state.multiplier); break;
+  private updateDeath(dt: number): void {
+    const c = this.c;
+    const p = c.player;
+    if (p.alive) return;
+    if (this.deathTimer < 0) {
+      this.deathTimer = 3.4;
+      if (c.fleet.current) c.fleet.exit(true);
+      c.progress.count('deaths');
+      c.audio.wasted();
+      c.audio.setEngine(false, 0, 0, 0);
+      c.hud.banner({ kicker: 'THE BASIN TAKES ITS DUE', title: 'DOWN IN THE DUST', tone: 'wasted' });
+      c.missions.onPlayerDied();
+      return;
     }
-    this.audio.pickup(kind);
-    this.hud.feed(kind === 'cash' ? 75 * this.state.multiplier : 0, PICKUP_LABEL[kind]);
-    _col.set(PALETTE.collectible);
-    this.fx.ring(this.player.position.x, 0.06, this.player.position.z, _col, 2.5, 0.4);
+    if (this.deathTimer === 0) return;
+    this.deathTimer = Math.max(0, this.deathTimer - dt / 0.4);
+    if (this.deathTimer === 0) c.fadeThrough(() => this.respawn(), 0.8);
+  }
+
+  private respawn(): void {
+    const c = this.c;
+    const p = c.player;
+    this.deathTimer = -1;
+    const retry = c.missions.retrying;
+    // Wake up at the nearer of Doc Vane's alley and the motel (once it is yours).
+    const doc = ANCHORS.cityClinicRespawn, motel = ANCHORS.motelRespawn;
+    const useMotel = c.progress.flags.has('safehouse') && Math.hypot(p.position.x - motel.x, p.position.z - motel.z) < Math.hypot(p.position.x - doc.x, p.position.z - doc.z);
+    const at = useMotel ? motel : doc;
+    _v1.set(at.x, 0, at.z);
+    p.spawn(_v1, at.yaw);
+    p.health = p.maxHealth;
+    p.armed = false;
+    c.combat.holstered = true;
+    p.character.setWeapon(null);
+    c.hud.setContext('foot');
+    c.cam.setMode('foot', 0);
+    c.cam.snapTo(p.position, p.facing + Math.PI);
+    c.wanted.clear(true);
+    c.bolts.clear();
+    if (retry) c.missions.restoreCheckpoint();
+    else {
+      const fee = Math.min(150, Math.round(c.progress.cash * 0.1));
+      c.progress.cash -= fee;
+      c.env.setTime(c.env.hour + 3, c.env.day + (c.env.hour + 3 >= 24 ? 1 : 0));
+      c.hud.toast(fee > 0 ? `${useMotel ? 'Dragged back to the Moonglow' : 'Doc Vane patched you up'}. It cost $${fee}.` : 'You come to, sore but breathing.', 'info');
+    }
+    this.rules.snapTarget();
+    this.hudSync.refreshLoadout();
+    if (this.endStats) this.showResults();
   }
 
   // --------------------------------------------------------------- visuals
-  private frameVisuals(dt: number, live: boolean): void {
-    const s = this.state;
-    if (s.phase === 'ended') {
-      this.cam.yaw += dt * 0.35; // slow cinematic drift around the final moment
-      if (this.dyingTimer > 0) {
-        this.dyingTimer -= dt / 0.35;
-        if (this.dyingTimer <= 0) this.endMission(s.won);
-      }
-    }
-    this.damagePulse = Math.max(0, this.damagePulse - dt * 2);
+  private visuals(dt: number, live: boolean): void {
+    const c = this.c;
+    const p = c.player;
+    const v = c.fleet.current;
+    const title = this.phase === 'title';
+    const fx = title ? TITLE_CENTRE.x : p.position.x, fz = title ? TITLE_CENTRE.z : p.position.z;
+
+    this.ambient.update(dt, fx, fz, title);
+    c.env.interior = this.ambient.interior;
+    c.env.update(dt, this.camera, fx, fz);
+    this.renderer.toneMappingExposure = c.env.exposure;
+    c.world.update(c.time, dt, fx, fz);
 
     // Camera
-    if (this.vehicle) this.cam.update(dt, this.vehicle.position, false, Math.abs(this.vehicle.forwardSpeed), this.vehicle.heading);
-    else this.cam.update(dt, this.player.position, live && this.input.aimHeld && this.player.alive, Math.hypot(this.player.velocity.x, this.player.velocity.z), 0);
-
-    if (!this.vehicle && !live) this.player.character.update(dt, { speed: 0, grounded: true, aim: 0, aimPitch: 0, kick: 0, swing: 0 });
-    for (const e of this.spawner.pool) if (e.active) e.updateVisual(dt, this.camera.position);
-    this.world.update(this.time);
-    this.fx.update(dt);
-    this.particles.update(dt);
-
-    // Steam from alley vents.
-    this.steamTimer -= dt;
-    if (this.steamTimer <= 0) {
-      this.steamTimer = 0.12;
-      _col.setRGB(0.38, 0.29, 0.28); // desert dust
-      for (const v of this.world.layout.steamVents) {
-        if (Math.abs(v.x - this.camera.position.x) > 60 || Math.abs(v.z - this.camera.position.z) > 60) continue;
-        this.particles.emit(v.x + (Math.random() - 0.5) * 0.4, 0.1, v.z + (Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.3, 1.2 + Math.random(), (Math.random() - 0.5) * 0.3, _col, 0.5, 2.2, -0.2, 0.5, 2.5);
-      }
+    const ci = this.camInput;
+    ci.interior = this.ambient.interior;
+    if (v) {
+      ci.aiming = false;
+      ci.speed = v.velocity.length();
+      ci.heading = v.heading;
+      ci.sprinting = false;
+      ci.lookBack = live && c.input.isDown('KeyC');
+      ci.chaseDistance = v.spec.camDistance;
+      ci.slip = v.lateralSpeed;
+      ci.velX = v.velocity.x;
+      ci.velZ = v.velocity.y;
+      c.cam.update(dt, v.position, ci);
+    } else {
+      ci.aiming = live && c.input.aimHeld && p.alive && !p.frozen;
+      ci.speed = Math.hypot(p.velocity.x, p.velocity.z);
+      ci.sprinting = p.sprinting;
+      ci.lookBack = false;
+      ci.slip = 0;
+      ci.velX = p.velocity.x;
+      ci.velZ = p.velocity.z;
+      c.cam.update(dt, p.position, ci);
+      if (title || p.frozen) p.idle(dt);
+      // Do not let the character fill the lens when the camera is squeezed against a wall.
+      if (p.alive && c.cam.mode === 'foot') p.character.root.visible = !c.cam.tooClose;
     }
 
-    // Vehicle feedback: engine audio, tyre smoke, underglow light.
-    if (this.vehicle && live) {
-      const v = this.vehicle;
-      const slip = Math.abs(v.lateralSpeed);
-      this.audio.setEngine(true, v.forwardSpeed, this.input.axis('KeyS', 'KeyW', 'ArrowDown', 'ArrowUp'), slip);
-      if (slip > 3.5 && Math.random() < 0.6) {
-        _col.setRGB(0.5, 0.4, 0.38);
-        for (const o of [-1.45]) {
-          const bx = v.position.x + Math.sin(v.heading) * o, bz = v.position.z + Math.cos(v.heading) * o;
-          this.particles.emit(bx, 0.25, bz, (Math.random() - 0.5), 0.6, (Math.random() - 0.5), _col, 0.7, 1.2, -0.3, 1, 3);
-        }
-      }
+    c.hostiles.updateVisuals(dt, this.camera.position, c.time);
+    c.fx.update(dt);
+    const wind = windUniform.value;
+    c.particles.update(dt, wind.x * wind.y * 2.2, wind.z * wind.y * 2.2);
+    c.particles.setLight(0.16 + (1 - c.env.state.night) * 0.84);
+
+    // Driving feedback: engine voice and real headlights at night.
+    if (v && live) {
+      c.audio.setEngine(true, v.forwardSpeed, c.input.axis('KeyS', 'KeyW', 'ArrowDown', 'ArrowUp'), Math.abs(v.lateralSpeed), v.kind, v.surface);
     }
+    if (v && v.lightsOn) {
+      const s = Math.sin(v.heading), co = Math.cos(v.heading);
+      this.headlight.position.set(v.position.x + s * 1.9, 0.9, v.position.z + co * 1.9);
+      this.headlight.target.position.set(v.position.x + s * 22, 0, v.position.z + co * 22);
+      this.headlight.intensity = 55 * c.env.state.night;
+    } else this.headlight.intensity = 0;
 
-    if (s.phase === 'playing' || s.phase === 'ended') this.updateHud(dt, live);
-  }
+    this.rules.damagePulse = Math.max(0, this.rules.damagePulse - dt * 2);
+    this.updateLook(v ? v.velocity.length() / v.spec.maxSpeed : 0);
+    c.audio.heartbeat(!title && p.alive && p.health < p.maxHealth * 0.25);
 
-  private updateHud(dt: number, live: boolean): void {
-    const s = this.state;
-    const w = this.combat.weapon;
-    this.hud.setScore(s.score, Math.max(this.records.bestScore, s.score));
-    this.hud.setCombo(s.multiplier, Math.max(0, s.comboTimer / MISSION.comboWindow));
-    this.hud.setHealth(this.player.health, PLAYER.maxHealth);
-    this.hud.setArmor(this.player.armor, PLAYER.maxArmor);
-    this.hud.setBoost(s.boostTimer);
-    this.hud.setWeapon(w, this.vehicle !== null);
-    this.hud.setEnemies(s.wavePhase === 'active' ? this.spawner.remaining : 0);
-    this.hud.setSpeed(this.vehicle ? this.vehicle.speedKmh : null, this.vehicle?.name);
-    const spread = (this.input.aimHeld ? w.def.aimSpread : w.def.spread) + w.bloom;
-    const px = (Math.tan(spread) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) * (window.innerHeight / 2);
-    this.hud.setCrosshair(!this.vehicle && this.player.alive && live, 6 + px);
-
-    // Interaction prompt
-    let prompt: string | null = null;
-    if (this.player.alive && live) {
-      if (this.vehicle) prompt = Math.abs(this.vehicle.forwardSpeed) > 9 ? null : '<kbd>E</kbd> EXIT VEHICLE';
-      else {
-        const v = this.nearestVehicle();
-        if (v) prompt = `<kbd>E</kbd> DRIVE ${v.name}`;
-        else if (w.mag === 0 && !w.reloading && w.reserve > 0) prompt = '<kbd>R</kbd> RELOAD';
-        else if (w.empty) prompt = `${w.def.name} DRY — <kbd>1</kbd> SWITCH TO PISTOL`;
-      }
-    }
-    this.hud.prompt(prompt);
-    this.hud.update(dt, this.camera, window.innerWidth, window.innerHeight);
-
-    this.radarTimer -= dt;
-    if (this.radarTimer <= 0) {
-      this.radarTimer = 1 / 20;
-      const blips = this.radarBlips;
-      blips.length = 0;
-      for (const e of this.spawner.pool) if (e.alive) blips.push({ x: e.position.x, z: e.position.z, color: '#E30016', size: 3.2 });
-      for (const v of this.vehicles) if (v !== this.vehicle) blips.push({ x: v.position.x, z: v.position.z, color: '#A5A29E', size: 3 });
-      this.pickups.forEachActive((x, z) => blips.push({ x, z, color: '#E96B74', size: 2.2 }));
-      this.hud.drawRadar(this.player.position.x, this.player.position.z, this.cam.yaw, blips);
+    if (!title) {
+      this.hudSync.frame(dt, live, ci.aiming);
+      if (this.settings.showFps) this.showFps(dt);
     }
   }
 
-  private trackPerformance(dt: number, work: number): void {
+  /** Post-processing parameters for this frame: grade, light shafts, speed blur. */
+  private updateLook(speedRatio: number): void {
+    const c = this.c;
+    const look = this.look;
+    const p = c.player;
+    const night = c.env.state.night;
+    look.damage = this.rules.damagePulse;
+    look.night = night;
+    const hurt = p.alive ? Math.max(0, 1 - p.health / (p.maxHealth * 0.4)) : 1;
+    look.saturation = 1.04 - hurt * 0.5;
+    look.tint.set(1.03, 0.985 - night * 0.015, 0.96 - night * 0.01);
+    look.blur = Math.max(0, speedRatio - 0.55) * 2;
+    // Light shafts only when the sun is up, in front of the camera and not clouded over.
+    const sun = c.env.sunDir;
+    _v1.copy(this.camera.position).addScaledVector(sun, 500).project(this.camera);
+    const onScreen = _v1.z < 1 && Math.abs(_v1.x) < 1.3 && Math.abs(_v1.y) < 1.3 && sun.y > 0.02;
+    const want = onScreen ? Math.min(1, c.env.directLight / 2) * (1 - c.env.weather.now.cloud * 0.9) * (1 - this.ambient.interior) : 0;
+    look.rays += (want - look.rays) * 0.1;
+    look.sunU = _v1.x * 0.5 + 0.5;
+    look.sunV = _v1.y * 0.5 + 0.5;
+  }
+
+  private showFps(dt: number): void {
     this.fpsAccum += dt;
     this.fpsFrames++;
-    if (this.fpsAccum >= 0.5) {
-      this.hud.setFps(`${Math.round(this.fpsFrames / this.fpsAccum)} FPS`);
-      this.fpsAccum = 0;
-      this.fpsFrames = 0;
-    }
-    // Adaptive resolution: trade pixels for frame rate on slower GPUs.
-    // Adaptive resolution: two consecutive slow windows (sub-40 FPS) step the
-    // render scale down; sustained headroom steps it back up. Very long frames
-    // (>125 ms) mean a throttled/background tab, not a slow GPU, and are ignored.
+    if (this.fpsAccum < 0.5) return;
+    this.c.hud.setFps(`${Math.round(this.fpsFrames / this.fpsAccum)} FPS`);
+    this.fpsAccum = 0;
+    this.fpsFrames = 0;
+  }
+
+  /**
+   * Adaptive resolution: two consecutive slow windows (sub-40 FPS) step the
+   * render scale down; sustained headroom steps it back up. Very long frames
+   * (>125 ms) mean a throttled/background tab, not a slow GPU, and are ignored.
+   */
+  private trackPerformance(dt: number): void {
     this.frameAccum += dt;
-    this.workAccum += work;
     this.frameCount++;
-    if (this.frameAccum >= 1.5) {
-      const avg = this.frameAccum / this.frameCount;
-      const prev = this.resolutionScale;
-      const slow = avg > 1 / 40 && avg < 0.125 && document.visibilityState === 'visible';
-      this.slowWindows = slow ? this.slowWindows + 1 : 0;
-      if (this.slowWindows >= 2) {
-        this.resolutionScale = Math.max(0.6, this.resolutionScale * 0.88);
-        this.slowWindows = 0;
-      } else if (avg < 1 / 57 && this.resolutionScale < 1) {
-        this.resolutionScale = Math.min(1, this.resolutionScale * 1.06);
-      }
-      if (prev !== this.resolutionScale) this.resize();
-      this.frameAccum = 0;
-      this.workAccum = 0;
-      this.frameCount = 0;
+    if (this.frameAccum < 1.5) return;
+    const avg = this.frameAccum / this.frameCount;
+    const prev = this.resolutionScale;
+    const slow = avg > 1 / 40 && avg < 0.125 && document.visibilityState === 'visible';
+    this.slowWindows = slow ? this.slowWindows + 1 : 0;
+    if (this.slowWindows >= 2) {
+      this.resolutionScale = Math.max(0.6, this.resolutionScale * 0.88);
+      this.slowWindows = 0;
+    } else if (avg < 1 / 57 && this.resolutionScale < 1) {
+      this.resolutionScale = Math.min(1, this.resolutionScale * 1.06);
     }
+    if (prev !== this.resolutionScale) this.resize();
+    this.frameAccum = 0;
+    this.frameCount = 0;
   }
 
   /** Exposed for automated smoke tests in development builds. */
   get debug() {
     return {
-      state: this.state,
-      player: this.player,
-      combat: this.combat,
-      spawner: this.spawner,
-      vehicles: this.vehicles,
-      cam: this.cam,
-      input: this.input,
-      world: this.world,
+      ctx: this.c,
       renderer: this.renderer,
-      enterNearestVehicle: () => this.toggleVehicle(),
-      currentVehicle: () => this.vehicle,
-      startMission: () => this.startMission(),
-      pause: () => this.pause(),
+      phase: () => this.phase,
+      newGame: () => this.newGame(),
+      continueGame: () => this.continueGame(),
+      pause: (tab?: PauseTab) => this.pause(tab),
       resume: () => this.resume(),
-      render: () => this.post.render(this.time, this.damagePulse),
+      toTitle: () => this.toTitle(),
+      render: () => this.post.render(this.look),
       /** Steps whole frames with synthetic timestamps (works even when rAF is throttled). */
       advance: (seconds: number, fps = 60) => {
         let t = this.lastFrame;
@@ -872,13 +1059,15 @@ export class Game {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.cleanup.forEach((fn) => fn());
-    this.input.dispose();
-    this.audio.dispose();
-    this.particles.dispose();
+    const c = this.c;
+    c.input.dispose();
+    c.audio.dispose();
+    c.particles.dispose();
     this.post.dispose();
-    this.world.environment.dispose();
-    for (const e of this.spawner.pool) e.dispose();
-    this.scene.traverse((o) => {
+    c.world.dispose();
+    c.hostiles.dispose();
+    c.npcs.dispose();
+    c.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
       mesh.geometry?.dispose();
       const m = mesh.material;
