@@ -30,10 +30,13 @@ export function initNav(): void {
     }).observe(hero);
   }
 
-  // Highlight the link for the section currently in view.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  // Highlight the link for the section currently in view. Only in-page links (`#id`) map to a
+  // section; links to other pages (the catalog) are not selectors and must be skipped.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')].filter((a) =>
+    /^#[\w-]+$/.test(a.getAttribute('href') ?? ''),
+  );
   const sections = links
-    .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
+    .map((a) => document.getElementById(a.getAttribute('href')!.slice(1)))
     .filter((s): s is HTMLElement => s !== null);
   const visible = new Map<Element, number>();
   const io = new IntersectionObserver(
