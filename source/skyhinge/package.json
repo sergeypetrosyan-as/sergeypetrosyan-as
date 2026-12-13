@@ -1,0 +1,22 @@
+{
+  "name": "skyhinge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SKYHINGE — Bells of the Stalled Dusk. An original card game where the only currency is time: hang bells on a shared twelve-hour dial and pull the sky toward dawn or dusk.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/engine.test.ts test/cards.test.ts test/ai.test.ts test/meta.test.ts",
+    "sim": "node test/balance.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bodoni-moda": "5.3.1",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@types/node": "22.10.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

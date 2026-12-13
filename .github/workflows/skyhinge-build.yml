@@ -1,0 +1,56 @@
+name: SKYHINGE build check
+
+# Type-checks, tests and builds SKYHINGE. GitHub Pages serves this repository
+# straight from `main`, so this workflow never deploys — it only verifies that
+# the source compiles and that the committed `games/skyhinge/` bundle is current.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/skyhinge/**'
+      - 'games/skyhinge/**'
+      - '.github/workflows/skyhinge-build.yml'
+  pull_request:
+    paths:
+      - 'source/skyhinge/**'
+      - 'games/skyhinge/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/skyhinge
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/skyhinge/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Check committed bundle is up to date
+        working-directory: .
+        run: |
+          if git status --porcelain -- games/skyhinge | grep -q .; then
+            echo "::warning::The committed games/skyhinge/ bundle differs from a fresh build. Run 'npm run build' in source/skyhinge and commit games/skyhinge/."
+            git status --short -- games/skyhinge
+          else
+            echo "games/skyhinge/ matches a fresh build."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skyhinge-dist
+          path: games/skyhinge
+          retention-days: 7

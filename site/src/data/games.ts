@@ -276,6 +276,29 @@ export const GAMES: Game[] = [
     platforms: ['desktop'],
     tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
   },
+  {
+    id: 'skyhinge',
+    title: 'SKYHINGE',
+    tagline: 'Bells of the Stalled Dusk',
+    description:
+      'A card game played on a clock. Hang bells on a shared twelve-hour dial; each turn the Hand moves one hour and whatever hangs there strikes, pulling a sky stuck at dusk toward Dawn or deeper into night. Heavy bells must hang far ahead, light ones strike now. Five foundries, 45 cards, an eight-night campaign and a daily challenge.',
+    genre: ['Card game', 'Strategy', 'Original rules'],
+    thumbnail: './arcade/media/skyhinge-card.webp',
+    thumbnailAlt: 'Card XX, Judgement: a bell swings in a tower whose clock holds its hand at twelve, while a ringer watches a red sun stuck half under the horizon',
+    status: 'playable',
+    playUrl: './games/skyhinge/',
+    sourceUrl: `${REPO}/tree/main/source/skyhinge`,
+    controls: [
+      { keys: ['Click', 'Drag'], action: 'Pick a card, hang it on a lit hour' },
+      { keys: ['Right-click'], action: 'Inspect a card or bell' },
+      { keys: ['1–6'], action: 'Select a card' },
+      { keys: ['Space'], action: 'Let the Hand move' },
+      { keys: ['R'], action: 'Recast' },
+      { keys: ['Esc'], action: 'Pause' },
+    ],
+    platforms: ['desktop', 'mobile'],
+    tech: ['TypeScript', 'Web Audio', 'Web Workers', 'Vite'],
+  },
 ];
 
 export const featuredGame = GAMES.find((g) => g.featured && g.status === 'playable') ?? GAMES.find((g) => g.status === 'playable');

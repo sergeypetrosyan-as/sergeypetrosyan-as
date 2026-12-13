@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="SKYHINGE — Bells of the Stalled Dusk. An original card game where you hang bells on a shared twelve-hour dial and pull a stopped sky toward dawn." />
+    <meta name="theme-color" content="#100c22" />
+    <title>SKYHINGE — Bells of the Stalled Dusk</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #100c22; }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <main id="app"></main>
+    <noscript>SKYHINGE needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+    <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
+    <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
+    <style>
+      #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
+      #arcade-back:hover,#arcade-back:focus-visible{opacity:1;background:rgba(114,21,29,.92);border-color:#E96B74}
+      #arcade-back:focus-visible{outline:2px solid #E96B74;outline-offset:2px}
+    </style>
+  </body>
+</html>

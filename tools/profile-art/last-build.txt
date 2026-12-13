@@ -8,5 +8,7 @@
 .\arcade\media\blackout-protocol-card.webp
 .\arcade\media\void-survivor-card.webp
 .\arcade\media\mystical-western-jump-card.webp
+.\arcade\media\tidewrit-card.webp
+.\arcade\media\skyhinge-card.webp
 .\site\public\og-image.jpg
 .\site\public\apple-touch-icon.png

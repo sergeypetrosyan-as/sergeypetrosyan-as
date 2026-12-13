@@ -672,6 +672,89 @@ const scenes = {
     figure(g, w * 0.34, h * 0.86, 22, { lantern: true, coat: true });
   },
 
+  // XX Judgement — the stalled dusk over a bell tower whose dial holds the Hand at XII.
+  skyhinge(g, w, h) {
+    sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.ember, 0.35) });
+    starfield(g, 0, 0, w, h * 0.5, { seed: 151, count: 55, alpha: 0.4, max: 1.3, color: P.ash });
+    grain(g, 0, 0, w, h, { seed: 153, density: 1.1, alpha: 0.07 });
+    // the sun, held half under the horizon for nine hundred years
+    const hy = h * 0.74;
+    const glow = g.createRadialGradient(w * 0.5, hy, 0, w * 0.5, hy, w * 0.6);
+    glow.addColorStop(0, rgba(P.rose, 0.55));
+    glow.addColorStop(1, rgba(P.rose, 0));
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = P.rose;
+    g.beginPath();
+    g.arc(w * 0.5, hy, 34, Math.PI, TAU);
+    g.fill();
+    mesa(g, -10, w * 0.42, hy, { seed: 155, height: 30, fill: mix(P.dusk, P.wine, 0.4), plateaus: 1, strataAlpha: 0.2, bottom: hy + 4 });
+    ground(g, w, h, hy, { seed: 156 });
+    // the tower
+    const tx = w * 0.62;
+    const tw = 74;
+    const top = h * 0.2;
+    g.fillStyle = P.ink;
+    g.fillRect(tx - tw / 2, top + 60, tw, hy - top - 60);
+    g.beginPath();
+    g.moveTo(tx - tw / 2 - 8, top + 62);
+    g.lineTo(tx, top - 26);
+    g.lineTo(tx + tw / 2 + 8, top + 62);
+    g.fill();
+    // the dial, the Hand on XII
+    const dy = top + 104;
+    g.fillStyle = P.bone;
+    g.beginPath();
+    g.arc(tx, dy, 27, 0, TAU);
+    g.fill();
+    g.strokeStyle = P.wine;
+    g.lineWidth = 2;
+    g.stroke();
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * TAU;
+      g.fillStyle = i === 0 ? P.red : P.wine;
+      g.beginPath();
+      g.arc(tx + Math.sin(a) * 20, dy - Math.cos(a) * 20, i === 0 ? 3.2 : 2, 0, TAU);
+      g.fill();
+    }
+    g.strokeStyle = P.ink;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(tx, dy + 4);
+    g.lineTo(tx, dy - 18);
+    g.stroke();
+    // the belfry and its bell, mid-swing
+    g.fillStyle = mix(P.wine, P.ink, 0.3);
+    g.fillRect(tx - 22, top + 18, 44, 36);
+    g.save();
+    g.translate(tx, top + 22);
+    g.rotate(-0.28);
+    g.fillStyle = P.tan;
+    g.beginPath();
+    g.moveTo(-5, 0);
+    g.quadraticCurveTo(-12, 6, -14, 26);
+    g.lineTo(14, 26);
+    g.quadraticCurveTo(12, 6, 5, 0);
+    g.closePath();
+    g.fill();
+    g.fillStyle = P.ink;
+    g.beginPath();
+    g.arc(0, 28, 3, 0, TAU);
+    g.fill();
+    g.restore();
+    // sound rings going out toward the dawn
+    g.strokeStyle = rgba(P.bone, 0.4);
+    g.lineWidth = 1.4;
+    for (const r of [44, 62, 82]) {
+      g.beginPath();
+      g.arc(tx, top + 40, r, -0.9, 0.2);
+      g.stroke();
+    }
+    stampStar(g, w * 0.18, h * 0.16, 7, { fill: P.rose, edge: P.bone });
+    // the ringer on the rope
+    figure(g, w * 0.3, hy + 2, 22, { coat: true });
+  },
+
   // XIX The Sun — the swarm circles; the Bulwark Field holds.
   'void-survivor'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: P.night });
@@ -736,6 +819,7 @@ export const CARDS = [
   { id: 'mystical-western-jump', title: 'MYSTICAL WESTERN JUMP: CYBERWORLD', n: 0, arcana: 'The Fool' },
   // A still card: it has no hover loop in the hub, so the `cards` group skips it.
   { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance', still: true },
+  { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement', still: true },
 ];
 
 /* ------------------------------------------------------------- card frame */
