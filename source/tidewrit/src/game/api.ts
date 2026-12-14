@@ -71,6 +71,7 @@ export interface PlayerView {
   breath: number;
   /** What the player may still glean by hand this ebb under Combine custom. */
   gleanLeft: number;
+  /** District id: the interface shows `districts.<id>`. */
   district: string;
 }
 
@@ -108,10 +109,12 @@ export type GameEvents = {
   prompt: { text: string | null; key: string };
   dialogue: { view: DialogueView | null };
   context: { panel: ContextPanel | null };
+  /** `caption` is an i18n key; `title` is the brand title. */
   cinematic: { active: boolean; title?: string; caption?: string };
   missions: { changed: string };
   saved: { slot: number };
-  ending: { title: string; text: string };
+  /** Which ending: 'open', 'hold' or 'sell' (text under `endings.<kind>`). */
+  ending: { kind: string };
   /** Sent after a new game or a load: the `Sim` instance behind `api.sim` has been replaced. */
   simReplaced: { fresh: boolean };
 };

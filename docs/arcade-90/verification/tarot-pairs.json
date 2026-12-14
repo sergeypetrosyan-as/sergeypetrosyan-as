@@ -3,8 +3,8 @@
   "title": "Tarot Pairs",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:37:39.476Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:28.554Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/tarot-pairs/"
+      "detail": "http://localhost:5409/games/tarot-pairs/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"Rank: Magician\",\"detail\":\"All eight pairs found with 0 misses in 8 turns.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"rank.magician\",\"detail\":\"game.winDetail\",\"params\":{\"count\":0,\"turns\":8}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The spread is lost\",\"detail\":\"Ten misses. You matched 0 of 8 pairs.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"pairs\":0}}"
     },
     {
       "name": "mobile first screen fits",

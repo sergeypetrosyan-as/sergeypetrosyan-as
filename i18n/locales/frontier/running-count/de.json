@@ -1,0 +1,53 @@
+{
+  "how": "Die Karten blitzen einzeln auf. Führe im Kopf eine laufende Summe: 2 bis 6 zählen plus eins, 7 bis 9 nichts, 10 bis Ass minus eins. Ist der Stapel durch, gib deine Summe ein. Drei Runden, jede schneller; zwei falsche Summen verlieren.",
+  "controls": [
+    {
+      "keys": [
+        "Geben tippen",
+        "Leertaste"
+      ],
+      "action": "Stapel starten"
+    },
+    {
+      "keys": [
+        "+",
+        "−",
+        "↑ ↓"
+      ],
+      "action": "Summe einstellen"
+    },
+    {
+      "keys": [
+        "Enter"
+      ],
+      "action": "Bestätigen"
+    }
+  ],
+  "hud": {
+    "round": "Runde",
+    "misses": "Fehler"
+  },
+  "game": {
+    "roundInfo": {
+      "one": "Runde {round} von {rounds}: {count} Karte, eine alle {gap} s",
+      "other": "Runde {round} von {rounds}: {count} Karten, eine alle {gap} s"
+    },
+    "deal": "Geben",
+    "intro": "Starte bei 0. Zähle nach der Tabelle. Keine Notizen, keine Finger.",
+    "ask": "Wie lautet deine Summe?",
+    "minusOne": "Minus eins",
+    "plusOne": "Plus eins",
+    "lock": "Bestätigen",
+    "deckDone": "Der Stapel ist durch. Gib die Summe ein, die du im Kopf hast.",
+    "cardOf": "Karte {n} von {total}",
+    "correct": "Richtig: Die Summe war {total}.",
+    "wrong": "Knapp daneben: Die Summe war {total}, du hast {guess} gesagt.",
+    "loseTitle": "Verzählt",
+    "loseDetail": "Knapp daneben: Die Summe war {total}, du hast {guess} gesagt. Zwei falsche Summen beenden das Spiel.",
+    "winTitle": "Kühler Kopf",
+    "winDetail": {
+      "one": "Alle drei Stapel gezählt, {count} Fehler.",
+      "other": "Alle drei Stapel gezählt, {count} Fehler."
+    }
+  }
+}

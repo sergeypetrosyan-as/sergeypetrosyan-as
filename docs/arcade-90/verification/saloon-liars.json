@@ -3,8 +3,8 @@
   "title": "Saloon Liars",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:33:48.313Z",
-  "base": "built output",
+  "at": "2026-12-13T17:59:08.480Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/saloon-liars/"
+      "detail": "http://localhost:5412/games/saloon-liars/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1200,\"title\":\"Every liar named\",\"detail\":\"You sorted all 3 rounds with 0 strikes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1200,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"rounds\":3,\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The sheriff gives up\",\"detail\":\"Three wrong accusations. You cleared 0 of 3 rounds.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"cleared\":0,\"count\":3}}"
     },
     {
       "name": "mobile first screen fits",

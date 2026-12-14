@@ -42,7 +42,7 @@ button { font: inherit; }
 .title-block { max-width: 620px; pointer-events: auto; }
 .eyebrow { margin: 0 0 10px; font: 600 0.85rem/1 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--saddle); display: flex; align-items: center; gap: 10px; }
 .eyebrow::before, .eyebrow::after { content: ''; width: 7px; height: 7px; background: var(--ember); transform: rotate(45deg); }
-.wordmark { position: relative; margin: 0; font: 400 clamp(3.6rem, 13vw, 8rem) / 0.95 var(--title); letter-spacing: 0.02em; color: var(--paper); display: inline-flex; overflow: visible; }
+.wordmark { position: relative; direction: ltr; margin: 0; font: 400 clamp(3.6rem, 13vw, 8rem) / 0.95 var(--title); letter-spacing: 0.02em; color: var(--paper); display: inline-flex; overflow: visible; }
 .wordmark span { display: inline-block; }
 .wordmark .u { color: var(--bone); text-shadow: 0 2px 0 var(--wine), 0 0 22px rgba(241, 237, 231, 0.18); }
 .wordmark .f { color: var(--rose); text-shadow: 0 2px 0 var(--wine), 0 0 22px rgba(233, 107, 116, 0.22); animation: unfall 2.6s cubic-bezier(.4, 0, .2, 1) both; }
@@ -63,6 +63,10 @@ button { font: inherit; }
 .tagline { margin: 18px 0 8px; font: 600 clamp(1.2rem, 2.6vw, 1.55rem) / 1.25 var(--display); color: var(--paper); }
 .premise { margin: 0 0 22px; max-width: 52ch; color: var(--tan); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Language switcher: title corner (inline end, away from the arcade link) and inside pause/settings. */
+.title-lang { position: fixed; top: max(10px, env(safe-area-inset-top)); inset-inline-end: max(10px, env(safe-area-inset-right)); z-index: 6; pointer-events: auto; }
+.panel-lang { justify-self: start; }
+.lsw { --lsw-font: var(--display); }
 
 /* Buttons: leather stamp. */
 .btn { min-height: 46px; padding: 0 20px; border-radius: 10px; border: 2px solid var(--ember); outline: 1px dashed rgba(211, 185, 183, 0.4); outline-offset: -6px; background: var(--surface); color: var(--paper); cursor: pointer; font: 600 1.02rem/1 var(--display); letter-spacing: 0.04em; transition: background .15s, border-color .15s, color .15s; }
@@ -71,7 +75,7 @@ button { font: inherit; }
 .btn.primary { background: var(--red); border-color: var(--wine); color: var(--bone); outline-color: rgba(241, 237, 231, 0.55); }
 .btn.primary:hover { background: #F0142A; background: color-mix(in srgb, var(--red) 85%, var(--bone)); }
 .btn.primary:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
-.btn kbd { color: inherit; border-color: currentColor; margin-left: 6px; background: transparent; }
+.btn kbd { color: inherit; border-color: currentColor; margin-inline-start: 6px; background: transparent; }
 .controls-line { margin: 18px 0 0; font-size: 0.9rem; color: var(--ash); display: grid; gap: 2px; }
 .best { margin: 10px 0 0; font: 600 0.95rem var(--display); color: var(--rose); font-variant-numeric: tabular-nums; }
 
@@ -94,7 +98,7 @@ button { font: inherit; }
 .check { display: flex; gap: 10px; align-items: center; }
 .check input { accent-color: var(--rose); width: 18px; height: 18px; }
 .district-list { display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
-.district { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(171, 11, 26, 0.75); background: var(--umber); color: var(--paper); text-align: left; cursor: pointer; font-family: var(--display); font-weight: 600; }
+.district { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(171, 11, 26, 0.75); background: var(--umber); color: var(--paper); text-align: start; cursor: pointer; font-family: var(--display); font-weight: 600; }
 .district:hover:not(:disabled) { border-color: var(--rose); background: var(--raised); }
 .district:disabled { opacity: 0.45; cursor: not-allowed; }
 .d-num { font: 700 1.2rem var(--display); color: var(--rose); font-variant-numeric: tabular-nums; }
@@ -115,10 +119,10 @@ button { font: inherit; }
 
 /* ---------------------------------------------------------------- HUD */
 .hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-.hud-district { position: absolute; left: 20px; top: 16px; display: grid; }
+.hud-district { position: absolute; inset-inline-start: 20px; top: 16px; display: grid; }
 .hud-district span { font: 600 0.78rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--saddle); }
 .hud-district strong { font: 700 1.6rem/1.05 var(--display); color: var(--paper); text-shadow: 0 1px 0 var(--ink); }
-.hud-lantern { position: absolute; right: 20px; top: 16px; display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; justify-items: end; }
+.hud-lantern { position: absolute; inset-inline-end: 20px; top: 16px; display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; justify-items: end; }
 .hud-lantern span { font: 600 0.78rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--saddle); }
 .hud-lantern strong { font: 700 1.6rem/1 var(--display); color: var(--rose); font-variant-numeric: tabular-nums; }
 .hud-lantern .meter { grid-column: 1 / -1; width: 150px; margin-top: 6px; }
@@ -129,7 +133,7 @@ button { font: inherit; }
 .hud-budget { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; font: 600 0.95rem var(--display); color: var(--bone); text-align: center; font-variant-numeric: tabular-nums; }
 .hud-budget.empty { color: var(--red); }
 .lens-size { font: 500 0.8rem var(--display); color: var(--ash); }
-.hud-hint { position: absolute; left: 20px; bottom: 74px; max-width: min(460px, calc(100vw - 40px)); margin: 0; padding: 10px 14px; border-radius: 8px; background: rgba(41, 9, 12, 0.9); border: 1px solid rgba(171, 11, 26, 0.6); border-left: 3px solid var(--rose); font-size: 0.98rem; }
+.hud-hint { position: absolute; inset-inline-start: 20px; bottom: 74px; max-width: min(460px, calc(100vw - 40px)); margin: 0; padding: 10px 14px; border-radius: 8px; background: rgba(41, 9, 12, 0.9); border: 1px solid rgba(171, 11, 26, 0.6); border-inline-start: 3px solid var(--rose); font-size: 0.98rem; }
 .hud-message { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); margin: 0; padding: 10px 18px; border-radius: 10px; background: rgba(41, 9, 12, 0.92); border: 2px solid var(--ember); outline: 1px dashed rgba(211, 185, 183, 0.4); outline-offset: -6px; color: var(--rose); font: 700 1rem var(--display); text-align: center; max-width: calc(100vw - 40px); }
 
 /* ---------------------------------------------------------------- ending */

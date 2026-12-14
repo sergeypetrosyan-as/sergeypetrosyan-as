@@ -3,8 +3,8 @@
   "title": "Lasso Loop",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:33:16.454Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:24.527Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/lasso-loop/"
+      "detail": "http://localhost:5405/games/lasso-loop/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"round\":0,\"caught\":0,\"miss\":0,\"spawned\":0,\"cool\":0,\"t\":3} -> {\"round\":0,\"caught\":0,\"miss\":1,\"spawned\":0,\"cool\":25,\"t\":6}"
+      "detail": "{\"round\":0,\"caught\":0,\"miss\":0,\"spawned\":0,\"cool\":0,\"t\":3} -> {\"round\":0,\"caught\":0,\"miss\":1,\"spawned\":1,\"cool\":13,\"t\":8}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"Whole herd roped\",\"detail\":\"You roped 12 steers with 3 misses to spare.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":12,\"spare\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The herd got away\",\"detail\":\"You roped 0 steers before the third miss.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

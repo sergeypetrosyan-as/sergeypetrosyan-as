@@ -1,0 +1,37 @@
+{
+  "how": "Steuere die Rautenlaterne durch die Schüsse des Mondes (rote Scheiben mit einem X) und schlüpfe durch die Lücken jedes Rings. Halte fünfundvierzig Sekunden bis zum Morgengrauen durch; drei Treffer löschen die Laterne.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Steuern (oder WASD)"
+    },
+    {
+      "keys": [
+        "Ziehen"
+      ],
+      "action": "Laterne mit Finger oder Maus verschieben"
+    }
+  ],
+  "hud": {
+    "lantern": "Laterne",
+    "dawnIn": "Morgen in",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "winTitle": "Der Morgen graut",
+    "winDetail": {
+      "one": "Die Laterne hat die ganze Nacht gehalten, mit {hp} von {count} Leben übrig.",
+      "other": "Die Laterne hat die ganze Nacht gehalten, mit {hp} von {count} Leben übrig."
+    },
+    "loseTitle": "Diese Nacht gehört dem Mond",
+    "loseDetail": {
+      "one": "Die Laterne erlosch nach {secs} von {count} Sekunde.",
+      "other": "Die Laterne erlosch nach {secs} von {count} Sekunden."
+    }
+  }
+}

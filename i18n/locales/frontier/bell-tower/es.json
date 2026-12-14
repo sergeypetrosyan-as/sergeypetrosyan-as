@@ -1,0 +1,61 @@
+{
+  "how": "Observa cómo suenan las campanas y repítelas en el mismo orden. Cada ronda añade una campana más. Toca un repique de ocho para ganar; se permiten dos grietas.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Tocar una campana"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Tocar esa campana"
+    }
+  ],
+  "hud": {
+    "peal": "Repique",
+    "cracks": "Grietas restantes"
+  },
+  "game": {
+    "bellAria": "Campana {n}",
+    "listen": "Escucha…",
+    "listenNote": {
+      "one": "Mira sonar {count} campana. Los cuadrados cuentan el repique; los círculos, tu respuesta.",
+      "many": "Mira sonar {count} campanas. Los cuadrados cuentan el repique; los círculos, tu respuesta.",
+      "other": "Mira sonar {count} campanas. Los cuadrados cuentan el repique; los círculos, tu respuesta."
+    },
+    "wellRung": "Bien tocado",
+    "wellRungNote": "Una campana más se suma al repique.",
+    "wrongBell": "Campana equivocada",
+    "wrongBellNote": {
+      "one": "Se abre una grieta. Queda {count}. Escucha otra vez.",
+      "many": "Se abre una grieta. Quedan {count}. Escucha otra vez.",
+      "other": "Se abre una grieta. Quedan {count}. Escucha otra vez."
+    },
+    "yourTurn": "Tu turno",
+    "yourTurnNote": {
+      "one": "Toca la {count} campana en el mismo orden.",
+      "many": "Toca las {count} campanas en el mismo orden.",
+      "other": "Toca las {count} campanas en el mismo orden."
+    },
+    "winTitle": "Un repique completo",
+    "winDetail": {
+      "one": "Repetiste las {goal} campanas y te queda {count} grieta.",
+      "many": "Repetiste las {goal} campanas y te quedan {count} grietas.",
+      "other": "Repetiste las {goal} campanas y te quedan {count} grietas."
+    },
+    "loseTitle": "La campana se raja",
+    "loseDetail": {
+      "one": "Sostuviste un repique de {count} campana antes del error.",
+      "many": "Sostuviste un repique de {count} campanas antes del error.",
+      "other": "Sostuviste un repique de {count} campanas antes del error."
+    }
+  }
+}

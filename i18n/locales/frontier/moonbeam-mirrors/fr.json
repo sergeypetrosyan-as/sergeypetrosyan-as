@@ -1,0 +1,35 @@
+{
+  "how": "La lune envoie un rayon depuis la gauche. Touchez un miroir pour inverser son inclinaison et regardez le rayon changer de route ; allumez toutes les lanternes avant d’épuiser vos tours.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic",
+        "Entrée"
+      ],
+      "action": "Basculer un miroir"
+    }
+  ],
+  "hud": {
+    "night": "Nuit",
+    "turns": "Tours"
+  },
+  "game": {
+    "board": "Plateau de miroirs",
+    "intro": "Touchez un miroir pour inverser son inclinaison. Allumez toutes les lanternes avant la fin des tours.",
+    "mirrorRising": "Miroir {x},{y}, incliné vers le haut",
+    "mirrorFalling": "Miroir {x},{y}, incliné vers le bas",
+    "winTitle": "Toutes les lanternes brûlent",
+    "winSummary": {
+      "one": "Le rayon de lune a atteint toutes les lanternes en {count} nuit.",
+      "many": "Le rayon de lune a atteint toutes les lanternes pendant les {count} nuits.",
+      "other": "Le rayon de lune a atteint toutes les lanternes pendant les {count} nuits."
+    },
+    "loseTitle": "La lune se couche",
+    "loseSummary": {
+      "one": "Plus de tours la nuit {night}, et {count} lanterne reste éteinte.",
+      "many": "Plus de tours la nuit {night}, et {count} lanternes restent éteintes.",
+      "other": "Plus de tours la nuit {night}, et {count} lanternes restent éteintes."
+    }
+  }
+}

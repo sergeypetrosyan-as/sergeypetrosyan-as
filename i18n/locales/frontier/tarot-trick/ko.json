@@ -1,0 +1,39 @@
+{
+  "how": "트릭마다 상대가 카드를 앞면으로 냅니다. 내 카드 한 장으로 응수하세요. 높은 쪽이 상품 별을 가져갑니다(1은 15를 이깁니다). 별 9개 중 5개를 얻으면 핸드 승리, 두 핸드를 이기세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "손패에서 카드 내기"
+    }
+  ],
+  "hud": {
+    "hand": "핸드",
+    "stars": "별",
+    "handsWon": "이긴 핸드"
+  },
+  "game": {
+    "prizesAria": "트릭별 상품",
+    "beats15": "15를 이김",
+    "world": "세계",
+    "rivalLeads": "상대의 선공",
+    "youAnswer": "나의 응수",
+    "playCard": "{card} 카드 내기",
+    "prompt": {
+      "other": "트릭 {trick}: 상품은 별 {count}개. 상대 카드를 이기거나, 낮은 카드를 버리고 높은 카드를 아끼세요."
+    },
+    "youTake": {
+      "other": "{mine} 대 {rival}, 승리: 별 {count}개 획득."
+    },
+    "rivalTakes": {
+      "other": "{mine} 대 {rival}, 패배: 상대가 별 {count}개 획득."
+    },
+    "winTitle": "행운이 당신 편입니다",
+    "loseTitle": "상대가 패를 읽었다",
+    "summary": {
+      "other": "{count}핸드 중 {wins}핸드 승리 (마지막 핸드 별 {me} 대 {foe})."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "how": "Tippe auf eine Spalte, um deinen knochenfarbenen Sternstein fallen zu lassen. Bring vier in eine Reihe – waagerecht, senkrecht oder diagonal –, bevor es die roten X-Steine des Gegners tun. Jede Revanche bringt einen klügeren Gegner.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Stein in diese Spalte werfen"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Leertaste"
+      ],
+      "action": "Zielen und werfen"
+    }
+  ],
+  "hud": {
+    "rival": "Gegner",
+    "stones": "Steine"
+  },
+  "game": {
+    "drop": "Werfen",
+    "winTitle": "Vier in einer Reihe",
+    "winDetail": {
+      "one": "Du hast den Gegner „{rival}“ mit {count} Wurf geschlagen.",
+      "other": "Du hast den Gegner „{rival}“ mit {count} Würfen geschlagen."
+    },
+    "loseTitle": "Der Gegner bringt vier in eine Reihe",
+    "loseDetail": "Der Gegner „{rival}“ hat gewonnen. Achte auf drei in einer Reihe.",
+    "drawTitle": "Canyon voll: Unentschieden",
+    "drawDetail": "Niemand hat vier in eine Reihe gebracht, also hält der Gegner den Pass."
+  },
+  "rivals": {
+    "greenhorn": "Grünschnabel",
+    "drifter": "Herumtreiber",
+    "gunslinger": "Revolverheld",
+    "marshal": "Marshal"
+  }
+}

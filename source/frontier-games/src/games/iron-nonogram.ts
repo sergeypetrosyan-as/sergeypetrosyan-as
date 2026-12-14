@@ -47,8 +47,8 @@ export default function ironNonogram(ctx: Ctx): Instance {
 
   const grid = h('div', { class: 'in-grid' });
   const note = h('p', { class: 'mw-note', role: 'status' });
-  const bFill = h('button', { class: 'mw-chip on', type: 'button', 'aria-pressed': 'true', 'data-mode': 'fill', onclick: () => setMode('fill') }, '■ Brand');
-  const bMark = h('button', { class: 'mw-chip', type: 'button', 'aria-pressed': 'false', 'data-mode': 'mark', onclick: () => setMode('mark') }, '✕ Mark empty');
+  const bFill = h('button', { class: 'mw-chip on', type: 'button', 'aria-pressed': 'true', 'data-mode': 'fill', onclick: () => setMode('fill') }, '■ ', ctx.text('game.toolBrand'));
+  const bMark = h('button', { class: 'mw-chip', type: 'button', 'aria-pressed': 'false', 'data-mode': 'mark', onclick: () => setMode('mark') }, '✕ ', ctx.text('game.toolMark'));
   const style = h('style', null, `
     .in{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:10px}
     .in-grid{width:100%;display:grid;gap:3px;padding:8px;border:2px solid var(--mw-ember);border-radius:10px;background:var(--mw-role-surface-raised)}
@@ -67,7 +67,7 @@ export default function ironNonogram(ctx: Ctx): Instance {
     mode = m; bFill.classList.toggle('on', m === 'fill'); bMark.classList.toggle('on', m === 'mark');
     bFill.setAttribute('aria-pressed', String(m === 'fill')); bMark.setAttribute('aria-pressed', String(m === 'mark'));
   }
-  function hud(): void { ctx.hud('Brand', `${round + 1}/${SIZES.length}`); ctx.hud('Mistakes', `${mistakes}/${MAX_MISTAKES}`); ctx.hud('Time', `${Math.floor(time)}s`); }
+  function hud(): void { ctx.hud('hud.brand', `${round + 1}/${SIZES.length}`); ctx.hud('hud.mistakes', `${mistakes}/${MAX_MISTAKES}`); ctx.hud('hud.time', ctx.t('hud.seconds', { s: Math.floor(time) })); }
   function lineDone(cells: number[], truth: number[]): boolean { return truth.every((v, i) => !v || cells[i] === 1) && cells.every((v, i) => v !== 1 || truth[i] === 1); }
   function render(): void {
     const rows = sol.map(runsOf), cols = sol[0].map((_, c) => runsOf(sol.map((r) => r[c])));
@@ -77,7 +77,7 @@ export default function ironNonogram(ctx: Ctx): Instance {
       kids.push(h('span', { class: 'in-clue' + (lineDone(st[r], sol[r]) ? ' done' : '') }, ...rows[r].map((v) => h('span', null, v))));
       for (let c = 0; c < n; c++) {
         const s = st[r][c], brand = doneT >= 0 && s === 1;
-        kids.push(h('button', { class: 'in-c' + (s === 1 ? ' f' : s === 2 ? ' x' : '') + (brand ? ' brand' : ''), type: 'button', 'data-cell': `${r}-${c}`, 'aria-label': `Row ${r + 1} column ${c + 1}, ${s === 1 ? 'branded' : s === 2 ? 'marked empty' : 'open'}`, onclick: () => tap(r, c) }, s === 1 ? '■' : s === 2 ? '✕' : ''));
+        kids.push(h('button', { class: 'in-c' + (s === 1 ? ' f' : s === 2 ? ' x' : '') + (brand ? ' brand' : ''), type: 'button', 'data-cell': `${r}-${c}`, 'aria-label': ctx.t(s === 1 ? 'game.cellBranded' : s === 2 ? 'game.cellEmpty' : 'game.cellOpen', { row: r + 1, col: c + 1 }), onclick: () => tap(r, c) }, s === 1 ? '■' : s === 2 ? '✕' : ''));
       }
     }
     grid.style.gridTemplateColumns = `minmax(46px,1.5fr) repeat(${n}, minmax(0,1fr))`;
@@ -93,7 +93,7 @@ export default function ironNonogram(ctx: Ctx): Instance {
       if (solvable(sol)) break;
     }
     st = sol.map((r) => r.map(() => 0)); doneT = -1;
-    note.textContent = 'Numbers are the lengths of filled runs in each row and column. Struck-through numbers are finished.';
+    ctx.bind(note, 'game.rules');
     render(); hud();
   }
   /** The one action: tap a cell in the current mode. A wrong guess costs a mistake and reveals the truth. */
@@ -102,10 +102,10 @@ export default function ironNonogram(ctx: Ctx): Instance {
     const filled = sol[r][c] === 1;
     st[r][c] = filled ? 1 : 2;
     const right = (mode === 'fill') === filled;
-    if (right) ctx.sfx('tap'); else { mistakes++; ctx.sfx('bad'); note.textContent = filled ? 'That cell was iron: revealed.' : 'That cell was empty: marked.'; }
+    if (right) ctx.sfx('tap'); else { mistakes++; ctx.sfx('bad'); ctx.bind(note, filled ? 'game.wasIron' : 'game.wasEmpty'); }
     hud();
-    if (mistakes >= MAX_MISTAKES) { render(); ctx.finish({ result: 'lose', score, title: 'The iron cooled', detail: `Three wrong cells on brand ${round + 1}. Deduce from the runs, do not guess.` }); return; }
-    if (sol.every((row, i) => row.every((v, j) => !v || st[i][j] === 1))) { doneT = 0; ctx.sfx('good'); score += 300 + Math.max(0, 100 - Math.floor(time)); note.textContent = 'Branded!'; }
+    if (mistakes >= MAX_MISTAKES) { render(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { brand: round + 1 } }); return; }
+    if (sol.every((row, i) => row.every((v, j) => !v || st[i][j] === 1))) { doneT = 0; ctx.sfx('good'); score += 300 + Math.max(0, 100 - Math.floor(time)); ctx.bind(note, 'game.branded'); }
     render();
   }
   function update(dt: number): void {
@@ -114,11 +114,12 @@ export default function ironNonogram(ctx: Ctx): Instance {
       doneT += dt;
       if (doneT >= DONE_T) {
         round++;
-        if (round >= SIZES.length) { round = SIZES.length - 1; ctx.finish({ result: 'win', score: score + (MAX_MISTAKES - mistakes) * 100, title: 'All brands burned in', detail: `Three brands in ${Math.floor(time)} seconds with ${mistakes} mistakes.` }); }
+        if (round >= SIZES.length) { round = SIZES.length - 1; ctx.finish({ result: 'win', score: score + (MAX_MISTAKES - mistakes) * 100, title: 'game.winTitle', detail: 'game.winSummary', params: { seconds: Math.floor(time), count: mistakes } }); }
         else build();
       }
     } else { const before = Math.floor(time); time += dt; if (Math.floor(time) !== before) hud(); }
   }
+  ctx.onLang(() => { if (sol.length) { render(); hud(); } }); // cell labels and the time unit are composed at render time
   ctx.loop(update, () => {});
 
   return {

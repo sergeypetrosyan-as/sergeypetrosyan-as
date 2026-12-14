@@ -5,6 +5,8 @@ import { DIFF, K } from '../sim/vision.ts';
 import { hackables } from '../sim/world.ts';
 
 import type { GameRenderer, RenderOpts } from './types.ts';
+import { canvasFont } from '../../../../i18n/src';
+import { fmt1, t } from '../l10n.ts';
 export type { RenderOpts } from './types.ts';
 
 interface Palette { patrol: string; suspicious: string; alert: string; search: string; camera: string; cyan: string; amber: string; red: string; green: string }
@@ -419,14 +421,14 @@ export class Renderer implements GameRenderer {
       ctx.restore();
       if (looped && c.loopT < 9000) {
         ctx.fillStyle = '#ebe2dd';
-        ctx.font = `700 ${Math.round(ts * 0.28)}px "Zilla Slab", Georgia, serif`;
+        ctx.font = canvasFont(`700 ${Math.round(ts * 0.28)}px "Zilla Slab", Georgia, serif`);
         ctx.textAlign = 'center';
-        ctx.fillText(`LOOP ${c.loopT.toFixed(1)}`, x, y - ts * 0.4);
+        ctx.fillText(t('world.loopTimer', { secs: fmt1(c.loopT) }), x, y - ts * 0.4);
       } else if (looped) {
         ctx.fillStyle = '#857e7c';
-        ctx.font = `700 ${Math.round(ts * 0.26)}px "Zilla Slab", Georgia, serif`;
+        ctx.font = canvasFont(`700 ${Math.round(ts * 0.26)}px "Zilla Slab", Georgia, serif`);
         ctx.textAlign = 'center';
-        ctx.fillText('OFFLINE', x, y - ts * 0.4);
+        ctx.fillText(t('world.offline'), x, y - ts * 0.4);
       } else if (c.sus > 1) {
         this.susBar(x, y - ts * 0.42, ts, c.sus, pal);
       }

@@ -1,0 +1,39 @@
+{
+  "how": "Tocca una volta per lanciare un’unica scintilla sul campo di barili di polvere alla deriva. Ogni barile che tocca esplode e passa il fuoco, quindi scegli il punto da cui una scintilla ne raggiunge di più.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Lancia la scintilla (un anello tratteggiato ne mostra la portata)"
+    }
+  ],
+  "hud": {
+    "level": "Livello",
+    "lit": "Accesi"
+  },
+  "game": {
+    "aim": "Tocca una volta per lanciare la scintilla",
+    "watch": "Guarda la reazione a catena",
+    "fieldLit": "Campo in fiamme",
+    "notEnough": "Troppo pochi accesi",
+    "goal": {
+      "one": "Accendi {target} su {count} barile",
+      "many": "Accendi {target} su {count} di barili",
+      "other": "Accendi {target} su {count} barili"
+    },
+    "loseTitle": "La catena si è spenta",
+    "loseDetail": {
+      "one": "Livello {level}: {count} barile acceso, ne servivano {target}.",
+      "many": "Livello {level}: {count} di barili accesi, ne servivano {target}.",
+      "other": "Livello {level}: {count} barili accesi, ne servivano {target}."
+    },
+    "winTitle": "È saltato tutto il campo",
+    "winDetail": {
+      "one": "{count} campo in fiamme.",
+      "many": "Tutti i {count} di campi in fiamme.",
+      "other": "Tutti i {count} campi in fiamme."
+    }
+  }
+}

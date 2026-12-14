@@ -1,0 +1,49 @@
+{
+  "how": "Choisissez une pièce de clôture, faites-la pivoter, puis touchez l’enclos pour la poser. Remplissez chaque case de trois enclos avant la fin du temps.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Choisir une pièce, puis la poser"
+    },
+    {
+      "keys": [
+        "Pivoter",
+        "R"
+      ],
+      "action": "Tourner la pièce d’un quart de tour"
+    },
+    {
+      "keys": [
+        "Toucher une pièce posée"
+      ],
+      "action": "La reprendre"
+    }
+  ],
+  "hud": {
+    "corral": "Enclos",
+    "left": "Restantes",
+    "time": "Temps"
+  },
+  "game": {
+    "corral": "Enclos",
+    "rotate": "Pivoter (R)",
+    "note": "Choisissez une pièce, faites-la pivoter, puis touchez l’enclos. Touchez une pièce posée pour la reprendre.",
+    "piece": "Pièce {letter}",
+    "empty": "Vide",
+    "winTitle": "Tous les enclos fermés",
+    "winDetail": {
+      "one": "Les trois enclos remplis avec {count} seconde d’avance.",
+      "many": "Les trois enclos remplis avec {count} secondes d’avance.",
+      "other": "Les trois enclos remplis avec {count} secondes d’avance."
+    },
+    "loseTitle": "Temps écoulé",
+    "loseDetail": {
+      "one": "Vous avez fermé {sealed} enclos sur {count}.",
+      "many": "Vous avez fermé {sealed} enclos sur {count}.",
+      "other": "Vous avez fermé {sealed} enclos sur {count}."
+    }
+  }
+}

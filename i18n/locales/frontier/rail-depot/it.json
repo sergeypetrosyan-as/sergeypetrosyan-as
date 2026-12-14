@@ -1,0 +1,65 @@
+{
+  "how": "Le casse si accumulano nello scalo. Scegli quale treno riempie l’unico caricatore, poi spedisci i treni pieni. Se lo scalo trabocca, il turno è perso. Resisti per tre turni.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca Carica",
+        "1 2 3"
+      ],
+      "action": "Punta il caricatore su un treno"
+    },
+    {
+      "keys": [
+        "Tocca Invia",
+        "Q W E"
+      ],
+      "action": "Spedisci quel treno"
+    }
+  ],
+  "hud": {
+    "shift": "Turno",
+    "sent": "Spedite"
+  },
+  "pad": {
+    "load1": "Carica 1",
+    "load2": "Carica 2",
+    "load3": "Carica 3",
+    "send1": "Invia 1",
+    "send2": "Invia 2",
+    "send3": "Invia 3"
+  },
+  "cargo": {
+    "silver": "Argento",
+    "cattle": "Bestiame",
+    "grain": "Grano",
+    "timber": "Legname"
+  },
+  "train": {
+    "silver": "{g} Treno dell’argento",
+    "cattle": "{g} Treno del bestiame",
+    "grain": "{g} Treno del grano",
+    "timber": "{g} Treno del legname"
+  },
+  "game": {
+    "yard": "Scalo",
+    "fullSoon": "QUASI PIENO",
+    "load": "Carica",
+    "send": "Invia",
+    "loadAria": "Carica al binario {n}",
+    "sendAria": "Invia il treno del binario {n}",
+    "nextTrain": "Prossimo treno tra {sec} s",
+    "intro": "Carica un treno la cui merce si sta accumulando, poi invialo. I binari vuoti ricevono presto un nuovo treno.",
+    "loseTitle": "Scalo traboccante",
+    "loseSummary": {
+      "one": "Nel turno {shift} il carico è finito sulla linea principale. Spedita {count} cassa.",
+      "many": "Nel turno {shift} il carico è finito sulla linea principale. Spedite {count} casse.",
+      "other": "Nel turno {shift} il carico è finito sulla linea principale. Spedite {count} casse."
+    },
+    "winTitle": "Il deposito non si è fermato",
+    "winSummary": {
+      "one": "Tre turni senza traboccare; {count} cassa spedita.",
+      "many": "Tre turni senza traboccare; {count} casse spedite.",
+      "other": "Tre turni senza traboccare; {count} casse spedite."
+    }
+  }
+}

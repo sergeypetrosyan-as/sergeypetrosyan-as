@@ -9,8 +9,8 @@ interface Car { id: number; x: number; y: number; len: number; v: boolean; mail:
 export default function wagonJam(ctx: Ctx): Instance {
   let cars: Car[] = [], sol: [number, number][] = [], par = 0, limit = 0, moves = 0, sel = -1, lastId = -1, solved = false;
   const els: HTMLElement[] = [];
-  const board = h('div', { class: 'wj-board', 'aria-label': 'Wagon yard' });
-  const gate = h('div', { class: 'wj-gate' }, h('span', null, 'GATE'));
+  const board = ctx.bindAttr(h('div', { class: 'wj-board' }), 'aria-label', 'game.yard');
+  const gate = h('div', { class: 'wj-gate' }, h('span', null, ctx.text('game.gate')));
   const note = h('p', { class: 'mw-note', role: 'status' });
   const style = h('style', null, `
     .wj{width:100%;max-width:min(420px,62vh);display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -46,7 +46,7 @@ export default function wagonJam(ctx: Ctx): Instance {
     const t = v ? 'M12 3 L19 11 H5 Z M12 21 L19 13 H5 Z' : 'M3 12 L11 5 V19 Z M21 12 L13 5 V19 Z';
     return h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: t, fill: 'currentColor' })) as unknown as SVGElement;
   }
-  function hud(): void { ctx.hud('Moves', `${moves}/${limit}`); ctx.hud('Par', par); }
+  function hud(): void { ctx.hud('hud.moves', `${moves}/${limit}`); ctx.hud('hud.par', par); }
   function select(i: number): void { sel = i; els.forEach((e, k) => e.classList.toggle('sel', k === i)); }
   /** The one action: slide wagon `i` so its lead edge sits at lane position `p`. Consecutive slides of one wagon count once. */
   function slide(i: number, p: number): void {
@@ -60,8 +60,8 @@ export default function wagonJam(ctx: Ctx): Instance {
     lastId = i; place(i); ctx.sfx('tap'); hud();
     if (c.mail && c.x + c.len === N) {
       solved = true; ctx.sfx('win');
-      ctx.finish({ result: 'win', score: Math.max(100, 1000 - 60 * Math.max(0, moves - par)), title: 'Mail gets through', detail: `The gate is clear in ${moves} moves. Par was ${par}.` });
-    } else if (moves >= limit) ctx.finish({ result: 'lose', score: 0, title: 'Jammed up', detail: `You ran out of the ${limit} moves allowed before the mail reached the gate.` });
+      ctx.finish({ result: 'win', score: Math.max(100, 1000 - 60 * Math.max(0, moves - par)), title: 'game.winTitle', detail: 'game.winDetail', params: { count: moves, par } });
+    } else if (moves >= limit) ctx.finish({ result: 'lose', score: 0, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: limit } });
   }
 
   function solve(cs: Car[]): [number, number][] | null {
@@ -120,8 +120,9 @@ export default function wagonJam(ctx: Ctx): Instance {
   function mount(): void {
     board.replaceChildren(); els.length = 0;
     cars.forEach((c, i) => {
-      const e = h('div', { class: `wj-car${c.mail ? ' mail' : ''}`, tabindex: 0, role: 'button', 'data-car': i, 'aria-label': c.mail ? 'Mail wagon' : `Wagon ${i}, slides ${c.v ? 'up and down' : 'left and right'}`, onclick: () => select(i), onfocus: () => select(i) },
-        c.mail ? 'MAIL' : null, arrows(c.v));
+      const e = h('div', { class: `wj-car${c.mail ? ' mail' : ''}`, tabindex: 0, role: 'button', 'data-car': i, onclick: () => select(i), onfocus: () => select(i) },
+        c.mail ? ctx.text('game.mail') : null, arrows(c.v));
+      ctx.bindAttr(e, 'aria-label', c.mail ? 'game.mailWagon' : c.v ? 'game.wagonUpDown' : 'game.wagonLeftRight', { n: i });
       els.push(e); board.append(e); place(i);
     });
   }
@@ -156,7 +157,7 @@ export default function wagonJam(ctx: Ctx): Instance {
     reset(seed) {
       build(seed); moves = 0; sel = -1; lastId = -1; solved = false; drag = null; limit = par + 10;
       mount(); hud();
-      note.textContent = 'Drag a wagon along its lane (or select it and use the arrow keys). Roll the MAIL wagon out of the gate.';
+      ctx.bind(note, 'game.note');
     },
     probe: () => ({ sel, moves, cars: cars.map((c) => pos(c)).join('') }),
     play(kind) {

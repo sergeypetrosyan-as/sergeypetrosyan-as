@@ -1,0 +1,47 @@
+{
+  "how": "Observez la lampe du récepteur : elle émet une dépêche de points brefs et de traits longs. Puis renvoyez-la : touchez pour un point, maintenez pour un trait, et marquez des pauses aussi longues que les siennes.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Espace"
+      ],
+      "action": "Point"
+    },
+    {
+      "keys": [
+        "Maintenir",
+        "Espace"
+      ],
+      "action": "Trait"
+    }
+  ],
+  "hud": {
+    "message": "Dépêche",
+    "marks": "Signes"
+  },
+  "game": {
+    "sounder": "RÉCEPTEUR",
+    "tape": "Bande de papier",
+    "key": "MANIPULATEUR",
+    "listen": "Écoutez la ligne",
+    "listenNote": "Éclat bref = point, éclat long = trait. Les longues pauses comptent aussi.",
+    "yourTurn": "À vous",
+    "yourTurnNote": "Touchez pour un point, maintenez pour un trait. Attendez plus longtemps là où la pause était longue.",
+    "stillTalking": "Patience : la ligne parle encore.",
+    "received": "Dépêche reçue",
+    "receivedNote": "Copie nette. La suivante sera plus longue.",
+    "tooSoon": "Trop tôt : cette pause était longue.",
+    "tooLate": "Trop tard : cette pause était courte.",
+    "wantDash": "C’était un trait : maintenez le manipulateur plus longtemps.",
+    "wantDot": "C’était un point : touchez brièvement.",
+    "quiet": "Vous avez laissé la ligne se taire.",
+    "loseTitle": "La ligne est morte",
+    "winTitle": "Dépêche transmise",
+    "summary": {
+      "one": "{count} dépêche renvoyée sans faute.",
+      "many": "Les {count} dépêches renvoyées sans faute.",
+      "other": "Les {count} dépêches renvoyées sans faute."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "how": "Touchez une case pour choisir ce que pousse chaque parcelle à chaque saison. Le blé et le maïs épuisent la terre, les haricots et la jachère la régénèrent, et chaque saison a une commande du marché à honorer.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Changer de culture"
+    },
+    {
+      "keys": [
+        "Marché"
+      ],
+      "action": "Livrer la récolte"
+    }
+  ],
+  "hud": {
+    "year": "Année",
+    "markets": "Marchés"
+  },
+  "game": {
+    "market": "Porter la récolte au marché",
+    "soilAria": "Terre {n} sur 3",
+    "plotSoil": "Parcelle",
+    "noOrder": "Pas de commande",
+    "sep": ", ",
+    "plot": "Parcelle {n}",
+    "cellAria": "Parcelle {plot}, {season} : {crop}. Touchez pour changer de culture.",
+    "cellAriaStarved": "Parcelle {plot}, {season} : {crop}, affamée. Touchez pour changer de culture.",
+    "delivered": "Livré",
+    "crops": {
+      "rest": "Jachère",
+      "wheat": "Blé",
+      "beans": "Haricots",
+      "corn": "Maïs"
+    },
+    "cropShort": {
+      "wheat": "B",
+      "beans": "H",
+      "corn": "M"
+    },
+    "seasons": {
+      "spring": "Printemps",
+      "summer": "Été",
+      "autumn": "Automne",
+      "winter": "Hiver"
+    },
+    "rules": "Touchez une case pour alterner jachère, blé, haricots et maïs. Le blé demande 1 de terre, le maïs 2, les haricots en ajoutent 1, la jachère 2. Les cultures affamées sont barrées.",
+    "allFilled": "Toutes les commandes honorées !",
+    "unfilled": {
+      "spring": "La commande du printemps n’a pas été honorée. Marchés restants : {count}.",
+      "summer": "La commande de l’été n’a pas été honorée. Marchés restants : {count}.",
+      "autumn": "La commande de l’automne n’a pas été honorée. Marchés restants : {count}.",
+      "winter": "La commande de l’hiver n’a pas été honorée. Marchés restants : {count}."
+    },
+    "loseTitle": "Le marché vous a renvoyé",
+    "loseSummary": {
+      "spring": "Les commandes du printemps de l’année {year} n’ont jamais été honorées. Prévoyez la terre avant de semer.",
+      "summer": "Les commandes de l’été de l’année {year} n’ont jamais été honorées. Prévoyez la terre avant de semer.",
+      "autumn": "Les commandes de l’automne de l’année {year} n’ont jamais été honorées. Prévoyez la terre avant de semer.",
+      "winter": "Les commandes de l’hiver de l’année {year} n’ont jamais été honorées. Prévoyez la terre avant de semer."
+    },
+    "winTitle": "Champs et marché rassasiés",
+    "winSummary": "Trois années de commandes honorées."
+  }
+}

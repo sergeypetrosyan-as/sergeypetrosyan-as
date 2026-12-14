@@ -1,0 +1,38 @@
+{
+  "how": "Zieh das Fadenkreuz über die Flügel und lass los, um einen Kiesel zu werfen. Er landet erst 0,9 s später – ziel also dorthin, wo eine Lücke sein wird, nicht wo sie jetzt ist. Zwei saubere Würfe schaffen eine Flügelstufe; schaff alle fünf.",
+  "controls": [
+    {
+      "keys": [
+        "Ziehen",
+        "← ↑ ↓ →"
+      ],
+      "action": "Fadenkreuz ausrichten"
+    },
+    {
+      "keys": [
+        "Loslassen",
+        "Leertaste"
+      ],
+      "action": "Kiesel werfen"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Flügelstufe",
+    "passes": "Saubere Würfe",
+    "pebbles": "Kiesel"
+  },
+  "game": {
+    "throw": "Werfen",
+    "hint": "Ziehen zum Zielen, loslassen zum Werfen. Landet nach 0,9 s.",
+    "struck": "Flügel getroffen",
+    "through": "Durch die Lücke",
+    "speedUp": "Die Flügel drehen schneller",
+    "winTitle": "Die Mühle gehört dir",
+    "winDetail": {
+      "one": "Alle Flügelstufen geschafft, {count} Kiesel übrig.",
+      "other": "Alle Flügelstufen geschafft, {count} Kiesel übrig."
+    },
+    "loseTitle": "Keine Kiesel mehr",
+    "loseDetail": "Du hast Flügelstufe {level} von {total} erreicht."
+  }
+}

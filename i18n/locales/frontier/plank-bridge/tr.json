@@ -1,0 +1,47 @@
+{
+  "how": "Ayak dikmek ya da sökmek için açıklığın altına dokun, sonra arabayı gönder. Hiçbir tahta aralığı yükünün sınırından uzun olamaz ve ayak sayın sınırlı. Kaya işaretleri bazı noktaları yasaklar.",
+  "controls": [
+    {
+      "keys": [
+        "Noktaya dokun",
+        "← →",
+        "Boşluk"
+      ],
+      "action": "Ayak dik ya da sök"
+    },
+    {
+      "keys": [
+        "Düğme",
+        "Enter"
+      ],
+      "action": "Arabayı gönder"
+    }
+  ],
+  "hud": {
+    "span": "Açıklık",
+    "pillars": "Ayaklar",
+    "collapses": "Çöküşler"
+  },
+  "game": {
+    "pillar": "Ayak",
+    "send": "Arabayı gönder",
+    "gapLimit": "Aralık sınırı {max}: hiçbir tahta aralığı daha uzun olamaz.",
+    "rock": "Orası som kaya: ayak sığmaz.",
+    "noPillars": {
+      "one": "Yalnızca {count} ayak var. Önce birini sök.",
+      "other": "Yalnızca {count} ayak var. Önce birini sök."
+    },
+    "rolls": "Araba ilerliyor…",
+    "snap": "Çat! {run} uzunluğundaki aralık {max} sınırını aşıyor.",
+    "crossed": "Geçtin! Daha geniş açıklık, daha ağır yük.",
+    "tons": "{w} t",
+    "wagonLoad": "Araba yükü {w} t",
+    "winTitle": "Bütün açıklıklar geçildi",
+    "winSummary": {
+      "one": "Dört köprü {count} çöküşle dayandı.",
+      "other": "Dört köprü {count} çöküşle dayandı."
+    },
+    "loseTitle": "Kanyon kazandı",
+    "loseSummary": "{span}. açıklıkta üç çöküş."
+  }
+}

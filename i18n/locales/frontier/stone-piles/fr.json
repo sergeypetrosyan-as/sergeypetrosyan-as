@@ -1,0 +1,71 @@
+{
+  "how": "Touchez une pierre pour la marquer avec toutes celles à sa droite dans ce tas, puis appuyez sur Prendre les pierres. Vous jouez à tour de rôle avec le rival ; celui qui prend la toute dernière pierre perd. Gagnez deux manches sur trois.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Marquer des pierres dans un tas"
+    },
+    {
+      "keys": [
+        "Prendre les pierres"
+      ],
+      "action": "Retirer les pierres marquées"
+    },
+    {
+      "keys": [
+        "Indice"
+      ],
+      "action": "Montrer un coup sûr (deux en tout)"
+    }
+  ],
+  "hud": {
+    "game": "Manche",
+    "you": "Vos victoires",
+    "rival": "Victoires du rival",
+    "hints": "Indices"
+  },
+  "game": {
+    "take": "Prendre les pierres",
+    "hint": "Indice",
+    "takeFrom": {
+      "one": "Prendre {count} pierre du tas {pile}",
+      "many": "Prendre {count} pierres du tas {pile}",
+      "other": "Prendre {count} pierres du tas {pile}"
+    },
+    "pileAria": {
+      "one": "Tas {pile}, {count} pierre",
+      "many": "Tas {pile}, {count} pierres",
+      "other": "Tas {pile}, {count} pierres"
+    },
+    "stoneAria": {
+      "one": "Tas {pile} : prendre {count} pierre",
+      "many": "Tas {pile} : prendre {count} pierres",
+      "other": "Tas {pile} : prendre {count} pierres"
+    },
+    "intro": "Touchez une pierre pour la marquer avec toutes celles à sa droite, puis appuyez sur Prendre les pierres. Qui prend la dernière pierre perd.",
+    "pondering": "Le rival réfléchit…",
+    "rivalTook": {
+      "one": "Le rival a pris {count} pierre du tas {pile}. À vous.",
+      "many": "Le rival a pris {count} pierres du tas {pile}. À vous.",
+      "other": "Le rival a pris {count} pierres du tas {pile}. À vous."
+    },
+    "rivalLast": "Le rival a pris la dernière pierre. Manche pour vous.",
+    "youLast": "Vous avez pris la dernière pierre. Manche pour le rival.",
+    "hintSay": {
+      "one": "Indice : prenez {count} pierre du tas {pile}.",
+      "many": "Indice : prenez {count} pierres du tas {pile}.",
+      "other": "Indice : prenez {count} pierres du tas {pile}."
+    },
+    "winTitle": "Le rival est battu",
+    "winSummary": {
+      "one": "Manches gagnées : {wins} sur {count}, sans jamais prendre la dernière pierre.",
+      "many": "Manches gagnées : {wins} sur {count}, sans jamais prendre la dernière pierre.",
+      "other": "Manches gagnées : {wins} sur {count}, sans jamais prendre la dernière pierre."
+    },
+    "loseTitle": "Le rival a eu le dernier mot",
+    "loseSummary": "Quand il ne reste que des pierres isolées, laissez-en un nombre impair au rival."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "how": "Tap a glowing neighbour star to hop there. Three chart cards show hidden shapes: hop along the dotted lanes to trace one exactly and it lights up in the sky.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click",
+        "Enter"
+      ],
+      "action": "Hop to a neighbouring star"
+    }
+  ],
+  "hud": {
+    "hopsLeft": "Hops left",
+    "charts": "Charts"
+  },
+  "game": {
+    "skyAria": "Night sky of stars",
+    "intro": "Hop along the dotted lanes. Trace one of the chart shapes exactly, start to end, to reveal it in the sky.",
+    "star": {
+      "plain": "Star {n}",
+      "here": "Star {n}, you are here",
+      "reach": "Star {n}, hop here"
+    },
+    "chart": {
+      "found": "Chart: {name}, found",
+      "unknown": "Chart: unknown shape",
+      "find": "Find this shape"
+    },
+    "winTitle": "The sky is charted",
+    "winDetail": {
+      "one": "All three constellations traced with {count} hop to spare.",
+      "other": "All three constellations traced with {count} hops to spare."
+    },
+    "loseTitle": "Dawn breaks",
+    "loseDetail": {
+      "one": "Out of hops with {count} constellation still hidden.",
+      "other": "Out of hops with {count} constellations still hidden."
+    }
+  },
+  "figName": {
+    "lasso": "The Lasso",
+    "rattler": "The Rattler",
+    "spur": "The Spur",
+    "canteen": "The Canteen",
+    "saddle": "The Saddle"
+  },
+  "figTraced": {
+    "lasso": "You traced the Lasso. Chart collected.",
+    "rattler": "You traced the Rattler. Chart collected.",
+    "spur": "You traced the Spur. Chart collected.",
+    "canteen": "You traced the Canteen. Chart collected.",
+    "saddle": "You traced the Saddle. Chart collected."
+  }
+}

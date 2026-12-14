@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { Emitter, clamp, fmtClock, smoothstep } from '../core/util.ts';
+import { clockOf, goodAmount, metresPlain, num, onLangChange, placeName, resultText, roleName, t } from '../i18n.ts';
 import { Actors } from '../entities/actors.ts';
 import { FollowCamera, Player } from '../entities/player.ts';
 import * as act from '../sim/actions.ts';
-import { GOOD_INFO, createState } from '../sim/data.ts';
+import { createState } from '../sim/data.ts';
 import { Sim } from '../sim/sim.ts';
 import { tideRate } from '../sim/tide.ts';
 import type { Result } from '../sim/types.ts';
@@ -42,19 +43,20 @@ interface SaveFile {
 
 const DEFAULT_SETTINGS: Settings = { quality: 'high', master: 0.8, music: 0.6, sfx: 0.8, sensitivity: 1, invertY: false, timeScale: 1, fov: 62, hints: true };
 
+/** The district id under a point; the HUD shows `districts.<id>`. */
 function districtOf(x: number, z: number, ground: number): string {
   const inPad = (i: number, m: number): boolean => Math.abs(x - PADS[i][0]) < PADS[i][2] + m && Math.abs(z - PADS[i][1]) < PADS[i][3] + m;
-  if (Math.abs(z - WEIR.z) < 8 && x > WEIR.x0 - 4 && x < WEIR.x1 + 4) return 'The Weir';
-  if (inPad(0, 10)) return 'Sluicegate';
-  if (inPad(1, 8)) return 'The Low Rows';
-  if (inPad(2, 8)) return "The Rakers' Yard";
-  if (inPad(3, 6)) return 'The Salt Pans';
-  if (inPad(4, 10)) return 'The Drowned Quarter';
-  if (inPad(6, 10)) return 'Drycrown';
-  if (Math.hypot(x - SITE.hulk.x, z - SITE.hulk.z) < 40) return 'The Hulk';
-  if (ground < 1.9) return 'The Flats';
-  if (ground > 13) return 'The High Moor';
-  return 'The Strand';
+  if (Math.abs(z - WEIR.z) < 8 && x > WEIR.x0 - 4 && x < WEIR.x1 + 4) return 'weir';
+  if (inPad(0, 10)) return 'sluicegate';
+  if (inPad(1, 8)) return 'lowRows';
+  if (inPad(2, 8)) return 'yard';
+  if (inPad(3, 6)) return 'pans';
+  if (inPad(4, 10)) return 'drowned';
+  if (inPad(6, 10)) return 'drycrown';
+  if (Math.hypot(x - SITE.hulk.x, z - SITE.hulk.z) < 40) return 'hulk';
+  if (ground < 1.9) return 'flats';
+  if (ground > 13) return 'moor';
+  return 'strand';
 }
 
 /**
@@ -97,7 +99,7 @@ export class Game implements GameApi {
   private frameCount = 0;
   private simUnsubs: (() => void)[] = [];
   private storyHost: StoryHost;
-  private endingPending: { title: string; text: string } | null = null;
+  private endingPending: string | null = null;
   private drowning = false;
 
   constructor(canvas: HTMLCanvasElement, audio: AudioApi) {
@@ -119,7 +121,7 @@ export class Game implements GameApi {
       toast: (text, tone) => this.events.emit('toast', { text, tone }),
       openContext: (panel) => this.openContext(panel),
       giveSkimmer: () => this.giveSkimmer(true),
-      ending: (title, text) => (this.endingPending = { title, text }),
+      ending: (kind) => (this.endingPending = kind),
       sfx: (name) => this.audio.sfx(name),
       music: (mood) => this.setMusic(mood, 90),
       save: () => this.save(0),
@@ -133,6 +135,8 @@ export class Game implements GameApi {
       if (this.mode === 'playing' && !this.uiOpen) this.input.lock();
     });
     window.addEventListener('resize', () => this.resize());
+    // A language switch re-sends the interaction prompt in the new language on the next frame.
+    onLangChange(() => (this.promptText = '\u0000'));
     this.cinema.onShot = (shot) => this.events.emit('cinematic', { active: !!shot, title: shot?.title, caption: shot?.caption });
   }
 
@@ -144,15 +148,15 @@ export class Game implements GameApi {
       requestAnimationFrame(() => r());
       window.setTimeout(r, 120);
     });
-    const progress = (p: number, label: string): void => this.events.emit('loading', { progress: p, label });
+    const progress = (p: number, label: string): void => this.events.emit('loading', { progress: p, label: t(`loading.${label}`) });
     this.setMode('loading');
-    progress(0.03, 'Reading the almanac');
+    progress(0.03, 'almanac');
     await frame();
     await frame();
     const q = QUALITY[this.settings.quality];
     this.world = new World(this.scene, (site) => this.sim.plot(site)?.elev, q.veg, progress);
     await frame();
-    progress(0.82, 'Waking the Low Rows');
+    progress(0.82, 'waking');
     this.actors = new Actors(this.world);
     this.gleaning = new Gleaning(this.world);
     this.hero = new Player(this.world.mats);
@@ -172,7 +176,7 @@ export class Game implements GameApi {
     this.camera.lookAt(-80, 0, 0);
     this.world.update(0.016, this.sim, new THREE.Vector3(-80, 3, 0), this.renderer);
     this.renderer.compile(this.scene, this.camera);
-    progress(1, 'Low water');
+    progress(1, 'lowWater');
     await frame();
     this.setMode('menu');
     this.audio.music('menu');
@@ -188,21 +192,21 @@ export class Game implements GameApi {
         this.warnedTide = false;
         if (this.mode !== 'playing') return;
         this.audio.bell(high ? 2 : 1, this.world.built.bell.x, this.world.built.bell.z);
-        this.events.emit('toast', { text: `${high ? 'High' : 'Low'} water — ${level.toFixed(1)} m. The tide has turned.`, tone: 'tide' });
+        this.events.emit('toast', { text: t(high ? 'toasts.highWater' : 'toasts.lowWater', { level: metresPlain(level) }), tone: 'tide' });
       }),
       ev.on('day', () => {
         if (this.mode === 'playing' || this.mode === 'paused') this.save(0);
       }),
       ev.on('flood', ({ plot }) => {
-        if (plot.owner === 'player' && this.mode === 'playing') this.events.emit('toast', { text: `${plot.name} is flooding.`, tone: 'bad' });
+        if (plot.owner === 'player' && this.mode === 'playing') this.events.emit('toast', { text: t('toasts.flooding', { place: placeName(plot.name) }), tone: 'bad' });
       }),
       ev.on('bankRun', ({ started }) => {
-        if (this.mode === 'playing') this.events.emit('toast', { text: started ? 'A run on the Sluice Bank has begun.' : 'The run on the Bank is over.', tone: started ? 'bad' : 'info' });
+        if (this.mode === 'playing') this.events.emit('toast', { text: t(started ? 'toasts.runStarted' : 'toasts.runOver'), tone: started ? 'bad' : 'info' });
       }),
       ev.on('paperDue', ({ paper, paid }) => {
         if (this.mode !== 'playing') return;
         this.audio.sfx(paid ? 'stamp' : 'deny');
-        this.events.emit('toast', { text: paid ? `Your note for ${paper.amount.toFixed(0)} marks was presented and paid.` : 'A note of yours was presented — and you could not pay it.', tone: paid ? 'good' : 'bad' });
+        this.events.emit('toast', { text: paid ? t('toasts.notePaid', { amount: num(paper.amount) }) : t('toasts.noteUnpaid'), tone: paid ? 'good' : 'bad' });
       }),
     ];
     this.actors.bind(this.sim);
@@ -277,7 +281,7 @@ export class Game implements GameApi {
   }
   mapMarks(): MapMark[] {
     const marks = this.story.marks();
-    if (this.hero.hasSkimmer && !this.hero.mounted) marks.push({ x: this.hero.skimmer.pos.x, z: this.hero.skimmer.pos.z, label: 'Your mudskate', kind: 'skimmer' });
+    if (this.hero.hasSkimmer && !this.hero.mounted) marks.push({ x: this.hero.skimmer.pos.x, z: this.hero.skimmer.pos.z, label: t('map.mudskate'), kind: 'skimmer' });
     return marks;
   }
   sites(): Site[] {
@@ -310,7 +314,7 @@ export class Game implements GameApi {
     this.cinema.play(INTRO, () => {
       this.setMode('playing');
       this.input.lock();
-      this.events.emit('toast', { text: 'Tab opens your ledger. E to use, F to board. Watch the tide gauge.', tone: 'info' });
+      this.events.emit('toast', { text: t('toasts.welcome'), tone: 'info' });
       this.save(0);
     });
   }
@@ -337,13 +341,13 @@ export class Game implements GameApi {
       player: { x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: this.follow.yaw },
       skimmer: { x: p.skimmer.pos.x, z: p.skimmer.pos.z, rot: p.skimmer.rot },
       glean: this.gleaning.left,
-      meta: { slot, day: this.sim.day, clock: fmtClock(this.sim.hod), netWorth: this.sim.playerNetWorth(), savedAt: Date.now(), chapter: this.story.state.ending ? 'After the Weir' : (active?.title ?? 'Free tide') },
+      meta: { slot, day: this.sim.day, clock: fmtClock(this.sim.hod), netWorth: this.sim.playerNetWorth(), savedAt: Date.now(), chapter: this.story.state.ending ? 'After the Weir' : (active ? this.story.englishTitle(active.id) : 'Free tide') },
     };
     try {
       localStorage.setItem(SAVE_KEY + slot, JSON.stringify(file));
       this.events.emit('saved', { slot });
     } catch {
-      this.events.emit('toast', { text: 'Could not write the save: browser storage is full or blocked.', tone: 'bad' });
+      this.events.emit('toast', { text: t('toasts.saveFailed'), tone: 'bad' });
     }
   }
 
@@ -430,21 +434,21 @@ export class Game implements GameApi {
   }
 
   private showEnding(): void {
-    const e = this.endingPending!;
+    const kind = this.endingPending!;
     this.endingPending = null;
     this.setMode('cinematic');
     this.cinema.play(ENDING_SHOTS, () => {
       this.setMode('ending');
       this.input.unlock();
-      this.events.emit('ending', e);
+      this.events.emit('ending', { kind });
     });
   }
 
   rest(hours: number): Result {
     const ctx = this.restCtx;
-    if (!ctx) return { ok: false, msg: 'There is nowhere to lie down here.' };
+    if (!ctx) return { ok: false, msg: 'There is nowhere to lie down here.', key: 'noBed' };
     const p = this.sim.s.player;
-    if (p.cash < ctx.cost) return { ok: false, msg: `A room is ${ctx.cost} marks.` };
+    if (p.cash < ctx.cost) return { ok: false, msg: `A room is ${ctx.cost} marks.`, key: 'roomCost', params: { amount: ctx.cost } };
     if (ctx.cost > 0) {
       p.cash -= ctx.cost;
       const tavern = this.sim.firm('tavern');
@@ -459,12 +463,18 @@ export class Game implements GameApi {
     this.story.tick();
     this.save(0);
     const sea = this.sim.level();
-    return { ok: true, msg: `You wake at ${fmtClock(this.sim.hod)} on day ${this.sim.day}. The sea stands at ${sea.toFixed(1)} m and is ${tideRate(this.sim.s.t, this.sim.mods) > 0 ? 'making' : 'falling'}.` };
+    const making = tideRate(this.sim.s.t, this.sim.mods) > 0;
+    return {
+      ok: true,
+      msg: `You wake at ${fmtClock(this.sim.hod)} on day ${this.sim.day}. The sea stands at ${sea.toFixed(1)} m and is ${making ? 'making' : 'falling'}.`,
+      key: making ? 'wokeMaking' : 'wokeFalling',
+      params: { clock: clockOf(this.sim.hod), day: this.sim.day, level: metresPlain(sea) },
+    };
   }
 
   report(result: Result): void {
     this.audio.sfx(result.ok ? 'coin' : 'deny');
-    this.events.emit('toast', { text: result.msg, tone: result.ok ? 'good' : 'bad' });
+    this.events.emit('toast', { text: resultText(result), tone: result.ok ? 'good' : 'bad' });
   }
 
   setUiOpen(open: boolean): void {
@@ -490,7 +500,7 @@ export class Game implements GameApi {
     p.hasSkimmer = true;
     p.skimmer.root.visible = true;
     p.skimmer.place(PLACES.skimmer.x, PLACES.skimmer.z, 2.4, this.world, this.sim.level());
-    if (announce) this.events.emit('toast', { text: 'The mudskate is yours: on the strand below the Vask house. F to board.', tone: 'good' });
+    if (announce) this.events.emit('toast', { text: t('toasts.mudskate'), tone: 'good' });
   }
 
   private setMusic(mood: MusicMood, seconds: number): void {
@@ -561,7 +571,7 @@ export class Game implements GameApi {
     // A warning when the flood is about to cut you off on the flats.
     if (!this.warnedTide && !p.mounted && flow > 0.15 && p.ground < 1.6 && p.ground - sea < 0.8 && p.ground - sea > -0.4) {
       this.warnedTide = true;
-      this.events.emit('toast', { text: 'The water is making behind you. Get to high ground.', tone: 'tide' });
+      this.events.emit('toast', { text: t('toasts.tideBehind'), tone: 'tide' });
     }
 
     this.storyTimer -= dt;
@@ -596,7 +606,7 @@ export class Game implements GameApi {
       this.world.settle(sim);
       this.fadeTarget = 0;
       this.drowning = false;
-      this.events.emit('toast', { text: `The drift fleet fished you out off the Quay${lost > 0 ? ` — without your ${lost} units of cargo` : ''}. Three hours gone.`, tone: 'bad' });
+      this.events.emit('toast', { text: lost > 0 ? t('toasts.rescuedLost', { count: lost }) : t('toasts.rescued'), tone: 'bad' });
     }, 1400);
   }
 
@@ -610,7 +620,7 @@ export class Game implements GameApi {
     let glean: GleanNode | null = null;
 
     if (p.mounted) {
-      text = p.speed < 3 ? 'Step off the mudskate' : null;
+      text = p.speed < 3 ? t('prompts.stepOff') : null;
       key = 'F';
       if (this.input.pressed('KeyF') && p.speed < 3) {
         p.mounted = false;
@@ -624,7 +634,7 @@ export class Game implements GameApi {
       if (p.hasSkimmer) {
         const d = p.skimmer.pos.distanceTo(pos);
         if (d < 3.4) {
-          text = 'Board the mudskate';
+          text = t('prompts.board');
           key = 'F';
           if (this.input.pressed('KeyF')) {
             p.mounted = true;
@@ -635,7 +645,7 @@ export class Game implements GameApi {
       const actor = this.actors.nearest(pos, 2.6);
       if (actor) {
         best = Math.hypot(actor.pos.x - pos.x, actor.pos.z - pos.z);
-        text = `Talk to ${actor.agent.met ? actor.agent.name : actor.agent.role}`;
+        text = t('prompts.talk', { who: actor.agent.met ? actor.agent.name : roleName(actor.agent.role) });
         key = 'E';
         action = () => {
           this.audio.sfx('ui_open');
@@ -654,7 +664,8 @@ export class Game implements GameApi {
       if (point) {
         const ip = point;
         key = 'E';
-        text = { market: `Trade at ${ip.label}`, bank: 'The Bank window', deed: `Deed post — ${ip.label}`, bed: ip.label, notices: 'Read the notices', console: ip.label, bell: ip.label, strongbox: ip.label, page: ip.label, lore: ip.label }[ip.kind];
+        const label = ip.kind === 'deed' || ip.kind === 'market' ? placeName(ip.label) : t(`prompts.points.${ip.ref}`);
+        text = { market: t('prompts.trade', { place: label }), bank: t('prompts.bank'), deed: t('prompts.deed', { place: label }), bed: label, notices: t('prompts.notices'), console: label, bell: label, strongbox: label, page: label, lore: label }[ip.kind];
         action = () => this.usePoint(ip);
       }
       const node = this.gleaning.near(pos, sea, Math.min(best, 2.4));
@@ -662,7 +673,8 @@ export class Game implements GameApi {
         glean = node;
         const allowed = node.free || this.gleaning.left > 0;
         key = 'E';
-        text = allowed ? `Hold to ${node.good === 'salt' ? 'rake salt' : node.good === 'kelp' ? 'cut kelp' : 'prise out old brineglass'}${node.free ? '' : ` · ${this.gleaning.left} left this ebb`}` : 'The Combine\'s custom: no more this ebb';
+        const verb = t(node.good === 'salt' ? 'prompts.rakeSalt' : node.good === 'kelp' ? 'prompts.cutKelp' : 'prompts.priseGlass');
+        text = allowed ? (node.free ? verb : t('prompts.gleanLeft', { action: verb, count: this.gleaning.left })) : t('prompts.custom');
         action = null;
       }
     }
@@ -678,10 +690,10 @@ export class Game implements GameApi {
           glean.left--;
           if (!glean.free) this.gleaning.left--;
           this.audio.sfx(glean.good === 'kelp' ? 'cut' : glean.good === 'salt' ? 'rake' : 'pickup');
-          this.events.emit('toast', { text: `+1 ${GOOD_INFO[glean.good].name.toLowerCase()} (${this.sim.invCount()}/${this.sim.s.player.cap})`, tone: 'good' });
+          this.events.emit('toast', { text: t('toasts.gleaned', { amount: goodAmount(glean.good, 1), load: num(this.sim.invCount()), cap: num(this.sim.s.player.cap) }), tone: 'good' });
         } else {
           this.audio.sfx('deny');
-          this.events.emit('toast', { text: r.msg, tone: 'bad' });
+          this.events.emit('toast', { text: resultText(r), tone: 'bad' });
         }
       }
     } else this.gleanHold = 0;
@@ -710,7 +722,8 @@ export class Game implements GameApi {
         break;
       case 'bed': {
         const home = ip.ref === 'vask';
-        this.restCtx = { where: home ? 'The Vask house' : 'The Slack Water', cost: home ? 0 : Math.round(3 * this.sim.s.priceLevel) };
+        // `where` is a site id; the rest panel shows its name.
+        this.restCtx = { where: home ? 'vask' : 'tavern', cost: home ? 0 : Math.round(3 * this.sim.s.priceLevel) };
         this.openContext({ kind: 'rest', ...this.restCtx });
         break;
       }

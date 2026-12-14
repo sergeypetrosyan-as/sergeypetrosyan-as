@@ -1,0 +1,57 @@
+{
+  "how": "Toque em uma estrela vizinha brilhante para saltar até ela. Três cartas mostram figuras ocultas: salte pelas trilhas pontilhadas para traçar uma exatamente, e ela se acende no céu.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique",
+        "Enter"
+      ],
+      "action": "Saltar para uma estrela vizinha"
+    }
+  ],
+  "hud": {
+    "hopsLeft": "Saltos restantes",
+    "charts": "Cartas"
+  },
+  "game": {
+    "skyAria": "Céu noturno estrelado",
+    "intro": "Salte pelas trilhas pontilhadas. Trace exatamente uma das figuras das cartas, do início ao fim, para revelá-la no céu.",
+    "star": {
+      "plain": "Estrela {n}",
+      "here": "Estrela {n}, você está aqui",
+      "reach": "Estrela {n}, salte aqui"
+    },
+    "chart": {
+      "found": "Carta: {name}, encontrada",
+      "unknown": "Carta: figura desconhecida",
+      "find": "Encontre esta figura"
+    },
+    "winTitle": "O céu está mapeado",
+    "winDetail": {
+      "one": "As três constelações traçadas, com {count} salto de sobra.",
+      "many": "As três constelações traçadas, com {count} de saltos de sobra.",
+      "other": "As três constelações traçadas, com {count} saltos de sobra."
+    },
+    "loseTitle": "O dia amanhece",
+    "loseDetail": {
+      "one": "Sem saltos, com {count} constelação ainda escondida.",
+      "many": "Sem saltos, com {count} de constelações ainda escondidas.",
+      "other": "Sem saltos, com {count} constelações ainda escondidas."
+    }
+  },
+  "figName": {
+    "lasso": "O Laço",
+    "rattler": "A Cascavel",
+    "spur": "A Espora",
+    "canteen": "O Cantil",
+    "saddle": "A Sela"
+  },
+  "figTraced": {
+    "lasso": "Você traçou o Laço. Carta obtida.",
+    "rattler": "Você traçou a Cascavel. Carta obtida.",
+    "spur": "Você traçou a Espora. Carta obtida.",
+    "canteen": "Você traçou o Cantil. Carta obtida.",
+    "saddle": "Você traçou a Sela. Carta obtida."
+  }
+}

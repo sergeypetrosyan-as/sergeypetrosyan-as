@@ -10,7 +10,9 @@ import { Sound } from '../audio/audio.ts';
 import { SceneRenderer } from '../render/scene.ts';
 import { load, save } from '../storage/storage.ts';
 import type { SaveData } from '../storage/storage.ts';
-import { CASE_NAME, CHAPTERS, SOURCES, SOURCE_BY_ID } from '../story/data.ts';
+import { CHAPTERS, SOURCES, SOURCE_BY_ID } from '../story/data.ts';
+import { bindAttr, bindText, mountLanguageSwitcher } from '../../../../i18n/src';
+import { noticeText, num, onLangChange, srcTitle, t } from '../i18n.ts';
 import { closeDay, contradictions, newState, submit, travelTo } from '../story/engine.ts';
 import type { GameEvent, LocId } from '../story/types.ts';
 
@@ -27,8 +29,8 @@ export function start(): void {
     contradictions: h('div', { class: 'view' }), conclude: h('div', { class: 'view' }),
   };
   const headerInfo = h('dl', { class: 'readouts' });
-  const muteBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mute sound (M)', onclick: () => toggleMute() }, '');
-  const tabNav = h('nav', { class: 'tabs', 'aria-label': 'Main sections' });
+  const muteBtn = h('button', { class: 'icon-btn', type: 'button', onclick: () => toggleMute() }, '');
+  const tabNav = bindAttr(h('nav', { class: 'tabs' }), 'aria-label', 'ghost-signal:ui.header.mainSections');
   const main = h('main', { id: 'main', class: 'main', tabindex: -1 });
 
   const host: Host = {
@@ -61,15 +63,15 @@ export function start(): void {
     sound.setVolume(s.volume / 100);
     sound.setMuted(s.muted);
     for (const r of SceneRenderer.live) { r.setReduced(s.reducedMotion); r.setQuality(s.quality); }
-    muteBtn.textContent = s.muted ? 'Sound off' : 'Sound on';
+    muteBtn.textContent = t(s.muted ? 'common:sound.off' : 'common:sound.on');
     muteBtn.setAttribute('aria-pressed', String(s.muted));
-    muteBtn.setAttribute('aria-label', (s.muted ? 'Unmute' : 'Mute') + ' sound (M)');
+    muteBtn.setAttribute('aria-label', t(s.muted ? 'ui.sound.unmuteAria' : 'ui.sound.muteAria'));
   }
   function toggleMute(): void {
     data.settings.muted = !data.settings.muted;
     sound.unlock();
     applySettings(); host.persist();
-    toast(data.settings.muted ? 'Sound muted.' : 'Sound on.');
+    toast(t(data.settings.muted ? 'ui.sound.mutedToast' : 'ui.sound.onToast'));
   }
 
   // ---------------------------------------------------------------- events
@@ -79,13 +81,13 @@ export function start(): void {
     let ending: string | null = null;
     for (const e of events) {
       switch (e.t) {
-        case 'collected': toast(`Collected: ${SOURCE_BY_ID[e.id].title}`, 'good'); sound.collect(); break;
-        case 'contradiction': toast(`Contradiction: ${e.text.replace(/^[^:]+: /, '')}`, 'warn'); sound.contradiction(); pulseTab('contradictions'); break;
+        case 'collected': toast(t('ui.toast.collected', { title: srcTitle(SOURCE_BY_ID[e.id]) }), 'good'); sound.collect(); break;
+        case 'contradiction': { const [, a, b] = e.id.split('|'); const A = SOURCE_BY_ID[a]; const B = SOURCE_BY_ID[b]; toast(t('ui.toast.contradiction', { text: A && B ? t('rules.versus', { a: srcTitle(A), b: srcTitle(B) }) : e.text.replace(/^[^:]+: /, '') }), 'warn'); } sound.contradiction(); pulseTab('contradictions'); break;
         case 'revelation': reveals.push(e.id); break;
         case 'chapter': chapter = e.n; break;
         case 'ending': ending = e.id; if (!data.endings.includes(e.id)) data.endings.push(e.id); break;
-        case 'locked': toast(e.text, 'bad'); sound.deny(); break;
-        case 'note': toast(e.text, 'info'); sound.notify(); break;
+        case 'locked': toast(noticeText(e), 'bad'); sound.deny(); break;
+        case 'note': toast(noticeText(e), 'info'); sound.notify(); break;
       }
     }
     host.persist();
@@ -107,15 +109,15 @@ export function start(): void {
     const active = contradictions(S).filter((c) => !c.resolved).length;
     const ro = (k: string, v: string, extra?: string, cls = ''): HTMLElement => h('div', { class: 'ro ' + cls }, h('dt', null, k), h('dd', null, h('span', { class: 'v' }, v), extra ? h('span', { class: 'x' }, extra) : null));
     headerInfo.replaceChildren(
-      ro('Night', String(ch.n), ch.title),
-      ro('Sources', String(S.log.length), `of ${SOURCES.length}`),
-      ro('Open conflicts', String(active), undefined, active ? 'alert' : ''));
+      ro(t('ui.header.night'), num(ch.n), t(`case.chapters.${ch.n}.title`)),
+      ro(t('ui.header.sources'), num(S.log.length), t('ui.header.sourcesOf', { total: SOURCES.length })),
+      ro(t('ui.header.openConflicts'), num(active), undefined, active ? 'alert' : ''));
     clear(tabNav);
-    for (const t of TABS) {
+    for (const tb of TABS) {
       tabNav.appendChild(h('button', {
-        class: 'tab' + (host.tab === t.id ? ' on' : ''), type: 'button', 'data-tab': t.id, 'data-fk': 'tab-' + t.id,
-        'aria-current': host.tab === t.id ? 'page' : null, onclick: () => { sound.blip(); host.setTab(t.id); },
-      }, h('span', { class: 'k', 'aria-hidden': 'true' }, t.key), t.label, t.id === 'contradictions' && active ? h('span', { class: 'count' }, h('span', { class: 'sr-only' }, ', open: '), String(active)) : null));
+        class: 'tab' + (host.tab === tb.id ? ' on' : ''), type: 'button', 'data-tab': tb.id, 'data-fk': 'tab-' + tb.id,
+        'aria-current': host.tab === tb.id ? 'page' : null, onclick: () => { sound.blip(); host.setTab(tb.id); },
+      }, h('span', { class: 'k', 'aria-hidden': 'true' }, tb.key), t(`ui.tabs.${tb.id}`), tb.id === 'contradictions' && active ? h('span', { class: 'count' }, h('span', { class: 'sr-only' }, t('ui.header.openCount')), num(active)) : null));
     }
   }
 
@@ -163,18 +165,23 @@ export function start(): void {
   // ---------------------------------------------------------------- shell
   sceneView = buildScene(host);
   viewEls.scene = sceneView.el;
-  const brand = h('div', { class: 'brand' }, h('span', { class: 'logo-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-name' }, 'Ghost Signal'), h('span', { class: 'brand-case' }, CASE_NAME));
+  const brand = h('div', { class: 'brand' }, h('span', { class: 'logo-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-name' }, 'Ghost Signal'), bindText(h('span', { class: 'brand-case' }), 'ghost-signal:case.name'));
+  const langHost = h('div', { class: 'lang-host' });
   const header = h('header', { class: 'top' }, brand, headerInfo, h('div', { class: 'top-actions' },
+    langHost,
     muteBtn,
-    h('button', { class: 'icon-btn', type: 'button', onclick: () => openHelp() }, 'Help'),
-    h('button', { class: 'icon-btn', type: 'button', onclick: () => openSettings(host) }, 'Settings'),
-    h('button', { class: 'icon-btn', type: 'button', onclick: () => openTitle() }, 'Menu')));
+    bindText(h('button', { class: 'icon-btn', type: 'button', onclick: () => openHelp() }), 'ghost-signal:ui.header.help'),
+    bindText(h('button', { class: 'icon-btn', type: 'button', onclick: () => openSettings(host) }), 'common:actions.settings'),
+    bindText(h('button', { class: 'icon-btn', type: 'button', onclick: () => openTitle() }), 'ghost-signal:ui.header.menu')));
+  mountLanguageSwitcher(langHost, { variant: 'compact' });
   main.append(...Object.values(viewEls));
-  appRoot.append(h('a', { class: 'skip', href: '#main', onclick: (e: Event) => { e.preventDefault(); main.focus(); } }, 'Skip to the case'), header, tabNav, main);
+  appRoot.append(bindText(h('a', { class: 'skip', href: '#main', onclick: (e: Event) => { e.preventDefault(); main.focus(); } }), 'ghost-signal:ui.skip'), header, tabNav, main);
   initModals(overlay, appRoot, syncScene);
   initToasts(toasts, live);
   applySettings();
   render();
+  // Language switch: re-translate the whole shell in place; game state and the open tab are untouched.
+  onLangChange(() => { applySettings(); render(); });
 
   window.addEventListener('resize', () => { if (host.tab === 'scene') sceneView?.renderer.resize(); });
   document.addEventListener('visibilitychange', syncScene);

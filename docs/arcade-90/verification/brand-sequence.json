@@ -3,8 +3,8 @@
   "title": "Brand Sequence",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:38:05.752Z",
-  "base": "built output",
+  "at": "2026-12-13T17:55:32.960Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/brand-sequence/"
+      "detail": "http://localhost:5415/games/brand-sequence/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":800,\"title\":\"Every brand read\",\"detail\":\"8 of 8 rows right with 3 misses to spare.\"}"
+      "detail": "{\"result\":\"win\",\"score\":800,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"right\":8,\"rows\":8,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Brands blurred\",\"detail\":\"Three misses by row 3. You read 0 rows right.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"row\":3,\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

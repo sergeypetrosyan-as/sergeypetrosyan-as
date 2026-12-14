@@ -1,0 +1,69 @@
+{
+  "how": "Vous et votre adversaire avez chacun trois dés cachés. Annoncez combien de dés d’une même valeur se trouvent sur toute la table, puis surenchérissez ou criez au bluff. Celui qui se trompe perd un dé ; le premier à perdre les trois a perdu.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "Valeur"
+      ],
+      "action": "Choisir une annonce"
+    },
+    {
+      "keys": [
+        "Annoncer"
+      ],
+      "action": "La faire"
+    },
+    {
+      "keys": [
+        "Crier au bluff"
+      ],
+      "action": "Contester la dernière annonce"
+    }
+  ],
+  "hud": {
+    "yourDice": "Vos dés",
+    "rivalDice": "Dés adverses",
+    "rounds": "Manches"
+  },
+  "game": {
+    "rival": "Adversaire",
+    "yourDiceNote": "Vos dés (vous seul les voyez)",
+    "rivalDiceAria": "Dés de l’adversaire",
+    "yourDiceAria": "Vos dés",
+    "fewer": "Moins",
+    "more": "Plus",
+    "callBluff": "Crier au bluff",
+    "nextRound": "Manche suivante",
+    "hiddenDie": "Dé caché",
+    "dieAria": "Dé montrant {face}",
+    "faceAria": "Valeur {face}",
+    "bidButton": "Annoncer {n} × {face}",
+    "youOpen": "À vous d’ouvrir les enchères.",
+    "youBidStatus": "Votre annonce : {n} × {face}",
+    "rivalBids": "L’adversaire annonce : {n} × {face}. Surenchérissez ou criez au bluff.",
+    "rivalThinks": "Vous annoncez {n} × {face}. L’adversaire réfléchit…",
+    "hint": {
+      "one": "La table compte {count} dé. Vous en avez {mine} de valeur {face} ; comptez-en environ {expect} sur la table.",
+      "many": "La table compte {count} de dés. Vous en avez {mine} de valeur {face} ; comptez-en environ {expect} sur la table.",
+      "other": "La table compte {count} dés. Vous en avez {mine} de valeur {face} ; comptez-en environ {expect} sur la table."
+    },
+    "youCallStands": "Vous criez au bluff. La table compte {real} × {face}, l’annonce était {bid} : elle tient. Vous perdez un dé.",
+    "youCallBluff": "Vous criez au bluff. La table compte {real} × {face}, l’annonce était {bid} : c’était du bluff. L’adversaire perd un dé.",
+    "rivalCallStands": "L’adversaire crie au bluff. La table compte {real} × {face}, l’annonce était {bid} : elle tient. L’adversaire perd un dé.",
+    "rivalCallBluff": "L’adversaire crie au bluff. La table compte {real} × {face}, l’annonce était {bid} : c’était du bluff. Vous perdez un dé.",
+    "winTitle": "Nerfs d’acier",
+    "winSummary": {
+      "one": "L’adversaire n’a plus de dés. Il vous en reste {count}.",
+      "many": "L’adversaire n’a plus de dés. Il vous en reste {count}.",
+      "other": "L’adversaire n’a plus de dés. Il vous en reste {count}."
+    },
+    "loseTitle": "Démasqué",
+    "loseSummary": {
+      "one": "Vous avez perdu tous vos dés en {count} manche.",
+      "many": "Vous avez perdu tous vos dés en {count} de manches.",
+      "other": "Vous avez perdu tous vos dés en {count} manches."
+    }
+  }
+}

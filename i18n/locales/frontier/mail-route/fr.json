@@ -1,0 +1,46 @@
+{
+  "how": "Touchez le bureau de poste suivant pour y galoper ; le nombre indique les milles. Passez par les sept, puis rentrez au relais avant le coucher du soleil.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Galoper vers un bureau de poste"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Choisir une étape au clavier"
+    }
+  ],
+  "hud": {
+    "miles": "Milles",
+    "stops": "Étapes"
+  },
+  "game": {
+    "mapLabel": "Carte des bureaux de poste",
+    "undo": "Annuler la dernière étape",
+    "homeLabel": "Rentrer au relais",
+    "stopLabel": {
+      "one": "Bureau de poste {n}, {count} mille",
+      "many": "Bureau de poste {n}, {count} milles",
+      "other": "Bureau de poste {n}, {count} milles"
+    },
+    "depotMark": "R",
+    "intro": "Touchez le bureau suivant pour y galoper. Passez par les sept, puis rentrez au relais R. Le soleil baisse à chaque mille parcouru.",
+    "loseTitle": "Le crépuscule rattrape le cavalier",
+    "loseDetail": {
+      "one": "Vous avez dépassé de {count} mille les {budget} de la journée.",
+      "many": "Vous avez dépassé de {count} milles les {budget} de la journée.",
+      "other": "Vous avez dépassé de {count} milles les {budget} de la journée."
+    },
+    "winTitle": "Tournée bouclée : {stars}/3 étoiles",
+    "winDetail": {
+      "one": "{count} mille. La boucle la plus courte fait {best}. {stars}/3 étoiles.",
+      "many": "{count} milles. La boucle la plus courte fait {best}. {stars}/3 étoiles.",
+      "other": "{count} milles. La boucle la plus courte fait {best}. {stars}/3 étoiles."
+    }
+  }
+}

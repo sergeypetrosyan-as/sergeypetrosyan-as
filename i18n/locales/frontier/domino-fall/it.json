@@ -1,0 +1,40 @@
+{
+  "how": "Tocca la cengia per mettere in piedi le tessere tra la prima e la campana, poi spingi la prima. Ogni tessera deve stare entro la propria altezza dalla successiva, anche sopra i crepacci.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Metti in piedi o togli una tessera"
+    },
+    {
+      "keys": [
+        "Spingi la prima tessera",
+        "Enter"
+      ],
+      "action": "Avvia la catena"
+    }
+  ],
+  "hud": {
+    "level": "Livello",
+    "dominoesLeft": "Tessere rimaste",
+    "tries": "Tentativi"
+  },
+  "game": {
+    "tip": "Spingi la prima tessera",
+    "clear": "Togli tutto",
+    "intro": "Tocca la cengia per mettere in piedi una tessera. Tienile entro la propria altezza l’una dall’altra e supera i crepacci.",
+    "falling": "Si va giù…",
+    "rang": "Suona la campana. È caduta tutta la catena.",
+    "broke": "La catena si è interrotta al segno rosso. Avvicina lì le tessere e spingi di nuovo.",
+    "winTitle": "La campana ha suonato",
+    "winDetail": {
+      "one": "Tutte e tre le catene sono cadute, con {count} tentativo d’avanzo.",
+      "many": "Tutte e tre le catene sono cadute, con {count} di tentativi d’avanzo.",
+      "other": "Tutte e tre le catene sono cadute, con {count} tentativi d’avanzo."
+    },
+    "loseTitle": "La catena si è interrotta",
+    "loseDetail": "Al livello {level} uno spazio era troppo largo: ogni tessera deve stare entro la propria altezza dalla successiva."
+  }
+}

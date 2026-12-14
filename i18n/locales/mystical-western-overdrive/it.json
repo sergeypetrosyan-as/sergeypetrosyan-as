@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive: un racing arcade 3D notturno. Derapa per caricare la riserva, usa il turbo per superare tre rivali e taglia per la Spina, una corsia interna più veloce i cui varchi si aprono solo per un'auto carica."
+  },
+  "a11y": {
+    "view": "Vista di gara di Mystical Western Overdrive",
+    "mainMenu": "Menu principale",
+    "pauseMenu": "Menu di pausa",
+    "trackList": "Circuito",
+    "profile": "Profilo altimetrico di un giro"
+  },
+  "title": {
+    "tagline": "Brucia la riserva. Taglia per la Spina.",
+    "hint": "Guida con W A S D o con le frecce. Tieni premuto Shift per derapare, B per il turbo."
+  },
+  "menu": {
+    "start": "Inizia una gara",
+    "guide": "Come si guida",
+    "records": "Record personali"
+  },
+  "nav": {
+    "backToMenu": "Torna al menu"
+  },
+  "hud": {
+    "lapOf": "Giro {lap} di {total}",
+    "unitKmh": "km/h",
+    "reserve": "Riserva",
+    "boost": "Turbo",
+    "spineIn": "Nella Spina",
+    "spineOpen": "Spina aperta",
+    "spineSealedBelow": "Spina chiusa sotto il {pct}",
+    "nextGate": "prossimo varco {dist} m",
+    "leader": "In testa",
+    "split": "Intertempo {n}",
+    "lapTime": "Giro {n}",
+    "go": "Via!"
+  },
+  "messages": {
+    "spineHint": "La corsia luminosa al centro è la Spina. I suoi varchi si aprono con la riserva al {pct}.",
+    "checkpoint": "Checkpoint {n}",
+    "lap": "Giro {n}",
+    "finalLap": "Ultimo giro",
+    "finish": "Traguardo",
+    "spineSealed": "Spina chiusa. Prima carica la riserva."
+  },
+  "announce": {
+    "start": {
+      "one": "{track}. {count} giro. Preparati.",
+      "many": "{track}. {count} giri. Preparati.",
+      "other": "{track}. {count} giri. Preparati."
+    },
+    "checkpoint": {
+      "one": "Checkpoint {n}, {seconds} secondo",
+      "many": "Checkpoint {n}, {seconds} secondi",
+      "other": "Checkpoint {n}, {seconds} secondi"
+    },
+    "lap": {
+      "one": "Giro {done} completato in {seconds} secondo. Giro {next}.",
+      "many": "Giro {done} completato in {seconds} secondi. Giro {next}.",
+      "other": "Giro {done} completato in {seconds} secondi. Giro {next}."
+    },
+    "finish": "Arrivo in posizione {pos}.",
+    "position": "Posizione {pos} di {total}",
+    "gateOpen": "Varco della Spina aperto.",
+    "gateSealed": "Varco della Spina chiuso. Riserva troppo bassa.",
+    "results": "Risultati. Posizione {pos}. Tempo totale {time}."
+  },
+  "notice": {
+    "dismiss": "Chiudi",
+    "glLost": "Il browser ha interrotto la grafica. In attesa che la ripristini. Se non succede nulla, ricarica la pagina.",
+    "glRestored": "Grafica ripristinata.",
+    "no3d": "Impossibile avviare la vista 3D su questo dispositivo.",
+    "noWebgl": "WebGL non è disponibile in questo browser.",
+    "fallback2d": "{reason} Stai vedendo la vista 2D semplificata. Per la grafica 3D completa attiva l'accelerazione hardware nelle impostazioni del browser, aggiorna il browser e ricarica la pagina."
+  },
+  "touch": {
+    "steerLeft": "Sinistra",
+    "steerRight": "Destra",
+    "drift": "Derapa",
+    "boost": "Turbo",
+    "brake": "Freno",
+    "gas": "Gas"
+  },
+  "setup": {
+    "heading": "Scegli un circuito",
+    "trackMeta": "{km} km, {tagline}",
+    "profileCaption": "Altimetria di un giro. Le fasce ombreggiate sono le zone della Spina.",
+    "facts": {
+      "lapLength": "Lunghezza del giro",
+      "climb": "Dislivello per giro",
+      "gates": "Varchi della Spina",
+      "sharpest": "Curva più stretta"
+    },
+    "bend": {
+      "hairpin": "Tornante",
+      "tight": "Stretta",
+      "medium": "Media",
+      "open": "Ampia"
+    },
+    "difficulty": "Difficoltà",
+    "gateThreshold": "I varchi della Spina si aprono con la riserva al {pct}.",
+    "noBest": "Ancora nessun record personale su questo circuito a questa difficoltà.",
+    "best": "Il tuo record: gara {race}, giro {lap}, miglior piazzamento: {place}.",
+    "startOn": "Corri su {track}"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["primo", "secondo", "terzo", "quarto"],
+  "tracks": {
+    "tagline": {
+      "halogen": "riscaldamento sul lungomare",
+      "violet": "picchiata dal quartiere in collina",
+      "meridian": "sprint nel canyon della finanza"
+    },
+    "blurb": {
+      "halogen": "Viali larghi, curvoni dolci e un lungo molo luminoso. La Spina corre sotto le luci del porto.",
+      "violet": "La strada sale sopra le vecchie terrazze e poi precipita. I dossi nascondono il prossimo varco: tieni d'occhio la riserva.",
+      "meridian": "Lunghi rettilinei a tavoletta tra pareti di vetro, poi esse violente. La Spina è l'unica scorciatoia onesta."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "Crociera",
+      "velocity": "Velocità",
+      "redline": "Zona rossa"
+    },
+    "blurb": {
+      "cruise": "Aderenza indulgente, riserva rapida, rivali tranquilli.",
+      "velocity": "La gara come è pensata. I rivali spingono forte.",
+      "redline": "Aderenza scivolosa, riserva lenta, rivali a tutta velocità."
+    }
+  },
+  "guide": {
+    "controls": "Comandi",
+    "keys": {
+      "accelerate": "Accelera",
+      "brake": "Frena e retromarcia",
+      "steer": "Sterza",
+      "drift": "Derapa",
+      "boost": "Turbo",
+      "sound": "Audio sì/no"
+    },
+    "tips": {
+      "charge": "<b>Derapa per caricare.</b> Tieni premuto Shift mentre sterzi ad alta velocità. Le derapate e la guida pulita riempiono l'indicatore della riserva sotto il tachimetro.",
+      "boost": "<b>Il turbo la consuma.</b> Tieni premuto B sui rettilinei e per sorpassare. L'indicatore si svuota in fretta.",
+      "spine": "<b>Taglia per la Spina.</b> La corsia luminosa al centro è più corta e più veloce. Il varco si apre solo se, quando lo raggiungi, la riserva ha superato la tacca sull'indicatore; un varco chiuso ti sbalza fuori e ti costa quasi tutta la velocità.",
+      "barriers": "<b>Stai lontano dalle barriere.</b> Il bordo strada ti rallenta e i muri fanno male. Tre giri, quattro checkpoint per giro."
+    }
+  },
+  "settings": {
+    "volume": "Volume generale",
+    "mute": "Disattiva tutto l'audio (M)",
+    "music": "Musica",
+    "comfort": "Comfort",
+    "shake": "Scossa della telecamera negli urti",
+    "streaks": "Scie di velocità",
+    "reduceFlash": "Riduci i lampeggiamenti",
+    "highContrast": "Strada e HUD ad alto contrasto",
+    "graphics": "Qualità grafica"
+  },
+  "quality": {
+    "name": {
+      "auto": "Auto",
+      "low": "Bassa",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "status": {
+      "low": "Bassa: niente bagliore né ombre e una città più spoglia. Per portatili datati o in risparmio energetico.",
+      "medium": "Media: bagliore, ombre delle auto e quasi tutta la città. Pensata per la maggior parte dei portatili.",
+      "high": "Alta: immagine più nitida, ombre morbide, la città intera e più lampioni."
+    },
+    "autoChose": "Auto ha scelto {level} per questo dispositivo. Scende di livello se i fotogrammi rallentano.",
+    "fallback2d": "È attiva la vista 2D semplificata perché WebGL non è disponibile. Le opzioni di qualità richiedono la vista 3D."
+  },
+  "records": {
+    "erase": "Cancella i record personali",
+    "confirm": "Cancellare tutti i record personali su questo dispositivo? L'operazione è irreversibile.",
+    "confirmYes": "Cancella",
+    "confirmNo": "Tienili",
+    "table": {
+      "track": "Circuito",
+      "difficulty": "Difficoltà",
+      "bestRace": "Gara migliore",
+      "bestLap": "Giro migliore",
+      "bestPlace": "Miglior posto",
+      "races": "Gare"
+    }
+  },
+  "pause": {
+    "heading": "In pausa",
+    "restart": "Ricomincia la gara",
+    "quit": "Esci al menu"
+  },
+  "results": {
+    "placeBadge": "{place}°",
+    "finished": ["Sei arrivato primo", "Sei arrivato secondo", "Sei arrivato terzo", "Sei arrivato quarto"],
+    "trackLine": "{track}, difficoltà {difficulty}, totale {total}",
+    "table": {
+      "pos": "Pos.",
+      "driver": "Pilota",
+      "time": "Tempo",
+      "gap": "Distacco"
+    },
+    "you": "{name} (tu)",
+    "winner": "Vincitore",
+    "yourLaps": "I tuoi giri",
+    "lap": "Giro {n}",
+    "bestTags": {
+      "race": "tempo di gara",
+      "lap": "tempo sul giro",
+      "place": "piazzamento"
+    },
+    "newBest": "Nuovo record personale: {list}. Il tuo giro più veloce è evidenziato.",
+    "noNewBest": "Nessun nuovo record personale stavolta. Il tuo giro più veloce è evidenziato.",
+    "raceAgain": "Corri di nuovo su {track}",
+    "nextTrack": "Prossimo circuito: {track}"
+  },
+  "tutorial": {
+    "heading": "La tua prima notte, Juno",
+    "steps": {
+      "drive": "<kbd>W</kbd> o <kbd>↑</kbd> per accelerare, <kbd>S</kbd> o <kbd>↓</kbd> per frenare, <kbd>A</kbd> <kbd>D</kbd> o le frecce per sterzare.",
+      "drift": "Tieni premuto <kbd>Shift</kbd> in curva per derapare. Le derapate riempiono l'indicatore della riserva.",
+      "boost": "Tieni premuto <kbd>B</kbd> per il turbo. Consuma la riserva.",
+      "spine": "La corsia luminosa al centro è la <b>Spina</b>. Il suo varco si apre solo quando la riserva supera la tacca sull'indicatore."
+    },
+    "ok": "Vai al menu"
+  },
+  "fatal": {
+    "heading": "Il gioco non può avviarsi",
+    "noView": "Nella pagina manca la vista di gioco. Ricarica per riprovare.",
+    "noCanvas": "Questo browser non può disegnare il gioco: non sono disponibili né WebGL né Canvas 2D. Prova una versione recente di Chrome, Edge, Firefox o Safari.",
+    "failed": "Mystical Western Overdrive non è riuscito ad avviarsi. Ricarica la pagina; se succede ancora, i dettagli sono nella console del browser."
+  },
+  "world": {
+    "spineOpen": "Spina aperta",
+    "spineExit": "Uscita Spina",
+    "sealedBelow": "Spina chiusa sotto il {pct}",
+    "gateSealed": "Chiuso, serve {pct}",
+    "checkpoint": "Checkpoint {n}",
+    "transitLine": "Linea di transito {name}",
+    "signWords": {
+      "motel": "MOTEL",
+      "diner": "TRATTORIA",
+      "depot": "DEPOSITO",
+      "oasis": "OASI",
+      "assay": "SAGGIATORE",
+      "livery": "SCUDERIA",
+      "saloon": "SALOON",
+      "star": "STELLA",
+      "comet": "COMETA",
+      "orbit": "ORBITA",
+      "mesa": "MESA",
+      "fuel": "BENZINA",
+      "inn": "LOCANDA"
+    },
+    "signLines": ["Aperto tutta la notte", "Camere al chiaro di luna", "Acqua e benzina", "Ultima fermata a ovest", "Linea Mesa"]
+  }
+}

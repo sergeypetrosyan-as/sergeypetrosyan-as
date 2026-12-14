@@ -1,0 +1,83 @@
+{
+  "how": "Cada mañana elige el ritmo de la manada: al paso, al trote o forzado. Ir más rápido recorre más millas pero gasta fuerza y agua, y las tormentas y el calor lo empeoran. Llega al mojón del mercado en diez días con 70 cabezas o más.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elegir el ritmo del día"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Al paso / Al trote / Forzado"
+    }
+  ],
+  "hud": {
+    "day": "Día",
+    "herd": "Manada"
+  },
+  "game": {
+    "day": "Día {day}",
+    "gain": {
+      "one": "+{count} milla",
+      "many": "+{count} millas",
+      "other": "+{count} millas"
+    },
+    "cost": "fuerza {str}, agua {water}",
+    "intro": "Llega a la milla {goal} con {keep}+ cabezas. Los números de abajo muestran el resultado de hoy con cada ritmo.",
+    "log": {
+      "one": "Día {day}: {pace}. {count} milla.",
+      "many": "Día {day}: {pace}. {count} millas.",
+      "other": "Día {day}: {pace}. {count} millas."
+    },
+    "winTitle": "Al mercado antes del ocaso",
+    "winDetail": {
+      "one": "{miles} millas con {count} cabeza.",
+      "many": "{miles} millas con {count} cabezas.",
+      "other": "{miles} millas con {count} cabezas."
+    },
+    "loseTitle": "La manada no llegó",
+    "tooFew": {
+      "one": "Solo sobrevivió {count} cabeza; hacían falta {keep}.",
+      "many": "Solo sobrevivieron {count} cabezas; hacían falta {keep}.",
+      "other": "Solo sobrevivieron {count} cabezas; hacían falta {keep}."
+    },
+    "tooSlow": {
+      "one": "{miles} de {count} millas; los compradores se fueron.",
+      "many": "{miles} de {count} millas; los compradores se fueron.",
+      "other": "{miles} de {count} millas; los compradores se fueron."
+    }
+  },
+  "pace": {
+    "walk": "Al paso",
+    "trot": "Al trote",
+    "push": "Forzado"
+  },
+  "ground": {
+    "river": "Río",
+    "dry": "Seco",
+    "pass": "Desfiladero"
+  },
+  "weather": {
+    "fair": "Despejado",
+    "heat": "Calor",
+    "storm": "Tormenta"
+  },
+  "meter": {
+    "miles": "Millas /{goal}",
+    "herd": "Manada",
+    "strength": "Fuerza",
+    "water": "Agua"
+  },
+  "note": {
+    "stampede": "Estampida -8.",
+    "tired": "Manada cansada -3.",
+    "collapse": "Colapso -6.",
+    "thirst": "Sed -10."
+  }
+}

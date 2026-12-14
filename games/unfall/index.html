@@ -13,17 +13,17 @@
       location.replace(location.pathname.replace(/source\/unfall\/?.*$/, 'games/unfall/'));
     }
   </script>
-  <script type="module" crossorigin src="./assets/index-9inrr95V.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dg3M7IoB.css">
+  <script type="module" crossorigin src="./assets/index-IAsIedYH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dqpvl3BX.css">
 </head>
 <body>
-  <canvas id="view" aria-label="UNFALL game view"></canvas>
+  <canvas id="view" aria-label="UNFALL game view" data-i18n-attr="aria-label:a11y.view"></canvas>
 
   <!-- HUD -->
   <div id="hud" class="hud hidden">
     <div class="hud-district"><span id="hudCount"></span><strong id="hudName"></strong></div>
-    <div class="hud-lantern" title="The lantern Ilo carries. Every second you borrow dims it.">
-      <span>Lantern</span><strong id="hudLight">100%</strong>
+    <div class="hud-lantern" title="The lantern Ilo carries. Every second you borrow dims it." data-i18n-attr="title:hud.lanternTip">
+      <span data-i18n="hud.lantern">Lantern</span><strong id="hudLight">100%</strong>
       <div class="meter"><i id="hudLightBar"></i></div>
     </div>
     <div class="hud-budget" id="hudBudgetWrap">
@@ -36,21 +36,22 @@
 
   <!-- Title -->
   <section id="title" class="screen title">
+    <div id="titleLang" class="title-lang"></div>
     <div class="title-block">
-      <p class="eyebrow">A time-lens game</p>
+      <p class="eyebrow" data-i18n="title.eyebrow">A time-lens game</p>
       <h1 class="wordmark" aria-label="Unfall">
         <span class="u">U</span><span class="u">N</span><span class="f">F</span><span class="f">A</span><span class="f">L</span><span class="f">L</span>
         <i class="sweep" aria-hidden="true"></i>
       </h1>
-      <p class="tagline">Vesper ends tonight. You can take a few seconds back.</p>
-      <p class="premise">Ilo, a small courier, is carrying the last light of the city to the lighthouse. You can’t steer her. You can only hold a circle where time runs backward.</p>
+      <p class="tagline" data-i18n="title.tagline">Vesper ends tonight. You can take a few seconds back.</p>
+      <p class="premise" data-i18n="title.premise">Ilo, a small courier, is carrying the last light of the city to the lighthouse. You can’t steer her. You can only hold a circle where time runs backward.</p>
       <div class="actions">
-        <button class="btn primary" id="btnBegin" type="button">Begin the night</button>
+        <button class="btn primary" id="btnBegin" type="button" data-i18n="title.begin">Begin the night</button>
         <button class="btn" id="btnContinue" type="button">Continue</button>
-        <button class="btn" id="btnDistricts" type="button">Districts</button>
-        <button class="btn" id="btnSettings" type="button">Settings</button>
+        <button class="btn" id="btnDistricts" type="button" data-i18n="title.districts">Districts</button>
+        <button class="btn" id="btnSettings" type="button" data-i18n="common:actions.settings">Settings</button>
       </div>
-      <p class="controls-line"><span>Aim with the mouse or a finger. Hold to turn time back.</span> <span>Wheel or <kbd>Q</kbd> <kbd>E</kbd> resize the circle. Keyboard: arrows move it, <kbd>Space</kbd> holds it.</span></p>
+      <p class="controls-line"><span data-i18n="title.controlsAim">Aim with the mouse or a finger. Hold to turn time back.</span> <span data-i18n-html="title.controlsKeys">Wheel or <kbd>Q</kbd> <kbd>E</kbd> resize the circle. Keyboard: arrows move it, <kbd>Space</kbd> holds it.</span></p>
       <p class="best" id="titleBest"></p>
     </div>
   </section>
@@ -58,22 +59,23 @@
   <!-- District select -->
   <section id="districts" class="screen panel-screen hidden" aria-labelledby="districtsTitle">
     <div class="panel">
-      <h2 id="districtsTitle">Districts</h2>
-      <p class="sub">Replay any district you’ve reached. Your most recent result in each one decides the ending.</p>
+      <h2 id="districtsTitle" data-i18n="districts.title">Districts</h2>
+      <p class="sub" data-i18n="districts.sub">Replay any district you’ve reached. Your most recent result in each one decides the ending.</p>
       <div id="districtList" class="district-list"></div>
-      <button class="btn" id="btnDistrictsBack" type="button">Back</button>
+      <button class="btn" id="btnDistrictsBack" type="button" data-i18n="common:actions.back">Back</button>
     </div>
   </section>
 
   <!-- Settings -->
   <section id="settings" class="screen panel-screen hidden" aria-labelledby="settingsTitle">
     <div class="panel">
-      <h2 id="settingsTitle">Settings</h2>
-      <label class="field">Music<input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
-      <label class="field">Sound effects<input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
-      <label class="check"><input type="checkbox" id="setMute" /> Mute everything</label>
-      <label class="check"><input type="checkbox" id="setReduced" /> Reduce motion (no shake, no drifting ash)</label>
-      <button class="btn primary" id="btnSettingsDone" type="button">Done</button>
+      <h2 id="settingsTitle" data-i18n="common:actions.settings">Settings</h2>
+      <div class="field"><span data-i18n="common:language.label">Language</span><div id="settingsLang"></div></div>
+      <label class="field"><span data-i18n="settings.music">Music</span><input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
+      <label class="field"><span data-i18n="settings.sfx">Sound effects</span><input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
+      <label class="check"><input type="checkbox" id="setMute" /> <span data-i18n="settings.mute">Mute everything</span></label>
+      <label class="check"><input type="checkbox" id="setReduced" /> <span data-i18n="settings.reducedMotion">Reduce motion (no shake, no drifting ash)</span></label>
+      <button class="btn primary" id="btnSettingsDone" type="button" data-i18n="common:actions.done">Done</button>
     </div>
   </section>
 
@@ -82,28 +84,29 @@
     <p id="introCount" class="intro-count"></p>
     <h2 id="introName" class="intro-name"></h2>
     <p id="introLine" class="intro-line"></p>
-    <p class="intro-skip">Click or press <kbd>Enter</kbd> to start</p>
+    <p class="intro-skip" data-i18n-html="intro.skip">Click or press <kbd>Enter</kbd> to start</p>
   </section>
 
   <!-- Pause -->
   <section id="pause" class="screen panel-screen hidden" aria-labelledby="pauseTitle">
     <div class="panel">
-      <h2 id="pauseTitle">Paused</h2>
+      <h2 id="pauseTitle" data-i18n="pause.title">Paused</h2>
       <div class="moonrule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <button class="btn primary" id="btnResume" type="button">Resume</button>
-      <button class="btn" id="btnRestart" type="button">Restart district</button>
-      <button class="btn" id="btnPauseSettings" type="button">Settings</button>
-      <button class="btn" id="btnQuit" type="button">Quit to title</button>
+      <button class="btn primary" id="btnResume" type="button" data-i18n="common:actions.resume">Resume</button>
+      <button class="btn" id="btnRestart" type="button" data-i18n="pause.restart">Restart district</button>
+      <button class="btn" id="btnPauseSettings" type="button" data-i18n="common:actions.settings">Settings</button>
+      <button class="btn" id="btnQuit" type="button" data-i18n="pause.quit">Quit to title</button>
+      <div id="pauseLang" class="panel-lang"></div>
     </div>
   </section>
 
   <!-- Failed -->
   <section id="failed" class="screen panel-screen hidden" aria-labelledby="failTitle">
     <div class="panel">
-      <h2 id="failTitle" class="headline">Ilo didn’t make it</h2>
+      <h2 id="failTitle" class="headline" data-i18n="failed.title">Ilo didn’t make it</h2>
       <p id="failWhy" class="sub"></p>
-      <button class="btn primary" id="btnRetry" type="button">Try again <kbd>R</kbd></button>
-      <button class="btn" id="btnFailQuit" type="button">Quit to title</button>
+      <button class="btn primary" id="btnRetry" type="button" data-i18n-html="failed.retry">Try again <kbd>R</kbd></button>
+      <button class="btn" id="btnFailQuit" type="button" data-i18n="pause.quit">Quit to title</button>
     </div>
   </section>
 
@@ -113,13 +116,13 @@
       <h2 id="compName" class="headline"></h2>
       <div class="moonrule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <dl class="stats">
-        <div><dt>Seconds borrowed</dt><dd id="compBorrowed"></dd><dd class="small" id="compBest"></dd></div>
-        <div><dt>Sparks found</dt><dd id="compSparks"></dd></div>
-        <div><dt>Time</dt><dd id="compTime"></dd></div>
-        <div><dt>Lantern</dt><dd id="compLight"></dd></div>
+        <div><dt data-i18n="complete.borrowed">Seconds borrowed</dt><dd id="compBorrowed"></dd><dd class="small" id="compBest"></dd></div>
+        <div><dt data-i18n="complete.sparks">Sparks found</dt><dd id="compSparks"></dd></div>
+        <div><dt data-i18n="complete.time">Time</dt><dd id="compTime"></dd></div>
+        <div><dt data-i18n="hud.lantern">Lantern</dt><dd id="compLight"></dd></div>
       </dl>
       <button class="btn primary" id="btnNext" type="button">Next district</button>
-      <button class="btn" id="btnReplayDistrict" type="button">Replay to borrow less</button>
+      <button class="btn" id="btnReplayDistrict" type="button" data-i18n="complete.replay">Replay to borrow less</button>
     </div>
   </section>
 
@@ -130,17 +133,17 @@
       <p id="endText"></p>
       <p id="endStats" class="end-stats"></p>
       <div class="actions">
-        <button class="btn primary" id="btnEndAgain" type="button">Live the night again</button>
-        <button class="btn" id="btnEndDistricts" type="button">Districts</button>
+        <button class="btn primary" id="btnEndAgain" type="button" data-i18n="ending.again">Live the night again</button>
+        <button class="btn" id="btnEndDistricts" type="button" data-i18n="title.districts">Districts</button>
       </div>
     </div>
   </section>
 
-  <div id="fatal" class="screen panel-screen hidden" role="alert"><div class="panel"><h2>This browser can’t draw UNFALL</h2><p class="sub" id="fatalText"></p></div></div>
+  <div id="fatal" class="screen panel-screen hidden" role="alert"><div class="panel"><h2 data-i18n="fatal.title">This browser can’t draw UNFALL</h2><p class="sub" id="fatalText"></p></div></div>
   <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
   <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
   <style>
-    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
+    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
     #arcade-back:hover,#arcade-back:focus-visible{opacity:1;background:rgba(114,21,29,.92);border-color:#E96B74}
     #arcade-back:focus-visible{outline:2px solid #E96B74;outline-offset:2px}
   </style>

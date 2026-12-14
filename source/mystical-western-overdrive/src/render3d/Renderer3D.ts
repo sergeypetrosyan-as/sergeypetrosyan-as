@@ -4,6 +4,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { onLangChange } from '../../../../i18n/src';
 import type { Frame, RenderBackend } from '../render/backend';
 import type { Palette, Quality } from '../state/types';
 import { CAR_SPECS, CarRig, makeCarShared, type CarShared } from './car3d';
@@ -193,6 +194,8 @@ export class Renderer3D implements RenderBackend {
   private orbit = Number(new URLSearchParams(location.search).get('orbit') ?? 0) || 0;
   onLevelChange: (l: Level) => void = () => {};
   onContext: (lost: boolean) => void = () => {};
+  /** Banners and signboards are lettered in the active language: repaint them when it changes. */
+  private offLang = onLangChange(() => this.world?.relabel());
 
   constructor(readonly canvas: HTMLCanvasElement, quality: Quality) {
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
@@ -713,6 +716,7 @@ export class Renderer3D implements RenderBackend {
   }
 
   dispose(): void {
+    this.offLang();
     this.canvas.removeEventListener('webglcontextlost', this.onLost);
     this.canvas.removeEventListener('webglcontextrestored', this.onRestored);
     this.disposeWorld();

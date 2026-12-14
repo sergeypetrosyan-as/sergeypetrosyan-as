@@ -1,0 +1,47 @@
+{
+  "how": "Bir çit parçası seç, döndür, sonra yerleştirmek için ağıla dokun. Süre bitmeden üç ağılın her hücresini doldur.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Parça seç, sonra yerleştir"
+    },
+    {
+      "keys": [
+        "Döndür",
+        "R"
+      ],
+      "action": "Parçayı çeyrek tur döndür"
+    },
+    {
+      "keys": [
+        "Yerleşik parçaya dokun"
+      ],
+      "action": "Geri al"
+    }
+  ],
+  "hud": {
+    "corral": "Ağıl",
+    "left": "Kalan",
+    "time": "Süre"
+  },
+  "game": {
+    "corral": "Ağıl",
+    "rotate": "Döndür (R)",
+    "note": "Bir parça seç, döndür, sonra ağıla dokun. Yerleştirilmiş bir parçaya dokunursan geri alırsın.",
+    "piece": "{letter} parçası",
+    "empty": "Boş",
+    "winTitle": "Bütün ağıllar kapandı",
+    "winDetail": {
+      "one": "Üç ağıl da {count} saniye kala doldu.",
+      "other": "Üç ağıl da {count} saniye kala doldu."
+    },
+    "loseTitle": "Süre doldu",
+    "loseDetail": {
+      "one": "{count} ağıldan {sealed} tanesini kapattın.",
+      "other": "{count} ağıldan {sealed} tanesini kapattın."
+    }
+  }
+}

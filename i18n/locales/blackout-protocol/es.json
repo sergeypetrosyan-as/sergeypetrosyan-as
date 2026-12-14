@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "title": "BLACKOUT PROTOCOL",
+    "description": "BLACKOUT PROTOCOL: un juego de sigilo y hackeo en 3D con vista cenital. Lee las linternas y los conos de visión, gasta tu energía en bucles de cámara, señuelos y cortes de láser, y escapa sin ser visto."
+  },
+  "a11y": {
+    "view": "Vista de juego de BLACKOUT PROTOCOL",
+    "view3d": "Vista de juego 3D de BLACKOUT PROTOCOL",
+    "objectives": "Objetivos",
+    "kit": "Kit de intrusión",
+    "facilityAlert": "Alerta de la instalación",
+    "energy": "Energía",
+    "visibility": "Visibilidad",
+    "touchControls": "Controles táctiles",
+    "moveUp": "Mover arriba",
+    "moveDown": "Mover abajo",
+    "moveLeft": "Mover a la izquierda",
+    "moveRight": "Mover a la derecha",
+    "terminalDialog": "Intrusión en terminal",
+    "ratingValue": "Calificación {rating}",
+    "objectiveDone": "{label}, completado",
+    "objectiveUpdated": "Objetivo actualizado",
+    "missionButton": "{name}, {status}. Abrir el informe.",
+    "missionButtonBest": "{name}, {status}, mejor calificación {rating}. Abrir el informe.",
+    "missionLocked": "bloqueada"
+  },
+  "title": {
+    "tagline": "Corta la luz. Domina la oscuridad.",
+    "continue": "Continuar misión",
+    "continueFrom": "Continuar «{mission}» desde el punto de control",
+    "missions": "Elegir misión",
+    "help": "Cómo jugar",
+    "controls": "Muévete con WASD o las flechas, mantén Shift para avanzar con sigilo, E para interactuar, Space para hackear. Esc pausa, M silencia."
+  },
+  "missionSelect": {
+    "title": "Expedientes",
+    "back": "Volver al inicio",
+    "file": "Expediente {n}",
+    "locked": "Bloqueado. Termina antes el expediente {n}.",
+    "notCleared": "Aún sin completar",
+    "best": "{score} puntos, {time}"
+  },
+  "briefing": {
+    "fileOf": "Expediente {n} de {total}, {place}",
+    "handler": "Controlador Marrow, agente",
+    "nameWithheld": "nombre reservado",
+    "par": "Tiempo objetivo {time}",
+    "objectives": "Objetivos",
+    "fieldNotes": "Notas de campo",
+    "start": "Iniciar misión",
+    "back": "Volver a las misiones"
+  },
+  "hud": {
+    "file": "Expediente {n}",
+    "par": "objetivo",
+    "facility": "Instalación",
+    "alert": {
+      "calm": "Calma",
+      "caution": "Precaución",
+      "danger": "Peligro",
+      "lockdown": "Bloqueo"
+    },
+    "cell": "Carga",
+    "light": "Luz",
+    "link": "Enlace",
+    "lightHidden": "Oculto",
+    "lightShadow": "Sombra",
+    "lightLit": "Luz",
+    "vis": {
+      "inLocker": "En una taquilla",
+      "litWalking": "A la luz, andando",
+      "litSneaking": "A la luz, con sigilo",
+      "shadowWalking": "En sombra, andando",
+      "shadowSneaking": "En sombra, con sigilo"
+    },
+    "noDevice": "Ningún dispositivo al alcance",
+    "distance": {
+      "one": "{dist} casilla",
+      "many": "{dist} casillas",
+      "other": "{dist} casillas"
+    },
+    "moreDevices": "{count} más",
+    "need": "Necesitas {cost}",
+    "actionCost": "{action}: {cost}",
+    "decoyCost": "Señuelo: {cost}",
+    "keys": "<kbd>Tab</kbd> sig. dispositivo <kbd>Space</kbd> hackear <kbd>F</kbd> señuelo <kbd>Z</kbd> mantén para planear",
+    "liftCloses": "El ascensor se cierra en"
+  },
+  "devices": {
+    "camera": "Cámara",
+    "door": "Puerta",
+    "laserGrid": "Rejilla láser"
+  },
+  "hacks": {
+    "loopCamera": "Poner cámara en bucle",
+    "unlockDoor": "Abrir puerta",
+    "lockDoor": "Cerrar puerta",
+    "cutGrid": "Cortar rejilla"
+  },
+  "touch": {
+    "use": "Usar",
+    "hack": "Hackear",
+    "nextDevice": "Siguiente",
+    "decoy": "Señuelo",
+    "sneak": "Sigilo"
+  },
+  "puzzle": {
+    "title": "Terminal {id}: {label}",
+    "plateTitle": "Terminal {id}",
+    "memorise": "Memoriza la secuencia",
+    "repeat": "Repítela: {done} de {total}",
+    "granted": "Acceso concedido",
+    "intrusion": "Intrusión detectada",
+    "hint": "Repítela con las flechas o WASD. Esc o E para salir sin penalización. Una tecla errónea bloquea la terminal y da la alarma.",
+    "hiddenCell": "oculto",
+    "dir": {
+      "up": "Arriba",
+      "right": "Derecha",
+      "down": "Abajo",
+      "left": "Izquierda"
+    },
+    "plate": {
+      "complete": "Completado",
+      "locked": "Bloq. {secs} s",
+      "open": "Sesión abierta",
+      "standby": "En espera"
+    }
+  },
+  "terminals": {
+    "manifestDownload": "Descarga del manifiesto",
+    "westDoorOverride": "Anulación puerta oeste",
+    "auditLogCopy": "Copia del log de auditoría",
+    "relay": "Relé {id}",
+    "corePurge": "Purga del núcleo"
+  },
+  "items": {
+    "energyCell": "Célula de energía",
+    "keycardRed": "Tarjeta llave roja",
+    "keycardBlue": "Tarjeta llave azul",
+    "keycardYellow": "Tarjeta llave amarilla",
+    "shardAlpha": "Fragmento ALPHA",
+    "shardBeta": "Fragmento BETA",
+    "rootKey": "Llave raíz",
+    "data": "Datos"
+  },
+  "world": {
+    "loopTimer": "BUCLE {secs}",
+    "offline": "INACTIVA",
+    "looped": "En bucle {secs} s",
+    "offlineLabel": "Inactiva"
+  },
+  "toasts": {
+    "infiltrate": "Infíltrate. No salgas de la oscuridad.",
+    "restarted": "Reinicio desde el punto de control",
+    "retryPenalty": "Reintento: penalización aplicada",
+    "objectiveDone": "Objetivo completado: {label}",
+    "notEnoughEnergy": "Energía insuficiente (necesitas {cost})",
+    "noDevice": "Ningún dispositivo al alcance",
+    "outOfRange": "Objetivo fuera de alcance",
+    "feedAlreadyLooped": "La señal ya está en bucle",
+    "cameraLooped": {
+      "one": "Cámara en bucle: ciega {count} segundo",
+      "many": "Cámara en bucle: ciega {count} segundos",
+      "other": "Cámara en bucle: ciega {count} segundos"
+    },
+    "doorObstructed": "Puerta obstruida",
+    "doorLocked": "Puerta cerrada",
+    "doorUnlocked": "Puerta abierta",
+    "gridAlreadyDown": "La rejilla ya está cortada",
+    "gridCut": {
+      "one": "Rejilla cortada {count} segundo. Eco de alarma enviado",
+      "many": "Rejilla cortada {count} segundos. Eco de alarma enviado",
+      "other": "Rejilla cortada {count} segundos. Eco de alarma enviado"
+    },
+    "decoyActive": "El señuelo ya está activo",
+    "decoyDeployed": {
+      "one": "Señuelo lanzado: {count} segundo",
+      "many": "Señuelo lanzado: {count} segundos",
+      "other": "Señuelo lanzado: {count} segundos"
+    },
+    "hiddenInLocker": "Escondido en una taquilla",
+    "terminalDone": "Terminal ya completada",
+    "terminalLockedOut": {
+      "one": "Terminal bloqueada ({count} segundo)",
+      "many": "Terminal bloqueada ({count} segundos)",
+      "other": "Terminal bloqueada ({count} segundos)"
+    },
+    "accessDenied": "Acceso denegado. Aún falta: {list}",
+    "nothingHere": "Nada con lo que interactuar",
+    "purgeRunning": "Purga en marcha, luces fuera. Llega al ascensor",
+    "doorUnlockedByTerminal": "La terminal ha abierto la puerta",
+    "terminalComplete": "{label}: completado",
+    "intrusionLockedOut": "Intrusión detectada. Terminal bloqueada",
+    "needsKeycard": {
+      "red": "Cerrada. Hace falta la tarjeta roja o un hackeo",
+      "blue": "Cerrada. Hace falta la tarjeta azul o un hackeo",
+      "yellow": "Cerrada. Hace falta la tarjeta amarilla o un hackeo"
+    },
+    "lockedNoCard": "Cerrada. Hackéala o busca otro camino",
+    "laserTripped": "Láser activado. Alarma",
+    "energyCell": "Célula de energía +{amount}",
+    "itemAcquired": "Obtenido: {item}",
+    "itemSecured": "Asegurado: {item}",
+    "checkpointSaved": "Punto de control guardado",
+    "cameraSpotted": "Una cámara te ha visto"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "volume": "Volumen",
+    "mute": "Silenciar (M)",
+    "colorblind": "Colores de detección aptos para daltónicos",
+    "colorblindNote": "Hueso, rosa y rojo con luminosidad distinta, siempre con tramas",
+    "cones": "Mostrar conos de visión",
+    "conesNote": "Las linternas, los iconos y las barras de sospecha se mantienen",
+    "reduceMotion": "Reducir movimiento y parpadeo",
+    "difficulty": "Dificultad",
+    "diffEasy": "Fácil: detección más lenta, energía más rápida",
+    "diffNormal": "Normal",
+    "diffHard": "Difícil: detección más rápida, puzles más largos",
+    "quality": "Calidad gráfica",
+    "qualityAuto": "Automática",
+    "qualityAutoDetected": "Automática (detectada: {tier})",
+    "qualityLow": "Baja",
+    "qualityMedium": "Media",
+    "qualityHigh": "Alta",
+    "qualityNote": "Resolución, sombras, resplandor y bruma",
+    "quality2d": "Se está usando la vista táctica 2D, así que no tiene efecto",
+    "language": "Idioma"
+  },
+  "help": {
+    "title": "Cómo jugar",
+    "controls": "Controles",
+    "keyMove": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas",
+    "move": "Moverse",
+    "keySneak": "Mantener <kbd>Shift</kbd> o <kbd>C</kbd>",
+    "sneak": "Sigilo: más lento, casi silencioso, te ven desde más cerca",
+    "interact": "Interactuar: terminal, taquilla (entrar y salir)",
+    "keyNext": "<kbd>Tab</kbd> o <kbd>Q</kbd>",
+    "next": "Siguiente dispositivo hackeable al alcance",
+    "keyHack": "<kbd>Space</kbd>, <kbd>H</kbd> o <kbd>Enter</kbd>",
+    "hack": "Hackear el dispositivo seleccionado",
+    "decoy": "Soltar un señuelo delante de ti",
+    "keyZoom": "Mantener <kbd>Z</kbd>",
+    "zoom": "Alejar la cámara para planear una ruta",
+    "keyPause": "<kbd>Esc</kbd> o <kbd>P</kbd>",
+    "pause": "Pausa (Esc sale del puzle de una terminal)",
+    "mute": "Silenciar",
+    "rulesTitle": "Reglas de la oscuridad",
+    "rules": [
+      "Los guardias solo te ven dentro del cono de su linterna y con línea de visión despejada. Las paredes, las taquillas y las puertas cerradas la bloquean. Las cámaras funcionan igual.",
+      "El suelo sin luz (chapa estriada, sin lámpara en el techo) reduce el alcance de visión al 40 por ciento; avanzar con sigilo lo reduce otra cuarta parte. Las taquillas te ocultan por completo, salvo que un guardia te vea meterte.",
+      "La barra sobre un guardia se llena mientras te ve; la marca blanca es donde empieza a sospechar. Triángulo con interrogación: sospecha. Rombo con exclamación: alerta y persecución. Anillo con tres puntos: búsqueda durante 15 segundos.",
+      "El anillo a tus pies muestra lo visible que eres: sólido y con rayos cuando estás a la luz, discontinuo cuando estás a oscuras.",
+      "La energía alimenta los hackeos: poner una cámara en bucle (35), cerrar o abrir una puerta (15), soltar un señuelo (20), cortar una rejilla láser (30). Se recarga tras un segundo sin hackear.",
+      "Las terminales te piden repetir una secuencia de memoria. Una tecla errónea bloquea la terminal y da la alarma. Cumple todos los objetivos y llega a la placa de extracción."
+    ],
+    "back": "Volver al inicio"
+  },
+  "pause": {
+    "title": "Pausa",
+    "checkpoint": "Reiniciar desde el punto de control",
+    "restart": "Reiniciar misión",
+    "quit": "Salir a la selección de misión"
+  },
+  "compromised": {
+    "title": "Comprometido",
+    "caught": "Un guardia te ha atrapado. Reiniciando desde el último punto de control.",
+    "lockdown": "La alerta de la instalación llegó a 100 y el edificio se bloqueó. Reiniciando desde el último punto de control.",
+    "timeout": "El bloqueo terminó antes de que llegaras al ascensor. Reiniciando desde el último punto de control."
+  },
+  "results": {
+    "report": "Informe posterior a la misión",
+    "time": "Tiempo",
+    "timeValue": "{time}  (objetivo {par})",
+    "peakAlert": "Alerta máxima",
+    "spotted": "Veces detectado",
+    "alarms": "Alarmas",
+    "hacks": "Hackeos usados",
+    "retries": "Reintentos",
+    "score": "Puntuación",
+    "bestOnFile": "mejor registro",
+    "approach": "Estilo observado:",
+    "next": "Siguiente misión",
+    "closingNote": "Leer la nota final",
+    "replay": "Repetir misión",
+    "missionSelect": "Elegir misión",
+    "tags": {
+      "ghost": "Fantasma",
+      "hacker": "Hacker",
+      "decoyArtist": "Maestro del señuelo",
+      "lockpicker": "Ganzúa",
+      "shadowWalker": "Caminante de sombras",
+      "loud": "Ruidoso",
+      "improviser": "Improvisador"
+    }
+  },
+  "epilogue": {
+    "stamp": "Carrow Reach, 03:12",
+    "closingNote": "Nota final",
+    "title": "La red está ciega",
+    "body": "Todas las luces del distrito están apagadas y WARDEN guarda silencio. Por una noche, Carrow Reach queda a oscuras. Marrow envía una sola palabra por el canal: «Corre».",
+    "complete": "Campaña completada. Repite misiones para mejorar tus calificaciones o prueba la dificultad Difícil."
+  },
+  "error": {
+    "title": "Señal perdida",
+    "body": "Algo ha fallado en la simulación. Tu progreso está guardado.",
+    "back": "Volver al inicio"
+  },
+  "notices": {
+    "contextLost": "Se perdió el contexto gráfico. Intentando restaurar la vista 3D.",
+    "fallback2d": "No se pudo restaurar la vista 3D tras reiniciarse el controlador gráfico, así que el juego ha pasado a la vista táctica 2D.",
+    "noWebgl": "WebGL no está disponible en este navegador, así que el juego muestra la vista táctica 2D. Las reglas son las mismas."
+  },
+  "missions": {
+    "coldEntry": {
+      "name": "Entrada en frío",
+      "subtitle": "Anexo de carga Halcyon",
+      "briefing": [
+        "Marrow: «Bienvenido a la oscuridad, Null. El Anexo envía equipos de supresión a los distritos y registra cada caja en un único manifiesto».",
+        "El manifiesto está en una terminal de la cámara acorazada. La puerta de la cámara se abre con una tarjeta llave roja. Dos guardias, una cámara. Aquí nadie te ha visto nunca. Que siga así."
+      ],
+      "hints": [
+        "Las casillas en sombra reducen la visión de un guardia al 40 por ciento. El sigilo la reduce todavía más.",
+        "La puerta de la cámara acorazada se abre con la tarjeta roja de la oficina, o hackeándola por 15 de energía.",
+        "La cámara del pasillo se puede poner en bucle (35 de energía) o esquivar con sigilo por el tramo en sombra."
+      ],
+      "objectives": {
+        "manifest": "Descarga el manifiesto de envíos (terminal de la cámara acorazada)",
+        "extract": "Llega al muelle de extracción"
+      }
+    },
+    "lattice": {
+      "name": "Retícula",
+      "subtitle": "Torre Vantage, planta de servidores",
+      "briefing": [
+        "Marrow: «WARDEN guarda sus rondas de patrulla en dos fragmentos de memoria. Alpha está al este; Beta, en la sala de servidores central. Ambas salas están tras retículas láser».",
+        "La retícula este parpadea. La central, no. Corta una rejilla y el eco de alarma atraerá a los guardias hacia el pasillo de control. Administra tu energía."
+      ],
+      "hints": [
+        "Una rejilla intermitente se cruza gratis mientras está apagada. El haz solo salta si estás sobre una casilla con haz.",
+        "La terminal de la sala de servidores oeste abre la puerta cerrada de la sala central: una ruta alternativa para entrar o salir.",
+        "Un corte de rejilla dura 5 segundos y alerta al pasillo. Pon en bucle la cámara de la sala central antes de entrar."
+      ],
+      "objectives": {
+        "shardA": "Recupera el fragmento ALPHA (sala de servidores este)",
+        "shardB": "Recupera el fragmento BETA (sala de servidores central)",
+        "extract": "Llega al ascensor de extracción oeste"
+      }
+    },
+    "glassArchive": {
+      "name": "Archivo de cristal",
+      "subtitle": "Archivo Meridian Records",
+      "briefing": [
+        "Marrow: «El log de auditoría que vincula a Halcyon con los apagones está en el ala del archivo. Necesitas dos tarjetas llave: la roja, de la oficina de administración; la azul, del centro de seguridad».",
+        "El centro de seguridad está partido por una franja láser intermitente. Al atrio lo vigila un hombre que nunca abandona su puesto. Usa el pasillo de mantenimiento o dale algo que mirar."
+      ],
+      "hints": [
+        "La tarjeta roja abre la puerta del centro de seguridad. La azul está tras la franja láser intermitente, al norte del guardia del centro.",
+        "Cerrar una puerta a tu espalda deja fuera a una patrulla. Las taquillas te ocultan por completo, pero no si un guardia te ve meterte.",
+        "La terminal de auditoría tiene un temporizador más ajustado. Observa el patrón y repítelo sin dudar."
+      ],
+      "objectives": {
+        "card_red": "Coge la tarjeta llave roja (oficina de administración)",
+        "card_blue": "Coge la tarjeta llave azul (centro de seguridad)",
+        "audit": "Copia el log de auditoría (terminal del archivo)",
+        "extract": "Llega al ascensor del muelle"
+      }
+    },
+    "blackout": {
+      "name": "Apagón",
+      "subtitle": "El núcleo Prometheus",
+      "briefing": [
+        "Marrow: «Esto es todo. La mente de WARDEN vive en el núcleo Prometheus. Coge la llave raíz de la cámara norte, activa tres terminales de relé y luego purga el núcleo».",
+        "La purga apaga todas las luces del distrito e inicia un bloqueo de 40 segundos. Todos los guardias correrán hacia el núcleo. Solo hay una puerta entre el núcleo y el ascensor. Ciérrala a tu espalda."
+      ],
+      "hints": [
+        "El relé R1 del ala noroeste abre una puerta lateral a la cámara, así puedes evitar la entrada con láseres.",
+        "La terminal del núcleo te rechaza hasta que tengas la llave y los tres relés estén activos.",
+        "Tras la purga, camina, no uses el sigilo: todas las casillas están en sombra y las cámaras han muerto. Cierra la puerta del ascensor a tu espalda (15 de energía)."
+      ],
+      "objectives": {
+        "key": "Coge la llave raíz (cámara norte)",
+        "r1": "Activa el relé R1 (ala noroeste)",
+        "r2": "Activa el relé R2 (ala noreste)",
+        "r3": "Activa el relé R3 (ala suroeste)",
+        "purge": "Purga el núcleo (terminal central)",
+        "extract": "Llega al ascensor de la azotea antes de que acabe el bloqueo"
+      }
+    }
+  }
+}

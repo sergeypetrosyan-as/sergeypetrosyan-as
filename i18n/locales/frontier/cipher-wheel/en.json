@@ -1,0 +1,45 @@
+{
+  "how": "Turn the inner wheel one letter at a time until the telegram under it reads as plain English, then lock it in. Common letters and word shapes give the shift away.",
+  "controls": [
+    {
+      "keys": [
+        "Turn",
+        "◀ ▶"
+      ],
+      "action": "Rotate the wheel"
+    },
+    {
+      "keys": [
+        "Lock",
+        "Enter"
+      ],
+      "action": "Lock in the reading"
+    }
+  ],
+  "hud": {
+    "telegram": "Telegram",
+    "wrongLocks": "Wrong locks"
+  },
+  "game": {
+    "wheelAria": "Brass cipher wheel",
+    "turnBack": "◀ Turn",
+    "turnForward": "Turn ▶",
+    "turnBackAria": "Turn wheel back one letter",
+    "turnForwardAria": "Turn wheel forward one letter",
+    "lock": "Lock it in",
+    "telegram": "Telegram",
+    "reads": "Reads",
+    "outIn": "OUT/IN",
+    "mostCommon": "Most common:",
+    "hintFirst": "Hint: the first word is {word}.",
+    "hintLengths": "Hint: the word lengths are {lengths}.",
+    "hintNone": "No hints. E and T are the most common letters in English.",
+    "winTitle": "Message decoded",
+    "winDetail": {
+      "one": "All three telegrams read true with {count} wrong lock.",
+      "other": "All three telegrams read true with {count} wrong locks."
+    },
+    "loseTitle": "Wire went cold",
+    "loseDetail": "Three wrong locks. The wheel setting was {shift}."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "how": "Une source est enfouie quelque part dans le champ. Touchez une case pour la sonder : un anneau montre à quelle distance de cette case se trouve la source. Croisez deux ou trois anneaux pour la localiser.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Sonder une case"
+    }
+  ],
+  "hud": {
+    "probesLeft": "Sondages"
+  },
+  "game": {
+    "probeCell": "Sonder colonne {col}, rangée {row}",
+    "warmth": {
+      "scorching": "Brûlant",
+      "warm": "Chaud",
+      "cool": "Frais",
+      "cold": "Froid"
+    },
+    "noteStart": "Touchez une case pour la sonder. Un anneau montre à quelle distance de cette case se trouve la source.",
+    "noteCross": "La source se trouve sur chaque anneau. Où les anneaux se croisent-ils ?",
+    "winTitle": "De l’eau !",
+    "winDetail": {
+      "one": "Vous avez trouvé la source en {count} sondage.",
+      "many": "Vous avez trouvé la source en {count} sondages.",
+      "other": "Vous avez trouvé la source en {count} sondages."
+    },
+    "loseTitle": "Le puits est à sec",
+    "loseDetail": "La source était colonne {col}, rangée {row}."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "how": "Çanı bekle, sonra olabildiğince hızlı Çek düğmesine dokun. Çandan önce dokunursan düelloyu kaybedersin. Beşte üç kazan.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Boşluk"
+      ],
+      "action": "Çek"
+    }
+  ],
+  "hud": {
+    "duel": "Düello",
+    "won": "Galibiyet"
+  },
+  "game": {
+    "bell": "ÇAN",
+    "draw": "Çek",
+    "wait": "Çanı bekle…",
+    "waitNote": "Erken davranırsan düelloyu kaybedersin.",
+    "duelWon": "Düelloyu kazandın",
+    "duelLost": "Düelloyu kaybettin",
+    "falseStart": "Çandan önce silah çektin. Erken çıkış kaybettirir.",
+    "times": "Sen: {you} ms. Silahşor: {rival} ms.",
+    "now": "ŞİMDİ!",
+    "drawNow": "Çek!",
+    "tooSlow": "Çok yavaş. Silahşor önce davrandı.",
+    "winTitle": "Kasabanın en hızlısı",
+    "loseTitle": "Daha çevik eller gerek",
+    "summary": {
+      "one": "{count} düellodan {wins} tanesini kazandın.",
+      "other": "{count} düellodan {wins} tanesini kazandın."
+    }
+  }
+}

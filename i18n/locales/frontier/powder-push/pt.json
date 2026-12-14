@@ -1,0 +1,52 @@
+{
+  "how": "Ande contra um barril de pólvora para empurrá-lo uma casa. Você só pode empurrar, nunca puxar. Cubra cada estrela com um barril dentro do limite de movimentos; desfazer custa um movimento.",
+  "controls": [
+    {
+      "keys": [
+        "Setas",
+        "WASD"
+      ],
+      "action": "Passo / empurrar"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Desfazer (custa um movimento)"
+    },
+    {
+      "keys": [
+        "Toque no pátio"
+      ],
+      "action": "Passo na direção do toque"
+    }
+  ],
+  "hud": {
+    "yard": "Pátio",
+    "movesLeft": "Mov. restantes"
+  },
+  "pad": {
+    "undo": "Desfazer",
+    "restart": "Reiniciar (+9)"
+  },
+  "game": {
+    "yardGoal": {
+      "one": "Pátio {yard} de {total}: empurre {count} barril até a estrela.",
+      "many": "Pátio {yard} de {total}: empurre {count} barris até as estrelas.",
+      "other": "Pátio {yard} de {total}: empurre {count} barris até as estrelas."
+    },
+    "wedged": "Um barril ficou preso num canto. Desfaça (custa um movimento).",
+    "winTitle": "Pátio limpo",
+    "winSummary": {
+      "one": "Os {total} pátios limpos com {count} movimento de sobra.",
+      "many": "Os {total} pátios limpos com {count} movimentos de sobra.",
+      "other": "Os {total} pátios limpos com {count} movimentos de sobra."
+    },
+    "loseTitle": "O pavio queimou",
+    "loseSummary": {
+      "one": "Sem movimentos no pátio {yard}, com {placed} de {count} barril no lugar.",
+      "many": "Sem movimentos no pátio {yard}, com {placed} de {count} barris no lugar.",
+      "other": "Sem movimentos no pátio {yard}, com {placed} de {count} barris no lugar."
+    }
+  }
+}

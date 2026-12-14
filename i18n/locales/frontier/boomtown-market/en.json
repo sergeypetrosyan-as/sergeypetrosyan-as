@@ -1,0 +1,43 @@
+{
+  "how": "Buy goods where they are cheap, then ride to a camp one day away where they sell dear. Arrows show tomorrow’s price move. Reach the fortune goal in thirty days.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Buy, sell, or ride to a lit camp"
+    }
+  ],
+  "hud": {
+    "day": "Day",
+    "cash": "Cash",
+    "cargo": "Cargo",
+    "goal": "Goal"
+  },
+  "game": {
+    "goods": {
+      "flour": "Flour",
+      "hides": "Hides",
+      "whiskey": "Whiskey",
+      "silver": "Silver"
+    },
+    "wait": "Wait a day here",
+    "pricesAria": "Prices in every camp today",
+    "youAreAt": "You are at {camp}",
+    "rideTo": "Ride to {camp}",
+    "tooFar": "Too far: {camp}",
+    "all": "All",
+    "max": "Max",
+    "sellAllAria": "Sell all {good}",
+    "sellOneAria": "Sell one {good}",
+    "buyOneAria": "Buy one {good}",
+    "buyMaxAria": "Buy as many {good} as possible",
+    "today": "Today",
+    "lastDay": "Last day: any move ends the season and sells your cargo here.",
+    "tip": "Arrows show tomorrow’s price move. Buy low where it falls, ride to a camp where it climbs.",
+    "winTitle": "Boomtown fortune",
+    "loseTitle": "Short of the goal",
+    "summary": "You closed the season with ${final}; the goal was ${target}."
+  }
+}

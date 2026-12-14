@@ -1,4 +1,4 @@
-import { fmtClock, fmtMoney } from '../core/util.ts';
+import { clockOf, money, percent, signedMetres, span, t, when } from '../i18n.ts';
 import type { SfxName } from '../game/api.ts';
 
 /** Tiny DOM toolkit for the interface: element factory, buttons, formatting. */
@@ -70,25 +70,12 @@ export function clear(el: Element): void {
   while (el.firstChild) el.removeChild(el.firstChild);
 }
 
-/** Marks, formatted. */
-export const mk = (v: number): string => (Number.isFinite(v) ? fmtMoney(v) : '—');
-export const pct = (v: number, digits = 0): string => (Number.isFinite(v) ? (v * 100).toFixed(digits) + '%' : '—');
-export const metres = (v: number): string => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' m';
-export const clock = fmtClock;
-
-/** "day 3, 14:20" for an absolute game time in hours. */
-export function when(t: number): string {
-  return `day ${Math.floor(t / 24) + 1}, ${fmtClock(t)}`;
-}
-
-/** "1h20" / "40m" for a span in hours. */
-export function span(hours: number): string {
-  if (!Number.isFinite(hours)) return 'not soon';
-  const total = Math.max(0, Math.round(hours * 60));
-  const hh = Math.floor(total / 60);
-  const mm = total % 60;
-  return hh ? `${hh}h${String(mm).padStart(2, '0')}` : `${mm}m`;
-}
+/** Marks, formatted (locale digits). */
+export const mk = money;
+export const pct = (v: number, digits = 0): string => percent(v, digits);
+export const metres = signedMetres;
+export const clock = clockOf;
+export { when, span };
 
 /** A labelled figure: small caption over a mono value. */
 export function stat(label: string, value: string, tone?: 'good' | 'bad' | 'warn'): HTMLElement {
@@ -112,7 +99,7 @@ export function section(title: string, ...kids: (Node | string | null | false)[]
 
 /** Simple table from header labels and row cell arrays. Cells flagged numeric get the mono face. */
 export function table(head: string[], rows: (Node | string | number)[][], opts: { cls?: string; numericFrom?: number; empty?: string } = {}): HTMLElement {
-  if (!rows.length) return h('p', { class: 'muted', text: opts.empty ?? 'Nothing to show.' });
+  if (!rows.length) return h('p', { class: 'muted', text: opts.empty ?? t('ui.nothingToShow') });
   const nf = opts.numericFrom ?? 1;
   return h(
     'table',

@@ -1,0 +1,57 @@
+{
+  "how": "Toca una estrella vecina que brille para saltar a ella. Tres cartas muestran figuras ocultas: salta por las sendas punteadas para trazar una exactamente y se encenderá en el cielo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic",
+        "Enter"
+      ],
+      "action": "Saltar a una estrella vecina"
+    }
+  ],
+  "hud": {
+    "hopsLeft": "Saltos restantes",
+    "charts": "Cartas"
+  },
+  "game": {
+    "skyAria": "Cielo nocturno estrellado",
+    "intro": "Salta por las sendas punteadas. Traza exactamente una de las figuras de las cartas, de principio a fin, para revelarla en el cielo.",
+    "star": {
+      "plain": "Estrella {n}",
+      "here": "Estrella {n}, estás aquí",
+      "reach": "Estrella {n}, salta aquí"
+    },
+    "chart": {
+      "found": "Carta: {name}, encontrada",
+      "unknown": "Carta: figura desconocida",
+      "find": "Encuentra esta figura"
+    },
+    "winTitle": "El cielo está cartografiado",
+    "winDetail": {
+      "one": "Las tres constelaciones trazadas, con {count} salto de sobra.",
+      "many": "Las tres constelaciones trazadas, con {count} de saltos de sobra.",
+      "other": "Las tres constelaciones trazadas, con {count} saltos de sobra."
+    },
+    "loseTitle": "Amanece",
+    "loseDetail": {
+      "one": "Sin saltos y con {count} constelación aún oculta.",
+      "many": "Sin saltos y con {count} de constelaciones aún ocultas.",
+      "other": "Sin saltos y con {count} constelaciones aún ocultas."
+    }
+  },
+  "figName": {
+    "lasso": "El Lazo",
+    "rattler": "La Cascabel",
+    "spur": "La Espuela",
+    "canteen": "La Cantimplora",
+    "saddle": "La Silla"
+  },
+  "figTraced": {
+    "lasso": "Trazaste el Lazo. Carta conseguida.",
+    "rattler": "Trazaste la Cascabel. Carta conseguida.",
+    "spur": "Trazaste la Espuela. Carta conseguida.",
+    "canteen": "Trazaste la Cantimplora. Carta conseguida.",
+    "saddle": "Trazaste la Silla. Carta conseguida."
+  }
+}

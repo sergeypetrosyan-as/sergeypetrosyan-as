@@ -3,8 +3,8 @@
   "title": "Pour the Shot",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:33:12.121Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:59.480Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/pour-the-shot/"
+      "detail": "http://localhost:5404/games/pour-the-shot/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"n\":1,\"phase\":\"ready\",\"fill\":0,\"spill\":0} -> {\"n\":1,\"phase\":\"result\",\"fill\":19.8,\"spill\":11.2}"
+      "detail": "{\"n\":1,\"phase\":\"ready\",\"fill\":0,\"spill\":0} -> {\"n\":1,\"phase\":\"result\",\"fill\":22.7,\"spill\":8.3}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":967,\"title\":\"Steady hand\",\"detail\":\"Total spill 3 against a limit of 42.\"}"
+      "detail": "{\"result\":\"win\",\"score\":967,\"title\":\"game.winTitle\",\"detail\":\"game.summary\",\"params\":{\"spill\":3,\"limit\":42}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":256,\"title\":\"Too much on the bar\",\"detail\":\"Total spill 62 against a limit of 42.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":256,\"title\":\"game.loseTitle\",\"detail\":\"game.summary\",\"params\":{\"spill\":62,\"limit\":42}}"
     },
     {
       "name": "mobile first screen fits",

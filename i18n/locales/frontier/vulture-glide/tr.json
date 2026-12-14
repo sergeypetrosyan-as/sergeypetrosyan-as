@@ -1,0 +1,38 @@
+{
+  "how": "Akbabayı kanat çırptırıp yükseltmek için dokun, sonra düşmesine izin ver. Kanyon iğneleri arasındaki boşluklardan geç. Çıkmak için on iki boşluğu geç.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Boşluk",
+        "↑"
+      ],
+      "action": "Kanat çırp"
+    }
+  ],
+  "hud": {
+    "gaps": "Geçilen boşluk"
+  },
+  "game": {
+    "flap": "Kanat çırp",
+    "tapToFlap": "Kanat çırpmak için dokun",
+    "crashFloor": {
+      "one": "Akbaba {count} boşluktan sonra kanyonun dibine çakıldı.",
+      "other": "Akbaba {count} boşluktan sonra kanyonun dibine çakıldı."
+    },
+    "crashSky": {
+      "one": "Akbaba {count} boşluktan sonra tepedeki kaya çıkıntısına çarptı.",
+      "other": "Akbaba {count} boşluktan sonra tepedeki kaya çıkıntısına çarptı."
+    },
+    "crashNeedle": {
+      "one": "Akbaba {count} boşluktan sonra bir iğneye çarptı.",
+      "other": "Akbaba {count} boşluktan sonra bir iğneye çarptı."
+    },
+    "winTitle": "Kanyonun içinden",
+    "winSummary": {
+      "one": "İğneler arasındaki {count} boşluğu geçtin.",
+      "other": "İğneler arasındaki {count} boşluğu geçtin."
+    },
+    "loseTitle": "Yere çakıldın"
+  }
+}

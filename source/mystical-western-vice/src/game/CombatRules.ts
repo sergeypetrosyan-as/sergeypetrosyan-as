@@ -16,6 +16,8 @@ import type { Ctx } from './Context';
 import { PALETTE, PLAYER } from './GameConfig';
 import { PICKUP_LABEL, type PickupKind } from './Pickups';
 import { SHARDS } from '../world/WorldMap';
+import { enemyLabel } from '../enemies/labels';
+import { frac, k, t, upper } from '../i18n';
 
 const _v1 = new THREE.Vector3();
 const _v2 = new THREE.Vector3();
@@ -302,7 +304,7 @@ export class CombatRules {
       c.crime(2, e.position.x, e.position.z);
       c.progress.addHonor(-6);
     } else if (e.def.faction === 'redhand') c.progress.addHonor(0.5);
-    if (!SCORED_GROUPS.has(e.group)) c.hud.feed(e.def.label, roadkill ? 'ROADKILL' : head ? 'HEADSHOT' : '');
+    if (!SCORED_GROUPS.has(e.group)) c.hud.feed(enemyLabel(e.def), roadkill ? t('hud.feed.roadkill') : head ? t('hud.feed.headshot') : '');
 
     // Loot: the Red Hand carry cash; everyone might drop something useful.
     const r = Math.random();
@@ -333,7 +335,7 @@ export class CombatRules {
         break;
     }
     c.audio.pickup(kind);
-    if (label) c.hud.feed(label);
+    if (label) c.hud.feed(t(label));
     c.fx.ring(c.player.position.x, 0.06, c.player.position.z, _col.set(PALETTE.collectible), 2.5, 0.4);
   }
 
@@ -349,8 +351,9 @@ export class CombatRules {
     const perk = PERKS.find((p) => p.shards === n);
     if (perk) {
       applyPerks(c);
-      c.hud.banner({ kicker: `MOON SHARD ${n} / ${SHARDS.length}`, title: perk.name.toUpperCase(), sub: perk.blurb.toUpperCase(), tone: 'discover' });
-    } else c.hud.toast(`Moon shard ${n} / ${SHARDS.length}`, 'item');
+      const pi = PERKS.indexOf(perk);
+      c.hud.banner({ kicker: upper(t('hud.moonShard', { n: frac(n, SHARDS.length) })), title: upper(t(k('perks', pi, 'name'))), sub: upper(t(k('perks', pi, 'blurb'))), tone: 'discover' });
+    } else c.hud.toast(t('hud.moonShard', { n: frac(n, SHARDS.length) }), 'item');
   }
 
   // ---------------------------------------------------------------- blasts

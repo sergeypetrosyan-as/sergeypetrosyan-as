@@ -1,0 +1,61 @@
+{
+  "how": "点击你的一个坑，拿起其中的种子，沿着棋盘往后面的每个坑各放一粒。最后一粒落进你的仓，就再走一次；落进你自己的空坑，就吃掉对面坑里的种子。",
+  "controls": [
+    {
+      "keys": [
+        "点击"
+      ],
+      "action": "从坑里播种"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "按编号播种"
+    }
+  ],
+  "hud": {
+    "match": "对局",
+    "you": "你",
+    "rival": "对手"
+  },
+  "game": {
+    "rivalStore": "对手的仓",
+    "yourStore": "你的仓",
+    "rivalWay": "对手朝这边播种",
+    "yourWay": "你朝这边播种",
+    "yourPit": {
+      "other": "你的第 {n} 个坑，{count} 粒种子"
+    },
+    "rivalPit": {
+      "other": "对手的第 {n} 个坑，{count} 粒种子"
+    },
+    "yourMove": "轮到你了",
+    "youCapture": "你吃掉 {n} 粒！",
+    "rivalCaptures": "对手吃掉 {n} 粒！",
+    "youAgain": "你再走一次。",
+    "rivalAgain": "对手再走一次。",
+    "matchWon": "本局以 {you} 比 {rival} 获胜。更厉害的对手坐了下来。",
+    "winTitle": "两个对手都被击败",
+    "drawTitle": "平局可不够",
+    "loseTitle": "对手赢走了这盘"
+  },
+  "rivals": {
+    "apprentice": {
+      "thinking": "学徒正在思考…",
+      "versus": "对手是学徒。选你的一个坑（下排）开始播种。",
+      "won": "你以 {you} 比 {rival} 战胜了学徒。",
+      "lost": "对阵学徒，{you} 比 {rival}。"
+    },
+    "sharp": {
+      "thinking": "老练的对手正在思考…",
+      "versus": "这次的对手很老练。选你的一个坑（下排）开始播种。",
+      "won": "你以 {you} 比 {rival} 战胜了老练的对手。",
+      "lost": "对阵老练的对手，{you} 比 {rival}。"
+    }
+  }
+}

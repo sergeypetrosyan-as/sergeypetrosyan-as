@@ -1,0 +1,57 @@
+{
+  "how": "Schiebe Karmin, Knochen und Ruß, um eine Farbe zu mischen, die zum Abendrot-Muster passt. Nur das Verhältnis der drei zählt, und du hast drei Versuche pro Muster.",
+  "controls": [
+    {
+      "keys": [
+        "Ziehen",
+        "←",
+        "→"
+      ],
+      "action": "Pigment verschieben"
+    },
+    {
+      "keys": [
+        "Abgleichen"
+      ],
+      "action": "Mischung prüfen"
+    }
+  ],
+  "hud": {
+    "swatch": "Muster",
+    "tries": "Versuche"
+  },
+  "game": {
+    "swatch": "Abendrot-Muster",
+    "swatchAria": "Abendrot-Muster zum Nachmischen",
+    "mix": "Deine Mischung",
+    "triAria": "Dreiecksdiagramm: wo deine Mischung zwischen den drei Pigmenten liegt",
+    "pigments": {
+      "cochineal": "Karmin",
+      "bone": "Knochen",
+      "soot": "Ruß"
+    },
+    "amount": {
+      "cochineal": "Menge Karmin",
+      "bone": "Menge Knochen",
+      "soot": "Menge Ruß"
+    },
+    "match": "Abgleichen",
+    "tri": {
+      "red": "rot",
+      "light": "hell",
+      "dark": "dunkel"
+    },
+    "rules": "Schiebe die Pigmente, bis deine Mischung zum Muster passt. Nur das Verhältnis zählt, und das Dreieck zeigt, wo deine Mischung liegt.",
+    "matched": "Getroffen! {pct} % nah dran.",
+    "miss": {
+      "tooLight": "{pct} % nah dran, nötig sind {need} %. Zu hell: mehr Ruß oder Karmin.",
+      "tooDark": "{pct} % nah dran, nötig sind {need} %. Zu dunkel: mehr Knochen.",
+      "tooRed": "{pct} % nah dran, nötig sind {need} %. Zu rot: mehr Knochen oder Ruß.",
+      "notRed": "{pct} % nah dran, nötig sind {need} %. Nicht rot genug: mehr Karmin."
+    },
+    "loseTitle": "Das Abendrot ist entwischt",
+    "loseSummary": "Drei Fehlversuche bei Muster {swatch}. Vergleiche die Muster und ändere immer nur ein Pigment.",
+    "winTitle": "Jedes Abendrot getroffen",
+    "winSummary": "Vier Muster getroffen, jedes strenger als das letzte."
+  }
+}

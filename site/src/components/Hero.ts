@@ -1,5 +1,7 @@
 import { icon } from '../lib/html';
 import { SITE } from '../data/site';
+import { span, ti, tr } from '../i18n';
+import { CONCEPTS } from '../../../source/frontier-games/concepts.mjs';
 
 /** Deterministic PRNG so the pre-rendered SVG is identical on every build. */
 function rng(seed: number) {
@@ -102,18 +104,18 @@ export function Hero(gameCount: number): string {
   <div class="hero-bg" aria-hidden="true">${skyline()}</div>
   <div class="hero-inner container">
     <div class="hero-copy">
-      <p class="kicker m-enter" style="--d:0">${SITE.owner} · Browser games</p>
-      <h1 class="hero-title m-enter" id="hero-title" style="--d:1">MYSTICAL WESTERN ARCADE</h1>
-      <p class="hero-lead m-enter" style="--d:2">${gameCount} original games you play in the browser: a time-lens puzzle, a 3D tank arena, a detective case, a stealth heist and more. Pick a card; nothing to install.</p>
+      <p class="kicker m-enter" style="--d:0"${ti('hero.kicker')}>${tr('hero.kicker')}</p>
+      <h1 class="hero-title m-enter" id="hero-title" style="--d:1">${SITE.name}</h1>
+      <p class="hero-lead m-enter" style="--d:2"${ti('hero.lead', { count: gameCount })}>${tr('hero.lead', { count: gameCount })}</p>
       <div class="hero-actions m-enter" style="--d:3">
-        <a class="btn btn-primary" href="#games">Pick a game ${icon('arrowDown', 16)}</a>
-        <a class="btn btn-ghost" href="./frontier/">Browse 90 more games</a>
-        <a class="btn btn-ghost" href="${SITE.repository}" target="_blank" rel="noopener noreferrer">${icon('github', 16)} Read the source</a>
+        <a class="btn btn-primary" href="#games">${span('hero.pick')} ${icon('arrowDown', 16)}</a>
+        <a class="btn btn-ghost" href="./frontier/"${ti('hero.more', { count: CONCEPTS.length })}>${tr('hero.more', { count: CONCEPTS.length })}</a>
+        <a class="btn btn-ghost" href="${SITE.repository}" target="_blank" rel="noopener noreferrer">${icon('github', 16)} ${span('hero.source')}</a>
       </div>
       <dl class="hero-meta m-enter" style="--d:4">
-        <div><dt>Games</dt><dd>${gameCount}</dd></div>
-        <div><dt>Runs in</dt><dd>The browser</dd></div>
-        <div><dt>Install</dt><dd>None</dd></div>
+        <div><dt${ti('hero.metaGames')}>${tr('hero.metaGames')}</dt><dd>${gameCount}</dd></div>
+        <div><dt${ti('hero.metaRunsIn')}>${tr('hero.metaRunsIn')}</dt><dd${ti('hero.metaBrowser')}>${tr('hero.metaBrowser')}</dd></div>
+        <div><dt${ti('hero.metaInstall')}>${tr('hero.metaInstall')}</dt><dd${ti('hero.metaNone')}>${tr('hero.metaNone')}</dd></div>
       </dl>
     </div>
   </div>

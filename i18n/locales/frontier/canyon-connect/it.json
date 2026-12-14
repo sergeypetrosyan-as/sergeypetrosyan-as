@@ -1,0 +1,42 @@
+{
+  "how": "Tocca una colonna per far cadere la tua pietra d’osso con la stella. Allinea quattro pietre, in orizzontale, verticale o diagonale, prima delle pietre rosse con la X dell’avversario. A ogni rivincita l’avversario è più furbo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Far cadere una pietra in quella colonna"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Spazio"
+      ],
+      "action": "Mirare e far cadere"
+    }
+  ],
+  "hud": {
+    "rival": "Avversario",
+    "stones": "Pietre"
+  },
+  "game": {
+    "drop": "Lascia",
+    "winTitle": "Quattro in fila",
+    "winDetail": {
+      "one": "Hai battuto il {rival} in {count} lancio.",
+      "many": "Hai battuto il {rival} in {count} lanci.",
+      "other": "Hai battuto il {rival} in {count} lanci."
+    },
+    "loseTitle": "L’avversario ne allinea quattro",
+    "loseDetail": "Ha vinto il {rival}. Occhio ai tris in fila.",
+    "drawTitle": "Canyon pieno: pareggio",
+    "drawDetail": "Nessuno ne ha allineate quattro, quindi il passo resta all’avversario."
+  },
+  "rivals": {
+    "greenhorn": "Pivello",
+    "drifter": "Vagabondo",
+    "gunslinger": "Pistolero",
+    "marshal": "Sceriffo"
+  }
+}

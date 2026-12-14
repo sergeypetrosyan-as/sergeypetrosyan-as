@@ -1,0 +1,43 @@
+{
+  "how": "Osserva il paesino, guardalo lampeggiare, poi tocca il punto in cui qualcosa è cambiato. I cambiamenti all’inizio sono evidenti, poi sempre più sottili. Tre errori chiudono la partita.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca un punto"
+      ],
+      "action": "Indica il cambiamento"
+    },
+    {
+      "keys": [
+        "Pronto: lampo"
+      ],
+      "action": "Salta il tempo di osservazione"
+    }
+  ],
+  "hud": {
+    "round": "Turno",
+    "strikes": "Errori"
+  },
+  "game": {
+    "sceneAria": "Veduta del paese",
+    "ready": "Pronto: lampo",
+    "blink": "lampo",
+    "spotAria": "Punto {row}, {col}",
+    "study": "Osserva il paese. Lampeggerà e cambierà.",
+    "pick": "Cosa è cambiato? Tocca quel punto (vale anche un punto vuoto, se lì è comparso qualcosa).",
+    "right": "Sì, è proprio questo che è cambiato.",
+    "wrong": "No: è cambiato il punto evidenziato.",
+    "loseTitle": "Occhi troppo lenti",
+    "loseDetail": {
+      "one": "Hai notato {right} cambiamento su {count} prima del terzo errore.",
+      "many": "Hai notato {right} cambiamenti su {count} prima del terzo errore.",
+      "other": "Hai notato {right} cambiamenti su {count} prima del terzo errore."
+    },
+    "winTitle": "Occhio di lince",
+    "winDetail": {
+      "one": "{right} cambiamento notato su {count}.",
+      "many": "{right} cambiamenti notati su {count}.",
+      "other": "{right} cambiamenti notati su {count}."
+    }
+  }
+}

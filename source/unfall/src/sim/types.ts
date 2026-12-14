@@ -20,6 +20,7 @@ export interface TileDef {
 }
 
 export interface SignDef {
+  /** i18n key of the painted lettering (unfall namespace). */
   text: string;
   /** Hanging centre and size. */
   hx: number;
@@ -64,7 +65,9 @@ export interface FrontDef {
 export interface Billboard {
   x: number;
   y: number;
+  /** i18n key of the painted lettering, or the lettering itself when `literal` (proper names). */
   text: string;
+  literal?: boolean;
   size?: number;
   color?: 'amber' | 'coral' | 'ice';
 }
@@ -72,6 +75,7 @@ export interface Billboard {
 export interface Hint {
   /** Shown once Ilo passes this x (or immediately when 0). */
   atX: number;
+  /** i18n key of the hint. */
   text: string;
   /** Hide once she passes this x. */
   untilX?: number;
@@ -79,8 +83,9 @@ export interface Hint {
 
 export interface LevelDef {
   id: string;
+  /** i18n key of the district name. */
   name: string;
-  /** One line from Ilo, shown on the district card. */
+  /** i18n key of one line from Ilo, shown on the district card. */
   line: string;
   length: number;
   start: number;

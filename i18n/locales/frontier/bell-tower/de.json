@@ -1,0 +1,56 @@
+{
+  "how": "Sieh zu, wie die Glocken läuten, und läute sie in derselben Reihenfolge nach. Jede Runde kommt eine Glocke dazu. Läute ein Geläut aus acht Glocken, um zu gewinnen; zwei Sprünge sind erlaubt.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klick"
+      ],
+      "action": "Glocke läuten"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Diese Glocke läuten"
+    }
+  ],
+  "hud": {
+    "peal": "Geläut",
+    "cracks": "Sprünge übrig"
+  },
+  "game": {
+    "bellAria": "Glocke {n}",
+    "listen": "Hör zu…",
+    "listenNote": {
+      "one": "Sieh {count} Glocke läuten. Quadrate zählen das Geläut, Kreise dein Echo.",
+      "other": "Sieh {count} Glocken läuten. Quadrate zählen das Geläut, Kreise dein Echo."
+    },
+    "wellRung": "Gut geläutet",
+    "wellRungNote": "Eine weitere Glocke kommt zum Geläut.",
+    "wrongBell": "Falsche Glocke",
+    "wrongBellNote": {
+      "one": "Ein Sprung entsteht. Noch {count}. Hör noch einmal zu.",
+      "other": "Ein Sprung entsteht. Noch {count}. Hör noch einmal zu."
+    },
+    "yourTurn": "Du bist dran",
+    "yourTurnNote": {
+      "one": "Läute die {count} Glocke in derselben Reihenfolge.",
+      "other": "Läute die {count} Glocken in derselben Reihenfolge."
+    },
+    "winTitle": "Ein volles Geläut",
+    "winDetail": {
+      "one": "Du hast alle {goal} Glocken nachgeläutet, {count} Sprung übrig.",
+      "other": "Du hast alle {goal} Glocken nachgeläutet, {count} Sprünge übrig."
+    },
+    "loseTitle": "Die Glocke springt",
+    "loseDetail": {
+      "one": "Vor dem Fehler hieltest du ein Geläut aus {count} Glocke.",
+      "other": "Vor dem Fehler hieltest du ein Geläut aus {count} Glocken."
+    }
+  }
+}

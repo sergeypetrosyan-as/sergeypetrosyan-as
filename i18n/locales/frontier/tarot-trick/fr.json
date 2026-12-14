@@ -1,0 +1,47 @@
+{
+  "how": "À chaque pli, l’adversaire joue une carte face visible. Répondez avec l’une des vôtres : la plus haute remporte les étoiles en jeu (le 1 terrasse le 15). Prenez 5 des 9 étoiles pour gagner une donne, et gagnez deux donnes.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Jouer une carte de votre main"
+    }
+  ],
+  "hud": {
+    "hand": "Donne",
+    "stars": "Étoiles",
+    "handsWon": "Donnes gagnées"
+  },
+  "game": {
+    "prizesAria": "Gains des plis",
+    "beats15": "bat le 15",
+    "world": "Monde",
+    "rivalLeads": "L’adversaire joue",
+    "youAnswer": "Votre réponse",
+    "playCard": "Jouer la carte {card}",
+    "prompt": {
+      "one": "Pli {trick} : {count} étoile en jeu. Battez la carte adverse, ou sacrifiez une petite et gardez vos fortes.",
+      "many": "Pli {trick} : {count} étoiles en jeu. Battez la carte adverse, ou sacrifiez une petite et gardez vos fortes.",
+      "other": "Pli {trick} : {count} étoiles en jeu. Battez la carte adverse, ou sacrifiez une petite et gardez vos fortes."
+    },
+    "youTake": {
+      "one": "{mine} bat {rival} : vous prenez {count} étoile.",
+      "many": "{mine} bat {rival} : vous prenez {count} étoiles.",
+      "other": "{mine} bat {rival} : vous prenez {count} étoiles."
+    },
+    "rivalTakes": {
+      "one": "{rival} bat {mine} : l’adversaire prend {count} étoile.",
+      "many": "{rival} bat {mine} : l’adversaire prend {count} étoiles.",
+      "other": "{rival} bat {mine} : l’adversaire prend {count} étoiles."
+    },
+    "winTitle": "La fortune vous sourit",
+    "loseTitle": "L’adversaire lit dans les cartes",
+    "summary": {
+      "one": "Donnes gagnées : {wins} sur {count} (dernière donne : {me} à {foe} étoiles).",
+      "many": "Donnes gagnées : {wins} sur {count} (dernière donne : {me} à {foe} étoiles).",
+      "other": "Donnes gagnées : {wins} sur {count} (dernière donne : {me} à {foe} étoiles)."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "how": "Toque para bater as asas e erguer o urubu, depois deixe-o cair. Passe pelas brechas entre as agulhas do cânion. Atravesse doze brechas para sair.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espaço",
+        "↑"
+      ],
+      "action": "Bater asas"
+    }
+  ],
+  "hud": {
+    "gaps": "Brechas vencidas"
+  },
+  "game": {
+    "flap": "Bater asas",
+    "tapToFlap": "Toque para bater as asas",
+    "crashFloor": {
+      "one": "O urubu bateu no fundo do cânion depois de {count} brecha.",
+      "many": "O urubu bateu no fundo do cânion depois de {count} de brechas.",
+      "other": "O urubu bateu no fundo do cânion depois de {count} brechas."
+    },
+    "crashSky": {
+      "one": "O urubu bateu na saliência do alto depois de {count} brecha.",
+      "many": "O urubu bateu na saliência do alto depois de {count} de brechas.",
+      "other": "O urubu bateu na saliência do alto depois de {count} brechas."
+    },
+    "crashNeedle": {
+      "one": "O urubu se chocou com uma agulha depois de {count} brecha.",
+      "many": "O urubu se chocou com uma agulha depois de {count} de brechas.",
+      "other": "O urubu se chocou com uma agulha depois de {count} brechas."
+    },
+    "winTitle": "Através do cânion",
+    "winSummary": {
+      "one": "{count} brecha entre agulhas vencida.",
+      "many": "{count} de brechas entre agulhas vencidas.",
+      "other": "{count} brechas entre agulhas vencidas."
+    },
+    "loseTitle": "No chão"
+  }
+}

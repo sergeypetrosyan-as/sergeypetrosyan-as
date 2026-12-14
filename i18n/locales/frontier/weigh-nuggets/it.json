@@ -1,0 +1,52 @@
+{
+  "how": "Una pepita è falsa e più pesante. Tocca le pepite per metterle sul piatto sinistro o destro, pesa e guarda quale lato scende. Poi indica il falso prima di esaurire le pesate.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca una pepita"
+      ],
+      "action": "Alterna: fuori, piatto sinistro, piatto destro"
+    },
+    {
+      "keys": [
+        "Pesa"
+      ],
+      "action": "Confronta i piatti"
+    },
+    {
+      "keys": [
+        "Indica il falso"
+      ],
+      "action": "Accusa una pepita"
+    }
+  ],
+  "hud": {
+    "round": "Turno",
+    "weighingsLeft": "Pesate rimaste"
+  },
+  "game": {
+    "weigh": "Pesa",
+    "accuse": "Indica il falso",
+    "cancel": "Ritira l’accusa",
+    "noteAccuse": "Tocca la pepita che credi più pesante. Un errore chiude la partita.",
+    "notePlace": "Il falso è più pesante. Tocca una pepita per mandarla a sinistra, a destra o indietro. I piatti devono reggerne lo stesso numero.",
+    "markLeft": "S ◀",
+    "markRight": "▶ D",
+    "nuggetOff": "Pepita {n}, fuori dalla bilancia",
+    "nuggetLeft": "Pepita {n}, piatto sinistro",
+    "nuggetRight": "Pepita {n}, piatto destro",
+    "left": "Sinistra: {n}",
+    "right": "Destra: {n}",
+    "logLevel": "{i}. {left} contro {right}: in equilibrio, il falso è fuori dalla bilancia",
+    "logLeft": "{i}. {left} contro {right}: scende la sinistra ◀",
+    "logRight": "{i}. {left} contro {right}: scende la destra ▶",
+    "loseTitle": "Oro degli stolti",
+    "loseDetail": "La pepita {n} era autentica. Il falso era la numero {fake}.",
+    "winTitle": "Saggiatore dell’anno",
+    "winDetail": {
+      "one": "Hai trovato il falso tra {total} pepite in {count} pesata.",
+      "many": "Hai trovato il falso tra {total} pepite in {count} pesate.",
+      "other": "Hai trovato il falso tra {total} pepite in {count} pesate."
+    }
+  }
+}

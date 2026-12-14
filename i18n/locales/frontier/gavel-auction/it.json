@@ -1,0 +1,54 @@
+{
+  "how": "Ogni lotto mostra quanto vale per te. Fissa un’offerta in busta chiusa e presentala: l’offerta più alta si aggiudica il lotto e tu intaschi il valore meno l’offerta. I rivali offrono secondo il loro sangue freddo nascosto, quindi impara da ogni rivelazione. Chiudi gli otto lotti con il profitto più alto.",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "Regola l’offerta di 5 o 10"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "Invio"
+      ],
+      "action": "Alza / abbassa, presenta l’offerta"
+    }
+  ],
+  "hud": {
+    "lot": "Lotto",
+    "profit": "Il tuo profitto",
+    "cash": "Contanti"
+  },
+  "lots": {
+    "spurs": "Speroni d’argento",
+    "lantern": "Lanterna d’ottone",
+    "saddle": "Sella pregiata",
+    "rifle": "Fucile Winchester",
+    "watch": "Orologio d’oro",
+    "cloth": "Pezza di stoffa",
+    "mule": "Mulo premiato",
+    "piano": "Pianoforte da salotto"
+  },
+  "game": {
+    "place": "Presenta l’offerta",
+    "bidUp": "Offerta +{n}",
+    "bidDown": "Offerta −{n}",
+    "lotOf": "Lotto {n} di {total}",
+    "worth": "Per te vale ${worth}",
+    "paddle": "Paletta {n}",
+    "lotsWon": "Lotti vinti: {n}",
+    "rivalProfit": "Profitto: ${n}",
+    "lastBidNone": "Ultima offerta: -",
+    "lastBid": "Ultima offerta: ${n}",
+    "intro": "Hai ${cash}. Offri meno del valore del lotto, ma più di quanto pagheranno i rivali.",
+    "youWon": "Ti aggiudichi «{lot}» per ${bid}: +${gain}. I rivali hanno offerto ${a}, ${b}, ${c}.",
+    "rivalWon": "La paletta {paddle} si è presa «{lot}» per ${top} (tu avevi offerto ${bid}).",
+    "noSale": "«{lot}» resta invenduto.",
+    "winTitle": "Miglior offerente",
+    "winSummary": "Hai guadagnato ${profit}; il miglior rivale ha fatto ${best}.",
+    "loseTitle": "Superato",
+    "loseMin": "Hai guadagnato ${profit}; il minimo era ${need}.",
+    "loseRival": "Hai guadagnato ${profit}, ma un rivale ha fatto ${best}."
+  }
+}

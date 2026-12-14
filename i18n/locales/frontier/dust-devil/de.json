@@ -1,0 +1,36 @@
+{
+  "how": "Steuere den Wirbelwind und verschlinge alles, was kleiner ist als du, um zu wachsen. Weiche den roten Stachelfelsen aus: Sie sind größer und reißen dich auseinander. Wachse zur Sturmgröße, bevor der Wind abflaut.",
+  "controls": [
+    {
+      "keys": [
+        "Ziehen",
+        "Tippen"
+      ],
+      "action": "Wirbelwind steuern"
+    },
+    {
+      "keys": [
+        "Pfeiltasten",
+        "WASD"
+      ],
+      "action": "Steuern"
+    }
+  ],
+  "hud": {
+    "size": "Größe",
+    "windLeft": "Wind übrig",
+    "seconds": "{n} s",
+    "eaten": "Verschlungen"
+  },
+  "game": {
+    "winTitle": "Ein Sturm ist geboren",
+    "winSummary": {
+      "one": "Du hast {count} Objekt verschlungen und bist zum Sturm geworden.",
+      "other": "Du hast {count} Objekte verschlungen und bist zum Sturm geworden."
+    },
+    "tornTitle": "Der Wind erstirbt",
+    "tornSummary": "Größere Felsen und Wagen haben den Wirbelwind zerrissen.",
+    "calmTitle": "Der Wind flaut ab",
+    "calmSummary": "Die Flaute kam, bevor du Sturmgröße erreicht hast ({size} von {goal})."
+  }
+}

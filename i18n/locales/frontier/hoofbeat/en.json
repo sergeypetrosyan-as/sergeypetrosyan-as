@@ -1,0 +1,50 @@
+{
+  "how": "Tap along with the hoofbeat. Halfway through each bar the beat goes silent: keep tapping the same tempo. Your average error on the silent beats must stay under the limit to win the next horse.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Space"
+      ],
+      "action": "Hoof beat"
+    }
+  ],
+  "hud": {
+    "horse": "Horse",
+    "limit": "Limit",
+    "avgError": "Avg error"
+  },
+  "game": {
+    "ms": "{ms} ms",
+    "beat": "beat",
+    "silent": "silent",
+    "tap": "Tap",
+    "miss": "miss",
+    "trotsOut": {
+      "dusty": "Dusty trots out",
+      "copper": "Copper trots out",
+      "ember": "Ember trots out",
+      "midnight": "Midnight trots out"
+    },
+    "introNote": "Tap to start. Tap every beat; when it goes silent keep the tempo. Stay within {limit} ms on average.",
+    "listen": "Listen, then tap along",
+    "listenNote": "Sounded beats first. Then it falls silent: keep going.",
+    "silentNow": "Silent: keep the beat",
+    "silentNote": "Your taps still count.",
+    "steady": "Steady trot",
+    "wandered": "The trot wandered",
+    "roundNote": "Average error {avg} ms (limit {limit} ms).",
+    "loseTitle": "Lost the beat",
+    "outpaced": {
+      "dusty": "Dusty outpaced your timing: {avg} ms average error on the silent beats.",
+      "copper": "Copper outpaced your timing: {avg} ms average error on the silent beats.",
+      "ember": "Ember outpaced your timing: {avg} ms average error on the silent beats.",
+      "midnight": "Midnight outpaced your timing: {avg} ms average error on the silent beats."
+    },
+    "winTitle": "Steady rider",
+    "winDetail": {
+      "one": "You kept the tempo on {count} horse.",
+      "other": "You kept the tempo on all {count} horses."
+    }
+  }
+}

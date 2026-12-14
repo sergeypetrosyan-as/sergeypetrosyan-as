@@ -1,0 +1,54 @@
+{
+  "how": "室外气温低于冷线时打开通风口，让墙壁重新蓄冷；天热时关上。日晒时段拉起遮阳布，让冰撑过五天。",
+  "controls": [
+    {
+      "keys": [
+        "通风口"
+      ],
+      "action": "打开或关闭"
+    },
+    {
+      "keys": [
+        "遮阳布"
+      ],
+      "action": "拉起或收起"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "键盘操作同上"
+    }
+  ],
+  "hud": {
+    "day": "天数",
+    "hour": "时刻",
+    "ice": "冰量"
+  },
+  "game": {
+    "intro": "通风口打开时，夜里的冷空气为墙壁蓄冷，白天的热空气则把冷耗掉。遮阳布能挡住太阳。",
+    "wallCold": "墙体冷量",
+    "vent": "通风口",
+    "ventOpen": "开",
+    "ventShut": "关",
+    "shade": "遮阳布",
+    "shadeUp": "已拉起 · 布还能用 {hours} 小时",
+    "shadeDown": "已收起 · 布还能用 {hours} 小时",
+    "sunHours": "日晒时段",
+    "coldLine": "{deg}° 冷线：低于它时通风",
+    "now": "现在 {time}，室外 {deg}°",
+    "ventOpenTag": "通风口开",
+    "ventShutTag": "通风口关",
+    "shadeUpTag": "遮阳布拉起",
+    "shadeDownTag": "遮阳布收起",
+    "warming": "墙壁在升温",
+    "chilling": "墙壁在降温",
+    "goneTitle": "冰化光了",
+    "goneDetail": "冰在第 {day} 天化光了。只在冷空气时通风，炎热时段要遮阳。",
+    "winTitle": "冰撑过了夏天",
+    "winDetail": "五天后还剩 {pct}% 的冰。",
+    "shortTitle": "剩得太少",
+    "shortDetail": "只剩下 {pct}% 的冰，需要 {need}%。"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "how": "Veja os sinos tocarem e toque-os de volta na mesma ordem. Cada rodada acrescenta mais um sino. Toque um repique de oito para vencer; duas rachaduras são permitidas.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Tocar um sino"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Tocar esse sino"
+    }
+  ],
+  "hud": {
+    "peal": "Repique",
+    "cracks": "Rachaduras restantes"
+  },
+  "game": {
+    "bellAria": "Sino {n}",
+    "listen": "Escute…",
+    "listenNote": {
+      "one": "Veja {count} sino tocar. Quadrados contam o repique; círculos, sua resposta.",
+      "many": "Veja {count} sinos tocarem. Quadrados contam o repique; círculos, sua resposta.",
+      "other": "Veja {count} sinos tocarem. Quadrados contam o repique; círculos, sua resposta."
+    },
+    "wellRung": "Bem tocado",
+    "wellRungNote": "Mais um sino entra no repique.",
+    "wrongBell": "Sino errado",
+    "wrongBellNote": {
+      "one": "Abre-se uma rachadura. Resta {count}. Escute de novo.",
+      "many": "Abre-se uma rachadura. Restam {count}. Escute de novo.",
+      "other": "Abre-se uma rachadura. Restam {count}. Escute de novo."
+    },
+    "yourTurn": "Sua vez",
+    "yourTurnNote": {
+      "one": "Toque o {count} sino na mesma ordem.",
+      "many": "Toque os {count} sinos na mesma ordem.",
+      "other": "Toque os {count} sinos na mesma ordem."
+    },
+    "winTitle": "Um repique completo",
+    "winDetail": {
+      "one": "Você repetiu os {goal} sinos com {count} rachadura de sobra.",
+      "many": "Você repetiu os {goal} sinos com {count} rachaduras de sobra.",
+      "other": "Você repetiu os {goal} sinos com {count} rachaduras de sobra."
+    },
+    "loseTitle": "O sino racha",
+    "loseDetail": {
+      "one": "Você sustentou um repique de {count} sino antes do erro.",
+      "many": "Você sustentou um repique de {count} sinos antes do erro.",
+      "other": "Você sustentou um repique de {count} sinos antes do erro."
+    }
+  }
+}

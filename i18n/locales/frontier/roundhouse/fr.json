@@ -1,0 +1,52 @@
+{
+  "how": "Chaque locomotive annonce sa voie. Tournez le pont par le plus court chemin pour que sa flèche pointe vers cette voie avant la fin du chrono.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Viser une voie"
+    },
+    {
+      "keys": [
+        "←",
+        "→"
+      ],
+      "action": "Tourner d’une voie"
+    }
+  ],
+  "hud": {
+    "shift": "Poste",
+    "enginesIn": "Au dépôt",
+    "wrecks": "Accidents"
+  },
+  "pad": {
+    "left": "↺ Gauche",
+    "right": "Droite ↻"
+  },
+  "game": {
+    "turntableAria": "Pont tournant à douze voies",
+    "queueAria": "Locomotives suivantes",
+    "then": "Puis :",
+    "engineFor": "Locomotive pour la voie {stall}",
+    "engineReady": "Locomotive pour la voie {stall} – prête",
+    "swingHint": "Tournez le pont pour que sa flèche pointe vers la voie avant la fin du chrono.",
+    "startHint": "Touchez une voie ou utilisez Gauche / Droite pour tourner le pont.",
+    "stabled": "Locomotive {n} garée.",
+    "wreck": "Accident ! Il fallait la voie {stall}.",
+    "shiftFirst": "Poste {shift} : les premières locomotives.",
+    "shiftNext": "Poste {shift} : des locomotives plus rapides.",
+    "winTitle": "Toutes les locomotives au dépôt",
+    "winDetail": {
+      "one": "{count} locomotive garée, accidents : {wrecks}.",
+      "many": "{count} locomotives garées, accidents : {wrecks}.",
+      "other": "{count} locomotives garées, accidents : {wrecks}."
+    },
+    "loseTitle": "Rotonde dévastée",
+    "loseDetail": {
+      "one": "{count} locomotive garée avant le troisième accident.",
+      "many": "{count} locomotives garées avant le troisième accident.",
+      "other": "{count} locomotives garées avant le troisième accident."
+    }
+  }
+}

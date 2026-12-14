@@ -1,0 +1,69 @@
+{
+  "how": "Elige un engranaje de la bandeja y toca una clavija para colocarlo entre el motor y el engranaje objetivo. Los engranajes que engranan invierten el sentido y cambian la velocidad según sus dientes; pon en marcha el tren para probarlo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elige un engranaje y luego una clavija para colocarlo"
+    },
+    {
+      "keys": [
+        "Arrancar"
+      ],
+      "action": "Probar el tren (tres pruebas por máquina)"
+    }
+  ],
+  "hud": {
+    "machine": "Máquina",
+    "runsLeft": "Pruebas"
+  },
+  "game": {
+    "trayAria": "Bandeja de engranajes",
+    "run": "Arrancar el tren",
+    "goal": {
+      "one": "El engranaje objetivo ({count} diente) debe girar {rate} respecto al motor",
+      "many": "El engranaje objetivo ({count} dientes) debe girar {rate} respecto al motor",
+      "other": "El engranaje objetivo ({count} dientes) debe girar {rate} respecto al motor"
+    },
+    "motorAria": {
+      "one": "Motor, {count} diente",
+      "many": "Motor, {count} dientes",
+      "other": "Motor, {count} dientes"
+    },
+    "goalAria": {
+      "one": "Engranaje objetivo, {count} diente",
+      "many": "Engranaje objetivo, {count} dientes",
+      "other": "Engranaje objetivo, {count} dientes"
+    },
+    "pegGear": {
+      "one": "Engranaje de {count} diente; toca para quitarlo",
+      "many": "Engranaje de {count} dientes; toca para quitarlo",
+      "other": "Engranaje de {count} dientes; toca para quitarlo"
+    },
+    "pegCompound": "Engranaje de {a} de entrada y {b} de salida; toca para quitarlo",
+    "emptyPeg": "Clavija vacía",
+    "motorTag": "MOTOR",
+    "goalTag": "OBJETIVO",
+    "trayGear": {
+      "one": "Engranaje de {count} diente",
+      "many": "Engranaje de {count} dientes",
+      "other": "Engranaje de {count} dientes"
+    },
+    "trayCompound": "Engranaje compuesto: {a} dientes de entrada, {b} de salida",
+    "intro": "Elige un engranaje de la bandeja y luego una clavija. Toca un engranaje colocado para recuperarlo.",
+    "runsTrue": "El objetivo gira {rate}. La máquina {level} funciona como debe.",
+    "jam": "Los engranajes se atascan: uno toca dos engranajes motrices. Dale a cada uno una sola entrada.",
+    "wrongRate": "El objetivo gira {rate}, pero necesita {target}.",
+    "noReach": "El motor nunca llega al engranaje objetivo.",
+    "winTitle": "El tren marcha fino",
+    "winDetail": {
+      "one": "La máquina dio la velocidad y el sentido correctos.",
+      "many": "Las {count} máquinas dieron la velocidad y el sentido correctos.",
+      "other": "Las {count} máquinas dieron la velocidad y el sentido correctos."
+    },
+    "loseTitle": "El tren se agarrotó",
+    "loseDetail": "Máquina {level}: sin pruebas antes de que el objetivo girara {rate}."
+  }
+}

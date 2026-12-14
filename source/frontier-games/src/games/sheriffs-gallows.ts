@@ -4,11 +4,11 @@ import type { Ctx, Instance } from '../core/types';
 
 /** Who Shot the Sheriff: six suspects, up to five witness clues. Clear the suspects each clue rules out, then accuse the last one. */
 const NAMES = ['Dusty Reyes', 'Mae Calloway', 'Silas Crane', 'Rosa Vance', 'Jed Holloway', 'Pearl Mercer', 'Cole Thatcher', 'Iris Boone'];
-// attribute -> value -> [label on card, clue if true, clue if false]
-const ATTR: [string, string, string][][] = [
-  [['Tall hat', 'wore a tall hat', 'did not wear a tall hat'], ['Wide hat', 'wore a wide hat', 'did not wear a wide hat'], ['Bare head', 'wore no hat', 'wore a hat']],
-  [['Duster', 'wore a duster coat', 'did not wear a duster'], ['Vest', 'wore a vest', 'did not wear a vest'], ['Poncho', 'wore a poncho', 'did not wear a poncho']],
-  [['Rope', 'carried a rope', 'carried no rope'], ['Knife', 'carried a knife', 'carried no knife'], ['Pistol', 'carried a pistol', 'carried no pistol']],
+// attribute -> value -> trait id. Card label: `trait.<id>`; witness clue: `clue.<id>.yes` / `clue.<id>.no`.
+const ATTR: string[][] = [
+  ['tallHat', 'wideHat', 'bareHead'],
+  ['duster', 'vest', 'poncho'],
+  ['rope', 'knife', 'pistol'],
 ];
 const LIVES = 2;
 type Clue = { a: number; v: number; neg: boolean };
@@ -56,32 +56,32 @@ export default function sheriffsGallows(ctx: Ctx): Instance {
     return svg as unknown as SVGElement;
   }
   function render(): void {
-    top.replaceChildren(h('p', { class: 'mw-note', style: { textAlign: 'left' } }, `A shot at the saloon. ${left(shown).length} of 6 still fit the clues you hold.`),
-      h('div', { class: 'sg-rope' }, 'Accusations', gallows()));
-    clueEl.replaceChildren(...clues.slice(0, shown).map((c, i) => h('li', { class: i === shown - 1 ? 'new' : '' }, `The shooter ${ATTR[c.a][c.v][c.neg ? 2 : 1]}.`)));
-    next.textContent = shown < clues.length ? `Next clue (${shown}/${clues.length})` : 'All clues in';
+    top.replaceChildren(h('p', { class: 'mw-note', style: { textAlign: 'start' } }, ctx.text('game.fit', { count: left(shown).length, total: 6 })),
+      h('div', { class: 'sg-rope' }, ctx.text('hud.accusations'), gallows()));
+    clueEl.replaceChildren(...clues.slice(0, shown).map((c, i) => h('li', { class: i === shown - 1 ? 'new' : '' }, ctx.text(`clue.${ATTR[c.a][c.v]}.${c.neg ? 'no' : 'yes'}`))));
+    if (shown < clues.length) ctx.bind(next, 'game.nextClue', { shown, total: clues.length }); else ctx.bind(next, 'game.allClues');
     (next as HTMLButtonElement).disabled = shown >= clues.length || ctx.finished;
     grid.replaceChildren(...sus.map((s, i) => h('div', { class: `sg-card${marks[i] ? ' out' : ''}${accused === i ? ' hit' : ''}`, 'data-sus': i },
-      h('b', null, names[i]), ...s.map((v, a) => h('span', null, ATTR[a][v][0])),
-      marks[i] ? h('span', { class: 'sg-tag' }, 'CLEARED') : null,
-      h('button', { class: 'mw-btn', type: 'button', 'data-clear': i, 'aria-pressed': marks[i] ? 'true' : 'false', onclick: () => toggle(i) }, marks[i] ? 'Undo clear' : 'Clear'),
-      h('button', { class: 'mw-btn primary', type: 'button', 'data-accuse': i, onclick: () => accuse(i) }, 'Accuse'))));
-    ctx.hud('Clues', `${shown}/${clues.length}`); ctx.hud('Accusations', lives);
+      h('b', null, names[i]), ...s.map((v, a) => h('span', null, ctx.text(`trait.${ATTR[a][v]}`))),
+      marks[i] ? h('span', { class: 'sg-tag' }, ctx.text('game.cleared')) : null,
+      h('button', { class: 'mw-btn', type: 'button', 'data-clear': i, 'aria-pressed': marks[i] ? 'true' : 'false', onclick: () => toggle(i) }, ctx.text(marks[i] ? 'game.undoClear' : 'game.clear')),
+      h('button', { class: 'mw-btn primary', type: 'button', 'data-accuse': i, onclick: () => accuse(i) }, ctx.text('game.accuse')))));
+    ctx.hud('hud.clues', `${shown}/${clues.length}`); ctx.hud('hud.accusations', lives);
   }
   function toggle(i: number): void { if (ctx.finished) return; marks[i] = !marks[i]; ctx.sfx('tap'); render(); }
-  function nextClue(): void { if (ctx.finished || shown >= clues.length) return; shown++; ctx.sfx('tick'); note.textContent = 'A new witness steps up. Who can you clear?'; render(); }
+  function nextClue(): void { if (ctx.finished || shown >= clues.length) return; shown++; ctx.sfx('tick'); ctx.bind(note, 'game.newWitness'); render(); }
   function accuse(i: number): void {
     if (ctx.finished) return;
     accused = i;
     if (i === culprit) {
       render(); ctx.sfx('win');
-      ctx.finish({ result: 'win', score: Math.max(100, 1000 - (shown - 1) * 120 - wrong * 250), title: 'Case closed', detail: `${names[i]} did it. You used ${shown} of ${clues.length} clues and ${wrong} wrong accusation${wrong === 1 ? '' : 's'}.` });
+      ctx.finish({ result: 'win', score: Math.max(100, 1000 - (shown - 1) * 120 - wrong * 250), title: 'game.winTitle', detail: 'game.winDetail', params: { name: names[i], shown, total: clues.length, count: wrong } });
       return;
     }
     wrong++; lives--; ctx.sfx('bad'); marks[i] = true;
-    note.textContent = `${names[i]} is innocent. ${lives} accusation${lives === 1 ? '' : 's'} left.`;
+    ctx.bind(note, 'game.innocent', { name: names[i], count: lives });
     render();
-    if (lives <= 0) ctx.finish({ result: 'lose', score: 0, title: 'The real shooter rides free', detail: `You accused the wrong people. It was ${names[culprit]}.` });
+    if (lives <= 0) ctx.finish({ result: 'lose', score: 0, title: 'game.loseTitle', detail: 'game.loseDetail', params: { name: names[culprit] } });
   }
 
   function build(seed: number): void {
@@ -107,7 +107,7 @@ export default function sheriffsGallows(ctx: Ctx): Instance {
 
   return {
     destroy() { /* released by the shell */ },
-    reset(seed) { build(seed); shown = 1; marks = sus.map(() => false); lives = LIVES; wrong = 0; accused = -1; note.textContent = 'Clear suspects the clues rule out, then accuse the one left. Wrong accusations cost a noose.'; render(); },
+    reset(seed) { build(seed); shown = 1; marks = sus.map(() => false); lives = LIVES; wrong = 0; accused = -1; ctx.bind(note, 'game.intro'); render(); },
     probe: () => ({ shown, marks: marks.map(Number).join(''), lives, wrong }),
     play(kind) {
       if (kind === 'win') {

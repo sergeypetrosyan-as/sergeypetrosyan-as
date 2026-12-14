@@ -3,8 +3,8 @@
   "title": "Program the Courier",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:35:11.882Z",
-  "base": "built output",
+  "at": "2026-12-13T17:59:14.526Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/program-courier/"
+      "detail": "http://localhost:5412/games/program-courier/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1470,\"title\":\"Mail delivered\",\"detail\":\"All 3 maps cleared with 3 gold badges.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1470,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"maps\":3,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The mail is late\",\"detail\":\"Out of runs on map 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"map\":1}}"
     },
     {
       "name": "mobile first screen fits",

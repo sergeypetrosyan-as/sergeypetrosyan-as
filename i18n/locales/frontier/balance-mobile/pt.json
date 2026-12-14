@@ -1,0 +1,46 @@
+{
+  "how": "Toque num peso e depois num encaixe da barra para pendurá-lo. Cada peso puxa com seu número vezes a distância até o meio, e os dois lados precisam puxar igual. Pendure todos os pesos antes que o tempo acabe.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar um peso"
+      ],
+      "action": "Pegá-lo"
+    },
+    {
+      "keys": [
+        "Tocar um encaixe"
+      ],
+      "action": "Pendurá-lo ali"
+    },
+    {
+      "keys": [
+        "Tocar um peso pendurado"
+      ],
+      "action": "Retirá-lo"
+    }
+  ],
+  "hud": {
+    "mobile": "Móbile",
+    "time": "Tempo"
+  },
+  "game": {
+    "mobileAria": "Móbile suspenso",
+    "slotLeft": "Encaixe esquerdo {d}",
+    "slotRight": "Encaixe direito {d}",
+    "slotLeftHung": "Encaixe esquerdo {d}, peso {w}",
+    "slotRightHung": "Encaixe direito {d}, peso {w}",
+    "weightAria": "Peso {w}",
+    "intro": "Toque num peso e depois num encaixe. Peso × distância à esquerda deve igualar a direita.",
+    "pickFirst": "Primeiro pegue um peso da bandeja.",
+    "level": "Nivelado! O móbile está parado.",
+    "winTitle": "Pende nivelado",
+    "winDetail": {
+      "one": "{count} móbile equilibrado.",
+      "many": "Os {count} móbiles equilibrados.",
+      "other": "Os {count} móbiles equilibrados."
+    },
+    "loseTitle": "Desabou no chão",
+    "loseDetail": "O móbile {n} não foi equilibrado a tempo."
+  }
+}

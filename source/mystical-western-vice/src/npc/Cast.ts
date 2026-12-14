@@ -1,5 +1,6 @@
 import type { HumanoidLook } from '../characters/Humanoid';
 import type { AnchorId } from '../world/WorldMap';
+import { k, t } from '../i18n';
 
 /** A named character with a post in the world. */
 export interface CastDef {
@@ -102,6 +103,16 @@ export const CAST: readonly CastDef[] = [
     smallTalk: ['The dead here are restless, not wicked.', 'The carved moon keeps its own ledger.', 'Light a candle on your way out.'],
   },
 ];
+
+/** A cast member's job / place line in the active language (names stay as they are). */
+export function castRole(def: CastDef): string {
+  return t(k('cast', def.id, 'role'));
+}
+
+/** Translation key of one of a cast member's small-talk lines. */
+export function smallTalkKey(def: CastDef, index: number): string {
+  return k('cast', def.id, 'smallTalk', index);
+}
 
 export function castDef(id: string): CastDef {
   const def = CAST.find((c) => c.id === id);

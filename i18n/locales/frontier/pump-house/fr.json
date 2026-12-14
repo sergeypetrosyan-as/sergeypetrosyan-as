@@ -1,0 +1,46 @@
+{
+  "how": "Faites glisser le levier (ou appuyez sur ↑ et ↓) pour régler le débit de la pompe afin que la cuve reste dans la zone sûre pendant que la demande de la ville monte et descend. Surveillez les prévisions et tenez trois jours.",
+  "controls": [
+    {
+      "keys": [
+        "Glisser le levier",
+        "↑ ↓"
+      ],
+      "action": "Pompe plus rapide ou plus lente"
+    }
+  ],
+  "hud": {
+    "day": "Jour",
+    "tank": "Cuve"
+  },
+  "game": {
+    "full": "PLEINE",
+    "safe": "SÛR",
+    "empty": "VIDE",
+    "pressure": "PRESSION",
+    "forecast": "DEMANDE DE LA VILLE ({secs} s à venir)",
+    "now": "maintenant",
+    "demand": "demande",
+    "yourPump": "votre pompe",
+    "rate": "Débit {rate}",
+    "leverHint": "Glissez le levier ou appuyez sur ↑ ↓",
+    "dayN": "Jour {day}",
+    "slower": "Moins vite",
+    "faster": "Plus vite",
+    "dryTitle": "La cuve est à sec",
+    "overflowTitle": "La cuve a débordé",
+    "burstTitle": "La pression a fait sauter un tuyau",
+    "thirsty": {
+      "one": "La ville a eu soif le jour {day}, à {count} seconde.",
+      "many": "La ville a eu soif le jour {day}, à {count} secondes.",
+      "other": "La ville a eu soif le jour {day}, à {count} secondes."
+    },
+    "flooded": {
+      "one": "L’eau a inondé la cour le jour {day}, à {count} seconde.",
+      "many": "L’eau a inondé la cour le jour {day}, à {count} secondes.",
+      "other": "L’eau a inondé la cour le jour {day}, à {count} secondes."
+    },
+    "winTitle": "Trois jours tenus",
+    "winDetail": "La cuve est restée dans la zone à chaque variation."
+  }
+}

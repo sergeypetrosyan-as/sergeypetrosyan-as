@@ -3,8 +3,8 @@
   "title": "Canal Lock",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:39:29.102Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:03.029Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/canal-lock/"
+      "detail": "http://localhost:5414/games/canal-lock/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1260,\"title\":\"The barge is through\",\"detail\":\"All 3 canals cleared.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1260,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The barge is stuck\",\"detail\":\"Canal 1: you ran out of moves.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"canal\":1}}"
     },
     {
       "name": "mobile first screen fits",

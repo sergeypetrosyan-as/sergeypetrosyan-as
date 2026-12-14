@@ -1,0 +1,65 @@
+{
+  "how": "Cada día puedes enviar un médico a una casa enferma y cerrar dos puertas; luego la fiebre se propaga por los callejones. Aguanta diez días perdiendo menos de cinco casas.",
+  "controls": [
+    {
+      "keys": [
+        "Enviar médico",
+        "tocar casa enferma"
+      ],
+      "action": "Curarla ya"
+    },
+    {
+      "keys": [
+        "Cerrar puerta",
+        "tocar casa"
+      ],
+      "action": "Cerrarla por hoy"
+    },
+    {
+      "keys": [
+        "Terminar el día"
+      ],
+      "action": "Dejar que la fiebre avance"
+    }
+  ],
+  "hud": {
+    "day": "Día",
+    "sick": "Enfermas",
+    "lost": "Perdidas"
+  },
+  "game": {
+    "endDay": "Terminar el día",
+    "sendDoctor": "Enviar médico ({n})",
+    "closeDoor": "Cerrar puerta ({n})",
+    "healthy": "Sana",
+    "sick": "Enferma",
+    "recovered": "Recuperada",
+    "lost": "Perdida",
+    "sickDay": "día {day}/{max}",
+    "closed": "cerrada",
+    "houseAria": "Casa {n}: {state}",
+    "houseClosedAria": "Casa {n}: {state}, puerta cerrada",
+    "intro": "Elige una herramienta, toca casas y termina el día. Las casas enfermas contagian la fiebre por los callejones.",
+    "doctorOnlySick": "El médico solo puede tratar una casa enferma, una vez al día.",
+    "treated": "Casa {n} tratada y recuperada.",
+    "shut": "La casa {n} está cerrada: hoy no puede contagiarse ni contagiar.",
+    "noDoors": "No quedan puertas hoy. Toca una casa cerrada para reabrirla.",
+    "dayOver": {
+      "one": "Fin del día {day}. Al empezar había {count} casa enferma.",
+      "many": "Fin del día {day}. Al empezar había {count} de casas enfermas.",
+      "other": "Fin del día {day}. Al empezar había {count} casas enfermas."
+    },
+    "winTitle": "La fiebre cede",
+    "winSummary": {
+      "one": "Queda en pie {count} casa. {cases} casos en total, {lost} perdidas.",
+      "many": "Quedan en pie {count} de casas. {cases} casos en total, {lost} perdidas.",
+      "other": "Quedan en pie {count} casas. {cases} casos en total, {lost} perdidas."
+    },
+    "loseTitle": "El pueblo se vacía",
+    "loseSummary": {
+      "one": "Al terminar el día {day}, la fiebre se había llevado {count} casa.",
+      "many": "Al terminar el día {day}, la fiebre se había llevado {count} de casas.",
+      "other": "Al terminar el día {day}, la fiebre se había llevado {count} casas."
+    }
+  }
+}

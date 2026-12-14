@@ -23,12 +23,13 @@ const COLORS: Record<PickupKind, number> = {
   cash: PALETTE.collectible,
 };
 
+/** Kill-feed line for each pickup (translation keys). */
 export const PICKUP_LABEL: Record<PickupKind, string> = {
-  health: '+40 HEALTH',
-  ammo: '+AMMO',
-  armor: '+25 ARMOR',
-  boost: 'DAMAGE BOOST',
-  cash: '+CASH',
+  health: 'pickups.health',
+  ammo: 'pickups.ammo',
+  armor: 'pickups.armor',
+  boost: 'pickups.boost',
+  cash: 'pickups.cash',
 };
 
 /** Floating, spinning drops with a ground glow. Pooled; despawn after 20 s. */

@@ -27,9 +27,9 @@ export default function telegraphLines(ctx: Ctx): Instance {
     .tl-row{display:flex;gap:8px;width:100%}
     .tl-row .mw-btn{flex:1;min-height:48px}
   `);
-  const svg = h('svg', { class: 'tl-map', viewBox: `0 0 ${W} ${W}`, role: 'group', 'aria-label': 'Map of towns' });
+  const svg = ctx.bindAttr(h('svg', { class: 'tl-map', viewBox: `0 0 ${W} ${W}`, role: 'group' }), 'aria-label', 'game.mapAria');
   const note = h('p', { class: 'mw-note', role: 'status' });
-  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '', onclick: () => undo() }, 'Undo last wire');
+  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '', onclick: () => undo() }, ctx.text('game.undo'));
   ctx.root.append(style, h('div', { class: 'tl' }, svg, note, h('div', { class: 'tl-row' }, undoBtn)));
 
   const cost = (a: number, b: number): number => Math.max(1, Math.round(Math.hypot(towns[a].x - towns[b].x, towns[a].y - towns[b].y) / 12));
@@ -52,11 +52,11 @@ export default function telegraphLines(ctx: Ctx): Instance {
     wires.forEach(([a, b]) => { s += lab(a, b, false); });
     const linked = (i: number): boolean => wires.some(([a, b]) => a === i || b === i);
     towns.forEach((t, i) => {
-      s += `<g data-town="${i}" class="${linked(i) ? 'linked' : ''}" role="button" aria-label="Town ${NAMES[i]}"><circle cx="${t.x}" cy="${t.y}" r="24" fill="transparent"/><path class="house${sel === i ? ' sel' : ''}" d="M${t.x - 13} ${t.y + 11} V${t.y - 3} L${t.x} ${t.y - 14} L${t.x + 13} ${t.y - 3} V${t.y + 11} Z"/><text class="lab" x="${t.x}" y="${t.y + 3}">${NAMES[i]}</text></g>`;
+      s += `<g data-town="${i}" class="${linked(i) ? 'linked' : ''}" role="button" aria-label="${ctx.t('game.townAria', { name: NAMES[i] })}"><circle cx="${t.x}" cy="${t.y}" r="24" fill="transparent"/><path class="house${sel === i ? ' sel' : ''}" d="M${t.x - 13} ${t.y + 11} V${t.y - 3} L${t.x} ${t.y - 14} L${t.x + 13} ${t.y - 3} V${t.y + 11} Z"/><text class="lab" x="${t.x}" y="${t.y + 3}">${NAMES[i]}</text></g>`;
     });
     svg.innerHTML = s;
     (undoBtn as HTMLButtonElement).disabled = !wires.length;
-    ctx.hud('Map', `${level}/${MAPS.length}`); ctx.hud('Funds', `${funds}/${budget}`); ctx.hud('Score', score);
+    ctx.hud('hud.map', `${level}/${MAPS.length}`); ctx.hud('hud.funds', `${funds}/${budget}`); ctx.hud('common:score', score);
   }
   function build(): void {
     const cfg = MAPS[level - 1]; towns = []; wires = []; sel = -1;
@@ -64,24 +64,24 @@ export default function telegraphLines(ctx: Ctx): Instance {
     const slots = shuffle(rand, [0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, cfg.n);
     towns = slots.map((s) => ({ x: Math.round(56 + (s % 3) * 104 + (rand() - 0.5) * 50), y: Math.round(50 + Math.floor(s / 3) * 90 + (rand() - 0.5) * 44) }));
     const mst = need().total; budget = funds = mst + Math.max(2, Math.round(mst * cfg.slack));
-    note.textContent = 'Tap a town, then another, to string wire. Dashed lines show what each link would cost.';
+    ctx.bind(note, 'game.intro');
     render();
   }
   /** The one player action: tap a town; the second tap strings wire to the first. */
   function link(a: number, b: number): void {
     if (ctx.finished || a === b || has(a, b)) return;
     const c = cost(a, b);
-    if (c > funds) { ctx.sfx('bad'); note.textContent = `Wire ${NAMES[a]} to ${NAMES[b]} costs ${c}, you have ${funds}.`; return; }
+    if (c > funds) { ctx.sfx('bad'); ctx.bind(note, 'game.tooDear', { a: NAMES[a], b: NAMES[b], cost: c, funds }); return; }
     wires.push([a, b]); funds -= c; sel = -1; ctx.sfx('tap');
     const n = need();
     if (!n.edges.length) {
       score += 200 + funds * 20; ctx.sfx('good');
-      if (level >= MAPS.length) { render(); ctx.finish({ result: 'win', score, title: 'Every town on the wire', detail: `All ${MAPS.length} maps connected within budget.` }); return; }
+      if (level >= MAPS.length) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: MAPS.length } }); return; }
       level++; build(); return;
     }
-    note.textContent = `Wired ${NAMES[a]} to ${NAMES[b]} for ${c}.`;
+    ctx.bind(note, 'game.wired', { a: NAMES[a], b: NAMES[b], cost: c });
     render();
-    if (n.total > funds) ctx.finish({ result: 'lose', score, title: 'Out of wire', detail: `Map ${level}: ${funds} left but ${n.total} needed to link the rest.` });
+    if (n.total > funds) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { map: level, funds, need: n.total } });
   }
   function pick(i: number): void {
     if (ctx.finished) return;
@@ -91,6 +91,7 @@ export default function telegraphLines(ctx: Ctx): Instance {
     const w = wires.pop(); if (!w || ctx.finished) return;
     funds += cost(w[0], w[1]); sel = -1; render();
   }
+  ctx.onLang(render); // town aria-labels are composed into the map markup
   ctx.on(svg, 'click', (e: Event) => { const g = (e.target as Element).closest('[data-town]'); if (g) pick(Number(g.getAttribute('data-town'))); });
 
   return {

@@ -9,12 +9,13 @@ import { compileLevel } from './compile.ts';
 const ALL: FoldKind[] = ['rollL', 'rollR', 'pitchA', 'pitchB'];
 const ROLL: FoldKind[] = ['rollL', 'rollR'];
 
-const MARGIN = { name: 'A Margin', free: [] as FoldKind[], layers: [['####', '#h$#', '####']] };
+const MARGIN = { key: 'margin', name: 'A Margin', free: [] as FoldKind[], layers: [['####', '#h$#', '####']] };
 
 export const LEVEL_DEFS: LevelDef[] = [
   // ------------------------------------------------------------------ Chapter 1
   {
     id: '1-1',
+    key: 'firstFold',
     chapter: 0,
     name: 'First Fold',
     objective: 'Reach the gate. A pillar stands in the way.',
@@ -25,6 +26,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     ],
     rooms: [
       {
+        key: 'hall',
         name: 'The Hall',
         free: ROLL,
         layers: [['########', '#......#', '#.##...#', '#.#....#', '#@#...E#', '########']],
@@ -33,6 +35,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '1-2',
+    key: 'twoAxioms',
     chapter: 0,
     name: 'Two Axioms',
     objective: 'Collect both axioms, then reach the gate.',
@@ -44,6 +47,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     secret: ['h'],
     rooms: [
       {
+        key: 'dividedHall',
         name: 'The Divided Hall',
         free: ROLL,
         layers: [['#########', '#*..#..h#', '#...#...#', '#...#...#', '#@P.D.*E#', '#########']],
@@ -54,6 +58,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '1-3',
+    key: 'quietCorners',
     chapter: 0,
     name: 'Quiet Corners',
     objective: 'Collect the axiom, then reach the gate.',
@@ -64,6 +69,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     ],
     rooms: [
       {
+        key: 'quietHall',
         name: 'The Quiet Hall',
         free: ROLL,
         layers: [
@@ -77,6 +83,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   // ------------------------------------------------------------------ Chapter 2
   {
     id: '2-1',
+    key: 'theBox',
     chapter: 1,
     name: 'The Box',
     objective: 'Collect the axiom, then reach the gate.',
@@ -87,6 +94,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     ],
     rooms: [
       {
+        key: 'box',
         name: 'The Box',
         free: ALL,
         layers: [
@@ -100,6 +108,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '2-2',
+    key: 'leverRoom',
     chapter: 1,
     name: 'The Lever Room',
     objective: 'Collect both axioms, then reach the gate. Free folds are locked; use the levers.',
@@ -111,6 +120,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     secret: ['h'],
     rooms: [
       {
+        key: 'leverRoom',
         name: 'The Lever Room',
         free: [],
         layers: [
@@ -125,6 +135,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '2-3',
+    key: 'seam',
     chapter: 1,
     name: 'Seam',
     objective: 'Collect the axiom, then reach the gate. A door blocks the way.',
@@ -136,6 +147,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     links: { D: 'S' },
     rooms: [
       {
+        key: 'seam',
         name: 'The Seam',
         free: ALL,
         layers: [
@@ -150,6 +162,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   // ------------------------------------------------------------------ Chapter 3
   {
     id: '3-1',
+    key: 'twoRooms',
     chapter: 2,
     name: 'Two Rooms',
     objective: 'Collect the axiom, then reach the gate.',
@@ -160,6 +173,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     ],
     rooms: [
       {
+        key: 'nearRoom',
         name: 'Near Room',
         free: ROLL,
         layers: [
@@ -169,6 +183,7 @@ export const LEVEL_DEFS: LevelDef[] = [
         ],
       },
       {
+        key: 'farRoom',
         name: 'Far Room',
         free: ROLL,
         layers: [
@@ -181,6 +196,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '3-2',
+    key: 'throughMargin',
     chapter: 2,
     name: 'Through the Margin',
     objective: 'Collect both axioms, then reach the gate.',
@@ -192,6 +208,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     secret: ['h'],
     rooms: [
       {
+        key: 'firstRoom',
         name: 'First Room',
         free: ALL,
         layers: [
@@ -202,6 +219,7 @@ export const LEVEL_DEFS: LevelDef[] = [
         ],
       },
       {
+        key: 'secondRoom',
         name: 'Second Room',
         free: ALL,
         layers: [
@@ -216,6 +234,7 @@ export const LEVEL_DEFS: LevelDef[] = [
   },
   {
     id: '3-3',
+    key: 'lastQuestion',
     chapter: 2,
     name: 'The Last Question',
     objective: 'Collect every axiom, then reach the gate. Which way is down?',
@@ -227,6 +246,7 @@ export const LEVEL_DEFS: LevelDef[] = [
     links: { D: 'P' },
     rooms: [
       {
+        key: 'study',
         name: 'The Study',
         free: ALL,
         layers: [
@@ -237,6 +257,7 @@ export const LEVEL_DEFS: LevelDef[] = [
         ],
       },
       {
+        key: 'question',
         name: 'The Question',
         free: ALL,
         layers: [
@@ -251,7 +272,7 @@ export const LEVEL_DEFS: LevelDef[] = [
 
 export const LEVELS = LEVEL_DEFS.map((d, i) => compileLevel(d, i));
 export const CHAPTERS = [
-  { name: 'THE FOLDED HALL', blurb: 'Gravity turns in the plane.' },
-  { name: "THE STAIRWELL THAT ISN'T", blurb: 'Depth turns too. Levers take over.' },
-  { name: 'THE MIRROR HOUSE', blurb: 'Rooms remember their own orientation.' },
+  { key: 'foldedHall', name: 'THE FOLDED HALL', blurb: 'Gravity turns in the plane.' },
+  { key: 'stairwell', name: "THE STAIRWELL THAT ISN'T", blurb: 'Depth turns too. Levers take over.' },
+  { key: 'mirrorHouse', name: 'THE MIRROR HOUSE', blurb: 'Rooms remember their own orientation.' },
 ];

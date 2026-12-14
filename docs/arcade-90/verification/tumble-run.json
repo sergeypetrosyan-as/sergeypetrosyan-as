@@ -3,8 +3,8 @@
   "title": "Tumble Run",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:37:03.800Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:37.071Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/tumble-run/"
+      "detail": "http://localhost:5401/games/tumble-run/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"lane\":1,\"jt\":false,\"dist\":8,\"hearts\":3,\"score\":0} -> {\"lane\":0,\"jt\":false,\"dist\":17,\"hearts\":3,\"score\":0}"
+      "detail": "{\"lane\":1,\"jt\":false,\"dist\":7,\"hearts\":3,\"score\":0} -> {\"lane\":0,\"jt\":false,\"dist\":17,\"hearts\":3,\"score\":0}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":4364,\"title\":\"Town in sight\",\"detail\":\"Ran 2400 m with 3 hearts left and 12 stars.\"}"
+      "detail": "{\"result\":\"win\",\"score\":4364,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"goal\":2400,\"count\":3,\"stars\":12}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":54,\"title\":\"Trampled by tumbleweeds\",\"detail\":\"You made it 187 m of 2400 m.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":54,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"dist\":187,\"goal\":2400}}"
     },
     {
       "name": "mobile first screen fits",

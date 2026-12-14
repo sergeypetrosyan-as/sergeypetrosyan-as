@@ -1,0 +1,39 @@
+{
+  "how": "Taşlarını ilk taşla çan arasına dizmek için çıkıntıya dokun, sonra ilkini devir. Her taş bir sonrakine en fazla kendi boyu kadar uzakta durmalı; boşlukların üstünde de.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Taş dik ya da kaldır"
+    },
+    {
+      "keys": [
+        "İlk taşı devir",
+        "Enter"
+      ],
+      "action": "Zinciri başlat"
+    }
+  ],
+  "hud": {
+    "level": "Seviye",
+    "dominoesLeft": "Kalan taş",
+    "tries": "Deneme"
+  },
+  "game": {
+    "tip": "İlk taşı devir",
+    "clear": "Hepsini kaldır",
+    "intro": "Taş dikmek için çıkıntıya dokun. Her taşı bir sonrakine en fazla kendi boyu kadar uzak tut ve boşlukların üstünden geç.",
+    "falling": "Gidiyor…",
+    "rang": "Çan çalıyor. Bütün zincir devrildi.",
+    "broke": "Zincir kırmızı işarette koptu. Oradaki taşları yaklaştır ve yeniden devir.",
+    "winTitle": "Çan çaldı",
+    "winDetail": {
+      "one": "Üç zincir de devrildi, {count} deneme arttı.",
+      "other": "Üç zincir de devrildi, {count} deneme arttı."
+    },
+    "loseTitle": "Zincir koptu",
+    "loseDetail": "{level}. seviyede bir boşluk fazla genişti; her taş bir sonrakine en fazla kendi boyu kadar uzakta durmalı."
+  }
+}

@@ -41,7 +41,13 @@ export interface Instance {
   play(kind: Result): void | Promise<void>;
 }
 
-export interface FinishInfo { result: Result; score?: number; title?: string; detail?: string }
+/**
+ * `title` and `detail` may be keys of the game's namespace (i18n/locales/frontier/<id>/*.json);
+ * the shell then shows them translated, with `params` filled in, and keeps them translated.
+ */
+export interface FinishInfo { result: Result; score?: number; title?: string; detail?: string; params?: I18nParams }
+
+export type I18nParams = Record<string, string | number>;
 
 export interface Loop { stop(): void }
 
@@ -61,7 +67,18 @@ export interface Ctx {
   c: Colors;
   /** Seed of the current run (also passed to reset). */
   seed: number;
+  /** Status item. `label` may be a key of the game's namespace (e.g. 'hud.score'): it is then shown translated. */
   hud(label: string, value: string | number): void;
+  /** Translate a key of this game's namespace (`frontier/<id>`); `common:` and `frontier:` keys work too. */
+  t(key: string, params?: I18nParams): string;
+  /** A text node that re-translates itself when the language changes. */
+  text(key: string, params?: I18nParams): Text;
+  /** Sets el.textContent to the translated key and keeps it translated. Returns el. */
+  bind<E extends Node>(el: E, key: string, params?: I18nParams): E;
+  /** Keeps an attribute (aria-label, title…) translated. Returns el. */
+  bindAttr<E extends Element>(el: E, attr: string, key: string, params?: I18nParams): E;
+  /** Runs fn after each language change (for text built from several keys); removed on destroy. */
+  onLang(fn: () => void): void;
   /** End the run. Shows the outcome screen. Ignored if already finished this run. */
   finish(info: FinishInfo): void;
   readonly finished: boolean;
@@ -73,6 +90,7 @@ export interface Ctx {
   /** Keys currently held (event.key, lowercase for letters). */
   held: Set<string>;
   /** Touch buttons under the stage that behave exactly like keys. */
+  /** `label` may be a key of the game's namespace, shown translated. */
   pad(buttons: { key: string; label: string; wide?: boolean }[]): void;
   canvas(w?: number, h?: number): CanvasHandle;
   /** Fixed-step loop: update(1/60) 0..n times then draw(). Stops on destroy, pauses when the tab is hidden. */

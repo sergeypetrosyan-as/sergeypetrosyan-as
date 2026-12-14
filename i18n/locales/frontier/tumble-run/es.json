@@ -1,0 +1,39 @@
+{
+  "how": "Desliza o pulsa izquierda y derecha para cambiar de carril y esquivar las plantas rodadoras. Toca o pulsa ↑ para saltar las rocas bajas. Llega al pueblo, a 2400 m, con al menos un corazón.",
+  "controls": [
+    {
+      "keys": [
+        "Deslizar",
+        "← →",
+        "A D"
+      ],
+      "action": "Cambiar de carril"
+    },
+    {
+      "keys": [
+        "Toque",
+        "↑",
+        "Espacio"
+      ],
+      "action": "Saltar una roca"
+    }
+  ],
+  "hud": {
+    "distance": "Distancia",
+    "hearts": "Corazones"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "PUEBLO",
+    "hopMark": "SALTA",
+    "hop": "Saltar",
+    "loseTitle": "Arrollado por las plantas rodadoras",
+    "loseDetail": "Recorriste {dist} m de {goal} m.",
+    "winTitle": "El pueblo a la vista",
+    "winDetail": {
+      "one": "Corriste {goal} m y te queda {count} corazón. Estrellas: {stars}.",
+      "many": "Corriste {goal} m y te quedan {count} corazones. Estrellas: {stars}.",
+      "other": "Corriste {goal} m y te quedan {count} corazones. Estrellas: {stars}."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "how": "Wandere über die Salzebene und tritt auf Wegweiser, um zu lesen, wohin sie zeigen. Mehrere Tümpel schimmern, nur einer ist echt: Vertraue den Schildern, die zum selben Tümpel führen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Zu einem Feld gehen"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Schritt"
+    }
+  ],
+  "hud": {
+    "flat": "Ebene",
+    "canteen": "Feldflasche"
+  },
+  "game": {
+    "keySign": "Wegweiser",
+    "keyPool": "schimmernder Tümpel",
+    "keyYou": "du",
+    "tile": {
+      "you": "Du",
+      "mirage": "Aufgelöste Fata Morgana",
+      "pool": "Schimmernder Tümpel",
+      "sign": "Schild zeigt {arrow}",
+      "unread": "Ungelesenes Schild",
+      "salt": "Salz"
+    },
+    "tileAria": "{what}, Spalte {col}, Zeile {row}",
+    "rules": "Tippe auf ein Feld (oder nutze die Pfeiltasten), um zu gehen. Tritt auf ein ✦-Schild, um zu lesen, wohin es zeigt. Schildern, die zum selben Tümpel führen, kannst du trauen.",
+    "signPoints": "Das Schild zeigt {arrow}. Eine gepunktete Linie folgt ihm.",
+    "realWater": "Echtes Wasser!",
+    "mirage": {
+      "one": "Eine Fata Morgana! Sie löst sich auf und kostet {count} Schritt Wasser.",
+      "other": "Eine Fata Morgana! Sie löst sich auf und kostet {count} Schritte Wasser."
+    },
+    "loseTitle": "Die Feldflasche ist leer",
+    "loseSummary": "Auf Ebene {flat} ging dir das Wasser aus. Trau den Schildern, die übereinstimmen.",
+    "winTitle": "Endlich Wasser",
+    "winSummary": "Du hast auf allen drei Ebenen das echte Wasser gefunden."
+  }
+}

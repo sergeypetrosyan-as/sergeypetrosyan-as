@@ -1,0 +1,1186 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN VICE",
+    "description": "An open-world neon western: a coastal city, a haunted desert basin, a story campaign, side jobs, races, duels and the Nightfall Arena. Plays in the browser."
+  },
+  "a11y": {
+    "gameView": "Game view"
+  },
+  "fatal": {
+    "title": "SIGNAL LOST",
+    "hint": "Try a recent Chrome, Edge or Firefox with hardware acceleration enabled.",
+    "noWebgl": "Your browser could not start WebGL 2, which MYSTICAL WESTERN VICE needs to render the world.",
+    "startFailed": "The game failed to start on this device. Details are in the browser console.",
+    "contextLost": "The graphics context was lost. Reload the page to continue."
+  },
+  "loading": {
+    "start": "RAISING THE BASIN…",
+    "raisingCity": "Raising Vice City",
+    "layingBasin": "Laying out the Red Basin",
+    "chartingTrails": "Charting the trails",
+    "wakingTown": "Waking the townsfolk",
+    "lightingLamps": "Lighting the lamps",
+    "ready": "Ready",
+    "tips": [
+      "Holster your iron with H. Folk in Vice talk easier to empty hands.",
+      "The freight line does not stop for anyone. Mind the crossing bells.",
+      "Sleep in Room 1 at the Moonglow to save and pass the hours.",
+      "Marshals lose interest if they lose sight of you. Break the line and wait.",
+      "Sand eats grip. A buggy or a pickup will hold the basin better than a sports car.",
+      "Moon shards hide off the roads. Twenty of them, if the preacher counts right.",
+      "Some doors only open after dark. Hollow Rest keeps late hours.",
+      "Press M for the map and click anywhere to set a waypoint.",
+      "Hold Shift to sprint, Left Alt to roll clear of a swing.",
+      "High noon on Main Street, Dustwater. Somebody is always looking for a duel."
+    ]
+  },
+  "title": {
+    "eyebrow": "AN OPEN FRONTIER",
+    "tagline": "THE BASIN REMEMBERS",
+    "sub": "VICE CITY · THE RED BASIN · ONE LONG NIGHT",
+    "newGame": "NEW GAME",
+    "controls": "CONTROLS",
+    "deviceNote": "Desktop game · keyboard & mouse required",
+    "deviceNoteTouch": "This is a desktop game. It needs a keyboard and mouse — enjoy the view.",
+    "continueSummary": "{zone} · Day {day} · {cash} · Story {story} · {time}",
+    "savedAt": "Saved {when}"
+  },
+  "records": {
+    "title": "NIGHTFALL ARENA",
+    "bestScore": "BEST SCORE",
+    "note": "Stored in this browser only.",
+    "highestWave": "HIGHEST WAVE {wave}",
+    "takedowns": {
+      "one": "{count} TAKEDOWN",
+      "other": "{count} TAKEDOWNS"
+    },
+    "noRuns": "NO RUNS YET",
+    "empty": "Find the totem on Palmwave Plaza to enter the arena.",
+    "waveShort": "W{wave}"
+  },
+  "confirm": {
+    "cancel": "CANCEL",
+    "newGame": "Start a new game? Your saved progress in this browser will be overwritten.",
+    "newGameYes": "START OVER",
+    "quit": "Quit to the title screen? Anything since your last save is lost.",
+    "quitYes": "QUIT",
+    "resetRecords": "Reset your Nightfall Arena best score and records? This cannot be undone.",
+    "resetRecordsYes": "RESET"
+  },
+  "pause": {
+    "title": "PAUSED",
+    "options": "OPTIONS",
+    "tabsAria": "Pause menu sections",
+    "tabs": {
+      "map": "MAP",
+      "journal": "JOURNAL",
+      "stats": "STATS",
+      "controls": "CONTROLS"
+    },
+    "save": "SAVE GAME",
+    "quit": "QUIT TO TITLE",
+    "cantSave": {
+      "mission": "Not during a mission",
+      "wanted": "Not while wanted",
+      "now": "Not now"
+    }
+  },
+  "map": {
+    "canvasAria": "Map of Vice City and the Red Basin",
+    "clearWaypoint": "CLEAR WAYPOINT",
+    "uncharted": "UNCHARTED",
+    "unknownBlurb": "Nobody has told you what is out there. Go and look.",
+    "hoverHint": "Hover a place to read about it. Click anywhere to set a waypoint; right-click clears it.",
+    "legend": {
+      "objective": "Objective",
+      "waypoint": "Waypoint",
+      "quest": "Job",
+      "safehouse": "Safehouse",
+      "shop": "Store",
+      "garage": "Garage",
+      "activity": "Activity",
+      "shard": "Moon shard",
+      "law": "Marshal",
+      "enemy": "Hostile"
+    }
+  },
+  "places": {
+    "moonglowRoom": "Moonglow Room 1",
+    "plaza": {
+      "blurb": "The heart of Vice. Everyone passes the fountain eventually."
+    },
+    "downtown": {
+      "blurb": "Towers of the cattle banks and wire companies."
+    },
+    "oceanfront": {
+      "blurb": "Adobe hotels, a long promenade and the black tide."
+    },
+    "backstreets": {
+      "blurb": "Steam, noodles and people who would rather not be found."
+    },
+    "parking": {
+      "blurb": "Coyote Customs keeps a bay on level one."
+    },
+    "motel": {
+      "blurb": "Room 1 is yours. Sleep, save, change clothes."
+    },
+    "gas": {
+      "blurb": "Last pumps before the basin."
+    },
+    "drivein": {
+      "blurb": "The screen only lights after dark."
+    },
+    "dustwater": {
+      "blurb": "A frontier crossroads: saloon, mercantile, gunsmith, marshal."
+    },
+    "ranch": {
+      "blurb": "Rosa Calloway runs the last honest herd in the basin."
+    },
+    "hollow": {
+      "blurb": "A chapel and its graves. Quiet by day."
+    },
+    "gulch": {
+      "blurb": "Red Hand country. Walk in armed."
+    },
+    "oil": {
+      "blurb": "Pumpjacks nodding day and night for somebody else."
+    },
+    "henge": {
+      "blurb": "Eight carved stones. They hum when the moon is high."
+    },
+    "crossing": {
+      "blurb": "The freight line cuts Route 19 here. It does not stop."
+    }
+  },
+  "journal": {
+    "groups": {
+      "story": "THE STORY",
+      "side": "SIDE JOBS",
+      "activity": "ACTIVITIES"
+    },
+    "status": {
+      "active": "IN PROGRESS",
+      "available": "AVAILABLE",
+      "done": "DONE",
+      "locked": "LOCKED"
+    },
+    "reward": "Reward: {reward}",
+    "lockedHint": "Keep working the basin. Word travels.",
+    "lockedSummary": "Finish earlier work first.",
+    "unknown": "Unknown",
+    "empty": "No jobs yet.",
+    "onlyBetween": "Only between {from} and {to}"
+  },
+  "settings": {
+    "controls": "CONTROLS",
+    "sensitivity": "Mouse sensitivity",
+    "fov": "Field of view",
+    "invertY": "Invert mouse Y",
+    "reducedShake": "Reduced camera shake",
+    "interface": "INTERFACE",
+    "subtitles": "Subtitles",
+    "highContrast": "High-contrast HUD",
+    "showFps": "Show frame rate",
+    "audio": "AUDIO",
+    "music": "Music",
+    "effects": "Effects",
+    "ambience": "Ambience",
+    "mute": "Mute all audio",
+    "graphics": "GRAPHICS",
+    "quality": "Quality",
+    "qualityLevels": {
+      "low": "LOW",
+      "medium": "MEDIUM",
+      "high": "HIGH",
+      "ultra": "ULTRA"
+    },
+    "qualityHints": {
+      "low": "Reduced resolution, no bloom or shadows. For older laptops.",
+      "medium": "Bloom and full weather. The recommended balance.",
+      "high": "Adds shadows, denser traffic and more particles.",
+      "ultra": "Everything on, sharpest image. Needs a dedicated GPU."
+    },
+    "resetRecords": "RESET ARENA RECORDS"
+  },
+  "controls": {
+    "onFoot": "ON FOOT",
+    "driving": "DRIVING",
+    "general": "GENERAL",
+    "move": "Move",
+    "sprint": "Sprint",
+    "jump": "Jump",
+    "crouch": "Crouch",
+    "dodge": "Dodge roll",
+    "look": "Look",
+    "fire": "Fire · punch when unarmed",
+    "aim": "Aim",
+    "reload": "Reload",
+    "weapons": "Weapons",
+    "nextWeapon": "Next weapon",
+    "holster": "Holster",
+    "throwDynamite": "Throw dynamite",
+    "drinkTonic": "Drink tonic",
+    "interact": "Interact · enter vehicle",
+    "cameraDistance": "Camera distance",
+    "swapShoulder": "Swap camera shoulder",
+    "throttle": "Throttle · brake and reverse",
+    "steer": "Steer",
+    "handbrake": "Handbrake",
+    "driveBy": "Drive-by fire",
+    "radio": "Radio station",
+    "horn": "Horn",
+    "lookBack": "Look back",
+    "exitVehicle": "Exit vehicle",
+    "map": "Map",
+    "journal": "Journal",
+    "pause": "Pause · release the mouse"
+  },
+  "keys": {
+    "space": "Space",
+    "leftAlt": "Left Alt",
+    "mouse": "Mouse",
+    "leftClick": "Left click",
+    "rightClick": "Right click",
+    "wheel": "Wheel"
+  },
+  "lock": {
+    "button": "CLICK TO RIDE ON",
+    "text": "The game captures your mouse to look around. Press <kbd>Esc</kbd> anytime to pause."
+  },
+  "shop": {
+    "cash": "CASH",
+    "keysHint": "<kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>Enter</kbd> buy · <kbd>Esc</kbd> leave",
+    "leave": "LEAVE",
+    "actions": {
+      "free": "FREE",
+      "equip": "EQUIP",
+      "owned": "OWNED",
+      "equipped": "EQUIPPED",
+      "full": "FULL",
+      "locked": "LOCKED"
+    }
+  },
+  "end": {
+    "newRecord": "NEW PERSONAL BEST",
+    "finalScore": "FINAL SCORE",
+    "defeated": "DEFEATED",
+    "waves": "WAVES",
+    "accuracy": "ACCURACY",
+    "headshots": "HEADSHOTS",
+    "bestCombo": "BEST COMBO",
+    "time": "TIME",
+    "purse": "PURSE",
+    "wonTitle": "THE PLAZA HOLDS",
+    "lostTitle": "FLATLINED",
+    "wonKicker": "NIGHTFALL ARENA · ALL WAVES CLEARED",
+    "lostKicker": "NIGHTFALL ARENA · OVERRUN"
+  },
+  "hud": {
+    "wave": "WAVE",
+    "hostiles": "HOSTILES",
+    "wantedLevel": "Wanted level",
+    "damageBoost": "DAMAGE BOOST",
+    "kmh": "KM/H",
+    "reloading": "RELOADING",
+    "day": "Day {day}",
+    "north": "N",
+    "story": "Story",
+    "waypoint": "WAYPOINT",
+    "radioOff": "RADIO OFF",
+    "fps": "{n} FPS",
+    "moonShard": "Moon shard {n}",
+    "feed": {
+      "roadkill": "ROADKILL",
+      "headshot": "HEADSHOT"
+    },
+    "duel": {
+      "ready": "READY",
+      "steady": "STEADY",
+      "draw": "DRAW!",
+      "won": "QUICKEST HAND",
+      "lost": "TOO SLOW",
+      "foul": "FOUL"
+    }
+  },
+  "units": {
+    "s": "{n}s",
+    "km": "{n} km",
+    "m": "{n} m",
+    "hoursMinutes": "{h}h {m}m",
+    "minutes": "{m}m"
+  },
+  "banners": {
+    "kind": {
+      "story": "STORY MISSION",
+      "side": "SIDE JOB",
+      "activity": "ACTIVITY"
+    },
+    "passed": "MISSION PASSED",
+    "failed": "MISSION FAILED",
+    "discovered": "DISCOVERED",
+    "campCleared": "CAMP CLEARED",
+    "deathKicker": "THE BASIN TAKES ITS DUE",
+    "death": "DOWN IN THE DUST",
+    "newBest": "NEW BEST",
+    "newBestTime": "NEW BEST TIME"
+  },
+  "intro": {
+    "line1": "Vice. Last city before the Red Basin.",
+    "line2": "Doc said a mechanic named Juno would have a car waiting. Start there.",
+    "title": "NIGHTFALL"
+  },
+  "dialogue": {
+    "you": "You",
+    "takeJob": "Take the job",
+    "notNow": "Not now"
+  },
+  "speakers": {
+    "redHand": "Red Hand",
+    "stones": "The stones"
+  },
+  "prompts": {
+    "talkTo": "Talk to {name}",
+    "offer": "{name} — “{title}”",
+    "tradeWith": "Trade with {name}",
+    "greet": "Greet",
+    "drive": "Drive {name}",
+    "steal": "Steal this car",
+    "rest": "Rest (save game)",
+    "bed": "Bed",
+    "wardrobe": "Open wardrobe",
+    "garage": "Coyote Customs — repair, paint, tuning",
+    "getOut": "Get out",
+    "bailOut": "Bail out!",
+    "reload": "Reload"
+  },
+  "rest": {
+    "role": "Your safehouse",
+    "text": "The bed is hard and the sheets are clean. Nobody knocks here.",
+    "morning": "Sleep until morning",
+    "dusk": "Sleep until dusk",
+    "hint": "{time} · heals and saves",
+    "save": "Just save the game",
+    "leave": "Leave"
+  },
+  "toasts": {
+    "gameSaved": "Game saved",
+    "autosaved": "Autosaved",
+    "rested": "Rested and saved",
+    "checkpoint": "Back to the last checkpoint. {reason}",
+    "abandoned": "{title} abandoned.",
+    "ambush": "Ambush!",
+    "haunting": "Something cold is moving out there…",
+    "gratefulStranger": "A grateful stranger",
+    "graveSilver": "Grave silver",
+    "onFire": "She is on fire — bail out!",
+    "marshalsLooking": "The marshals are looking for you.",
+    "heatOff": "The heat is off.",
+    "highNoon": "High noon. Someone on Main Street is looking for a duel.",
+    "radioOff": "Radio off",
+    "noTonic": "No tonic left.",
+    "fullHealth": "You are in one piece.",
+    "respawnMotel": "Dragged back to the Moonglow. It cost {cash}.",
+    "respawnDoc": "Doc Vane patched you up. It cost {cash}.",
+    "respawnFree": "You come to, sore but breathing.",
+    "waypointReached": "Waypoint reached.",
+    "needStake": "You need {cash} to put up.",
+    "needShards": {
+      "one": "The stones stay cold. Bring {count} moon shard.",
+      "other": "The stones stay cold. Bring {count} moon shards."
+    },
+    "notWhileWanted": "Not while the marshals are after you.",
+    "marshalsOutside": "Not with the marshals outside.",
+    "finishFirst": "Finish what you started first."
+  },
+  "objectives": {
+    "findGiver": "Find {name} — {zone}",
+    "findVehicle": "Find a vehicle",
+    "getBackInVehicle": "Get back in a vehicle",
+    "left": {
+      "one": "{count} left",
+      "other": "{count} left"
+    },
+    "lostYou": "They lost sight of you…",
+    "heat": "Heat {level}"
+  },
+  "pickups": {
+    "health": "+40 HEALTH",
+    "ammo": "+AMMO",
+    "armor": "+25 ARMOR",
+    "boost": "DAMAGE BOOST",
+    "cash": "+CASH"
+  },
+  "perks": [
+    {
+      "name": "Second Wind",
+      "blurb": "Stamina +25%"
+    },
+    {
+      "name": "Thick Hide",
+      "blurb": "Max health +25"
+    },
+    {
+      "name": "Moonsight",
+      "blurb": "Remaining shards show on the map"
+    },
+    {
+      "name": "Carved Moon",
+      "blurb": "Revolver damage +30%"
+    }
+  ],
+  "standing": {
+    "folkHero": "Folk hero",
+    "wellRegarded": "Well regarded",
+    "drifter": "Drifter",
+    "troublemaker": "Troublemaker",
+    "outlaw": "Outlaw"
+  },
+  "stats": {
+    "timePlayed": "Time played",
+    "day": "Day",
+    "cash": "Cash",
+    "standing": "Standing",
+    "story": "Story missions",
+    "jobs": "Jobs and activities finished",
+    "places": "Places discovered",
+    "shards": "Moon shards",
+    "kills": "Hostiles put down",
+    "headshots": "Headshots",
+    "driven": "Distance driven",
+    "carsStolen": "Cars stolen",
+    "carsWrecked": "Cars wrecked",
+    "duelsWon": "Duels won",
+    "bestGallery": "Bottle Line best",
+    "bestRaceLoop": "Rattlesnake Run best",
+    "bestRaceCity": "Vice Circuit best",
+    "bestArena": "Nightfall Arena best",
+    "encounters": "Random encounters survived",
+    "deaths": "Times down in the dust"
+  },
+  "weapons": {
+    "pistol": {
+      "name": "CARVED MOON REVOLVER",
+      "short": "REVOLVER",
+      "desc": "Six shots of carved-moon iron. Steady and honest."
+    },
+    "rifle": {
+      "name": "BASIN REPEATER",
+      "short": "REPEATER",
+      "desc": "Fast lever gun. Accurate at range, hungry for rounds.",
+      "ammo": "Repeater rounds",
+      "ammoDesc": {
+        "one": "{count} round for the repeater.",
+        "other": "{count} rounds for the repeater."
+      }
+    },
+    "shotgun": {
+      "name": "COACH GUN",
+      "short": "COACH GUN",
+      "desc": "Two barrels of buckshot. Ends arguments at close quarters.",
+      "ammo": "Buckshot",
+      "ammoDesc": {
+        "one": "{count} round for the coach gun.",
+        "other": "{count} rounds for the coach gun."
+      }
+    }
+  },
+  "enemies": {
+    "enforcer": "RED HAND BRAWLER",
+    "gunner": "RED HAND GUNHAND",
+    "lawman": "VICE MARSHAL",
+    "brute": "RED HAND LIEUTENANT",
+    "wraith": "HOLLOW WRAITH"
+  },
+  "waves": {
+    "final": "FINAL WAVE",
+    "waveOf": "WAVE {n}",
+    "lastStand": "LAST STAND",
+    "inbound": "RED HAND INBOUND",
+    "targets": {
+      "one": "{count} TARGET",
+      "other": "{count} TARGETS"
+    },
+    "cleared": "WAVE {n} CLEARED",
+    "quiet": "STREETS QUIET",
+    "healthBonus": "+{n} HEALTH",
+    "nextIn": "Next wave in {n}",
+    "obj": {
+      "final": "Final wave — leave none standing",
+      "hold": "Hold the plaza",
+      "intro": "They are coming. Hold the plaza.",
+      "breather": "Catch your breath"
+    }
+  },
+  "activities": {
+    "race": {
+      "obj": "Hit every checkpoint",
+      "backInCar": "Get back in the car",
+      "fail": "Too slow — the clock ran out.",
+      "summary": "Checkpoint race against the clock. Gold under {gold}s, silver under {par}s.",
+      "medal": {
+        "gold": "GOLD",
+        "silver": "SILVER",
+        "bronze": "BRONZE"
+      }
+    },
+    "trigger": {
+      "race": "Race: {title}",
+      "gallery": "Shooting gallery: {title}",
+      "duel": "Duel at {title} ({stake} stake)",
+      "bounty": "Take a bounty from the board",
+      "arena": "Enter the {title}",
+      "henge": "Touch the altar"
+    }
+  },
+  "npc": {
+    "busyLater": "I have work for you, but not now. {reason}.",
+    "cowerTalk": "Not now — are you mad?",
+    "greet": [
+      "Evening, drifter.",
+      "Howdy.",
+      "Mind the tide.",
+      "Nice hat.",
+      "You're new in Vice.",
+      "Stay out of the gulch.",
+      "Dust is coming, I can smell it.",
+      "Keep your powder dry."
+    ],
+    "greetGood": [
+      "There goes the one who helped us.",
+      "Drinks are on me next time, friend.",
+      "Vice sleeps better for you.",
+      "Marshal speaks well of you."
+    ],
+    "greetBad": [
+      "Keep walking.",
+      "I've got nothing for you.",
+      "We know what you've done.",
+      "Not here. Please."
+    ],
+    "night": [
+      "Late to be out.",
+      "The moon is watching tonight.",
+      "Lock your doors after dark.",
+      "Lights at Hollow Rest again..."
+    ],
+    "rain": [
+      "Finally, rain.",
+      "Roads turn to glass in this.",
+      "Get under a porch, fool."
+    ],
+    "dust": [
+      "Can't see my own boots.",
+      "Cover your mouth!",
+      "Storm like this buries wagons."
+    ],
+    "bloodmoon": [
+      "Red moon. Stay inside.",
+      "The stones are humming. Hear it?",
+      "Kane's people ride on nights like this."
+    ],
+    "bump": [
+      "Watch it!",
+      "Easy, friend.",
+      "Hey!",
+      "Mind yourself."
+    ],
+    "scared": [
+      "Gunfire!",
+      "Run!",
+      "They're shooting!",
+      "Get down!",
+      "Somebody fetch the marshal!"
+    ],
+    "surrender": [
+      "Don't shoot!",
+      "Take it, just take it!",
+      "I've got a family!",
+      "Easy... easy now."
+    ],
+    "robbed": [
+      "That's all I have!",
+      "Take it and go!"
+    ],
+    "honk": [
+      "Alright, alright!",
+      "I'm moving!",
+      "Lunatic!"
+    ],
+    "carjack": [
+      "That is my car!",
+      "Thief! THIEF!",
+      "You'll hang for that!"
+    ],
+    "chatA": [
+      "You hear about the freight?",
+      "Kane was seen at the gulch.",
+      "Mercantile raised prices again.",
+      "They found another carved stone.",
+      "Starlite is showing a picture tonight.",
+      "Rosa's herd is thin this year."
+    ],
+    "chatB": [
+      "Hush. Not so loud.",
+      "I heard. Bad business.",
+      "Always the same in this town.",
+      "Somebody ought to do something.",
+      "I'll believe it when I see it.",
+      "Pour me another and tell it again."
+    ],
+    "tips": [
+      "They say moon shards wash up where folk rarely look. Behind things. Under things.",
+      "The saloon in Dustwater sells rumours cheaper than whiskey.",
+      "Marshal Calder forgives a lot for the right fee.",
+      "A fresh coat of paint at Coyote Customs and the law forgets your car.",
+      "Stand in the stones at Moonfall after dark with a few shards in your pocket. See what answers.",
+      "Noon in Dustwater. Main Street. There is always someone who wants to draw.",
+      "The freight does not stop. Not for trucks, not for you.",
+      "Off the road a sports car is a sled. Take a truck or a buggy.",
+      "Crouch and the Red Hand look right past you. For a while.",
+      "Sleep at the Moonglow and the night is over when you say so.",
+      "Bottles behind the gunsmith. Thirty seconds. Don't waste shells.",
+      "Sand eats grip. Rain eats more."
+    ],
+    "law": [
+      "Drop it!",
+      "Vice Marshals! Stand down!",
+      "You're done running!",
+      "Surround them!"
+    ],
+    "redhand": [
+      "For the Red Hand!",
+      "Kane sends his regards!",
+      "Put them in the dust!",
+      "You're a long way from the city!"
+    ]
+  },
+  "cast": {
+    "juno": {
+      "role": "Mechanic, Coyote Customs",
+      "smallTalk": [
+        "Bring her back in one piece. Or don't — I charge by the dent.",
+        "Sand in the intake again. Everybody drives the basin like they are immortal.",
+        "Engine, armour, tyres. Pick two if you're poor."
+      ]
+    },
+    "cook": {
+      "role": "Midnight Diner",
+      "smallTalk": [
+        "Chili is hot, coffee is hotter.",
+        "Open all night. Somebody has to feed this town.",
+        "You look like you have been driving."
+      ]
+    },
+    "doc": {
+      "role": "Physician, of a kind",
+      "smallTalk": [
+        "I stitch. I do not ask.",
+        "Tonic for the road? It is mostly medicine.",
+        "Lead poisoning is going around."
+      ]
+    },
+    "dealer": {
+      "role": "Back-alley dealer",
+      "smallTalk": [
+        "You did not see me.",
+        "Prices are high. So is the risk.",
+        "Sunrise and I am gone."
+      ]
+    },
+    "tailor": {
+      "role": "Lumen Tailors",
+      "smallTalk": [
+        "A good coat changes how a town looks at you.",
+        "Dust never comes out of bone white. Wear it anyway.",
+        "Hats are half the person."
+      ]
+    },
+    "clerk": {
+      "role": "Last Drop Fuel",
+      "smallTalk": [
+        "Last pumps before the basin.",
+        "Mind the crossing. Freight comes through like judgement.",
+        "Coffee is a dollar. It is not good."
+      ]
+    },
+    "bartender": {
+      "role": "The Carved Moon Saloon",
+      "smallTalk": [
+        "Whiskey, chili, or gossip. I sell all three.",
+        "No shooting indoors. The piano man is sensitive.",
+        "Everything in the basin passes my bar eventually."
+      ]
+    },
+    "pianist": {
+      "role": "Piano player",
+      "smallTalk": [
+        "Requests cost a dollar. Silence costs two.",
+        "I play. I do not look up."
+      ]
+    },
+    "keeper": {
+      "role": "Dustwater Mercantile",
+      "smallTalk": [
+        "Everything a body needs and nothing it wants.",
+        "Tonic, vests, hats. Cash only.",
+        "Closed at nine. The dust keeps its own hours."
+      ]
+    },
+    "gunsmith": {
+      "role": "Iron & Powder",
+      "smallTalk": [
+        "A repeater for distance, a coach gun for doors.",
+        "Bottles out back if you want to prove something.",
+        "Dynamite is not a toy. It is a tool. Mostly."
+      ]
+    },
+    "marshal": {
+      "role": "Law in Dustwater",
+      "smallTalk": [
+        "The board outside pays for Red Hand, alive or otherwise.",
+        "I have six deputies and four hundred square miles.",
+        "Keep it clean in my town."
+      ]
+    },
+    "rosa": {
+      "role": "Calloway Ranch",
+      "smallTalk": [
+        "Four generations on this dirt.",
+        "Kane wants the water rights. He can want.",
+        "Mind the fence on your way out."
+      ]
+    },
+    "preacher": {
+      "role": "Keeper of Hollow Rest",
+      "smallTalk": [
+        "The dead here are restless, not wicked.",
+        "The carved moon keeps its own ledger.",
+        "Light a candle on your way out."
+      ]
+    }
+  },
+  "shops": {
+    "gunsmith": {
+      "blurb": "Fair prices, honest steel. No refunds on dynamite."
+    },
+    "dealer": {
+      "title": "BACK-ALLEY ARMS",
+      "blurb": "Same iron as Dustwater. You pay for not being seen buying it."
+    },
+    "mercantile": {
+      "blurb": "Everything a body needs and nothing it wants."
+    },
+    "tailor": {
+      "blurb": "Colour is cheap. Looking like you belong is not."
+    },
+    "wardrobe": {
+      "title": "WARDROBE",
+      "keeper": "Moonglow Room 1",
+      "blurb": "Everything you own, on hangers."
+    },
+    "diner": {
+      "blurb": "Open all night. Somebody has to feed this town."
+    },
+    "saloon": {
+      "blurb": "Whiskey, chili, or gossip. All three are strong."
+    },
+    "gas": {
+      "blurb": "Last pumps before the basin."
+    },
+    "doc": {
+      "blurb": "He stitches. He does not ask."
+    },
+    "garage": {
+      "blurb": "Bring her in bent, drive her out mean."
+    },
+    "marshal": {
+      "title": "MARSHAL'S OFFICE",
+      "blurb": "The law in Dustwater is practical."
+    },
+    "groups": {
+      "food": "Food & drink",
+      "supplies": "Supplies",
+      "firearms": "Firearms",
+      "ammunition": "Ammunition",
+      "hats": "Hats",
+      "coats": "Coats",
+      "coatColour": "Coat colour",
+      "hatColour": "Hat colour",
+      "shirtColour": "Shirt colour",
+      "extras": "Extras",
+      "tuning": "Tuning (fitted to every car you drive)",
+      "workshop": "Workshop",
+      "paint": "Paint",
+      "gossip": "Gossip",
+      "treatment": "Treatment",
+      "fines": "Fines"
+    },
+    "notes": {
+      "noWeapon": "No weapon",
+      "notOwned": "Not owned",
+      "noCar": "No car nearby",
+      "nothingOwed": "Nothing owed",
+      "found": "{n} found",
+      "keepOnceBought": "Yours to keep once bought; change any time at a wardrobe.",
+      "fromWardrobe": "From your wardrobe."
+    },
+    "paints": {
+      "boneWhite": "Bone white",
+      "wine": "Wine",
+      "emberRed": "Ember red",
+      "saddleRose": "Saddle rose",
+      "midnight": "Midnight",
+      "smoke": "Smoke"
+    },
+    "hats": {
+      "cowboy": "Cattleman hat",
+      "bowler": "Bowler",
+      "cap": "Flat cap",
+      "none": "Bare head"
+    },
+    "coats": {
+      "duster": "Long duster",
+      "vest": "Waistcoat",
+      "poncho": "Basin poncho",
+      "none": "Shirt sleeves"
+    },
+    "cloth": {
+      "coat": {
+        "bone": "Bone coat",
+        "tan": "Tan coat",
+        "saddle": "Saddle coat",
+        "wine": "Wine coat",
+        "umber": "Umber coat",
+        "night": "Night coat",
+        "ash": "Ash coat"
+      },
+      "hat": {
+        "bone": "Bone hat",
+        "tan": "Tan hat",
+        "saddle": "Saddle hat",
+        "wine": "Wine hat",
+        "umber": "Umber hat",
+        "night": "Night hat",
+        "ash": "Ash hat"
+      },
+      "shirt": {
+        "bone": "Bone shirt",
+        "tan": "Tan shirt",
+        "saddle": "Saddle shirt",
+        "wine": "Wine shirt",
+        "umber": "Umber shirt",
+        "night": "Night shirt",
+        "ash": "Ash shirt"
+      }
+    },
+    "tuning": {
+      "up_engine": {
+        "name": "Engine tune",
+        "desc": "Harder launch and a higher top end."
+      },
+      "up_armor": {
+        "name": "Steel plating",
+        "desc": "Half again as much punishment before she burns."
+      },
+      "up_tyres": {
+        "name": "Basin tyres",
+        "desc": "More grip everywhere, far more off the road."
+      }
+    },
+    "items": {
+      "tonic": {
+        "name": "Snake-oil tonic",
+        "desc": "Drink with F to mend 50 health on the move."
+      },
+      "armor": {
+        "name": "Leather armour",
+        "desc": "Soaks up most of a hit until it is cut to ribbons."
+      },
+      "dynamite": {
+        "name": "Dynamite",
+        "desc": "Throw with G. Short fuse, wide opinions."
+      },
+      "bandana": "Bandana",
+      "noBandana": "No bandana",
+      "repair": {
+        "name": "Full repair",
+        "desc": "Panels, glass, engine. Good as the day it was stolen."
+      },
+      "respray": {
+        "name": "Respray — {colour}",
+        "desc": "New colour. The marshals lose a hot car they cannot recognise."
+      },
+      "bowlOfRed": {
+        "name": "Bowl of red",
+        "desc": "Chili that fights back. +60 health."
+      },
+      "pie": {
+        "name": "Slice of pie",
+        "desc": "+30 health."
+      },
+      "coffee": {
+        "name": "Black coffee",
+        "desc": "+15 health and your wind back."
+      },
+      "whiskey": {
+        "name": "Whiskey",
+        "desc": "Takes the edge off. +25 health."
+      },
+      "chili": {
+        "name": "Chili",
+        "desc": "+60 health."
+      },
+      "rumour": {
+        "name": "Buy a rumour",
+        "desc": "Orla marks a moon shard on your map."
+      },
+      "round": {
+        "name": "Round for the house",
+        "desc": "The town remembers generosity."
+      },
+      "jerky": {
+        "name": "Jerky",
+        "desc": "+20 health."
+      },
+      "kit": {
+        "name": "Roadside repair",
+        "desc": "Eddie patches up the nearest car on the forecourt."
+      },
+      "patchUp": {
+        "name": "Patch me up",
+        "desc": "Back to full health."
+      },
+      "bribe": {
+        "name": "Settle your account",
+        "desc": "A fine, paid in cash, and the marshals stop looking."
+      }
+    }
+  },
+  "missions": {
+    "fail": {
+      "outOfTime": "Out of time.",
+      "down": "You went down."
+    },
+    "race_loop": {
+      "title": "Rattlesnake Run",
+      "giver": "Time trial",
+      "reward": "Up to ${top}"
+    },
+    "race_city": {
+      "title": "Vice Circuit",
+      "giver": "Time trial",
+      "reward": "Up to ${top}"
+    },
+    "gallery": {
+      "title": "Bottle Line",
+      "summary": "Ten bottles on the rail behind the gunsmith. Thirty seconds.",
+      "reward": "${bottle} a bottle, +${sweep} for a clean sweep",
+      "obj": "Shoot the bottles off the rail",
+      "bottles": "{n} BOTTLES",
+      "cleanSweep": "CLEAN SWEEP",
+      "time": "TIME"
+    },
+    "duel": {
+      "title": "High Noon",
+      "summary": "Stand on the line around noon. Draw on the bell, not before. ${stake} stake.",
+      "reward": "${min} and up, rising with your streak",
+      "obj": "Wait for the bell. Then draw.",
+      "stake": "Stake {cash}",
+      "foul": "Drew early — stake forfeit",
+      "won": "{ms} ms · +{cash}",
+      "lost": "Too slow by {ms} ms"
+    },
+    "bounty": {
+      "title": "Bounty Hunt",
+      "giver": "Marshal's board",
+      "summary": "A posted Red Hand name and where they were last seen. Paid on proof.",
+      "wanted": "Wanted: {name}, last seen at {place}.",
+      "rideOut": "Ride out to {place}",
+      "bringIn": "Bring in {name} and the gang",
+      "sites": {
+        "westFence": "the west fence line",
+        "northCrossing": "north of the crossing",
+        "southFlats": "the south flats",
+        "basinEdge": "the basin's edge",
+        "bypassScrub": "the bypass scrub",
+        "northWash": "the north wash"
+      }
+    },
+    "arena": {
+      "title": "Nightfall Arena",
+      "giver": "The plaza totem",
+      "reward": "Cash by score",
+      "summary": "Relive the night Kane came for Vice: six waves, a running score, and a combo that pays for speed."
+    },
+    "henge": {
+      "title": "Moonfall Trial",
+      "giver": "The carved stones",
+      "reward": "{cash} · the stones point to two more shards",
+      "summary": "Lay a hand on the altar after dark with three moon shards on you. Whatever answers, outlast it.",
+      "stonesSay": "You carry pieces of the moon. Show us you can keep them.",
+      "waking": "The stones are waking…",
+      "circle1": "Outlast the first circle",
+      "circle2": "Outlast the second circle",
+      "quiet": "THE STONES ARE QUIET",
+      "marked": {
+        "one": "{count} shard marked on your map",
+        "other": "{count} shards marked on your map"
+      }
+    },
+    "m3": {
+      "truck": "Truck {percent}",
+      "title": "Iron Horse",
+      "summary": "Rustlers drove off with the winter feed. Run their truck down on the Rattlesnake Loop and bring the feed home.",
+      "lines": {
+        "rosa1": "Calder said you'd come. Red Hand took my feed truck not ten minutes ago — a winter's worth, gone west on the Loop.",
+        "rosa2": "Ram it, shoot it, I do not care how. Just bring the sacks back.",
+        "rosa3": "Brown hauler, south side of the Loop, heading west. Go!",
+        "you1": "End of the line.",
+        "rosa4": "Every sack. You've kept a herd alive this winter, drifter.",
+        "rosa5": "Kane wants my water, and he'll bleed me a truck at a time to get it. Tell Calder the Calloways stand with her."
+      },
+      "obj": {
+        "stopTruck": "Stop the rustlers' truck",
+        "chaseTruck": "Get in a vehicle and chase the truck",
+        "grabSacks": "Grab the feed sacks from the wreck",
+        "bringFeed": "Bring the feed back to Calloway Ranch",
+        "talkRosa": "Talk to Rosa"
+      }
+    },
+    "m1": {
+      "title": "Dust on the Wind",
+      "summary": "Take the Solara out through the west gate and find your room at the Moonglow Motor Inn.",
+      "reward": "{cash} · Safehouse",
+      "lines": {
+        "juno1": "You're the drifter Doc Vane wired about. Good. I was starting to think the basin ate you.",
+        "juno2": "Keys are in the Solara. Your room's paid at the Moonglow, west past the gate. Don't scratch her.",
+        "juno3": "West on the avenue, through the gate. And mind the freight crossing — it does not stop!",
+        "you1": "So that is the Red Basin. Looks hungry.",
+        "you2": "A bed, a wardrobe and a door that locks. It will do."
+      },
+      "obj": {
+        "getInSolara": "Get in the Solara GT",
+        "driveWest": "Drive west out of Vice",
+        "followRoute": "Follow Route 19 to the Moonglow Motor Inn",
+        "stepOut": "Step out of the car",
+        "findBed": "Find the bed in Room 1"
+      },
+      "unlocked": "Safehouse unlocked — sleep to save, heal and pass the time."
+    },
+    "m2": {
+      "title": "Bad Company",
+      "summary": "Red Hand gunhands are drinking at the Carved Moon and not paying. Run them out of Dustwater.",
+      "lines": {
+        "calder1": "New face. Good — the old ones are all bought. I've got Red Hand at Orla's bar, four of them, and one deputy with a broken arm.",
+        "calder2": "Kane sends them to remind us whose basin this is. Remind them back.",
+        "calder3": "Four in the dust and my street's still standing. I'll take it.",
+        "calder4": "They'll be back with more. Rosa Calloway's been asking for a hand, and the old preacher at Hollow Rest too. Earn their trust and we can hit Kane where it hurts."
+      },
+      "obj": {
+        "goToSaloon": "Go to the Carved Moon Saloon",
+        "runThemOut": "Run the Red Hand out of Dustwater",
+        "report": "Report to Marshal Calder"
+      }
+    },
+    "m4": {
+      "title": "Grave Tidings",
+      "summary": "Three relics were dug out of the graves at Hollow Rest. Find them after dark and bring them back to the altar.",
+      "lines": {
+        "marrow1": "The Red Hand dug in my yard, looking for carved stone. The dead objected, and they dropped what they'd found and ran.",
+        "marrow2": "Three relics lie among the graves. They only show themselves after dark. Bring them to the altar — and do not linger.",
+        "you1": "Lights between the headstones. That will be them.",
+        "marrow3": "Back where they belong. You have a steadier hand than the last fool who tried.",
+        "marrow4": "Kane gathers these stones for the red moon. When it rises he means to take Vice with something worse than gunhands. Calder must know."
+      },
+      "obj": {
+        "waitNight": "Waiting for nightfall…",
+        "findRelics": "Find the three relics among the graves",
+        "carryRelics": "Carry the relics to the chapel altar",
+        "layDead": "Put the restless dead back down",
+        "speakMarrow": "Speak to Ezekiel Marrow"
+      }
+    },
+    "m5": {
+      "title": "Black Water",
+      "summary": "Kane's money comes out of the ground at Blackwater. Plant charges on all three pumpjacks and get clear.",
+      "lines": {
+        "calder1": "Rosa's with us. Marrow too, in his way. Now we cut Kane's purse.",
+        "calder2": "Blackwater Field. Three pumps, three charges — the gunsmith left them on my desk. His guards will not like it.",
+        "you1": "Let Kane count that.",
+        "calder3": "They saw the fire from the bell tower. Kane is poorer tonight and twice as angry.",
+        "calder4": "His lieutenant runs the camp at Scorpion Gulch. Break that, and Kane has to come out himself."
+      },
+      "obj": {
+        "goToField": "Go to Blackwater Field",
+        "plant": "Plant a charge on each pumpjack",
+        "getClear": "Get clear of the field",
+        "return": "Return to Marshal Calder"
+      },
+      "plantPrompt": "Plant charge"
+    },
+    "m6": {
+      "title": "Scorpion Gulch",
+      "summary": "Storm the Red Hand camp in the gulch and bring down Kane's lieutenant.",
+      "lines": {
+        "calder1": "North trail, past the bell tower. The gulch is a box: one way in, and they will see you coming unless you are careful.",
+        "calder2": "The lieutenant is a mountain in a bowler hat. Buy buckshot.",
+        "you1": "Kane's ledger. 'Vice, under the red moon.' He is not hiding out here — he is marching.",
+        "calder3": "The red moon is tonight. He's going for Palmwave Plaza — take the heart and the city folds.",
+        "calder4": "I will hold Dustwater. Vice is yours, drifter. Be standing on that plaza when the moon comes up."
+      },
+      "obj": {
+        "ride": "Ride the north trail to Scorpion Gulch",
+        "clearCamp": "Clear the camp and bring down the lieutenant",
+        "bringLedger": "Bring the ledger to Marshal Calder"
+      }
+    },
+    "m7": {
+      "title": "Nightfall",
+      "summary": "Silas Kane comes for Vice under the blood moon. Hold Palmwave Plaza, then end it.",
+      "lines": {
+        "calder1": "No more errands. Get to the plaza and stock up on the way — Doc, the diner, whoever is still open.",
+        "calder2": "When the moon turns, they will come from every street at once.",
+        "kane1": "Vice! The basin has come to collect.",
+        "you1": "Then come and take it.",
+        "kane2": "Enough. I will do it myself.",
+        "you2": "Moon is going down. So is the Red Hand.",
+        "juno1": "Drifter! You magnificent idiot — the whole city saw that."
+      },
+      "obj": {
+        "getToPlaza": "Get to Palmwave Plaza",
+        "moonRising": "The moon is rising…",
+        "bringDownKane": "Bring down Silas Kane"
+      },
+      "unlocked": "Nightfall Arena unlocked at the plaza totem."
+    },
+    "s1": {
+      "title": "Last Call",
+      "summary": "Three Red Hand brawlers are sleeping it off on the saloon porch. Throw them out — fists only.",
+      "lines": {
+        "orla1": "Three of Kane's boys on my porch, drunk and breaking chairs. I want them gone.",
+        "orla2": "No iron. Bullets in my walls are bad for trade. Use your hands.",
+        "orla3": "Not a shot fired. You are welcome at my bar any night, drifter."
+      },
+      "obj": {
+        "stepOutside": "Step outside",
+        "knockOut": "Knock out the brawlers — fists only (H to holster)",
+        "tellOrla": "Tell Orla it is done"
+      },
+      "fail": "Orla said no guns."
+    },
+    "s2": {
+      "title": "Special Delivery",
+      "summary": "Two hot orders, one for Last Drop Fuel and one for Calloway Ranch. They are no good cold.",
+      "lines": {
+        "lou1": "Two orders going out west and my boy quit this morning. Fuel stop first, then the Calloway place.",
+        "lou2": "Three minutes. After that it is just chili in a box."
+      },
+      "obj": {
+        "getInVehicle": "Get in a vehicle",
+        "deliverFuel": "Deliver to Last Drop Fuel",
+        "deliverRanch": "Deliver to Calloway Ranch"
+      },
+      "oneDown": "One down. Calloway Ranch next."
+    }
+  }
+}

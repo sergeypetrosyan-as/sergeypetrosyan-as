@@ -1,0 +1,67 @@
+{
+  "how": "Ofrece una carta de tu mano y el crupier dirá Aceptada o Rechazada según una regla secreta. Elige bien tus pruebas (8 en total) y luego nombra la regla de la lista. Se perdonan dos fallos; el tercero pierde.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Ofrecer una carta y luego nombrar la regla"
+    },
+    {
+      "keys": [
+        "1",
+        "6"
+      ],
+      "action": "Ofrecer la carta 1 a 6"
+    }
+  ],
+  "hud": {
+    "testsLeft": "Pruebas",
+    "guessesLeft": "Intentos"
+  },
+  "game": {
+    "hand": "Tu mano: toca una carta para ofrecerla",
+    "accepted": "Aceptadas",
+    "rejected": "Rechazadas",
+    "nameRule": "Nombra la regla",
+    "intro": "Ofrece una carta para saber qué acepta el crupier.",
+    "isAccepted": "{card}: aceptada.",
+    "isRejected": "{card}: rechazada.",
+    "noTestsLeft": "No quedan pruebas: nombra la regla.",
+    "offer": "Ofrecer {card}",
+    "wrongGuess": {
+      "one": "No es «{rule}». Te queda {count} intento.",
+      "many": "No es «{rule}». Te quedan {count} intentos.",
+      "other": "No es «{rule}». Te quedan {count} intentos."
+    },
+    "winTitle": "Regla descubierta",
+    "winDetail": {
+      "one": "La regla del crupier era «{rule}»; la hallaste tras {count} prueba.",
+      "many": "La regla del crupier era «{rule}»; la hallaste tras {count} pruebas.",
+      "other": "La regla del crupier era «{rule}»; la hallaste tras {count} pruebas."
+    },
+    "loseTitle": "El crupier sonríe",
+    "loseDetail": "La regla era «{rule}»."
+  },
+  "suits": {
+    "spades": "{rank} de picas",
+    "hearts": "{rank} de corazones",
+    "diamonds": "{rank} de diamantes",
+    "clubs": "{rank} de tréboles"
+  },
+  "rules": {
+    "redSuits": "Palos rojos",
+    "blackSuits": "Palos negros",
+    "evenRanks": "Valores pares",
+    "oddRanks": "Valores impares",
+    "rank6Up": "Valor 6 o más",
+    "rank5Down": "Valor 5 o menos",
+    "heartsSpades": "Corazones o picas",
+    "diamondsClubs": "Diamantes o tréboles",
+    "primeRanks": "Primos (2 3 5 7)",
+    "redEven": "Rojas y pares",
+    "black8Up": "Negras o valor 8+",
+    "rank3To8": "Valor de 3 a 8"
+  }
+}

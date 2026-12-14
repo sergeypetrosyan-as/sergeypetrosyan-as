@@ -1,5 +1,8 @@
 import type { Palette } from '../state/types';
+import { canvasFont, getLang, raw, scoped } from '../../../../i18n/src';
 import { FONT_SLAB, FONT_TITLE, PALETTE, mesa, observatory, stampBorder } from '../theme';
+
+const tr = scoped('mystical-western-overdrive');
 
 function mk(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
@@ -21,7 +24,8 @@ function rng(seed: number): () => number {
   };
 }
 
-const WORDS = ['MOTEL', 'DINER', 'DEPOT', 'OASIS', 'ASSAY', 'SALOON', 'STAR', 'COMET', 'ORBIT', 'MESA', 'FUEL', 'INN'];
+// ids of the signboard words; the lettering comes from world.signWords.<id> in the active language
+const WORDS = ['motel', 'diner', 'depot', 'oasis', 'assay', 'saloon', 'star', 'comet', 'orbit', 'mesa', 'fuel', 'inn'];
 
 export interface Art {
   towers: HTMLCanvasElement[];
@@ -85,13 +89,13 @@ function sign(pal: Palette, seed: number, hc: boolean): HTMLCanvasElement {
     g.strokeRect(10, 10, 200, 110);
   }
   g.fillStyle = col;
-  g.font = `38px ${FONT_TITLE}`;
+  g.font = `38px ${canvasFont(FONT_TITLE)}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(WORDS[Math.floor(r() * WORDS.length)], 110, 60);
+  g.fillText(tr(`world.signWords.${WORDS[Math.floor(r() * WORDS.length)]}`), 110, 60, 184);
   g.fillStyle = PALETTE.tan;
-  g.font = `600 15px ${FONT_SLAB}`;
-  g.fillText('OPEN ALL NIGHT', 110, 96);
+  g.font = `600 15px ${canvasFont(FONT_SLAB)}`;
+  g.fillText((raw<string[]>('mystical-western-overdrive:world.signLines')?.[0] ?? '').toLocaleUpperCase(getLang()), 110, 96, 184);
   return c;
 }
 

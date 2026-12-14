@@ -1,0 +1,50 @@
+{
+  "how": "Her seferinde kapalı iki arkana kartı çevir. Eşleşirlerse açık kalırlar; eşleşmezlerse yerlerini aklında tut. Onuncu ıskadan önce sekiz çiftin hepsini bul.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Kart çevir"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Klavyeyle çevir"
+    }
+  ],
+  "hud": {
+    "pairs": "Çiftler",
+    "misses": "Iskalar"
+  },
+  "arcana": {
+    "star": "Yıldız",
+    "moon": "Ay",
+    "sun": "Güneş",
+    "tower": "Kule",
+    "cup": "Kupa",
+    "sword": "Kılıç",
+    "wheel": "Çark",
+    "eye": "Göz"
+  },
+  "rank": {
+    "magician": "Unvan: Büyücü",
+    "hermit": "Unvan: Münzevi",
+    "fool": "Unvan: Deli"
+  },
+  "game": {
+    "cardDown": "Kapalı kart {n}",
+    "cardMatched": "{name}, eşleşti",
+    "pair": "{name}: bir çift!",
+    "noMatch": "Eşleşmedi. Yerlerini aklında tut.",
+    "intro": "İki kart çevir. Eşleşen arkanalar açık kalır.",
+    "winDetail": {
+      "one": "Sekiz çiftin hepsi {turns} turda, {count} ıskayla bulundu.",
+      "other": "Sekiz çiftin hepsi {turns} turda, {count} ıskayla bulundu."
+    },
+    "loseTitle": "Açılım bozuldu",
+    "loseDetail": "On ıska. 8 çiftten {pairs} tanesini eşleştirdin."
+  }
+}

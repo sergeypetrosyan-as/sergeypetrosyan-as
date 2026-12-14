@@ -1,0 +1,30 @@
+{
+  "how": "Dreh einen Ring nach links oder rechts, bis seine Lücke unter der rosa Marke oben steht. Jeder Ring nimmt einen Nachbarn mit, also plane deine Züge.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Ring um eine Raste drehen"
+    }
+  ],
+  "hud": {
+    "orrery": "Planetarium",
+    "turnsLeft": "Züge übrig"
+  },
+  "game": {
+    "ringsAria": "Verschachtelte Ringe mit Lücken",
+    "ring": "Ring {n}",
+    "aligned": "ausgerichtet",
+    "turnLeftAria": "Ring {n} nach links drehen",
+    "turnRightAria": "Ring {n} nach rechts drehen",
+    "dragsSame": "Dreht Ring {n} in dieselbe Richtung mit.",
+    "dragsOther": "Dreht Ring {n} in die Gegenrichtung mit.",
+    "intro": "Bring alle Lücken unter die rosa Marke oben. Jede Drehung kostet einen Zug.",
+    "alignedNote": "Ausgerichtet! Der Stern scheint hindurch.",
+    "winTitle": "Das Planetarium läuft genau",
+    "winDetail": "Alle drei Planetarien ausgerichtet.",
+    "loseTitle": "Keine Züge mehr",
+    "loseDetail": "Die Lücken blieben schief bei Planetarium {n}. Prüf, welchen Ring jeder mitnimmt."
+  }
+}

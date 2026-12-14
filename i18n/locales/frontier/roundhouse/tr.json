@@ -1,0 +1,50 @@
+{
+  "how": "Her lokomotif kendi bölmesini söyler. Süre bitmeden köprüyü en kısa yoldan çevir ki oku o bölmeyi göstersin.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Bölmeye nişan al"
+    },
+    {
+      "keys": [
+        "←",
+        "→"
+      ],
+      "action": "Bir bölme çevir"
+    }
+  ],
+  "hud": {
+    "shift": "Vardiya",
+    "enginesIn": "Hangarda",
+    "wrecks": "Kazalar"
+  },
+  "pad": {
+    "left": "↺ Sol",
+    "right": "Sağ ↻"
+  },
+  "game": {
+    "turntableAria": "On iki bölmeli döner köprü",
+    "queueAria": "Sıradaki lokomotifler",
+    "then": "Sonra:",
+    "engineFor": "Lokomotif: {stall} numaralı bölme",
+    "engineReady": "Lokomotif: {stall} numaralı bölme – hazır",
+    "swingHint": "Süre bitmeden köprüyü çevir, oku bölmeyi göstersin.",
+    "startHint": "Bir bölmeye dokun ya da köprüyü Sol / Sağ ile çevir.",
+    "stabled": "{n}. lokomotif yerinde.",
+    "wreck": "Kaza! {stall} numaralı bölme gerekiyordu.",
+    "shiftFirst": "Vardiya {shift}: ilk lokomotifler.",
+    "shiftNext": "Vardiya {shift}: daha hızlı lokomotifler.",
+    "winTitle": "Bütün lokomotifler yerinde",
+    "winDetail": {
+      "one": "{count} lokomotif hangarda, kaza: {wrecks}.",
+      "other": "{count} lokomotif hangarda, kaza: {wrecks}."
+    },
+    "loseTitle": "Hangar enkaza döndü",
+    "loseDetail": {
+      "one": "Üçüncü kazadan önce {count} lokomotif yerine girdi.",
+      "other": "Üçüncü kazadan önce {count} lokomotif yerine girdi."
+    }
+  }
+}

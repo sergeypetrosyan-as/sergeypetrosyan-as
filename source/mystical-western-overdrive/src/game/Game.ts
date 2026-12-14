@@ -1,3 +1,4 @@
+import { formatPercent } from '../../../../i18n/src';
 import { AudioEngine } from '../audio/audio';
 import type { Frame, RenderBackend } from '../render/backend';
 import { Renderer } from '../render/renderer';
@@ -7,10 +8,11 @@ import type { InputState, Quality, RaceEvent, Track } from '../state/types';
 import { Store } from '../storage/storage';
 import { buildTrack, nextGateDistance } from '../track/build';
 import { TRACKS } from '../track/tracks';
-import { Ui, type TowerRow } from '../ui/ui';
+import { fmtFixed, fmtInt, fmtRaceTime, t as tt } from '../ui/format';
+import { Ui, type SplitInfo, type TowerRow } from '../ui/ui';
 import { autopilot } from './autopilot';
 import { Input, type Action } from './input';
-import { fmtTime, NO_INPUT, Race } from './race';
+import { NO_INPUT, Race } from './race';
 
 type State = 'menu' | 'countdown' | 'racing' | 'paused' | 'finishing' | 'results';
 
@@ -55,7 +57,7 @@ export class Game {
   private scaleIdx = 0;
   private musicStarted = false;
   private reduced = false;
-  private lastSplit = '';
+  private lastSplit: SplitInfo | null = null;
   private lastSplitClass: '' | 'up' | 'down' = '';
   private disposed = false;
   private pausedFrom: State = 'racing';
@@ -74,20 +76,20 @@ export class Game {
       this.reduced = false;
     }
     const s = this.store.settings;
-    let fallbackReason = '';
+    let fallbackReason = ''; // a translation key
     if (opts.want3d) {
       try {
         this.r3d = new Renderer3D(canvas, opts.quality ?? s.quality);
       } catch (err) {
         console.warn('3D renderer failed, using the 2D view', err);
-        fallbackReason = 'The 3D view could not start on this device.';
+        fallbackReason = 'notice.no3d';
         this.r3d = null;
         // a canvas that tried WebGL cannot give a 2D context; swap in a fresh one
         const fresh = canvas.cloneNode(false) as HTMLCanvasElement;
         canvas.replaceWith(fresh);
         this.canvas = fresh;
       }
-    } else fallbackReason = 'WebGL is not available in this browser.';
+    } else fallbackReason = 'notice.noWebgl';
     this.renderer = this.r3d ?? new Renderer(this.canvas);
     this.trackIdx = s.lastTrack;
     this.diffIdx = s.lastDiff;
@@ -116,12 +118,12 @@ export class Game {
         this.glLost = lost;
         if (lost) {
           this.pause();
-          this.ui.notice('The browser interrupted the graphics. Waiting for it to restore them. If nothing happens, reload the page.', false);
-        } else this.ui.notice('Graphics restored.', true);
+          this.ui.notice(() => tt('notice.glLost'), false);
+        } else this.ui.notice(() => tt('notice.glRestored'), true);
       };
     } else {
       this.ui.setGraphics('2d', null);
-      this.ui.notice(`${fallbackReason} You are seeing the simplified 2D view. For full 3D graphics, turn on hardware acceleration in your browser settings, update the browser, then reload.`, false);
+      this.ui.notice(() => tt('notice.fallback2d', { reason: tt(fallbackReason) }), false);
     }
     this.input.bindTouch(document.getElementById('touch') as HTMLElement);
     this.input.onAction = (a) => this.action(a);
@@ -234,7 +236,7 @@ export class Game {
     this.flash = 0;
     this.shake = 0;
     this.finishT = 0;
-    this.lastSplit = '';
+    this.lastSplit = null;
     this.lastSplitClass = '';
     this.renderer.clearFx();
     this.ui.buildProgress(tr);
@@ -248,7 +250,7 @@ export class Game {
     this.audio.duck(false);
     this.audio.stopMusic();
     this.audio.startMusic(TRACKS[t].hz);
-    this.ui.announce(`${TRACKS[t].name}. Three laps. Get ready.`);
+    this.ui.announce(tt('announce.start', { track: TRACKS[t].name, count: T.LAPS }));
   }
 
   private restart(): void {
@@ -300,7 +302,7 @@ export class Game {
       s.muted = !s.muted;
       this.applySettings();
       this.ui.syncSettings();
-      if (this.state !== 'menu') this.ui.message(s.muted ? 'Sound off' : 'Sound on', false, 900);
+      if (this.state !== 'menu') this.ui.message(tt(s.muted ? 'common:sound.off' : 'common:sound.on'), false, 900);
       return;
     }
     if (a === 'restart') {
@@ -408,7 +410,7 @@ export class Game {
     const thr = DIFFICULTIES[this.diffIdx].threshold;
     return {
       track, trackIdx: idx, boostAmt: this.boostAmt, time: this.clock, dt,
-      gateText: `SEALED  NEED ${thr}%`, threshold: thr,
+      gateText: tt('world.gateSealed', { pct: formatPercent(thr / 100) }), threshold: thr,
       flash: this.flash, shakeX: sx, shakeY: sy,
       highContrast: s.highContrast, reducedFlash: s.reducedFlash, speedLines: s.speedLines, reducedMotion: this.reduced,
     };
@@ -456,18 +458,18 @@ export class Game {
     });
     const lead = cars[0];
     const tower: TowerRow[] = cars.map((c, i) => {
-      let gap = 'Leader';
-      if (i > 0 && c.fin !== null && lead.fin !== null) gap = `+${(c.fin - lead.fin).toFixed(2)}`;
+      let gap: number | null = null; // null: the leader
+      if (i > 0 && c.fin !== null && lead.fin !== null) gap = c.fin - lead.fin;
       else if (i > 0) {
         const v = Math.max(5000, (c.speed + lead.speed) / 2);
-        gap = `+${((lead.s - c.s) / v).toFixed(2)}`;
+        gap = (lead.s - c.s) / v;
       }
       return { code: c.code, gap, me: c.me };
     });
     this.ui.hud({
       pos: race.rank,
       lap: race.lap,
-      time: fmtTime(race.time),
+      time: race.time,
       split: this.lastSplit,
       splitClass: this.lastSplitClass,
       speed: Math.round(Math.abs(p.speed) * (p.spineMode ? T.SPINE_ADVANCE : 1) * T.KMH),
@@ -475,7 +477,7 @@ export class Game {
       threshold: diff.threshold,
       boosting: p.boosting,
       spine,
-      spineDist: p.spineMode ? '' : dist < 700 ? `${Math.round(dist / 10) * 10} m` : '',
+      spineDist: p.spineMode ? null : dist < 700 ? Math.round(dist / 10) * 10 : null,
       dots: [
         { p: (Math.min(p.s, cap) % L) / L, me: true },
         ...race.rivals.map((r) => ({ p: (Math.min(r.s, cap) % L) / L, me: false })),
@@ -492,42 +494,42 @@ export class Game {
     for (const e of events) {
       switch (e.type) {
         case 'countdown':
-          this.ui.countdown(String(e.value));
+          this.ui.countdown(fmtInt(e.value));
           this.audio.countdown(e.value);
           break;
         case 'go':
-          this.ui.countdown('Go');
+          this.ui.countdown(tt('hud.go'));
           this.audio.countdown(0);
           window.setTimeout(() => this.state !== 'menu' && this.ui.countdown(''), 800);
-          this.ui.message(`The lit centre channel is the Spine. Its gates open at ${DIFFICULTIES[race.diffIdx].threshold} % reserve.`, false, 4200, true);
+          this.ui.message(tt('messages.spineHint', { pct: formatPercent(DIFFICULTIES[race.diffIdx].threshold / 100) }), false, 4200, true);
           break;
         case 'checkpoint': {
           const k = Number(e.text);
           const best = this.store.record(this.trackIdx, this.diffIdx).bestSplits[k - 1];
-          let delta = '';
+          let delta: number | null = null;
           this.lastSplitClass = '';
           if (best !== undefined) {
             const d = e.value - best;
-            delta = `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(2)}`;
+            delta = d;
             this.lastSplitClass = d > 0 ? 'up' : 'down';
           }
-          this.lastSplit = `Split ${k}  ${fmtTime(e.value)}${delta ? '  ' + delta : ''}`;
-          this.ui.message(`Checkpoint ${k}`, false, 1400);
-          this.ui.announce(`Checkpoint ${k}, ${e.value.toFixed(1)} seconds`);
+          this.lastSplit = { kind: 'split', n: k, time: e.value, delta };
+          this.ui.message(tt('messages.checkpoint', { n: k }), false, 1400);
+          this.ui.announce(tt('announce.checkpoint', { n: k, count: Math.round(e.value * 10) / 10, seconds: fmtFixed(e.value, 1) }));
           this.audio.chime();
           break;
         }
         case 'lap':
-          this.lastSplit = `Lap ${Number(e.text) - 1}  ${fmtTime(e.value)}`;
+          this.lastSplit = { kind: 'lap', n: Number(e.text) - 1, time: e.value, delta: null };
           this.lastSplitClass = '';
-          this.ui.message(Number(e.text) === T.LAPS ? 'Final lap' : `Lap ${e.text}`, false, 1600);
-          this.ui.announce(`Lap ${Number(e.text) - 1} complete, ${e.value.toFixed(1)} seconds. Lap ${e.text}.`);
+          this.ui.message(Number(e.text) === T.LAPS ? tt('messages.finalLap') : tt('messages.lap', { n: Number(e.text) }), false, 1600);
+          this.ui.announce(tt('announce.lap', { done: Number(e.text) - 1, next: Number(e.text), count: Math.round(e.value * 10) / 10, seconds: fmtFixed(e.value, 1) }));
           this.audio.lap();
           break;
         case 'finish':
-          this.ui.message('Finish', false, 2400);
+          this.ui.message(tt('messages.finish'), false, 2400);
           this.audio.finish(race.computeRank() <= 2);
-          this.ui.announce(`Finished in position ${race.computeRank()}.`);
+          this.ui.announce(tt('announce.finish', { pos: race.computeRank() }));
           break;
         case 'wall':
           this.audio.thud(e.value);
@@ -555,8 +557,8 @@ export class Game {
           break;
         case 'gateOpen':
           this.audio.gateOpen();
-          this.ui.message('Spine open', false, 1200);
-          this.ui.announce('Spine gate open.');
+          this.ui.message(tt('hud.spineOpen'), false, 1200);
+          this.ui.announce(tt('announce.gateOpen'));
           break;
         case 'gateSealed':
           this.audio.gateSealed();
@@ -564,14 +566,14 @@ export class Game {
           this.shake = 16;
           this.flash = 1;
           this.renderer.sparks(dir, 30);
-          this.ui.message('Spine sealed. Charge your reserve first.', true, 1800);
-          this.ui.announce('Spine gate sealed. Reserve too low.');
+          this.ui.message(tt('messages.spineSealed'), true, 1800);
+          this.ui.announce(tt('announce.gateSealed'));
           break;
         case 'boostStart':
           this.audio.boost();
           break;
         case 'position':
-          this.ui.announce(`Position ${e.value} of 4`);
+          this.ui.announce(tt('announce.position', { pos: e.value, total: 4 }));
           break;
         default:
           break;
@@ -595,6 +597,6 @@ export class Game {
       trackIdx: this.trackIdx, rows: race.results, place, laps: race.lapTimes, total, newBest,
       hasNext: this.trackIdx < TRACKS.length - 1,
     });
-    this.ui.announce(`Results. Position ${place}. Total time ${fmtTime(total)}.`);
+    this.ui.announce(tt('announce.results', { pos: place, time: fmtRaceTime(total) }));
   }
 }

@@ -1,0 +1,46 @@
+{
+  "how": "Toque num canal de pedra para girá-lo um quarto de volta. A água da nascente só corre por canais ligados: ligue a nascente a cada bebedouro antes de ficar sem giros.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Girar um canal"
+    },
+    {
+      "keys": [
+        "Setas",
+        "Enter"
+      ],
+      "action": "Mover cursor, girar"
+    }
+  ],
+  "hud": {
+    "level": "Nível",
+    "turnsLeft": "Giros",
+    "troughs": "Bebedouros"
+  },
+  "tile": {
+    "spring": "Nascente, linha {row}, coluna {col}",
+    "fullTrough": "Bebedouro cheio, linha {row}, coluna {col}",
+    "emptyTrough": "Bebedouro vazio, linha {row}, coluna {col}",
+    "channel": "Canal, linha {row}, coluna {col}"
+  },
+  "game": {
+    "hint": "Toque num canal para girá-lo. O fio brilhante mostra por onde a água já corre.",
+    "nextTown": "Bebedouros cheios. Agora, uma cidade maior.",
+    "winTitle": "Água por toda parte",
+    "winDetail": {
+      "one": "Todos os bebedouros cheios, com {count} giro de sobra.",
+      "many": "Todos os bebedouros cheios, com {count} giros de sobra.",
+      "other": "Todos os bebedouros cheios, com {count} giros de sobra."
+    },
+    "loseTitle": "A nascente secou",
+    "loseDetail": {
+      "one": "Sem giros no nível {level}. Bebedouros cheios: {full} de {count}.",
+      "many": "Sem giros no nível {level}. Bebedouros cheios: {full} de {count}.",
+      "other": "Sem giros no nível {level}. Bebedouros cheios: {full} de {count}."
+    }
+  }
+}

@@ -5,16 +5,20 @@ import type { Vec2 } from '../game/Types';
 import { castDef, withinHours } from '../npc/Cast';
 import { ANCHORS, zoneAt } from '../world/WorldMap';
 import type { HudObjective, JournalEntry } from '../ui/UiApi';
+import { getLang } from '../../../../i18n/src';
+import { money, t, upper, type Params } from '../i18n';
+import { availabilityText, bannerTitle, missionGiver, missionKind, missionReward, missionSummary, missionTitle } from './text';
 
 /** One objective of a mission. Steps run in order; `update` returns true when the step is done. */
 export interface Step {
+  /** Objective line: a translation key, or a function returning already translated text. */
   text?: string | ((c: Ctx, r: MissionRun) => string);
   /** Points the HUD should guide the player to (markers, radar, distance). */
   targets?(c: Ctx, r: MissionRun): readonly Vec2[];
   progress?(c: Ctx, r: MissionRun): string | undefined;
   /** Seconds left; the mission fails when a timed step runs out. */
   timer?(c: Ctx, r: MissionRun): number | undefined;
-  /** Shown when the timer runs out (defaults to "Out of time."). */
+  /** Translation key shown when the timer runs out (defaults to "Out of time."). */
   failText?: string;
   enter?(c: Ctx, r: MissionRun): void;
   update(c: Ctx, r: MissionRun, dt: number): boolean;
@@ -37,6 +41,8 @@ export interface MissionDef {
   cash: number;
   honor?: number;
   rewardText: string;
+  /** Values for the placeholders in this job's translated summary / reward lines. */
+  params?: Params;
   requires?: readonly string[];
   repeatable?: boolean;
   /** Only offered between these hours. */
@@ -88,7 +94,8 @@ export class MissionRun {
   }
 }
 
-export type Availability = { ok: true } | { ok: false; reason: string };
+/** Reason codes are internal; `availabilityText()` turns them into words. */
+export type Availability = { ok: true } | { ok: false; reason: 'Done' | 'Locked' | 'Hours'; hours?: readonly [number, number] };
 
 /**
  * Runs missions as ordered steps with checkpoints, rewards and world flags.
@@ -110,10 +117,7 @@ export class MissionSystem {
     const p = this.c.progress;
     if (!def.repeatable && p.missionsDone.has(def.id)) return { ok: false, reason: 'Done' };
     for (const r of def.requires ?? []) if (!p.missionsDone.has(r)) return { ok: false, reason: 'Locked' };
-    if (!withinHours(this.c.env.hour, def.hours)) {
-      const [a, b] = def.hours!;
-      return { ok: false, reason: `Only between ${a}:00 and ${b}:00` };
-    }
+    if (!withinHours(this.c.env.hour, def.hours)) return { ok: false, reason: 'Hours', hours: def.hours };
     return { ok: true };
   }
 
@@ -132,7 +136,7 @@ export class MissionSystem {
     for (const def of this.defs) {
       if (def.giver !== castId) continue;
       const a = this.availability(def);
-      if (!a.ok && a.reason !== 'Done' && a.reason !== 'Locked') return { def, reason: a.reason };
+      if (!a.ok && a.reason !== 'Done' && a.reason !== 'Locked') return { def, reason: availabilityText(a) };
     }
     return null;
   }
@@ -150,7 +154,7 @@ export class MissionSystem {
     this.active = run;
     this.retryTimer = 0;
     this.objectiveKey = '';
-    c.hud.banner({ kicker: def.kind === 'story' ? 'STORY MISSION' : def.kind === 'side' ? 'SIDE JOB' : 'ACTIVITY', title: def.title.toUpperCase(), sub: def.place.toUpperCase(), tone: 'mission' });
+    c.hud.banner({ kicker: missionKind(def), title: bannerTitle(def), sub: def.place.toUpperCase(), tone: 'mission' });
     c.audio.missionStart();
     run.step.enter?.(c, run);
   }
@@ -177,7 +181,7 @@ export class MissionSystem {
     const step = run.step;
     const left = step.timer?.(c, run);
     if (left !== undefined && left <= 0) {
-      this.fail(step.failText ?? 'Out of time.');
+      this.fail(step.failText ?? 'missions.fail.outOfTime');
       return;
     }
     if (!step.update(c, run, dt)) return;
@@ -196,13 +200,14 @@ export class MissionSystem {
     c.audio.objective();
   }
 
+  /** `reason` is a translation key. */
   fail(reason: string): void {
     const c = this.c;
     const run = this.active;
     if (!run || this.retryTimer > 0) return;
     this.failReason = reason;
     this.cleanup(run);
-    c.hud.banner({ kicker: 'MISSION FAILED', title: run.def.title.toUpperCase(), sub: reason.toUpperCase(), tone: 'failed' });
+    c.hud.banner({ kicker: t('banners.failed'), title: bannerTitle(run.def), sub: upper(t(reason)), tone: 'failed' });
     c.audio.missionFailed();
     this.retryTimer = 4;
   }
@@ -216,7 +221,7 @@ export class MissionSystem {
       this.active = null;
       this.c.hud.setObjective(null);
       run.def.onDeath(this.c, run);
-    } else this.fail('You went down.');
+    } else this.fail('missions.fail.down');
   }
 
   get retrying(): boolean {
@@ -244,7 +249,7 @@ export class MissionSystem {
     c.wanted.clear(true);
     for (let i = 0; i < run.checkpoint; i++) if (run.steps[i].replay) run.steps[i].enter?.(c, run);
     run.step.enter?.(c, run);
-    c.hud.toast(`Back to the last checkpoint. ${this.failReason}`, 'info');
+    c.hud.toast(t('toasts.checkpoint', { reason: t(this.failReason) }), 'info');
   }
 
   /** Drops the active mission without reward. */
@@ -255,7 +260,7 @@ export class MissionSystem {
     this.active = null;
     this.retryTimer = 0;
     this.c.hud.setObjective(null);
-    this.c.hud.toast(`${run.def.title} abandoned.`, 'warn');
+    this.c.hud.toast(t('toasts.abandoned', { title: missionTitle(run.def) }), 'warn');
   }
 
   private complete(): void {
@@ -272,10 +277,10 @@ export class MissionSystem {
     if (def.cash > 0) c.addCash(def.cash);
     c.hud.setObjective(null);
     if (def.kind !== 'activity') {
-      c.hud.banner({ kicker: 'MISSION PASSED', title: def.title.toUpperCase(), sub: def.cash > 0 ? `+$${def.cash}` : def.rewardText.toUpperCase(), tone: 'passed' });
+      c.hud.banner({ kicker: t('banners.passed'), title: bannerTitle(def), sub: def.cash > 0 ? `+${money(def.cash)}` : upper(missionReward(def)), tone: 'passed' });
       c.audio.missionPassed();
     }
-    if (first || def.kind !== 'activity') c.save('Autosaved');
+    if (first || def.kind !== 'activity') c.save(t('toasts.autosaved'));
   }
 
   private cleanup(run: MissionRun): void {
@@ -310,7 +315,7 @@ export class MissionSystem {
     if (!run) {
       // Free roam: point at whoever has the next chapter of the story.
       const next = this.defs.find((d) => d.kind === 'story' && this.availability(d).ok);
-      const key = next ? `next:${next.id}` : 'none';
+      const key = next ? `next:${next.id}:${getLang()}` : 'none';
       if (key === this.objectiveKey) return;
       this.objectiveKey = key;
       if (!next) {
@@ -318,20 +323,20 @@ export class MissionSystem {
         return;
       }
       const at = ANCHORS[castDef(next.giver).anchor(c.progress.flags)];
-      c.hud.setObjective({ mission: 'Story', text: `Find ${next.giverName} — ${zoneAt(at.x, at.z)}` });
+      c.hud.setObjective({ mission: t('hud.story'), text: t('objectives.findGiver', { name: next.giverName, zone: zoneAt(at.x, at.z) }) });
       return;
     }
     if (this.retryTimer > 0) return;
     const step = run.step;
-    const text = typeof step.text === 'function' ? step.text(c, run) : step.text ?? '';
+    const text = typeof step.text === 'function' ? step.text(c, run) : step.text ? t(step.text) : '';
     const progress = step.progress?.(c, run);
     const timer = step.timer?.(c, run);
-    const t = this.targets()[0];
-    const distance = t ? Math.round(Math.hypot(t.x - c.player.position.x, t.z - c.player.position.z)) : undefined;
-    const key = `${run.index}|${text}|${progress}|${timer === undefined ? '' : Math.ceil(timer)}|${distance === undefined ? '' : Math.round(distance / 5)}`;
+    const tgt = this.targets()[0];
+    const distance = tgt ? Math.round(Math.hypot(tgt.x - c.player.position.x, tgt.z - c.player.position.z)) : undefined;
+    const key = `${getLang()}|${run.index}|${text}|${progress}|${timer === undefined ? '' : Math.ceil(timer)}|${distance === undefined ? '' : Math.round(distance / 5)}`;
     if (key === this.objectiveKey) return;
     this.objectiveKey = key;
-    const o: HudObjective = { mission: run.def.title, text, progress, timer, distance };
+    const o: HudObjective = { mission: missionTitle(run.def), text, progress, timer, distance };
     c.hud.setObjective(o);
   }
 
@@ -342,13 +347,13 @@ export class MissionSystem {
       const status = this.active?.def === def ? 'active' : done.has(def.id) && !def.repeatable ? 'done' : a.ok ? 'available' : a.reason === 'Locked' ? 'locked' : 'available';
       return {
         id: def.id,
-        title: status === 'locked' ? '???' : def.title,
+        title: status === 'locked' ? '???' : missionTitle(def),
         kind: def.kind,
-        giver: status === 'locked' ? 'Unknown' : def.giverName,
+        giver: status === 'locked' ? t('journal.unknown') : missionGiver(def),
         place: status === 'locked' ? '—' : def.place,
         status,
-        summary: status === 'locked' ? 'Finish earlier work first.' : def.summary + (!a.ok && a.reason !== 'Done' && a.reason !== 'Locked' ? ` (${a.reason})` : ''),
-        reward: def.rewardText,
+        summary: status === 'locked' ? t('journal.lockedSummary') : missionSummary(def) + (!a.ok && a.reason !== 'Done' && a.reason !== 'Locked' ? ` (${availabilityText(a)})` : ''),
+        reward: missionReward(def),
       };
     });
   }

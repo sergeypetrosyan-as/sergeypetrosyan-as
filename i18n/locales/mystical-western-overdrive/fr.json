@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive : course arcade nocturne en 3D. Dérape pour charger ta réserve, lance le turbo pour doubler trois rivaux et coupe par l’Échine, un tracé intérieur plus rapide dont les portes ne s’ouvrent que pour une voiture chargée."
+  },
+  "a11y": {
+    "view": "Vue de course de Mystical Western Overdrive",
+    "mainMenu": "Menu principal",
+    "pauseMenu": "Menu pause",
+    "trackList": "Circuit",
+    "profile": "Profil d’altitude d’un tour"
+  },
+  "title": {
+    "tagline": "Brûle la réserve. Coupe par l’Échine.",
+    "hint": "Conduis avec W A S D ou les flèches. Maintiens Shift pour déraper, B pour le turbo."
+  },
+  "menu": {
+    "start": "Lancer une course",
+    "guide": "Comment conduire",
+    "records": "Records personnels"
+  },
+  "nav": {
+    "backToMenu": "Retour au menu"
+  },
+  "hud": {
+    "lapOf": "Tour {lap} sur {total}",
+    "unitKmh": "km/h",
+    "reserve": "Réserve",
+    "boost": "Turbo",
+    "spineIn": "Dans l’Échine",
+    "spineOpen": "Échine ouverte",
+    "spineSealedBelow": "Échine fermée sous {pct}",
+    "nextGate": "porte dans {dist} m",
+    "leader": "En tête",
+    "split": "Inter {n}",
+    "lapTime": "Tour {n}",
+    "go": "Partez !"
+  },
+  "messages": {
+    "spineHint": "Le canal lumineux au centre, c’est l’Échine. Ses portes s’ouvrent à {pct} de réserve.",
+    "checkpoint": "Point de contrôle {n}",
+    "lap": "Tour {n}",
+    "finalLap": "Dernier tour",
+    "finish": "Arrivée",
+    "spineSealed": "Échine fermée. Charge d’abord ta réserve."
+  },
+  "announce": {
+    "start": {
+      "one": "{track}. {count} tour. Prépare-toi.",
+      "many": "{track}. {count} de tours. Prépare-toi.",
+      "other": "{track}. {count} tours. Prépare-toi."
+    },
+    "checkpoint": {
+      "one": "Point de contrôle {n}, {seconds} seconde",
+      "many": "Point de contrôle {n}, {seconds} de secondes",
+      "other": "Point de contrôle {n}, {seconds} secondes"
+    },
+    "lap": {
+      "one": "Tour {done} bouclé, {seconds} seconde. Tour {next}.",
+      "many": "Tour {done} bouclé, {seconds} de secondes. Tour {next}.",
+      "other": "Tour {done} bouclé, {seconds} secondes. Tour {next}."
+    },
+    "finish": "Arrivée en position {pos}.",
+    "position": "Position {pos} sur {total}",
+    "gateOpen": "Porte de l’Échine ouverte.",
+    "gateSealed": "Porte de l’Échine fermée. Réserve trop basse.",
+    "results": "Résultats. Position {pos}. Temps total {time}."
+  },
+  "notice": {
+    "dismiss": "Fermer",
+    "glLost": "Le navigateur a interrompu les graphismes. En attente de leur rétablissement. Si rien ne se passe, recharge la page.",
+    "glRestored": "Graphismes rétablis.",
+    "no3d": "La vue 3D n’a pas pu démarrer sur cet appareil.",
+    "noWebgl": "WebGL n’est pas disponible dans ce navigateur.",
+    "fallback2d": "{reason} Tu vois la vue 2D simplifiée. Pour la 3D complète, active l’accélération matérielle dans les paramètres du navigateur, mets-le à jour, puis recharge la page."
+  },
+  "touch": {
+    "steerLeft": "Tourner à gauche",
+    "steerRight": "Tourner à droite",
+    "drift": "Dérapage",
+    "boost": "Turbo",
+    "brake": "Frein",
+    "gas": "Gaz"
+  },
+  "setup": {
+    "heading": "Choisis un circuit",
+    "trackMeta": "{km} km, {tagline}",
+    "profileCaption": "Altitude sur un tour. Les bandes ombrées sont les zones de l’Échine.",
+    "facts": {
+      "lapLength": "Longueur du tour",
+      "climb": "Dénivelé par tour",
+      "gates": "Portes de l’Échine",
+      "sharpest": "Virage le plus serré"
+    },
+    "bend": {
+      "hairpin": "Épingle",
+      "tight": "Serré",
+      "medium": "Moyen",
+      "open": "Large"
+    },
+    "difficulty": "Difficulté",
+    "gateThreshold": "Les portes de l’Échine s’ouvrent à {pct} de réserve.",
+    "noBest": "Pas encore de record personnel sur ce circuit dans cette difficulté.",
+    "best": "Ton record : course {race}, tour {lap}, meilleur résultat : {place}.",
+    "startOn": "Courir sur {track}"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["première place", "deuxième place", "troisième place", "quatrième place"],
+  "tracks": {
+    "tagline": {
+      "halogen": "échauffement sur le front de mer",
+      "violet": "descente des collines",
+      "meridian": "sprint dans le canyon financier"
+    },
+    "blurb": {
+      "halogen": "De larges avenues, de longues courbes douces et un grand quai lumineux. L’Échine passe sous les lumières du port.",
+      "violet": "La route grimpe au-dessus des vieilles terrasses puis plonge. Les crêtes cachent la porte suivante : surveille ta réserve.",
+      "meridian": "De longues lignes droites à fond entre des falaises de verre, puis des chicanes brutales. L’Échine est le seul raccourci honnête."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "Croisière",
+      "velocity": "Vitesse",
+      "redline": "Zone rouge"
+    },
+    "blurb": {
+      "cruise": "Adhérence clémente, réserve rapide, rivaux sages.",
+      "velocity": "La course telle qu’elle est pensée. Les rivaux attaquent.",
+      "redline": "Adhérence glissante, réserve lente, rivaux à fond."
+    }
+  },
+  "guide": {
+    "controls": "Commandes",
+    "keys": {
+      "accelerate": "Accélérer",
+      "brake": "Freiner et reculer",
+      "steer": "Tourner",
+      "drift": "Déraper",
+      "boost": "Turbo",
+      "sound": "Activer ou couper le son"
+    },
+    "tips": {
+      "charge": "<b>Dérape pour charger.</b> Maintiens Shift en tournant à vive allure. Les dérapages et une conduite propre remplissent la jauge de réserve sous le compteur.",
+      "boost": "<b>Le turbo la consomme.</b> Maintiens B dans les lignes droites et pour doubler. La jauge se vide vite.",
+      "spine": "<b>Coupe par l’Échine.</b> Le canal lumineux au milieu est plus court et plus rapide. Sa porte ne s’ouvre que si ta réserve dépasse le cran de la jauge quand tu l’atteins ; une porte fermée t’éjecte et te coûte presque toute ta vitesse.",
+      "barriers": "<b>Évite les barrières.</b> Le bas-côté te ralentit et les murs font mal. Trois tours, quatre points de contrôle par tour."
+    }
+  },
+  "settings": {
+    "volume": "Volume général",
+    "mute": "Couper tout le son (M)",
+    "music": "Musique",
+    "comfort": "Confort",
+    "shake": "Secousses de caméra aux impacts",
+    "streaks": "Traînées de vitesse",
+    "reduceFlash": "Réduire les flashs",
+    "highContrast": "Route et HUD à fort contraste",
+    "graphics": "Qualité graphique"
+  },
+  "quality": {
+    "name": {
+      "auto": "Auto",
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute"
+    },
+    "status": {
+      "low": "Basse : ni bloom ni ombres, et une ville plus clairsemée. Pour les portables anciens ou en économie de batterie.",
+      "medium": "Moyenne : bloom, ombres des voitures et presque toute la ville. La cible pour la plupart des portables.",
+      "high": "Haute : image plus nette, ombres douces, la ville entière et plus de lampadaires."
+    },
+    "autoChose": "Auto a choisi {level} pour cet appareil. Le niveau baisse si les images ralentissent.",
+    "fallback2d": "Vue 2D simplifiée, car WebGL n’est pas disponible. Les options de qualité nécessitent la vue 3D."
+  },
+  "records": {
+    "erase": "Effacer les records personnels",
+    "confirm": "Effacer tous les records personnels de cet appareil ? C’est irréversible.",
+    "confirmYes": "Effacer",
+    "confirmNo": "Les garder",
+    "table": {
+      "track": "Circuit",
+      "difficulty": "Difficulté",
+      "bestRace": "Meilleure course",
+      "bestLap": "Meilleur tour",
+      "bestPlace": "Meilleure place",
+      "races": "Courses"
+    }
+  },
+  "pause": {
+    "heading": "Pause",
+    "restart": "Recommencer la course",
+    "quit": "Quitter vers le menu"
+  },
+  "results": {
+    "placeBadge": "{place}e",
+    "finished": ["Tu finis à la première place", "Tu finis à la deuxième place", "Tu finis à la troisième place", "Tu finis à la quatrième place"],
+    "trackLine": "{track} en {difficulty}, total {total}",
+    "table": {
+      "pos": "Pos.",
+      "driver": "Pilote",
+      "time": "Temps",
+      "gap": "Écart"
+    },
+    "you": "{name} (toi)",
+    "winner": "Vainqueur",
+    "yourLaps": "Tes tours",
+    "lap": "Tour {n}",
+    "bestTags": {
+      "race": "temps de course",
+      "lap": "temps au tour",
+      "place": "place à l’arrivée"
+    },
+    "newBest": "Nouveau record personnel : {list}. Ton tour le plus rapide est surligné.",
+    "noNewBest": "Pas de nouveau record personnel cette fois. Ton tour le plus rapide est surligné.",
+    "raceAgain": "Recourir sur {track}",
+    "nextTrack": "Circuit suivant : {track}"
+  },
+  "tutorial": {
+    "heading": "Ta première nuit, Juno",
+    "steps": {
+      "drive": "<kbd>W</kbd> ou <kbd>↑</kbd> pour accélérer, <kbd>S</kbd> ou <kbd>↓</kbd> pour freiner, <kbd>A</kbd> <kbd>D</kbd> ou les flèches pour tourner.",
+      "drift": "Maintiens <kbd>Shift</kbd> en tournant pour déraper. Le dérapage remplit la jauge de réserve.",
+      "boost": "Maintiens <kbd>B</kbd> pour le turbo. Il consomme la réserve.",
+      "spine": "Le canal lumineux au centre, c’est l’<b>Échine</b>. Sa porte ne s’ouvre que si ta réserve dépasse le cran de la jauge."
+    },
+    "ok": "Aller au menu"
+  },
+  "fatal": {
+    "heading": "Le jeu ne peut pas démarrer",
+    "noView": "La vue du jeu est absente de la page. Recharge pour réessayer.",
+    "noCanvas": "Ce navigateur ne peut pas afficher le jeu : ni WebGL ni Canvas 2D ne sont disponibles. Essaie une version récente de Chrome, Edge, Firefox ou Safari.",
+    "failed": "Mystical Western Overdrive n’a pas pu démarrer. Recharge la page ; si cela se reproduit, les détails sont dans la console du navigateur."
+  },
+  "world": {
+    "spineOpen": "Échine ouverte",
+    "spineExit": "Sortie de l’Échine",
+    "sealedBelow": "Échine fermée sous {pct}",
+    "gateSealed": "Fermée, il faut {pct}",
+    "checkpoint": "Contrôle {n}",
+    "transitLine": "Ligne de transit {name}",
+    "signWords": {
+      "motel": "MOTEL",
+      "diner": "CANTINE",
+      "depot": "DÉPÔT",
+      "oasis": "OASIS",
+      "assay": "ESSAYEUR",
+      "livery": "ÉCURIE",
+      "saloon": "TAVERNE",
+      "star": "ÉTOILE",
+      "comet": "COMÈTE",
+      "orbit": "ORBITE",
+      "mesa": "PLATEAU",
+      "fuel": "ESSENCE",
+      "inn": "AUBERGE"
+    },
+    "signLines": ["Ouvert toute la nuit", "Chambres au clair de lune", "Eau et essence", "Dernier arrêt à l’ouest", "Ligne Mesa"]
+  }
+}

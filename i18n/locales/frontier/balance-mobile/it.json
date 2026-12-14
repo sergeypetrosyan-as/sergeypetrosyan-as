@@ -1,0 +1,46 @@
+{
+  "how": "Tocca un peso, poi un aggancio della barra per appenderlo. Ogni peso tira con il suo numero per la distanza dal centro, e i due lati devono tirare uguale. Appendi tutti i pesi prima che scada il tempo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca un peso"
+      ],
+      "action": "Prendilo"
+    },
+    {
+      "keys": [
+        "Tocca un aggancio"
+      ],
+      "action": "Appendilo lì"
+    },
+    {
+      "keys": [
+        "Tocca un peso appeso"
+      ],
+      "action": "Riprendilo"
+    }
+  ],
+  "hud": {
+    "mobile": "Mobile",
+    "time": "Tempo"
+  },
+  "game": {
+    "mobileAria": "Mobile sospeso",
+    "slotLeft": "Aggancio sinistro {d}",
+    "slotRight": "Aggancio destro {d}",
+    "slotLeftHung": "Aggancio sinistro {d}, peso {w}",
+    "slotRightHung": "Aggancio destro {d}, peso {w}",
+    "weightAria": "Peso {w}",
+    "intro": "Tocca un peso, poi un aggancio. Peso × distanza a sinistra deve eguagliare la destra.",
+    "pickFirst": "Prima prendi un peso dal vassoio.",
+    "level": "In bolla! Il mobile pende immobile.",
+    "winTitle": "Perfettamente in bolla",
+    "winDetail": {
+      "one": "{count} mobile in equilibrio.",
+      "many": "Tutti i {count} mobile in equilibrio.",
+      "other": "Tutti i {count} mobile in equilibrio."
+    },
+    "loseTitle": "Schiantato a terra",
+    "loseDetail": "Il mobile {n} non è stato bilanciato in tempo."
+  }
+}

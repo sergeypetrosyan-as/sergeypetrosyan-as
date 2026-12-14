@@ -12,5 +12,6 @@ export default defineConfig({
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 1200,
   },
-  server: { port: 5210, strictPort: true },
+  // The shared i18n runtime and locale files live outside this package.
+  server: { port: 5210, strictPort: true, fs: { allow: ['.', '../../i18n'] } },
 });

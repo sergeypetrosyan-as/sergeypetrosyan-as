@@ -1,0 +1,66 @@
+{
+  "how": "Toca una casilla junto a ti para excavarla y entrar. El mineral vale más cuanto más hondo está, pero cada golpe y cada paso de vuelta gasta aire, así que sal antes de quedarte sin él. Entrega la cuota en tres bajadas.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Excavar o pasar a una casilla vecina"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Excavar o moverse"
+    }
+  ],
+  "hud": {
+    "trip": "Bajada",
+    "banked": "Entregado",
+    "air": "Aire"
+  },
+  "game": {
+    "tile": {
+      "surface": "Superficie",
+      "dug": "Túnel excavado",
+      "unknown": "Terreno desconocido",
+      "rock": "Roca",
+      "hard": "Roca dura",
+      "ore": "Mineral de valor {v}",
+      "air": "Bolsa de aire"
+    },
+    "you": "Tú",
+    "carrying": "Llevas ◆{n}",
+    "bankedOf": "Entregado ◆{n}/{quota}",
+    "climbBack": "Vuelta: {n}",
+    "climbBackWarn": "Vuelta: {n} ▲ regresa ya",
+    "atSurface": "En la superficie",
+    "intro": "Toca una casilla junto a ti para excavar. El mineral más hondo vale más.",
+    "struck": "Mineral de valor {v}.",
+    "airPocket": "Bolsa de aire: +4 de aire.",
+    "bankedMsg": "Entregas {n} de mineral.",
+    "surfaced": "De vuelta en la superficie.",
+    "airTitle": "Sin aire",
+    "airDetail": {
+      "one": "Te quedaste sin aire a {count} nivel de profundidad con {ore} de mineral sin entregar.",
+      "many": "Te quedaste sin aire a {count} niveles de profundidad con {ore} de mineral sin entregar.",
+      "other": "Te quedaste sin aire a {count} niveles de profundidad con {ore} de mineral sin entregar."
+    },
+    "winTitle": "Cuota cumplida",
+    "winDetail": {
+      "one": "{ore} de mineral entregado en {count} bajada.",
+      "many": "{ore} de mineral entregado en {count} bajadas.",
+      "other": "{ore} de mineral entregado en {count} bajadas."
+    },
+    "quotaTitle": "Cuota fallida",
+    "quotaDetail": {
+      "one": "Solo {ore} de {quota} de mineral entregado en {count} bajada.",
+      "many": "Solo {ore} de {quota} de mineral entregado en {count} bajadas.",
+      "other": "Solo {ore} de {quota} de mineral entregado en {count} bajadas."
+    }
+  }
+}

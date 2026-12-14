@@ -1,0 +1,66 @@
+{
+  "how": "Toque numa casa para escolher o que cada lote cultiva em cada estação. Trigo e milho esgotam a terra, feijão e pousio a recuperam, e cada estação tem um pedido do mercado.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Trocar a cultura"
+    },
+    {
+      "keys": [
+        "Mercado"
+      ],
+      "action": "Enviar a colheita"
+    }
+  ],
+  "hud": {
+    "year": "Ano",
+    "markets": "Mercados"
+  },
+  "game": {
+    "market": "Levar a colheita ao mercado",
+    "soilAria": "Terra {n} de 3",
+    "plotSoil": "Lote",
+    "noOrder": "Sem pedido",
+    "sep": ", ",
+    "plot": "Lote {n}",
+    "cellAria": "Lote {plot}, {season}: {crop}. Toque para trocar a cultura.",
+    "cellAriaStarved": "Lote {plot}, {season}: {crop}, sem nutrientes. Toque para trocar a cultura.",
+    "delivered": "Entregue",
+    "crops": {
+      "rest": "Pousio",
+      "wheat": "Trigo",
+      "beans": "Feijão",
+      "corn": "Milho"
+    },
+    "cropShort": {
+      "wheat": "T",
+      "beans": "F",
+      "corn": "M"
+    },
+    "seasons": {
+      "spring": "Primavera",
+      "summer": "Verão",
+      "autumn": "Outono",
+      "winter": "Inverno"
+    },
+    "rules": "Toque numa casa para alternar pousio, trigo, feijão e milho. O trigo precisa de 1 de terra, o milho de 2; o feijão soma 1 e o pousio 2. Culturas sem nutrientes ficam riscadas.",
+    "allFilled": "Todos os pedidos atendidos!",
+    "unfilled": {
+      "spring": "O pedido da primavera não foi atendido. Mercados restantes: {count}.",
+      "summer": "O pedido do verão não foi atendido. Mercados restantes: {count}.",
+      "autumn": "O pedido do outono não foi atendido. Mercados restantes: {count}.",
+      "winter": "O pedido do inverno não foi atendido. Mercados restantes: {count}."
+    },
+    "loseTitle": "O mercado recusou você",
+    "loseSummary": {
+      "spring": "Os pedidos da primavera do ano {year} nunca foram atendidos. Planeje a terra antes de plantar.",
+      "summer": "Os pedidos do verão do ano {year} nunca foram atendidos. Planeje a terra antes de plantar.",
+      "autumn": "Os pedidos do outono do ano {year} nunca foram atendidos. Planeje a terra antes de plantar.",
+      "winter": "Os pedidos do inverno do ano {year} nunca foram atendidos. Planeje a terra antes de plantar."
+    },
+    "winTitle": "Campos e mercado fartos",
+    "winSummary": "Três anos de pedidos atendidos."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "how": "Dirigez le tourbillon et avalez tout ce qui est plus petit que vous pour grandir. Évitez les rochers rouges hérissés de pointes : ils sont plus gros et vous déchirent. Atteignez la taille d’une tempête avant que le vent ne tombe.",
+  "controls": [
+    {
+      "keys": [
+        "Glisser",
+        "Toucher"
+      ],
+      "action": "Diriger le tourbillon"
+    },
+    {
+      "keys": [
+        "Flèches",
+        "WASD"
+      ],
+      "action": "Diriger"
+    }
+  ],
+  "hud": {
+    "size": "Taille",
+    "windLeft": "Vent restant",
+    "seconds": "{n} s",
+    "eaten": "Avalés"
+  },
+  "game": {
+    "winTitle": "Une tempête est née",
+    "winSummary": {
+      "one": "Vous avez avalé {count} objet et êtes devenu une tempête.",
+      "many": "Vous avez avalé {count} objets et êtes devenu une tempête.",
+      "other": "Vous avez avalé {count} objets et êtes devenu une tempête."
+    },
+    "tornTitle": "Le vent s’éteint",
+    "tornSummary": "Des rochers et des chariots plus gros ont déchiqueté le tourbillon.",
+    "calmTitle": "Le vent tombe",
+    "calmSummary": "Le calme est revenu avant que vous n’atteigniez la taille d’une tempête ({size} sur {goal})."
+  }
+}

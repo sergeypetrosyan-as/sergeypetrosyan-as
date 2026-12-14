@@ -1,0 +1,49 @@
+{
+  "how": "Tocca sotto la campata per piantare o togliere pilastri, poi manda il carro. Nessun tratto di assi può superare il limite del suo carico, e i pilastri sono contati. I segni di roccia vietano alcuni punti.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca il punto",
+        "← →",
+        "Spazio"
+      ],
+      "action": "Pianta o togli un pilastro"
+    },
+    {
+      "keys": [
+        "Pulsante",
+        "Invio"
+      ],
+      "action": "Manda il carro"
+    }
+  ],
+  "hud": {
+    "span": "Campata",
+    "pillars": "Pilastri",
+    "collapses": "Crolli"
+  },
+  "game": {
+    "pillar": "Pilastro",
+    "send": "Manda il carro",
+    "gapLimit": "Luce massima {max}: nessun tratto di assi può essere più lungo.",
+    "rock": "Lì c’è roccia viva: nessun pilastro ci sta.",
+    "noPillars": {
+      "one": "Solo {count} pilastro disponibile. Prima togline uno.",
+      "many": "Solo {count} di pilastri disponibili. Prima togline uno.",
+      "other": "Solo {count} pilastri disponibili. Prima togline uno."
+    },
+    "rolls": "Il carro avanza…",
+    "snap": "Crac! Un tratto di {run} supera il limite di {max}.",
+    "crossed": "Passato! Una campata più larga e un carico più pesante.",
+    "tons": "{w} t",
+    "wagonLoad": "Carico del carro: {w} t",
+    "winTitle": "Tutte le campate superate",
+    "winSummary": {
+      "one": "Quattro ponti hanno retto con {count} crollo.",
+      "many": "Quattro ponti hanno retto con {count} di crolli.",
+      "other": "Quattro ponti hanno retto con {count} crolli."
+    },
+    "loseTitle": "Vince la gola",
+    "loseSummary": "Tre crolli sulla campata {span}."
+  }
+}

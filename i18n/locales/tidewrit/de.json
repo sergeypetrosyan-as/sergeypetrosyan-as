@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — Das Hauptbuch der langen Ebbe",
+    "description": "TIDEWRIT — Das Hauptbuch der langen Ebbe. Ein 3D-Wirtschaftsdrama in offener Welt auf einem Gezeitenschelf, wo das Meer Uhr, Karte und Geld zugleich ist."
+  },
+  "units": {
+    "metres": "{n} m",
+    "metresPerHour": "{n} m/h"
+  },
+  "time": {
+    "when": "Tag {day}, {clock}",
+    "notSoon": "nicht so bald",
+    "spanHours": "{h} Std. {m}",
+    "spanMinutes": "{m} Min."
+  },
+  "goods": {
+    "salt": {
+      "name": "Solesalz",
+      "unit": "Sack",
+      "blurb": "Bei Ebbe aus den Salzgärten gerecht. Der älteste Exportartikel des Schelfs.",
+      "amount": {
+        "one": "{count} Sack Solesalz",
+        "other": "{count} Säcke Solesalz"
+      },
+      "units": {
+        "one": "{count} Sack",
+        "other": "{count} Säcke"
+      }
+    },
+    "kelp": {
+      "name": "Greenline-Tang",
+      "unit": "Ballen",
+      "blurb": "Auf den tiefen Bänken geschnitten. Mehl, Brennstoff und Glasasche.",
+      "amount": {
+        "one": "{count} Ballen Tang",
+        "other": "{count} Ballen Tang"
+      },
+      "units": {
+        "one": "{count} Ballen",
+        "other": "{count} Ballen"
+      }
+    },
+    "fish": {
+      "name": "Treibfisch",
+      "unit": "Kiste",
+      "blurb": "Bei Flut mit dem Netz gefangen. Verdirbt niemandem den Appetit.",
+      "amount": {
+        "one": "{count} Kiste Treibfisch",
+        "other": "{count} Kisten Treibfisch"
+      },
+      "units": {
+        "one": "{count} Kiste",
+        "other": "{count} Kisten"
+      }
+    },
+    "bread": {
+      "name": "Tanglaib",
+      "unit": "Laib",
+      "blurb": "Das, was die Unteren Reihen wirklich essen.",
+      "amount": {
+        "one": "{count} Tanglaib",
+        "other": "{count} Tanglaibe"
+      },
+      "units": {
+        "one": "{count} Laib",
+        "other": "{count} Laibe"
+      }
+    },
+    "oil": {
+      "name": "Lampenöl",
+      "unit": "Flasche",
+      "blurb": "Aus dem Fang ausgekocht. Die Nächte auf dem Wasser sind lang.",
+      "amount": {
+        "one": "{count} Flasche Lampenöl",
+        "other": "{count} Flaschen Lampenöl"
+      },
+      "units": {
+        "one": "{count} Flasche",
+        "other": "{count} Flaschen"
+      }
+    },
+    "timber": {
+      "name": "Pfahlholz",
+      "unit": "Balken",
+      "blurb": "Hier wächst nichts. Jeder Pfosten kommt per Schiff.",
+      "amount": {
+        "one": "{count} Balken Pfahlholz",
+        "other": "{count} Balken Pfahlholz"
+      },
+      "units": {
+        "one": "{count} Balken",
+        "other": "{count} Balken"
+      }
+    },
+    "glass": {
+      "name": "Soleglas",
+      "unit": "Scheibe",
+      "blurb": "Salz und Tangasche, grün gebrannt. Schiffe laufen eigens dafür ein.",
+      "amount": {
+        "one": "{count} Scheibe Soleglas",
+        "other": "{count} Scheiben Soleglas"
+      },
+      "units": {
+        "one": "{count} Scheibe",
+        "other": "{count} Scheiben"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Börse von Sluicegate",
+    "cellar": "Börsenkeller",
+    "bank": "Die Schleusenbank",
+    "reevehall": "Halle des Gezeitenvogts",
+    "glassworks": "Glashütte Emberwell",
+    "emberwellKilns": "Öfen von Emberwell",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "Fuhrhof",
+    "town1": "Haus Halloran",
+    "town2": "Kiln Row",
+    "town3": "Schreiberquartier",
+    "town4": "Haus des Vogts",
+    "deepdock": "Halloran-Dock",
+    "tavern": "The Slack Water",
+    "row1": "Untere Reihen Nr. 1",
+    "row2": "Untere Reihen Nr. 2",
+    "row3": "Untere Reihen Nr. 3",
+    "row4": "Untere Reihen Nr. 4",
+    "row5": "Untere Reihen Nr. 5",
+    "row6": "Untere Reihen Nr. 6",
+    "row7": "Untere Reihen Nr. 7",
+    "row8": "Untere Reihen Nr. 8",
+    "emptySuffix": "(leer)",
+    "vask": "Das Haus Vask",
+    "quay": "Kai der Unteren Reihen",
+    "quayshed": "Kaischuppen",
+    "driftquay": "Treibkai",
+    "kelpbeds": "Greenline-Schuppen",
+    "yard": "Recherhof",
+    "yardshed": "Salzspeicher am Hof",
+    "cot1": "Recherkate Ost",
+    "cot2": "Recherkate West",
+    "saltworks": "Salzgärten der Genossenschaft",
+    "mottpans": "Mott-Salzgärten",
+    "manor": "Gut Mott",
+    "light": "Das Drycrown-Feuer",
+    "hulk": "Das Wrack"
+  },
+  "firms": {
+    "combine": {
+      "name": "Recher-Genossenschaft",
+      "blurb": "Eine Genossenschaft von Salzrechern, denen ihre Salzgärten gemeinsam gehören."
+    },
+    "mott": {
+      "name": "Mott-Salzgärten",
+      "blurb": "Die bankeigene Saline, Becken für Becken verpachtet."
+    },
+    "kelpers": {
+      "name": "Greenline-Schneider",
+      "blurb": "Sie gehen mit der Ebbe hinaus und schneiden, bis ihnen das Wasser an die Knie geht."
+    },
+    "drifters": {
+      "name": "Treibflotte der Unteren Reihen",
+      "blurb": "Flache Boote, die im Schlick liegen, bis das Meer kommt und sie abholt."
+    },
+    "halloran": {
+      "name": "Halloran Tiefwasser",
+      "blurb": "Ein Familienboot mit Kiel, also mit Ehrgeiz."
+    },
+    "glass": {
+      "name": "Glashütte Emberwell",
+      "blurb": "Die Öfen, die das Salz des Schelfs in etwas verwandeln, wofür die Welt bezahlt."
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "Laibe aus Tangmehl, aus dem Ofen, bevor die erste Glocke schlägt."
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "Lampenöl, Talg und der Geruch, der dazugehört."
+    },
+    "carriers": {
+      "name": "Dammweg-Fuhrleute",
+      "blurb": "Sie kaufen, wo es billig ist, und kommen an, wo es teuer ist – sofern die Tide es erlaubt."
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "Benannt nach der Viertelstunde, in der das Meer gar nichts tut."
+    },
+    "bank": {
+      "name": "Die Schleusenbank",
+      "blurb": "Hüterin des Wehrs, Ausgeberin der Scheine, Vermieterin der halben Unteren Reihen."
+    },
+    "reeve": {
+      "name": "Die Halle des Gezeitenvogts",
+      "blurb": "Zehnt, Gezeitentafeln und die Pflege des Seedeichs."
+    },
+    "undertow": {
+      "name": "Der Sog",
+      "blurb": "Kein Zehnt, keine Fragen, keine Quittungen. Erreichbar, wenn das Meer es zulässt."
+    }
+  },
+  "owners": {
+    "player": "Du",
+    "bank": "Die Schleusenbank",
+    "reeve": "Der Gezeitenvogt",
+    "public": "Kleinanleger"
+  },
+  "roles": {
+    "combineForeman": "Vorarbeiter der Genossenschaft",
+    "raker": "Salzrecher",
+    "panBoiler": "Salzsieder",
+    "panOverseer": "Salzgartenaufseher",
+    "kelpMaster": "Tangmeister",
+    "cutter": "Schneider",
+    "fleetSkipper": "Flottenschiffer",
+    "netter": "Netzflicker",
+    "deckhand": "Decksmann",
+    "boatOwner": "Bootseigner",
+    "mate": "Maat",
+    "glassmaster": "Glasmeister",
+    "blower": "Glasbläser",
+    "kilnHand": "Ofenknecht",
+    "ashBurner": "Aschenbrenner",
+    "baker": "Bäcker",
+    "ovenHand": "Backgehilfe",
+    "deliveryBoy": "Laufbursche",
+    "chandler": "Krämer",
+    "renderer": "Talgsieder",
+    "headCarrier": "Oberfuhrmann",
+    "carrier": "Fuhrmann",
+    "tavernKeeper": "Schankwirt",
+    "potGirl": "Schankmagd",
+    "governor": "Gouverneur der Bank",
+    "ledgerClerk": "Buchhalterin",
+    "teller": "Kassierer",
+    "tideReeve": "Gezeitenvogt",
+    "lightkeeper": "Leuchtturmwärter",
+    "broker": "Makler des Wracks",
+    "lookout": "Ausguck"
+  },
+  "goals": {
+    "buyHouse": "dem Vermieter das Haus unter der Nase wegkaufen",
+    "keelBoat": "eines Tages ein Kielboot",
+    "daughter": "die Tochter als Lehrling in der Glashütte sehen",
+    "oweNobody": "bis zum nächsten langen Mond niemandem etwas schulden",
+    "stall": "einen Stand an der Börse",
+    "dryFloor": "einen trockenen Boden, meistens",
+    "leave": "den Schelf verlassen, bevor die Knie nicht mehr mitmachen",
+    "outEarn": "mehr verdienen als die Nachbarn, und dass sie es wissen",
+    "quietWinter": "einen ruhigen Winter",
+    "payBoat": "das Boot abbezahlen",
+    "brother": "den Bruder aus den Büchern der Bank holen"
+  },
+  "traits": {
+    "frugal": "sparsam",
+    "proud": "stolz",
+    "warm": "herzlich",
+    "sly": "gerissen",
+    "anxious": "ängstlich"
+  },
+  "memory": {
+    "honouredOldNote": "hat einen alten Schuldschein eingelöst",
+    "honoured": "hat einen Schuldschein eingelöst",
+    "dishonoured": "hat einen Schuldschein platzen lassen",
+    "delivered": "hat geliefert",
+    "letDown": "hat sie hängen lassen",
+    "lentMoney": "hat Geld geliehen",
+    "repaid": "hat zurückgezahlt",
+    "gift": "ein Geschenk",
+    "raisedRent": "hat die Miete erhöht",
+    "easedRent": "hat die Miete gesenkt",
+    "mendedRoof": "hat das Dach geflickt",
+    "damp": "die Nässe",
+    "raisedWages": "hat die Löhne erhöht",
+    "cutWages": "hat die Löhne gekürzt",
+    "gaveWork": "hat Arbeit gegeben",
+    "heardWell": "hat Gutes über dich gehört",
+    "boughtDeed": "hat die Urkunde gekauft"
+  },
+  "results": {
+    "noDeal": "{place} handelt nicht mit {goodLower}.",
+    "satchelFull": "Deine Tasche ist voll.",
+    "nothingLeft": "An den Ständen ist nichts mehr übrig.",
+    "notEnoughCoin": "Nicht genug Hartgeld.",
+    "bought": "{units} für {cost} Mark gekauft.",
+    "notEnoughScrip": "Nicht genug Scheine zum heutigen Kurs.",
+    "paperRefused": "So viel von deinem Papier nimmt der Händler nicht.",
+    "boughtScrip": "{units} für {scrip} Scheine gekauft (Wert {worth}).",
+    "boughtPaper": "{units} gegen einen Schuldschein über {face} Mark gekauft, fällig in drei Tagen.",
+    "noneToSell": "Du hast nichts davon zu verkaufen.",
+    "dealerBroke": "Der Händler hat kein Hartgeld mehr.",
+    "sold": "{units} für {revenue} Mark verkauft.",
+    "harvested": "+{amount}",
+    "notLending": "Die Bank verleiht nichts, solange am Schalter eine Schlange steht.",
+    "overLimit": "Die Bank streckt dir höchstens {limit} vor.",
+    "tooSmall": "Zu klein, um die Tinte wert zu sein.",
+    "borrowed": {
+      "one": "Der Schreiber zählt dir {amount} in Schleusenscheinen ab, fällig in {count} Tag.",
+      "other": "Der Schreiber zählt dir {amount} in Schleusenscheinen ab, fällig in {count} Tagen."
+    },
+    "noLoan": "Kein solches Darlehen.",
+    "repayInScrip": "Darlehen werden in Scheinen zurückgezahlt. Kauf zuerst welche am Schalter.",
+    "loanCleared": "Darlehen getilgt. Der Schreiber streicht deinen Namen von der Seite.",
+    "repaid": "{scrip} Scheine zurückgezahlt.",
+    "noScrip": "Du hast keine Scheine.",
+    "windowShutToday": "„Der Schalter ist für heute geschlossen.“ Das wird sich herumsprechen.",
+    "scripToCoin": "{scrip} Scheine → {coin} Mark.",
+    "noCoin": "Du hast kein Hartgeld.",
+    "coinToScrip": "{coin} Mark → {scrip} Scheine.",
+    "noCoinDeposit": "Du hast kein Hartgeld zum Einzahlen.",
+    "windowShut": "Der Schalter ist geschlossen.",
+    "deposited": "{amount} Mark eingezahlt.",
+    "nothingDeposited": "Nichts eingezahlt.",
+    "cannotPayOut": "Die Bank kann dich heute nicht auszahlen.",
+    "withdrew": "{amount} Mark abgehoben.",
+    "lienAlreadyCleared": "Das Pfandrecht ist bereits getilgt.",
+    "lienNeedCoin": "Du brauchst {amount} Mark in Hartgeld. Ihre eigenen Scheine nimmt die Bank dafür nicht.",
+    "lienCleared": "Das Pfandrecht ist getilgt.",
+    "noHouse": "Kein solches Haus.",
+    "nobodySelling": "So viele verkauft niemand.",
+    "needMarks": "Du brauchst {amount} Mark.",
+    "sharesHeld": "Du hältst jetzt {pct} % an {place}.",
+    "notThatMany": "So viele hältst du nicht.",
+    "noBuyers": "Heute keine Käufer auf dem Parkett.",
+    "sharesSold": "{pct} % für {amount} Mark verkauft.",
+    "needMajority": "Um den Lohn festzulegen, brauchst du die Mehrheit.",
+    "wageLean": "{place} zahlt jetzt magere Löhne.",
+    "wageFair": "{place} zahlt jetzt faire Löhne.",
+    "wageGenerous": "{place} zahlt jetzt großzügige Löhne.",
+    "stillTrading": "Das Haus ist noch im Geschäft.",
+    "reopenCost": "{place} wieder zu öffnen kostet {amount} Mark Betriebskapital.",
+    "reopened": "Dir gehören 70 % von {place}.",
+    "notForSale": "Nicht zu verkaufen.",
+    "neverForSale": "Das ist zu keinem Preis zu haben, den du nennen könntest.",
+    "deedCost": "Die Urkunde kostet {amount} Mark in Hartgeld.",
+    "deedSigned": "Urkunde unterzeichnet: {place}.",
+    "notYourDeed": "Diese Urkunde gehört nicht dir.",
+    "lienFirst": "Die Bank hält ein Pfandrecht auf dieses Haus. Tilge es zuerst.",
+    "bankNotBuying": "Die Bank kauft heute keinen Grundbesitz.",
+    "plotSold": "{place} für {amount} Mark an die Bank verkauft.",
+    "alreadySound": "Fest wie am Tag, an dem es errichtet wurde.",
+    "waitForWater": "Warte, bis das Wasser abgeflossen ist.",
+    "repairTimber": "Für die Reparatur brauchst du {amount} in der Tasche.",
+    "repairLabour": "Die Arbeit kostet {amount} Mark.",
+    "repaired": "{place} ist wieder in Ordnung.",
+    "noCoverWet": "Ein Haus, das schon unter Wasser steht, versichert die Bank nicht.",
+    "noCover": "Die Bank schließt keine Versicherungen ab.",
+    "coverWritten": "Flutversicherung abgeschlossen: {premium} Mark pro Tag bei der jetzigen Quote.",
+    "coverCancelled": "Versicherung gekündigt.",
+    "noRentThere": "Dort kannst du keine Miete festlegen.",
+    "rentSet": "Die Miete für {place} beträgt jetzt {rent} pro Tag.",
+    "noStore": "Du hast dort keinen Speicher.",
+    "loftFull": "Nichts einzulagern, oder der Speicher ist voll.",
+    "stored": "Eingelagert: {amount}.",
+    "nothingToTake": "Nichts zu holen, oder deine Tasche ist voll.",
+    "took": "Entnommen: {amount}.",
+    "noVaskPaper": "Sie haben kein Vask-Papier.",
+    "noteTooDear": "Der Schuldschein lautet auf {amount} Mark. So viel hast du nicht.",
+    "oldNotePaid": "Der Schuldschein ist bezahlt. Man faltet ihn einmal und gibt ihn dir zurück.",
+    "noNote": "Kein solcher Schuldschein.",
+    "noteRedeemed": "Schuldschein vorzeitig eingelöst. Das spricht sich herum.",
+    "notThatMuchCoin": "So viel Hartgeld hast du nicht.",
+    "lent": "{amount} Mark an {name} verliehen; {owed} fällig in drei Tagen.",
+    "noneToGive": "Du hast nichts davon zu verschenken.",
+    "gifted": "{name} nimmt {goodLower} an.",
+    "jobGone": "Der Auftrag ist weg.",
+    "needGoods": "Du brauchst {amount}.",
+    "delivered": "Geliefert. {name} zahlt {amount} Mark.",
+    "jobTaken": "Angenommen: {amount} nach {place}.",
+    "noBed": "Hier kann man sich nirgends hinlegen.",
+    "roomCost": "Ein Zimmer kostet {amount} Mark.",
+    "wokeMaking": "Du wachst um {clock} an Tag {day} auf. Das Meer steht bei {level} und steigt.",
+    "wokeFalling": "Du wachst um {clock} an Tag {day} auf. Das Meer steht bei {level} und fällt.",
+    "saveUnreadable": "Dieser Spielstand konnte nicht gelesen werden."
+  },
+  "news": {
+    "weatherBreaking": "Das Wetter bessert sich. Die Sturmflut geht aus dem Wasser.",
+    "stormWarning": "Das Sturmglas fällt. Der Vogt warnt vor einer Sturmflut von {surge} m über der Tide.",
+    "overSill": "Das Meer steht über der Schwelle bei {place}.",
+    "coverPays": "Die Flutversicherung für {place} zahlt {amount} Mark aus.",
+    "bankQueue": "Am Schalter der Schleusenbank steht eine Schlange. Die Leute wollen Hartgeld für ihre Scheine.",
+    "queueGone": "Die Schlange vor der Bank ist nach Hause gegangen. Die Scheine laufen wieder um.",
+    "bankShut": "Die Schleusenbank hat ihren Schalter geschlossen. Die Einlagen werden gekürzt.",
+    "bankShutLoss": "Die Schleusenbank hat ihren Schalter geschlossen. Die Einlagen werden gekürzt; du verlierst {amount} Mark.",
+    "bankReopens": "Die Schleusenbank öffnet wieder, unter dem Siegel des Vogts.",
+    "shipTrades": "Ein Handelsschiff passiert das Wehr: Holz gelöscht, Glas und Salz für {amount} Mark an Bord genommen.",
+    "shipTooDear": "Ein Handelsschiff löscht Holz, findet die Preise auf dem Schelf aber zu hoch und segelt halb leer davon.",
+    "letGo": "{place} entlässt {name}.",
+    "hired": "{name} fängt bei {place} an.",
+    "poached": "{name} verlässt {from} für besseren Lohn bei {place}.",
+    "shoal": "Ein Schwarm zieht in die Bucht. Am Kai steht man knietief in Fisch.",
+    "strike": "Die Recher-Genossenschaft legt die Rechen nieder. Bis morgen Nacht kein Salz aus den Gemeingärten.",
+    "fair": "Springtidenmarkt: Laternen auf jedem Steg, und niemand zählt die Laibe.",
+    "bankrupt": "{place} ist bankrott. Die Bank behält, was übrig ist.",
+    "titheUp": "Der Vogt leiht bei der Bank und erhöht den Zehnt auf {pct} %.",
+    "titheDown": "Die Halle ist flüssig. Der Zehnt sinkt auf {pct} %.",
+    "loanPastDue": "Eines deiner Darlehen ist überfällig. Die Bank schlägt ihre Strafgebühr auf und merkt sich deinen Namen.",
+    "noteDishonoured": "Ein Schuldschein mit deinem Namen wurde vorgelegt und nicht bezahlt. Die Leute werden davon hören.",
+    "partPaid": "{name} konnte nur {amount} von der Schuld bezahlen und bittet um zwei Tage mehr.",
+    "paidBack": "{name} hat dir alles zurückgezahlt.",
+    "coverLapses": "Die Flutversicherung für {place} erlischt: Die Prämie blieb unbezahlt.",
+    "lienForeclosed": "Das Pfandrecht ist unbezahlt fällig geworden. Das Haus Vask gehört jetzt der Bank, und du bist ihre Mieterin.",
+    "missedDelivery": "Du hast die Lieferung für {name} verpasst.",
+    "lienPaid": "Das Pfandrecht auf das Haus Vask ist voll bezahlt. Die Urkunde gehört dir, lastenfrei.",
+    "reopens": "{place} öffnet wieder unter neuer Leitung: deiner.",
+    "deedHeld": "Du hältst die Urkunde für {place}.",
+    "oldNoteHonoured": "Du hast einen toten Vask-Schuldschein eingelöst, den {name} besaß. Die Leute reden darüber.",
+    "movedIn": "{names} ziehen in Untere Reihen Nr. 8 ein. Zum ersten Mal seit einem Jahr brennt eine Lampe im Fenster.",
+    "drownedSeen": "Am Kai geht das Gerücht, man habe eine Vask bei tiefster Ebbe draußen im Ertrunkenen Viertel gesehen.",
+    "gatesOpen": "Die Tore des Wehrs stehen bei Flut offen. Die Unteren Reihen werden in dieser Springzeit nicht ertrinken – und Papier, das auf ertrinkende Häuser gesichert ist, ist plötzlich kaum noch etwas wert.",
+    "weirHeld": "Eine Vask hält das Wehr. Die Tore stehen nach der alten Ordnung, die Zölle gehen an die Halterin, und Vask-Papier läuft um wie Hartgeld.",
+    "gatesSold": "Die Bank kündigt „Verbesserungen der Torordnung“ an. Die Flutversicherung in den Unteren Reihen wird in dieser Springzeit teurer."
+  },
+  "story": {
+    "pageFound": "Hauptbuchseite gefunden: {title}",
+    "newChapter": "Neues Kapitel: {title}",
+    "favourAsked": "Um einen Gefallen gebeten: {title}",
+    "chapterClosed": "Kapitel abgeschlossen: {title}",
+    "favourDone": "Gefallen erwiesen: {title}"
+  },
+  "map": {
+    "deliver": "{amount} liefern",
+    "home": "Zuhause",
+    "mudskate": "Dein Schlickschlitten",
+    "weir": "Das Wehr",
+    "lowRows": "Die Unteren Reihen",
+    "flats": "Das Watt",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "Schwelle {sill}",
+    "legend": {
+      "sea": "Meer heute bei {level}",
+      "tidal": "Boden, den die Tide nimmt",
+      "mine": "Deine Urkunden",
+      "wet": "Jetzt überflutet",
+      "mark": "Hierhin zeigt das Hauptbuch",
+      "north": "Norden ist oben. Gestrichelte Wege laufen voll."
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "Ein Haus auf Pfählen",
+      "summary": "Deine Mutter, Tamsin Vask, ist tot. Sie hat dir ein Haus über dem Schlick der Unteren Reihen hinterlassen – und die Schuld, die darauf lastet.",
+      "objectives": [
+        "Finde das Haus Vask am Ostende des Stegs der Unteren Reihen",
+        "Lies den Aushang am Urkundenpfahl am Fuß seiner Laufplanke",
+        "Sprich mit der Buchhalterin der Schleusenbank in der Stadt (tagsüber)"
+      ]
+    },
+    "m2": {
+      "title": "Erste Ebbe",
+      "summary": "Hier wird alles bei Niedrigwasser verdient. Die Recher-Genossenschaft lässt Fremde in den Gemeingärten Nachlese halten – wenn sie den Dammweg überqueren, bevor das Meer ihn schließt.",
+      "objectives": [
+        "Überquere den Dammweg und sprich mit Harrow Tem am Recherhof",
+        "Reche 6 Säcke Salz aus den Salzgärten, solange sie trocken liegen",
+        "Verkaufe Salz auf einem beliebigen Markt",
+        "Erzähl Harrow, wie es gelaufen ist"
+      ]
+    },
+    "m3": {
+      "title": "Ein Name, der etwas wert ist",
+      "summary": "Auf dem Schelf kann jeder Schuldscheine ausgeben wie eine Bank – wenn sie jemand nimmt. Deine gehen für Pfennige weg, weil die deiner Mutter unbezahlt blieben. Das lässt sich ändern, Schein für Schein.",
+      "objectives": [
+        "Löse einen der alten Schuldscheine deiner Mutter ein (frag Leute, die sie kannten)",
+        "Kauf auf einem Markt mit einem eigenen Schuldschein ein (Zahlungsmittel: Papier)",
+        "Sorge dafür, dass ein Schuldschein von dir bezahlt wird – bei Fälligkeit oder vorher in der Bank",
+        "Sprich noch einmal mit Odalys Brenn"
+      ]
+    },
+    "m4": {
+      "title": "Was das Niedrigwasser zeigt",
+      "summary": "Es gibt ein Viertel der alten Stadt, das sich das Meer geholt hat. Es liegt nur am Tiefpunkt einer Springebbe frei – eine kleine Weile, zweimal am Tag, an zwei oder drei von sieben Tagen. Dort hat deine Mutter ihre wahren Bücher aufbewahrt.",
+      "objectives": [
+        "Warte auf eine Springebbe (der Almanach zeigt sie) und erreiche das Ertrunkene Viertel",
+        "Finde das alte Kontor der Vasks und öffne die Geldkassette"
+      ]
+    },
+    "m5": {
+      "title": "Das Torbuch",
+      "summary": "Ein Drittel des Wehrs gehört dir laut Urkunde. Was immer die Bank mit den Toren getrieben hat, sie hat es aufgeschrieben: Banken tun das immer. Der Stollen verläuft mitten durch den Damm.",
+      "objectives": [
+        "Betritt den Stollen des Wehrs durch die Tür am Westende des Damms",
+        "Lies das Torbuch neben dem Steuerpult",
+        "Entscheide, wem du es erzählst: Harrow Tem, Vogt Pell Arrow, Sabe Quill – oder Gouverneur Mott selbst"
+      ]
+    },
+    "m6": {
+      "title": "Wessen Tide",
+      "summary": "Drei Hebel, sechs Tore und eine Urkunde, die sagt, dass du darfst. Was immer du am Pult tust, bis zum Morgen hat der ganze Schelf es eingepreist.",
+      "objectives": [
+        "Geh zum Torpult im Stollen des Wehrs und entscheide dich"
+      ]
+    },
+    "s1": {
+      "title": "Öl für das Feuer",
+      "summary": "Wren Dask hält das Drycrown-Feuer mit drei Flaschen die Woche in Gang, wo es vier bräuchte. Er kannte deine Mutter.",
+      "objectives": [
+        "Bring Wren Dask 4 Flaschen Lampenöl (er hütet das Feuer von der Dämmerung bis zum Morgen)"
+      ]
+    },
+    "s2": {
+      "title": "Mauds Mehl",
+      "summary": "Tang ist das Mehl der Unteren Reihen, und der Bäckerei fehlt es daran.",
+      "objectives": [
+        "Bring Maud Kettering 8 Ballen Tang"
+      ]
+    },
+    "s3": {
+      "title": "Das leere Haus",
+      "summary": "Untere Reihen Nr. 8 steht leer, seit die Bank die letzte Familie hinausgesetzt hat. Tobin Kettering kennt zwei Schneider, die für einen trockenen Boden Miete zahlen würden.",
+      "objectives": [
+        "Kaufe die Urkunde für Untere Reihen Nr. 8",
+        "Repariere es (Holz und Arbeit), bis es in Ordnung ist"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "Letzter Eintrag",
+      "where": "Im Haus Vask",
+      "text": "Ione – wenn du das liest, gehört das Haus dir, und auch das, was darauf lastet. Schäm dich nicht für die Schuldscheine. Jeder einzelne war gut, als ich ihn schrieb. Frag dich, wer gewonnen hat, als sie schlecht wurden. – T. V."
+    },
+    "p2": {
+      "title": "Die Abrechnungssteine",
+      "where": "Auf dem Hochmoor",
+      "text": "Neun Steine, einer für jeden Meter der höchsten Tide, die ein Lebender gesehen hat. Ich habe sie an der Skala des Wehrs gemessen. Der neunte Stein ist neu. Jemand ist sich sehr sicher, dass das Meer höher steigen wird, und ist sich dessen seit sechs Jahren sicher."
+    },
+    "p3": {
+      "title": "Die hohe Zisterne",
+      "where": "An der Moorzisterne",
+      "text": "Der alte Pegel hier zeigt die wahre Tide: keine Tore zwischen diesem Wasser und dem Mond. Ich habe ihn zwei Jahre lang bei jeder Springtide abgelesen. Die Unteren Reihen werden eine Handbreit höher überflutet, als dieser Pegel sagt. Eine Handbreit ist der Unterschied zwischen einem nassen Boden und einem verlorenen Haus."
+    },
+    "p4": {
+      "title": "Woran Wren sich erinnert",
+      "where": "Vom Leuchtturmwärter",
+      "text": "„Ein Haus können sie pfänden, Wren. Eine Tide nicht.“ Das sagte sie am Abend vor ihrem Tod, und dann sagte sie: Wenn mein Mädchen je kommt, sag ihr, ich habe die echten Bücher dort aufbewahrt, wo die Bank nicht hingehen kann."
+    },
+    "p5": {
+      "title": "Ein Laib bei jeder Tide",
+      "where": "Von Maud Kettering",
+      "text": "Einer von Tamsins Scheinen, flach in einem Rezeptbuch verwahrt. Keine Mark: „Gut für einen Laib bei jeder Tide, in jedem Jahr.“ Maud sagt, die halben Reihen hätten in dem Winter, als die Salzgärten versagten, davon gegessen. Die Bank nannte es unerlaubte Ausgabe. Maud nennt es das einzige Geld, das je gemeint hat, was es sagte."
+    },
+    "p6": {
+      "title": "Die Urkunde",
+      "where": "Die Geldkassette im Ertrunkenen Viertel",
+      "text": "„Kund und zu wissen sei allen durch dieses Schreiben, dass ein Drittel des Wehrs, seiner Tore, seines Stollens und seiner Zölle dem Inhaber Vask und den Erben Vasks zusteht, wie seit der Grundsteinlegung.“ Die Bank besitzt das Wehr nicht. Sie verwahrt es. Das sind verschiedene Wörter."
+    },
+    "p7": {
+      "title": "Das Torbuch",
+      "where": "Der Stollen des Wehrs",
+      "text": "Sechs Jahre Springtiden. Bei jeder: TORE BEI FLUT GESCHLOSSEN, wo die Dienstordnung offen sagt. Daneben jeweils: eine Hausnummer in den Unteren Reihen und „Pfand eingefordert“. Die Schrift ist klein und genau. Es ist die Schrift, die dir am ersten Morgen die Schuld deiner Mutter aufgeschrieben hat."
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "Lass es laufen",
+      "text": "Du legst alle drei Hebel um. Unter deinen Füßen mahlen die Tore hinauf in den Stein, und der Hafen trinkt zum ersten Mal seit sechs Jahren die ganze Flut.\n\nIn den Unteren Reihen werden die Böden noch nass werden. Verloren gehen sie nicht mehr. Am Morgen reicht die Schlange vor dem Bankschalter bis zu den Stufen der Börse: Papier, das auf ertrinkende Häuser gesichert ist, ist nicht viel wert, wenn die Häuser aufhören zu ertrinken.\n\nHeute Nacht gehört die Tide niemandem. Das Hauptbuch bleibt offen – der Schelf ist deiner, um darin zu leben."
+    },
+    "hold": {
+      "title": "Das Rad behalten",
+      "text": "Du stellst die Tore nach der Dienstordnung, schließt das Pult ab und hängst dir den Schlüssel an einer Schnur um den Hals, dort, wo der deiner Mutter hing.\n\nEin Drittel des Wehrs gehört dir laut Urkunde, und die Hand an den Hebeln gehört dir tatsächlich. Schiffe werden ihre Zölle an eine Vask zahlen. Deine Schuldscheine werden am Kai umlaufen wie Hartgeld, weil das Meer selbst hinter ihnen steht.\n\nGenau das hätte Aurel Mott getan. Du wirst in jeder Springzeit entscheiden müssen, ob du anders bist."
+    },
+    "sell": {
+      "title": "Motts Preis",
+      "text": "Du legst die Urkunde auf den Schreibtisch des Gouverneurs, und er legt fünfzehnhundert Mark daneben, in Hartgeld, zweimal gezählt.\n\nDas Torbuch wandert in sein Feuer. Die Tore bleiben bei Flut geschlossen. Seit heute Morgen bist du einer der reichsten Menschen auf dem Schelf, und du weißt auf die Handbreit genau, wie hoch das Wasser in jedem Haus der Unteren Reihen stehen wird.\n\nDie Schuldscheine deiner Mutter waren gut, als sie sie schrieb. Du merkst, dass du noch einen hast, in deinem Mantel."
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount} Mark",
+      "plusMarks": "+{amount} Mark",
+      "backIn3Days": "{amount} zurück in 3 Tagen"
+    },
+    "common": {
+      "payNote": "Du hast einen Schuldschein meiner Mutter. Ich will ihn bezahlen.",
+      "payNoteThanks": "„Tamsin hat den für das Brot eines Winters geschrieben. Ich hätte nie gedacht, dass er eingelöst wird.“",
+      "haveYour": "Ich habe deine {amount}.",
+      "onTheDay": "„Und das auch noch pünktlich.“",
+      "lend": "Du siehst knapp aus. Ich könnte dir {amount} Mark leihen.",
+      "lendThanks": "„Das vergesse ich nicht. Drei Tage.“",
+      "work": "Wie läuft die Arbeit?",
+      "news": "Was hört man so?",
+      "giftBread": "Hier – nimm einen Laib.",
+      "giftFish": "Hier – nimm eine Kiste.",
+      "giftThanks": "„Das werde ich mir merken.“",
+      "bye": "Gute Tide.",
+      "stepBack": "Zurücktreten.",
+      "leaveIt": "Lassen.",
+      "comeBackLower": "Bei tieferer Ebbe wiederkommen.",
+      "closeIt": "Schließen.",
+      "notYet": "Noch nicht.",
+      "leaveItThere": "Liegen lassen."
+    },
+    "odalys": {
+      "askHouse": "Ich bin Ione Vask. Ich komme wegen des Hauses meiner Mutter.",
+      "intro": "„Tamsin Vasks Mädchen.“ Sie blickt erst auf, als sie die Zeile zu Ende geschrieben hat. „Ihre Mutter ist gestorben und schuldete dieser Bank vierhundert Mark. Das Haus auf Pfählen steht dafür ein. Das Pfandrecht wird um Mitternacht des achten Tages fällig – in Hartgeld. Der Gouverneur nimmt für Pfandrechte nicht seine eigenen Scheine.“\n\nSie dreht das Hauptbuch, damit du es lesen kannst. Die Schrift ist klein und genau.\n\n„Ihre Scheine tauchen übrigens immer noch auf. Totes Papier. Die Leute heben sie in Schubladen auf, so wie man einen Zahn aufhebt.“",
+      "howFind": "Wie soll ich in acht Tagen vierhundert Mark auftreiben?",
+      "howFindReply": "„So, wie man hier alles findet: bei Niedrigwasser. Harrow Tem am Recherhof lässt Fremde in den Gemeingärten Nachlese halten. Überqueren Sie den Dammweg, solange er trocken ist – der Almanach sagt Ihnen, wann. Und, Fräulein Vask: Salz ist billig, wo es gerecht wird, und teuer, wo nicht. Das Meer entscheidet, was was ist.“",
+      "ifNot": "Und wenn ich es nicht schaffe?",
+      "ifNotReply": "„Dann gehört das Haus der Bank, und Sie sind ihre Mieterin, für vier Mark am Tag. Das ist nicht das Schlimmste. Die halben Unteren Reihen leben so.“ Eine Pause. „Und die andere Hälfte wird es früher oder später auch.“",
+      "paperAgain": "Die Leute nehmen mein Papier wieder.",
+      "countingHouse": "„Das ist mir aufgefallen. Mir fällt alles auf, was durch diesen Schalter geht.“ Sie schraubt ihre Feder zu. „Die Scheine Ihrer Mutter sind nicht schlecht geworden, weil sie nachlässig war, Fräulein Vask. Sie wurden in einer einzigen Woche schlecht, vor sechs Frühjahrsspringtiden, und danach waren die Bücher, die gezeigt hätten, warum, nicht mehr aufzufinden.\n\nSie hat sie nicht hier aufbewahrt. Sie hat sie im alten Kontor der Vasks verwahrt – in dem Viertel, das sich das Meer geholt hat. Es liegt am Tiefpunkt einer Springebbe frei und zu keiner anderen Zeit. Ich würde nach einer Geldkassette suchen. Ich würde dem Gouverneur nicht sagen, dass ich gesucht habe.“",
+      "why": "Warum erzählen Sie mir das?",
+      "whyReply": "„Weil ich Buchhalterin bin“, sagt sie, „und Bücher, die nicht aufgehen, nicht ausstehen kann.“",
+      "ledgerInHand": "Ich habe das Torbuch in der Hand, Odalys.",
+      "confession": "Sie schweigt so lange, wie ein angehaltener Atem dauert.\n\n„Ja. Ich habe das falsche Buch geführt, weil er mich dafür bezahlt hat, und ich habe das echte Ihrer Mutter versteckt, weil ich es nicht übers Herz brachte, es zu verbrennen. Und in jedem Frühjahr seither, wenn Vask-Papier für Pfennige wegging, habe ich es gekauft. Alles, was ich finden konnte.“ Sie schließt eine Schublade auf. Sie ist voller Schuldscheine in der Handschrift deiner Mutter. „Zweihundert Mark Nennwert. Wenn das Wehr Ihnen gehört, sind sie mehr wert als diese Bank. Ich hatte sie immer für Sie bestimmt. Ich hatte auch immer vor, reich zu werden. Sie dürfen entscheiden, was davon ich bekomme.“",
+      "debt": "Dann sind sie eine Schuld, die ich bei Ihnen habe, wie jede andere.",
+      "debtReply": "„Gesprochen wie eine Ausgeberin.“ Sie lächelt beinahe. „Zahlen Sie mich aus, wenn Sie können. Oder lassen Sie es, und sehen Sie, was die Reihen von einer Vask halten, die zweimal ausfällt.“",
+      "watched": "Sie haben zugesehen, wie diese Häuser ertrunken sind.",
+      "watchedReply": "„Ich habe sie gezählt“, sagt sie. „Das ist das Einzige, was ich kann.“",
+      "whoToTell": "Was werden Sie tun, wenn ich das jemandem zeige?",
+      "whoToTellReply": "„Was die Bücher verlangen. Ich würde beim Vogt anfangen, wenn Sie Recht wollen, bei Harrow Tem, wenn Sie Gerechtigkeit wollen, und bei Sabe Quill, wenn Sie Geld wollen. Beim Gouverneur würde ich nicht anfangen, es sei denn, Sie haben schon entschieden, was Sie wert sind.“"
+    },
+    "harrow": {
+      "glean": "Die Buchhalterin bei der Bank sagt, ihr lasst Fremde Nachlese halten.",
+      "gleanCustom": "„Die Buchhalterin bei der Bank.“ Er spuckt, sauber, über den Rand der Planken. „Jo. Brauch der Gemeingärten: Ein Fremder darf pro Ebbe zehn Säcke aus der Ostecke nehmen, keinen mehr. Wir passen auf, und bis zehn zählen können wir alle.\n\nWarte, bis die Gärten trocken liegen – die Pegellatten da draußen sind in Meter eingeteilt; die Gärten fallen ungefähr eine halbe Marke unter dem Roten trocken. Dann reche. Bleib dran; Salz springt nicht von selbst in den Sack. Verkauf hier, oder trag es in die Stadt, wenn der Dammweg eine Weile zu war: Dort zahlen sie besser für das, was sie nicht kriegen konnten.“",
+      "understood": "Zehn Säcke pro Ebbe. Verstanden.",
+      "understoodReply": "„Deine Mutter hatte mal einen Anteil an diesen Gärten. Früher.“ Er wendet sich wieder seinem Rechen zu. „Pass auf das Wasser hinter dir auf. Es kommt schneller zurück, als es gegangen ist.“",
+      "raked": "Ich habe gerecht. Ich habe verkauft. Ich habe Salz in den Stiefeln.",
+      "rakedReply": "„Du rechst wie ein Schreiber. Aber du rechst.“ Er deutet mit dem Kinn nach Osten. „Tamsins alter Schlickschlitten verrottet seit sechs Jahren unter deinem Haus. Ich hab die Jungs heute Morgen eine neue Kufe dranmachen lassen. Er gleitet auf Wasser und auf nassem Schlick und auf sonst nichts – stell ihn auf trockenen Boden, und du trägst ihn. Er liegt am Strand unter deiner Laufplanke.“",
+      "ledger": "Harrow. Sieh dir das an. Sechs Jahre Springtiden.",
+      "ledgerReply": "Er liest es zweimal, langsam, die Lippen bewegend. Dann schließt er es ganz behutsam, wie etwas, das hochgehen könnte. „Zweiundzwanzig Häuser. Aus neun davon hab ich die Möbel getragen.“ Er blickt zum Wehr. „Dann machen wir sie auf. Alle. Soll der Hafen trinken, wofür er gebaut ist. Die Genossenschaft steht mit dir auf dem Damm, Mädchen. Geh und leg die Hebel um.“"
+    },
+    "pell": {
+      "ledger": "Vogt. Die Bank stellt die Tore gegen die Unteren Reihen.",
+      "ledgerReply": "Er wird grau. „Ich habe diese Pfändungen unterschrieben. Jeder lag eine Gezeitentafel bei, und die Tafel war – Gott. Sie stimmte. Sie stimmte, weil sie sie stimmig gemacht haben.“ Er zupft seinen Mantel zurecht. „Ich kann die Bücher der Bank bis Mittag versiegeln. Aber die Dienstordnung für die Tore legt der Halter des Wehrs fest, nicht ich. Wenn diese Urkunde gilt, ist das Ihre Sache. Stellen Sie sie nach der Ordnung und halten Sie sie, und die Halle steht hinter Ihnen.“",
+      "whatDo": "Was macht ein Gezeitenvogt eigentlich?",
+      "whatDoReply": "„Er treibt den Zehnt ein – diese Woche {tithe} vom Hundert –, hält den Seedeich instand, zahlt die Armenhilfe und veröffentlicht die Gezeitentafel, nach der jede Miete, jeder Lohn und jede Hypothek geschrieben wird. Ist die Tafel falsch, ist alles falsch. Also ist die Tafel nie falsch.“ Er sagt es wie ein Gebet."
+    },
+    "sabe": {
+      "ledger": "Was ist das dem Sog wert?",
+      "ledgerReply": "Sabe liest, wie andere essen. „Oh, das ist herrlich. Das ist der Hals des Gouverneurs in sauberer Handschrift.“ Ein Beutel landet auf der Planke zwischen euch. „Der ist dafür, dass ich es als Erste lesen durfte. Und jetzt – ein Drittel des Wehrs. Ich kenne Kapitäne, die ihre Zölle lieber an eine Vask zahlen würden als an eine Bank, und ich weiß, welche von ihnen Fracht fahren, die der Vogt nie zu sehen bekommt. Behalte dieses Pult, Ione. Mach es auf, und du bist eine Woche lang eine Heldin. Behalte es, und du bist ein Haus.“",
+      "place": "Was ist das hier für ein Ort?",
+      "placeReply": "„Ein Schiff, das stehen geblieben ist. Wir kaufen, was der Zehnt teuer macht, und verkaufen, wovon der Vogt nichts hören muss. Keine Scheine – ich halte keine Versprechen anderer Leute – und kein Papier außer unserem eigenen. Bei tiefer Ebbe kannst du über die Sandbank zu uns laufen, oder jederzeit segeln. Lass dich nicht sehen, wie du direkt aus der Halle kommst.“"
+    },
+    "aurel": {
+      "ledger": "Gouverneur. Ich habe das Torbuch gelesen. Und ich halte das Vask-Drittel.",
+      "ledgerReply": "Er erweist dir die Höflichkeit, nichts vorzutäuschen. „Dann wissen Sie, was die Unteren Reihen sind, Fräulein Vask. Sicherheiten. Das waren sie immer; ich habe bloß aufgehört, auf das Wetter zu warten.“ Er schreibt eine Zahl auf und dreht sie zu dir. „Fünfzehnhundert Mark, Hartgeld, für die Urkunde und das Buch. Sie könnten die Börse kaufen. Oder Sie gehen und spielen mit den Hebeln und finden heraus, was diese Stadt mit Leuten macht, die ihr Geld wertlos machen. Kommen Sie zum Pult, wenn Sie entschieden haben, wer Sie sind.“",
+      "daughter": "Ich bin Tamsin Vasks Tochter.",
+      "daughterReply": "„Ich weiß, wer Sie sind. Ihre Mutter glaubte, ein Versprechen sei so viel wert wie der Mensch, der es gibt. Ich glaube, es ist so viel wert wie das, was dahintersteht. Einer von uns ist mit vierhundert Mark Schulden gestorben.“ Er sagt es nicht unfreundlich. „Zahlen Sie das Pfand, Fräulein Vask, und wir müssen nie wieder miteinander reden.“"
+    },
+    "wren": {
+      "knew": "Du kanntest meine Mutter.",
+      "knewReply": "„Tamsin? Sie hat mir Öl gebracht, wenn die Zuteilung der Halle nicht reichte. Das Feuer frisst vier Flaschen die Woche, und sie bezahlen mir drei.“ Er sieht zur Laterne hinauf, wie man ein hustendes Kind ansieht. „Bring mir vier Flaschen, Ione, und ich erzähl dir, was sie mir am Abend vor ihrem Tod gesagt hat. Ich trage es seit elf Jahren mit mir herum. Es ist schwer.“",
+      "oil": "Vier Flaschen Lampenöl, Wren.",
+      "oilReply": "Er füllt den Tank, bevor er ein Wort sagt. Dann: „Sie sagte: Ein Haus können sie pfänden, Wren, eine Tide nicht. Und sie sagte, wenn ihr Mädchen je käme, solle ich sie dorthin schicken, wo das Wasser seine eigenen Bücher führt – zu den Abrechnungssteinen auf dem Moor und zur hohen Zisterne hinter den Mühlen. Ich hab es nie verstanden. Ich glaube, du wirst es gleich.“"
+    },
+    "maud": {
+      "short": "Du siehst aus wie jemand, dem etwas fehlt.",
+      "shortReply": "„Tang. Immer Tang. An der Börse kostet der Ballen {price}, und die Schneider arbeiten nur, wenn die Bänke trocken liegen. Bring mir acht Ballen, und ich zahle über dem Standpreis – und ich habe etwas von deiner Mutter, das du sehen solltest.“",
+      "kelp": "Acht Ballen Tang für die Öfen.",
+      "kelpReply": "„Gesegnet seien deine nassen Füße.“ Sie zählt dir Münzen in die Hand, dann holt sie ein Rezeptbuch herunter und schlägt es bei einem gepressten Schein auf. „Lies das. So sah Geld aus, bevor die Bank uns erklärt hat, was Geld ist.“",
+      "kelpHint": "{amount} → {pay} Mark"
+    },
+    "tobin": {
+      "no8": "Wer wohnt in Nr. 8?",
+      "no8Reply": "„Niemand. Nicht mehr, seit die Bank die Arlecks nach der Frühjahrsflut hinausgesetzt hat. Es verrottet, und die Bank will heute {price} Mark dafür – nach der nächsten Flut weniger, wenn du die Nerven hast zu warten. Mach es heil, und ich kenne zwei Schneider, die zu viert in einem Zimmer schlafen und für einen trockenen Boden Miete zahlen würden.“"
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "Die Abrechnungssteine",
+      "text": "Neun stehende Steine im Kreis, jeder ein wenig höher als der vorige, in jeden eine Jahreszahl gehauen. Der Brauch: ein Stein für jeden Meter der höchsten Tide, die ein Lebender gesehen hat.\n\nAcht sind von Flechten bepelzt. Der neunte ist sauber, hell und sechs Jahre alt."
+    },
+    "cistern": {
+      "title": "Die hohe Zisterne",
+      "text": "Ein Messingpegel, älter als die Bank, gespeist durch einen Durchlass direkt vom offenen Meer: keine Tore zwischen diesem Wasser und dem Mond. Heute zeigt er einen Tidenhub von {range} zu beiden Seiten des Mittels.\n\nJemand hat eine Spalte kleiner Zahlen in den Stein daneben geritzt, Springtide um Springtide. Die letzten Einträge sind in der Handschrift deiner Mutter."
+    },
+    "strongbox": {
+      "title": "Die Geldkassette",
+      "empty": "Jetzt leer und offen zum Meer. Bis zum Sommer gehören die Scharniere den Seepocken.",
+      "underWater": "Sie liegt unter Wasser. Du kannst den Deckel mit dem Fuß ertasten. Den Riegel kriegst du nicht auf, ohne zu ertrinken.",
+      "seized": "Ein eiserner Kasten, mit den Steinplatten eines dachlosen Raums verschraubt. Der Riegel ist von sechs Jahren Salz festgebacken. Du müsstest wissen, dass es einen Grund gibt, ihn aufzubrechen.",
+      "open": "Beim dritten Schlag gibt der Riegel nach.\n\nDarin, in Wachstuch gewickelt und trocken wie am Tag, an dem es gefaltet wurde: ein Hauptbuch in der Handschrift deiner Mutter, jeder je ausgegebene Vask-Schuldschein und was dahinterstand – und unter dem Buch ein einzelnes Blatt mit einem Siegel so groß wie deine Handfläche.\n\n„Ein Drittel des Wehrs, seiner Tore, seines Stollens und seiner Zölle, dem Inhaber Vask.“\n\nHinter dir kentert ganz leise die Tide.",
+      "take": "Urkunde und Hauptbuch nehmen. Los – das Wasser kommt."
+    },
+    "gateLedger": {
+      "lockedTitle": "Ein Buch auf einem Pult",
+      "locked": "Ein schweres Buch, an sein Pult gekettet und mit einer Messingschließe verschlossen, in die SCHLEUSENBANK geprägt ist. Was immer es verzeichnet, es ist nicht für die Öffentlichkeit.",
+      "title": "Das Torbuch",
+      "known": "Du weißt, was darin steht. Du könntest die Hausnummern aufsagen.",
+      "read": "Die Urkunde öffnet die Schließe: Ein Halter darf das Buch der Tore einsehen.\n\nSechs Jahre Springtiden. Die Dienstordnung – gerahmt an der Wand über dir – sagt BEI FLUT OFFEN, damit der Hafen die Sturmflut aufnimmt. Das Buch sagt, in kleiner, genauer Schrift, Springtide um Springtide: TORE BEI FLUT GESCHLOSSEN.\n\nMit geschlossenen Toren kann die Flutwelle nirgendwohin außer an der Küste entlang und in die Unteren Reihen. Neben jedem Eintrag: eine Hausnummer und zwei Wörter. „Pfand eingefordert.“\n\nDu kennst die Schrift. Sie hat dir am ersten Morgen die Schuld deiner Mutter aufgeschrieben.",
+      "take": "Das Buch nehmen."
+    },
+    "bell": {
+      "title": "Die Gezeitenglocke",
+      "text": "Bronze, grün am Rand, aufgehängt, wo der ganze Schelf sie hören kann. Sie wird bei jedem Hoch- und jedem Niedrigwasser geläutet: der eine Klang hier, nach dem jeder Lohn, jede Miete und jedes Darlehen geschrieben wird.",
+      "nextHigh": "Nächstes Hochwasser um {t1} ({l1}); dann Niedrigwasser um {t2}.",
+      "nextLow": "Nächstes Niedrigwasser um {t1} ({l1}); dann Hochwasser um {t2}."
+    },
+    "console": {
+      "title": "Das Torpult",
+      "after": "Drei Messinghebel, so wie du sie verlassen hast. Die Tore sind {state}.",
+      "setOpen": "offen für die Flut",
+      "setHold": "nach der Dienstordnung gestellt, unter deinem Schlüssel",
+      "setSold": "wieder in der Hand der Bank",
+      "chained": "Drei Messinghebel, durch die Griffe verkettet. Ein Schild: NUR AUF URKUNDE DER HALTER.",
+      "nobodyTold": "Die Urkunde würde die Kette öffnen. Deine Hand liegt darauf.\n\nAber was immer du hier tust, der ganze Schelf wird damit aufwachen – und du hast niemandem erzählt, was du gefunden hast. Jemand sollte wissen, warum, bevor das Wasser sich ändert.",
+      "allyHarrow": "Harrow Tem und vierzig Recher stehen über dir auf dem Damm.",
+      "allyReeve": "Das Siegel des Vogts klebt schon an der Tür der Bank.",
+      "allySabe": "Sabe Quills Boote liegen vor den Toren, die Laternen abgeblendet.",
+      "allyMott": "Gouverneur Mott wartet am anderen Ende des Stollens mit einer Geldkassette und zwei Trägern.",
+      "ready": "Die Kette fällt ab. Drei Hebel; sechs Tore; das Meer, das sich von der anderen Seite gegen den Stein lehnt. {who}\n\nDie Dienstordnung hängt gerahmt an der Wand: BEI FLUT OFFEN. Darunter das falsche Buch. In deinem Mantel die Urkunde.",
+      "open": "Alle drei umlegen. Jedes Tor öffnen und es laufen lassen.",
+      "openHint": "Weniger Fluten. Das Papier der Bank brennt.",
+      "hold": "Die Tore nach der Ordnung stellen – und den Schlüssel behalten.",
+      "holdHint": "Du wirst Halterin des Wehrs.",
+      "sell": "Motts fünfzehnhundert nehmen und gehen.",
+      "sellHint": "+{amount} Mark. Die Reihen ertrinken weiter."
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}. {first} reicht. Und du bist das Vask-Mädchen – man sieht es am Kinn.",
+      "warm": "Du musst Tamsin Vasks Tochter sein. Ich bin {first}. Pass auf die Planken auf, die sind nach der Ebbe glitschig.",
+      "frugal": "{name}. Wenn es um Geld geht: Ich habe keins. Wenn es um Arbeit geht: Frag die Tide.",
+      "sly": "Sieh an. Eine Vask, die bei Tageslicht herumspaziert. {first}. Ich höre so einiges, falls du mal etwas gehört haben musst.",
+      "anxious": "Oh – du bist es. Die Tochter. Ich bin {first}. Stimmt das mit dem Pfandrecht? Nein. Geht mich nichts an."
+    },
+    "memory": {
+      "honouredOldNote": [
+        "Ich habe den Schein deiner Mutter elf Jahre aufbewahrt. Du hast ihn zum Nennwert bezahlt. Ich habe es allen erzählt.",
+        "Tamsins Papier, bezahlt von Tamsins Mädchen. Ich hätte nicht gedacht, dass ich das noch erlebe."
+      ],
+      "honoured": [
+        "Dein Schein wurde fällig, und das Geld war da. Das ist seltener, als du denkst."
+      ],
+      "dishonoured": [
+        "Mein Schein. Dein Name drauf. Unbezahlt. Ich habe es nicht vergessen und werde es nicht.",
+        "Ich habe dein Papier in gutem Glauben genommen. Verlang nicht, dass ich es noch mal tue."
+      ],
+      "delivered": [
+        "Die Lieferung kam, als sie gebraucht wurde. Ich weiß noch, wer sie gebracht hat."
+      ],
+      "letDown": [
+        "Du hast gesagt, du bringst es. Du hast es nicht gebracht."
+      ],
+      "lentMoney": [
+        "Ich habe das Darlehen nicht vergessen. Und auch nicht, wann es fällig ist."
+      ],
+      "repaid": [
+        "Wir sind quitt, du und ich. Ich bin gern quitt."
+      ],
+      "gift": [
+        "Das hättest du nicht tun müssen. Ich habe gemerkt, dass du es getan hast."
+      ],
+      "raisedRent": [
+        "Die Miete ist gestiegen. Wir haben gesehen, wessen Name auf der Urkunde steht."
+      ],
+      "easedRent": [
+        "Du hast die Miete gesenkt. Im Fenster steht eine Kerze für dich, wenn du willst."
+      ],
+      "mendedRoof": [
+        "Das Dach hält, und der Boden ist trocken. Zum ersten Mal seit drei Wintern."
+      ],
+      "damp": [
+        "Der Boden ist seit der letzten Springtide nass. Vermieter sind alle ein und derselbe Vermieter."
+      ],
+      "raisedWages": [
+        "Der Lohn stieg, als du das Haus übernommen hast. Dafür arbeiten die Leute anders."
+      ],
+      "cutWages": [
+        "Du hast den Lohn gekürzt. Ich kenne die Summe auf die halbe Mark genau."
+      ],
+      "gaveWork": [
+        "Ich hatte nirgends eine Stelle, bis du die Türen wieder geöffnet hast."
+      ],
+      "heardWell": [
+        "Meine Leute sprechen gut von dir. Auf dem Schelf ist das fast alles, was es gibt."
+      ],
+      "boughtDeed": [
+        "Du hast einen fairen Preis für die Urkunde bezahlt. Ich beschwere mich nicht."
+      ]
+    },
+    "greet": {
+      "fond1": "Ione. Gut. Setz dich einen Moment, das Meer geht nirgendwohin, wo es nicht schon war.",
+      "fond2": "Da ist sie ja. Eine Vask, die zahlt. Sag es leise, sonst will jeder eine.",
+      "cold1": "Ich habe nichts für dich.",
+      "cold2": "Vask. Geh weiter.",
+      "thin1": "Du erwischst mich an einem mageren Tag. Sag, was du brauchst.",
+      "thin2": "Ich habe schon besser gegessen. Was ist?",
+      "rising1": "Das Wasser steigt. Sag es schnell oder sag es im Gehen.",
+      "rising2": "Die Flut ist unterwegs. Was brauchst du?",
+      "falling1": "Die Ebbe läuft. Gute Stunde zum Reden.",
+      "falling2": "Bald Niedrigwasser. Was kann ich für dich tun?"
+    },
+    "work": {
+      "noPlace": "Nirgends eine Stelle. Die Halle zahlt {dole} am Tag, und ein Laib kostet {loaf}. Rechne das mal aus.",
+      "strike": "Die Rechen ruhen. Niemand rührt die Gemeingärten an, bis die Genossenschaft es sagt.",
+      "bareGround": "Der Boden liegt trocken, und wir sind draußen. {units} bisher heute.",
+      "boatsOut": {
+        "one": "Das Wasser ist da, und die Boote sind draußen. {count} Kiste angelandet.",
+        "other": "Das Wasser ist da, und die Boote sind draußen. {count} Kisten angelandet."
+      },
+      "waitEbb": "Nichts zu tun, bis das Wasser geht",
+      "waitFlood": "Nichts zu tun, bis das Wasser kommt",
+      "lowAt": " – Niedrigwasser ist um {time}",
+      "highAt": " – Hochwasser ist um {time}",
+      "idle": "{wait}{when}. Bezahlt werden wir pro Tag, arbeiten lässt uns das Meer.",
+      "idleFor": "Wir stehen herum, weil {good} fehlt. Der Dammweg hat viel zu verantworten.",
+      "turningOut": "{place} bringt heute {units} heraus.",
+      "hauling": "Der Dammweg ist trocken, also fahren wir. Am Hof kaufen, in der Stadt verkaufen, vor dem Wasser zurück.",
+      "causewayUnder": "Der Dammweg ist überspült. Das Salz bleibt am Hof, und die Stadt zahlt für das Vergnügen.",
+      "bank": "Scheine stehen bei {scrip} zur Mark, und Geld kostet {rate} vom Hundert die Woche.",
+      "reeveKept": "Der Zehnt liegt bei {tithe} vom Hundert, und die Halle hält {chest} Mark. Der Seedeich wird gepflegt.",
+      "reeveNotKept": "Der Zehnt liegt bei {tithe} vom Hundert, und die Halle hält {chest} Mark. Der Seedeich wird nicht gepflegt, und ich würde in dieser Springzeit nicht unten schlafen.",
+      "living": "Man kommt durch. An den meisten Tagen.",
+      "wage": "Der Lohn ist {wage} am Tag; ein Laib kostet {loaf}.",
+      "red": "Die Bücher sind die ganze Woche rot. Jemand wird gehen müssen, und rechnen können wir alle.",
+      "doingWell": "Dem Haus geht es gut. Nicht, dass es schnell bei uns ankäme."
+    },
+    "gossip": {
+      "bankShut": "Der Bankschalter ist zu. Meine Schwester hatte vierzig Mark da drin. Hatte.",
+      "bankRun": "Vor der Bank steht eine Schlange, und ich will mich anstellen. Hartgeld ist Hartgeld; Scheine sind ein Versprechen von Aurel Mott.",
+      "scripFalling": "Niemand nimmt Scheine mehr zum Nennwert. {rate} zur Mark heute Morgen an der Börse, Tendenz fallend.",
+      "paperGood": "Am Kai nehmen sie wieder Vask-Papier. Deine Mutter hätte gelacht.",
+      "paperBad": "Ich hab gehört, ein Händler hat einen Schein von dir genommen. Hoffentlich mag er ihn; er wird ihn lange behalten.",
+      "wetHouse": "Bei {place} stand das Meer wieder über der Schwelle. Es sind immer dieselben Häuser, und immer die der Bank.",
+      "storm": "Das Sturmglas fällt. Sturmflut auf Springtide – so verlieren Leute ihre Böden.",
+      "causewayShut": "Der Dammweg ist zu. Salz kostet {town} in der Stadt und {yard} am Hof, für jeden mit einem Boot und Rückgrat.",
+      "friendJobless": "{name} hat keine Stelle mehr, seit sie entlassen wurden. Stolz aber. Nimmt nicht mal einen Laib von mir.",
+      "friendHungry": "{name} isst nicht richtig. Der Lohn reicht nicht mehr so weit wie früher.",
+      "friendLikes": "{name} spricht gut von dir. Ich bilde mir meine eigene Meinung.",
+      "friendDislikes": "{name} sagt, dir sei nicht zu trauen. Ich bilde mir meine eigene Meinung.",
+      "heard": "Schon gehört? {news}",
+      "deadHouse": "{place} ist zu, und die Bank hat die Schlüssel. Jemand mit Hartgeld könnte es wieder aufmachen. Ich nicht.",
+      "want": "Was ich will? {goal}. Ich habe {amount} Mark dafür zurückgelegt."
+    }
+  },
+  "loading": {
+    "almanac": "Almanach wird gelesen",
+    "sounding": "Watt wird gelotet",
+    "raising": "Untere Reihen werden errichtet",
+    "seaIn": "Das Meer wird hereingelassen",
+    "sowing": "Schilf und Tang werden gesät",
+    "waking": "Untere Reihen erwachen",
+    "lowWater": "Niedrigwasser"
+  },
+  "cine": {
+    "intro1": "Auf dem Schelf geht das Meer zweimal am Tag. Besitz ist, was es zurücklässt.",
+    "intro2": "Die Häuser stehen auf Pfählen. Die Miete richtet sich danach, wie oft der Boden nass wird.",
+    "intro3": "Die Schleusenbank hütet das Wehr, gibt die Scheine aus und hält die Pfandrechte.",
+    "intro4": "Deine Mutter starb mit vierhundert Mark Schulden. Sie hinterließ dir das Haus, die Schuld und ihren Namen – hier eine Art Geld."
+  },
+  "districts": {
+    "weir": "Das Wehr",
+    "sluicegate": "Sluicegate",
+    "lowRows": "Untere Reihen",
+    "yard": "Recherhof",
+    "pans": "Die Salzgärten",
+    "drowned": "Ertrunkenes Viertel",
+    "drycrown": "Drycrown",
+    "hulk": "Das Wrack",
+    "flats": "Das Watt",
+    "moor": "Das Hochmoor",
+    "strand": "Der Strand"
+  },
+  "toasts": {
+    "highWater": "Hochwasser – {level}. Die Tide ist gekentert.",
+    "lowWater": "Niedrigwasser – {level}. Die Tide ist gekentert.",
+    "flooding": "{place} läuft voll.",
+    "runStarted": "Ein Ansturm auf die Schleusenbank hat begonnen.",
+    "runOver": "Der Ansturm auf die Bank ist vorbei.",
+    "notePaid": "Dein Schuldschein über {amount} Mark wurde vorgelegt und bezahlt.",
+    "noteUnpaid": "Ein Schuldschein von dir wurde vorgelegt – und du konntest ihn nicht bezahlen.",
+    "welcome": "Tab öffnet dein Hauptbuch. E zum Benutzen, F zum Aufsteigen. Behalte den Pegel im Auge.",
+    "saveFailed": "Spielstand konnte nicht geschrieben werden: Der Browserspeicher ist voll oder blockiert.",
+    "mudskate": "Der Schlickschlitten gehört dir: am Strand unter dem Haus Vask. F zum Aufsteigen.",
+    "tideBehind": "Hinter dir steigt das Wasser. Ab auf höheren Boden.",
+    "rescued": "Die Treibflotte hat dich vor dem Kai aus dem Wasser gefischt. Drei Stunden verloren.",
+    "rescuedLost": {
+      "one": "Die Treibflotte hat dich vor dem Kai aus dem Wasser gefischt – ohne deine {count} Einheit Fracht. Drei Stunden verloren.",
+      "other": "Die Treibflotte hat dich vor dem Kai aus dem Wasser gefischt – ohne deine {count} Einheiten Fracht. Drei Stunden verloren."
+    },
+    "gleaned": "+{amount} ({load}/{cap})"
+  },
+  "prompts": {
+    "stepOff": "Vom Schlickschlitten steigen",
+    "board": "Auf den Schlickschlitten steigen",
+    "talk": "Mit {who} sprechen",
+    "trade": "Handeln: {place}",
+    "bank": "Der Bankschalter",
+    "deed": "Urkundenpfahl – {place}",
+    "notices": "Aushänge lesen",
+    "rakeSalt": "Halten, um Salz zu rechen",
+    "cutKelp": "Halten, um Tang zu schneiden",
+    "priseGlass": "Halten, um altes Soleglas zu lösen",
+    "gleanLeft": {
+      "one": "{action} · noch {count} diese Ebbe",
+      "other": "{action} · noch {count} diese Ebbe"
+    },
+    "custom": "Brauch der Genossenschaft: nicht mehr diese Ebbe",
+    "points": {
+      "vask": "Dein Bett",
+      "tavern": "Ein Zimmer im Slack Water nehmen",
+      "weir": "Das Torpult",
+      "gateledger": "Das Torbuch",
+      "bell": "Die Gezeitenglocke",
+      "strongbox": "Eine am Boden verschraubte Geldkassette",
+      "stones": "Die Abrechnungssteine",
+      "cistern": "Die hohe Zisterne"
+    }
+  },
+  "ui": {
+    "nothingToShow": "Nichts anzuzeigen.",
+    "unreadable": "Diese Seite des Buches konnte nicht gelesen werden.",
+    "unreadableLedger": "Diese Seite des Hauptbuchs konnte nicht gelesen werden."
+  },
+  "hud": {
+    "groundTitle": "Der Boden unter deinen Füßen",
+    "sea": "Das Meer",
+    "ledger": "Hauptbuch",
+    "compass": {
+      "n": "N",
+      "ne": "NO",
+      "e": "O",
+      "se": "SO",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    },
+    "markTitle": "Wohin das Hauptbuch zeigt",
+    "coin": "Hartgeld",
+    "scrip": "Scheine",
+    "yourName": "Dein Name",
+    "satchel": "Tasche",
+    "breath": "Atem",
+    "hintBook": " Buch · ",
+    "hintMap": " Karte · ",
+    "hintJournal": " Tagebuch · ",
+    "hintLedger": " Hauptbuch",
+    "holdToSkip": " halten zum Überspringen",
+    "slack": "Stauwasser",
+    "flooding": "▲ Flut {rate}",
+    "ebbing": "▼ Ebbe {rate}",
+    "hw": "HW",
+    "lw": "NW",
+    "afloat": "Auf dem Schlitten im Wasser.",
+    "outOfDepth": "Du hast keinen Grund mehr.",
+    "highGround": "Hoher Boden. Hierher kommt das Meer nicht.",
+    "driesIn": "Dieser Boden fällt trocken in {span}",
+    "floodsIn": "Dieser Boden läuft voll in {span}",
+    "underForDays": "Tagelang unter Wasser.",
+    "dryForDays": "Tagelang trocken.",
+    "day": "Tag {day}",
+    "onTheMark": "{rate} zur Mark",
+    "glean": {
+      "one": "{count} auflesen",
+      "other": "{count} auflesen"
+    }
+  },
+  "moon": {
+    "springs": "Springtide",
+    "neaps": "Nipptide",
+    "making": "Zunehmend",
+    "takingOff": "Abnehmend"
+  },
+  "weather": {
+    "stormSurge": "Sturm · Sturmflut {surge}",
+    "storm": "Sturm",
+    "rain": "Regen",
+    "mist": "Seenebel",
+    "blowing": "Böig",
+    "fair": "Heiter"
+  },
+  "menu": {
+    "subtitle": "Das Hauptbuch der langen Ebbe",
+    "tagline": "Das Meer ist Uhr, Karte und Geld.",
+    "newGame": "Neues Spiel",
+    "load": "Laden",
+    "howPlayed": "So wird gespielt",
+    "autosave": "Autospeicherung",
+    "slot": "Platz {n}",
+    "slotInfo": "Tag {day}, {clock} · Vermögen {worth}",
+    "empty": "Leer",
+    "overwrite": "Überschreiben",
+    "saveHere": "Hier speichern",
+    "onTheShelf": "Auf dem Schelf",
+    "afterWeir": "Nach dem Wehr",
+    "freeTide": "Freie Tide"
+  },
+  "pause": {
+    "title": "Stauwasser",
+    "subtitle": "Die Welt hält den Atem an.",
+    "save": "Speichern",
+    "quit": "Zum Menü"
+  },
+  "ending": {
+    "closes": "Das Hauptbuch schließt sich",
+    "goOn": "Weiter auf dem Schelf leben"
+  },
+  "settings": {
+    "qualityAria": "Grafikqualität",
+    "quality_low": "niedrig",
+    "quality_medium": "mittel",
+    "quality_high": "hoch",
+    "picture": "Bild",
+    "quality": "Qualität",
+    "fov": "Sichtfeld",
+    "sound": "Ton",
+    "master": "Gesamt",
+    "music": "Musik",
+    "effects": "Effekte",
+    "handPace": "Hand & Tempo",
+    "sensitivity": "Mausempfindlichkeit",
+    "invertY": "Vertikale Sicht umkehren",
+    "timeScale": "Tagesgeschwindigkeit",
+    "hints": "Tastenhinweise zeigen"
+  },
+  "controls": {
+    "mouse": "Maus",
+    "walk": "gehen",
+    "run": "rennen",
+    "jump": "springen",
+    "look": "umsehen",
+    "use": "benutzen / reden / rechen",
+    "board": "auf den Schlitten",
+    "book": "das Buch",
+    "panels": "Karte · Tagebuch · Hauptbuch",
+    "pause": "Pause"
+  },
+  "about": {
+    "intro": "Du bist Ione Vask, heimgekehrt in ein Pfahlhaus mit einem Pfandrecht darauf und einem Namen, den am Tresen niemand annimmt. Auf dem Schelf entscheidet das Meer, was Land ist, was Arbeit ist und was ein Versprechen wert ist. Lies die Tide. Halte dein Wort – oder lerne genau, was es kostet, es nicht zu tun.",
+    "credits": "Ein Originalspiel. Welt, Simulation, Klang und Oberfläche im Code erzeugt – keine geliehenen Assets."
+  },
+  "book": {
+    "title": "Das Buch der Ione Vask",
+    "stamp": "Tag {day} · {clock} · Meer {sea}",
+    "tabs": {
+      "ledger": "Hauptbuch",
+      "almanac": "Almanach",
+      "markets": "Märkte",
+      "houses": "Häuser",
+      "people": "Leute",
+      "map": "Karte",
+      "journal": "Tagebuch",
+      "satchel": "Tasche"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "Hartgeld",
+      "scrip": "Schleusenscheine",
+      "deposit": "Eingezahlt",
+      "goods": "Waren",
+      "deeds": "Urkunden",
+      "shares": "Anteile",
+      "owedToYou": "Forderungen",
+      "bankLoans": "Bankdarlehen (Scheine)",
+      "notesOut": "Deine offenen Schuldscheine",
+      "lien": "Pfandrecht auf das Haus Vask"
+    },
+    "total": "Summe",
+    "netWorth": "Reinvermögen",
+    "namePasses": "Dein Name gilt",
+    "dealersTake": "Händler nehmen",
+    "more": "{amount} mehr",
+    "bankLend": "Die Bank würde leihen",
+    "standing": "Ansehen",
+    "standingLine": "Bank {bank} · Genossenschaft {combine} · Vogt {reeve} · Sog {undertow}",
+    "have": "Was du hast",
+    "owe": "Was du schuldest",
+    "netWorthChart": "Reinvermögen nach Tagen",
+    "lienBanner": "Pfandrecht auf das Haus Vask: {amount} Mark in Hartgeld, fällig {due} ({left}). Bezahl es bei der Bank.",
+    "left": "noch {span}",
+    "pastDue": "überfällig",
+    "bankLoans": "Bankdarlehen",
+    "loanNo": "Nr. {n}",
+    "none": "Keine.",
+    "notes": "Schuldscheine auf deinen Namen",
+    "dishonoured": "geplatzt",
+    "redeem": "Einlösen",
+    "noPaper": "Kein Papier von dir im Umlauf.",
+    "owedToYou": "Forderungen",
+    "nobodyOwes": "Niemand schuldet dir etwas.",
+    "shares": "Anteile",
+    "noShares": "Du hältst keine Anteile. Siehe Häuser.",
+    "deeds": "Urkunden",
+    "flooded": " – überflutet",
+    "perDay": "{amount}/T",
+    "noDeeds": "Du hältst keine Urkunden.",
+    "col": {
+      "loan": "Darlehen",
+      "owedScrip": "Schuld (Scheine)",
+      "ratePerWeek": "Zins /Wo.",
+      "due": "Fällig",
+      "heldBy": "Inhaber",
+      "face": "Nennwert",
+      "by": "Schuldner",
+      "lent": "Verliehen",
+      "toComeBack": "Rückzahlung",
+      "house": "Haus",
+      "youHold": "Dein Anteil",
+      "worth": "Wert",
+      "itsProfit": "Gewinn /Tag",
+      "yourCut": "Dein Anteil /Tag",
+      "property": "Grundstück",
+      "sill": "Schwelle",
+      "value": "Wert",
+      "rentPerDay": "Miete /Tag",
+      "condition": "Zustand",
+      "cover": "Versicherung"
+    }
+  },
+  "almanac": {
+    "now": "jetzt",
+    "beyond": "danach",
+    "seaNow": "Meer jetzt",
+    "longMoon": "Langer Mond",
+    "weather": "Wetter",
+    "surge": "Sturmflut auf der Tide",
+    "wind": "Wind",
+    "gates": "Tore des Wehrs",
+    "gatesBank": "wie die Bank sie stellt",
+    "gatesOpened": "geöffnet",
+    "coming": "Die nächsten drei Tage",
+    "highLow": "Hoch- und Niedrigwasser",
+    "col": {
+      "when": "Wann",
+      "height": "Höhe"
+    },
+    "highWater": "Hochwasser",
+    "lowWater": "Niedrigwasser",
+    "causeway": "Dammweg zum Hof",
+    "underTwoDays": "Die nächsten zwei Tage unter Wasser.",
+    "overSill": "Über der Schwelle beim nächsten Scheitel ({peak})",
+    "sillBy": " · Schwelle {sill} · um {by}",
+    "allDry": "Nichts. Alle Schwellen bleiben den nächsten Tag über trocken.",
+    "forecastNote": "Die Vorhersage geht davon aus, dass das jetzige Wetter hält. Ein fallendes Sturmglas schlägt seine Sturmflut auf jeden Wert hier auf."
+  },
+  "markets": {
+    "costOfLiving": "Lebenshaltung",
+    "money": "Geld auf dem Schelf",
+    "tithe": "Zehnt",
+    "chest": "Kasse des Vogts",
+    "outOfWork": "Ohne Arbeit",
+    "causeway": "Dammweg",
+    "open": "offen",
+    "underWater": "unter Wasser",
+    "midPrices": "Mittelpreise, alle vier Märkte",
+    "col": {
+      "good": "Ware",
+      "gap": "Spanne",
+      "youHold": "Dein Bestand"
+    },
+    "legend": "Grün ist der billigste Markt, Rot der teuerste. Das Wrack zahlt keinen Zehnt und stellt keine Fragen.",
+    "dayByDay": "Der Schelf, Tag für Tag",
+    "scripRate": "Scheinkurs",
+    "outOfWorkPct": "Ohne Arbeit %",
+    "gini": "Ungleichheit (Gini)",
+    "bankRate": "Bankzins % /Wo.",
+    "yourName": "Dein Name"
+  },
+  "houses": {
+    "intro": "Jedes Haus auf dem Schelf führt Buch. Die Hälfte des Tagesgewinns geht an die Eigentümer; die Mehrheit legt den Lohn fest.",
+    "makes": {
+      "carriers": "Fuhren zwischen den Märkten",
+      "tavern": "Getränke und Gerede",
+      "bank": "Kredit",
+      "reeve": "Ordnung, gewissermaßen",
+      "undertow": "was dem Zehnt entgeht"
+    },
+    "lean": "mager",
+    "generous": "großzügig",
+    "yours": "deins",
+    "bankrupt": "bankrott",
+    "makesLabel": "Erzeugt",
+    "hands": "Leute",
+    "wage": "Lohn",
+    "profit": "Gewinn /Tag",
+    "coin": "Hartgeld",
+    "owesBank": "Schuldet der Bank",
+    "worksEbb": "Arbeitet bei Ebbe",
+    "worksFlood": "Arbeitet bei Flut",
+    "reopen": "Wieder öffnen · {amount} Mark",
+    "buy": "{pct} kaufen",
+    "sell": "{pct} verkaufen",
+    "policyLean": "Mager",
+    "policyFair": "Fair",
+    "policyGenerous": "Großzügig"
+  },
+  "people": {
+    "nobody": "Du hast noch niemanden kennengelernt. Geh über die Stege; die Leute hier reden mit denen, die stehen bleiben.",
+    "known": "{met} von {count} Menschen auf dem Schelf kennen dein Gesicht. Was einer von dir hält, sickert langsam zu Freunden und Verwandten durch.",
+    "oldNoteTitle": "Hat noch einen der toten Schuldscheine deiner Mutter",
+    "oldNote": "Vask-Schein {amount}",
+    "owesYou": "schuldet dir {amount}",
+    "line": "{role} · {house} · {trait} · will {goal}",
+    "outOfWorkLower": "ohne Arbeit",
+    "outOfWork": "Ohne Arbeit",
+    "thinksOfYou": "Hält von dir",
+    "opinionOf": "{value} von ±100",
+    "gettingBy": "Kommt zurecht",
+    "dayShort": "T{day}",
+    "remembers": "erinnert sich: {what}",
+    "noMemory": "Hat nichts Besonderes, woran er sich bei dir erinnert."
+  },
+  "journal": {
+    "inHand": "Was ansteht",
+    "theLedger": "das Hauptbuch",
+    "aFavour": "ein Gefallen",
+    "state_done": "erledigt",
+    "state_failed": "gescheitert",
+    "nothing": "Hier steht noch nichts.",
+    "pages": "Seiten des Vask-Hauptbuchs · {found} von {count}",
+    "pagesHint": "Das Hauptbuch deiner Mutter kam mit herausgeschnittenen Seiten zu dir. Sie sind irgendwo auf dem Schelf – manche nur, wenn das Meer es zulässt."
+  },
+  "satchel": {
+    "carrying": "Trägst",
+    "worth": "Wert an der Börse",
+    "gleanLeft": "Nachlese übrig diese Ebbe",
+    "harvested": "Gerecht und geschnitten, insgesamt",
+    "inSatchel": "In der Tasche",
+    "col": {
+      "count": "Menge",
+      "exchangePays": "Börse zahlt",
+      "worth": "Wert",
+      "loft": "Speicher",
+      "holding": "Inhalt",
+      "sill": "Schwelle",
+      "state": "Zustand"
+    },
+    "empty": "Leer. Das Watt gehört jedem, der eine Gezeitentafel lesen kann.",
+    "lofts": "In deinen Speichern",
+    "loftEmpty": "leer",
+    "spoiling": "überflutet – verdirbt",
+    "dry": "trocken"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "Börse",
+      "yard": "Hof",
+      "quay": "Kai",
+      "hulk": "Wrack"
+    },
+    "tender": {
+      "coin": "Hartgeld",
+      "coinNote": "{amount} Mark",
+      "scrip": "Schleusenscheine",
+      "paper": "Eigener Schuldschein",
+      "paperNote": "{rate} zur Mark · bis {limit}",
+      "coinShort": "Hartgeld",
+      "scripShort": "Scheine",
+      "paperShort": "Papier"
+    },
+    "market": {
+      "tithed": "Zehnt {tithe} an den Vogt bei jedem Kauf · Händlerspanne {turn}",
+      "untithed": "Kein Zehnt, keine Quittungen · Händlerspanne {turn}",
+      "payWith": "Zahlen mit",
+      "stockTitle": "{stock} am Stand, üblich sind {usual}",
+      "buy": "Kaufen",
+      "max": "Max.",
+      "sell": "Verkaufen",
+      "all": "Alles",
+      "quote": "{n} für {price} {tender}",
+      "satchel": "Tasche",
+      "dealerCoin": "Hartgeld des Händlers",
+      "sea": "Meer",
+      "cwOpen": "offen · schließt in {span}",
+      "cwUnder": "unter Wasser · {span}",
+      "col": {
+        "onBoards": "Am Stand",
+        "trend": "Trend",
+        "theyPay": "Sie zahlen",
+        "theyAsk": "Sie verlangen",
+        "elsewhere": "Anderswo"
+      },
+      "nothing": "Heute wird hier nichts gehandelt.",
+      "note": "Die Preise bewegen sich mit jedem gekauften oder verkauften Sack. Grün anderswo heißt: dort teurer – hinbringen. Ein Schuldschein auf deinen Namen wird in drei Tagen fällig, in Hartgeld."
+    },
+    "bank": {
+      "sub": "Hüterin des Wehrs, Ausgeberin der Scheine. Darlehen werden in Scheinen vergeben und zurückgezahlt; Pfandrechte in Hartgeld.",
+      "failed": "Der Schalter ist zu. Die Bank ist zusammengebrochen; die Einlagen sind gekürzt, und es wird nichts ausgezahlt.",
+      "run": "Am Schalter steht eine Schlange. Die Inhaber tauschen Scheine in Hartgeld, und die Bank verleiht nichts.",
+      "scripPasses": "Scheine gelten",
+      "reserves": "Reserven",
+      "confidence": "Vertrauen",
+      "lendingRate": "Darlehenszins",
+      "perWeek": "{rate} /Wo.",
+      "yourCoin": "Dein Hartgeld",
+      "yourScrip": "Deine Scheine",
+      "onDeposit": "Eingezahlt",
+      "lienTitle": "Das Pfandrecht auf das Haus Vask",
+      "owedInCoin": "Geschuldet in Hartgeld:",
+      "due": "fällig {when}",
+      "payLien": "Pfandrecht bezahlen",
+      "days": {
+        "one": "{count} Tag",
+        "other": "{count} Tage"
+      },
+      "toRepay": "≈ {amount} Scheine zurückzuzahlen",
+      "borrow": "Leihen",
+      "advance": "Die Bank streckt dir bis zu {limit} in Scheinen vor, zu {rate} pro Woche, gegen deine Urkunden, Anteile, Einlage und dein Ansehen.",
+      "amount": "Betrag",
+      "takeLoan": "Darlehen nehmen",
+      "owe": "Was du der Bank schuldest",
+      "inMarks": "Heute in Mark",
+      "repaySome": "{amount} zurückzahlen",
+      "repayAll": "Alles zurückzahlen",
+      "oweNothing": "Du schuldest der Bank nichts.",
+      "window": "Am Schalter",
+      "deposit": "Hartgeld einzahlen",
+      "depositTitle": "Bringt {rate} pro Woche – solange die Bank steht",
+      "withdraw": "Abheben",
+      "coinToScrip": "Hartgeld → Scheine",
+      "coinToScripTitle": "1 Mark kauft {amount} Scheine",
+      "scripToCoin": "Scheine → Hartgeld",
+      "scripToCoinTitle": "1 Schein bringt {amount} Mark – aus den Reserven der Bank",
+      "drainNote": "Jeder Schein, den du einlöst, zehrt an den Reserven der Bank. Genug davon, von genug Leuten, ist ein Ansturm.",
+      "dishonouredGrowing": "geplatzt – wächst",
+      "redeemNow": "Jetzt einlösen",
+      "nameNote": "Dein Name gilt {rate} zur Mark. Eingelöste Scheine – besonders vorzeitig – heben ihn. Ein geplatzter macht fünf bezahlte zunichte."
+    },
+    "plot": {
+      "post": "Urkundenpfahl",
+      "bare": "Der Pfahl ist leer. Hier ist keine Urkunde eingetragen.",
+      "sub": "{kind} · Urkunde bei {owner}",
+      "kind": {
+        "home": "Wohnhaus",
+        "shop": "Laden",
+        "works": "Werkstatt",
+        "store": "Speicher"
+      },
+      "sill": "Schwelle liegt bei",
+      "peak": "Scheitel in 24 Std.",
+      "dry": "Trocken, nächste 3 Tage",
+      "waterLeaves": "Wasser geht in",
+      "nextFlood": "Nächste Überflutung",
+      "notThisMoon": "nicht in diesem Mond",
+      "timesFlooded": "Mal überflutet",
+      "cover": "Flutversicherung",
+      "coverWritten": "abgeschlossen",
+      "coverNone": "keine",
+      "wetBanner": "Das Meer steht über der Schwelle. Jede Stunde davon kostet das Haus.",
+      "livesHere": "Wer hier wohnt",
+      "worksHere": "Wer hier arbeitet",
+      "hands": {
+        "one": "{count} Arbeiter",
+        "other": "{count} Arbeiter"
+      },
+      "notMet": "Jemand, den du nicht kennst",
+      "behindRent": ", mit der Miete im Rückstand",
+      "nobody": "Niemand. Die Planken quellen.",
+      "asking": "Preis",
+      "marksInCoin": "Mark in Hartgeld",
+      "buyDeed": "Urkunde kaufen",
+      "sound": "In Ordnung",
+      "repair": "Reparieren · {timber} Holz + {marks} Mark",
+      "cancelCover": "Flutversicherung kündigen",
+      "writeCover": "Flutversicherung abschließen · {amount} /Tag",
+      "coverTitle": "Wird jede Mitternacht nach den Quoten des kommenden Tages berechnet. Zahlt die Reparatur, wenn das Wasser geht.",
+      "sellBank": "An die Bank verkaufen · {amount}",
+      "rent": "Miete",
+      "deed": "Die Urkunde",
+      "lienNote": "Die Bank hält ein Pfandrecht über {amount} auf dieses Haus, fällig {due}."
+    },
+    "loft": {
+      "store1": "1 einlagern",
+      "storeAll": "Alles einlagern",
+      "take1": "1 nehmen",
+      "takeAll": "Alles nehmen",
+      "title": "Der Speicher · {used} / {cap}",
+      "inLoft": "Im Speicher",
+      "empty": "Leerer Speicher, leere Tasche.",
+      "note": "Waren in einem überfluteten Speicher verderben stündlich. Kauf, wenn die Stände voll sind, verkauf, wenn der Dammweg zu ist."
+    },
+    "rest": {
+      "title": "Ruhen",
+      "bedCost": "{amount} Mark für das Bett",
+      "wake": "Du wachst auf",
+      "seaThen": "Das Meer dann",
+      "slack": "Stauwasser",
+      "light": "Licht",
+      "day": "Tag",
+      "dark": "Nacht",
+      "hoursShort": "{h} Std.",
+      "intro": "Die Welt wartet nicht, während du schläfst. Tiden kentern, Löhne werden gezahlt, Schuldscheine werden fällig.",
+      "hours": "Stunden",
+      "sleep": "Schlafen"
+    },
+    "notices": {
+      "title": "Das Anschlagbrett",
+      "sub": "Fuhraufträge, nach der Tide. Und was man sich auf dem Schelf erzählt.",
+      "for": "für {who}",
+      "someone": "jemanden",
+      "handOver": "Übergeben",
+      "need": "Fehlen {n}",
+      "take": "Auftrag annehmen",
+      "work": "Fuhraufträge",
+      "col": {
+        "wanted": "Gesucht",
+        "deliverTo": "Liefern an",
+        "by": "Bis",
+        "pays": "Zahlt"
+      },
+      "noWork": "Keine Aufträge ausgehängt. Komm nach Mitternacht wieder.",
+      "missed": "Wer einen Auftrag annimmt und verpasst, den merkt sich der Auftraggeber.",
+      "heard": "Gehört auf dem Schelf",
+      "quiet": "Ruhig. Gib ihm einen Tag."
+    }
+  },
+  "charts": {
+    "firstFigures": "erste Werte um Mitternacht",
+    "day": "Tag {day}",
+    "metresShort": "{n} m",
+    "causeway": "Dammweg",
+    "lowRowsSills": "Schwellen Untere Reihen",
+    "whereYouStand": "dein Standort"
+  }
+}

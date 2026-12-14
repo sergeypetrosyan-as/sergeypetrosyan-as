@@ -1,0 +1,47 @@
+{
+  "how": "Osserva la lampada del ricevitore: lampeggia un messaggio di punti brevi e linee lunghe. Poi ribattilo: tocca per un punto, tieni premuto per una linea e fai pause lunghe quanto le sue.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Spazio"
+      ],
+      "action": "Punto"
+    },
+    {
+      "keys": [
+        "Tieni premuto",
+        "Spazio"
+      ],
+      "action": "Linea"
+    }
+  ],
+  "hud": {
+    "message": "Messaggio",
+    "marks": "Segni"
+  },
+  "game": {
+    "sounder": "RICEVITORE",
+    "tape": "Nastro di carta",
+    "key": "TASTO",
+    "listen": "Ascolta la linea",
+    "listenNote": "Lampo breve = punto, lampo lungo = linea. Contano anche le pause lunghe.",
+    "yourTurn": "Tocca a te",
+    "yourTurnNote": "Tocca per un punto, tieni premuto per una linea. Aspetta di più dove la pausa era lunga.",
+    "stillTalking": "Aspetta: la linea sta ancora parlando.",
+    "received": "Messaggio ricevuto",
+    "receivedNote": "Copia pulita. Il prossimo sarà più lungo.",
+    "tooSoon": "Hai battuto troppo presto: quella pausa era lunga.",
+    "tooLate": "Hai aspettato troppo: quella pausa era breve.",
+    "wantDash": "Quel segno era una linea: tieni premuto il tasto più a lungo.",
+    "wantDot": "Quel segno era un punto: tocca breve.",
+    "quiet": "Hai lasciato tacere la linea.",
+    "loseTitle": "La linea è morta",
+    "winTitle": "Messaggio consegnato",
+    "summary": {
+      "one": "Hai ribattuto {count} messaggio senza errori.",
+      "many": "Hai ribattuto tutti i {count} messaggi senza errori.",
+      "other": "Hai ribattuto tutti i {count} messaggi senza errori."
+    }
+  }
+}

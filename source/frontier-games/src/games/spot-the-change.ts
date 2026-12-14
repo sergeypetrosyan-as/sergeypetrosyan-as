@@ -15,9 +15,9 @@ export default function spotTheChange(ctx: Ctx): Instance {
   let phase: Phase = 'study', t = 0, round = 1, strikes = 0, right = 0, score = 0, answer = 0, flashAt = -1, msg = '';
   let A: Obj[] = [], B: Obj[] = [];
 
-  const svg = h('svg', { viewBox: '0 0 300 240', class: 'sc-svg', role: 'img', 'aria-label': 'Town scene' });
+  const svg = ctx.bindAttr(h('svg', { viewBox: '0 0 300 240', class: 'sc-svg', role: 'img' }), 'aria-label', 'game.sceneAria');
   const hit = h('div', { class: 'sc-hit' });
-  const skip = h('button', { class: 'mw-btn primary', type: 'button', 'data-skip': '' }, 'Ready: flash');
+  const skip = h('button', { class: 'mw-btn primary', type: 'button', 'data-skip': '' }, ctx.text('game.ready'));
   const say = h('p', { class: 'mw-note', role: 'status' });
   const style = h('style', null, `
     .sc{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -48,12 +48,14 @@ export default function spotTheChange(ctx: Ctx): Instance {
     const scene = phase === 'blink' ? null : phase === 'study' ? A : B;
     svg.replaceChildren(h('rect', { x: 0, y: 0, width: 300, height: 240, fill: 'var(--mw-night)' }),
       h('path', { d: 'M0 214 L0 204 L28 204 L34 190 L70 190 L76 204 L120 204 L126 198 L150 198 L156 208 L220 208 L228 186 L270 186 L276 204 L300 204 L300 240 L0 240 Z', fill: 'var(--mw-dusk)', opacity: 0.5 }),
-      ...(scene ? scene.flatMap((o, s) => (o ? [shape(o, s)] : [])) : [h('text', { x: 150, y: 124, 'text-anchor': 'middle', fill: 'var(--mw-ash)', 'font-size': 18 }, 'blink')]));
+      ...(scene ? scene.flatMap((o, s) => (o ? [shape(o, s)] : [])) : [h('text', { x: 150, y: 124, 'text-anchor': 'middle', fill: 'var(--mw-ash)', 'font-size': 18 }, ctx.text('game.blink'))]));
     hit.className = 'sc-hit' + (phase === 'pick' ? ' on' : '');
-    hit.replaceChildren(...Array.from({ length: COLS * ROWS }, (_, s) => h('button', { type: 'button', 'data-slot': s, 'aria-label': `Spot ${Math.floor(s / COLS) + 1}, ${(s % COLS) + 1}`, class: phase === 'result' ? (s === answer ? 'ok' : s === flashAt ? 'no' : '') : '', onclick: () => choosePick(s) })));
+    hit.replaceChildren(...Array.from({ length: COLS * ROWS }, (_, s) => ctx.bindAttr(h('button', { type: 'button', 'data-slot': s, class: phase === 'result' ? (s === answer ? 'ok' : s === flashAt ? 'no' : '') : '', onclick: () => choosePick(s) }), 'aria-label', 'game.spotAria', { row: Math.floor(s / COLS) + 1, col: (s % COLS) + 1 })));
     (skip as HTMLButtonElement).style.visibility = phase === 'study' ? 'visible' : 'hidden';
-    say.textContent = phase === 'study' ? 'Study the town. It will flash and change.' : phase === 'blink' ? '' : phase === 'pick' ? 'What changed? Tap that spot (an empty spot counts if something appeared).' : msg;
-    ctx.hud('Round', `${round}/${ROUNDS}`); ctx.hud('Strikes', `${strikes}/${STRIKES}`); ctx.hud('Score', score);
+    // a live text node per line; the blink shows no line at all
+    const line = phase === 'study' ? 'game.study' : phase === 'blink' ? '' : phase === 'pick' ? 'game.pick' : msg;
+    say.replaceChildren(...(line ? [ctx.text(line)] : []));
+    ctx.hud('hud.round', `${round}/${ROUNDS}`); ctx.hud('hud.strikes', `${strikes}/${STRIKES}`); ctx.hud('common:score', score);
   }
   function begin(): void {
     const slots = shuffle(rand, Array.from({ length: COLS * ROWS }, (_, i) => i));
@@ -77,8 +79,8 @@ export default function spotTheChange(ctx: Ctx): Instance {
   function choosePick(s: number): void {
     if (ctx.finished || phase !== 'pick') return;
     t = 0; phase = 'result'; flashAt = s;
-    if (s === answer) { right++; score += 100 + (STRIKES - strikes) * 20; msg = 'Yes, that is what changed.'; ctx.sfx('good'); }
-    else { strikes++; msg = 'No: the highlighted spot is what changed.'; ctx.sfx('bad'); }
+    if (s === answer) { right++; score += 100 + (STRIKES - strikes) * 20; msg = 'game.right'; ctx.sfx('good'); }
+    else { strikes++; msg = 'game.wrong'; ctx.sfx('bad'); }
     render();
   }
   function update(dt: number): void {
@@ -87,8 +89,8 @@ export default function spotTheChange(ctx: Ctx): Instance {
     if (phase === 'study' && t >= limit) ready();
     else if (phase === 'blink' && t >= 0.5) { phase = 'pick'; t = 0; render(); }
     else if (phase === 'result' && t >= 1.3) {
-      if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'Eyes too slow', detail: `You spotted ${right} of ${round} changes before the third miss.` });
-      else if (round >= ROUNDS) ctx.finish({ result: 'win', score, title: 'Sharp eyes', detail: `${right} of ${ROUNDS} changes spotted.` });
+      if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { right, count: round } });
+      else if (round >= ROUNDS) ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { right, count: ROUNDS } });
       else { round++; begin(); }
     }
   }

@@ -1,0 +1,38 @@
+{
+  "how": "交互に杭を打つ。杭はライバルより多い。打ち終えたら、自分の柵にだけ接する空き地は自分のもの、両方に接する土地は誰のものでもない。ライバル以上で終えよう（同点は自分の勝ち）。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "杭を打つ"
+    }
+  ],
+  "hud": {
+    "board": "区画",
+    "stakesLeft": "残りの杭",
+    "yourLand": "自分の土地",
+    "rivalLand": "ライバルの土地"
+  },
+  "cell": {
+    "yourStake": "{row}行{col}列：自分の杭",
+    "rivalStake": "{row}行{col}列：ライバルの杭",
+    "yourLand": "{row}行{col}列：自分の土地",
+    "rivalLand": "{row}行{col}列：ライバルの土地",
+    "open": "{row}行{col}列：空き地"
+  },
+  "game": {
+    "pass": "パス（杭を1本失う）",
+    "intro": {
+      "other": "区画 {board}：杭は自分 {count} 本、ライバル {rival} 本。空き地を囲い、自分の杭にだけ接するようにしよう。同点は自分の勝ち。"
+    },
+    "thinking": "ライバルが考え中…",
+    "yourTurn": "自分の番だ。",
+    "boardWon": "{you} 対 {rival} で区画を制した。次はもっと広い土地と手ごわいライバルだ。",
+    "winTitle": "郡いちばんの大牧場",
+    "winDetail": "最後の区画を {you} 対 {rival} で制した。",
+    "loseTitle": "ライバルに締め出された",
+    "loseDetail": "区画 {board} は {you} 対 {rival} で終わった。"
+  }
+}

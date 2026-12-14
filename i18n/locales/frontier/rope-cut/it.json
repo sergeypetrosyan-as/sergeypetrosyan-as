@@ -1,0 +1,42 @@
+{
+  "how": "Scorri su una corda, o premi il suo numero, per tagliarla. La lanterna oscilla su quelle rimaste. Cronometra l’ultimo taglio perché cada nella coppa della lampada. Tre lanterne per tre cortili; le stelle valgono punti bonus.",
+  "controls": [
+    {
+      "keys": [
+        "Scorri",
+        "Tocca la corda"
+      ],
+      "action": "Taglia una corda"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Taglia la corda col suo numero"
+    }
+  ],
+  "hud": {
+    "yard": "Cortile",
+    "lanterns": "Lanterne"
+  },
+  "game": {
+    "lamp": "LAMPADA",
+    "lit": "Accesa!",
+    "lost": "Una persa",
+    "winTitle": "La lampada è accesa",
+    "winDetail": {
+      "one": "Tutti i {yards} cortili superati con {count} lanterna di scorta.",
+      "many": "Tutti i {yards} cortili superati con {count} lanterne di scorta.",
+      "other": "Tutti i {yards} cortili superati con {count} lanterne di scorta."
+    },
+    "loseTitle": "Lanterne finite",
+    "loseDetail": "L’ultima lanterna è andata persa nel cortile {yard}."
+  },
+  "pad": {
+    "cut1": "Taglia 1",
+    "cut2": "Taglia 2",
+    "cut3": "Taglia 3"
+  }
+}

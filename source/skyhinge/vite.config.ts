@@ -11,5 +11,6 @@ export default defineConfig({
     target: 'es2022',
     assetsInlineLimit: 0,
   },
-  server: { port: 5220, strictPort: true },
+  // The shared i18n runtime and locale files live outside this package.
+  server: { port: 5220, strictPort: true, fs: { allow: ['.', '../../i18n'] } },
 });

@@ -1,0 +1,42 @@
+{
+  "how": "Deslize o dedo por uma corda, ou aperte o número dela, para cortá-la. O lampião balança nas que sobram. Acerte o tempo do último corte para que ele caia na tigela da lâmpada. Três lampiões para três pátios; estrelas dão pontos extras.",
+  "controls": [
+    {
+      "keys": [
+        "Deslizar",
+        "Tocar a corda"
+      ],
+      "action": "Cortar uma corda"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Cortar a corda pelo número"
+    }
+  ],
+  "hud": {
+    "yard": "Pátio",
+    "lanterns": "Lampiões"
+  },
+  "game": {
+    "lamp": "LÂMPADA",
+    "lit": "Acesa!",
+    "lost": "Um perdido",
+    "winTitle": "A lâmpada está acesa",
+    "winDetail": {
+      "one": "Os {yards} pátios concluídos com {count} lampião de sobra.",
+      "many": "Os {yards} pátios concluídos com {count} lampiões de sobra.",
+      "other": "Os {yards} pátios concluídos com {count} lampiões de sobra."
+    },
+    "loseTitle": "Sem lampiões",
+    "loseDetail": "O último lampião se perdeu no pátio {yard}."
+  },
+  "pad": {
+    "cut1": "Cortar 1",
+    "cut2": "Cortar 2",
+    "cut3": "Cortar 3"
+  }
+}

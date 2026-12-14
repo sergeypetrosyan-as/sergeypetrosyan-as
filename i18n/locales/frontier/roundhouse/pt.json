@@ -1,0 +1,52 @@
+{
+  "how": "Cada locomotiva indica sua baia. Gire a ponte pelo caminho mais curto para que a seta aponte para essa baia antes que o tempo acabe.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Mirar numa baia"
+    },
+    {
+      "keys": [
+        "←",
+        "→"
+      ],
+      "action": "Girar uma baia"
+    }
+  ],
+  "hud": {
+    "shift": "Turno",
+    "enginesIn": "Na rotunda",
+    "wrecks": "Acidentes"
+  },
+  "pad": {
+    "left": "↺ Esquerda",
+    "right": "Direita ↻"
+  },
+  "game": {
+    "turntableAria": "Plataforma giratória com doze baias",
+    "queueAria": "Próximas locomotivas",
+    "then": "Depois:",
+    "engineFor": "Locomotiva para a baia {stall}",
+    "engineReady": "Locomotiva para a baia {stall}: pronta",
+    "swingHint": "Gire a ponte para que a seta aponte para a baia antes que o tempo acabe.",
+    "startHint": "Toque numa baia ou use Esquerda / Direita para girar a ponte.",
+    "stabled": "Locomotiva {n} recolhida.",
+    "wreck": "Acidente! Ela precisava da baia {stall}.",
+    "shiftFirst": "Turno {shift}: as primeiras locomotivas.",
+    "shiftNext": "Turno {shift}: locomotivas mais rápidas.",
+    "winTitle": "Todas as locomotivas recolhidas",
+    "winDetail": {
+      "one": "{count} locomotiva recolhida; acidentes: {wrecks}.",
+      "many": "{count} locomotivas recolhidas; acidentes: {wrecks}.",
+      "other": "{count} locomotivas recolhidas; acidentes: {wrecks}."
+    },
+    "loseTitle": "Rotunda destruída",
+    "loseDetail": {
+      "one": "{count} locomotiva recolhida antes do terceiro acidente.",
+      "many": "{count} locomotivas recolhidas antes do terceiro acidente.",
+      "other": "{count} locomotivas recolhidas antes do terceiro acidente."
+    }
+  }
+}

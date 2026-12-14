@@ -1,0 +1,35 @@
+{
+  "how": "Wait for the bell, then tap Draw as fast as you can. Tap before the bell and you lose the duel. Win three of five.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Space"
+      ],
+      "action": "Draw"
+    }
+  ],
+  "hud": {
+    "duel": "Duel",
+    "won": "Won"
+  },
+  "game": {
+    "bell": "BELL",
+    "draw": "Draw",
+    "wait": "Wait for the bell…",
+    "waitNote": "Tap too soon and the duel is lost.",
+    "duelWon": "You win the duel",
+    "duelLost": "You lose the duel",
+    "falseStart": "You drew before the bell. A false start loses.",
+    "times": "You: {you} ms. Gunslinger: {rival} ms.",
+    "now": "NOW!",
+    "drawNow": "Draw!",
+    "tooSlow": "Too slow. The gunslinger drew first.",
+    "winTitle": "Fastest in town",
+    "loseTitle": "Quicker hands needed",
+    "summary": {
+      "one": "You won {wins} of {count} duel.",
+      "other": "You won {wins} of {count} duels."
+    }
+  }
+}

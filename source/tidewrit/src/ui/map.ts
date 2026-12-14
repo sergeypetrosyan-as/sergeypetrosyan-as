@@ -1,6 +1,7 @@
 import type { GameApi } from '../game/api.ts';
 import { NODE, ROADS, STRIPS, WEIR } from '../world/layout.ts';
 import type { Site } from '../world/layout.ts';
+import { canvasFont, onLangChange, ownerName, siteName, t } from '../i18n.ts';
 import { h, metres } from './dom.ts';
 
 /**
@@ -106,7 +107,10 @@ export function createMap(api: GameApi): MapView {
   };
 
   const label = (g: CanvasRenderingContext2D, text: string, x: number, y: number, bold = false): void => {
-    g.font = `${bold ? 600 : 400} ${bold ? 13 : 11}px "Fraunces Variable", Georgia, serif`;
+    g.font = canvasFont(`${bold ? 600 : 400} ${bold ? 13 : 11}px "Fraunces Variable", Georgia, serif`);
+    // The chart is not mirrored in right-to-left languages; labels stay anchored to their left edge.
+    g.direction = 'ltr';
+    g.textAlign = 'left';
     g.lineWidth = 3;
     g.strokeStyle = 'rgba(233,226,208,0.9)';
     g.strokeText(text, x, y);
@@ -159,7 +163,7 @@ export function createMap(api: GameApi): MapView {
     g.moveTo(px(WEIR.x0), pz(WEIR.z));
     g.lineTo(px(WEIR.x1), pz(WEIR.z));
     g.stroke();
-    label(g, 'The Weir', px((WEIR.x0 + WEIR.x1) / 2) - 22, pz(WEIR.z) + 16, true);
+    label(g, t('map.weir'), px((WEIR.x0 + WEIR.x1) / 2) - 22, pz(WEIR.z) + 16, true);
 
     // Sites.
     sites = api.sites();
@@ -174,13 +178,13 @@ export function createMap(api: GameApi): MapView {
         g.strokeStyle = '#e9e2d0';
         g.lineWidth = 1;
         g.strokeRect(x - 4, y - 4, 8, 8);
-        label(g, s.label, x + 8, y + 4, true);
+        label(g, siteName(s.id, s.label), x + 8, y + 4, true);
       } else g.fillRect(x - 2.5, y - 2.5, 5, 5);
     }
-    label(g, 'The Low Rows', px(-190), pz(-62));
-    label(g, 'The Flats', px(-260), pz(250));
-    label(g, 'Drycrown', px(585), pz(-60));
-    label(g, 'Sluicegate', px(150), pz(-232), true);
+    label(g, t('map.lowRows'), px(-190), pz(-62));
+    label(g, t('map.flats'), px(-260), pz(250));
+    label(g, t('map.drycrown'), px(585), pz(-60));
+    label(g, t('map.sluicegate'), px(150), pz(-232), true);
 
     // Marks.
     for (const m of api.mapMarks()) {
@@ -223,12 +227,12 @@ export function createMap(api: GameApi): MapView {
 
     legend.textContent = '';
     legend.append(
-      h('span', null, h('i', { class: 'lg sea' }), `Sea today at ${metres(level)}`),
-      h('span', null, h('i', { class: 'lg tidal' }), 'Ground the tide takes'),
-      h('span', null, h('i', { class: 'lg mine' }), 'Your deeds'),
-      h('span', null, h('i', { class: 'lg wet' }), 'Flooded now'),
-      h('span', null, h('i', { class: 'lg mark' }), 'The ledger points here'),
-      h('span', { class: 'muted', text: 'North is up. Dashed roads drown.' }),
+      h('span', null, h('i', { class: 'lg sea' }), t('map.legend.sea', { level: metres(level) })),
+      h('span', null, h('i', { class: 'lg tidal' }), t('map.legend.tidal')),
+      h('span', null, h('i', { class: 'lg mine' }), t('map.legend.mine')),
+      h('span', null, h('i', { class: 'lg wet' }), t('map.legend.wet')),
+      h('span', null, h('i', { class: 'lg mark' }), t('map.legend.mark')),
+      h('span', { class: 'muted', text: t('map.legend.north') }),
     );
   };
 
@@ -251,12 +255,17 @@ export function createMap(api: GameApi): MapView {
       return;
     }
     const plot = api.sim.plot(best.id);
-    tip.textContent = plot ? `${best.label} · sill ${metres(plot.elev)} · ${api.sim.ownerName(plot.owner)}` : best.label;
+    const name = siteName(best.id, best.label);
+    tip.textContent = plot ? `${name} · ${t('map.sill', { sill: metres(plot.elev) })} · ${ownerName(api.sim, plot.owner)}` : name;
     tip.style.left = `${((e.clientX - r.left) / r.width) * 100}%`;
     tip.style.top = `${((e.clientY - r.top) / r.height) * 100}%`;
     tip.classList.add('on');
   });
   canvas.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  // Repaint labels and legend in the new language if the chart is showing.
+  onLangChange(() => {
+    if (el.isConnected) refresh();
+  });
 
   return { el, refresh };
 }

@@ -12,7 +12,7 @@ export default function fogMesa(ctx: Ctx): Instance {
 
   const vis = (x: number, y: number): boolean => Math.abs(x - px) + Math.abs(y - py) <= VIS;
   function reveal(): void { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (vis(x, y)) seen[y][x] = true; }
-  function hud(): void { ctx.hud('Water', water); ctx.hud('Steps', steps); }
+  function hud(): void { ctx.hud('hud.water', water); ctx.hud('hud.steps', steps); }
 
   /** The one action: step one square. Rock blocks; scrub costs 2 water; a spring refills once. */
   function step(dx: number, dy: number): void {
@@ -24,8 +24,8 @@ export default function fogMesa(ctx: Ctx): Instance {
     px = nx; py = ny; steps++; water -= COST[t]; ctx.sfx('tap');
     if (t === SPRING && !drunk.has(`${nx},${ny}`)) { drunk.add(`${nx},${ny}`); water += 5; ctx.sfx('good'); }
     reveal(); hud();
-    if (py === 0 && px === ex) { ctx.sfx('win'); ctx.finish({ result: 'win', score: 300 + Math.max(0, water) * 25, title: 'You reached the flag', detail: `Across the mesa in ${steps} steps with ${Math.max(0, water)} water left.` }); }
-    else if (water <= 0) ctx.finish({ result: 'lose', score: py === 0 ? 0 : (H - 1 - py) * 20, title: 'The canteen runs dry', detail: `You got ${H - 1 - py} rows across before the water ended.` });
+    if (py === 0 && px === ex) { ctx.sfx('win'); ctx.finish({ result: 'win', score: 300 + Math.max(0, water) * 25, title: 'game.winTitle', detail: 'game.winDetail', params: { count: steps, water: Math.max(0, water) } }); }
+    else if (water <= 0) ctx.finish({ result: 'lose', score: py === 0 ? 0 : (H - 1 - py) * 20, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: H - 1 - py } });
   }
   const bfs = (): [number, number][] => {
     const D = Array.from({ length: H }, () => Array(W).fill(Infinity)), P: ([number, number] | null)[][] = Array.from({ length: H }, () => Array(W).fill(null));

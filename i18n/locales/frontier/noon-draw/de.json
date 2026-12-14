@@ -1,0 +1,35 @@
+{
+  "how": "Warte auf die Glocke und tippe dann so schnell du kannst auf Ziehen. Tippst du vor der Glocke, verlierst du das Duell. Gewinne drei von fünf.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Leertaste"
+      ],
+      "action": "Ziehen"
+    }
+  ],
+  "hud": {
+    "duel": "Duell",
+    "won": "Siege"
+  },
+  "game": {
+    "bell": "GLOCKE",
+    "draw": "Ziehen",
+    "wait": "Warte auf die Glocke …",
+    "waitNote": "Zu früh – und das Duell ist verloren.",
+    "duelWon": "Duell gewonnen",
+    "duelLost": "Duell verloren",
+    "falseStart": "Du hast vor der Glocke gezogen. Ein Frühstart verliert.",
+    "times": "Du: {you} ms. Revolverheld: {rival} ms.",
+    "now": "JETZT!",
+    "drawNow": "Zieh!",
+    "tooSlow": "Zu langsam. Der Revolverheld war schneller.",
+    "winTitle": "Die schnellste Hand der Stadt",
+    "loseTitle": "Da braucht es flinkere Hände",
+    "summary": {
+      "one": "Du hast {wins} von {count} Duell gewonnen.",
+      "other": "Du hast {wins} von {count} Duellen gewonnen."
+    }
+  }
+}

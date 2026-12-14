@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN JUMP: CYBERWORLD",
+    "description": "MYSTICAL WESTERN JUMP: CYBERWORLD — mistik western havasında yandan kaydırmalı bir platform oyunu. Mystical Western Çekirdeği’ni yeniden kurmak için üç arızalı dünyadaki altı bölümde koş, zıpla ve düşmanları ez."
+  },
+  "title": {
+    "story": "Dijital bir fırtına <b>Mystical Western Çekirdeği</b>’ni çatlatıp şehrin dört bir yanına saçtı. Sen <b>Vee</b>’sin: parlayan vizörlü, çok hızlı botlu bir kurye. Parçaları eve getir.",
+    "menuAria": "Ana menü",
+    "start": "MACERAYA BAŞLA",
+    "continue": "DEVAM ET",
+    "levelSelect": "BÖLÜM SEÇ",
+    "howToPlay": "NASIL OYNANIR",
+    "settings": "AYARLAR",
+    "keys": "<kbd>←</kbd><kbd>→</kbd> koş · <kbd>Space</kbd> zıpla · <kbd>Shift</kbd> depar · <kbd>E</kbd> etkileşim · <kbd>Esc</kbd> duraklat",
+    "progress": "GEÇİLEN {cleared}/{levels} · KIYMIK {shards}/{shardsTotal} · JETON {tokens}/{tokensTotal}",
+    "progressBeaten": " · ÇEKİRDEK ONARILDI"
+  },
+  "hud": {
+    "charge": "Şarj",
+    "livesTitle": "Canlar",
+    "voltsTitle": "Volt — 100 tanesi ekstra can verir",
+    "shardsTitle": "Mystical Western kıymıkları ve atari jetonu",
+    "bossName": "PARAZİT HÜKÜMDARI",
+    "shield": "PULS KALKANI",
+    "overdrive": "AŞIRI GÜÇ"
+  },
+  "touch": {
+    "run": "KOŞ",
+    "jump": "ZIPLA"
+  },
+  "toast": {
+    "oneUp": "+1 CAN"
+  },
+  "float": {
+    "checkpoint": "KONTROL NOKTASI",
+    "secret": "GİZLİ YER!",
+    "shard": "KIYMIK {n}/{total}",
+    "token": "ATARİ JETONU",
+    "shield": "PULS KALKANI",
+    "overdrive": "AŞIRI GÜÇ"
+  },
+  "worlds": {
+    "downtown": "Mystical Western Merkez",
+    "factory": "Siber Fabrika",
+    "glitch": "Arıza Boyutu"
+  },
+  "levels": {
+    "rooftopRun": {
+      "name": "Çatı Koşusu",
+      "intro": "Çekirdeğin ilk parçası çatıların ötesinde bir yere düştü. Git ve al.",
+      "terminal": "OHM // Vee! Parazit Fırtınası Mystical Western Çekirdeği’ni çatlatıp şehre saçtı. Her mahalle çıkış kapısında bir parça saklıyor. Sağa koş, arıza yapan her şeyin üstüne zıpla ve boşluğa dikkat et."
+    },
+    "billboardHeights": {
+      "name": "Reklam Tepeleri",
+      "intro": "Bulvarın üstündeki asansörlere bin. İkinci parça en yüksek çatıda parlıyor.",
+      "terminal": "OHM // Reklam panoları reklamdan fazlasını saklıyor. Asansörler döngüde gidip geliyor, o yüzden onları bekle. Zıpzıplar yaklaşınca zıplar: önce sen üstlerine in."
+    },
+    "assemblyLine": {
+      "name": "Montaj Hattı",
+      "intro": "Parazit fabrika katını ele geçirdi. Durma ve bantları takip et.",
+      "terminal": "OHM // Fabrika artık Parazitle çalışıyor. Lazerler ateş etmeden önce titrer. Çürük plakalar üstünde durursan çöker, o yüzden koşmaya devam et. Dikenliler baştan aşağı sivri: üstünden atla, asla üstüne basma."
+    },
+    "reactorCore": {
+      "name": "Reaktör Çekirdeği",
+      "intro": "Reaktör dalga dalga atıyor. Ritmi oku, darbelerin arasından geç.",
+      "terminal": "OHM // Reaktör zemini dalgalar halinde ark atıyor. Uyarı cızırtısını dinle ve darbelerin arasından geç. Hıza ihtiyacın varsa depar için Shift’i basılı tut."
+    },
+    "phaseShift": {
+      "name": "Faz Kayması",
+      "intro": "Fabrikanın ötesinde şehir anlamını yitiriyor. Zemine değil, ritme güven.",
+      "terminal": "OHM // Fırtına burada başladı. Hayaletler sadece katıyken can yakar ve ancak o zaman ezilebilir. Arıza blokları bir an sonra seni unutur. Durma."
+    },
+    "staticThrone": {
+      "name": "Parazit Tahtı",
+      "intro": "Son parça Parazit Hükümdarı’nda. Saldırılarından sağ çık ve çekirdeğine vur.",
+      "terminal": "OHM // Son parça Parazit Hükümdarı’nda. Yere çakılıyor, ateş saçıyor, dron çağırıyor. Yere çakıldıktan sonra çekirdeği açıkta kalır: üstüne in. Her fazda üç vuruş. Başarabilirsin, Vee."
+    }
+  },
+  "levelSelect": {
+    "title": "BÖLÜM SEÇ",
+    "back": "GERİ",
+    "worldLabel": "DÜNYA {n} · {name}",
+    "gemsAria": "Kıymıklar ve jeton",
+    "notCleared": "Geçilmedi",
+    "locked": "Kilitli"
+  },
+  "howto": {
+    "title": "NASIL OYNANIR",
+    "controls": "Kontroller",
+    "run": "Koş",
+    "jump": "Zıpla. Daha yükseğe için basılı tut",
+    "sprint": "Depar",
+    "drop": "Korkuluktan aşağı in",
+    "read": "Terminali oku",
+    "pauseCheckpoint": "Duraklat · Kontrol noktasına dön",
+    "devices": "Oyun kumandaları da çalışır. Telefonda ekranı yatay çevir ve ekrandaki tuşları kullan.",
+    "rules": "Kurallar",
+    "volts": "<b>Volt</b>: 100 tanesi ekstra can verir.",
+    "shards": "<b>Mystical Western kıymıkları</b>: her bölümde üç tane, çoğu ana yolun dışında. Rütbene sayılır.",
+    "tokens": "<b>Atari jetonları</b>: her bölümde bir tane, gizli bir odada. Retro Vee’nin kilidini açmak için altısını da bul.",
+    "shield": "<b>Puls kalkanı</b>: bir sonraki darbeyi engeller.",
+    "overdrive": "<b>Aşırı güç çekirdeği</b>: 12 saniye boyunca daha hızlı koşu ve çift zıplama.",
+    "prize": "<b>? blokları</b>: alttan vur.",
+    "stomp": "Yuvarlak düşmanların üstüne zıpla.",
+    "spiky": "Kırmızı, dikenli olanların üstüne asla zıplama.",
+    "secrets": "Bazı duvarlar içi boştur. Bir boşluk şüpheli görünüyorsa içine yürü.",
+    "gotIt": "ANLADIM"
+  },
+  "settings": {
+    "title": "AYARLAR",
+    "music": "Müzik",
+    "sfx": "Ses efektleri",
+    "mute": "Tüm sesi kapat",
+    "reducedMotion": "Hareketi azalt (ekran sarsıntısı ve titreme yok)",
+    "timer": "Speedrun sayacını göster",
+    "touch": "Dokunmatik kontroller",
+    "touchAuto": "Otomatik",
+    "touchOn": "Her zaman göster",
+    "touchOff": "Gizle",
+    "skin": "Vee’nin görünümü",
+    "skinClassic": "Klasik",
+    "skinRetro": "Retro",
+    "skinRetroLocked": "Retro (6 jetonun hepsini bul: {tokens}/{total})",
+    "saveOk": "İlerleme bu tarayıcıda otomatik olarak kaydedilir.",
+    "saveBlocked": "Bu tarayıcı depolamayı engelliyor; ilerleme yalnızca sekmeyi kapatana kadar kalır.",
+    "done": "TAMAM",
+    "reset": "İLERLEMEYİ SIFIRLA",
+    "resetConfirm": "SİLMEK İÇİN TEKRAR TIKLA",
+    "resetDone": "İLERLEME SİLİNDİ"
+  },
+  "intro": {
+    "world": "DÜNYA {id} · {name}",
+    "skip": "Başlamak için <kbd>Space</kbd> tuşuna bas ya da dokun"
+  },
+  "dialog": {
+    "aria": "Terminal mesajı",
+    "next": "Devam etmek için <kbd>E</kbd> / <kbd>Space</kbd> tuşuna bas"
+  },
+  "pause": {
+    "title": "DURAKLATILDI",
+    "resume": "DEVAM ET",
+    "checkpoint": "KONTROL NOKTASINA DÖN",
+    "restart": "BÖLÜMÜ YENİDEN BAŞLAT",
+    "settings": "AYARLAR",
+    "mainMenu": "ANA MENÜ",
+    "keys": "<kbd>←</kbd><kbd>→</kbd> koş · <kbd>Space</kbd> zıpla · <kbd>Shift</kbd> depar · <kbd>E</kbd> etkileşim"
+  },
+  "complete": {
+    "title": "BÖLÜM GEÇİLDİ",
+    "titleFinal": "ÇEKİRDEK ONARILDI",
+    "volts": "Volt",
+    "shards": "Kıymıklar",
+    "secrets": "Gizli yerler",
+    "time": "Süre",
+    "bestTime": "Rekor",
+    "newBest": "Yeni kişisel rekor, bu tarayıcıya kaydedildi.",
+    "parNote": "Hedef süre: {par}. S rütbesi için tüm kıymıkları topla ve hedef süreyi geç.",
+    "next": "SONRAKİ BÖLÜM",
+    "theEnd": "SON",
+    "replay": "TEKRAR OYNA",
+    "mainMenu": "ANA MENÜ"
+  },
+  "gameover": {
+    "title": "SİNYAL KAYBOLDU",
+    "body": "Vee’nin canı kalmadı. Voltlar, kıymıklar ve bitirilen bölümlerdeki ilerleme korunur.",
+    "retry": "TEKRAR DENE",
+    "levelSelect": "BÖLÜM SEÇ",
+    "mainMenu": "ANA MENÜ"
+  },
+  "ending": {
+    "title": "ÇEKİRDEK BÜTÜN",
+    "story1": "Parazit Hükümdarı zararsız bir kara dönüşüp dağılıyor. Altı parça Mystical Western Çekirdeği’ne tık diye yerleşiyor ve şehir sokak sokak yeniden ışıldıyor.",
+    "story2": "Ohm bu sefer gerçekten emekli olacağını söylüyor. Vee teslimatlara geri dönüyor ve çatıların üstünden uzun yolu seçiyor.",
+    "stats": "KIYMIK {shards}/{shardsTotal} · JETON {tokens}/{tokensTotal} · REKORLAR TOPLAMI {time}",
+    "unlocked": "Altı atari jetonunun hepsi bulundu: Retro Vee’nin kilidi Ayarlar’da açıldı.",
+    "locked": "Retro Vee’nin kilidini açmak için altı atari jetonunun hepsini bul ({tokens}/{total}). Her bölüm gizli bir odada bir tane saklıyor.",
+    "levelSelect": "BÖLÜM SEÇ",
+    "mainMenu": "ANA MENÜ"
+  },
+  "rotate": "Oynamak için telefonunu yatay çevir.",
+  "fatal": {
+    "title": "BAŞLATILAMADI",
+    "noCanvas": "Canvas 2D kullanılamıyor. Chrome, Edge, Firefox veya Safari’nin güncel bir sürümünü dene.",
+    "crashed": "MYSTICAL WESTERN JUMP başlatılamadı. Ayrıntılar tarayıcı konsolunda."
+  }
+}

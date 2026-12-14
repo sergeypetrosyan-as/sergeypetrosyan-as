@@ -3,7 +3,10 @@ import { heightAt } from '../track/build';
 import type { Frame, RenderBackend } from './backend';
 import { Fx } from './fx';
 import { buildArt, carSprite, LOOKS, type Art } from './textures';
+import { canvasFont, getLang, scoped } from '../../../../i18n/src';
 import { disc, FONT_SLAB, PALETTE, rgba } from '../theme';
+
+const tr = scoped('mystical-western-overdrive');
 
 export type { Frame } from './backend';
 
@@ -67,7 +70,7 @@ export class Renderer implements RenderBackend {
   }
 
   private getArt(f: Frame): Art {
-    const key = `${f.trackIdx}:${f.highContrast ? 1 : 0}`;
+    const key = `${f.trackIdx}:${f.highContrast ? 1 : 0}:${getLang()}`; // signboards carry lettering in the active language
     if (!this.art || this.artKey !== key) {
       this.art = buildArt(f.track.def.palette, f.track.def.seed, f.highContrast);
       this.artKey = key;
@@ -447,10 +450,10 @@ export class Renderer implements RenderBackend {
       g.fillRect(x - w * 1.1, y - hh - th, w * 2.2, Math.max(1, th * 0.12));
       if (w > 70) {
         g.fillStyle = PALETTE.bone;
-        g.font = `700 ${Math.max(10, Math.floor(th * 0.7))}px ${FONT_SLAB}`;
+        g.font = `700 ${Math.max(10, Math.floor(th * 0.7))}px ${canvasFont(FONT_SLAB)}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(`CHECKPOINT ${cp}`, x, y - hh - th / 2 + Math.sin(time * 3) * 0.5);
+        g.fillText(tr('world.checkpoint', { n: cp }).toLocaleUpperCase(getLang()), x, y - hh - th / 2 + Math.sin(time * 3) * 0.5, w * 2.1);
       }
     }
     g.globalAlpha = 1;
@@ -510,10 +513,10 @@ export class Renderer implements RenderBackend {
     g.stroke();
     if (half > 26) {
       g.fillStyle = PALETTE.ink;
-      g.font = `700 ${Math.max(9, Math.floor(bh * 0.7))}px ${FONT_SLAB}`;
+      g.font = `700 ${Math.max(9, Math.floor(bh * 0.7))}px ${canvasFont(FONT_SLAB)}`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(open ? 'SPINE OPEN' : f.gateText, x, y - hh + bh * 0.1);
+      g.fillText((open ? tr('world.spineOpen') : f.gateText).toLocaleUpperCase(getLang()), x, y - hh + bh * 0.1, (half + pw) * 2);
     }
     g.globalAlpha = 1;
   }

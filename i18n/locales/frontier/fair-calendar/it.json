@@ -1,0 +1,42 @@
+{
+  "how": "Tocca gli eventi della fiera per tenerli nel tuo calendario. Gli eventi che si sovrappongono nel tempo non possono restare entrambi. Raggiungi la quota di valore, poi conferma il calendario.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Tieni o togli un evento"
+    },
+    {
+      "keys": [
+        "Conferma"
+      ],
+      "action": "Consegna il calendario"
+    }
+  ],
+  "hud": {
+    "fair": "Fiera",
+    "value": "Valore",
+    "quota": "Quota",
+    "badLocks": "Errori rimasti"
+  },
+  "game": {
+    "lock": "Conferma il calendario",
+    "event": "Evento {ev}, giorni da {from} a {to}, vale {value}",
+    "eventKept": "Evento {ev}, giorni da {from} a {to}, vale {value}, tenuto",
+    "eventClash": "Evento {ev}, giorni da {from} a {to}, vale {value}, in conflitto",
+    "total": "Valore {value} / quota {quota}",
+    "hint": "Tocca un evento per tenerlo. Gli eventi che si sovrappongono non possono restare entrambi.",
+    "collides": "{a} si sovrappone a {b}. Prima togli {b}.",
+    "short": "Solo {value} su {quota}. Scambia gli eventi per più valore senza sovrapposizioni.",
+    "winTitle": "La fiera fila liscia",
+    "winDetail": {
+      "one": "Hai raggiunto ogni quota con ancora {count} errore a disposizione.",
+      "many": "Hai raggiunto ogni quota con ancora {count} errori a disposizione.",
+      "other": "Hai raggiunto ogni quota con ancora {count} errori a disposizione."
+    },
+    "loseTitle": "La fiera è un fiasco",
+    "loseDetail": "Fiera {fair}: il calendario migliore valeva {best}; tu sei arrivato a {value}."
+  }
+}

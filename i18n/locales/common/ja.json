@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "言語",
+    "change": "言語を変更"
+  },
+  "nav": {
+    "arcadeShort": "← アーケード",
+    "backToArcade": "MYSTICAL WESTERN ARCADE に戻る",
+    "catalog": "カタログ",
+    "backToCatalog": "カタログに戻る"
+  },
+  "actions": {
+    "play": "プレイ",
+    "playAgain": "もう一度",
+    "pause": "一時停止",
+    "resume": "再開",
+    "restart": "やり直す",
+    "settings": "設定",
+    "back": "戻る",
+    "close": "閉じる",
+    "continue": "続ける",
+    "done": "完了",
+    "retry": "もう一度挑戦",
+    "next": "次へ"
+  },
+  "sound": {
+    "label": "サウンド",
+    "on": "サウンド オン",
+    "off": "サウンド オフ"
+  },
+  "status": {
+    "loading": "読み込み中…"
+  },
+  "score": "スコア",
+  "best": "ベスト"
+}

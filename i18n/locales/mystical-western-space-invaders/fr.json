@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Un mini-jeu Space Invaders façon observatoire de la frontière, par Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "Système en ligne",
+    "soundToggle": "Activer ou couper le son"
+  },
+  "intro": {
+    "miniGame": "Mini-jeu {number}",
+    "subtitle": "Défends la ligne. Bats le record. Garde le signal en vie."
+  },
+  "layout": {
+    "gameArea": "Zone de jeu et classement"
+  },
+  "hud": {
+    "wave": "Vague",
+    "lives": "Vies"
+  },
+  "canvas": {
+    "label": "Jeu Space Invaders. Déplace-toi avec les flèches gauche et droite, tire avec la barre d’espace."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Transmission entrante",
+      "title": "Prêt, pilote ?",
+      "text": "Pilote ton vaisseau, esquive les envahisseurs et tiens le plus longtemps possible.",
+      "button": "Lancer la mission"
+    },
+    "won": {
+      "eyebrow": "Mission accomplie",
+      "title": "Vague repoussée !",
+      "text": "Vague {wave} repoussée. La flotte bat en retraite — prêt pour une autre partie ?"
+    },
+    "lost": {
+      "eyebrow": "Mission échouée",
+      "title": "Signal perdu",
+      "text": "Score final : {score}. La ligne a besoin de toi, pilote."
+    },
+    "keyHint": "Bouger <kbd>←</kbd> <kbd>→</kbd> ou <kbd>A</kbd> <kbd>D</kbd> · Tirer <kbd>Espace</kbd>"
+  },
+  "legend": {
+    "ship": "Ton vaisseau",
+    "invaders": "Envahisseurs",
+    "note": "Bloque-les avant la ligne"
+  },
+  "controls": {
+    "label": "Commandes tactiles",
+    "left": "Aller à gauche",
+    "right": "Aller à droite",
+    "fire": "Tirer"
+  },
+  "brief": {
+    "title": "Briefing de mission",
+    "text": "Une flotte inconnue approche. Prends les commandes de l’intercepteur et repousse chaque vague avant que les envahisseurs ne percent la ligne.",
+    "objective": "Objectif",
+    "objectiveValue": "Vagues à repousser",
+    "threat": "Niveau de menace",
+    "threatValue": "Critique",
+    "controls": "Commandes",
+    "controlsValue": "Clavier / tactile"
+  },
+  "leaderboard": {
+    "title": "Classement local",
+    "note": "Tes meilleures parties sur cet appareil.",
+    "empty": "Aucune partie pour l’instant. Entre dans l’histoire.",
+    "pilot": "Pilote",
+    "clear": "Effacer les scores locaux",
+    "confirmClear": "Effacer le classement local de cet appareil ?"
+  },
+  "tip": {
+    "title": "Conseil de pilote",
+    "text": "Reste en mouvement. Une cible immobile est une cible facile."
+  },
+  "footer": {
+    "tagline": "Conçu par amour du code propre."
+  }
+}

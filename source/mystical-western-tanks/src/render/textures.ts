@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { canvasFont } from '../../../../i18n/src';
 
 /**
  * Procedural canvas textures (no external assets). Each generator is cached
@@ -234,7 +235,13 @@ export function signTexture(text: string, color: string): THREE.Texture {
   g.strokeStyle = 'rgba(211, 185, 183, 0.45)';
   g.strokeRect(8, 8, 496, 80);
   g.setLineDash([]);
-  g.font = '700 50px "Zilla Slab", Georgia, serif';
+  // Translated lettering can be longer than the English; shrink to fit the plank.
+  let size = 50;
+  g.font = canvasFont(`700 ${size}px "Zilla Slab", Georgia, serif`);
+  while (size > 22 && g.measureText(text).width > 470) {
+    size -= 2;
+    g.font = canvasFont(`700 ${size}px "Zilla Slab", Georgia, serif`);
+  }
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.shadowColor = color;

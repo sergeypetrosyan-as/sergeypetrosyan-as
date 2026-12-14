@@ -1,0 +1,63 @@
+{
+  "how": "从手牌中出一张牌，庄家会按一条秘密规则回答“接受”或“拒绝”。谨慎选择试探（共 8 次），然后从列表中说出规则。猜错两次可以原谅，第三次就输了。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "出牌，然后说出规则"
+    },
+    {
+      "keys": [
+        "1",
+        "6"
+      ],
+      "action": "出第 1 至 6 张牌"
+    }
+  ],
+  "hud": {
+    "testsLeft": "剩余试探",
+    "guessesLeft": "剩余猜测"
+  },
+  "game": {
+    "hand": "你的手牌：点击一张牌出给庄家",
+    "accepted": "接受",
+    "rejected": "拒绝",
+    "nameRule": "说出规则",
+    "intro": "出一张牌，看看庄家接受什么。",
+    "isAccepted": "{card}：接受。",
+    "isRejected": "{card}：拒绝。",
+    "noTestsLeft": "试探已用完：说出规则吧。",
+    "offer": "出牌 {card}",
+    "wrongGuess": {
+      "other": "不是“{rule}”。还剩 {count} 次猜测。"
+    },
+    "winTitle": "规则已破解",
+    "winDetail": {
+      "other": "庄家的规则是“{rule}”，你用了 {count} 次试探就找到了。"
+    },
+    "loseTitle": "庄家笑了",
+    "loseDetail": "规则是“{rule}”。"
+  },
+  "suits": {
+    "spades": "黑桃 {rank}",
+    "hearts": "红桃 {rank}",
+    "diamonds": "方块 {rank}",
+    "clubs": "梅花 {rank}"
+  },
+  "rules": {
+    "redSuits": "红色花色",
+    "blackSuits": "黑色花色",
+    "evenRanks": "偶数点",
+    "oddRanks": "奇数点",
+    "rank6Up": "6 点及以上",
+    "rank5Down": "5 点及以下",
+    "heartsSpades": "红桃或黑桃",
+    "diamondsClubs": "方块或梅花",
+    "primeRanks": "质数点（2 3 5 7）",
+    "redEven": "红色且偶数",
+    "black8Up": "黑色或 8 点及以上",
+    "rank3To8": "3 到 8 点"
+  }
+}

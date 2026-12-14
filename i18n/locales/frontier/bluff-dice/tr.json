@@ -1,0 +1,66 @@
+{
+  "how": "Sen ve rakibin üçer gizli zar tutuyorsunuz. Tüm masada aynı yüzden kaç zar olduğuna dair teklif ver, sonra artır ya da blöf de. Yanılan bir zar kaybeder; üç zarını da ilk kaybeden oyunu kaybeder.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "Yüz"
+      ],
+      "action": "Teklifi seç"
+    },
+    {
+      "keys": [
+        "Teklif ver"
+      ],
+      "action": "Teklifi yap"
+    },
+    {
+      "keys": [
+        "Blöf de"
+      ],
+      "action": "Son teklife itiraz et"
+    }
+  ],
+  "hud": {
+    "yourDice": "Zarların",
+    "rivalDice": "Rakibin zarları",
+    "rounds": "Turlar"
+  },
+  "game": {
+    "rival": "Rakip",
+    "yourDiceNote": "Zarların (yalnızca sen görürsün)",
+    "rivalDiceAria": "Rakibin zarları",
+    "yourDiceAria": "Zarların",
+    "fewer": "Azalt",
+    "more": "Artır",
+    "callBluff": "Blöf de",
+    "nextRound": "Sonraki tur",
+    "hiddenDie": "Gizli zar",
+    "dieAria": "Zar: {face}",
+    "faceAria": "Yüz {face}",
+    "bidButton": "Teklif {n} × {face}",
+    "youOpen": "Teklifi sen açıyorsun.",
+    "youBidStatus": "Teklifin: {n} × {face}",
+    "rivalBids": "Rakibin teklifi: {n} × {face}. Artır ya da blöf de.",
+    "rivalThinks": "Teklifin {n} × {face}. Rakip düşünüyor…",
+    "hint": {
+      "one": "Masada {count} zar var. Sende {face} yüzünden {mine} tane var; masada yaklaşık {expect} bekle.",
+      "other": "Masada {count} zar var. Sende {face} yüzünden {mine} tane var; masada yaklaşık {expect} bekle."
+    },
+    "youCallStands": "Blöf dedin. Masada {real} × {face} var, teklif {bid} idi: teklif geçerli. Bir zar kaybediyorsun.",
+    "youCallBluff": "Blöf dedin. Masada {real} × {face} var, teklif {bid} idi: blöfmüş. Rakip bir zar kaybediyor.",
+    "rivalCallStands": "Rakip blöf dedi. Masada {real} × {face} var, teklif {bid} idi: teklif geçerli. Rakip bir zar kaybediyor.",
+    "rivalCallBluff": "Rakip blöf dedi. Masada {real} × {face} var, teklif {bid} idi: blöfmüş. Bir zar kaybediyorsun.",
+    "winTitle": "Çelik gibi sinirler",
+    "winSummary": {
+      "one": "Rakibin zarı kalmadı. Sende {count} zar kaldı.",
+      "other": "Rakibin zarı kalmadı. Sende {count} zar kaldı."
+    },
+    "loseTitle": "Blöfün yakalandı",
+    "loseSummary": {
+      "one": "{count} turun sonunda bütün zarlarını kaybettin.",
+      "other": "{count} turun sonunda bütün zarlarını kaybettin."
+    }
+  }
+}

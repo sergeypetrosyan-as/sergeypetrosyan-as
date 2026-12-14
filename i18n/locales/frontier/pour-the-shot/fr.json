@@ -1,0 +1,33 @@
+{
+  "how": "Maintenez pour verser dans le verre et relâchez sur la ligne pointillée. La ligne s’efface à mesure que le verre se remplit : jugez le filet. Gardez le total renversé sous la limite sur les cinq verres.",
+  "controls": [
+    {
+      "keys": [
+        "Maintenir",
+        "Espace"
+      ],
+      "action": "Verser"
+    },
+    {
+      "keys": [
+        "Relâcher"
+      ],
+      "action": "Arrêter"
+    }
+  ],
+  "hud": {
+    "glass": "Verre",
+    "spill": "Renversé"
+  },
+  "game": {
+    "holdToPour": "Maintenir pour verser",
+    "ready": "Mémorisez la ligne, puis maintenez pour verser",
+    "pouring": "Relâchez en atteignant la ligne",
+    "overflow": "Débordement : {amount} de trop",
+    "overLine": "{amount} au-dessus de la ligne",
+    "shortLine": "{amount} sous la ligne",
+    "winTitle": "Main sûre",
+    "loseTitle": "Le comptoir est inondé",
+    "summary": "Total renversé : {spill} pour une limite de {limit}."
+  }
+}

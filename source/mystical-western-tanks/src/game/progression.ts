@@ -71,8 +71,10 @@ export interface Rewards {
   credits: number;
   levelsGained: number;
   newLevel: number;
-  /** Items whose level requirement was just met. */
+  /** Items whose level requirement was just met (English names, kept for compatibility). */
   unlocked: string[];
+  /** The same items as ids, so the results screen can name them in the active language. */
+  unlockedItems: ShopItem[];
 }
 
 export function computeRewards(s: MatchSummary): { xp: number; credits: number } {
@@ -103,10 +105,11 @@ export function applyMatch(p: Profile, s: MatchSummary): Rewards {
   st.bestStreak = Math.max(st.bestStreak, s.bestStreak);
   st.playTime += s.duration;
   const unlocked: string[] = [];
-  for (const h of Object.values(HULLS)) if (h.unlockLevel > before && h.unlockLevel <= p.level) unlocked.push(h.name);
-  for (const w of Object.values(WEAPONS)) if (w.unlockLevel > before && w.unlockLevel <= p.level) unlocked.push(w.name);
-  for (const pt of PAINTS) if (pt.unlockLevel > before && pt.unlockLevel <= p.level) unlocked.push(pt.name);
-  return { xp, credits, levelsGained: p.level - before, newLevel: p.level, unlocked };
+  const unlockedItems: ShopItem[] = [];
+  for (const h of Object.values(HULLS)) if (h.unlockLevel > before && h.unlockLevel <= p.level) { unlocked.push(h.name); unlockedItems.push({ kind: 'hull', id: h.id }); }
+  for (const w of Object.values(WEAPONS)) if (w.unlockLevel > before && w.unlockLevel <= p.level) { unlocked.push(w.name); unlockedItems.push({ kind: 'weapon', id: w.id }); }
+  for (const pt of PAINTS) if (pt.unlockLevel > before && pt.unlockLevel <= p.level) { unlocked.push(pt.name); unlockedItems.push({ kind: 'paint', id: pt.id }); }
+  return { xp, credits, levelsGained: p.level - before, newLevel: p.level, unlocked, unlockedItems };
 }
 
 export type ShopItem = { kind: 'hull'; id: HullId } | { kind: 'weapon'; id: WeaponId } | { kind: 'paint'; id: string };

@@ -7,11 +7,13 @@ on:
   push:
     branches: [main]
     paths:
+      - 'i18n/**'
       - 'source/skyhinge/**'
       - 'games/skyhinge/**'
       - '.github/workflows/skyhinge-build.yml'
   pull_request:
     paths:
+      - 'i18n/**'
       - 'source/skyhinge/**'
       - 'games/skyhinge/**'
   workflow_dispatch:

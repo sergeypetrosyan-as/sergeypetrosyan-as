@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
 
@@ -27,11 +28,11 @@ export default function lassoLoop(ctx: Ctx): Instance {
     const dx = Math.abs(lp.x - s.x);
     return s.state === 'run' && lp.r >= dx + 0.75 * s.hw && lp.r <= dx + 1.6 * s.hw;
   };
-  function hud(): void { ctx.hud('Herd', `${Math.min(round + 1, 3)}/3`); ctx.hud('Roped', caught); ctx.hud('Misses left', MISSES - miss); }
+  function hud(): void { ctx.hud('hud.herd', `${Math.min(round + 1, 3)}/3`); ctx.hud('hud.roped', caught); ctx.hud('hud.missesLeft', MISSES - miss); }
   function startRound(): void { spawned = 0; spawnT = 0.8; steers = []; hud(); }
   function addMiss(): void {
     miss++; ctx.sfx('bad'); hud();
-    if (miss >= MISSES) ctx.finish({ result: 'lose', score, title: 'The herd got away', detail: `You roped ${caught} steers before the third miss.` });
+    if (miss >= MISSES) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { count: caught } });
   }
   /** The one player action: throw. */
   function throwLoop(): void {
@@ -60,7 +61,7 @@ export default function lassoLoop(ctx: Ctx): Instance {
       if (s.x < -40 || s.x > W + 40) { s.state = 'gone'; addMiss(); if (ctx.finished) return; }
     }
     if (spawned >= R.n && steers.every((s) => s.state !== 'run')) {
-      if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score: score + (MISSES - miss) * 100, title: 'Whole herd roped', detail: `You roped ${caught} steers with ${MISSES - miss} misses to spare.` });
+      if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score: score + (MISSES - miss) * 100, title: 'game.winTitle', detail: 'game.winSummary', params: { count: caught, spare: MISSES - miss } });
       else { brk = 1.2; ctx.sfx('win'); }
     }
   }
@@ -96,8 +97,8 @@ export default function lassoLoop(ctx: Ctx): Instance {
       g.strokeStyle = c.tan; g.lineWidth = 2; g.setLineDash([6, 7]); g.lineDashOffset = -t * 40;
       g.beginPath(); g.ellipse(lx, ly, lr, lr * 0.5, 0, 0, 7); g.stroke(); g.setLineDash([]);
     }
-    g.fillStyle = c.bone; g.font = '600 15px sans-serif'; g.textAlign = 'center';
-    g.fillText(cool > 0 ? 'Coiling the rope...' : brk > 0 ? 'Next herd' : 'Tap to throw when the loop circles a steer', W / 2, 30);
+    g.fillStyle = c.bone; g.font = canvasFont('600 15px sans-serif'); g.textAlign = 'center';
+    g.fillText(ctx.t(cool > 0 ? 'game.coiling' : brk > 0 ? 'game.nextHerd' : 'game.hint'), W / 2, 30, W - 24);
   }
 
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => { e.preventDefault(); throwLoop(); });

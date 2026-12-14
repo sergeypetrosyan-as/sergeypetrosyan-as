@@ -1,0 +1,52 @@
+{
+  "how": "La cueva está a oscuras. Pulsa Eco para oír hasta dónde llega cada dirección antes de que una pared devuelva el sonido, y luego camina hasta la salida de la estrella. Los pasos, los choques y los ecos gastan aire.",
+  "controls": [
+    {
+      "keys": [
+        "← ↑ ↓ →",
+        "WASD"
+      ],
+      "action": "Avanzar una casilla"
+    },
+    {
+      "keys": [
+        "Espacio",
+        "Botón Eco"
+      ],
+      "action": "Lanzar eco en las cuatro direcciones (2 de aire)"
+    }
+  ],
+  "hud": {
+    "cave": "Cueva",
+    "air": "Aire"
+  },
+  "game": {
+    "ping": "Eco",
+    "hint": "Flechas: moverse. Espacio: eco ({cost} de aire).",
+    "caveIntro": "Cueva {n}: encuentra la salida de la estrella en la oscuridad.",
+    "noAir": "No queda aire para un eco.",
+    "echoes": "Ecos: {list}",
+    "echoDir": "{d} {n}",
+    "listSep": ", ",
+    "winTitle": "Afuera, bajo las estrellas",
+    "winSummary": "Las tres cuevas superadas con {air} de aire de sobra.",
+    "loseTitle": "Se acabó el aire",
+    "loseSummary": {
+      "one": "Estabas a {count} paso de la salida en la cueva {cave}.",
+      "many": "Estabas a {count} de pasos de la salida en la cueva {cave}.",
+      "other": "Estabas a {count} pasos de la salida en la cueva {cave}."
+    }
+  },
+  "dir": {
+    "up": "arriba",
+    "right": "derecha",
+    "down": "abajo",
+    "left": "izquierda"
+  },
+  "thud": {
+    "up": "¡Pum! Pared arriba.",
+    "right": "¡Pum! Pared a la derecha.",
+    "down": "¡Pum! Pared abajo.",
+    "left": "¡Pum! Pared a la izquierda."
+  }
+}

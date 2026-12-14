@@ -3,8 +3,8 @@
   "title": "Gopher Holes",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:37:31.039Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:35.022Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/gopher-holes/"
+      "detail": "http://localhost:5407/games/gopher-holes/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"t\":3,\"score\":0,\"lives\":3,\"up\":\"000000000\"} -> {\"t\":6,\"score\":0,\"lives\":3,\"up\":\"100000000\"}"
+      "detail": "{\"t\":3,\"score\":0,\"lives\":3,\"up\":\"000000000\"} -> {\"t\":11,\"score\":0,\"lives\":3,\"up\":\"100000000\"}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":450,\"title\":\"Sundown, field cleared\",\"detail\":\"450 points with 3 hat spares left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":450,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"score\":450,\"goal\":180,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Sheriff’s hat hit\",\"detail\":\"You tapped three sheriff’s hats after 0 gophers.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.hatTitle\",\"detail\":\"game.hatSummary\",\"params\":{\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

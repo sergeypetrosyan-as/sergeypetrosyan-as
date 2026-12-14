@@ -7,6 +7,7 @@ import type { Settings } from '../storage/save.ts';
 import type { Fx } from './fx.ts';
 import { grain } from '../../../../design/19_mystical-western/primitives.mjs';
 import { C, FONT, rgba } from './theme.ts';
+import { clock, font, num, t } from '../i18n.ts';
 
 export interface StickView {
   active: boolean;
@@ -168,7 +169,7 @@ export class Visor {
       const sp = project(p.x, p.y, 26);
       if (!sp) continue;
       ctx.globalAlpha = Math.min(1, p.life / 0.3);
-      ctx.font = `${p.big ? 700 : 600} ${Math.round((p.big ? 16 : 13) * u)}px ${MONO}`;
+      ctx.font = font(`${p.big ? 700 : 600} ${Math.round((p.big ? 16 : 13) * u)}px ${MONO}`);
       ctx.strokeStyle = rgba(C.ink, 0.85);
       ctx.lineWidth = 3 * u;
       ctx.strokeText(p.text, sp.x, sp.y);
@@ -179,8 +180,8 @@ export class Visor {
     ctx.textBaseline = 'alphabetic';
   }
 
-  private text(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, font: string, color: string, align: CanvasTextAlign = 'left'): number {
-    ctx.font = font;
+  private text(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, f: string, color: string, align: CanvasTextAlign = 'left'): number {
+    ctx.font = font(f);
     ctx.textAlign = align;
     ctx.fillStyle = rgba(C.ink, 0.75);
     ctx.fillText(t, x + 1, y + 1);
@@ -190,8 +191,8 @@ export class Visor {
   }
 
   /** Numbers with tabular figures: every digit sits in a cell as wide as the widest digit, so timers never jitter. */
-  private nums(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, font: string, color: string, align: CanvasTextAlign = 'left'): number {
-    ctx.font = font;
+  private nums(ctx: CanvasRenderingContext2D, t: string, x: number, y: number, f: string, color: string, align: CanvasTextAlign = 'left'): number {
+    ctx.font = font(f);
     const cell = Math.max(...'0123456789'.split('').map((d) => ctx.measureText(d).width));
     const widths = [...t].map((ch) => (ch >= '0' && ch <= '9' ? cell : ctx.measureText(ch).width));
     const total = widths.reduce((a, b) => a + b, 0);
@@ -243,10 +244,16 @@ export class Visor {
   private drawReadout(ctx: CanvasRenderingContext2D, W: number, H: number, u: number, w: World, fx: Fx, time: number): void {
     const p = w.player;
     const pad = Math.round(18 * u);
-    const labelW = 62 * u;
+    const sans12 = `600 ${Math.round(13 * u)}px ${DISPLAY}`;
+    // the label column grows for longer translations (English keeps the original 62 px)
+    const hullLabel = t('hud.hull');
+    const essenceLabel = t('hud.essence');
+    const reserveLabel =
+      w.levels.siphon <= 0 ? '' : w.levels.bulwark > 0 ? (p.fieldOn ? t('hud.fieldUp') : p.hold ? t('hud.holding') : t('hud.charging')) : t('hud.reserve');
+    ctx.font = font(sans12);
+    const labelW = Math.max(62 * u, Math.max(ctx.measureText(hullLabel).width, ctx.measureText(essenceLabel).width, ctx.measureText(reserveLabel).width) + 10 * u);
     const bw = Math.min(220 * u, W * 0.3);
     const bx = pad + labelW;
-    const sans12 = `600 ${Math.round(13 * u)}px ${DISPLAY}`;
     const mono = (px: number) => `600 ${Math.round(px * u)}px ${MONO}`;
     const dimP = rgba(C.bone, 0.62);
 
@@ -279,23 +286,23 @@ export class Visor {
     // Hull
     let y = pad + 10 * u;
     const low = p.hp / p.maxHp < 0.3;
-    this.text(ctx, 'Hull', pad, y + 1 * u, sans12, low ? PAL.signal : PAL.phosphor);
+    this.text(ctx, hullLabel, pad, y + 1 * u, sans12, low ? PAL.signal : PAL.phosphor);
     this.bar(ctx, bx, y - 9 * u, bw, 10 * u, p.hp / p.maxHp, low ? PAL.signal : PAL.phosphor, Math.max(4, Math.round(p.maxHp / 20)), u);
     let vx = bx + bw + 8 * u;
-    vx += this.nums(ctx, String(Math.ceil(p.hp)), vx, y + 1 * u, mono(15), low ? PAL.signal : PAL.phosphor);
-    this.nums(ctx, `/${p.maxHp}`, vx + 2 * u, y + 1 * u, mono(12), dimP);
+    vx += this.nums(ctx, num(Math.ceil(p.hp)), vx, y + 1 * u, mono(15), low ? PAL.signal : PAL.phosphor);
+    this.nums(ctx, `/${num(p.maxHp)}`, vx + 2 * u, y + 1 * u, mono(12), dimP);
 
     // Essence / level
     y += 22 * u;
-    this.text(ctx, 'Essence', pad, y + 1 * u, sans12, PAL.essence);
+    this.text(ctx, essenceLabel, pad, y + 1 * u, sans12, PAL.essence);
     this.bar(ctx, bx, y - 7 * u, bw, 6 * u, p.xp / p.xpNext, PAL.essence, 10, u);
-    this.nums(ctx, `Lv ${p.level}`, bx + bw + 8 * u, y + 1 * u, `700 ${Math.round(14 * u)}px ${DISPLAY}`, PAL.essence);
+    this.nums(ctx, t('hud.level', { level: p.level }), bx + bw + 8 * u, y + 1 * u, `700 ${Math.round(14 * u)}px ${DISPLAY}`, PAL.essence);
 
     // Reserve
     if (w.levels.siphon > 0) {
       y += 22 * u;
       const cap = reserveCap(w.levels);
-      const state = w.levels.bulwark > 0 ? (p.fieldOn ? 'Field up' : p.hold ? 'Holding' : 'Charging') : 'Reserve';
+      const state = reserveLabel;
       const col = p.fieldOn ? PAL.cyan : p.hold ? PAL.brass : C.saddle;
       this.text(ctx, state, pad, y + 1 * u, sans12, col);
       this.bar(ctx, bx, y - 8 * u, bw, 8 * u, p.reserve / cap, col, 15, u);
@@ -305,27 +312,24 @@ export class Visor {
         ctx.fillRect(bx + bw * 0.15, y - 11 * u, Math.max(1, u), 14 * u);
       }
       let rx = bx + bw + 8 * u;
-      rx += this.nums(ctx, String(Math.floor(p.reserve)), rx, y + 1 * u, mono(14), col);
-      this.nums(ctx, `/${cap}`, rx + 2 * u, y + 1 * u, mono(12), dimP);
+      rx += this.nums(ctx, num(Math.floor(p.reserve)), rx, y + 1 * u, mono(14), col);
+      this.nums(ctx, `/${num(cap)}`, rx + 2 * u, y + 1 * u, mono(12), dimP);
       if (w.levels.bulwark > 0) {
         y += 25 * u;
         let kx = pad;
         if (w.levels.detonation > 0) {
           const ready = p.detCd <= 0 && p.reserve + p.fieldSpent >= 8;
-          kx += this.keycap(ctx, 'E', p.detCd > 0 ? 'Release cooling' : 'Release', kx, y, u, ready);
+          kx += this.keycap(ctx, 'E', p.detCd > 0 ? t('hud.releaseCooling') : t('hud.release'), kx, y, u, ready);
         }
-        this.keycap(ctx, 'Q', p.hold ? 'Stop holding' : 'Hold', kx, y, u, true);
+        this.keycap(ctx, 'Q', p.hold ? t('hud.stopHolding') : t('hud.hold'), kx, y, u, true);
       }
     }
 
     // Timer and wave, top centre
-    const t = Math.floor(w.time);
-    const mm = String(Math.floor(t / 60)).padStart(2, '0');
-    const ss = String(t % 60).padStart(2, '0');
     // on narrow (phone portrait) screens the timer drops below the left cluster so the two never overlap
     const top = W / u < 700 ? pad + plateH + 8 * u : pad;
-    this.nums(ctx, `${mm}:${ss}`, W / 2, top + 22 * u, `700 ${Math.round(30 * u)}px ${DISPLAY}`, PAL.phosphor, 'center');
-    this.nums(ctx, `Wave ${w.wave}`, W / 2, top + 42 * u, sans12, C.tan, 'center');
+    this.nums(ctx, clock(w.time), W / 2, top + 22 * u, `700 ${Math.round(30 * u)}px ${DISPLAY}`, PAL.phosphor, 'center');
+    this.nums(ctx, t('hud.wave', { wave: w.wave }), W / 2, top + 42 * u, sans12, C.tan, 'center');
 
     // Boss bar
     for (const e of w.enemies.list) {
@@ -333,9 +337,9 @@ export class Visor {
       const bwid = Math.min(520 * u, W * 0.62);
       const x0 = W / 2 - bwid / 2;
       const y0 = top + 70 * u;
-      const name = e.tier === 4 ? 'Final Warden' : `Core Warden, tier ${e.tier}`;
+      const name = e.tier === 4 ? t('hud.finalWarden') : t('hud.coreWarden', { tier: e.tier });
       this.text(ctx, name, x0, y0 - 6 * u, `600 ${Math.round(13 * u)}px ${DISPLAY}`, e.phase ? PAL.signal : PAL.phosphor);
-      if (e.phase) this.text(ctx, 'Armour open', x0 + bwid, y0 - 6 * u, sans12, PAL.signal, 'right');
+      if (e.phase) this.text(ctx, t('hud.armourOpen'), x0 + bwid, y0 - 6 * u, sans12, PAL.signal, 'right');
       this.bar(ctx, x0, y0, bwid, 8 * u, e.hp / e.maxHp, e.phase ? PAL.signal : PAL.phosphor, 20, u);
       ctx.fillStyle = PAL.phosphor;
       ctx.fillRect(x0 + bwid * 0.5 - u * 0.5, y0 - 4 * u, Math.max(1, u), 16 * u);
@@ -343,10 +347,10 @@ export class Visor {
     }
 
     // Kills and chain, top right
-    const lw = this.text(ctx, 'kills', W - pad, pad + 20 * u, `600 ${Math.round(13 * u)}px ${DISPLAY}`, dimP, 'right');
-    this.nums(ctx, String(w.kills), W - pad - lw - 6 * u, pad + 20 * u, mono(24), PAL.phosphor, 'right');
+    const lw = this.text(ctx, t('hud.kills', { count: w.kills }), W - pad, pad + 20 * u, `600 ${Math.round(13 * u)}px ${DISPLAY}`, dimP, 'right');
+    this.nums(ctx, num(w.kills), W - pad - lw - 6 * u, pad + 20 * u, mono(24), PAL.phosphor, 'right');
     if (w.chain >= 5) {
-      this.text(ctx, `Chain ×${w.chain}`, W - pad, pad + 42 * u, `600 ${Math.round(14 * u)}px ${DISPLAY}`, PAL.brass, 'right');
+      this.text(ctx, t('hud.chain', { count: w.chain }), W - pad, pad + 42 * u, `600 ${Math.round(14 * u)}px ${DISPLAY}`, PAL.brass, 'right');
     }
 
     // Module rack, bottom left
@@ -381,20 +385,21 @@ export class Visor {
     // Synergies, bottom centre: separate brass labels
     const act = SYNERGIES.filter((sy) => sy.needs.every((n) => w.levels[n] > 0));
     if (act.length) {
-      ctx.font = sans12;
+      ctx.font = font(sans12);
       const gap = 8 * u;
       const padX = 8 * u;
-      const widths = act.map((a) => ctx.measureText(a.name).width + padX * 2);
+      const names = act.map((a) => t(`synergies.${a.id}`));
+      const widths = names.map((n) => ctx.measureText(n).width + padX * 2);
       const total = widths.reduce((a, b) => a + b, 0) + gap * (act.length - 1);
       let sx = Math.max(W * 0.5 - total / 2, W * 0.48);
       if (sx + total > W - pad) sx = W - pad - total;
       const sy = H - pad - 4 * u;
-      act.forEach((a, i) => {
+      act.forEach((_a, i) => {
         ctx.fillStyle = rgba(C.umber, 0.82);
         ctx.fillRect(sx, sy - 16 * u, widths[i], 22 * u);
         ctx.strokeStyle = rgba(C.ember, 0.95);
         ctx.strokeRect(Math.round(sx) + 0.5, Math.round(sy - 16 * u) + 0.5, Math.round(widths[i]), Math.round(22 * u));
-        this.text(ctx, a.name, sx + padX, sy, sans12, PAL.brass);
+        this.text(ctx, names[i], sx + padX, sy, sans12, PAL.brass);
         sx += widths[i] + gap;
       });
     }

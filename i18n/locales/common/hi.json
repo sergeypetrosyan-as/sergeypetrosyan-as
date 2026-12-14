@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "भाषा",
+    "change": "भाषा बदलें"
+  },
+  "nav": {
+    "arcadeShort": "← आर्केड",
+    "backToArcade": "MYSTICAL WESTERN ARCADE पर वापस जाएँ",
+    "catalog": "कैटलॉग",
+    "backToCatalog": "कैटलॉग पर वापस जाएँ"
+  },
+  "actions": {
+    "play": "खेलें",
+    "playAgain": "फिर से खेलें",
+    "pause": "रोकें",
+    "resume": "जारी रखें",
+    "restart": "फिर से शुरू करें",
+    "settings": "सेटिंग्स",
+    "back": "वापस",
+    "close": "बंद करें",
+    "continue": "जारी रखें",
+    "done": "हो गया",
+    "retry": "फिर कोशिश करें",
+    "next": "अगला"
+  },
+  "sound": {
+    "label": "ध्वनि",
+    "on": "ध्वनि चालू",
+    "off": "ध्वनि बंद"
+  },
+  "status": {
+    "loading": "लोड हो रहा है…"
+  },
+  "score": "स्कोर",
+  "best": "सर्वश्रेष्ठ"
+}

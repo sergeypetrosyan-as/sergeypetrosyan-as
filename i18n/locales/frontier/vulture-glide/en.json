@@ -1,0 +1,38 @@
+{
+  "how": "Tap to flap and lift the vulture, then let it fall. Thread the gaps between the canyon needles. Clear twelve gaps to get through.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Space",
+        "↑"
+      ],
+      "action": "Flap"
+    }
+  ],
+  "hud": {
+    "gaps": "Gaps passed"
+  },
+  "game": {
+    "flap": "Flap",
+    "tapToFlap": "Tap to flap",
+    "crashFloor": {
+      "one": "The vulture hit the canyon floor after {count} gap.",
+      "other": "The vulture hit the canyon floor after {count} gaps."
+    },
+    "crashSky": {
+      "one": "The vulture hit the sky ledge after {count} gap.",
+      "other": "The vulture hit the sky ledge after {count} gaps."
+    },
+    "crashNeedle": {
+      "one": "The vulture struck a needle after {count} gap.",
+      "other": "The vulture struck a needle after {count} gaps."
+    },
+    "winTitle": "Through the canyon",
+    "winSummary": {
+      "one": "Cleared {count} needle gap.",
+      "other": "Cleared {count} needle gaps."
+    },
+    "loseTitle": "Grounded"
+  }
+}

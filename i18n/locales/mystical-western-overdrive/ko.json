@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive: 한밤의 3D 아케이드 레이싱. 드리프트로 리저브를 채우고, 부스트로 라이벌 셋을 제치고, 리저브가 찬 차에게만 게이트가 열리는 더 빠른 안쪽 길, 스파인을 가로질러."
+  },
+  "a11y": {
+    "view": "Mystical Western Overdrive 레이스 화면",
+    "mainMenu": "메인 메뉴",
+    "pauseMenu": "일시정지 메뉴",
+    "trackList": "트랙",
+    "profile": "한 랩의 고저 프로필"
+  },
+  "title": {
+    "tagline": "리저브를 태워. 스파인을 가로질러.",
+    "hint": "W A S D 또는 방향키로 운전해. Shift를 누르고 있으면 드리프트, B는 부스트."
+  },
+  "menu": {
+    "start": "레이스 시작",
+    "guide": "주행 방법",
+    "records": "개인 최고 기록"
+  },
+  "nav": {
+    "backToMenu": "메뉴로 돌아가기"
+  },
+  "hud": {
+    "lapOf": "랩 {lap}/{total}",
+    "unitKmh": "km/h",
+    "reserve": "리저브",
+    "boost": "부스트",
+    "spineIn": "스파인 주행 중",
+    "spineOpen": "스파인 열림",
+    "spineSealedBelow": "{pct} 미만 스파인 봉쇄",
+    "nextGate": "다음 게이트 {dist}m",
+    "leader": "선두",
+    "split": "구간 {n}",
+    "lapTime": "랩 {n}",
+    "go": "출발!"
+  },
+  "messages": {
+    "spineHint": "빛나는 중앙 차로가 스파인이야. 리저브가 {pct} 이상이면 게이트가 열려.",
+    "checkpoint": "체크포인트 {n}",
+    "lap": "랩 {n}",
+    "finalLap": "마지막 랩",
+    "finish": "피니시",
+    "spineSealed": "스파인 봉쇄. 먼저 리저브를 채워."
+  },
+  "announce": {
+    "start": {
+      "other": "{track}. {count}랩. 준비해."
+    },
+    "checkpoint": {
+      "other": "체크포인트 {n}, {seconds}초"
+    },
+    "lap": {
+      "other": "{done}랩 완료, {seconds}초. {next}랩."
+    },
+    "finish": "{pos}위로 피니시.",
+    "position": "{total}대 중 {pos}위",
+    "gateOpen": "스파인 게이트 열림.",
+    "gateSealed": "스파인 게이트 봉쇄. 리저브 부족.",
+    "results": "결과. {pos}위. 총 시간 {time}."
+  },
+  "notice": {
+    "dismiss": "닫기",
+    "glLost": "브라우저가 그래픽을 중단했어. 복구를 기다리는 중이야. 아무 변화가 없으면 페이지를 새로고침해.",
+    "glRestored": "그래픽 복구됨.",
+    "no3d": "이 기기에서 3D 화면을 시작할 수 없어.",
+    "noWebgl": "이 브라우저에서는 WebGL을 쓸 수 없어.",
+    "fallback2d": "{reason} 지금은 간소화된 2D 화면이야. 완전한 3D 그래픽을 보려면 브라우저 설정에서 하드웨어 가속을 켜고, 브라우저를 업데이트한 다음 새로고침해."
+  },
+  "touch": {
+    "steerLeft": "좌회전",
+    "steerRight": "우회전",
+    "drift": "드리프트",
+    "boost": "부스트",
+    "brake": "브레이크",
+    "gas": "가속"
+  },
+  "setup": {
+    "heading": "트랙 선택",
+    "trackMeta": "{km}km, {tagline}",
+    "profileCaption": "한 랩 동안의 고도. 음영 구간이 스파인 구역이야.",
+    "facts": {
+      "lapLength": "랩 길이",
+      "climb": "랩당 오르막",
+      "gates": "스파인 게이트",
+      "sharpest": "가장 급한 커브"
+    },
+    "bend": {
+      "hairpin": "헤어핀",
+      "tight": "급커브",
+      "medium": "중간",
+      "open": "완만"
+    },
+    "difficulty": "난이도",
+    "gateThreshold": "리저브가 {pct} 이상이면 스파인 게이트가 열려.",
+    "noBest": "이 트랙과 난이도에는 아직 개인 최고 기록이 없어.",
+    "best": "내 최고 기록: 레이스 {race}, 랩 {lap}, 최고 순위 {place}.",
+    "startOn": "{track}에서 레이스 시작"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["1위", "2위", "3위", "4위"],
+  "tracks": {
+    "tagline": {
+      "halogen": "해안가 워밍업",
+      "violet": "언덕 지구 내리막",
+      "meridian": "금융가 협곡 질주"
+    },
+    "blurb": {
+      "halogen": "넓은 대로, 부드러운 스위퍼, 길게 빛나는 부두. 스파인은 항구 불빛 아래를 달린다.",
+      "violet": "길은 오래된 계단식 언덕 위로 올랐다가 뚝 떨어진다. 언덕 마루가 다음 게이트를 가리니 리저브를 잘 지켜봐.",
+      "meridian": "유리 절벽 사이로 풀 스로틀 직선이 길게 뻗고, 이어서 사나운 S자 커브. 정직한 지름길은 스파인뿐이다."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "크루즈",
+      "velocity": "벨로시티",
+      "redline": "레드라인"
+    },
+    "blurb": {
+      "cruise": "너그러운 접지력, 빠른 리저브, 순한 라이벌.",
+      "velocity": "의도된 그대로의 레이스. 라이벌이 거세게 몰아붙인다.",
+      "redline": "미끄러운 접지력, 느린 리저브, 전력 질주하는 라이벌."
+    }
+  },
+  "guide": {
+    "controls": "조작",
+    "keys": {
+      "accelerate": "가속",
+      "brake": "브레이크 및 후진",
+      "steer": "조향",
+      "drift": "드리프트",
+      "boost": "부스트",
+      "sound": "사운드 켜기/끄기"
+    },
+    "tips": {
+      "charge": "<b>드리프트로 충전.</b> 빠르게 달리며 조향할 때 Shift를 누르고 있어. 미끄러지거나 깔끔하게 달리면 속도계 아래 리저브 게이지가 찬다.",
+      "boost": "<b>부스트는 그걸 쓴다.</b> 직선 구간이나 추월할 때 B를 누르고 있어. 게이지는 빨리 바닥난다.",
+      "spine": "<b>스파인을 가로질러.</b> 한가운데 빛나는 차로는 더 짧고 빠르다. 게이트에 닿을 때 리저브가 게이지의 눈금을 넘어야만 열리고, 봉쇄된 게이트는 너를 튕겨 내 속도를 대부분 빼앗는다.",
+      "barriers": "<b>방호벽을 피해.</b> 갓길은 속도를 늦추고 벽은 아프다. 3랩, 랩마다 체크포인트 4개."
+    }
+  },
+  "settings": {
+    "volume": "마스터 볼륨",
+    "mute": "모든 소리 끄기 (M)",
+    "music": "음악",
+    "comfort": "편의",
+    "shake": "충돌 시 카메라 흔들림",
+    "streaks": "속도선",
+    "reduceFlash": "번쩍임 줄이기",
+    "highContrast": "고대비 도로와 HUD",
+    "graphics": "그래픽 품질"
+  },
+  "quality": {
+    "name": {
+      "auto": "자동",
+      "low": "낮음",
+      "medium": "중간",
+      "high": "높음"
+    },
+    "status": {
+      "low": "낮음: 블룸과 그림자 없음, 도시도 듬성듬성. 오래된 노트북이나 배터리 절약용.",
+      "medium": "중간: 블룸, 차량 그림자, 도시 대부분. 대부분의 노트북에 맞춘 기준.",
+      "high": "높음: 더 선명한 화면, 부드러운 그림자, 도시 전체와 더 많은 가로등."
+    },
+    "autoChose": "자동 설정이 이 기기에 {level} 품질을 골랐어. 프레임이 느려지면 한 단계씩 낮춘다.",
+    "fallback2d": "WebGL을 쓸 수 없어서 간소화된 2D 화면으로 실행 중이야. 품질 옵션은 3D 화면에서만 쓸 수 있어."
+  },
+  "records": {
+    "erase": "개인 최고 기록 지우기",
+    "confirm": "이 기기의 개인 최고 기록을 모두 지울까? 되돌릴 수 없어.",
+    "confirmYes": "지우기",
+    "confirmNo": "남겨 두기",
+    "table": {
+      "track": "트랙",
+      "difficulty": "난이도",
+      "bestRace": "최고 레이스",
+      "bestLap": "최고 랩",
+      "bestPlace": "최고 순위",
+      "races": "레이스 수"
+    }
+  },
+  "pause": {
+    "heading": "일시정지",
+    "restart": "레이스 재시작",
+    "quit": "메뉴로 나가기"
+  },
+  "results": {
+    "placeBadge": "{place}위",
+    "finished": ["1위로 들어왔어", "2위로 들어왔어", "3위로 들어왔어", "4위로 들어왔어"],
+    "trackLine": "{track}, {difficulty} 난이도, 총 {total}",
+    "table": {
+      "pos": "순위",
+      "driver": "드라이버",
+      "time": "시간",
+      "gap": "차이"
+    },
+    "you": "{name} (나)",
+    "winner": "우승",
+    "yourLaps": "내 랩",
+    "lap": "랩 {n}",
+    "bestTags": {
+      "race": "레이스 시간",
+      "lap": "랩 타임",
+      "place": "최종 순위"
+    },
+    "newBest": "새 개인 최고 기록: {list}. 가장 빠른 랩이 강조 표시돼 있어.",
+    "noNewBest": "이번엔 새 기록이 없어. 가장 빠른 랩이 강조 표시돼 있어.",
+    "raceAgain": "{track} 다시 달리기",
+    "nextTrack": "다음 트랙: {track}"
+  },
+  "tutorial": {
+    "heading": "Juno, 너의 첫 번째 밤",
+    "steps": {
+      "drive": "<kbd>W</kbd> 또는 <kbd>↑</kbd>로 가속, <kbd>S</kbd> 또는 <kbd>↓</kbd>로 브레이크, <kbd>A</kbd> <kbd>D</kbd> 또는 방향키로 조향.",
+      "drift": "커브에서 <kbd>Shift</kbd>를 누르고 있으면 드리프트. 드리프트하면 리저브 게이지가 찬다.",
+      "boost": "<kbd>B</kbd>를 누르고 있으면 부스트. 리저브를 소모한다.",
+      "spine": "빛나는 중앙 차로가 <b>스파인</b>이야. 리저브가 게이지의 눈금을 넘었을 때만 게이트가 열려."
+    },
+    "ok": "메뉴로 가기"
+  },
+  "fatal": {
+    "heading": "게임을 시작할 수 없어",
+    "noView": "페이지에 게임 화면이 없어. 새로고침해서 다시 시도해.",
+    "noCanvas": "이 브라우저로는 게임을 그릴 수 없어. WebGL도 Canvas 2D도 지원하지 않아. 최신 Chrome, Edge, Firefox 또는 Safari를 써 봐.",
+    "failed": "Mystical Western Overdrive를 시작하지 못했어. 페이지를 새로고침해. 계속 그러면 브라우저 콘솔에서 자세한 내용을 확인해."
+  },
+  "world": {
+    "spineOpen": "스파인 열림",
+    "spineExit": "스파인 출구",
+    "sealedBelow": "{pct} 미만 스파인 봉쇄",
+    "gateSealed": "봉쇄, {pct} 필요",
+    "checkpoint": "체크포인트 {n}",
+    "transitLine": "{name} 노선",
+    "signWords": {
+      "motel": "모텔",
+      "diner": "다이너",
+      "depot": "정거장",
+      "oasis": "오아시스",
+      "assay": "감정소",
+      "livery": "마구간",
+      "saloon": "살롱",
+      "star": "스타",
+      "comet": "혜성",
+      "orbit": "궤도",
+      "mesa": "메사",
+      "fuel": "주유소",
+      "inn": "여관"
+    },
+    "signLines": ["밤새 영업", "달빛 객실", "물과 연료", "서쪽 마지막 정류장", "메사 노선"]
+  }
+}

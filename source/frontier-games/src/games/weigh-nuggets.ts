@@ -1,15 +1,18 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Weigh the Nuggets: one nugget is heavier. Plan limited weighings on a balance, then name the fake. */
 const ROUNDS = [{ n: 9, w: 2, cols: 3 }, { n: 27, w: 3, cols: 6 }];
-const MARK = ['·', 'L ◀', '▶ R'];
+/** Pan label keys by side (0 off the scale, 1 left, 2 right); '·' is a plain glyph. */
+const MARK = ['', 'game.markLeft', 'game.markRight'];
+const PLACE = ['game.nuggetOff', 'game.nuggetLeft', 'game.nuggetRight'];
+const RESULT = ['game.logLevel', 'game.logLeft', 'game.logRight'];
 
 export default function weighNuggets(ctx: Ctx): Instance {
   let rand = makeRng(1);
   let round = 0, fake = 0, used = 0, score = 0, accuse = false;
-  let side: number[] = [], log: string[] = [], tilt = 0;
+  let side: number[] = [], log: { key: string; params: I18nParams }[] = [], tilt = 0;
 
   const style = h('style', null, `
     .wn{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -31,8 +34,8 @@ export default function weighNuggets(ctx: Ctx): Instance {
   svg.append(lTxt, rTxt);
   const grid = h('div', { class: 'wn-grid' });
   const logEl = h('ul', { class: 'wn-log', 'aria-live': 'polite' });
-  const weighBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-weigh': '' }, 'Weigh');
-  const accBtn = h('button', { class: 'mw-btn', type: 'button', 'data-accuse': '' }, 'Name the fake');
+  const weighBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-weigh': '' }, ctx.text('game.weigh'));
+  const accBtn = h('button', { class: 'mw-btn', type: 'button', 'data-accuse': '' });
   const note = h('p', { class: 'mw-note' });
   ctx.root.append(style, h('div', { class: 'wn' }, svg, h('div', { class: 'mw-row' }, weighBtn, accBtn), note, grid, logEl));
   weighBtn.addEventListener('click', () => weigh());
@@ -42,22 +45,22 @@ export default function weighNuggets(ctx: Ctx): Instance {
   function render(): void {
     const { n, w, cols } = cur();
     grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-    grid.replaceChildren(...Array.from({ length: n }, (_, i) => h('button', {
+    grid.replaceChildren(...Array.from({ length: n }, (_, i) => ctx.bindAttr(h('button', {
       class: 'wn-n' + (side[i] === 1 ? ' l' : side[i] === 2 ? ' r' : '') + (accuse ? ' acc' : ''), type: 'button', 'data-nug': i,
-      'aria-label': `Nugget ${i + 1}, ${['off the scale', 'left pan', 'right pan'][side[i]]}`, onclick: () => (accuse ? name(i) : cycle(i)),
-    }, h('span', null, i + 1), h('small', null, MARK[side[i]]))));
+      onclick: () => (accuse ? name(i) : cycle(i)),
+    }, h('span', null, i + 1), h('small', null, side[i] ? ctx.text(MARK[side[i]]) : '·')), 'aria-label', PLACE[side[i]], { n: i + 1 })));
     const L = side.filter((s) => s === 1).length, R = side.filter((s) => s === 2).length;
-    lTxt.textContent = `Left: ${L}`; rTxt.textContent = `Right: ${R}`;
+    ctx.bind(lTxt, 'game.left', { n: L }); ctx.bind(rTxt, 'game.right', { n: R });
     beam.setAttribute('style', `transform:rotate(${tilt}deg)`);
     beam.replaceChildren(
       h('line', { x1: 40, y1: 40, x2: 260, y2: 40, stroke: 'var(--mw-bone)', 'stroke-width': 5, 'stroke-linecap': 'round' }),
       h('path', { d: 'M20 78 L40 40 L60 78 Z M240 78 L260 40 L280 78 Z', fill: 'var(--mw-night)', stroke: 'var(--mw-rose)', 'stroke-width': 3 }),
       h('path', { d: 'M14 78 H66 M234 78 H286', stroke: 'var(--mw-bone)', 'stroke-width': 4 }));
-    logEl.replaceChildren(...log.map((l) => h('li', null, l)));
+    logEl.replaceChildren(...log.map((l) => ctx.bind(h('li'), l.key, l.params)));
     (weighBtn as HTMLButtonElement).disabled = used >= w || L === 0 || L !== R;
-    accBtn.textContent = accuse ? 'Cancel accusation' : 'Name the fake';
-    note.textContent = accuse ? 'Tap the nugget you think is heavier. A wrong guess ends the run.' : `The fake is heavier. Tap a nugget to send it left, right or back. Pans must hold the same count.`;
-    ctx.hud('Round', `${round + 1}/${ROUNDS.length}`); ctx.hud('Weighings left', w - used); ctx.hud('Score', score);
+    ctx.bind(accBtn, accuse ? 'game.cancel' : 'game.accuse');
+    ctx.bind(note, accuse ? 'game.noteAccuse' : 'game.notePlace');
+    ctx.hud('hud.round', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.weighingsLeft', w - used); ctx.hud('common:score', score);
   }
   function cycle(i: number): void { if (!ctx.finished) { setSide(i, (side[i] + 1) % 3); } }
   function setSide(i: number, s: number): void { side[i] = s; ctx.sfx('tap'); render(); }
@@ -69,14 +72,14 @@ export default function weighNuggets(ctx: Ctx): Instance {
     used++;
     const res = Ls.includes(fake) ? 1 : Rs.includes(fake) ? 2 : 0;
     tilt = res === 1 ? -14 : res === 2 ? 14 : 0;
-    log.push(`${used}. ${Ls.map((i) => i + 1).join(' ')}  vs  ${Rs.map((i) => i + 1).join(' ')}: ${res === 0 ? 'level, the fake is off the scale' : res === 1 ? 'left sinks ◀' : 'right sinks ▶'}`);
+    log.push({ key: RESULT[res], params: { i: used, left: Ls.map((i) => i + 1).join(' '), right: Rs.map((i) => i + 1).join(' ') } });
     side = side.map(() => 0); ctx.sfx('tick'); render();
   }
   function name(i: number): void {
     if (ctx.finished) return;
-    if (i !== fake) { ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'Fool\'s gold', detail: `Nugget ${i + 1} was genuine. The fake was number ${fake + 1}.` }); return; }
+    if (i !== fake) { ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { n: i + 1, fake: fake + 1 } }); return; }
     score += 500 + (cur().w - used) * 100; ctx.sfx('good');
-    if (round + 1 >= ROUNDS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'Assayer of the year', detail: `Found the fake among ${ROUNDS[round].n} nuggets in ${used} weighings.` }); return; }
+    if (round + 1 >= ROUNDS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { total: ROUNDS[round].n, count: used } }); return; }
     round++; start(); render();
   }
   function start(): void { const { n } = cur(); fake = Math.floor(rand() * n); side = Array(n).fill(0); used = 0; log = []; tilt = 0; accuse = false; }

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Un minijuego de Space Invaders con estética de observatorio fronterizo, de Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "Sistema en línea",
+    "soundToggle": "Activar o desactivar sonido"
+  },
+  "intro": {
+    "miniGame": "Minijuego {number}",
+    "subtitle": "Defiende la línea. Persigue el récord. Mantén viva la señal."
+  },
+  "layout": {
+    "gameArea": "Zona de juego y clasificación"
+  },
+  "hud": {
+    "wave": "Oleada",
+    "lives": "Vidas"
+  },
+  "canvas": {
+    "label": "Juego de Space Invaders. Muévete con las flechas izquierda y derecha y dispara con la barra espaciadora."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Transmisión entrante",
+      "title": "¿Listo, piloto?",
+      "text": "Mueve tu nave, esquiva a los invasores y aguanta todo lo que puedas.",
+      "button": "Iniciar misión"
+    },
+    "won": {
+      "eyebrow": "Misión cumplida",
+      "title": "¡Oleada repelida!",
+      "text": "Oleada {wave} repelida. La flota se retira: ¿listo para otra partida?"
+    },
+    "lost": {
+      "eyebrow": "Misión fallida",
+      "title": "Señal perdida",
+      "text": "Puntuación final: {score}. La línea te necesita, piloto."
+    },
+    "keyHint": "Mover <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> · Disparar <kbd>Espacio</kbd>"
+  },
+  "legend": {
+    "ship": "Tu nave",
+    "invaders": "Invasores",
+    "note": "Que no lleguen a la línea"
+  },
+  "controls": {
+    "label": "Controles táctiles",
+    "left": "Mover a la izquierda",
+    "right": "Mover a la derecha",
+    "fire": "Disparar"
+  },
+  "brief": {
+    "title": "Informe de misión",
+    "text": "Una flota desconocida se acerca. Toma el mando del interceptor y repele cada oleada antes de que los invasores rompan la línea.",
+    "objective": "Objetivo",
+    "objectiveValue": "Repeler oleadas",
+    "threat": "Nivel de amenaza",
+    "threatValue": "Crítico",
+    "controls": "Controles",
+    "controlsValue": "Teclado / táctil"
+  },
+  "leaderboard": {
+    "title": "Clasificación local",
+    "note": "Tus mejores partidas en este dispositivo.",
+    "empty": "Aún no hay partidas. Haz historia.",
+    "pilot": "Piloto",
+    "clear": "Borrar récords locales",
+    "confirmClear": "¿Borrar la clasificación local de este dispositivo?"
+  },
+  "tip": {
+    "title": "Consejo de piloto",
+    "text": "No dejes de moverte. Un blanco quieto es un blanco fácil."
+  },
+  "footer": {
+    "tagline": "Hecho por amor al código limpio."
+  }
+}

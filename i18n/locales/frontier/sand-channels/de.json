@@ -1,0 +1,44 @@
+{
+  "how": "Zieh über die Karte, um ein paar Kanten zu zeichnen, und tippe dann auf „Sand los“. Der Sand rutscht deine Hänge hinab: Lenk genug Körner in jeden Becher, um seine Anzeige zu füllen. Drei Stufen.",
+  "controls": [
+    {
+      "keys": [
+        "Ziehen"
+      ],
+      "action": "Eine Kante zeichnen"
+    },
+    {
+      "keys": [
+        "Leertaste"
+      ],
+      "action": "Den Sand loslassen"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Letzte Kante zurücknehmen"
+    }
+  ],
+  "hud": {
+    "level": "Stufe",
+    "ledgesLeft": "Kanten übrig",
+    "perCup": "Pro Becher"
+  },
+  "pad": {
+    "undo": "Kante zurück",
+    "release": "Sand los"
+  },
+  "game": {
+    "drawHint": "Zieh über die Karte, um Kanten zu zeichnen, dann lass den Sand los.",
+    "running": "Der Sand rieselt …",
+    "nextLevel": "Becher voll. Nächste Stufe …",
+    "winTitle": "Jeder Becher ist voll",
+    "winDetail": {
+      "one": "Alle {levels} Stufen gefüllt, {count} Kante übrig.",
+      "other": "Alle {levels} Stufen gefüllt, {count} Kanten übrig."
+    },
+    "loseTitle": "Der Sand ist verronnen",
+    "loseDetail": "Stufe {level}: Die Becher hielten {counts} von je {quota} Körnern."
+  }
+}

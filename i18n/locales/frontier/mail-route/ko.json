@@ -1,0 +1,40 @@
+{
+  "how": "다음 우체국을 탭하면 말을 타고 그곳으로 갑니다. 숫자는 마일입니다. 일곱 곳을 모두 들른 뒤 해가 지기 전에 역참으로 돌아오세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭"
+      ],
+      "action": "우체국으로 이동"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "키보드로 정거장 선택"
+    }
+  ],
+  "hud": {
+    "miles": "마일",
+    "stops": "정거장"
+  },
+  "game": {
+    "mapLabel": "우체국 지도",
+    "undo": "마지막 구간 취소",
+    "homeLabel": "역참으로 돌아가기",
+    "stopLabel": {
+      "other": "우체국 {n}, {count}마일"
+    },
+    "depotMark": "역",
+    "intro": "다음 우체국을 탭해 말을 달리세요. 일곱 곳을 모두 들른 뒤 ‘역’ 표시의 역참으로 돌아오세요. 마일을 쓸수록 해가 집니다.",
+    "loseTitle": "황혼이 기수를 따라잡았다",
+    "loseDetail": {
+      "other": "하루 {budget}마일을 {count}마일 초과했습니다."
+    },
+    "winTitle": "경로 완주: 별 {stars}/3",
+    "winDetail": {
+      "other": "{count}마일. 최단 경로는 {best}마일. 별 {stars}/3."
+    }
+  }
+}

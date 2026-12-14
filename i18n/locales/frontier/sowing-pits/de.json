@@ -1,0 +1,63 @@
+{
+  "how": "Tippe auf eine deiner Mulden, nimm ihre Samen und leg je einen in jede folgende Mulde, rund ums Brett. Endest du in deinem Speicher, bist du nochmal dran; endest du in einer leeren eigenen Mulde, schlägst du die Samen gegenüber.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Eine Mulde säen"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Mulde per Nummer säen"
+    }
+  ],
+  "hud": {
+    "match": "Partie",
+    "you": "Du",
+    "rival": "Gegner"
+  },
+  "game": {
+    "rivalStore": "Speicher des Gegners",
+    "yourStore": "Dein Speicher",
+    "rivalWay": "der Gegner sät in diese Richtung",
+    "yourWay": "du säst in diese Richtung",
+    "yourPit": {
+      "one": "Deine Mulde {n}, {count} Samen",
+      "other": "Deine Mulde {n}, {count} Samen"
+    },
+    "rivalPit": {
+      "one": "Gegnerische Mulde {n}, {count} Samen",
+      "other": "Gegnerische Mulde {n}, {count} Samen"
+    },
+    "yourMove": "Du bist dran",
+    "youCapture": "Du schlägst {n}!",
+    "rivalCaptures": "Der Gegner schlägt {n}!",
+    "youAgain": "Du bist nochmal dran.",
+    "rivalAgain": "Der Gegner ist nochmal dran.",
+    "matchWon": "Partie gewonnen, {you} zu {rival}. Ein gewiefterer Gegner setzt sich.",
+    "winTitle": "Beide Gegner geschlagen",
+    "drawTitle": "Ein Remis reicht nicht",
+    "loseTitle": "Der Gegner hat die Mulden geholt"
+  },
+  "rivals": {
+    "apprentice": {
+      "thinking": "Der Lehrling überlegt…",
+      "versus": "Gegen den Lehrling. Wähl eine deiner Mulden (untere Reihe) zum Säen.",
+      "won": "Du hast {you} zu {rival} gegen den Lehrling gewonnen.",
+      "lost": "{you} zu {rival} gegen den Lehrling."
+    },
+    "sharp": {
+      "thinking": "Der gewiefte Gegner überlegt…",
+      "versus": "Gegen den gewieften Gegner. Wähl eine deiner Mulden (untere Reihe) zum Säen.",
+      "won": "Du hast {you} zu {rival} gegen den gewieften Gegner gewonnen.",
+      "lost": "{you} zu {rival} gegen den gewieften Gegner."
+    }
+  }
+}

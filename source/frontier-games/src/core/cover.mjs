@@ -88,7 +88,6 @@ export function renderCover(concept, category, ops) {
 <g transform="translate(18 52) scale(2.64 2.642857)">${body}</g></g>
 <rect x="18" y="52" width="264" height="370" rx="6" fill="none" stroke="${PALETTE.ember}" stroke-width="1.5"/>
 <rect x="30" y="436" width="240" height="44" rx="6" fill="${PALETTE.wine}" stroke="${PALETTE.ember}" stroke-width="1.5"/>
-<text x="150" y="465" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="19" fill="${PALETTE.bone}" text-anchor="middle">Suit of ${category.suit}</text>
 </svg>
 `;
 }

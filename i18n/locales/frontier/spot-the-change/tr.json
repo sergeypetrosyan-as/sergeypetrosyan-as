@@ -1,0 +1,41 @@
+{
+  "how": "Küçük kasabayı incele, göz kırpmasını izle, sonra bir şeyin değiştiği yere dokun. Değişiklikler önce belirgin, sonra giderek daha ince olur. Üç ıska oyunu bitirir.",
+  "controls": [
+    {
+      "keys": [
+        "Bir yere dokun"
+      ],
+      "action": "Değişikliği göster"
+    },
+    {
+      "keys": [
+        "Hazır: kırp"
+      ],
+      "action": "İnceleme süresini atla"
+    }
+  ],
+  "hud": {
+    "round": "Tur",
+    "strikes": "Iska"
+  },
+  "game": {
+    "sceneAria": "Kasaba görünümü",
+    "ready": "Hazır: kırp",
+    "blink": "kırpış",
+    "spotAria": "Yer {row}, {col}",
+    "study": "Kasabayı incele. Göz kırpıp değişecek.",
+    "pick": "Ne değişti? O yere dokun (bir şey belirdiyse boş yer de sayılır).",
+    "right": "Evet, değişen buydu.",
+    "wrong": "Hayır: değişen, işaretli yer.",
+    "loseTitle": "Gözler fazla yavaş",
+    "loseDetail": {
+      "one": "Üçüncü ıskadan önce {count} değişiklikten {right} tanesini buldun.",
+      "other": "Üçüncü ıskadan önce {count} değişiklikten {right} tanesini buldun."
+    },
+    "winTitle": "Keskin göz",
+    "winDetail": {
+      "one": "{count} değişiklikten {right} tanesi bulundu.",
+      "other": "{count} değişiklikten {right} tanesi bulundu."
+    }
+  }
+}

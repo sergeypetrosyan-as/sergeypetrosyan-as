@@ -1,0 +1,61 @@
+{
+  "how": "观察这一排牛群烙印，找出排列的规律，然后点击下一个烙印。形状和点数都会变化，规律也一排比一排刁钻。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "选择下一个烙印"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "按编号选择答案"
+    }
+  ],
+  "hud": {
+    "row": "排",
+    "missesLeft": "剩余失误"
+  },
+  "game": {
+    "prompt": "下一个是哪个烙印？",
+    "shape": {
+      "star": "星形",
+      "diamond": "菱形",
+      "triangle": "三角形",
+      "circle": "圆形",
+      "cross": "十字"
+    },
+    "brand": {
+      "other": "{count} 个点的{shape}"
+    },
+    "seqAria": "序列：{list}，然后是一个问号",
+    "chooseAria": "选择{brand}",
+    "right": "答对了。{rule}",
+    "wrong": "不是这个。{rule}",
+    "rule": {
+      "alternate": "两个烙印轮流出现。",
+      "cycle": "同样三个烙印按顺序重复。",
+      "moreDots": "每个烙印多一个点。",
+      "fewerDots": "每个烙印少一个点。",
+      "stepShape": "形状按列表依次推进，点数在一、二之间交替。",
+      "growPairs": "两种形状轮流出现，每过一对点数就增加。",
+      "mirror": "这一排在回程时镜像对称。",
+      "woven": "两条序列交织在一起：重复的形状和递增的点数。",
+      "skipShape": "形状每次跳过一个，点数按一、二、三循环。"
+    },
+    "loseTitle": "烙印看花了",
+    "loseDetail": {
+      "other": "到第 {row} 排已失误三次。你读对了 {count} 排。"
+    },
+    "winTitle": "烙印全部读懂",
+    "winDetail": {
+      "other": "{rows} 排中答对 {right} 排，还剩 {count} 次失误机会。"
+    }
+  }
+}

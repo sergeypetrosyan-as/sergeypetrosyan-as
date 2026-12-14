@@ -1,0 +1,38 @@
+{
+  "how": "Şerit değiştirip yuvarlanan çalılardan kaçmak için kaydır ya da sola ve sağa bas. Alçak kayaların üstünden atlamak için dokun ya da ↑ tuşuna bas. En az bir kalple 2.400 m ötedeki kasabaya ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Kaydır",
+        "← →",
+        "A D"
+      ],
+      "action": "Şerit değiştir"
+    },
+    {
+      "keys": [
+        "Dokun",
+        "↑",
+        "Boşluk"
+      ],
+      "action": "Kayanın üstünden atla"
+    }
+  ],
+  "hud": {
+    "distance": "Mesafe",
+    "hearts": "Kalpler"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "KASABA",
+    "hopMark": "ATLA",
+    "hop": "Atla",
+    "loseTitle": "Yuvarlanan çalılar ezip geçti",
+    "loseDetail": "{goal} m’nin {dist} m’sini koştun.",
+    "winTitle": "Kasaba göründü",
+    "winDetail": {
+      "one": "{goal} m koştun, {count} kalbin kaldı. Yıldız: {stars}.",
+      "other": "{goal} m koştun, {count} kalbin kaldı. Yıldız: {stars}."
+    }
+  }
+}

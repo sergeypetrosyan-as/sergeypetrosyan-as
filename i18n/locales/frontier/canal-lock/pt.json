@@ -1,0 +1,36 @@
+{
+  "how": "Toque numa comporta para mandar uma unidade de água para a câmara mais vazia. A barcaça só navega para uma câmara vizinha com o mesmo nível de água. Leve-a até a última câmara.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Abrir uma comporta ou mover a barcaça"
+    }
+  ],
+  "hud": {
+    "canal": "Canal",
+    "movesLeft": "Jogadas"
+  },
+  "game": {
+    "chamber": "Câmara {n}, água {water} de {cap}",
+    "chamberBarge": "Câmara {n}, água {water} de {cap}, a barcaça está aqui",
+    "chamberSail": "Câmara {n}, água {water} de {cap}, toque para navegar até aqui",
+    "goal": "chegada",
+    "barge": "BARCAÇA",
+    "sail": "Navegar",
+    "valveEqual": "Comporta {n}: níveis iguais",
+    "valveRight": "Comporta {n}: deixar a água correr para a direita",
+    "valveLeft": "Comporta {n}: deixar a água correr para a esquerda",
+    "hint": "As comportas mandam uma unidade de água para a câmara mais vazia. A barcaça só navega entre câmaras do mesmo nível.",
+    "winTitle": "A barcaça passou",
+    "winDetail": {
+      "one": "{count} canal vencido.",
+      "many": "Todos os {count} canais vencidos.",
+      "other": "Todos os {count} canais vencidos."
+    },
+    "loseTitle": "A barcaça encalhou",
+    "loseDetail": "Canal {canal}: suas jogadas acabaram."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "how": "Kaufe Waren dort, wo sie billig sind, und reite zu einem Lager eine Tagesreise entfernt, wo sie teuer verkauft werden. Pfeile zeigen, wie sich der Preis morgen bewegt. Erreiche das Vermögensziel in dreißig Tagen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Kaufen, verkaufen oder zu einem hellen Lager reiten"
+    }
+  ],
+  "hud": {
+    "day": "Tag",
+    "cash": "Bargeld",
+    "cargo": "Ladung",
+    "goal": "Ziel"
+  },
+  "game": {
+    "goods": {
+      "flour": "Mehl",
+      "hides": "Häute",
+      "whiskey": "Whisky",
+      "silver": "Silber"
+    },
+    "wait": "Einen Tag hier warten",
+    "pricesAria": "Heutige Preise in allen Lagern",
+    "youAreAt": "Du bist in {camp}",
+    "rideTo": "Nach {camp} reiten",
+    "tooFar": "Zu weit: {camp}",
+    "all": "Alle",
+    "max": "Max.",
+    "sellAllAria": "Alles verkaufen: {good}",
+    "sellOneAria": "Eins verkaufen: {good}",
+    "buyOneAria": "Eins kaufen: {good}",
+    "buyMaxAria": "So viel wie möglich kaufen: {good}",
+    "today": "Heute",
+    "lastDay": "Letzter Tag: Jeder Zug beendet die Saison und verkauft deine Ladung hier.",
+    "tip": "Pfeile zeigen den Preis von morgen. Kaufe billig, wo er fällt, und reite zu einem Lager, wo er steigt.",
+    "winTitle": "Ein Vermögen im Goldrausch",
+    "loseTitle": "Ziel verfehlt",
+    "summary": "Du hast die Saison mit ${final} beendet; das Ziel lag bei ${target}."
+  }
+}

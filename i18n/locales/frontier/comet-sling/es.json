@@ -1,0 +1,38 @@
+{
+  "how": "Arrastra hacia atrás desde el cometa y suelta para lanzarlo. Los planetas curvan su trayectoria; llévala hasta la estrella objetivo antes de quedarte sin lanzamientos.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar atrás"
+      ],
+      "action": "Apuntar y fijar la fuerza"
+    },
+    {
+      "keys": [
+        "Soltar"
+      ],
+      "action": "Lanzar"
+    }
+  ],
+  "hud": {
+    "sling": "Cielo",
+    "launchesLeft": "Lanzamientos",
+    "par": "Par"
+  },
+  "game": {
+    "aimHint": "Arrastra hacia atrás desde el cometa y suelta",
+    "legend": "anillos discontinuos: pozos de gravedad",
+    "underPar": "¡Bajo par!",
+    "hit": "¡Impacto!",
+    "burned": "Se quemó en un planeta.",
+    "lost": "Perdido en la oscuridad.",
+    "winTitle": "Diana, tres veces",
+    "winDetail": "Lanzaste el cometa a través de los tres cielos.",
+    "loseTitle": "Sin cometas",
+    "loseDetail": {
+      "one": "Gastaste tu {count} lanzamiento en el cielo {sling}. Deja que un planeta curve la trayectoria.",
+      "many": "Gastaste los {count} lanzamientos en el cielo {sling}. Deja que un planeta curve la trayectoria.",
+      "other": "Gastaste los {count} lanzamientos en el cielo {sling}. Deja que un planeta curve la trayectoria."
+    }
+  }
+}

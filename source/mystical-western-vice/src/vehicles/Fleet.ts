@@ -3,6 +3,7 @@ import type { Enemy } from '../enemies/Enemy';
 import type { Ctx } from '../game/Context';
 import { PALETTE, PLAYER, VEHICLE } from '../game/GameConfig';
 import { line } from '../npc/Lines';
+import { t } from '../i18n';
 import { RAIL, VEHICLE_SPAWNS } from '../world/WorldMap';
 import type { TrafficInfo } from './TrafficSystem';
 import { Vehicle, type DriveInput, type VehicleUpgrades } from './Vehicle';
@@ -186,7 +187,7 @@ export class Fleet {
       c.audio.crash(speed * Math.max(0.2, 1 - d / 60));
     }
     if (v === this.current) c.cam.addTrauma(Math.min(0.6, speed * 0.03));
-    if (v.hit(Math.max(0, speed - 6) * 2.8) && v === this.current) c.hud.toast('She is on fire — bail out!', 'warn');
+    if (v.hit(Math.max(0, speed - 6) * 2.8) && v === this.current) c.hud.toast(t('toasts.onFire'), 'warn');
   }
 
   private explode(v: Vehicle): void {
@@ -212,7 +213,7 @@ export class Fleet {
           const side = Math.sign(v.position.x - RAIL.x) || 1;
           v.position.x = RAIL.x + side * (1.65 + v.hullRadius + 0.05) - (_p.x - v.position.x);
           v.impulse(side * 13, c.train.velocityZ * 0.5, side * 3);
-          if (v.hit(55) && v === pv) c.hud.toast('She is on fire — bail out!', 'warn');
+          if (v.hit(55) && v === pv) c.hud.toast(t('toasts.onFire'), 'warn');
           if (v === pv) { c.cam.addTrauma(0.8); c.audio.crash(30); }
           break;
         }

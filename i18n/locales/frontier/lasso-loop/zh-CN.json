@@ -1,0 +1,30 @@
+{
+  "how": "套索圈在小道上方来回摆动、忽大忽小。当它正好在一头牛上方、大到能圈住它又不过大时，点击任意位置抛出。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "空格键"
+      ],
+      "action": "抛出套索"
+    }
+  ],
+  "hud": {
+    "herd": "牛群",
+    "roped": "已套住",
+    "missesLeft": "剩余失误"
+  },
+  "game": {
+    "coiling": "正在收绳…",
+    "nextHerd": "下一群牛",
+    "hint": "套索圈住牛时点击抛出",
+    "winTitle": "整群牛都套住了",
+    "winSummary": {
+      "other": "你套住了 {count} 头牛，还剩 {spare} 次失误机会。"
+    },
+    "loseTitle": "牛群跑掉了",
+    "loseSummary": {
+      "other": "第三次失误前，你套住了 {count} 头牛。"
+    }
+  }
+}

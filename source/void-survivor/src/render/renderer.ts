@@ -9,6 +9,7 @@ import type { Preset } from './quality.ts';
 import type { GameRenderer } from './types.ts';
 import { constellation, stampStar, starGlyph } from '../../../../design/19_mystical-western/primitives.mjs';
 import { C, FONT, rgba } from './theme.ts';
+import { font } from '../i18n.ts';
 
 const TAU = Math.PI * 2;
 
@@ -674,7 +675,7 @@ export class Renderer implements GameRenderer {
     ctx.textAlign = 'center';
     for (const p of fx.pops) {
       ctx.globalAlpha = Math.min(1, p.life / 0.3);
-      ctx.font = p.big ? `700 16px ${FONT.slab}` : `600 13px ${FONT.slab}`;
+      ctx.font = font(p.big ? `700 16px ${FONT.slab}` : `600 13px ${FONT.slab}`);
       ctx.fillStyle = C.ink;
       ctx.fillText(p.text, p.x + 1, p.y + 1);
       ctx.fillStyle = p.color;

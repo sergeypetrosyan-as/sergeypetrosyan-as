@@ -1,0 +1,47 @@
+{
+  "how": "Nişan al ve ateş etmek için dokun: merminin ulaşması zaman alır, bu yüzden hareket eden kırmızı haydutların önüne nişan al. Solgun kasabalıları vurma, mermilerini say ve tambur boşalmadan yeniden doldur.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "O noktaya ateş et"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Boşluk",
+        "R"
+      ],
+      "action": "Nişan, ateş, doldur"
+    }
+  ],
+  "hud": {
+    "bounty": "Ödül",
+    "time": "Süre",
+    "ammo": "Mermi",
+    "strikes": "Ceza"
+  },
+  "game": {
+    "townsfolkHit": "Kasabalı! -$100",
+    "reloading": "Dolduruluyor…",
+    "reserve": "Yedek: {n}",
+    "reload": "DOLDUR (R)",
+    "legendOutlaw": "Kırmızı + çarpı = haydut",
+    "legendTownsfolk": "Solgun + halka = kasabalı, ateş etme",
+    "legendLead": "Önüne nişan al: mermi geç ulaşır",
+    "winTitle": "Atış galerisi temizlendi",
+    "winDetail": {
+      "one": "${bounty} topladın. İsabet: {count} atışta {hits}.",
+      "other": "${bounty} topladın. İsabet: {count} atışta {hits}."
+    },
+    "strikesTitle": "Kasabalılar vuruldu",
+    "strikesDetail": "Üç kasabalı vuruldu. Şerif galeriyi kapatıyor.",
+    "dryTitle": "Mermi bitti",
+    "dryDetail": "Mermin tükendi: ${bounty} / ${goal}.",
+    "timeTitle": "Süre doldu",
+    "timeDetail": "Galeri kapandı: ${bounty} / ${goal}."
+  }
+}

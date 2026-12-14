@@ -1,0 +1,69 @@
+{
+  "how": "按应当施工的顺序点击各项工程。每项工程都要先完成列出的前置工程，并在截止日前完工。共三座谷仓，允许犯四次错。",
+  "controls": [
+    {
+      "keys": [
+        "点击工程"
+      ],
+      "action": "排为下一项"
+    },
+    {
+      "keys": [
+        "点击已建工程"
+      ],
+      "action": "撤回它及之后的工程"
+    }
+  ],
+  "hud": {
+    "barn": "谷仓",
+    "built": "已建",
+    "mistakes": "失误"
+  },
+  "job": {
+    "footing": "地基",
+    "posts": "立柱",
+    "frame": "框架",
+    "floor": "地板",
+    "walls": "墙体",
+    "rafters": "椽子",
+    "roof": "屋顶",
+    "doors": "大门",
+    "loft": "阁楼",
+    "paint": "刷漆"
+  },
+  "jobShort": {
+    "footing": "地基",
+    "posts": "立柱",
+    "frame": "框架",
+    "floor": "地板",
+    "walls": "墙体",
+    "rafters": "椽子",
+    "roof": "屋顶",
+    "doors": "大门",
+    "loft": "阁楼",
+    "paint": "刷漆"
+  },
+  "game": {
+    "intro": "日程标尺：点击下方工程，把它排为下一项。点击已建工程，可撤回它及之后的工程。",
+    "segAria": "{job}，第 {from}–{to} 天。移除",
+    "day": "第 {n} 天",
+    "dayOf": "第 {n} 天 / 共 {total} 天",
+    "dur": {
+      "other": "{count} 天"
+    },
+    "due": "截止第 {n} 天",
+    "after": "需先完成：{jobs}",
+    "noPre": "无前置工程",
+    "start": "先从不需要任何前置工程的项目开始。",
+    "rejectedNeeds": "被驳回：“{job}”需要先完成“{pre}”。",
+    "rejectedLate": "被驳回：“{job}”将在第 {day} 天完工，晚于截止日第 {due} 天。",
+    "built": "“{job}”完工，第 {day} 天。",
+    "next": "第 {n} 座谷仓已建成。下一座更大。",
+    "loseTitle": "谷仓塌了",
+    "loseDetail": "太多工程顺序错乱或超过了截止日。",
+    "winTitle": "谷仓屹立",
+    "winDetail": {
+      "other": "{total} 座谷仓全部建成，失误 {count} 次。"
+    }
+  }
+}

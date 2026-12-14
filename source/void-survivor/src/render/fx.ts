@@ -4,6 +4,7 @@ import { ENEMY_DEFS } from '../sim/enemies.ts';
 import type { EnemyKind, World } from '../sim/types.ts';
 import type { Settings } from '../storage/save.ts';
 import { C } from './theme.ts';
+import { num, t } from '../i18n.ts';
 
 export interface Particle {
   alive: boolean;
@@ -201,7 +202,7 @@ export class Fx {
       switch (ev.t) {
         case 'hit': {
           this.burst(ev.x, ev.y, 3, C.bone, 120, 0.25, 2, 0, 12);
-          if (s.numbers && (ev.a ?? 0) >= 1 && (this.pops.length < 24 || Math.random() < 0.4)) this.pop(ev.x, ev.y, String(Math.round(ev.a ?? 0)), C.bone);
+          if (s.numbers && (ev.a ?? 0) >= 1 && (this.pops.length < 24 || Math.random() < 0.4)) this.pop(ev.x, ev.y, num(Math.round(ev.a ?? 0)), C.bone);
           break;
         }
         case 'kill': {
@@ -225,13 +226,13 @@ export class Fx {
           break;
         case 'shard':
           this.burst(ev.x, ev.y, 6, C.rose, 120, 0.4, 2.5);
-          this.pop(ev.x, ev.y, '+1 shard', C.rose, true);
+          this.pop(ev.x, ev.y, t('fx.shard', { count: 1 }), C.rose, true);
           break;
         case 'chest':
           this.burst(ev.x, ev.y, 24, C.rose, 220, 0.7, 3);
           this.ring(ev.x, ev.y, 10, 220, 0.6, C.rose);
           this.flare(ev.x, ev.y, C.rose, 1.2, 0.6, 500);
-          this.announce('Chest opened', C.rose, 1.6);
+          this.announce(t('fx.chestOpened'), C.rose, 1.6);
           break;
         case 'levelup':
           this.burst(w.player.x, w.player.y, Math.round(40 * k), C.tan, 260, 0.8, 3, 0, 16);
@@ -282,17 +283,17 @@ export class Fx {
           shake(0.05);
           break;
         case 'bossWarn':
-          this.announce(ev.s === 'FINAL WARDEN' ? 'Warning: the Final Warden' : 'Warning: Core Warden inbound', C.red, 3);
+          this.announce(ev.s === 'FINAL WARDEN' ? t('fx.finalWardenWarn') : t('fx.coreWardenWarn'), C.red, 3);
           shake(0.4);
           break;
         case 'bossPhase':
-          this.announce('The Warden opens up', C.red, 2);
+          this.announce(t('fx.wardenOpens'), C.red, 2);
           this.ring(ev.x, ev.y, 20, 500, 0.6, C.red, 6);
           this.flare(ev.x, ev.y, C.red, 2.5, 0.7, 900, 140);
           shake(0.5);
           break;
         case 'bossDown':
-          this.announce('Warden down', C.bone, 3);
+          this.announce(t('fx.wardenDown'), C.bone, 3);
           this.burst(ev.x, ev.y, Math.round(150 * k), C.bone, 520, 1.1, 4, 1, 30);
           this.ring(ev.x, ev.y, 10, 700, 0.8, C.blush, 8);
           this.flare(ev.x, ev.y, C.blush, calm ? 2.5 : 5, 1.1, 1200, 160);
@@ -301,11 +302,11 @@ export class Fx {
           this.slow = 0.5;
           break;
         case 'wave':
-          if ((ev.a ?? 1) > 1) this.announce(`Wave ${ev.a}`, C.bone, 2);
+          if ((ev.a ?? 1) > 1) this.announce(t('hud.wave', { wave: ev.a ?? 1 }), C.bone, 2);
           break;
         case 'chain':
           this.burst(w.player.x, w.player.y, 12, C.tan, 200, 0.5, 2.5, 0, 16);
-          this.pop(w.player.x, w.player.y - 30, `Chain ×${ev.a}`, C.blush, true);
+          this.pop(w.player.x, w.player.y - 30, t('hud.chain', { count: ev.a ?? 0 }), C.blush, true);
           break;
         case 'dead':
           this.burst(ev.x, ev.y, Math.round(80 * k), C.bone, 360, 1, 3.5, 1, 14);
@@ -314,7 +315,7 @@ export class Fx {
           this.slow = 0.8;
           break;
         case 'win':
-          this.announce('Victory', C.bone, 3);
+          this.announce(t('fx.victory'), C.bone, 3);
           break;
         default:
           break;

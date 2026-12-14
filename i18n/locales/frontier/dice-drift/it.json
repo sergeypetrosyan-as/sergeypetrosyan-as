@@ -1,0 +1,53 @@
+{
+  "how": "Tocca una casella accanto al dado per ribaltarlo lì. Raggiungi in ordine i segni numerati con la faccia superiore che mostra i punti richiesti da ciascun segno, prima di finire le mosse.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Ribalta il dado su una casella vicina"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Ribalta il dado"
+    }
+  ],
+  "hud": {
+    "map": "Mappa",
+    "rollsLeft": "Mosse",
+    "marks": "Segni"
+  },
+  "game": {
+    "undo": "Annulla mossa",
+    "rollUp": "Ribalta in su",
+    "rollDown": "Ribalta in giù",
+    "rollRight": "Ribalta a destra",
+    "rollLeft": "Ribalta a sinistra",
+    "cellAria": "Riga {row}, colonna {col}",
+    "markTitle": "Segno {mark}: {face} in alto",
+    "dieAria": "Dado, {face} in alto",
+    "top": "Sopra {face}",
+    "north": "Nord {face}",
+    "east": "Est {face}",
+    "next": "Prossimo: il segno {mark} vuole {face} in alto. Le facce opposte fanno 7.",
+    "allMarks": "Tutti i segni raggiunti.",
+    "winTitle": "Dado a segno",
+    "winDetail": {
+      "one": "{count} mappa completata.",
+      "many": "Tutte le {count} di mappe completate.",
+      "other": "Tutte le {count} mappe completate."
+    },
+    "loseTitle": "Mosse finite",
+    "loseDetail": {
+      "one": "Mappa {map}: {reached} segno su {count} raggiunto.",
+      "many": "Mappa {map}: {reached} segni su {count} raggiunti.",
+      "other": "Mappa {map}: {reached} segni su {count} raggiunti."
+    }
+  }
+}

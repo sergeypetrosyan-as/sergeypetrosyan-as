@@ -1,9 +1,11 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
+import { formatNumber } from '../../../../i18n/src';
 
 /** Rail Depot: one loader, three platforms, four cargoes. Never let the yard pass its limit across three shifts. */
-const TYPES = [{ n: 'Silver', g: '◆' }, { n: 'Cattle', g: '▲' }, { n: 'Grain', g: '●' }, { n: 'Timber', g: '■' }];
+/** `id` names the cargo's keys (cargo.<id>, train.<id>); the glyph is a game symbol and stays as is. */
+const TYPES = [{ id: 'silver', g: '◆' }, { id: 'cattle', g: '▲' }, { id: 'grain', g: '●' }, { id: 'timber', g: '■' }];
 const CAP = 14, TRAIN = 4, SHIFT = 40, RATE = [0.8, 1.05, 1.3], LOAD_S = 0.4, WAIT = 1.5;
 interface Tr { type: number; load: number; wait: number }
 
@@ -30,13 +32,14 @@ export default function railDepot(ctx: Ctx): Instance {
     .rd-plat .mw-btn{min-width:64px;padding:0 10px}
     .rd-plat .mw-btn[aria-pressed=true]{background:var(--mw-wine);border-color:var(--mw-rose)}
   `);
-  const pileEls = TYPES.map((t) => { const s = h('div', { class: 'rd-stack' }, ...Array.from({ length: 16 }, () => h('i'))); const c = h('span'); return { el: h('div', { class: 'rd-pile' }, `${t.g} ${t.n}`, h('br'), c, s), c, s }; });
-  const bar = h('i'), gtxt = h('span'), gauge = h('div', { class: 'rd-gauge' }, 'Yard', h('div', { class: 'mw-meter' }, bar), gtxt);
+  const pileEls = TYPES.map((t) => { const s = h('div', { class: 'rd-stack' }, ...Array.from({ length: 16 }, () => h('i'))); const c = h('span'); return { el: h('div', { class: 'rd-pile' }, `${t.g} `, ctx.text(`cargo.${t.id}`), h('br'), c, s), c, s }; });
+  const bar = h('i'), gtxt = h('span'), soon = h('span', { hidden: true }, ctx.text('game.fullSoon'));
+  const gauge = h('div', { class: 'rd-gauge' }, ctx.text('game.yard'), h('div', { class: 'mw-meter' }, bar), h('span', null, gtxt, ' ', soon));
   const shiftBar = h('i'), say = h('p', { class: 'mw-note', role: 'status' });
   const plats = [0, 1, 2].map((i) => {
     const t = h('div', { class: 'rd-t' }), pips = h('div', { class: 'rd-pips' }, ...Array.from({ length: TRAIN }, () => h('i')));
-    const ld = h('button', { class: 'mw-btn', type: 'button', 'data-load': i, 'aria-label': `Load platform ${i + 1}`, onclick: () => pick(i) }, 'Load');
-    const sd = h('button', { class: 'mw-btn', type: 'button', 'data-send': i, 'aria-label': `Send platform ${i + 1}`, onclick: () => send(i) }, 'Send');
+    const ld = ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-load': i, onclick: () => pick(i) }, ctx.text('game.load')), 'aria-label', 'game.loadAria', { n: i + 1 });
+    const sd = ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-send': i, onclick: () => send(i) }, ctx.text('game.send')), 'aria-label', 'game.sendAria', { n: i + 1 });
     return { el: h('div', { class: 'rd-plat' }, h('div', null, t, pips), ld, sd), t, pips, ld, sd };
   });
   ctx.root.append(style, h('div', { class: 'rd' }, gauge, h('div', { class: 'rd-yard' }, ...pileEls.map((p) => p.el)), ...plats.map((p) => p.el), h('div', { class: 'mw-meter' }, shiftBar), say));
@@ -49,18 +52,19 @@ export default function railDepot(ctx: Ctx): Instance {
   }
   function render(): void {
     const n = total(), warn = n >= CAP - 4;
-    bar.style.width = `${(n / CAP) * 100}%`; gtxt.textContent = `${n}/${CAP}${warn ? ' FULL SOON' : ''}`; gauge.classList.toggle('warn', warn);
+    bar.style.width = `${(n / CAP) * 100}%`; gtxt.textContent = `${n}/${CAP}`; soon.hidden = !warn; gauge.classList.toggle('warn', warn);
     pileEls.forEach((p, i) => { p.c.textContent = String(piles[i]); [...p.s.children].forEach((b, k) => b.classList.toggle('on', k < piles[i])); });
     plats.forEach((p, i) => {
       const tr = trains[i], here = tr.wait <= 0;
       p.el.classList.toggle('sel', target === i);
-      p.t.textContent = here ? `${TYPES[tr.type].g} ${TYPES[tr.type].n} train` : `Next train in ${tr.wait.toFixed(1)}s`;
+      if (here) ctx.bind(p.t, `train.${TYPES[tr.type].id}`, { g: TYPES[tr.type].g });
+      else ctx.bind(p.t, 'game.nextTrain', { sec: formatNumber(tr.wait, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
       [...p.pips.children].forEach((b, k) => b.classList.toggle('on', here && k < tr.load));
       p.ld.setAttribute('aria-pressed', String(target === i)); (p.ld as HTMLButtonElement).disabled = !here || tr.load >= TRAIN;
       (p.sd as HTMLButtonElement).disabled = !here;
     });
     shiftBar.style.width = `${(st / SHIFT) * 100}%`;
-    ctx.hud('Shift', `${Math.min(shift + 1, 3)}/3`); ctx.hud('Sent', sent);
+    ctx.hud('hud.shift', `${Math.min(shift + 1, 3)}/3`); ctx.hud('hud.sent', sent);
   }
   /** Point the single loader at a platform. */
   function pick(i: number): void { if (ctx.finished || trains[i].wait > 0) return; target = target === i ? -1 : i; lacc = 0; ctx.sfx('tap'); render(); }
@@ -75,16 +79,17 @@ export default function railDepot(ctx: Ctx): Instance {
     if (ctx.finished) return;
     acc += RATE[shift] * dt;
     while (acc >= 1) { acc--; piles[Math.floor(rand() * 4)]++; }
-    if (total() > CAP) { render(); ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'Yard overflowing', detail: `Cargo spilled onto the main line in shift ${shift + 1}. ${sent} crates were sent.` }); return; }
+    if (total() > CAP) { render(); ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { shift: shift + 1, count: sent } }); return; }
     trains.forEach((tr, i) => { if (tr.wait > 0) { tr.wait -= dt; if (tr.wait <= 0) { tr.wait = 1; trains[i] = newTrain(); } } });
     const tr = target >= 0 ? trains[target] : null;
     if (tr && tr.wait <= 0 && tr.load < TRAIN && piles[tr.type] > 0) { lacc += dt; if (lacc >= LOAD_S) { lacc = 0; piles[tr.type]--; tr.load++; } } else lacc = 0;
     st += dt;
-    if (st >= SHIFT) { st = 0; shift++; ctx.sfx('good'); if (shift >= 3) { ctx.sfx('win'); render(); ctx.finish({ result: 'win', score: score + 200, title: 'Depot kept moving', detail: `Three shifts without an overflow; ${sent} crates sent.` }); return; } }
+    if (st >= SHIFT) { st = 0; shift++; ctx.sfx('good'); if (shift >= 3) { ctx.sfx('win'); render(); ctx.finish({ result: 'win', score: score + 200, title: 'game.winTitle', detail: 'game.winSummary', params: { count: sent } }); return; } }
     render();
   }
   ctx.keys({ '1': (d) => d && pick(0), '2': (d) => d && pick(1), '3': (d) => d && pick(2), q: (d) => d && send(0), w: (d) => d && send(1), e: (d) => d && send(2) });
-  ctx.pad([{ key: '1', label: 'Load 1' }, { key: '2', label: 'Load 2' }, { key: '3', label: 'Load 3' }, { key: 'q', label: 'Send 1' }, { key: 'w', label: 'Send 2' }, { key: 'e', label: 'Send 3' }]);
+  ctx.pad([{ key: '1', label: 'pad.load1' }, { key: '2', label: 'pad.load2' }, { key: '3', label: 'pad.load3' }, { key: 'q', label: 'pad.send1' }, { key: 'w', label: 'pad.send2' }, { key: 'e', label: 'pad.send3' }]);
+  ctx.onLang(() => { if (trains.length) render(); });
   ctx.loop(update, () => {});
 
   /** Bot policy: send full trains, aim the loader at the biggest matching pile, swap a useless train. */
@@ -100,7 +105,7 @@ export default function railDepot(ctx: Ctx): Instance {
     reset(seed) {
       rand = makeRng(seed); piles = [2, 1, 1, 0]; shift = 0; st = 0; acc = 0; lacc = 0; sent = 0; score = 0; target = -1; trains = [];
       for (let i = 0; i < 3; i++) trains.push(newTrain());
-      render(); say.textContent = 'Load a train whose cargo is piling up, then Send it. Empty platforms get a new train soon.';
+      render(); ctx.bind(say, 'game.intro');
     },
     probe: () => ({ shift, piles, target, loads: trains.map((t) => t.load), sent }),
     play(kind) { for (let g = 0; g < 9000 && !ctx.finished; g++) { if (kind === 'win') policy(); update(1 / 60); } },

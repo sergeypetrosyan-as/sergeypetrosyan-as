@@ -1,0 +1,39 @@
+{
+  "how": "Guía el farol de diamante entre los disparos de la luna (discos rojos con una X) y cuélate por los huecos de cada anillo. Aguanta cuarenta y cinco segundos hasta el amanecer; tres impactos apagan el farol.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Moverse (o WASD)"
+    },
+    {
+      "keys": [
+        "Arrastrar"
+      ],
+      "action": "Desliza el farol con el dedo o el ratón"
+    }
+  ],
+  "hud": {
+    "lantern": "Farol",
+    "dawnIn": "Amanece en",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "winTitle": "Amanece",
+    "winDetail": {
+      "one": "El farol aguantó toda la noche con {hp} de {count} vida.",
+      "many": "El farol aguantó toda la noche con {hp} de {count} vidas.",
+      "other": "El farol aguantó toda la noche con {hp} de {count} vidas."
+    },
+    "loseTitle": "Esta noche gana la luna",
+    "loseDetail": {
+      "one": "El farol se apagó a los {secs} de {count} segundo.",
+      "many": "El farol se apagó a los {secs} de {count} segundos.",
+      "other": "El farol se apagó a los {secs} de {count} segundos."
+    }
+  }
+}

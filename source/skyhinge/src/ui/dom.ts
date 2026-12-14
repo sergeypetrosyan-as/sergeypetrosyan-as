@@ -1,4 +1,5 @@
 /** Tiny DOM helpers: no framework, just typed element construction. */
+import { t } from '../i18n.ts';
 
 type Attrs = Record<string, string | number | boolean | null | undefined | EventListener>;
 export type Child = Node | string | number | null | undefined | false | Child[];
@@ -47,17 +48,17 @@ export function toast(text: string, kind: 'info' | 'warn' | 'good' = 'info'): vo
     host = h('div', { id: 'toasts', role: 'status', 'aria-live': 'polite' });
     document.body.append(host);
   }
-  const t = h('div', { class: `toast toast-${kind}` }, text);
-  host.append(t);
+  const el = h('div', { class: `toast toast-${kind}` }, text);
+  host.append(el);
   while (host.children.length > 3) host.firstElementChild!.remove();
-  setTimeout(() => t.classList.add('out'), 2600);
-  setTimeout(() => t.remove(), 3100);
+  setTimeout(() => el.classList.add('out'), 2600);
+  setTimeout(() => el.remove(), 3100);
 }
 
 /** A modal dialog on top of everything. Returns a function that closes it. */
 export function modal(content: HTMLElement, opts: { onClose?: () => void; label?: string; wide?: boolean } = {}): () => void {
   const prev = document.activeElement as HTMLElement | null;
-  const box = h('div', { class: `modal-box${opts.wide ? ' wide' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.label ?? 'Dialog' }, content);
+  const box = h('div', { class: `modal-box${opts.wide ? ' wide' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.label ?? t('ui.dialog') }, content);
   const back = h('div', { class: 'modal-back' }, box);
   let closed = false;
   const close = (): void => {
@@ -70,7 +71,8 @@ export function modal(content: HTMLElement, opts: { onClose?: () => void; label?
     opts.onClose?.();
   };
   const onKey = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape') {
+    // Escape inside the language switcher only closes its list.
+    if (e.key === 'Escape' && !(e.target as Element | null)?.closest?.('.lsw')) {
       e.stopPropagation();
       close();
     }
@@ -94,7 +96,7 @@ export function confirmBox(title: string, text: string, yes: string, onYes: () =
     h(
       'div',
       { class: 'row' },
-      h('button', { class: 'btn ghost', onclick: () => close() }, 'Cancel'),
+      h('button', { class: 'btn ghost', onclick: () => close() }, t('ui.cancel')),
       h('button', { class: 'btn danger', onclick: () => { close(); onYes(); } }, yes),
     ),
   );

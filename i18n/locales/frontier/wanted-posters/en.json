@@ -1,0 +1,44 @@
+{
+  "how": "Study the outlaw on the poster: hat, eyes, mouth, beard and any mark. When the poster comes down, tap the same man in the lineup of look-alikes.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Pick the outlaw"
+    },
+    {
+      "keys": [
+        "Ready"
+      ],
+      "action": "Take the poster down early"
+    }
+  ],
+  "hud": {
+    "poster": "Poster",
+    "caught": "Caught",
+    "mistakesLeft": "Mistakes left"
+  },
+  "game": {
+    "ready": "I have it memorised",
+    "wanted": "WANTED",
+    "reward": "Reward: ${amount}",
+    "suspect": "Suspect {n}",
+    "him": "Him",
+    "study": "Study the face. The poster comes down in {sec} s.",
+    "which": "Which one was on the poster?",
+    "right": "That is the outlaw.",
+    "wrong": "Wrong man. The outlaw is marked with a star.",
+    "winTitle": "Sharp eyes, Marshal",
+    "winDetail": {
+      "one": "You picked {right} of {count} outlaw from the lineup.",
+      "other": "You picked {right} of {count} outlaws from the lineup."
+    },
+    "loseTitle": "The outlaw rides free",
+    "loseDetail": {
+      "one": "You named {count} outlaw before the second wrong man.",
+      "other": "You named {count} outlaws before the second wrong man."
+    }
+  }
+}

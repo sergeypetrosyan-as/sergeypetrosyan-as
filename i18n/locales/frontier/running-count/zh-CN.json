@@ -1,0 +1,51 @@
+{
+  "how": "牌一张接一张闪过。心里记住累计值：2 到 6 加一，7 到 9 不变，10 到 A 减一。整副牌发完后输入你的总数。共三轮，一轮比一轮快；答错两次就输了。",
+  "controls": [
+    {
+      "keys": [
+        "点击“发牌”",
+        "空格键"
+      ],
+      "action": "开始发牌"
+    },
+    {
+      "keys": [
+        "+",
+        "−",
+        "↑ ↓"
+      ],
+      "action": "调整总数"
+    },
+    {
+      "keys": [
+        "回车键"
+      ],
+      "action": "确认"
+    }
+  ],
+  "hud": {
+    "round": "轮次",
+    "misses": "失误"
+  },
+  "game": {
+    "roundInfo": {
+      "other": "第 {round}/{rounds} 轮：{count} 张牌，每 {gap} 秒一张"
+    },
+    "deal": "发牌",
+    "intro": "从 0 开始，按表格计数。不许记笔记，不许掰手指。",
+    "ask": "你的总数是多少？",
+    "minusOne": "减一",
+    "plusOne": "加一",
+    "lock": "确认",
+    "deckDone": "牌发完了。输入你记下的总数。",
+    "cardOf": "第 {n}/{total} 张",
+    "correct": "正确：总数是 {total}。",
+    "wrong": "差一点：总数是 {total}，你说的是 {guess}。",
+    "loseTitle": "数乱了",
+    "loseDetail": "差一点：总数是 {total}，你说的是 {guess}。答错两次，游戏结束。",
+    "winTitle": "头脑冷静",
+    "winDetail": {
+      "other": "三副牌全部数完，失误 {count} 次。"
+    }
+  }
+}

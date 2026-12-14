@@ -1,6 +1,7 @@
 import { WEAPON_ORDER } from '../weapons/Weapon';
 import { ANCHORS, zoneAt } from '../world/WorldMap';
 import type { SaveSummary } from '../ui/UiApi';
+import { playTime } from '../i18n';
 import type { Ctx } from './Context';
 import { PLAYER } from './GameConfig';
 import type { SaveGame } from './Storage';
@@ -8,8 +9,7 @@ import type { SaveGame } from './Storage';
 export const STORY_COUNT = 7;
 
 export function playTimeText(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
+  return playTime(seconds);
 }
 
 /** Snapshot of everything that persists. The player always resumes on foot. */
@@ -87,8 +87,9 @@ export function summarise(s: SaveGame): SaveSummary {
     zone: zoneAt(s.x, s.z),
     day: s.day,
     cash: s.cash,
-    story: `${story} / ${STORY_COUNT}`,
-    playTime: playTimeText(s.stats.playTime ?? 0),
+    storyDone: story,
+    storyTotal: STORY_COUNT,
+    playSeconds: s.stats.playTime ?? 0,
     savedAt: s.savedAt,
   };
 }

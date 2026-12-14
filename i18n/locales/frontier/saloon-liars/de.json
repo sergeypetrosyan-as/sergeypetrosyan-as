@@ -1,0 +1,57 @@
+{
+  "how": "Jeder Gast sagt genau eine Sache: Ehrliche sagen immer die Wahrheit, Lügner lügen immer. Markiere jeden Gast als Ehrlich oder Lügner, sodass jede Aussage passt, und prüfe dann deine Markierungen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Ehrlich oder Lügner markieren"
+    },
+    {
+      "keys": [
+        "Prüfen"
+      ],
+      "action": "Markierungen testen"
+    }
+  ],
+  "hud": {
+    "round": "Runde",
+    "strikes": "Fehler"
+  },
+  "game": {
+    "check": "Markierungen prüfen",
+    "honest": "Ehrlich",
+    "liar": "Lügner",
+    "st": {
+      "isHonest": "„{a} sagt die Wahrheit.“",
+      "isLying": "„{a} lügt.“",
+      "bothHonest": "„{a} und {b} sagen beide die Wahrheit.“",
+      "bothLying": "„{a} und {b} lügen beide.“",
+      "one": "„Genau einer von {a} und {b} lügt.“",
+      "same": "„{a} und {b} sind vom gleichen Schlag.“",
+      "atLeast": {
+        "one": "„Mindestens {count} von uns lügt.“",
+        "other": "„Mindestens {count} von uns lügen.“"
+      }
+    },
+    "intro": {
+      "one": "{count} Gast. Ehrliche sagen immer die Wahrheit, Lügner lügen immer. Markiere alle.",
+      "other": "{count} Gäste. Ehrliche sagen immer die Wahrheit, Lügner lügen immer. Markiere alle."
+    },
+    "correct": "Richtig. Mehr Gäste, mehr Knoten.",
+    "wrong": {
+      "one": "{right} von {count} Markierungen stimmen. Diese Aussagen passen nicht zusammen.",
+      "other": "{right} von {count} Markierungen stimmen. Diese Aussagen passen nicht zusammen."
+    },
+    "winTitle": "Alle Lügner entlarvt",
+    "winDetail": {
+      "one": "Alle {rounds} Runden gelöst, mit {count} Fehler.",
+      "other": "Alle {rounds} Runden gelöst, mit {count} Fehlern."
+    },
+    "loseTitle": "Der Sheriff gibt auf",
+    "loseDetail": {
+      "one": "Drei falsche Anschuldigungen. {cleared} von {count} Runde geschafft.",
+      "other": "Drei falsche Anschuldigungen. {cleared} von {count} Runden geschafft."
+    }
+  }
+}

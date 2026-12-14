@@ -1,0 +1,49 @@
+{
+  "how": "Touchez sous la travée pour planter ou retirer des piliers, puis lancez le chariot. Aucune portée de planches ne peut dépasser la limite de sa charge, et les piliers sont comptés. Les marques de roche interdisent certains emplacements.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher un emplacement",
+        "← →",
+        "Espace"
+      ],
+      "action": "Planter ou retirer un pilier"
+    },
+    {
+      "keys": [
+        "Bouton",
+        "Entrée"
+      ],
+      "action": "Lancer le chariot"
+    }
+  ],
+  "hud": {
+    "span": "Travée",
+    "pillars": "Piliers",
+    "collapses": "Effondrements"
+  },
+  "game": {
+    "pillar": "Pilier",
+    "send": "Lancer le chariot",
+    "gapLimit": "Portée max {max} : aucune planche ne peut être plus longue.",
+    "rock": "De la roche dure à cet endroit : aucun pilier ne passe.",
+    "noPillars": {
+      "one": "Seulement {count} pilier disponible. Retirez-en un d’abord.",
+      "many": "Seulement {count} de piliers disponibles. Retirez-en un d’abord.",
+      "other": "Seulement {count} piliers disponibles. Retirez-en un d’abord."
+    },
+    "rolls": "Le chariot avance…",
+    "snap": "Crac ! Une portée de {run} dépasse la limite de {max}.",
+    "crossed": "Passé ! Une travée plus large, une charge plus lourde.",
+    "tons": "{w} t",
+    "wagonLoad": "Charge du chariot : {w} t",
+    "winTitle": "Toutes les travées franchies",
+    "winSummary": {
+      "one": "Quatre ponts ont tenu, avec {count} effondrement.",
+      "many": "Quatre ponts ont tenu, avec {count} d’effondrements.",
+      "other": "Quatre ponts ont tenu, avec {count} effondrements."
+    },
+    "loseTitle": "Le ravin l’emporte",
+    "loseSummary": "Trois effondrements sur la travée {span}."
+  }
+}

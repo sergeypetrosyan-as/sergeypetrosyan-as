@@ -36,19 +36,19 @@ export class World {
 
   constructor(scene: THREE.Scene, elevOf: (site: string) => number | undefined, vegetation: number, progress: (p: number, label: string) => void) {
     this.scene = scene;
-    progress(0.1, 'Sounding the flats');
+    progress(0.1, 'sounding');
     this.field = new HeightField();
     this.col = new Collision(this.field);
     this.mats = new Materials();
-    progress(0.3, 'Raising the Low Rows');
+    progress(0.3, 'raising');
     this.built = buildArchitecture(this.mats, this.col, this.field, elevOf);
     scene.add(this.built.group);
-    progress(0.55, 'Letting the sea in');
+    progress(0.55, 'seaIn');
     this.terrain = buildTerrain(this.field);
     this.water = buildWater(this.field);
     scene.add(this.terrain, this.water);
     this.sky = new Sky(scene);
-    progress(0.7, 'Sowing reed and kelp');
+    progress(0.7, 'sowing');
     this.veg = new Vegetation(this.field, this.col, vegetation);
     scene.add(this.veg.group);
     this.dyn = new Dynamic(this.built, this.mats, this.field);

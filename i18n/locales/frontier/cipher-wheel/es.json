@@ -1,0 +1,46 @@
+{
+  "how": "Gira la rueda interior letra a letra hasta que el telegrama de debajo se lea en inglés claro y fija la lectura. Las letras frecuentes y la forma de las palabras delatan el desplazamiento.",
+  "controls": [
+    {
+      "keys": [
+        "Girar",
+        "◀ ▶"
+      ],
+      "action": "Girar la rueda"
+    },
+    {
+      "keys": [
+        "Fijar",
+        "Intro"
+      ],
+      "action": "Fijar la lectura"
+    }
+  ],
+  "hud": {
+    "telegram": "Telegrama",
+    "wrongLocks": "Fallos"
+  },
+  "game": {
+    "wheelAria": "Rueda cifradora de latón",
+    "turnBack": "◀ Girar",
+    "turnForward": "Girar ▶",
+    "turnBackAria": "Girar la rueda una letra atrás",
+    "turnForwardAria": "Girar la rueda una letra adelante",
+    "lock": "Fijar",
+    "telegram": "Telegrama",
+    "reads": "Se lee",
+    "outIn": "EXT/INT",
+    "mostCommon": "Más frecuentes:",
+    "hintFirst": "Pista: la primera palabra es {word}.",
+    "hintLengths": "Pista: las palabras tienen {lengths} letras.",
+    "hintNone": "Sin pistas. La E y la T son las letras más comunes en inglés.",
+    "winTitle": "Mensaje descifrado",
+    "winDetail": {
+      "one": "Los tres telegramas descifrados con {count} fallo.",
+      "many": "Los tres telegramas descifrados con {count} fallos.",
+      "other": "Los tres telegramas descifrados con {count} fallos."
+    },
+    "loseTitle": "El cable se enfrió",
+    "loseDetail": "Tres fallos. El desplazamiento de la rueda era {shift}."
+  }
+}

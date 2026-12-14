@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "VOID SURVIVOR",
+    "description": "VOID SURVIVOR: um roguelite 3D de ação e sobrevivência. Alimente o vazio com Essência, erga um Campo-Baluarte e detone-o no meio do enxame. Roda offline no seu navegador."
+  },
+  "a11y": {
+    "gameView": "Tela de jogo do VOID SURVIVOR"
+  },
+  "touch": {
+    "hold": "Segurar",
+    "release": "Liberar"
+  },
+  "menu": {
+    "tagline": "Alimente o vazio. Quebre o enxame.",
+    "shardsInLocker": { "one": "Fragmento no armário", "many": "de Fragmentos no armário", "other": "Fragmentos no armário" },
+    "bestRun": {
+      "one": "Partida mais longa: {time}, com {count} abate na onda {wave}.",
+      "many": "Partida mais longa: {time}, com {count} de abates na onda {wave}.",
+      "other": "Partida mais longa: {time}, com {count} abates na onda {wave}."
+    },
+    "runsLogged": { "one": "{count} partida registrada.", "many": "{count} de partidas registradas.", "other": "{count} partidas registradas." },
+    "noRuns": "Nenhuma partida registrada ainda. Sua melhor partida vai aparecer aqui.",
+    "arena": "Arena",
+    "arenaLocked": "Desbloqueie no Cofre",
+    "start": "Iniciar partida",
+    "openVault": "Abrir o Cofre",
+    "howToPlay": "Como jogar",
+    "hint": "Mova-se com WASD ou as setas. Wick atira sozinho. E libera a Reserva, Q a segura, P pausa."
+  },
+  "arenas": {
+    "hollow": "A Depressão",
+    "foundry": "Fundição Anelar"
+  },
+  "vault": {
+    "title": "O Cofre",
+    "sub": "O armário da guilda dos sucateiros. O que você compra aqui fica com você em todas as partidas.",
+    "shards": { "one": "Fragmento", "many": "de Fragmentos", "other": "Fragmentos" },
+    "tiersOwned": "{owned} de {total} adquiridos",
+    "maxed": "No máximo",
+    "owned": "Adquirido",
+    "buy": { "one": "Comprar por {count} Fragmento", "many": "Comprar por {count} de Fragmentos", "other": "Comprar por {count} Fragmentos" },
+    "needMore": { "one": "Falta {count} Fragmento", "many": "Faltam {count} de Fragmentos", "other": "Faltam {count} Fragmentos" },
+    "items": {
+      "w_homing": { "name": "Enxame Caçador", "desc": "Adiciona mísseis teleguiados às melhorias disponíveis. Combina com Feixe-Lança e Detonação." },
+      "w_pierce": { "name": "Feixe-Lança", "desc": "Desbloqueia o feixe perfurante. Combina com Enxame Caçador." },
+      "w_chain": { "name": "Arco em Cadeia", "desc": "Desbloqueia um raio que salta entre inimigos. Combina com Sifão." },
+      "b_hp": { "name": "Blindagem do Casco", "desc": "Comece cada partida com +{hp} de vida máx. por nível." },
+      "b_speed": { "name": "Ajuste dos Propulsores", "desc": "Comece cada partida com +{pct}% de velocidade por nível." },
+      "b_luck": { "name": "Amuleto da Sorte", "desc": "Comece cada partida com +{luck} de sorte por nível." },
+      "b_reroll": { "name": "Circuito Reserva", "desc": "Uma troca extra de cartas de melhoria em cada partida." },
+      "s_siphon": { "name": "Sifão Escorvado", "desc": "Comece cada partida com o Sifão nível {level} já instalado." },
+      "a_foundry": { "name": "Arena: Fundição Anelar", "desc": "Uma arena circular com faixas de raios periódicas." }
+    }
+  },
+  "settings": {
+    "quality": "Qualidade gráfica",
+    "autoUsing": "O modo Auto usa a qualidade {level} neste dispositivo.",
+    "volume": "Volume",
+    "mute": "Silenciar (M)",
+    "shake": "Tremor de tela",
+    "reducedFlash": "Menos clarões",
+    "outline": "Contornar projéteis inimigos",
+    "damageNumbers": "Números de dano",
+    "aim": "Mira",
+    "aimNearest": "Inimigo mais próximo",
+    "aimMouse": "Cursor do mouse",
+    "aimMove": "Direção do movimento"
+  },
+  "quality": {
+    "auto": "Automática",
+    "low": "Baixa",
+    "medium": "Média",
+    "high": "Alta"
+  },
+  "howto": {
+    "move": "<b>Mova-se</b> com WASD ou as setas (toque: arraste à esquerda). Wick atira sozinho.",
+    "essence": "<b>Colete Essência</b> para subir de nível e encaixe um de três módulos (teclas 1 a 3; 4 troca as opções).",
+    "siphon": "<b>Sifão</b> transforma abates em Reserva. <b>Campo-Baluarte</b> a gasta numa cúpula que engole disparos e queima inimigos.",
+    "detonation": "<b>Detonação</b> dispara quando o Campo se rompe ou quando você aperta E ou Space. Aperte Q para segurar a Reserva e carregar uma explosão maior.",
+    "floor": "Leia o chão: linhas vermelhas são tiros, divisas claras são investidas, faixas listradas e anéis vermelhos são perigos. Flanqueie as placas de escudo cor de areia.",
+    "win": "Sobreviva {minutes} minutos ou derrube o Guardião Final. Os Fragmentos que você ganha compram espólio permanente no Cofre."
+  },
+  "pause": {
+    "title": "Pausado",
+    "restart": "Reiniciar partida (R)",
+    "quit": "Sair para o menu"
+  },
+  "levelup": {
+    "title": "Nível {level}",
+    "chestTitle": "Espólio do baú",
+    "sub": "Wick tem Essência de sobra. Encaixe um módulo.",
+    "chestSub": "Um esconderijo lacrado, cheio de peças raras. Encaixe um módulo.",
+    "reroll": { "one": "Trocar módulos (4), resta {count}", "many": "Trocar módulos (4), restam {count}", "other": "Trocar módulos (4), restam {count}" },
+    "noRerolls": "Sem trocas restantes",
+    "announceLevel": "Subiu de nível",
+    "announce": "{title}. Escolha um de três módulos."
+  },
+  "card": {
+    "aria": "Instalar {name}, {state}. {desc} Tecla {key}.",
+    "stateSingle": "uso único",
+    "stateNew": "novo, nível 1 de {max}",
+    "stateLevel": "nível {level} de {max}",
+    "newModule": "Módulo novo",
+    "upgradeTo": "Melhorar para nível {level}",
+    "completes": "Completa {synergy}"
+  },
+  "cardKind": {
+    "weapon": "Arma",
+    "signature": "Núcleo especial",
+    "passive": "Passivo",
+    "filler": "Ajuda única"
+  },
+  "upgrades": {
+    "pulse": {
+      "name": "Amplificador de Pulso",
+      "desc": {
+        "one": "Canhão de Pulso: {dmg} de dano, {count} tiro por rajada.",
+        "many": "Canhão de Pulso: {dmg} de dano, {count} de tiros por rajada.",
+        "other": "Canhão de Pulso: {dmg} de dano, {count} tiros por rajada."
+      }
+    },
+    "orbit": {
+      "name": "Lâminas Orbitais",
+      "desc": {
+        "one": "{count} lâmina gira ao seu redor: {dmg} de dano por golpe.",
+        "many": "{count} de lâminas giram ao seu redor: {dmg} de dano por golpe.",
+        "other": "{count} lâminas giram ao seu redor: {dmg} de dano por golpe."
+      }
+    },
+    "homing": {
+      "name": "Enxame Caçador",
+      "desc": {
+        "one": "Dispara {count} míssil teleguiado: {dmg} de dano.",
+        "many": "Dispara {count} de mísseis teleguiados: {dmg} de dano.",
+        "other": "Dispara {count} mísseis teleguiados: {dmg} de dano."
+      }
+    },
+    "pierce": {
+      "name": "Feixe-Lança",
+      "desc": "Um feixe atravessa todos os inimigos em linha: {dmg} de dano.",
+      "descTwin": "Um feixe atravessa todos os inimigos em linha: {dmg} de dano, feixes duplos."
+    },
+    "chain": {
+      "name": "Arco em Cadeia",
+      "desc": {
+        "one": "O raio salta {count} vez: {dmg} de dano, ignora escudos.",
+        "many": "O raio salta {count} de vezes: {dmg} de dano, ignora escudos.",
+        "other": "O raio salta {count} vezes: {dmg} de dano, ignora escudos."
+      }
+    },
+    "vitality": { "name": "Vitalidade", "desc": "+{hp} de vida máx. e cura {heal}." },
+    "regen": { "name": "Regeneração", "desc": "Regenera {hp} de vida por segundo." },
+    "swift": { "name": "Propulsores Ágeis", "desc": "+{pct}% de velocidade de movimento." },
+    "magnet": { "name": "Núcleo Magnético", "desc": "+{pct}% de raio de coleta." },
+    "overclock": { "name": "Aceleração", "desc": "As armas esfriam {pct}% mais rápido." },
+    "fortune": { "name": "Fortuna", "desc": "Sorte {luck}: cartas mais raras, mais baús e fragmentos." },
+    "plating": { "name": "Blindagem", "desc": "Receba {pct}% menos dano." },
+    "siphon": { "name": "Sifão", "desc": "Abates enchem sua Reserva ×{mul} (limite {cap})." },
+    "bulwark": { "name": "Campo-Baluarte", "desc": "A Reserva vira um anel de escudo que engole balas e queima inimigos (+{pct}% de queimadura)." },
+    "detonation": { "name": "Detonação", "desc": "Romper o Campo ou liberar (E) explode conforme a Reserva gasta (+{pct}% de potência)." },
+    "overcharge": { "name": "Supercarga", "desc": "+{pct}% de dano em tudo." },
+    "repair": { "name": "Kit de Reparo", "desc": "Cura agora {pct}% da vida máx." },
+    "cache": {
+      "name": "Esconderijo de Fragmentos",
+      "desc": {
+        "one": "Ganhe {count} Fragmento na hora.",
+        "many": "Ganhe {count} de Fragmentos na hora.",
+        "other": "Ganhe {count} Fragmentos na hora."
+      }
+    }
+  },
+  "synergies": {
+    "seekerLance": "Lança Caçadora",
+    "leechArc": "Arco Sanguessuga",
+    "bladedField": "Campo de Lâminas",
+    "clusterBurst": "Explosão em Cacho",
+    "voidReactor": "Reator do Vazio"
+  },
+  "enemies": {
+    "swarm": "Vagante",
+    "spitter": "Cuspidor",
+    "rammer": "Aríete",
+    "cleaver": "Cutelo",
+    "splitlet": "Partidinho",
+    "aegis": "Égide",
+    "caster": "Conjurador do Vazio",
+    "warden": "Guardião do Núcleo"
+  },
+  "hud": {
+    "hull": "Casco",
+    "essence": "Essência",
+    "level": "Nv {level}",
+    "reserve": "Reserva",
+    "fieldUp": "Campo ativo",
+    "holding": "Segurando",
+    "charging": "Carregando",
+    "release": "Liberar",
+    "releaseCooling": "Liberar: esfriando",
+    "hold": "Segurar",
+    "stopHolding": "Soltar",
+    "wave": "Onda {wave}",
+    "finalWarden": "Guardião Final",
+    "coreWarden": "Guardião do Núcleo, grau {tier}",
+    "armourOpen": "Armadura aberta",
+    "kills": { "one": "abate", "many": "de abates", "other": "abates" },
+    "chain": { "one": "Sequência ×{count}", "many": "Sequência ×{count}", "other": "Sequência ×{count}" }
+  },
+  "fx": {
+    "shard": { "one": "+{count} fragmento", "many": "+{count} de fragmentos", "other": "+{count} fragmentos" },
+    "chestOpened": "Baú aberto",
+    "coreWardenWarn": "Alerta: Guardião do Núcleo chegando",
+    "finalWardenWarn": "Alerta: o Guardião Final",
+    "wardenOpens": "O Guardião se abre",
+    "wardenDown": "Guardião abatido",
+    "victory": "Vitória"
+  },
+  "summary": {
+    "titleWon": "Wick resgatado",
+    "titleLost": "Sinal perdido",
+    "lineWon": {
+      "one": "O drone sucateiro voltou da arena {arena} depois de {time} com {count} abate.",
+      "many": "O drone sucateiro voltou da arena {arena} depois de {time} com {count} de abates.",
+      "other": "O drone sucateiro voltou da arena {arena} depois de {time} com {count} abates."
+    },
+    "lineLost": "Wick se apagou na arena {arena} aos {time}, na onda {wave}.",
+    "ratingAria": "Nota {rating}",
+    "time": "Tempo",
+    "wave": "Onda",
+    "kills": "Abates",
+    "damage": "Dano causado",
+    "level": "Nível",
+    "wardens": "Guardiões abatidos",
+    "bestChain": "Melhor sequência",
+    "detonations": "Detonações",
+    "newBest": "Novo recorde",
+    "killsByType": "Abates por tipo",
+    "picks": "Módulos, na ordem escolhida",
+    "shardsEarned": "Fragmentos ganhos",
+    "noKills": "Nada desta vez.",
+    "noPicks": "Nenhum módulo escolhido.",
+    "shardsCollected": "Cristais coletados",
+    "shardsTime": "Tempo sobrevivido",
+    "shardsKills": "Abates",
+    "shardsWardens": "Guardiões",
+    "shardsWin": "Bônus de vitória",
+    "total": "Total",
+    "again": "Jogar de novo (R)",
+    "menu": "Voltar ao menu"
+  },
+  "announce": {
+    "runStarted": "Partida iniciada. Sobreviva.",
+    "runEnd": {
+      "one": "{outcome}. Nota {rating}. {count} abate em {time}.",
+      "many": "{outcome}. Nota {rating}. {count} de abates em {time}.",
+      "other": "{outcome}. Nota {rating}. {count} abates em {time}."
+    },
+    "victory": "Vitória",
+    "runOver": "Fim de partida",
+    "purchased": "Comprado.",
+    "bossWarn": "Alerta: o Guardião do Núcleo se aproxima.",
+    "viewRestored": "Visão 3D restaurada.",
+    "qualityLowered": "Gráficos reduzidos para qualidade {level} para manter o jogo fluido."
+  },
+  "notices": {
+    "contextLost": "A placa de vídeo reiniciou e a visão 3D se perdeu. A partida está pausada; ela volta sozinha em um instante.",
+    "no3d": "Os gráficos 3D não puderam iniciar porque o WebGL está indisponível ou bloqueado neste navegador, então você está jogando na visão 2D plana. Ativar a aceleração de hardware costuma resolver.",
+    "dismiss": "Fechar"
+  },
+  "errors": {
+    "noCanvas": "Este navegador não consegue desenhar o jogo: nem WebGL nem Canvas 2D estão disponíveis.",
+    "crashed": "Algo deu errado e o jogo parou. Recarregue a página para continuar."
+  }
+}

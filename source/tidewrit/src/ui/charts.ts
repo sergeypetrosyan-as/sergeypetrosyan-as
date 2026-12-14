@@ -1,4 +1,4 @@
-import { fmtClock } from '../core/util.ts';
+import { canvasFont, clockOf, num, t as tr } from '../i18n.ts';
 import { CAUSEWAY_ELEV } from '../sim/data.ts';
 import type { Sim } from '../sim/sim.ts';
 import { nextExtremes, tideLevel } from '../sim/tide.ts';
@@ -61,7 +61,7 @@ export function lineChart(values: number[], w: number, h: number, opts: ChartOpt
   const wrap = document.createElement('figure');
   wrap.className = 'chart';
   const cap = document.createElement('figcaption');
-  const fmt = opts.fmt ?? ((v: number) => v.toFixed(2));
+  const fmt = opts.fmt ?? ((v: number) => num(v, 2));
   cap.innerHTML = '';
   const t = document.createElement('span');
   t.textContent = opts.title;
@@ -73,6 +73,8 @@ export function lineChart(values: number[], w: number, h: number, opts: ChartOpt
   wrap.append(cap, c);
   const g = c.getContext('2d');
   if (!g) return wrap;
+  // Charts are drawn left-to-right in every language (time runs rightwards).
+  g.direction = 'ltr';
   g.strokeStyle = RULE;
   g.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
@@ -84,8 +86,8 @@ export function lineChart(values: number[], w: number, h: number, opts: ChartOpt
   }
   if (values.length < 2) {
     g.fillStyle = INK_SOFT;
-    g.font = '11px "DM Mono", monospace';
-    g.fillText('first figures at midnight', 6, h / 2 + 4);
+    g.font = canvasFont('11px "DM Mono", monospace');
+    g.fillText(tr('charts.firstFigures'), 6, h / 2 + 4);
     return wrap;
   }
   let lo = Math.min(...values);
@@ -104,7 +106,7 @@ export function lineChart(values: number[], w: number, h: number, opts: ChartOpt
   values.forEach((val, i) => (i ? g.lineTo(px(i), py(val)) : g.moveTo(px(i), py(val))));
   g.stroke();
   g.fillStyle = INK_SOFT;
-  g.font = '10px "DM Mono", monospace';
+  g.font = canvasFont('10px "DM Mono", monospace');
   g.fillText(fmt(hi), 3, 12);
   g.fillText(fmt(lo), 3, h - 5);
   return wrap;
@@ -131,7 +133,8 @@ export function tideChart(sim: Sim, w: number, h: number, opts: TideChartOpts = 
   const px = (t: number): number => padL + ((w - padL - 4) * (t - t0)) / span;
   const py = (lvl: number): number => 6 + ((h - padB - 10) * (hi - lvl)) / (hi - lo);
 
-  g.font = '10px "DM Mono", monospace';
+  g.font = canvasFont('10px "DM Mono", monospace');
+  g.direction = 'ltr';
   g.textBaseline = 'middle';
   // Metre rules.
   for (let m = -4; m <= 4; m += 2) {
@@ -143,7 +146,7 @@ export function tideChart(sim: Sim, w: number, h: number, opts: TideChartOpts = 
     g.lineTo(w - 4, y);
     g.stroke();
     g.fillStyle = INK_SOFT;
-    g.fillText((m > 0 ? '+' : m < 0 ? '−' : ' ') + Math.abs(m) + 'm', 2, y);
+    g.fillText((m > 0 ? '+' : m < 0 ? '−' : ' ') + tr('charts.metresShort', { n: num(Math.abs(m)) }), 2, y);
   }
   // Midnights.
   for (let d = Math.ceil(t0 / 24) * 24; d < t0 + span; d += 24) {
@@ -156,14 +159,14 @@ export function tideChart(sim: Sim, w: number, h: number, opts: TideChartOpts = 
     g.stroke();
     g.setLineDash([]);
     g.fillStyle = INK_SOFT;
-    g.fillText('day ' + (Math.floor(d / 24) + 1), x + 4, h - 8);
+    g.fillText(tr('charts.day', { day: Math.floor(d / 24) + 1 }), x + 4, h - 8);
   }
   // Reference elevations.
   const refs: [number, string, string][] = [
-    [CAUSEWAY_ELEV, 'causeway', INK_SOFT],
-    [3.6, 'Low Rows sills', RUST],
+    [CAUSEWAY_ELEV, tr('charts.causeway'), INK_SOFT],
+    [3.6, tr('charts.lowRowsSills'), RUST],
   ];
-  if (opts.ground !== undefined && opts.ground > lo && opts.ground < hi) refs.push([opts.ground, 'where you stand', '#8a6c33']);
+  if (opts.ground !== undefined && opts.ground > lo && opts.ground < hi) refs.push([opts.ground, tr('charts.whereYouStand'), '#8a6c33']);
   for (const [elev, label, color] of refs) {
     const y = Math.round(py(elev)) + 0.5;
     g.strokeStyle = color;
@@ -209,7 +212,7 @@ export function tideChart(sim: Sim, w: number, h: number, opts: TideChartOpts = 
     g.beginPath();
     g.arc(x, y, 2.4, 0, 7);
     g.fill();
-    g.fillText(fmtClock(e.t), x, y + (e.high ? -9 : 10));
+    g.fillText(clockOf(e.t), x, y + (e.high ? -9 : 10));
   }
   g.textAlign = 'left';
   // Now.

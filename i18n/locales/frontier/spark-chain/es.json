@@ -1,0 +1,39 @@
+{
+  "how": "Toca una vez para soltar una única chispa sobre el campo de barriles de pólvora a la deriva. Cada barril que toca estalla y propaga el fuego, así que elige el punto desde el que una chispa alcance a más.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Soltar la chispa (un anillo discontinuo muestra su alcance)"
+    }
+  ],
+  "hud": {
+    "level": "Nivel",
+    "lit": "Encendidos"
+  },
+  "game": {
+    "aim": "Toca una vez para soltar la chispa",
+    "watch": "Mira la reacción en cadena",
+    "fieldLit": "Campo en llamas",
+    "notEnough": "No prendieron bastantes",
+    "goal": {
+      "one": "Enciende {target} de {count} barril",
+      "many": "Enciende {target} de {count} de barriles",
+      "other": "Enciende {target} de {count} barriles"
+    },
+    "loseTitle": "La cadena se apagó",
+    "loseDetail": {
+      "one": "Nivel {level}: {count} barril encendido, hacían falta {target}.",
+      "many": "Nivel {level}: {count} de barriles encendidos, hacían falta {target}.",
+      "other": "Nivel {level}: {count} barriles encendidos, hacían falta {target}."
+    },
+    "winTitle": "Voló el campo entero",
+    "winDetail": {
+      "one": "{count} campo en llamas.",
+      "many": "Los {count} de campos en llamas.",
+      "other": "Los {count} campos en llamas."
+    }
+  }
+}

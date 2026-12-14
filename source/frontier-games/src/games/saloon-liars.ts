@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, pick, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Saloon Liars: each patron makes one statement; honest patrons speak truly, liars falsely. Find the single consistent labelling. */
 const NAMES = ['Abe', 'Belle', 'Cass', 'Dutch', 'Edna', 'Flint'];
@@ -35,7 +35,8 @@ export default function saloonLiars(ctx: Ctx): Instance {
   let round = 0, strikes = 0, score = 0, n = 4;
   let sts: St[] = [], sol: boolean[] = [];
   let lab: (boolean | null)[] = [];
-  let msg = '';
+  /** Status line as a key and its params, translated at render time. */
+  let msg: { k: string; p?: I18nParams } = { k: '' };
 
   const style = h('style', null, `
     .sl{width:100%;max-width:460px;display:flex;flex-direction:column;gap:8px}
@@ -51,37 +52,35 @@ export default function saloonLiars(ctx: Ctx): Instance {
   `);
   const list = h('div', { class: 'sl' });
   const note = h('p', { class: 'mw-note sl-msg', role: 'status' });
-  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-check': '', style: { width: '100%', minHeight: '48px' } }, 'Check my labels');
+  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-check': '', style: { width: '100%', minHeight: '48px' } }, ctx.text('game.check'));
   ctx.root.append(style, h('div', { class: 'sl' }, list, note, go));
   go.addEventListener('click', () => check());
 
   function nm(i: number) { return h('b', null, NAMES[i]); }
+  /** Translate a statement, then put the name chips where {a} and {b} stand in that language's word order. */
   function say(s: St): (Node | string)[] {
-    const w = s.v ? 'honest' : 'lying';
-    switch (s.k) {
-      case 'is': return ['"', nm(s.a), ` is ${w}."`];
-      case 'both': return ['"', nm(s.a), ' and ', nm(s.b), ` are both ${w}."`];
-      case 'one': return ['"Exactly one of ', nm(s.a), ' and ', nm(s.b), ' is lying."'];
-      case 'same': return ['"', nm(s.a), ' and ', nm(s.b), ' are the same kind."'];
-      default: return [`"At least ${s.n} of us here are lying."`];
-    }
+    const key = s.k === 'is' ? (s.v ? 'game.st.isHonest' : 'game.st.isLying')
+      : s.k === 'both' ? (s.v ? 'game.st.bothHonest' : 'game.st.bothLying')
+      : s.k === 'one' ? 'game.st.one' : s.k === 'same' ? 'game.st.same' : 'game.st.atLeast';
+    const text = ctx.t(key, { a: '\u0001', b: '\u0002', count: s.n });
+    return text.split(/([\u0001\u0002])/).filter(Boolean).map((part) => (part === '\u0001' ? nm(s.a) : part === '\u0002' ? nm(s.b) : part));
   }
   function render(): void {
     list.replaceChildren(...sts.map((s, i) => h('div', { class: 'sl-card' },
       h('span', { class: 'sl-stool', 'aria-hidden': 'true' }, String.fromCharCode(65 + i)),
-      h('div', { class: 'sl-say' }, h('strong', null, NAMES[i] + ': '), ...say(s)),
+      h('div', { class: 'sl-say' }, h('strong', null, NAMES[i] + ':'), ' ', ...say(s)),
       h('div', { class: 'sl-btns' },
-        h('button', { class: 'sl-b h' + (lab[i] === true ? ' on' : ''), type: 'button', 'data-p': i, 'data-v': 'h', 'aria-pressed': String(lab[i] === true), onclick: () => mark(i, true) }, '✓ Honest'),
-        h('button', { class: 'sl-b l' + (lab[i] === false ? ' on' : ''), type: 'button', 'data-p': i, 'data-v': 'l', 'aria-pressed': String(lab[i] === false), onclick: () => mark(i, false) }, '✗ Liar')))));
-    note.textContent = msg;
+        h('button', { class: 'sl-b h' + (lab[i] === true ? ' on' : ''), type: 'button', 'data-p': i, 'data-v': 'h', 'aria-pressed': String(lab[i] === true), onclick: () => mark(i, true) }, '✓ ', ctx.t('game.honest')),
+        h('button', { class: 'sl-b l' + (lab[i] === false ? ' on' : ''), type: 'button', 'data-p': i, 'data-v': 'l', 'aria-pressed': String(lab[i] === false), onclick: () => mark(i, false) }, '✗ ', ctx.t('game.liar'))))));
+    note.textContent = msg.k ? ctx.t(msg.k, msg.p) : '';
     (go as HTMLButtonElement).disabled = lab.some((q) => q === null);
-    ctx.hud('Round', `${round + 1}/${SIZES.length}`); ctx.hud('Strikes', `${strikes}/${STRIKES}`); ctx.hud('Score', score);
+    ctx.hud('hud.round', `${round + 1}/${SIZES.length}`); ctx.hud('hud.strikes', `${strikes}/${STRIKES}`); ctx.hud('common:score', score);
   }
   function startRound(): void {
     n = SIZES[round];
     ({ sts, sol } = make(rand, n, round));
     lab = Array(n).fill(null);
-    msg = `${n} patrons. Honest ones always tell the truth, liars always lie. Mark them all.`;
+    msg = { k: 'game.intro', p: { count: n } };
     render();
   }
   function mark(i: number, v: boolean): void {
@@ -94,14 +93,15 @@ export default function saloonLiars(ctx: Ctx): Instance {
     const right = lab.filter((q, i) => q === sol[i]).length;
     if (right === n) {
       score += 300; ctx.sfx('good');
-      if (round >= SIZES.length - 1) { score += (STRIKES - strikes) * 100; render(); ctx.finish({ result: 'win', score, title: 'Every liar named', detail: `You sorted all ${SIZES.length} rounds with ${strikes} strike${strikes === 1 ? '' : 's'}.` }); return; }
-      round++; startRound(); msg = 'Correct. More patrons, more tangles.'; render(); return;
+      if (round >= SIZES.length - 1) { score += (STRIKES - strikes) * 100; render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { rounds: SIZES.length, count: strikes } }); return; }
+      round++; startRound(); msg = { k: 'game.correct' }; render(); return;
     }
     strikes++; ctx.sfx('bad');
-    msg = `${right} of ${n} labels are right. That statement set does not fit.`;
+    msg = { k: 'game.wrong', p: { right, count: n } };
     render();
-    if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'The sheriff gives up', detail: `Three wrong accusations. You cleared ${round} of ${SIZES.length} rounds.` });
+    if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { cleared: round, count: SIZES.length } });
   }
+  ctx.onLang(render);
 
   return {
     destroy() {},

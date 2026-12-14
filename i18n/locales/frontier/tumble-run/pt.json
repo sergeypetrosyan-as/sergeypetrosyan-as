@@ -1,0 +1,39 @@
+{
+  "how": "Deslize ou pressione esquerda e direita para trocar de faixa e desviar das bolas de feno. Toque ou pressione ↑ para pular pedras baixas. Chegue à cidade, a 2.400 m, com pelo menos um coração.",
+  "controls": [
+    {
+      "keys": [
+        "Deslizar",
+        "← →",
+        "A D"
+      ],
+      "action": "Trocar de faixa"
+    },
+    {
+      "keys": [
+        "Toque",
+        "↑",
+        "Espaço"
+      ],
+      "action": "Pular uma pedra"
+    }
+  ],
+  "hud": {
+    "distance": "Distância",
+    "hearts": "Corações"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "CIDADE",
+    "hopMark": "PULE",
+    "hop": "Pular",
+    "loseTitle": "Atropelado pelas bolas de feno",
+    "loseDetail": "Você percorreu {dist} m de {goal} m.",
+    "winTitle": "Cidade à vista",
+    "winDetail": {
+      "one": "Você correu {goal} m com {count} coração sobrando. Estrelas: {stars}.",
+      "many": "Você correu {goal} m com {count} corações sobrando. Estrelas: {stars}.",
+      "other": "Você correu {goal} m com {count} corações sobrando. Estrelas: {stars}."
+    }
+  }
+}

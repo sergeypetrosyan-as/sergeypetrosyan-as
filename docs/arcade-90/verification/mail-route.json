@@ -3,8 +3,8 @@
   "title": "Mail Route",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:34:57.357Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:02.711Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/mail-route/"
+      "detail": "http://localhost:5409/games/mail-route/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1150,\"title\":\"Route ridden: 3 of 3 stars\",\"detail\":\"174 miles. The shortest loop is 174. 3 of 3 stars.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1150,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"stars\":3,\"count\":174,\"best\":174}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Dusk catches the rider\",\"detail\":\"You ran 31 miles past the day's 200.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":31,\"budget\":200}}"
     },
     {
       "name": "mobile first screen fits",

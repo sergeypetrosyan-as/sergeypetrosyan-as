@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL——时间透镜游戏",
+    "description": "UNFALL：Vesper 城将在今夜终结。按住一个让时间倒流的圆圈，护送小信使 Ilo 抵达灯塔。你夺回的每一秒，都会耗去她灯笼里的光。"
+  },
+  "a11y": {
+    "view": "UNFALL 游戏画面"
+  },
+  "title": {
+    "eyebrow": "时间透镜游戏",
+    "tagline": "Vesper 将在今夜终结。你可以夺回几秒钟。",
+    "premise": "小信使 Ilo 正把城市最后的光送往灯塔。你无法操控她，只能按住一个让时间倒流的圆圈。",
+    "begin": "开始这一夜",
+    "continueTo": "继续：{district}",
+    "districts": "街区",
+    "controlsAim": "用鼠标或手指瞄准。按住即可让时间倒流。",
+    "controlsKeys": "滚轮或 <kbd>Q</kbd> <kbd>E</kbd> 调整圆圈大小。键盘：方向键移动圆圈，<kbd>Space</kbd> 按住。",
+    "best": "目前最佳结局：保住了 {percent} 的光。"
+  },
+  "districts": {
+    "title": "街区",
+    "sub": "可重玩任何已到达的街区。每个街区的最近一次成绩决定结局。",
+    "locked": "尚未到达",
+    "bestBorrowed": "借用 {seconds} 秒"
+  },
+  "settings": {
+    "music": "音乐",
+    "sfx": "音效",
+    "mute": "全部静音",
+    "reducedMotion": "减少动态效果（无震动、无飘灰）"
+  },
+  "intro": {
+    "count": "第 {index} 街区 / 共 {total} 个",
+    "quote": "“{line}”",
+    "skip": "点击或按 <kbd>Enter</kbd> 开始"
+  },
+  "hud": {
+    "lantern": "灯笼",
+    "lanternTip": "Ilo 提着的灯笼。你每借用一秒，它就暗一分。",
+    "spare": "余时 {seconds} 秒",
+    "noSpare": "已无余时",
+    "lensSmall": "小圆圈",
+    "lensMedium": "中圆圈",
+    "lensLarge": "大圆圈"
+  },
+  "messages": {
+    "spark": "找回一秒遗失的时间：余时 +{seconds} 秒。",
+    "rewindHer": "让她倒回去！",
+    "deathTip": "Ilo 正在消散。把圆圈按在她身上，就能挽回。",
+    "budgetEmpty": "余时已耗尽。火花能找回一些。"
+  },
+  "pause": {
+    "title": "已暂停",
+    "restart": "重新开始本街区",
+    "quit": "返回标题画面"
+  },
+  "failed": {
+    "title": "Ilo 没能走到",
+    "retry": "再试一次 <kbd>R</kbd>",
+    "fell": "她坠落了——你太早松开了她的过去。",
+    "crushed": "一台压机砸在了她身上。",
+    "struck": "一块坠落的招牌击中了她。",
+    "erased": "寂静追上了她。",
+    "unknown": "她消散了。"
+  },
+  "complete": {
+    "crossed": "{district}，已穿越",
+    "borrowed": "借用秒数",
+    "sparks": "找到火花",
+    "time": "用时",
+    "seconds": "{seconds} 秒",
+    "yourBest": "个人最佳",
+    "best": "最佳 {seconds} 秒",
+    "sparksValue": "{found} / {total}",
+    "next": "下一个街区",
+    "climb": "登上灯塔",
+    "replay": "重玩，少借一些"
+  },
+  "ending": {
+    "again": "再度过这一夜",
+    "stats": "今夜你借用了 {seconds} 秒。{percent} 的光抵达了灯塔。",
+    "dawn": {
+      "title": "黎明",
+      "text": "灯笼几乎是满的。灯塔接过它的那一刻，光越过海湾，照见了每一条街、每一扇窗、每一个名字。Vesper 终结了，但它的一切都没有被遗忘。"
+    },
+    "lantern": {
+      "title": "灯笼",
+      "text": "灯塔留下了她带来的东西：街道、招牌、港湾的轮廓。那些面孔已经不在了。但总会有人知道，这里曾有过一座城。"
+    },
+    "ember": {
+      "title": "余烬",
+      "text": "灯笼里几乎什么都不剩了。灯塔只留下了一条街，和一块招牌上的一个词。若有人前来寻找，这已足够开始一个故事。"
+    }
+  },
+  "fatal": {
+    "title": "此浏览器无法绘制 UNFALL",
+    "noCanvas": "Canvas 2D 不可用。请尝试较新版本的 Chrome、Edge、Firefox 或 Safari。",
+    "startFailed": "UNFALL 启动失败。详情请查看浏览器控制台。"
+  },
+  "world": {
+    "goalOnward": "前行",
+    "goalFinal": "灯塔"
+  },
+  "levels": {
+    "tram": {
+      "name": "末班电车",
+      "line": "电车不会来了。我走过去。",
+      "hints": {
+        "walk": "这是 Ilo。她会自己走，前方路断时就会停下。",
+        "hold": "在断桥上按住鼠标键。圆圈之内，时间倒流。",
+        "release": "等她过去再松手。你倒回的东西会在它自己的时刻再次坠落。"
+      }
+    },
+    "signs": {
+      "name": "离别之兆",
+      "line": "招牌不停地往下掉。有些还帮得上忙。",
+      "hints": {
+        "lift": "把招牌倒回原位，但要让圆圈保持在 Ilo 头顶上方。",
+        "letFall": "不是什么都需要挽救。看着这块落下吧。"
+      }
+    },
+    "glass": {
+      "name": "玻璃桥",
+      "line": "你在我身边拨动时间时，我会忘掉刚走过的几步。让圆圈走在我前面。",
+      "hints": {
+        "rebuild": "玻璃在她身后碎落。在她走到之前，把缺失的那块玻璃复原。",
+        "touch": "圆圈一碰到 Ilo，她就会沿着自己的脚步倒退。"
+      }
+    },
+    "hush": {
+      "name": "寂静",
+      "line": "一小时前，寂静已经到了港口。它不会停下。你只能把它挡住。",
+      "hints": {
+        "behind": "你身后：寂静。把圆圈放在它的边缘，把它推回去。"
+      }
+    },
+    "market": {
+      "name": "发条集市",
+      "line": "集市上的钟也在倒着走。有人在借用秒数。",
+      "hints": {
+        "press": "倒转压机，让它保持抬起。小圆圈消耗更少。",
+        "lift": "倒转升降台，它就会反向移动。"
+      }
+    },
+    "freefall": {
+      "name": "自由落体",
+      "line": "你每帮我一次，我的灯笼就暗一点。你发现了吗？",
+      "hints": {
+        "catch": "她一停下，这层地板就撑不住。如果她掉下去，就接住她：倒转这次坠落。"
+      }
+    },
+    "reveal": {
+      "name": "最后的桥",
+      "line": "是灯笼。你夺回的每一秒都取自它，而这点光，就是 Vesper 仅剩的一切。"
+    },
+    "lighthouse": {
+      "name": "灯塔",
+      "line": "灯塔会留住抵达它的所有光。走吧。"
+    }
+  },
+  "billboards": {
+    "lastTram": "末班电车 23:58",
+    "serviceEnds": "今夜停止运营",
+    "thankYou": "感谢您曾在此生活",
+    "mindGap": "小心空隙",
+    "harborClosed": "港口线已关闭",
+    "evacuate": "经海路撤离",
+    "alreadyQuiet": "这里已经安静了",
+    "openUntilEnd": "营业到最后一刻",
+    "clocksHalfPrice": "所有钟表半价",
+    "dontLookDown": "别往下看",
+    "lightYouSave": "省下的光，就是留下的光",
+    "everySecond": "你夺回的每一秒",
+    "fromLantern": "都取自她的灯笼",
+    "spendWell": "好好用它",
+    "keepLight": "留住光"
+  },
+  "signs": {
+    "stay": "留下",
+    "leave": "离开",
+    "noWayBack": "回头无路",
+    "fall": "坠落",
+    "rememberUs": "记住我们"
+  }
+}

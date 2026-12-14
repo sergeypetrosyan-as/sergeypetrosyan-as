@@ -43,12 +43,12 @@ export default function bulletMoon(ctx: Ctx): Instance {
       if (b.x < -10 || b.x > W + 10 || b.y < -10 || b.y > H + 10) { bs.splice(i, 1); continue; }
       const d = Math.hypot(b.x - x, b.y - y);
       if (d < 22) near++;
-      if (d < 8 && inv <= 0) { hp--; inv = 1.4; bs.splice(i, 1); ctx.sfx('bad'); hud(); if (hp <= 0) { ctx.finish({ result: 'lose', score: Math.round(t * 10), title: 'The moon wins this night', detail: `The lantern went out after ${t.toFixed(0)} of ${NIGHT} seconds.` }); return; } }
+      if (d < 8 && inv <= 0) { hp--; inv = 1.4; bs.splice(i, 1); ctx.sfx('bad'); hud(); if (hp <= 0) { ctx.finish({ result: 'lose', score: Math.round(t * 10), title: 'game.loseTitle', detail: 'game.loseDetail', params: { secs: Number(t.toFixed(0)), count: NIGHT } }); return; } }
     }
     if (Math.floor(t * 4) % 4 === 0) hud();
-    if (t >= NIGHT) { bs = []; ctx.sfx('win'); ctx.finish({ result: 'win', score: NIGHT * 10 + hp * 200, title: 'Dawn breaks', detail: `The lantern lasted the whole night with ${hp} of ${LIVES} lives left.` }); }
+    if (t >= NIGHT) { bs = []; ctx.sfx('win'); ctx.finish({ result: 'win', score: NIGHT * 10 + hp * 200, title: 'game.winTitle', detail: 'game.winDetail', params: { hp, count: LIVES } }); }
   }
-  function hud(): void { ctx.hud('Lantern', '●'.repeat(hp) + '○'.repeat(LIVES - hp)); ctx.hud('Dawn in', `${Math.max(0, Math.ceil(NIGHT - t))}s`); }
+  function hud(): void { ctx.hud('hud.lantern', '●'.repeat(hp) + '○'.repeat(LIVES - hp)); ctx.hud('hud.dawnIn', ctx.t('hud.seconds', { n: Math.max(0, Math.ceil(NIGHT - t)) })); }
 
   function draw(): void {
     g.fillStyle = c.ink; g.fillRect(0, 0, W, H);
@@ -80,6 +80,7 @@ export default function bulletMoon(ctx: Ctx): Instance {
   });
   ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: 'ArrowUp', label: '↑' }, { key: 'ArrowDown', label: '↓' }, { key: 'ArrowRight', label: '→' }]);
   ctx.loop(update, draw);
+  ctx.onLang(hud);
 
   /** Test bot: pick the direction whose short-term projection keeps the most distance from every shot. */
   function botSteer(): void {

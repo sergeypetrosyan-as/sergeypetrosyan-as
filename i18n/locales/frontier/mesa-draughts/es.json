@@ -1,0 +1,56 @@
+{
+  "how": "Toca una de tus fichas de hueso ▲ y luego una casilla resaltada para moverla en diagonal hacia delante. Capturar una ficha ✕ del oponente es obligatorio. Vence a tres oponentes, cada uno más astuto que el anterior.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elegir una ficha y luego su destino"
+    }
+  ],
+  "hud": {
+    "rival": "Oponente",
+    "you": "Tú",
+    "rivalPieces": "Fichas del oponente"
+  },
+  "game": {
+    "board": "Tablero de damas",
+    "foes": {
+      "tinSheriff": "Sheriff de Hojalata",
+      "dustyGambler": "Tahúr Polvoriento",
+      "blackHat": "Sombrero Negro"
+    },
+    "kingMark": "D",
+    "cell": {
+      "myMan": "Tu ficha, fila {row}, columna {col}",
+      "myKing": "Tu dama, fila {row}, columna {col}",
+      "rivalMan": "Ficha del oponente, fila {row}, columna {col}",
+      "rivalKing": "Dama del oponente, fila {row}, columna {col}",
+      "empty": "Casilla vacía, fila {row}, columna {col}",
+      "canMove": ", puede moverse",
+      "moveHere": ", mover aquí"
+    },
+    "yourMove": "Tu turno: toca una ficha ▲ y luego una casilla resaltada.",
+    "keepJumping": "Sigue capturando con la misma ficha.",
+    "mustCapture": "Debes capturar.",
+    "captureAvailable": "Hay una captura disponible: debes hacerla.",
+    "cannotMove": "Esa ficha no puede moverse.",
+    "thinking": "El oponente está pensando…",
+    "next": "{beaten} cae. Siguiente: {next}.",
+    "winTitle": "Campeón de la mesa",
+    "winNoMoves": "Los tres oponentes vencidos. Al oponente no le quedan movimientos.",
+    "winAhead": "Los tres oponentes vencidos. Ibas ganando en fichas cuando la partida se estancó.",
+    "loseTitle": "El oponente domina la mesa",
+    "lostNoMoves": {
+      "tinSheriff": "Ganó el Sheriff de Hojalata. No te quedan movimientos.",
+      "dustyGambler": "Ganó el Tahúr Polvoriento. No te quedan movimientos.",
+      "blackHat": "Ganó Sombrero Negro. No te quedan movimientos."
+    },
+    "lostStalled": {
+      "tinSheriff": "Ganó el Sheriff de Hojalata. La partida se estancó sin ventaja para ti.",
+      "dustyGambler": "Ganó el Tahúr Polvoriento. La partida se estancó sin ventaja para ti.",
+      "blackHat": "Ganó Sombrero Negro. La partida se estancó sin ventaja para ti."
+    }
+  }
+}

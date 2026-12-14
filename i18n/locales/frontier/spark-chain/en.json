@@ -1,0 +1,36 @@
+{
+  "how": "Tap once to drop a single spark on the field of drifting powder kegs. Each keg it touches bursts and spreads the fire, so pick the spot where one spark reaches the most.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Drop the spark (a dashed ring previews its reach)"
+    }
+  ],
+  "hud": {
+    "level": "Level",
+    "lit": "Lit"
+  },
+  "game": {
+    "aim": "Tap once to drop the spark",
+    "watch": "Watch the chain",
+    "fieldLit": "Field lit",
+    "notEnough": "Not enough lit",
+    "goal": {
+      "one": "Light {target} of {count} keg",
+      "other": "Light {target} of {count} kegs"
+    },
+    "loseTitle": "The chain fizzled",
+    "loseDetail": {
+      "one": "Level {level}: {count} keg lit, {target} needed.",
+      "other": "Level {level}: {count} kegs lit, {target} needed."
+    },
+    "winTitle": "The whole field went up",
+    "winDetail": {
+      "one": "All {count} field lit.",
+      "other": "All {count} fields lit."
+    }
+  }
+}

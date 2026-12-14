@@ -1,0 +1,42 @@
+{
+  "how": "Toca los eventos de la feria para mantenerlos en tu calendario. Los eventos que se solapan en el tiempo no pueden quedarse juntos. Alcanza la cuota de valor y fija tu calendario.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Mantener o quitar un evento"
+    },
+    {
+      "keys": [
+        "Fijar"
+      ],
+      "action": "Entregar el calendario"
+    }
+  ],
+  "hud": {
+    "fair": "Feria",
+    "value": "Valor",
+    "quota": "Cuota",
+    "badLocks": "Fallos restantes"
+  },
+  "game": {
+    "lock": "Fijar calendario",
+    "event": "Evento {ev}, días {from} a {to}, vale {value}",
+    "eventKept": "Evento {ev}, días {from} a {to}, vale {value}, elegido",
+    "eventClash": "Evento {ev}, días {from} a {to}, vale {value}, se solapa",
+    "total": "Valor {value} / cuota {quota}",
+    "hint": "Toca un evento para mantenerlo. Los eventos que se solapan no pueden quedarse juntos.",
+    "collides": "{a} se solapa con {b}. Quita {b} primero.",
+    "short": "Solo {value} de {quota}. Cambia eventos para sumar más valor sin solapes.",
+    "winTitle": "La feria va sobre ruedas",
+    "winDetail": {
+      "one": "Cumpliste todas las cuotas y te sobró {count} fallo.",
+      "many": "Cumpliste todas las cuotas y te sobraron {count} fallos.",
+      "other": "Cumpliste todas las cuotas y te sobraron {count} fallos."
+    },
+    "loseTitle": "La feria fracasa",
+    "loseDetail": "Feria {fair}: el mejor calendario valía {best}; tú llegaste a {value}."
+  }
+}

@@ -241,8 +241,12 @@ export interface SimState {
 
 export interface Result {
   ok: boolean;
+  /** English text (logs, tests); the interface shows `key` translated when present. */
   msg: string;
   value?: number;
+  /** i18n key under `results.` and its values. `good` holds a good id, `place` an English place name. */
+  key?: string;
+  params?: Record<string, string | number>;
 }
 
 export type SimEvents = {

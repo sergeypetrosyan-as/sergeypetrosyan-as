@@ -1,0 +1,67 @@
+{
+  "how": "Proposez une carte de votre main : le croupier répond Acceptée ou Refusée selon une règle secrète. Choisissez bien vos essais (8 en tout), puis nommez la règle dans la liste. Deux erreurs sont pardonnées ; la troisième fait perdre.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Proposer une carte, puis nommer la règle"
+    },
+    {
+      "keys": [
+        "1",
+        "6"
+      ],
+      "action": "Proposer la carte 1 à 6"
+    }
+  ],
+  "hud": {
+    "testsLeft": "Essais",
+    "guessesLeft": "Tentatives"
+  },
+  "game": {
+    "hand": "Votre main : touchez une carte pour la proposer",
+    "accepted": "Acceptées",
+    "rejected": "Refusées",
+    "nameRule": "Nommez la règle",
+    "intro": "Proposez une carte pour découvrir ce que le croupier accepte.",
+    "isAccepted": "{card} : acceptée.",
+    "isRejected": "{card} : refusée.",
+    "noTestsLeft": "Plus d’essais : nommez la règle.",
+    "offer": "Proposer {card}",
+    "wrongGuess": {
+      "one": "Pas « {rule} ». Il vous reste {count} tentative.",
+      "many": "Pas « {rule} ». Il vous reste {count} tentatives.",
+      "other": "Pas « {rule} ». Il vous reste {count} tentatives."
+    },
+    "winTitle": "Règle trouvée",
+    "winDetail": {
+      "one": "La règle du croupier était « {rule} », trouvée après {count} essai.",
+      "many": "La règle du croupier était « {rule} », trouvée après {count} essais.",
+      "other": "La règle du croupier était « {rule} », trouvée après {count} essais."
+    },
+    "loseTitle": "Le croupier sourit",
+    "loseDetail": "La règle était « {rule} »."
+  },
+  "suits": {
+    "spades": "{rank} de pique",
+    "hearts": "{rank} de cœur",
+    "diamonds": "{rank} de carreau",
+    "clubs": "{rank} de trèfle"
+  },
+  "rules": {
+    "redSuits": "Couleurs rouges",
+    "blackSuits": "Couleurs noires",
+    "evenRanks": "Valeurs paires",
+    "oddRanks": "Valeurs impaires",
+    "rank6Up": "Valeur 6 ou plus",
+    "rank5Down": "Valeur 5 ou moins",
+    "heartsSpades": "Cœur ou pique",
+    "diamondsClubs": "Carreau ou trèfle",
+    "primeRanks": "Nombres premiers (2 3 5 7)",
+    "redEven": "Rouge et paire",
+    "black8Up": "Noire ou valeur 8+",
+    "rank3To8": "Valeur de 3 à 8"
+  }
+}

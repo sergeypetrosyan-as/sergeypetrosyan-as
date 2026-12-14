@@ -1,0 +1,71 @@
+{
+  "how": "Añade cartas de instrucción al programa: Avanzar, Girar a la izquierda, Girar a la derecha u Otra vez. Pulsa Ejecutar y el mensajero seguirá tus cartas para recoger cada paquete y terminar en la oficina de correos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Añadir una carta; toca una carta para quitarla"
+    },
+    {
+      "keys": [
+        "↑",
+        "←",
+        "→",
+        "A",
+        "Enter"
+      ],
+      "action": "Avanzar, izquierda, derecha, otra vez, ejecutar"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "cards": "Cartas",
+    "runs": "Intentos"
+  },
+  "game": {
+    "card": {
+      "forward": "Avanzar",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "again": "Otra vez"
+    },
+    "mapAria": "Mapa",
+    "run": "Ejecutar",
+    "clear": "Borrar",
+    "removeCard": "Quitar carta {n}: {card}",
+    "intro": {
+      "one": "Recoge el paquete ★ y termina el programa en la oficina de correos. Anillo discontinuo: salida.",
+      "many": "Recoge los {count} paquetes ★ y termina el programa en la oficina de correos. Anillo discontinuo: salida.",
+      "other": "Recoge los {count} paquetes ★ y termina el programa en la oficina de correos. Anillo discontinuo: salida."
+    },
+    "running": "Ejecutando…",
+    "delivered": {
+      "one": "Entregado con {count} carta.",
+      "many": "Entregado con {count} cartas.",
+      "other": "Entregado con {count} cartas."
+    },
+    "deliveredGold": {
+      "one": "Entregado con {count} carta: insignia de oro.",
+      "many": "Entregado con {count} cartas: insignia de oro.",
+      "other": "Entregado con {count} cartas: insignia de oro."
+    },
+    "failOffice": "El programa terminó lejos de la oficina de correos.",
+    "failParcels": "El programa terminó con paquetes aún en el mapa.",
+    "failRock": "El mensajero chocó contra una roca o el borde del mapa.",
+    "runsLeft": {
+      "one": "Queda {count} intento. Cambia las cartas y prueba otra vez.",
+      "many": "Quedan {count} intentos. Cambia las cartas y prueba otra vez.",
+      "other": "Quedan {count} intentos. Cambia las cartas y prueba otra vez."
+    },
+    "winTitle": "Correo entregado",
+    "winDetail": {
+      "one": "Los {maps} mapas superados con {count} insignia de oro.",
+      "many": "Los {maps} mapas superados con {count} insignias de oro.",
+      "other": "Los {maps} mapas superados con {count} insignias de oro."
+    },
+    "loseTitle": "El correo llega tarde",
+    "loseDetail": "Sin intentos en el mapa {map}."
+  }
+}

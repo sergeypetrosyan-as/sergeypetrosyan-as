@@ -1,0 +1,44 @@
+{
+  "how": "안쪽 바퀴를 한 글자씩 돌려 아래 전보가 말이 되는 영어로 읽히면 고정하세요. 자주 나오는 글자와 단어 모양이 이동 칸 수를 알려 줍니다.",
+  "controls": [
+    {
+      "keys": [
+        "돌리기",
+        "◀ ▶"
+      ],
+      "action": "바퀴 돌리기"
+    },
+    {
+      "keys": [
+        "고정",
+        "Enter"
+      ],
+      "action": "해독 고정"
+    }
+  ],
+  "hud": {
+    "telegram": "전보",
+    "wrongLocks": "실수"
+  },
+  "game": {
+    "wheelAria": "놋쇠 암호 바퀴",
+    "turnBack": "◀ 돌리기",
+    "turnForward": "돌리기 ▶",
+    "turnBackAria": "바퀴를 한 글자 뒤로",
+    "turnForwardAria": "바퀴를 한 글자 앞으로",
+    "lock": "고정하기",
+    "telegram": "전보",
+    "reads": "해독",
+    "outIn": "바깥/안",
+    "mostCommon": "가장 흔한 글자:",
+    "hintFirst": "힌트: 첫 단어는 {word}입니다.",
+    "hintLengths": "힌트: 단어 길이는 {lengths}입니다.",
+    "hintNone": "힌트 없음. 영어에서 가장 흔한 글자는 E와 T입니다.",
+    "winTitle": "전문 해독 완료",
+    "winDetail": {
+      "other": "전보 세 통을 모두 해독했습니다. 잘못 고정한 횟수: {count}."
+    },
+    "loseTitle": "전선이 식었다",
+    "loseDetail": "세 번 잘못 고정했습니다. 바퀴 이동 값은 {shift}이었습니다."
+  }
+}

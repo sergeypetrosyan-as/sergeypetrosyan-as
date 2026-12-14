@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Program the Courier: queue Forward / Left / Right / Again cards, run them, and collect every parcel before the post office. */
 const CFG = [
@@ -11,7 +11,8 @@ const CFG = [
 const RUNS = 4;
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const GLYPH: Record<string, string> = { F: '↑', L: '↶', R: '↷', A: '⟳' };
-const WORD: Record<string, string> = { F: 'Forward', L: 'Left', R: 'Right', A: 'Again' };
+/** Card names as translation keys; the card letters stay internal ids. */
+const WORD: Record<string, string> = { F: 'game.card.forward', L: 'game.card.left', R: 'game.card.right', A: 'game.card.again' };
 
 interface Town { n: number; walls: Set<number>; start: number; face: number; goal: number; parcels: number[]; par: number; sol: string }
 interface Pos { c: number; d: number; got: number }
@@ -66,14 +67,15 @@ export default function programCourier(ctx: Ctx): Instance {
   let map: Town = makeMap(makeRng(1), 0);
   let prog: string[] = [], pos: Pos = { c: 0, d: 0, got: 0 };
   let steps: { a: string; card: number }[] = [];
-  let msg = '';
+  /** Status line as a key and its params, translated at render time. */
+  let msg: { k: string; p?: I18nParams } = { k: '' };
 
-  const board = h('div', { class: 'pc-board', 'aria-label': 'Map' });
+  const board = ctx.bindAttr(h('div', { class: 'pc-board' }), 'aria-label', 'game.mapAria');
   const strip = h('div', { class: 'pc-strip' });
   const note = h('p', { class: 'mw-note', role: 'status', style: { minHeight: '2.6em', margin: 0 } });
-  const palette = h('div', { class: 'pc-pal' }, ...['F', 'L', 'R', 'A'].map((a) => h('button', { class: 'pc-card', type: 'button', 'data-card': a, onclick: () => addCard(a) }, h('b', null, GLYPH[a]), h('span', null, WORD[a]))));
-  const run = h('button', { class: 'mw-btn primary', type: 'button', 'data-run': '', onclick: () => runProg() }, 'Run');
-  const clear = h('button', { class: 'mw-btn', type: 'button', onclick: () => clearProg() }, 'Clear');
+  const palette = h('div', { class: 'pc-pal' }, ...['F', 'L', 'R', 'A'].map((a) => h('button', { class: 'pc-card', type: 'button', 'data-card': a, onclick: () => addCard(a) }, h('b', null, GLYPH[a]), h('span', null, ctx.text(WORD[a])))));
+  const run = h('button', { class: 'mw-btn primary', type: 'button', 'data-run': '', onclick: () => runProg() }, ctx.text('game.run'));
+  const clear = h('button', { class: 'mw-btn', type: 'button', onclick: () => clearProg() }, ctx.text('game.clear'));
   const style = h('style', null, `
     .pc{width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px;align-items:center}
     .pc-board{width:100%;display:grid;gap:2px;padding:5px;border:2px solid var(--mw-ember);border-radius:10px;background:var(--mw-ink)}
@@ -107,15 +109,15 @@ export default function programCourier(ctx: Ctx): Instance {
     board.style.gridTemplateColumns = `repeat(${map.n},1fr)`;
     board.replaceChildren(...Array.from({ length: map.n * map.n }, (_, i) => h('div', { class: 'pc-c', 'data-i': i }, (() => { const e = h('span', { style: { display: 'contents' } }); e.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${cellArt(i)}</svg>`; return e; })())));
     const cur = phase === 'run' ? steps[si]?.card ?? -1 : -1;
-    strip.replaceChildren(...Array.from({ length: limit() }, (_, i) => prog[i] ? h('button', { class: 'pc-s f' + (i === cur ? ' now' : ''), type: 'button', 'aria-label': `Remove card ${i + 1}: ${WORD[prog[i]]}`, onclick: () => removeCard(i) }, GLYPH[prog[i]], h("small", null, String(i + 1))) : h('div', { class: 'pc-s', 'aria-hidden': 'true' }, h('small', null, String(i + 1)))));
-    note.textContent = msg;
+    strip.replaceChildren(...Array.from({ length: limit() }, (_, i) => prog[i] ? h('button', { class: 'pc-s f' + (i === cur ? ' now' : ''), type: 'button', 'aria-label': ctx.t('game.removeCard', { n: i + 1, card: ctx.t(WORD[prog[i]]) }), onclick: () => removeCard(i) }, GLYPH[prog[i]], h("small", null, String(i + 1))) : h('div', { class: 'pc-s', 'aria-hidden': 'true' }, h('small', null, String(i + 1)))));
+    note.textContent = msg.k ? ctx.t(msg.k, msg.p) : '';
     (run as HTMLButtonElement).disabled = phase !== 'edit' || !prog.length;
-    ctx.hud('Map', `${level + 1}/${CFG.length}`); ctx.hud('Cards', `${prog.length}/${limit()}`); ctx.hud('Runs left', runs); ctx.hud('Score', score);
+    ctx.hud('hud.map', `${level + 1}/${CFG.length}`); ctx.hud('hud.cards', `${prog.length}/${limit()}`); ctx.hud('hud.runs', runs); ctx.hud('common:score', score);
   }
   function resetCourier(): void { pos = { c: map.start, d: map.face, got: 0 }; }
   function startLevel(): void {
     map = makeMap(rand, level); prog = []; runs = RUNS; phase = 'edit'; resetCourier();
-    msg = `Collect ${map.parcels.length === 1 ? 'the parcel ★' : 'both parcels ★'}, then end the program on the post office. Dashed ring: start.`;
+    msg = { k: 'game.intro', p: { count: map.parcels.length } };
     render();
   }
   function addCard(a: string): void { if (ctx.finished || phase !== 'edit' || prog.length >= limit()) return; prog.push(a); ctx.sfx('tap'); render(); }
@@ -126,10 +128,10 @@ export default function programCourier(ctx: Ctx): Instance {
     if (ctx.finished || phase !== 'edit' || !prog.length) return;
     steps = []; let last = '';
     prog.forEach((c, card) => { if (c === 'A') { if (last) steps.push({ a: last, card }); } else { steps.push({ a: c, card }); last = c; } });
-    resetCourier(); phase = 'run'; si = 0; t = 0; msg = 'Running…'; render();
+    resetCourier(); phase = 'run'; si = 0; t = 0; msg = { k: 'game.running' }; render();
   }
   function fail(why: string): void {
-    runs--; phase = 'fail'; t = 0; ctx.sfx('bad'); msg = why; render();
+    runs--; phase = 'fail'; t = 0; ctx.sfx('bad'); msg = { k: why }; render();
   }
   function update(dt: number): void {
     t += dt;
@@ -139,23 +141,24 @@ export default function programCourier(ctx: Ctx): Instance {
         if (pos.c === map.goal && pos.got === (1 << map.parcels.length) - 1) {
           const used = prog.length, gold = used <= map.par; if (gold) badges++;
           score += 300 + (limit() - used) * 20 + (gold ? 150 : 0);
-          phase = 'ok'; ctx.sfx('good'); msg = `Delivered with ${used} cards${gold ? ': gold badge' : ''}.`; render();
-        } else fail(pos.got === (1 << map.parcels.length) - 1 ? 'The program ended away from the post office.' : 'The program ended with parcels still out on the map.');
+          phase = 'ok'; ctx.sfx('good'); msg = { k: gold ? 'game.deliveredGold' : 'game.delivered', p: { count: used } }; render();
+        } else fail(pos.got === (1 << map.parcels.length) - 1 ? 'game.failOffice' : 'game.failParcels');
         return;
       }
       const r = step(map, pos, steps[si].a);
-      if (!r) { fail('The courier bumped into a rock or the edge of the map.'); return; }
+      if (!r) { fail('game.failRock'); return; }
       pos = r; si++; ctx.sfx('tick'); render();
     } else if (phase === 'fail' && t > 1.0) {
-      if (runs <= 0) { ctx.finish({ result: 'lose', score, title: 'The mail is late', detail: `Out of runs on map ${level + 1}.` }); return; }
-      phase = 'edit'; resetCourier(); msg = `${runs} run${runs === 1 ? '' : 's'} left. Edit the cards and try again.`; render();
+      if (runs <= 0) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { map: level + 1 } }); return; }
+      phase = 'edit'; resetCourier(); msg = { k: 'game.runsLeft', p: { count: runs } }; render();
     } else if (phase === 'ok' && t > 1.1) {
-      if (level >= CFG.length - 1) ctx.finish({ result: 'win', score, title: 'Mail delivered', detail: `All ${CFG.length} maps cleared with ${badges} gold badge${badges === 1 ? '' : 's'}.` });
+      if (level >= CFG.length - 1) ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { maps: CFG.length, count: badges } });
       else { level++; startLevel(); }
     }
   }
   ctx.keys({ ArrowUp: (d) => d && addCard('F'), ArrowLeft: (d) => d && addCard('L'), ArrowRight: (d) => d && addCard('R'), a: (d) => d && addCard('A'), Enter: (d) => d && runProg(), Backspace: (d) => d && removeCard(prog.length - 1) });
   ctx.loop(update, () => {});
+  ctx.onLang(render);
 
   return {
     destroy() {},

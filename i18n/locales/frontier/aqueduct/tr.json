@@ -1,0 +1,44 @@
+{
+  "how": "Taş oluğu çeyrek tur döndürmek için ona dokun. Pınarın suyu yalnızca birleşen oluklardan akar: dönüş hakkın bitmeden pınarı her yalağa bağla.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Oluğu döndür"
+    },
+    {
+      "keys": [
+        "Ok tuşları",
+        "Enter"
+      ],
+      "action": "İmleç, döndür"
+    }
+  ],
+  "hud": {
+    "level": "Seviye",
+    "turnsLeft": "Kalan dönüş",
+    "troughs": "Yalaklar"
+  },
+  "tile": {
+    "spring": "Pınar, satır {row}, sütun {col}",
+    "fullTrough": "Dolu yalak, satır {row}, sütun {col}",
+    "emptyTrough": "Boş yalak, satır {row}, sütun {col}",
+    "channel": "Oluk, satır {row}, sütun {col}"
+  },
+  "game": {
+    "hint": "Döndürmek için bir oluğa dokun. Parlayan akıntı suyun şu an nereye ulaştığını gösterir.",
+    "nextTown": "Yalaklar doldu. Sırada daha büyük bir kasaba var.",
+    "winTitle": "Her yerde su",
+    "winDetail": {
+      "one": "Bütün yalaklar dolu, {count} dönüş hakkın kaldı.",
+      "other": "Bütün yalaklar dolu, {count} dönüş hakkın kaldı."
+    },
+    "loseTitle": "Pınar kurudu",
+    "loseDetail": {
+      "one": "{level}. seviyede dönüş hakkın bitti. {count} yalaktan {full} tanesi dolu.",
+      "other": "{level}. seviyede dönüş hakkın bitti. {count} yalaktan {full} tanesi dolu."
+    }
+  }
+}

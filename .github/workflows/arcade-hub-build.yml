@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'i18n/**'
       - 'site/**'
       - 'index.html'
       - 'arcade/**'
@@ -15,6 +16,7 @@ on:
       - '.github/workflows/arcade-hub-build.yml'
   pull_request:
     paths:
+      - 'i18n/**'
       - 'site/**'
   workflow_dispatch:
 

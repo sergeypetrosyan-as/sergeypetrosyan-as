@@ -1,0 +1,41 @@
+{
+  "how": "Tap fair events to keep them on your timeline. Events that overlap in time cannot both stay. Reach the value quota, then lock in your schedule.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Keep or drop an event"
+    },
+    {
+      "keys": [
+        "Lock in"
+      ],
+      "action": "Submit the schedule"
+    }
+  ],
+  "hud": {
+    "fair": "Fair",
+    "value": "Value",
+    "quota": "Quota",
+    "badLocks": "Bad locks left"
+  },
+  "game": {
+    "lock": "Lock in schedule",
+    "event": "Event {ev}, days {from} to {to}, worth {value}",
+    "eventKept": "Event {ev}, days {from} to {to}, worth {value}, kept",
+    "eventClash": "Event {ev}, days {from} to {to}, worth {value}, collides",
+    "total": "Value {value} / quota {quota}",
+    "hint": "Tap an event to keep it. Overlapping events cannot both stay.",
+    "collides": "{a} collides with {b}. Drop {b} first.",
+    "short": "Only {value} of {quota}. Swap events for more value without overlap.",
+    "winTitle": "The fair runs smoothly",
+    "winDetail": {
+      "one": "You met every quota with {count} bad lock to spare.",
+      "other": "You met every quota with {count} bad locks to spare."
+    },
+    "loseTitle": "The fair falls flat",
+    "loseDetail": "Fair {fair}: the best schedule was worth {best}; you reached {value}."
+  }
+}

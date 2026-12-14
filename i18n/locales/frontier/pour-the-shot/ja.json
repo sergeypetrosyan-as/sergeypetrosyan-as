@@ -1,0 +1,33 @@
+{
+  "how": "長押しでグラスに注ぎ、点線で指を離す。グラスが満ちるほど線は薄れるので、流れを見極めよう。5杯合計のこぼれを上限以下に抑えること。",
+  "controls": [
+    {
+      "keys": [
+        "長押し",
+        "スペース"
+      ],
+      "action": "注ぐ"
+    },
+    {
+      "keys": [
+        "離す"
+      ],
+      "action": "止める"
+    }
+  ],
+  "hud": {
+    "glass": "グラス",
+    "spill": "こぼれ"
+  },
+  "game": {
+    "holdToPour": "長押しで注ぐ",
+    "ready": "線を覚えて、長押しで注ごう",
+    "pouring": "線に届いたら離す",
+    "overflow": "あふれた：{amount} 多い",
+    "overLine": "線より {amount} 上",
+    "shortLine": "線まであと {amount}",
+    "winTitle": "揺るがぬ手",
+    "loseTitle": "カウンターが酒浸し",
+    "summary": "こぼれ合計 {spill}（上限 {limit}）。"
+  }
+}

@@ -119,8 +119,8 @@ export type GameEvent =
   | { t: 'revelation'; id: string }
   | { t: 'chapter'; n: number }
   | { t: 'ending'; id: EndingId }
-  | { t: 'locked'; text: string }
-  | { t: 'note'; text: string };
+  | { t: 'locked'; text: string; key?: string; params?: Record<string, string> }
+  | { t: 'note'; text: string; key?: string; params?: Record<string, string> };
 
 export const hhmm = (s: string): number => {
   const [h, m] = s.split(':').map(Number);

@@ -3,8 +3,8 @@
   "title": "Deep Shaft",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:36:45.659Z",
-  "base": "built output",
+  "at": "2026-12-13T17:55:25.291Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/deep-shaft/"
+      "detail": "http://localhost:5415/games/deep-shaft/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":740,\"title\":\"Quota hauled\",\"detail\":\"64 ore banked in 1 trip.\"}"
+      "detail": "{\"result\":\"win\",\"score\":740,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"ore\":64,\"count\":1}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out of air\",\"detail\":\"You ran out of air 8 levels down with 36 ore unbanked.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.airTitle\",\"detail\":\"game.airDetail\",\"params\":{\"count\":8,\"ore\":36}}"
     },
     {
       "name": "mobile first screen fits",

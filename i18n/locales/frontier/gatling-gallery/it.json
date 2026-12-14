@@ -1,0 +1,48 @@
+{
+  "how": "Mira e tocca per sparare: i proiettili impiegano tempo ad arrivare, quindi anticipa i fuorilegge rossi in movimento. Risparmia i cittadini pallidi, conta i colpi e ricarica prima che il tamburo si svuoti.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Spara in quel punto"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Spazio",
+        "R"
+      ],
+      "action": "Mira, spara, ricarica"
+    }
+  ],
+  "hud": {
+    "bounty": "Taglia",
+    "time": "Tempo",
+    "ammo": "Munizioni",
+    "strikes": "Penalità"
+  },
+  "game": {
+    "townsfolkHit": "Un cittadino! -$100",
+    "reloading": "Ricarica…",
+    "reserve": "Riserva: {n}",
+    "reload": "RICARICA (R)",
+    "legendOutlaw": "Rosso + croce = fuorilegge",
+    "legendTownsfolk": "Pallido + anello = cittadino, non sparare",
+    "legendLead": "Mira avanti: i proiettili impiegano tempo",
+    "winTitle": "Galleria ripulita",
+    "winDetail": {
+      "one": "Hai incassato ${bounty}. Centri: {hits} su {count} colpo.",
+      "many": "Hai incassato ${bounty}. Centri: {hits} su {count} colpi.",
+      "other": "Hai incassato ${bounty}. Centri: {hits} su {count} colpi."
+    },
+    "strikesTitle": "Cittadini colpiti",
+    "strikesDetail": "Tre cittadini sono stati colpiti. Lo sceriffo chiude la galleria.",
+    "dryTitle": "Senza proiettili",
+    "dryDetail": "Sei rimasto a secco a ${bounty} su ${goal}.",
+    "timeTitle": "Tempo scaduto",
+    "timeDetail": "La galleria ha chiuso a ${bounty} su ${goal}."
+  }
+}

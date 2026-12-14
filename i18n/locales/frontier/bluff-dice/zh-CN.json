@@ -1,0 +1,63 @@
+{
+  "how": "你和对手各有三颗暗骰。叫出全桌某一点数的骰子共有几颗，然后加注或揭穿吹牛。判断错的一方失去一颗骰子；先失去全部三颗的人输。",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "点数"
+      ],
+      "action": "选择叫数"
+    },
+    {
+      "keys": [
+        "叫数"
+      ],
+      "action": "叫出"
+    },
+    {
+      "keys": [
+        "揭穿吹牛"
+      ],
+      "action": "质疑上一次叫数"
+    }
+  ],
+  "hud": {
+    "yourDice": "你的骰子",
+    "rivalDice": "对手骰子",
+    "rounds": "回合"
+  },
+  "game": {
+    "rival": "对手",
+    "yourDiceNote": "你的骰子（只有你能看到）",
+    "rivalDiceAria": "对手的骰子",
+    "yourDiceAria": "你的骰子",
+    "fewer": "减少",
+    "more": "增加",
+    "callBluff": "揭穿吹牛",
+    "nextRound": "下一回合",
+    "hiddenDie": "暗骰",
+    "dieAria": "骰子点数 {face}",
+    "faceAria": "点数 {face}",
+    "bidButton": "叫 {n} 个 {face}",
+    "youOpen": "由你先叫。",
+    "youBidStatus": "你叫：{n} 个 {face}",
+    "rivalBids": "对手叫：{n} 个 {face}。加注或揭穿。",
+    "rivalThinks": "你叫了 {n} 个 {face}。对手思考中…",
+    "hint": {
+      "other": "桌上共有 {count} 颗骰子。你有 {mine} 颗 {face} 点；预计全桌约有 {expect} 颗。"
+    },
+    "youCallStands": "你揭穿。桌上有 {real} 个 {face}，叫数是 {bid}：叫数成立。你失去一颗骰子。",
+    "youCallBluff": "你揭穿。桌上有 {real} 个 {face}，叫数是 {bid}：是吹牛。对手失去一颗骰子。",
+    "rivalCallStands": "对手揭穿。桌上有 {real} 个 {face}，叫数是 {bid}：叫数成立。对手失去一颗骰子。",
+    "rivalCallBluff": "对手揭穿。桌上有 {real} 个 {face}，叫数是 {bid}：是吹牛。你失去一颗骰子。",
+    "winTitle": "钢铁神经",
+    "winSummary": {
+      "other": "对手的骰子输光了。你还剩 {count} 颗。"
+    },
+    "loseTitle": "被识破了",
+    "loseSummary": {
+      "other": "{count} 回合后，你输光了所有骰子。"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "how": "Tocca le caselle di sterpaglia per aprire un numero limitato di tagliafuoco, poi premi Appicca il fuoco. Il vento spinge l’incendio e le braci scavalcano un tagliafuoco sottile: isola ogni fattoria.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Apri o annulla un tagliafuoco"
+    },
+    {
+      "keys": [
+        "Appicca il fuoco"
+      ],
+      "action": "Fai partire l’incendio"
+    }
+  ],
+  "hud": {
+    "season": "Stagione",
+    "breaksLeft": "Tagliafuoco rimasti",
+    "saved": "Stagioni salvate"
+  },
+  "game": {
+    "light": "Appicca il fuoco",
+    "wind": {
+      "east": "Il vento {arrow} soffia verso est",
+      "west": "Il vento {arrow} soffia verso ovest",
+      "south": "Il vento {arrow} soffia verso sud",
+      "north": "Il vento {arrow} soffia verso nord"
+    },
+    "edge": {
+      "west": "Il fuoco parte dal bordo ovest.",
+      "east": "Il fuoco parte dal bordo est.",
+      "north": "Il fuoco parte dal bordo nord.",
+      "south": "Il fuoco parte dal bordo sud."
+    },
+    "plan": "Tocca la sterpaglia per aprire un tagliafuoco (tocca di nuovo per annullare), poi appicca il fuoco. Le braci scavalcano un tagliafuoco largo una casella nella direzione del vento: sul lato sopravvento fallo largo due.",
+    "noBreaks": "Tagliafuoco esauriti. Tocca un tagliafuoco per riprenderlo.",
+    "burning": "Il fuoco corre…",
+    "homesSafe": "Fattorie in salvo.",
+    "brushSaved": {
+      "one": "{count} acro di sterpaglia salvato.",
+      "many": "{count} acri di sterpaglia salvati.",
+      "other": "{count} acri di sterpaglia salvati."
+    },
+    "homesLost": {
+      "one": "{count} fattoria bruciata.",
+      "many": "{count} fattorie bruciate.",
+      "other": "{count} fattorie bruciate."
+    },
+    "acresSaved": {
+      "one": "{count} acro salvato.",
+      "many": "{count} acri salvati.",
+      "other": "{count} acri salvati."
+    },
+    "cell": {
+      "grass": "Casella {x},{y}: erba",
+      "scrub": "Casella {x},{y}: macchia",
+      "rock": "Casella {x},{y}: roccia",
+      "homestead": "Casella {x},{y}: fattoria",
+      "firebreak": "Casella {x},{y}: tagliafuoco",
+      "burning": "Casella {x},{y}: in fiamme",
+      "burned": "Casella {x},{y}: bruciata"
+    },
+    "winTitle": "Le fattorie resistono",
+    "winSummary": {
+      "one": "Hai salvato le fattorie in {saved} su {count} stagione.",
+      "many": "Hai salvato le fattorie in {saved} su {count} stagioni.",
+      "other": "Hai salvato le fattorie in {saved} su {count} stagioni."
+    },
+    "loseTitle": "La prateria è bruciata",
+    "loseSummary": {
+      "one": "Fattorie perse in {count} stagione. Sul lato sopravvento apri tagliafuoco larghi due caselle.",
+      "many": "Fattorie perse in {count} stagioni. Sul lato sopravvento apri tagliafuoco larghi due caselle.",
+      "other": "Fattorie perse in {count} stagioni. Sul lato sopravvento apri tagliafuoco larghi due caselle."
+    }
+  }
+}

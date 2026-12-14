@@ -1,0 +1,50 @@
+{
+  "how": "Each engine names its stall. Turn the bridge by the shortest way so its arrow points at that stall before the timer runs out.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Aim at a stall"
+    },
+    {
+      "keys": [
+        "←",
+        "→"
+      ],
+      "action": "Turn one stall"
+    }
+  ],
+  "hud": {
+    "shift": "Shift",
+    "enginesIn": "Engines in",
+    "wrecks": "Wrecks"
+  },
+  "pad": {
+    "left": "↺ Left",
+    "right": "Right ↻"
+  },
+  "game": {
+    "turntableAria": "Turntable with twelve stalls",
+    "queueAria": "Upcoming engines",
+    "then": "Then:",
+    "engineFor": "Engine for stall {stall}",
+    "engineReady": "Engine for stall {stall} - ready",
+    "swingHint": "Swing the bridge so its arrow points at the stall before the timer ends.",
+    "startHint": "Tap a stall or use Left / Right to turn the bridge.",
+    "stabled": "Engine {n} stabled.",
+    "wreck": "Wreck! It needed stall {stall}.",
+    "shiftFirst": "Shift {shift}: the first engines.",
+    "shiftNext": "Shift {shift}: faster engines.",
+    "winTitle": "Every engine stabled",
+    "winDetail": {
+      "one": "{count} engine in, {wrecks} wrecked.",
+      "other": "{count} engines in, {wrecks} wrecked."
+    },
+    "loseTitle": "Roundhouse wrecked",
+    "loseDetail": {
+      "one": "{count} engine stabled before the third wreck.",
+      "other": "{count} engines stabled before the third wreck."
+    }
+  }
+}

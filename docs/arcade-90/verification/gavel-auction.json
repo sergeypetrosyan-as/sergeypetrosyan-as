@@ -3,8 +3,8 @@
   "title": "Gavel Auction",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:38:53.940Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:44.107Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/gavel-auction/"
+      "detail": "http://localhost:5407/games/gavel-auction/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":350,\"title\":\"Top bidder\",\"detail\":\"You cleared $35; the best rival made $5.\"}"
+      "detail": "{\"result\":\"win\",\"score\":350,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"profit\":35,\"best\":5,\"need\":25}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Outbid\",\"detail\":\"You made $0; $25 was the minimum.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseMin\",\"params\":{\"profit\":0,\"best\":75,\"need\":25}}"
     },
     {
       "name": "mobile first screen fits",

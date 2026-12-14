@@ -1,0 +1,46 @@
+{
+  "how": "Tournez la roue intérieure lettre par lettre jusqu’à ce que le télégramme en dessous se lise en anglais clair, puis validez. Les lettres fréquentes et la forme des mots trahissent le décalage.",
+  "controls": [
+    {
+      "keys": [
+        "Tourner",
+        "◀ ▶"
+      ],
+      "action": "Faire tourner la roue"
+    },
+    {
+      "keys": [
+        "Valider",
+        "Entrée"
+      ],
+      "action": "Valider la lecture"
+    }
+  ],
+  "hud": {
+    "telegram": "Télégramme",
+    "wrongLocks": "Erreurs"
+  },
+  "game": {
+    "wheelAria": "Roue de chiffrement en laiton",
+    "turnBack": "◀ Tourner",
+    "turnForward": "Tourner ▶",
+    "turnBackAria": "Tourner la roue d’une lettre en arrière",
+    "turnForwardAria": "Tourner la roue d’une lettre en avant",
+    "lock": "Valider",
+    "telegram": "Télégramme",
+    "reads": "Lecture",
+    "outIn": "EXT/INT",
+    "mostCommon": "Les plus fréquentes :",
+    "hintFirst": "Indice : le premier mot est {word}.",
+    "hintLengths": "Indice : les mots font {lengths} lettres.",
+    "hintNone": "Aucun indice. E et T sont les lettres les plus fréquentes en anglais.",
+    "winTitle": "Message déchiffré",
+    "winDetail": {
+      "one": "Les trois télégrammes déchiffrés avec {count} erreur.",
+      "many": "Les trois télégrammes déchiffrés avec {count} erreurs.",
+      "other": "Les trois télégrammes déchiffrés avec {count} erreurs."
+    },
+    "loseTitle": "Le fil s’est tu",
+    "loseDetail": "Trois erreurs. Le décalage de la roue était {shift}."
+  }
+}

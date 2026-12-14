@@ -1,0 +1,36 @@
+{
+  "how": "Touchez une lanterne pour la basculer, ainsi que ses quatre voisines, entre éteinte et allumée. Allumez toutes les lanternes avant d’épuiser vos clics. Annuler est gratuit.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher une lanterne"
+      ],
+      "action": "La basculer avec ses voisines"
+    },
+    {
+      "keys": [
+        "Annuler"
+      ],
+      "action": "Reprendre le dernier clic"
+    }
+  ],
+  "hud": {
+    "level": "Niveau",
+    "clicksLeft": "Clics restants",
+    "lit": "Allumées"
+  },
+  "game": {
+    "undo": "Annuler le dernier clic",
+    "note": "Un clic bascule cette lanterne et celles du dessus, du dessous et des côtés. Le but : tout allumer ✦.",
+    "lanternLit": "Lanterne {col},{row}, allumée",
+    "lanternDark": "Lanterne {col},{row}, éteinte",
+    "winTitle": "Toutes les lanternes brillent",
+    "winSummary": {
+      "one": "Rangée terminée avec {count} clic d’avance sur le dernier plateau.",
+      "many": "Rangée terminée avec {count} de clics d’avance sur le dernier plateau.",
+      "other": "Rangée terminée avec {count} clics d’avance sur le dernier plateau."
+    },
+    "loseTitle": "Plus de clics",
+    "loseSummary": "Les lanternes sont restées éteintes. Annulez et essayez une autre combinaison de clics."
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "page": {
+    "gameTitle": "{title} | Mystical Western Arcade",
+    "gameDescription": "{title}: {line} Um pequeno jogo de navegador do Mystical Western Arcade.",
+    "catalogTitle": "Catálogo do Observatório | Mystical Western Arcade",
+    "catalogDescription": "Noventa pequenos jogos de navegador no Mystical Western Arcade: reflexo, dedução, quebra-cabeças espaciais, planejamento, simulação, exploração, ação, memória, duelos e engenhoca."
+  },
+  "shell": {
+    "status": "Situação",
+    "controls": "Controles",
+    "backToCatalog": "← Catálogo",
+    "playfield": "Área de jogo de {title}",
+    "wellPlayed": "Bem jogado",
+    "notThisTime": "Não foi dessa vez",
+    "loadFailTitle": "Esta carta não carrega",
+    "loadFailBody": "Recarregue a página. Se continuar falhando, volte ao catálogo e escolha outro jogo.",
+    "notDrawn": "Esta carta ainda não foi tirada"
+  },
+  "catalog": {
+    "backHome": "← Início do arcade",
+    "title": "Catálogo do Observatório",
+    "lead": "{fresh} jogos novos e os dez originais. Cada um é um pequeno jogo completo: aprenda na primeira tela, termine uma partida e jogue de novo.",
+    "search": "Buscar jogos",
+    "filterLabel": "Filtrar por tipo de jogo",
+    "all": "Todos",
+    "originalTen": "Os dez originais",
+    "count": {
+      "one": "{count} jogo",
+      "many": "{count} de jogos",
+      "other": "{count} jogos"
+    },
+    "noMatch": "Nenhum jogo encontrado. Limpe a busca ou escolha outro tipo de jogo.",
+    "playAria": "Jogar {title}",
+    "suitOf": "Naipe de {suit}"
+  },
+  "categories": {
+    "timing": {
+      "name": "Reflexo",
+      "suit": "Sinos",
+      "blurb": "Um momento bem calculado decide tudo."
+    },
+    "deduction": {
+      "name": "Dedução",
+      "suit": "Lanternas",
+      "blurb": "Entram pistas, sai uma única resposta."
+    },
+    "spatial": {
+      "name": "Espacial",
+      "suit": "Mesetas",
+      "blurb": "Formas, caminhos e encaixes."
+    },
+    "planning": {
+      "name": "Planejamento",
+      "suit": "Carroças",
+      "blurb": "Decida primeiro, veja acontecer depois."
+    },
+    "simulation": {
+      "name": "Simulação",
+      "suit": "Poços",
+      "blurb": "Dê um empurrão num sistema vivo."
+    },
+    "exploration": {
+      "name": "Exploração",
+      "suit": "Bússolas",
+      "blurb": "Terra desconhecida, visão limitada."
+    },
+    "action": {
+      "name": "Ação",
+      "suit": "Esporas",
+      "blurb": "Mãos primeiro, cabeça depois."
+    },
+    "memory": {
+      "name": "Memória",
+      "suit": "Estrelas",
+      "blurb": "Guarde tudo na cabeça."
+    },
+    "duel": {
+      "name": "Duelo",
+      "suit": "Espadas",
+      "blurb": "Um rival que revida."
+    },
+    "craft": {
+      "name": "Engenhoca",
+      "suit": "Engrenagens",
+      "blurb": "Construa e deixe a física julgar."
+    }
+  },
+  "concepts": {
+    "noon-draw": {
+      "title": "Duelo ao meio-dia",
+      "line": "Espere o sino e saque antes do pistoleiro."
+    },
+    "windmill-gap": {
+      "title": "Entre as pás",
+      "line": "Atire uma pedrinha entre as pás de um moinho girando."
+    },
+    "telegraph-taps": {
+      "title": "Toques de telégrafo",
+      "line": "Ouça o ritmo no fio e repita com toques."
+    },
+    "hoofbeat": {
+      "title": "Batida de cascos",
+      "line": "Mantenha o trote depois que o ritmo silenciar."
+    },
+    "pour-the-shot": {
+      "title": "Até a marca",
+      "line": "Segure para servir e solte na marca que você já não vê."
+    },
+    "lasso-loop": {
+      "title": "Laçada certa",
+      "line": "Acerte o tempo do laço para pegar o novilho que passa."
+    },
+    "fuse-walk": {
+      "title": "Pavio curto",
+      "line": "Apague cada pavio aceso o mais tarde que tiver coragem."
+    },
+    "count-to-seven": {
+      "title": "Conte até sete",
+      "line": "Pare um relógio escondido exatamente em sete segundos."
+    },
+    "roundhouse": {
+      "title": "Girador de locomotivas",
+      "line": "Gire a plataforma para o trilho certo antes que a locomotiva chegue."
+    },
+    "sheriffs-gallows": {
+      "title": "Quem matou o xerife",
+      "line": "Encaixe cinco depoimentos numa grade até sobrar um suspeito."
+    },
+    "vault-cipher": {
+      "title": "Segredo do cofre",
+      "line": "Decifre o código de quatro símbolos pelas respostas do mecanismo."
+    },
+    "star-sweep": {
+      "title": "Campo estelar",
+      "line": "Limpe o céu sem tocar numa estrela escondida."
+    },
+    "saloon-liars": {
+      "title": "Mentirosos do saloon",
+      "line": "Cinco fregueses, cada um mente ou fala a verdade. Quem é quem?"
+    },
+    "weigh-nuggets": {
+      "title": "Pese as pepitas",
+      "line": "Uma de nove pepitas é falsa. Você tem duas pesagens."
+    },
+    "dowsing-rod": {
+      "title": "Forquilha de rabdomante",
+      "line": "Ache a nascente escondida pelo calor de cada sondagem."
+    },
+    "cipher-wheel": {
+      "title": "Roda cifrada",
+      "line": "Gire uma roda de latão até o telegrama fazer sentido."
+    },
+    "rule-finder": {
+      "title": "Regra secreta",
+      "line": "Teste cartas contra uma regra secreta e depois diga qual é."
+    },
+    "iron-nonogram": {
+      "title": "Nonograma de ferro",
+      "line": "Marque a figura a ferro pelos números das bordas."
+    },
+    "wagon-jam": {
+      "title": "Engarrafamento de carroças",
+      "line": "Afaste as carroças para liberar a que leva o correio."
+    },
+    "corral-fit": {
+      "title": "Curral sob medida",
+      "line": "Encaixe todas as peças de cerca no curral sem deixar buraco."
+    },
+    "moonbeam-mirrors": {
+      "title": "Espelhos de luar",
+      "line": "Gire os espelhos para levar o luar a cada lanterna."
+    },
+    "aqueduct": {
+      "title": "Aqueduto",
+      "line": "Gire os canais de pedra até a água chegar a cada cocho."
+    },
+    "lantern-row": {
+      "title": "Fileira de lanternas",
+      "line": "Cada clique vira uma lanterna e suas vizinhas. Acenda todas."
+    },
+    "map-fold": {
+      "title": "Dobre o mapa",
+      "line": "Dobre o mapa de papel até cada marca cair sobre outra."
+    },
+    "dice-drift": {
+      "title": "Dado rolante",
+      "line": "Role um dado pela grade para que as faces encontrem as marcas."
+    },
+    "powder-push": {
+      "title": "Barris de pólvora",
+      "line": "Empurre os barris de pólvora até os pontos marcados."
+    },
+    "orrery-rings": {
+      "title": "Anéis do planetário",
+      "line": "Gire os anéis de latão encaixados até as aberturas se alinharem."
+    },
+    "mail-route": {
+      "title": "Rota do correio",
+      "line": "Trace uma só trilha que passe por todas as agências antes do anoitecer."
+    },
+    "pack-the-wagon": {
+      "title": "Carregue a carroça",
+      "line": "Carregue a carroça para a viagem sem quebrar o eixo."
+    },
+    "shift-roster": {
+      "title": "Escala de turnos",
+      "line": "Ponha cada peão num turno para nenhum posto ficar vazio."
+    },
+    "program-courier": {
+      "title": "Programe o mensageiro",
+      "line": "Enfileire os movimentos do mensageiro, dê a partida e veja-o correr."
+    },
+    "barn-raising": {
+      "title": "Erguendo o celeiro",
+      "line": "Ordene as tarefas para nada ser construído antes da base."
+    },
+    "fair-calendar": {
+      "title": "Agenda da feira",
+      "line": "Escolha os eventos da feira que não se chocam e pagam melhor."
+    },
+    "telegraph-lines": {
+      "title": "Linhas de telégrafo",
+      "line": "Ligue todas as cidades sem estourar o orçamento."
+    },
+    "drive-pace": {
+      "title": "Ritmo da boiada",
+      "line": "Defina o ritmo de cada dia para a boiada chegar viva ao mercado."
+    },
+    "crop-rotation": {
+      "title": "Rotação de culturas",
+      "line": "Plante quatro estações sem esgotar nenhum campo."
+    },
+    "saloon-prices": {
+      "title": "Preços do saloon",
+      "line": "Defina o preço da bebida e veja como a freguesia da noite reage."
+    },
+    "pump-house": {
+      "title": "Casa de bombas",
+      "line": "Mantenha o tanque no nível enquanto a sede da cidade sobe e desce."
+    },
+    "firebreak": {
+      "title": "Aceiro",
+      "line": "Abra aceiros no mato seco antes que o incêndio mude de rumo."
+    },
+    "coyote-balance": {
+      "title": "Coiotes e coelhos",
+      "line": "Defina a recompensa para coiotes e coelhos sobreviverem ao ano."
+    },
+    "fever-town": {
+      "title": "Cidade da febre",
+      "line": "Feche portas e mande médicos antes que a febre esvazie a cidade."
+    },
+    "boomtown-market": {
+      "title": "Mercado da corrida do ouro",
+      "line": "Compre barato num acampamento e venda caro no seguinte."
+    },
+    "observatory-power": {
+      "title": "Energia do observatório",
+      "line": "Equilibre lâmpada, motor e resfriamento numa bateria que está morrendo."
+    },
+    "rail-depot": {
+      "title": "Pátio ferroviário",
+      "line": "Carregue vagões e libere trens para a carga nunca se acumular."
+    },
+    "ice-house": {
+      "title": "Casa de gelo",
+      "line": "Abra e feche respiros para guardar o gelo durante o verão."
+    },
+    "fog-mesa": {
+      "title": "Meseta da névoa",
+      "line": "Atravesse a meseta: a névoa só se abre em volta da sua lanterna."
+    },
+    "cave-echo": {
+      "title": "Eco da caverna",
+      "line": "Lance sons no escuro e oriente-se pelos ecos."
+    },
+    "star-wander": {
+      "title": "Andança estelar",
+      "line": "Vague pelo céu e complete as constelações escondidas."
+    },
+    "ghost-town-rooms": {
+      "title": "Cidade fantasma",
+      "line": "Abra as portas de uma cidade morta e ache a única chave segura."
+    },
+    "compass-maze": {
+      "title": "Labirinto da bússola",
+      "line": "Encontre a saída com uma bússola e um contador de passos."
+    },
+    "sandstorm-beacons": {
+      "title": "Faróis na tempestade",
+      "line": "Acenda faróis para enxergar mais longe antes da tempestade."
+    },
+    "deep-shaft": {
+      "title": "Poço fundo",
+      "line": "Cave atrás de minério e ainda suba com ar sobrando."
+    },
+    "trail-events": {
+      "title": "Histórias da trilha",
+      "line": "Escolha bifurcações e enfrente o que a estrada trouxer."
+    },
+    "salt-mirage": {
+      "title": "Miragem de sal",
+      "line": "Ache a água de verdade entre as miragens de uma salina."
+    },
+    "bullet-moon": {
+      "title": "Lua de balas",
+      "line": "Conduza sua lanterna pela lenta tempestade de tiros da lua."
+    },
+    "tumble-run": {
+      "title": "Corrida do capim",
+      "line": "Deslize entre três faixas à frente das bolas de capim."
+    },
+    "dust-devil": {
+      "title": "Redemoinho",
+      "line": "Faça um redemoinho crescer engolindo tudo que for menor."
+    },
+    "gatling-gallery": {
+      "title": "Galeria Gatling",
+      "line": "Acerte os alvos, poupe os moradores, cuide da munição."
+    },
+    "vulture-glide": {
+      "title": "Voo do urubu",
+      "line": "Um só botão ergue o urubu entre as agulhas do cânion."
+    },
+    "herding-dog": {
+      "title": "Cão pastor",
+      "line": "Corra com o cão em volta do rebanho e leve-o ao curral."
+    },
+    "spark-chain": {
+      "title": "Reação em cadeia",
+      "line": "Uma faísca, uma chance de incendiar o campo inteiro."
+    },
+    "gopher-holes": {
+      "title": "Toca dos esquilos",
+      "line": "Acerte os esquilos; deixe o chapéu do xerife em paz."
+    },
+    "comet-sling": {
+      "title": "Estilingue de cometa",
+      "line": "Lance um cometa em volta dos planetas para acertar o alvo."
+    },
+    "tarot-pairs": {
+      "title": "Pares de tarô",
+      "line": "Vire as cartas e forme todos os pares de arcanos."
+    },
+    "shell-game": {
+      "title": "Jogo dos copinhos",
+      "line": "Não tire os olhos da pepita enquanto os copos deslizam."
+    },
+    "constellation-recall": {
+      "title": "Lembre a constelação",
+      "line": "Uma figura pisca nas estrelas; desenhe-a de volta."
+    },
+    "bell-tower": {
+      "title": "Campanário",
+      "line": "Repita a ordem em que tocam os sinos da cidade."
+    },
+    "spot-the-change": {
+      "title": "O que mudou?",
+      "line": "A cidade muda num piscar de olhos. O que se mexeu?"
+    },
+    "wanted-posters": {
+      "title": "Procura-se",
+      "line": "Estude o cartaz e aponte o fora da lei na fila."
+    },
+    "brand-sequence": {
+      "title": "Sequência de marcas",
+      "line": "Descubra qual marca vem a seguir em cada fileira."
+    },
+    "running-count": {
+      "title": "Contagem corrida",
+      "line": "Mantenha a conta enquanto as cartas passam voando."
+    },
+    "lantern-path": {
+      "title": "Trilha de lanternas",
+      "line": "As lanternas iluminam o caminho uma vez. Percorra-o de memória."
+    },
+    "canyon-connect": {
+      "title": "Quatro no cânion",
+      "line": "Solte pedras e alinhe quatro antes do rival."
+    },
+    "mesa-draughts": {
+      "title": "Damas da meseta",
+      "line": "Salte as peças do rival num tabuleiro pequeno."
+    },
+    "stone-piles": {
+      "title": "Montes de pedras",
+      "line": "Tire pedras dos montes; quem pegar a última perde."
+    },
+    "land-grab": {
+      "title": "Corrida por terras",
+      "line": "Demarque lotes e cerque mais terra que o rival."
+    },
+    "bluff-dice": {
+      "title": "Dados do blefe",
+      "line": "Aposte em dados escondidos, desmascare o blefe, mantenha a calma."
+    },
+    "tarot-trick": {
+      "title": "Vazas de tarô",
+      "line": "Ganhe vazas com uma mão de cartas de tarô."
+    },
+    "marshal-chase": {
+      "title": "Caçada do delegado",
+      "line": "Encurrale o fora da lei num mapa de becos."
+    },
+    "gavel-auction": {
+      "title": "Dou-lhe uma",
+      "line": "Dispute lotes contra rivais de orçamento secreto."
+    },
+    "sowing-pits": {
+      "title": "Covas de semeadura",
+      "line": "Semeie pelas covas e capture o estoque do rival."
+    },
+    "sand-channels": {
+      "title": "Canais de areia",
+      "line": "Desenhe rampas para a areia que cai encher cada copo."
+    },
+    "plank-bridge": {
+      "title": "Ponte de tábuas",
+      "line": "Finque pilares para a carroça atravessar o vão."
+    },
+    "domino-fall": {
+      "title": "Efeito dominó",
+      "line": "Arrume os dominós para um só empurrão derrubar todos."
+    },
+    "wind-cannon": {
+      "title": "Canhão ao vento",
+      "line": "Ajuste ângulo e carga, leia o vento, acerte o alvo."
+    },
+    "balance-mobile": {
+      "title": "Móbile em equilíbrio",
+      "line": "Pendure os pesos para o móbile ficar nivelado."
+    },
+    "canal-lock": {
+      "title": "Eclusa",
+      "line": "Abra as comportas na ordem certa para erguer a barcaça."
+    },
+    "cog-train": {
+      "title": "Trem de engrenagens",
+      "line": "Encaixe as engrenagens para a última girar no sentido certo."
+    },
+    "rope-cut": {
+      "title": "Corte a corda",
+      "line": "Corte as cordas na ordem certa para a lanterna cair na luminária."
+    },
+    "pigment-mix": {
+      "title": "Mistura de pigmentos",
+      "line": "Misture os três pigmentos até igualar a amostra do pôr do sol."
+    }
+  },
+  "originals": {
+    "unfall": {
+      "line": "Um jogo com uma lente do tempo"
+    },
+    "mystical-western-tanks": {
+      "line": "Combate de tanques em arena 3D"
+    },
+    "mystical-western-vice": {
+      "line": "Anoitecer em 3D"
+    },
+    "mystical-western-space-invaders": {
+      "line": "Defenda a grade"
+    },
+    "mystical-western-overdrive": {
+      "line": "Queime a reserva. Corte pela Espinha."
+    },
+    "paradox-room": {
+      "line": "O chão é questão de opinião."
+    },
+    "ghost-signal": {
+      "line": "Memórias mentem. Registros de hora, não."
+    },
+    "blackout-protocol": {
+      "line": "Apague as luzes. Domine o escuro."
+    },
+    "void-survivor": {
+      "line": "Alimente o vazio. Quebre o enxame."
+    },
+    "mystical-western-jump": {
+      "line": "Plataforma Mystical Western"
+    }
+  }
+}

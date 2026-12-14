@@ -1,0 +1,33 @@
+{
+  "how": "Hold to pour into the glass and let go on the dashed line. The line fades as the glass fills, so judge the stream. Keep total spill under the limit across five glasses.",
+  "controls": [
+    {
+      "keys": [
+        "Hold",
+        "Space"
+      ],
+      "action": "Pour"
+    },
+    {
+      "keys": [
+        "Release"
+      ],
+      "action": "Stop"
+    }
+  ],
+  "hud": {
+    "glass": "Glass",
+    "spill": "Spill"
+  },
+  "game": {
+    "holdToPour": "Hold to pour",
+    "ready": "Memorise the line, then hold to pour",
+    "pouring": "Let go when you reach the line",
+    "overflow": "Overflow: {amount} too much",
+    "overLine": "{amount} over the line",
+    "shortLine": "{amount} short of the line",
+    "winTitle": "Steady hand",
+    "loseTitle": "Too much on the bar",
+    "summary": "Total spill {spill} against a limit of {limit}."
+  }
+}

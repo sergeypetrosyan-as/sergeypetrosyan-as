@@ -1,0 +1,43 @@
+{
+  "how": "Bir katlama çizgisi seçip sonucu önizlemek için bir oka dokun, sonra Katla’ya bas. İki taraf da kesikli çizginin üzerine aynalanır. Katlama hakkın bitmeden bütün yıldızları tek bir karede topla.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Katlama çizgisi seç"
+    },
+    {
+      "keys": [
+        "Katla",
+        "Geri al"
+      ],
+      "action": "Onayla ya da vazgeç"
+    }
+  ],
+  "hud": {
+    "map": "Harita",
+    "foldsLeft": "Kalan katlama",
+    "marksApart": "Yıldızlı kare"
+  },
+  "game": {
+    "fold": "Çizgiden katla",
+    "undo": "Geri al",
+    "after": "Bu katlamadan sonra:",
+    "pick": "Katlamayı önizlemek için bir ok seç.",
+    "note": "İki taraf kesikli çizginin üzerine aynalanır. Bütün yıldızları üst üste getir.",
+    "lineCols": "{a}. ve {b}. sütun arasındaki katlama çizgisini seç",
+    "lineRows": "{a}. ve {b}. satır arasındaki katlama çizgisini seç",
+    "winTitle": "Bütün yıldızlar üst üste",
+    "winSummary": {
+      "one": "{count} harita katlandı, yıldızlar üst üste.",
+      "other": "{count} harita katlandı, yıldızlar üst üste."
+    },
+    "loseTitle": "Katlama hakkın bitti",
+    "loseSummary": {
+      "one": "{map}. harita: yıldızlar hâlâ {count} karedeydi.",
+      "other": "{map}. harita: yıldızlar hâlâ {count} karedeydi."
+    }
+  }
+}

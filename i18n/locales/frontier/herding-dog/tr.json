@@ -1,0 +1,31 @@
+{
+  "how": "Köpeği göndermek için dokun ya da sürükle. Sığırlar ondan kaçar; sürünün arkasına geç ve süre dolmadan danaları kapıdan ağıla sür.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Sürükle"
+      ],
+      "action": "Köpeği oraya gönder"
+    }
+  ],
+  "hud": {
+    "herd": "Sürü",
+    "penned": "Ağılda",
+    "time": "Süre"
+  },
+  "game": {
+    "pen": "AĞIL",
+    "hint": "Dokun ya da sürükle: köpek oraya koşar",
+    "winTitle": "Bütün danalar ağılda",
+    "winSummary": {
+      "one": "{count} sürünün hepsini ağıla soktun.",
+      "other": "{count} sürünün hepsini ağıla soktun."
+    },
+    "loseTitle": "Süre doldu",
+    "loseSummary": {
+      "one": "{herd}. sürü: {count} danadan {penned} tanesi ağıla girdi.",
+      "other": "{herd}. sürü: {count} danadan {penned} tanesi ağıla girdi."
+    }
+  }
+}

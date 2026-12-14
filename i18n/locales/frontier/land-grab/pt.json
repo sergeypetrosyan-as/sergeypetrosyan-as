@@ -1,0 +1,40 @@
+{
+  "how": "Crave estacas em turnos; você tem mais que o rival. Quando acabarem, a terra livre que toca só a sua cerca conta para você, e a que toca as duas não conta para ninguém. Termine pelo menos empatado com o rival (o empate é seu).",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Cravar uma estaca"
+    }
+  ],
+  "hud": {
+    "board": "Tabuleiro",
+    "stakesLeft": "Estacas",
+    "yourLand": "Sua terra",
+    "rivalLand": "Terra rival"
+  },
+  "cell": {
+    "yourStake": "Linha {row}, coluna {col}: sua estaca",
+    "rivalStake": "Linha {row}, coluna {col}: estaca rival",
+    "yourLand": "Linha {row}, coluna {col}: sua terra",
+    "rivalLand": "Linha {row}, coluna {col}: terra rival",
+    "open": "Linha {row}, coluna {col}: livre"
+  },
+  "game": {
+    "pass": "Passar (perde uma estaca)",
+    "intro": {
+      "one": "Tabuleiro {board}: você tem {count} estaca, o rival {rival}. Cerque a terra livre para que ela toque só as suas estacas. O empate é seu.",
+      "many": "Tabuleiro {board}: você tem {count} estacas, o rival {rival}. Cerque a terra livre para que ela toque só as suas estacas. O empate é seu.",
+      "other": "Tabuleiro {board}: você tem {count} estacas, o rival {rival}. Cerque a terra livre para que ela toque só as suas estacas. O empate é seu."
+    },
+    "thinking": "O rival está pensando…",
+    "yourTurn": "Sua vez.",
+    "boardWon": "Tabuleiro vencido por {you} a {rival}. Agora, mais terra e um rival mais esperto.",
+    "winTitle": "O maior rancho do condado",
+    "winDetail": "Você venceu o último tabuleiro por {you} a {rival}.",
+    "loseTitle": "O rival deixou você do lado de fora da cerca",
+    "loseDetail": "O tabuleiro {board} terminou {you} a {rival}."
+  }
+}

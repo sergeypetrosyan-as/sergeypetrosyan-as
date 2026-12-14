@@ -1,0 +1,40 @@
+{
+  "how": "Plantez des piquets à tour de rôle ; vous en avez plus que le rival. Une fois épuisés, la terre libre qui ne touche que votre clôture compte pour vous, celle qui touche les deux ne compte pour personne. Finissez au moins à égalité avec le rival (l’égalité vous revient).",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Planter un piquet"
+    }
+  ],
+  "hud": {
+    "board": "Plateau",
+    "stakesLeft": "Piquets",
+    "yourLand": "Vos terres",
+    "rivalLand": "Terres rivales"
+  },
+  "cell": {
+    "yourStake": "Rangée {row}, colonne {col} : votre piquet",
+    "rivalStake": "Rangée {row}, colonne {col} : piquet rival",
+    "yourLand": "Rangée {row}, colonne {col} : vos terres",
+    "rivalLand": "Rangée {row}, colonne {col} : terres rivales",
+    "open": "Rangée {row}, colonne {col} : libre"
+  },
+  "game": {
+    "pass": "Passer (piquet perdu)",
+    "intro": {
+      "one": "Plateau {board} : vous avez {count} piquet, le rival {rival}. Clôturez la terre libre pour qu’elle ne touche que vos piquets. L’égalité vous revient.",
+      "many": "Plateau {board} : vous avez {count} piquets, le rival {rival}. Clôturez la terre libre pour qu’elle ne touche que vos piquets. L’égalité vous revient.",
+      "other": "Plateau {board} : vous avez {count} piquets, le rival {rival}. Clôturez la terre libre pour qu’elle ne touche que vos piquets. L’égalité vous revient."
+    },
+    "thinking": "Le rival réfléchit…",
+    "yourTurn": "À vous.",
+    "boardWon": "Plateau gagné {you} à {rival}. Ensuite : plus de terrain et un rival plus rusé.",
+    "winTitle": "Le plus grand ranch du comté",
+    "winDetail": "Vous avez gagné le dernier plateau {you} à {rival}.",
+    "loseTitle": "Le rival vous a laissé hors de la clôture",
+    "loseDetail": "Le plateau {board} s’est terminé {you} à {rival}."
+  }
+}

@@ -17,7 +17,7 @@ export default function moonbeamMirrors(ctx: Ctx): Instance {
   let lvl = 0, score = 0, turns = 0, row = 0, items: Item[] = [], answer: boolean[] = [], lit = new Set<string>(), segs: number[][] = [];
   const N = (): number => LEVELS[lvl].n;
 
-  const svg = h('svg', { class: 'mm-svg', role: 'group', 'aria-label': 'Mirror board' });
+  const svg = ctx.bindAttr(h('svg', { class: 'mm-svg', role: 'group' }), 'aria-label', 'game.board');
   const note = h('p', { class: 'mw-note mm-note', role: 'status' });
   const style = h('style', null, `
     .mm-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px;margin:auto}
@@ -69,10 +69,10 @@ export default function moonbeamMirrors(ctx: Ctx): Instance {
       if (ok) break;
     }
     turns = mirrors * 2 + 2;
-    note.textContent = 'Tap a mirror to flip its slant. Light every lantern before the turns run out.';
+    ctx.bind(note, 'game.intro');
     draw(); hud();
   }
-  function hud(): void { ctx.hud('Night', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Turns', turns); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.night', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.turns', turns); ctx.hud('common:score', score); }
 
   function draw(): void {
     const n = N(), W = S * (n + 1);
@@ -98,7 +98,8 @@ export default function moonbeamMirrors(ctx: Ctx): Instance {
         const a = it.flip ? 1 : -1;
         svg.append(h('line', { x1: cx - 21, y1: cy + 21 * a, x2: cx + 21, y2: cy - 21 * a, stroke: 'var(--mw-tan)', 'stroke-width': 8, 'stroke-linecap': 'round' }));
         svg.append(h('line', { x1: cx - 21, y1: cy + 21 * a, x2: cx + 21, y2: cy - 21 * a, stroke: 'var(--mw-bone)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-        const hit = h('rect', { class: 'mm-hit', x: cx - S / 2, y: cy - S / 2, width: S, height: S, tabindex: 0, role: 'button', 'aria-label': `Mirror ${it.x + 1},${it.y + 1}, slant ${it.flip ? 'rising' : 'falling'}`, 'data-mirror': '' });
+        const hit = h('rect', { class: 'mm-hit', x: cx - S / 2, y: cy - S / 2, width: S, height: S, tabindex: 0, role: 'button', 'data-mirror': '' });
+        ctx.bindAttr(hit, 'aria-label', it.flip ? 'game.mirrorRising' : 'game.mirrorFalling', { x: it.x + 1, y: it.y + 1 });
         hit.addEventListener('pointerdown', (e) => { e.preventDefault(); rotate(it); });
         hit.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rotate(it); } });
         svg.append(hit);
@@ -111,11 +112,11 @@ export default function moonbeamMirrors(ctx: Ctx): Instance {
     m.flip = !m.flip; turns--; trace(); ctx.sfx('tap');
     if (solved()) {
       score += 300 + turns * 20; ctx.sfx('good');
-      if (lvl + 1 >= LEVELS.length) { draw(); hud(); ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'Every lantern burns', detail: 'The moonbeam reached all the lanterns on three nights.' }); return; }
+      if (lvl + 1 >= LEVELS.length) { draw(); hud(); ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: LEVELS.length } }); return; }
       lvl++; build(); return;
     }
     draw(); hud();
-    if (turns <= 0) ctx.finish({ result: 'lose', score, title: 'The moon sets', detail: `Out of turns on night ${lvl + 1} with ${items.filter((i) => i.kind === 'l' && !lit.has(key(i.x, i.y))).length} lantern(s) dark.` });
+    if (turns <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { night: lvl + 1, count: items.filter((i) => i.kind === 'l' && !lit.has(key(i.x, i.y))).length } });
   }
 
   return {

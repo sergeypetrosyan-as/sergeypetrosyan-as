@@ -1,0 +1,74 @@
+{
+  "how": "Lege den Preis für einen Drink fest und öffne den Saloon für die Nacht. Jede Nacht setzt einen Punkt in die Kurve deines Kassenbuchs, so findest du den einträglichsten Preis. Erreiche das Sparziel in dreißig Nächten.",
+  "controls": [
+    {
+      "keys": [
+        "Schieberegler",
+        "-5",
+        "+5"
+      ],
+      "action": "Preis festlegen"
+    },
+    {
+      "keys": [
+        "Tippen",
+        "Enter"
+      ],
+      "action": "Saloon öffnen"
+    }
+  ],
+  "hud": {
+    "night": "Nacht",
+    "savings": "Erspartes",
+    "goal": "Ziel"
+  },
+  "game": {
+    "chartLabel": "Verkaufte Drinks bei jedem getesteten Preis",
+    "priceLabel": "Drinkpreis in Cent",
+    "lower": "Preis senken",
+    "raise": "Preis erhöhen",
+    "open": "Saloon öffnen",
+    "savingsGoal": "Erspartes auf dem Weg zum Ziel",
+    "axisPrice": "Preis (Cent) →",
+    "axisSold": "Verkaufte Drinks pro Nacht",
+    "tonight": "Heute Nacht: {event}",
+    "perDrink": "{price} pro Drink",
+    "intro": "Höhere Preise bringen mehr pro Drink, verkaufen aber weniger. Jede Nacht ergibt einen Punkt in der Kurve deines Kassenbuchs.",
+    "report": {
+      "one": "Nacht {night}: {count} Drink zu {price} verkauft. Einnahmen {takings}, Wareneinsatz {cost}, Miete {rent}. Gewinn {profit}.",
+      "other": "Nacht {night}: {count} Drinks zu {price} verkauft. Einnahmen {takings}, Wareneinsatz {cost}, Miete {rent}. Gewinn {profit}."
+    },
+    "winTitle": "Sparziel erreicht",
+    "winDetail": {
+      "one": "Du hast in {count} Nacht {saved} gespart.",
+      "other": "Du hast in {count} Nächten {saved} gespart."
+    },
+    "loseTitle": "Dreißig Nächte, Ziel verfehlt",
+    "loseDetail": "Du hast {saved} von {goal} gespart."
+  },
+  "events": {
+    "quiet": {
+      "name": "Ruhige Nacht",
+      "note": "Ganz normales Publikum."
+    },
+    "payday": {
+      "name": "Zahltag",
+      "note": "Volle Taschen: Die Leute zahlen mehr."
+    },
+    "rain": {
+      "name": "Regen",
+      "note": "Wenige Reiter in der Stadt. Weniger Durstige."
+    },
+    "cattleDrive": {
+      "name": "Viehtrieb",
+      "note": {
+        "one": "Riesiger Andrang, aber du hast nur {count} Drink auf Lager.",
+        "other": "Riesiger Andrang, aber du hast nur {count} Drinks auf Lager."
+      }
+    },
+    "rivalSale": {
+      "name": "Konkurrenz zum halben Preis",
+      "note": "Der Saloon nebenan unterbietet dich."
+    }
+  }
+}

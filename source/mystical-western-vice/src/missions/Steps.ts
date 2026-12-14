@@ -8,16 +8,17 @@ import type { Vec2, WeatherKind } from '../game/Types';
 import { castDef } from '../npc/Cast';
 import type { CameraShot } from '../player/ThirdPersonCamera';
 import { ANCHORS } from '../world/WorldMap';
+import { frac, t } from '../i18n';
 import type { MissionRun, Step } from './MissionSystem';
 
 const NONE: readonly Vec2[] = [];
 const dist = (c: Ctx, p: Vec2) => Math.hypot(p.x - c.player.position.x, p.z - c.player.position.z);
 
-/** Travel to a point, optionally required to arrive in a vehicle. */
+/** Travel to a point, optionally required to arrive in a vehicle. `text` is a translation key. */
 export function goTo(pos: Vec2, radius: number, text: string, needVehicle = false): Step {
   const target = [pos];
   return {
-    text: (c) => (needVehicle && !c.fleet.current ? 'Find a vehicle' : text),
+    text: (c) => t(needVehicle && !c.fleet.current ? 'objectives.findVehicle' : text),
     targets: (c) => (needVehicle && !c.fleet.current ? NONE : target),
     update: (c) => dist(c, pos) < radius && (!needVehicle || c.fleet.current !== null),
   };
@@ -86,7 +87,7 @@ export function eliminate(group: string, text: string): Step {
   const out: Vec2[] = [];
   return {
     text,
-    progress: (c) => `${c.hostiles.alive(tag)} left`,
+    progress: (c) => t('objectives.left', { count: c.hostiles.alive(tag) }),
     targets: (c) => {
       out.length = 0;
       let best = Infinity;
@@ -117,7 +118,7 @@ export function collect(points: readonly Vec2[], text: string): Step {
   const meshes = new Map<Vec2, THREE.Mesh>();
   return {
     text,
-    progress: () => `${points.length - left.length} / ${points.length}`,
+    progress: () => frac(points.length - left.length, points.length),
     targets: () => left,
     enter: (c, r) => {
       left.length = 0;
@@ -149,12 +150,12 @@ export function collect(points: readonly Vec2[], text: string): Step {
   };
 }
 
-/** Hold the interact key at each point (plant a charge, cut a fence…). */
+/** Hold the interact key at each point (plant a charge, cut a fence…). `text` and `label` are translation keys. */
 export function holdAt(points: readonly Vec2[], seconds: number, text: string, label: string, onEach?: (c: Ctx, p: Vec2) => void): Step {
   const left: Vec2[] = [];
   return {
     text,
-    progress: () => `${points.length - left.length} / ${points.length}`,
+    progress: () => frac(points.length - left.length, points.length),
     targets: () => left,
     enter: (c, r) => {
       left.length = 0;
@@ -162,7 +163,7 @@ export function holdAt(points: readonly Vec2[], seconds: number, text: string, l
       for (const p of points) {
         left.push(p);
         r.interactables.push({
-          x: p.x, z: p.z, radius: 2.6, label, hold: seconds, priority: 2, marker: 'objective',
+          x: p.x, z: p.z, radius: 2.6, get label() { return t(label); }, hold: seconds, priority: 2, marker: 'objective',
           use: () => {
             const i = left.indexOf(p);
             if (i < 0) return;
@@ -219,5 +220,5 @@ export function setWeather(kind: WeatherKind): Step {
 
 /** Shake off the marshals before carrying on. */
 export function loseHeat(text: string): Step {
-  return { text, progress: (c) => (c.wanted.cooling ? 'They lost you…' : `Heat ${c.wanted.level}`), update: (c) => c.wanted.level === 0 };
+  return { text, progress: (c) => (c.wanted.cooling ? t('objectives.lostYou') : t('objectives.heat', { level: c.wanted.level })), update: (c) => c.wanted.level === 0 };
 }

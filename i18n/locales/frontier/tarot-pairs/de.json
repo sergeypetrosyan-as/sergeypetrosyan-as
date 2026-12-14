@@ -1,0 +1,50 @@
+{
+  "how": "Decke jeweils zwei verdeckte Arkana-Karten auf. Passen sie zusammen, bleiben sie offen; sonst merk dir, wo sie lagen. Finde alle acht Paare vor dem zehnten Fehlgriff.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Karte aufdecken"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Mit der Tastatur aufdecken"
+    }
+  ],
+  "hud": {
+    "pairs": "Paare",
+    "misses": "Fehlgriffe"
+  },
+  "arcana": {
+    "star": "Stern",
+    "moon": "Mond",
+    "sun": "Sonne",
+    "tower": "Turm",
+    "cup": "Kelch",
+    "sword": "Schwert",
+    "wheel": "Rad",
+    "eye": "Auge"
+  },
+  "rank": {
+    "magician": "Rang: Magier",
+    "hermit": "Rang: Eremit",
+    "fool": "Rang: Narr"
+  },
+  "game": {
+    "cardDown": "Verdeckte Karte {n}",
+    "cardMatched": "{name}, gefunden",
+    "pair": "{name}: ein Paar!",
+    "noMatch": "Kein Paar. Merk dir, wo sie lagen.",
+    "intro": "Decke zwei Karten auf. Gleiche Arkana bleiben offen liegen.",
+    "winDetail": {
+      "one": "Alle acht Paare mit {count} Fehlgriff in {turns} Zügen.",
+      "other": "Alle acht Paare mit {count} Fehlgriffen in {turns} Zügen."
+    },
+    "loseTitle": "Die Legung ist verloren",
+    "loseDetail": "Zehn Fehlgriffe. Du hast {pairs} von 8 Paaren gefunden."
+  }
+}

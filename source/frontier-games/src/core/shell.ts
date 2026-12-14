@@ -1,7 +1,9 @@
 import { PALETTE, ROLES } from '../../../../design/19_mystical-western/palette.mjs';
 import { h } from './dom';
+import { suitCover } from './suit-cover';
+import { bindAttr, bindText, bindMeta, has, mountLanguageSwitcher, onLangChange, raw, scoped, t, tn } from '../../../../i18n/src';
 import { isMuted, setMuted, sfx } from './audio';
-import type { CanvasHandle, Ctx, Factory, FinishInfo, Instance, Meta } from './types';
+import type { CanvasHandle, ControlHint, Ctx, Factory, FinishInfo, I18nParams, Instance, Meta } from './types';
 
 export interface ShellOptions {
   id: string;
@@ -11,6 +13,8 @@ export interface ShellOptions {
   load: () => Promise<{ default: Factory }>;
   catalogUrl: string;
   coverUrl: string;
+  /** Category id, for the translated suit plate on the cover. */
+  category: string;
 }
 
 const colors: Record<string, string> = { ...PALETTE, ...ROLES };
@@ -19,26 +23,51 @@ const norm = (k: string): string => (k.length === 1 ? k.toLowerCase() : k);
 /** The page around every game: top bar, HUD, stage, first screen, outcome screen, replay. */
 export function runShell(o: ShellOptions): void {
   const app = document.getElementById('app')!;
-  const hudEl = h('div', { class: 'mw-hud', role: 'group', 'aria-label': 'Status' });
+  // ---- localization: the game's own namespace is frontier/<id>; titles live in the shared frontier one
+  const ns = `frontier/${o.id}`;
+  const tg = scoped(ns);
+  const titleKey = `frontier:concepts.${o.id}.title`;
+  const title = (): string => (has(titleKey) ? t(titleKey) : o.title);
+  /** Text that may be a key of this game's namespace: bound live when it is one, plain otherwise. */
+  const label = <E extends Node>(el: E, s: string, params?: I18nParams): E => {
+    const key = /^[\w/-]+:[\w.-]+$/.test(s) ? s : `${ns}:${s}`; // 'hud.score' or 'common:score'
+    if (s && has(key)) return bindText(el, key, params);
+    el.textContent = s;
+    return el;
+  };
+  const hudEl = bindAttr(h('div', { class: 'mw-hud', role: 'group' }), 'aria-label', 'frontier:shell.status');
   const stage = h('div', { class: 'mw-stage', id: 'stage' });
   const padEl = h('div', { class: 'mw-pad', hidden: true });
   const overlay = h('div', { class: 'mw-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mw-ov-title' });
-  const soundBtn = h('button', { class: 'mw-icon', type: 'button', 'aria-pressed': String(!isMuted()), 'aria-label': 'Sound' }, '');
-  const syncSound = (): void => { soundBtn.textContent = isMuted() ? 'Sound off' : 'Sound on'; soundBtn.setAttribute('aria-pressed', String(!isMuted())); };
+  const soundBtn = bindAttr(h('button', { class: 'mw-icon', type: 'button', 'aria-pressed': String(!isMuted()) }, ''), 'aria-label', 'common:sound.label');
+  const syncSound = (): void => { soundBtn.textContent = t(isMuted() ? 'common:sound.off' : 'common:sound.on'); soundBtn.setAttribute('aria-pressed', String(!isMuted())); };
   syncSound();
   soundBtn.onclick = () => { setMuted(!isMuted()); syncSound(); sfx('tap'); };
-  const restartBtn = h('button', { class: 'mw-icon', type: 'button', hidden: true }, 'Restart');
+  const restartBtn = h('button', { class: 'mw-icon', type: 'button', hidden: true }, tn('common:actions.restart'));
+  const nameEl = h('h1', { class: 'mw-name' }, title());
+  const langEl = h('div', { class: 'mw-lang' });
 
   app.append(
     h('header', { class: 'mw-top' },
-      h('a', { class: 'mw-back', href: o.catalogUrl }, '← Catalog'),
-      h('h1', { class: 'mw-name' }, o.title),
-      h('div', { class: 'mw-tools' }, restartBtn, soundBtn)),
+      h('a', { class: 'mw-back', href: o.catalogUrl }, tn('frontier:shell.backToCatalog')),
+      nameEl,
+      h('div', { class: 'mw-tools' }, restartBtn, soundBtn, langEl)),
     hudEl,
     h('main', { class: 'mw-main' }, stage, overlay),
     padEl,
   );
-  document.title = `${o.title} | Mystical Western Arcade`;
+  mountLanguageSwitcher(langEl, { variant: 'compact' });
+  /** Everything built from a translated title: header, tab title, meta description, canvas labels. */
+  const syncChrome = (): void => {
+    nameEl.textContent = title();
+    const line = has(`frontier:concepts.${o.id}.line`) ? t(`frontier:concepts.${o.id}.line`) : o.line;
+    document.title = t('frontier:page.gameTitle', { title: title() });
+    bindMeta('description', 'frontier:page.gameDescription', { title: title(), line });
+    syncSound();
+    stage.querySelectorAll('canvas.mw-canvas').forEach((c) => c.setAttribute('aria-label', t('frontier:shell.playfield', { title: title() })));
+  };
+  syncChrome();
+  onLangChange(syncChrome);
 
   // ---- run state, mirrored on window.__arcade so the verifier can read it
   let inst: Instance | null = null;
@@ -81,12 +110,12 @@ export function runShell(o: ShellOptions): void {
     get seed() { return seed; },
     held,
     get finished() { return finished; },
-    hud(label, value) {
-      let el = hudItems.get(label);
+    hud(key, value) {
+      let el = hudItems.get(key);
       if (!el) {
         el = h('span', { class: 'mw-hud-v' });
-        hudItems.set(label, el);
-        hudEl.append(h('div', { class: 'mw-hud-i' }, h('span', { class: 'mw-hud-l' }, label), el));
+        hudItems.set(key, el);
+        hudEl.append(h('div', { class: 'mw-hud-i' }, label(h('span', { class: 'mw-hud-l' }), key), el));
       }
       el.textContent = String(value);
     },
@@ -107,7 +136,7 @@ export function runShell(o: ShellOptions): void {
     pad(buttons) {
       padEl.hidden = false;
       padEl.replaceChildren(...buttons.map((b) => {
-        const el = h('button', { class: `mw-padbtn${b.wide ? ' wide' : ''}`, type: 'button', 'data-key': b.key }, b.label);
+        const el = label(h('button', { class: `mw-padbtn${b.wide ? ' wide' : ''}`, type: 'button', 'data-key': b.key }), b.label);
         el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); press(b.key, true); });
         const up = (): void => press(b.key, false);
         el.addEventListener('pointerup', up);
@@ -118,7 +147,7 @@ export function runShell(o: ShellOptions): void {
     },
     canvas(w = 480, h2 = 640): CanvasHandle {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const el = h('canvas', { class: 'mw-canvas', width: Math.round(w * dpr), height: Math.round(h2 * dpr), role: 'img', 'aria-label': `${o.title} playfield` });
+      const el = h('canvas', { class: 'mw-canvas', width: Math.round(w * dpr), height: Math.round(h2 * dpr), role: 'img', 'aria-label': t('frontier:shell.playfield', { title: title() }) });
       const g = el.getContext('2d')!;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       stage.append(el);
@@ -157,6 +186,11 @@ export function runShell(o: ShellOptions): void {
       on(el, 'pointerup', end);
       on(el, 'pointercancel', end);
     },
+    t: (key, params) => tg(key, params),
+    text: (key, params) => tn(key.includes(':') ? key : `${ns}:${key}`, params),
+    bind: (el, key, params) => bindText(el, key.includes(':') ? key : `${ns}:${key}`, params),
+    bindAttr: (el, attr, key, params) => bindAttr(el, attr, key.includes(':') ? key : `${ns}:${key}`, params),
+    onLang(fn) { disposers.push(onLangChange(() => fn())); },
     after(ms, fn) {
       const id = window.setTimeout(() => { timers.delete(id); if (!finished) fn(); }, ms);
       timers.add(id);
@@ -164,22 +198,25 @@ export function runShell(o: ShellOptions): void {
   };
 
   // ---- first screen
-  const controls = o.meta.controls.length
-    ? h('ul', { class: 'mw-controls', 'aria-label': 'Controls' },
-        o.meta.controls.map((c) => h('li', null, h('span', { class: 'mw-keys' }, c.keys.map((k) => h('kbd', null, k))), h('span', null, c.action))))
+  // Controls come from the game's namespace when translated (keys and actions), else from meta.
+  const ctrlList = raw<ControlHint[]>(`${ns}:controls`) ?? o.meta.controls;
+  const ctrlText = (path: string, fallback: string): Node => (has(`${ns}:${path}`) ? tn(`${ns}:${path}`) : document.createTextNode(fallback));
+  const controls = ctrlList.length
+    ? bindAttr(h('ul', { class: 'mw-controls' },
+        ctrlList.map((c, i) => h('li', null, h('span', { class: 'mw-keys' }, c.keys.map((k, j) => h('kbd', null, ctrlText(`controls.${i}.keys.${j}`, k)))), h('span', null, ctrlText(`controls.${i}.action`, c.action))))), 'aria-label', 'frontier:shell.controls')
     : null;
   function showIntro(): void {
     state = 'intro';
     overlay.hidden = false;
     overlay.dataset.kind = 'intro';
-    const start = h('button', { class: 'mw-btn primary', type: 'button', id: 'mw-start' }, 'Play');
+    const start = h('button', { class: 'mw-btn primary', type: 'button', id: 'mw-start' }, tn('common:actions.play'));
     start.onclick = () => void startRun();
     overlay.replaceChildren(
       h('div', { class: 'mw-card' },
-        h('img', { class: 'mw-cover', src: o.coverUrl, alt: '', width: 120, height: 200 }),
+        suitCover(o.coverUrl, o.category, { class: 'mw-cover', width: 120, height: 200 }),
         h('div', { class: 'mw-card-body' },
-          h('h2', { class: 'mw-ov-title', id: 'mw-ov-title' }, o.title),
-          h('p', { class: 'mw-how' }, o.meta.how),
+          h('h2', { class: 'mw-ov-title', id: 'mw-ov-title' }, has(titleKey) ? tn(titleKey) : o.title),
+          h('p', { class: 'mw-how' }, has(`${ns}:how`) ? tn(`${ns}:how`) : o.meta.how),
           controls,
           start)));
     start.focus({ preventScroll: true });
@@ -201,15 +238,17 @@ export function runShell(o: ShellOptions): void {
           localStorage.setItem(key, String(best));
         } catch { best = info.score; }
       }
-      const again = h('button', { class: 'mw-btn primary', type: 'button', id: 'mw-again' }, 'Play again');
+      const again = h('button', { class: 'mw-btn primary', type: 'button', id: 'mw-again' }, tn('common:actions.playAgain'));
       again.onclick = () => restart();
       overlay.replaceChildren(
         h('div', { class: 'mw-card over' },
           h('div', { class: 'mw-card-body' },
-            h('h2', { class: 'mw-ov-title', id: 'mw-ov-title' }, info.title ?? (info.result === 'win' ? 'Well played' : 'Not this time')),
-            info.detail ? h('p', { class: 'mw-how' }, info.detail) : null,
-            typeof info.score === 'number' ? h('p', { class: 'mw-score' }, h('span', null, 'Score ', h('b', null, info.score)), best != null ? h('span', null, 'Best ', h('b', null, best)) : null) : null,
-            h('div', { class: 'mw-actions' }, again, h('a', { class: 'mw-btn', href: o.catalogUrl }, 'Back to catalog')))));
+            info.title
+              ? label(h('h2', { class: 'mw-ov-title', id: 'mw-ov-title' }), info.title, info.params)
+              : h('h2', { class: 'mw-ov-title', id: 'mw-ov-title' }, tn(info.result === 'win' ? 'frontier:shell.wellPlayed' : 'frontier:shell.notThisTime')),
+            info.detail ? label(h('p', { class: 'mw-how' }), info.detail, info.params) : null,
+            typeof info.score === 'number' ? h('p', { class: 'mw-score' }, h('span', null, tn('common:score'), ' ', h('b', null, info.score)), best != null ? h('span', null, tn('common:best'), ' ', h('b', null, best)) : null) : null,
+            h('div', { class: 'mw-actions' }, again, h('a', { class: 'mw-btn', href: o.catalogUrl }, tn('common:nav.backToCatalog'))))));
       again.focus({ preventScroll: true });
     }, 350);
   }
@@ -228,7 +267,7 @@ export function runShell(o: ShellOptions): void {
     } catch (err) {
       console.error(err);
       overlay.hidden = false;
-      overlay.replaceChildren(h('div', { class: 'mw-card' }, h('div', { class: 'mw-card-body' }, h('h2', { class: 'mw-ov-title' }, 'This card will not load'), h('p', { class: 'mw-how' }, 'Reload the page. If it keeps failing, go back to the catalog and pick another game.'), h('a', { class: 'mw-btn', href: o.catalogUrl }, 'Back to catalog'))));
+      overlay.replaceChildren(h('div', { class: 'mw-card' }, h('div', { class: 'mw-card-body' }, h('h2', { class: 'mw-ov-title' }, tn('frontier:shell.loadFailTitle')), h('p', { class: 'mw-how' }, tn('frontier:shell.loadFailBody')), h('a', { class: 'mw-btn', href: o.catalogUrl }, tn('common:nav.backToCatalog')))));
     }
   }
 

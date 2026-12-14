@@ -1,0 +1,71 @@
+{
+  "how": "点击货物来装车或卸下。不要超过车轴限重，备齐路上所需，易碎箱最多两个，并达到目标价值，然后按“出发”。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "1 到 9"
+      ],
+      "action": "装上或卸下货物"
+    },
+    {
+      "keys": [
+        "按钮",
+        "回车键"
+      ],
+      "action": "出发"
+    }
+  ],
+  "hud": {
+    "trail": "路线",
+    "strikes": "失误"
+  },
+  "game": {
+    "setOff": "出发",
+    "axleAria": "车轴负重",
+    "axleLoad": "{w}/{mx} 公斤",
+    "axleSnap": "咔嚓！{w}/{mx} 公斤",
+    "status": "需要：{needs}。易碎品（!）最多 {max} 件，现有 {have} 件。价值 {value}/{target}。",
+    "goodInfo": "{k} · {w} 公斤 · ${v}",
+    "fragile": "! 易碎",
+    "loaded": "已装车",
+    "trailIntro": "第 {n} 条路线：在不压断车轴的前提下，至少运送价值 {target} 的货物。",
+    "crossed": "路线已走完。",
+    "whySnapped": "车轴在 {w} 公斤时断了（上限 {limit}）。",
+    "whyFragile": "易碎箱太多，全碎了。",
+    "without": {
+      "water": "你没带水就上路了。",
+      "food": "你没带口粮就上路了。",
+      "tool": "你没带工具就上路了。"
+    },
+    "whyValue": "价值只有 {value}，这条路需要 {target}。",
+    "strike": "记一次失误。",
+    "winTitle": "马车平安到家",
+    "winSummary": {
+      "other": "走完三条路线，失误 {count} 次。"
+    },
+    "loseTitle": "困在半路"
+  },
+  "kind": {
+    "water": "水",
+    "food": "口粮",
+    "tool": "工具",
+    "trade": "货品"
+  },
+  "goods": {
+    "waterBarrel": "水桶",
+    "canteens": "水壶",
+    "flourSack": "面粉袋",
+    "saltPork": "咸猪肉",
+    "jamJars": "果酱罐",
+    "plough": "犁",
+    "ropeCoil": "绳卷",
+    "lantern": "提灯",
+    "rifle": "步枪",
+    "mirror": "镜子",
+    "blankets": "毛毯",
+    "coffee": "咖啡",
+    "saddle": "马鞍",
+    "medicine": "药品"
+  }
+}

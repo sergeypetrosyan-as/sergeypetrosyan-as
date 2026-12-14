@@ -1,0 +1,83 @@
+{
+  "how": "A cada estação, escolha a recompensa por coiote e toque em Próxima estação. Coiotes comem coelhos e coelhos alimentam coiotes, então caçar demais ou de menos termina em colapso. Mantenha as duas populações vivas por cinco anos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Escolher o nível da recompensa"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Enter"
+      ],
+      "action": "Recompensa, próxima estação"
+    }
+  ],
+  "hud": {
+    "year": "Ano",
+    "rabbits": "Coelhos",
+    "coyotes": "Coiotes"
+  },
+  "season": {
+    "spring": "Primavera",
+    "summer": "Verão",
+    "autumn": "Outono",
+    "winter": "Inverno"
+  },
+  "bounty": {
+    "protect": "Proteger",
+    "protectNote": "Alimentar coiotes (+10%)",
+    "none": "Nenhuma",
+    "noneNote": "Deixar em paz",
+    "low": "Recompensa baixa",
+    "lowNote": "Caçar ~15%",
+    "high": "Recompensa alta",
+    "highNote": "Caçar ~35%"
+  },
+  "chart": {
+    "diesOut": "extinção",
+    "overrun": "praga",
+    "year": "A{n}"
+  },
+  "game": {
+    "chartAria": "Gráfico das populações ao longo de cinco anos",
+    "bountyGroup": "Recompensa",
+    "next": "Próxima estação",
+    "intro": "Coiotes comem coelhos; coelhos alimentam coiotes. Escolha uma recompensa e deixe a estação passar.",
+    "springPassed": "A primavera passou.",
+    "summerPassed": "O verão passou.",
+    "autumnPassed": "O outono passou.",
+    "winterPassed": "O inverno passou.",
+    "rabbitsScarce": "Os coelhos estão escasseando!",
+    "coyotesScarce": "Os coiotes estão escasseando!",
+    "rabbitsSwarm": "Os coelhos viraram praga!",
+    "coyotesSwarm": "Os coiotes viraram praga!",
+    "loseTitle": "O equilíbrio se rompeu",
+    "rabbitsDied": {
+      "one": "Os coelhos sumiram e os coiotes morreram de fome. Você resistiu {count} estação.",
+      "many": "Os coelhos sumiram e os coiotes morreram de fome. Você resistiu {count} estações.",
+      "other": "Os coelhos sumiram e os coiotes morreram de fome. Você resistiu {count} estações."
+    },
+    "coyotesDied": {
+      "one": "Os coiotes foram exterminados e os coelhos devoraram o pasto. Você resistiu {count} estação.",
+      "many": "Os coiotes foram exterminados e os coelhos devoraram o pasto. Você resistiu {count} estações.",
+      "other": "Os coiotes foram exterminados e os coelhos devoraram o pasto. Você resistiu {count} estações."
+    },
+    "rabbitsOverran": {
+      "one": "Os coelhos tomaram a pradaria. Você resistiu {count} estação.",
+      "many": "Os coelhos tomaram a pradaria. Você resistiu {count} estações.",
+      "other": "Os coelhos tomaram a pradaria. Você resistiu {count} estações."
+    },
+    "coyotesOverran": {
+      "one": "Os coiotes tomaram a pradaria. Você resistiu {count} estação.",
+      "many": "Os coiotes tomaram a pradaria. Você resistiu {count} estações.",
+      "other": "Os coiotes tomaram a pradaria. Você resistiu {count} estações."
+    },
+    "winTitle": "Cinco anos em equilíbrio",
+    "winDetail": "As duas populações estão vivas: {rabbits} coelhos e {coyotes} coiotes."
+  }
+}

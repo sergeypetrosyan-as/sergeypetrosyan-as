@@ -1,0 +1,53 @@
+{
+  "how": "Several fuses burn toward the powder keg at different speeds. Tap a fuse to snuff it: the later you cut, the more it pays, but a fuse that burns out blows the keg.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Snuff a fuse"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Snuff fuse A to D"
+    }
+  ],
+  "hud": {
+    "round": "Round"
+  },
+  "game": {
+    "hint": "Tap a fuse to snuff it. Later is worth more.",
+    "goal": {
+      "one": "Goal: {count} point",
+      "other": "Goal: {count} points"
+    },
+    "keg": "KEG",
+    "kegAria": "Powder keg",
+    "snuffAria": "Snuff fuse {fuse}",
+    "snuffed": {
+      "one": "Fuse {fuse} snuffed for {count} point.",
+      "other": "Fuse {fuse} snuffed for {count} points."
+    },
+    "winTitle": "Keg saved",
+    "loseTitle": "Too timid",
+    "blewTitle": "The keg blew",
+    "winDetail": {
+      "one": "You snuffed every fuse for {count} point.",
+      "other": "You snuffed every fuse for {count} points."
+    },
+    "loseDetail": {
+      "one": "Only {count} point, short of {goal}. Cut later next time.",
+      "other": "Only {count} points, short of {goal}. Cut later next time."
+    },
+    "blewDetail": {
+      "one": "A fuse burnt out in round {round}. You banked {count} point first.",
+      "other": "A fuse burnt out in round {round}. You banked {count} points first."
+    }
+  }
+}

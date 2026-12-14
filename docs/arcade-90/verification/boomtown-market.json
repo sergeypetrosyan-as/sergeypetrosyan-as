@@ -3,8 +3,8 @@
   "title": "Boomtown Market",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:36:01.289Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:53.878Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/boomtown-market/"
+      "detail": "http://localhost:5405/games/boomtown-market/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":6091,\"title\":\"Boomtown fortune\",\"detail\":\"You closed the season with $6091; the goal was $2750.\"}"
+      "detail": "{\"result\":\"win\",\"score\":6091,\"title\":\"game.winTitle\",\"detail\":\"game.summary\",\"params\":{\"final\":6091,\"target\":2750}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":150,\"title\":\"Short of the goal\",\"detail\":\"You closed the season with $150; the goal was $4050.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":150,\"title\":\"game.loseTitle\",\"detail\":\"game.summary\",\"params\":{\"final\":150,\"target\":4050}}"
     },
     {
       "name": "mobile first screen fits",

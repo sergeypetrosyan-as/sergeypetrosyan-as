@@ -1,0 +1,33 @@
+{
+  "how": "Ay soldan bir ışın gönderir. Bir aynanın eğimini çevirmek için ona dokun ve ışının yön değiştirmesini izle; hamlelerin bitmeden bütün fenerleri yak.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla",
+        "Enter"
+      ],
+      "action": "Aynayı çevir"
+    }
+  ],
+  "hud": {
+    "night": "Gece",
+    "turns": "Hamle"
+  },
+  "game": {
+    "board": "Ayna tahtası",
+    "intro": "Eğimini çevirmek için bir aynaya dokun. Hamleler bitmeden bütün fenerleri yak.",
+    "mirrorRising": "Ayna {x},{y}, eğim yukarı",
+    "mirrorFalling": "Ayna {x},{y}, eğim aşağı",
+    "winTitle": "Bütün fenerler yanıyor",
+    "winSummary": {
+      "one": "Ay ışını {count} gecede bütün fenerlere ulaştı.",
+      "other": "Ay ışını {count} gecenin hepsinde bütün fenerlere ulaştı."
+    },
+    "loseTitle": "Ay batıyor",
+    "loseSummary": {
+      "one": "{night}. gecede hamlelerin bitti; {count} fener hâlâ karanlık.",
+      "other": "{night}. gecede hamlelerin bitti; {count} fener hâlâ karanlık."
+    }
+  }
+}

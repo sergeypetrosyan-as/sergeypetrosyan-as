@@ -1,0 +1,74 @@
+{
+  "how": "Bir içkinin fiyatını belirle, sonra salonu gece için aç. Her gece hesap defterinin grafiğine bir nokta ekler; böylece en çok kazandıran fiyatı bulursun. Otuz gece içinde birikim hedefine ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Kaydırıcı",
+        "-5",
+        "+5"
+      ],
+      "action": "Fiyatı belirle"
+    },
+    {
+      "keys": [
+        "Dokun",
+        "Enter"
+      ],
+      "action": "Salonu aç"
+    }
+  ],
+  "hud": {
+    "night": "Gece",
+    "savings": "Birikim",
+    "goal": "Hedef"
+  },
+  "game": {
+    "chartLabel": "Denediğin her fiyatta satılan içki",
+    "priceLabel": "Sent cinsinden içki fiyatı",
+    "lower": "Fiyatı düşür",
+    "raise": "Fiyatı artır",
+    "open": "Salonu aç",
+    "savingsGoal": "Hedefe doğru birikim",
+    "axisPrice": "Fiyat (sent) →",
+    "axisSold": "Gecelik satılan içki",
+    "tonight": "Bu gece: {event}",
+    "perDrink": "İçkisi {price}",
+    "intro": "Yüksek fiyat içki başına daha çok kazandırır ama daha az satar. Her gece hesap defteri grafiğinde bir nokta olur.",
+    "report": {
+      "one": "Gece {night}: {price} fiyattan {count} içki satıldı. Hasılat {takings}, içki maliyeti {cost}, kira {rent}. Kâr {profit}.",
+      "other": "Gece {night}: {price} fiyattan {count} içki satıldı. Hasılat {takings}, içki maliyeti {cost}, kira {rent}. Kâr {profit}."
+    },
+    "winTitle": "Birikim hedefine ulaşıldı",
+    "winDetail": {
+      "one": "{count} gecede {saved} biriktirdin.",
+      "other": "{count} gecede {saved} biriktirdin."
+    },
+    "loseTitle": "Otuz gece geçti, hedef tutmadı",
+    "loseDetail": "{goal} hedefinin {saved} kadarını biriktirdin."
+  },
+  "events": {
+    "quiet": {
+      "name": "Sakin gece",
+      "note": "Sıradan bir kalabalık."
+    },
+    "payday": {
+      "name": "Maaş günü",
+      "note": "Ceplerde para var: insanlar daha çok öder."
+    },
+    "rain": {
+      "name": "Yağmur",
+      "note": "Kasabada az atlı var. Susayan da az."
+    },
+    "cattleDrive": {
+      "name": "Sığır sürüsü",
+      "note": {
+        "one": "Kocaman bir kalabalık, ama stokta yalnızca {count} içki var.",
+        "other": "Kocaman bir kalabalık, ama stokta yalnızca {count} içki var."
+      }
+    },
+    "rivalSale": {
+      "name": "Rakipte yarı fiyat",
+      "note": "Yandaki salon senden ucuza satıyor."
+    }
+  }
+}

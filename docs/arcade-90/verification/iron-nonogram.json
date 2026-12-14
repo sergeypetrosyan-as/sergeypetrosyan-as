@@ -3,8 +3,8 @@
   "title": "Iron Nonogram",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:34:11.253Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:02.427Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/iron-nonogram/"
+      "detail": "http://localhost:5417/games/iron-nonogram/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"All brands burned in\",\"detail\":\"Three brands in 0 seconds with 0 mistakes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"seconds\":0,\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The iron cooled\",\"detail\":\"Three wrong cells on brand 1. Deduce from the runs, do not guess.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"brand\":1}}"
     },
     {
       "name": "mobile first screen fits",

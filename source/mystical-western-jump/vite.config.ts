@@ -7,5 +7,5 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   build: { outDir: '../../games/mystical-western-jump', emptyOutDir: true, target: 'es2020', assetsInlineLimit: 0 },
-  server: { port: 5230, strictPort: true, fs: { allow: ['.', '../../design/19_mystical-western'] } },
+  server: { port: 5230, strictPort: true, fs: { allow: ['.', '../../design/19_mystical-western', '../../i18n'] } },
 });

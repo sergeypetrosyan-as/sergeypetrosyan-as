@@ -1,0 +1,42 @@
+{
+  "how": "Toca para aletear y elevar al buitre, y luego déjalo caer. Pasa por los huecos entre las agujas del cañón. Supera doce huecos para cruzar.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espacio",
+        "↑"
+      ],
+      "action": "Aletear"
+    }
+  ],
+  "hud": {
+    "gaps": "Huecos superados"
+  },
+  "game": {
+    "flap": "Aletear",
+    "tapToFlap": "Toca para aletear",
+    "crashFloor": {
+      "one": "El buitre chocó contra el fondo del cañón tras {count} hueco.",
+      "many": "El buitre chocó contra el fondo del cañón tras {count} de huecos.",
+      "other": "El buitre chocó contra el fondo del cañón tras {count} huecos."
+    },
+    "crashSky": {
+      "one": "El buitre chocó contra el saliente de arriba tras {count} hueco.",
+      "many": "El buitre chocó contra el saliente de arriba tras {count} de huecos.",
+      "other": "El buitre chocó contra el saliente de arriba tras {count} huecos."
+    },
+    "crashNeedle": {
+      "one": "El buitre se estrelló contra una aguja tras {count} hueco.",
+      "many": "El buitre se estrelló contra una aguja tras {count} de huecos.",
+      "other": "El buitre se estrelló contra una aguja tras {count} huecos."
+    },
+    "winTitle": "A través del cañón",
+    "winSummary": {
+      "one": "Superaste {count} hueco entre agujas.",
+      "many": "Superaste {count} de huecos entre agujas.",
+      "other": "Superaste {count} huecos entre agujas."
+    },
+    "loseTitle": "En tierra"
+  }
+}

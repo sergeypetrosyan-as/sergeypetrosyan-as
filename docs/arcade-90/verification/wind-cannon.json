@@ -3,8 +3,8 @@
   "title": "Wind Cannon",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:39:19.781Z",
-  "base": "built output",
+  "at": "2026-12-13T17:59:34.723Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/wind-cannon/"
+      "detail": "http://localhost:5412/games/wind-cannon/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"Every target down\",\"detail\":\"You hit all 5 targets.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":5}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out of powder\",\"detail\":\"Three misses on target 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"n\":1}}"
     },
     {
       "name": "mobile first screen fits",

@@ -1,0 +1,57 @@
+{
+  "how": "Slide cochineal, bone and soot to blend a colour that matches the sunset swatch. Only the ratio of the three counts, and you get three tries per swatch.",
+  "controls": [
+    {
+      "keys": [
+        "Drag",
+        "←",
+        "→"
+      ],
+      "action": "Slide a pigment"
+    },
+    {
+      "keys": [
+        "Match it"
+      ],
+      "action": "Judge your mix"
+    }
+  ],
+  "hud": {
+    "swatch": "Swatch",
+    "tries": "Tries"
+  },
+  "game": {
+    "swatch": "Sunset swatch",
+    "swatchAria": "Sunset swatch to match",
+    "mix": "Your mix",
+    "triAria": "Triangle chart: where your mix sits between the three pigments",
+    "pigments": {
+      "cochineal": "Cochineal",
+      "bone": "Bone",
+      "soot": "Soot"
+    },
+    "amount": {
+      "cochineal": "Cochineal amount",
+      "bone": "Bone amount",
+      "soot": "Soot amount"
+    },
+    "match": "Match it",
+    "tri": {
+      "red": "red",
+      "light": "light",
+      "dark": "dark"
+    },
+    "rules": "Slide the pigments until your mix matches the swatch. Only the ratio counts, and the triangle shows where your mix sits.",
+    "matched": "Matched! {pct}% close.",
+    "miss": {
+      "tooLight": "{pct}% close, need within {need}%. Too light: add soot or cochineal.",
+      "tooDark": "{pct}% close, need within {need}%. Too dark: add bone.",
+      "tooRed": "{pct}% close, need within {need}%. Too red: add bone or soot.",
+      "notRed": "{pct}% close, need within {need}%. Not red enough: add cochineal."
+    },
+    "loseTitle": "The sunset got away",
+    "loseSummary": "Three misses on swatch {swatch}. Compare the swatches, then adjust one pigment at a time.",
+    "winTitle": "Every sunset matched",
+    "winSummary": "Four swatches matched, each tighter than the last."
+  }
+}

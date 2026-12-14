@@ -1,0 +1,38 @@
+{
+  "how": "Avvia l’orologio. Resta visibile per due secondi, poi si nasconde. Tocca Ferma quando pensi che siano passati esattamente sette secondi. Dieci tentativi; tieni lo scarto medio sotto 0,4 secondi.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Spazio"
+      ],
+      "action": "Avvia / Ferma"
+    }
+  ],
+  "hud": {
+    "try": "Tentativo",
+    "avgMiss": "Scarto medio"
+  },
+  "game": {
+    "watch": "Guardalo correre…",
+    "hidden": "Nascosto. Continua a contare.",
+    "stop": "Ferma",
+    "tryPrompt": "Tentativo {n} di {total}: fermati a 7 secondi.",
+    "target": "Obiettivo",
+    "avgMiss": "Scarto medio {v} s",
+    "seconds": "{v} s",
+    "start": "Avvia l’orologio",
+    "startTry": "Avvia il tentativo {n}",
+    "intro": "L’orologio si nasconde dopo 2 secondi. Conta a mente.",
+    "perfect": "{time} s: perfetto!",
+    "early": "{time} s: in anticipo di {err} s",
+    "late": "{time} s: in ritardo di {err} s",
+    "winTitle": "Nato con l’orologio",
+    "loseTitle": "Il tempo è sfuggito",
+    "summary": {
+      "one": "Scarto medio di {avg} s su {count} tentativo; la soglia è {pass} s.",
+      "many": "Scarto medio di {avg} s su {count} tentativi; la soglia è {pass} s.",
+      "other": "Scarto medio di {avg} s su {count} tentativi; la soglia è {pass} s."
+    }
+  }
+}

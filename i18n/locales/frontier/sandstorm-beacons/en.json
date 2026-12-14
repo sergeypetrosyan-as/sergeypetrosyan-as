@@ -1,0 +1,45 @@
+{
+  "how": "Walk across the dunes to the well. The storm shrinks how far you can see; light a beacon to keep the ground around it visible for good.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "→",
+        "↓"
+      ],
+      "action": "Walk (or tap beside you)"
+    },
+    {
+      "keys": [
+        "Space",
+        "B"
+      ],
+      "action": "Light a beacon"
+    }
+  ],
+  "hud": {
+    "dune": "Dune",
+    "water": "Water",
+    "sight": "Sight",
+    "well": "Well"
+  },
+  "game": {
+    "mapAria": "Dune map",
+    "beacon": {
+      "one": "Light a beacon ({count} left)",
+      "other": "Light a beacon ({count} left)"
+    },
+    "hint": "Move with arrows or tap beside you. Dark ground is hidden by the storm; lit ground stays visible. The ★ is the well.",
+    "winTitle": "Water at last",
+    "winDetail": {
+      "one": "You crossed {count} dune and reached every well.",
+      "other": "You crossed {count} dunes and reached every well."
+    },
+    "loseTitle": "The storm wins",
+    "loseDetail": {
+      "one": "Dune {dune}: your water ran out {count} square from the well.",
+      "other": "Dune {dune}: your water ran out {count} squares from the well."
+    }
+  }
+}

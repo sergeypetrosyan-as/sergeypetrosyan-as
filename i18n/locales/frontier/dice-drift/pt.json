@@ -1,0 +1,53 @@
+{
+  "how": "Toque numa casa ao lado do dado para tombá-lo até lá. Alcance as marcas numeradas em ordem, com a face de cima mostrando os pontos que cada marca pede, antes que as jogadas acabem.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Tombar o dado para uma casa vizinha"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Tombar o dado"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "rollsLeft": "Jogadas",
+    "marks": "Marcas"
+  },
+  "game": {
+    "undo": "Desfazer jogada",
+    "rollUp": "Tombar para cima",
+    "rollDown": "Tombar para baixo",
+    "rollRight": "Tombar para a direita",
+    "rollLeft": "Tombar para a esquerda",
+    "cellAria": "Linha {row}, coluna {col}",
+    "markTitle": "Marca {mark}: {face} em cima",
+    "dieAria": "Dado, {face} em cima",
+    "top": "Topo {face}",
+    "north": "Norte {face}",
+    "east": "Leste {face}",
+    "next": "Próxima: a marca {mark} pede {face} em cima. Faces opostas somam 7.",
+    "allMarks": "Todas as marcas alcançadas.",
+    "winTitle": "Dado no alvo",
+    "winDetail": {
+      "one": "{count} mapa concluído.",
+      "many": "Todos os {count} de mapas concluídos.",
+      "other": "Todos os {count} mapas concluídos."
+    },
+    "loseTitle": "Sem jogadas",
+    "loseDetail": {
+      "one": "Mapa {map}: {reached} de {count} marca alcançada.",
+      "many": "Mapa {map}: {reached} de {count} de marcas alcançadas.",
+      "other": "Mapa {map}: {reached} de {count} marcas alcançadas."
+    }
+  }
+}

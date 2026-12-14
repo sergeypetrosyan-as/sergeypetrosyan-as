@@ -1,0 +1,36 @@
+{
+  "how": "Espere o sino e toque em Sacar o mais rápido que puder. Se tocar antes do sino, perde o duelo. Vença três de cinco.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espaço"
+      ],
+      "action": "Sacar"
+    }
+  ],
+  "hud": {
+    "duel": "Duelo",
+    "won": "Vitórias"
+  },
+  "game": {
+    "bell": "SINO",
+    "draw": "Sacar",
+    "wait": "Espere o sino…",
+    "waitNote": "Apressou-se? O duelo está perdido.",
+    "duelWon": "Você venceu o duelo",
+    "duelLost": "Você perdeu o duelo",
+    "falseStart": "Você sacou antes do sino. Queimar a largada é derrota.",
+    "times": "Você: {you} ms. Pistoleiro: {rival} ms.",
+    "now": "AGORA!",
+    "drawNow": "Saque!",
+    "tooSlow": "Lento demais. O pistoleiro sacou primeiro.",
+    "winTitle": "O mais rápido da cidade",
+    "loseTitle": "Faltaram mãos mais rápidas",
+    "summary": {
+      "one": "Você venceu {wins} de {count} duelo.",
+      "many": "Você venceu {wins} de {count} duelos.",
+      "other": "Você venceu {wins} de {count} duelos."
+    }
+  }
+}

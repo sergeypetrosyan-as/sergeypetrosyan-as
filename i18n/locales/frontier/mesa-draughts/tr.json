@@ -1,0 +1,56 @@
+{
+  "how": "Kemikten ▲ taşlarından birine, sonra onu çapraz ileri götürmek için vurgulanan bir kareye dokun. Rakibin ✕ taşını almak zorunludur. Her biri öncekinden kurnaz üç rakibi yen.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Bir taş seç, sonra hedefini"
+    }
+  ],
+  "hud": {
+    "rival": "Rakip",
+    "you": "Sen",
+    "rivalPieces": "Rakip taşları"
+  },
+  "game": {
+    "board": "Dama tahtası",
+    "foes": {
+      "tinSheriff": "Teneke Şerif",
+      "dustyGambler": "Tozlu Kumarbaz",
+      "blackHat": "Kara Şapka"
+    },
+    "kingMark": "D",
+    "cell": {
+      "myMan": "Senin taşın, sıra {row}, sütun {col}",
+      "myKing": "Senin daman, sıra {row}, sütun {col}",
+      "rivalMan": "Rakip taşı, sıra {row}, sütun {col}",
+      "rivalKing": "Rakip dama, sıra {row}, sütun {col}",
+      "empty": "Boş kare, sıra {row}, sütun {col}",
+      "canMove": ", oynayabilir",
+      "moveHere": ", buraya oyna"
+    },
+    "yourMove": "Sıra sende: bir ▲ taşına, sonra vurgulanan bir kareye dokun.",
+    "keepJumping": "Aynı taşla almaya devam et.",
+    "mustCapture": "Taş almak zorundasın.",
+    "captureAvailable": "Alınacak taş var, almak zorundasın.",
+    "cannotMove": "Bu taş hareket edemez.",
+    "thinking": "Rakip düşünüyor…",
+    "next": "{beaten} yenildi. Sıradaki: {next}.",
+    "winTitle": "Platonun şampiyonu",
+    "winNoMoves": "Üç rakibin üçü de yenildi. Rakibin hamlesi kalmadı.",
+    "winAhead": "Üç rakibin üçü de yenildi. Oyun tıkandığında taşta öndeydin.",
+    "loseTitle": "Plato rakipte kaldı",
+    "lostNoMoves": {
+      "tinSheriff": "Teneke Şerif kazandı. Hamlen kalmadı.",
+      "dustyGambler": "Tozlu Kumarbaz kazandı. Hamlen kalmadı.",
+      "blackHat": "Kara Şapka kazandı. Hamlen kalmadı."
+    },
+    "lostStalled": {
+      "tinSheriff": "Teneke Şerif kazandı. Oyun tıkandı ve önde değildin.",
+      "dustyGambler": "Tozlu Kumarbaz kazandı. Oyun tıkandı ve önde değildin.",
+      "blackHat": "Kara Şapka kazandı. Oyun tıkandı ve önde değildin."
+    }
+  }
+}

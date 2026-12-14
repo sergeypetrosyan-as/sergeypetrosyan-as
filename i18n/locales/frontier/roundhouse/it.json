@@ -1,0 +1,52 @@
+{
+  "how": "Ogni locomotiva indica il suo binario. Ruota il ponte per la via più breve finché la freccia punta a quel binario, prima che scada il tempo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Punta un binario"
+    },
+    {
+      "keys": [
+        "←",
+        "→"
+      ],
+      "action": "Ruota di un binario"
+    }
+  ],
+  "hud": {
+    "shift": "Turno",
+    "enginesIn": "In rimessa",
+    "wrecks": "Incidenti"
+  },
+  "pad": {
+    "left": "↺ Sinistra",
+    "right": "Destra ↻"
+  },
+  "game": {
+    "turntableAria": "Piattaforma girevole con dodici binari",
+    "queueAria": "Prossime locomotive",
+    "then": "Poi:",
+    "engineFor": "Locomotiva per il binario {stall}",
+    "engineReady": "Locomotiva per il binario {stall}: pronta",
+    "swingHint": "Ruota il ponte finché la freccia punta al binario, prima che scada il tempo.",
+    "startHint": "Tocca un binario o usa Sinistra / Destra per ruotare il ponte.",
+    "stabled": "Locomotiva {n} in rimessa.",
+    "wreck": "Incidente! Serviva il binario {stall}.",
+    "shiftFirst": "Turno {shift}: le prime locomotive.",
+    "shiftNext": "Turno {shift}: locomotive più veloci.",
+    "winTitle": "Tutte le locomotive in rimessa",
+    "winDetail": {
+      "one": "{count} locomotiva in rimessa; incidenti: {wrecks}.",
+      "many": "{count} locomotive in rimessa; incidenti: {wrecks}.",
+      "other": "{count} locomotive in rimessa; incidenti: {wrecks}."
+    },
+    "loseTitle": "Rimessa distrutta",
+    "loseDetail": {
+      "one": "{count} locomotiva in rimessa prima del terzo incidente.",
+      "many": "{count} locomotive in rimessa prima del terzo incidente.",
+      "other": "{count} locomotive in rimessa prima del terzo incidente."
+    }
+  }
+}

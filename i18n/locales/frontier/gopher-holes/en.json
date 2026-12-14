@@ -1,0 +1,43 @@
+{
+  "how": "Gophers and sheriff’s hats pop out of nine holes. Tap every gopher before it dives (+10), but leave the hat alone: three hat taps end the day. Score 180 before sundown.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Whack a gopher"
+    },
+    {
+      "keys": [
+        "1",
+        "9"
+      ],
+      "action": "Holes, laid out like a number pad"
+    }
+  ],
+  "hud": {
+    "lives": "Lives"
+  },
+  "game": {
+    "gopher": "GOPHER",
+    "hat": "HAT",
+    "hole": "Hole {n}",
+    "holeGopher": "Hole {n}: gopher",
+    "holeHat": "Hole {n}: sheriff hat, do not tap",
+    "legend": "Tan GOPHER: tap it. Red ★ HAT: leave it.",
+    "hatTaps": "Hat taps allowed: {count}",
+    "hatTitle": "Sheriff’s hat hit",
+    "hatSummary": {
+      "one": "You tapped three sheriff’s hats after {count} gopher.",
+      "other": "You tapped three sheriff’s hats after {count} gophers."
+    },
+    "winTitle": "Sundown, field cleared",
+    "winSummary": {
+      "one": "{score} points with {count} hat spare left.",
+      "other": "{score} points with {count} hat spares left."
+    },
+    "loseTitle": "Gophers got the day",
+    "loseSummary": "{score} of {goal} points before sundown."
+  }
+}

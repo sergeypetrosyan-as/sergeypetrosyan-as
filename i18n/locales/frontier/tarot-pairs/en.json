@@ -1,0 +1,50 @@
+{
+  "how": "Flip two face-down arcana cards at a time. If they match they stay face up; if not, remember where they were. Find all eight pairs before your tenth miss.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Flip a card"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Flip with the keyboard"
+    }
+  ],
+  "hud": {
+    "pairs": "Pairs",
+    "misses": "Misses"
+  },
+  "arcana": {
+    "star": "Star",
+    "moon": "Moon",
+    "sun": "Sun",
+    "tower": "Tower",
+    "cup": "Cup",
+    "sword": "Sword",
+    "wheel": "Wheel",
+    "eye": "Eye"
+  },
+  "rank": {
+    "magician": "Rank: Magician",
+    "hermit": "Rank: Hermit",
+    "fool": "Rank: Fool"
+  },
+  "game": {
+    "cardDown": "Face-down card {n}",
+    "cardMatched": "{name}, matched",
+    "pair": "{name}: a pair.",
+    "noMatch": "No match. Remember where they were.",
+    "intro": "Flip two cards. Matching arcana stay face up.",
+    "winDetail": {
+      "one": "All eight pairs found with {count} miss in {turns} turns.",
+      "other": "All eight pairs found with {count} misses in {turns} turns."
+    },
+    "loseTitle": "The spread is lost",
+    "loseDetail": "Ten misses. You matched {pairs} of 8 pairs."
+  }
+}

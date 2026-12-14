@@ -81,11 +81,11 @@ export default function aqueduct(ctx: Ctx): Instance {
       if (i === root) art += `<circle cx="50" cy="50" r="19" fill="var(--mw-bone)" stroke="var(--mw-red)" stroke-width="4"/><path d="M50 38 Q58 50 50 60 Q42 50 50 38Z" fill="var(--mw-red)"/>`;
       if (isT) art += on ? `<path d="M30 40 Q50 80 70 40 Z" fill="var(--mw-rose)" stroke="var(--mw-bone)" stroke-width="4"/><polygon points="50,44 53,52 61,52 55,57 57,65 50,60 43,65 45,57 39,52 47,52" fill="var(--mw-bone)"/>` : `<path d="M30 40 Q50 80 70 40 Z" fill="var(--mw-ink)" stroke="var(--mw-ember)" stroke-width="5"/>`;
       b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg>`;
-      b.setAttribute('aria-label', `${i === root ? 'Spring' : isT ? (on ? 'Full trough' : 'Empty trough') : 'Channel'} row ${Math.floor(i / n) + 1} column ${(i % n) + 1}`);
+      ctx.bindAttr(b, 'aria-label', i === root ? 'tile.spring' : isT ? (on ? 'tile.fullTrough' : 'tile.emptyTrough') : 'tile.channel', { row: Math.floor(i / n) + 1, col: (i % n) + 1 });
       b.classList.toggle('cur', i === cursor);
     });
     const full = troughs.filter((t) => w.has(t)).length;
-    ctx.hud('Level', `${level + 1}/${SIZES.length}`); ctx.hud('Turns left', turns); ctx.hud('Troughs', `${full}/${troughs.length}`); ctx.hud('Score', score);
+    ctx.hud('hud.level', `${level + 1}/${SIZES.length}`); ctx.hud('hud.turnsLeft', turns); ctx.hud('hud.troughs', `${full}/${troughs.length}`); ctx.hud('common:score', score);
   }
   function startLevel(): void {
     n = SIZES[level];
@@ -101,7 +101,7 @@ export default function aqueduct(ctx: Ctx): Instance {
     grid.style.gridTemplateColumns = `repeat(${n},1fr)`;
     grid.replaceChildren(...tiles);
     cursor = (root + 1) % (n * n);
-    note.textContent = 'Tap a channel to turn it. The glowing stream shows where the water already runs.';
+    ctx.bind(note, 'game.hint');
     paint();
   }
   /** The one player action: turn a channel a quarter clockwise. */
@@ -110,11 +110,11 @@ export default function aqueduct(ctx: Ctx): Instance {
     cursor = i; cur[i] = rot(cur[i]); turns--; ctx.sfx('tap');
     if (solved(cur)) {
       score += 200 + turns * 10; paint(); ctx.sfx('good');
-      if (level >= SIZES.length - 1) { ctx.finish({ result: 'win', score, title: 'Water everywhere', detail: `Every trough is full with ${turns} turns to spare.` }); return; }
-      level++; startLevel(); note.textContent = 'Troughs filled. A bigger town next.'; return;
+      if (level >= SIZES.length - 1) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: turns } }); return; }
+      level++; startLevel(); ctx.bind(note, 'game.nextTown'); return;
     }
     paint();
-    if (turns <= 0) ctx.finish({ result: 'lose', score, title: 'The spring runs dry', detail: `Out of turns on level ${level + 1} with ${troughs.filter((t) => wet(n, cur, root).has(t)).length} of ${troughs.length} troughs full.` });
+    if (turns <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { level: level + 1, full: troughs.filter((t) => wet(n, cur, root).has(t)).length, count: troughs.length } });
   }
   const move = (dx: number, dy: number) => () => { const x = Math.min(n - 1, Math.max(0, (cursor % n) + dx)), y = Math.min(n - 1, Math.max(0, Math.floor(cursor / n) + dy)); cursor = x + y * n; paint(); };
   ctx.keys({ ArrowLeft: (d) => d && move(-1, 0)(), ArrowRight: (d) => d && move(1, 0)(), ArrowUp: (d) => d && move(0, -1)(), ArrowDown: (d) => d && move(0, 1)(), Enter: (d) => d && turn(cursor), ' ': (d) => d && turn(cursor) });

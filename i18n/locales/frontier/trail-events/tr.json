@@ -1,0 +1,62 @@
+{
+  "how": "Her çatalda üç yoldan birini seç. Her yol yiyecek, su ve moral için kesin bedelini ve saklayabileceği tehlikeleri gösterir. Dokuzuncu durağa üçünden hiçbiri sıfıra düşmeden ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Bir yola gir"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Sol / orta / sağ yol"
+    }
+  ],
+  "hud": {
+    "stop": "Durak",
+    "supplies": "Erzak"
+  },
+  "game": {
+    "intro": "Bir yol seç. Kesin bedeller görünüyor; patika bir sürpriz de çıkarabilir.",
+    "chance": "Olası:",
+    "percent": "%{n}",
+    "quiet": "Olaysız bir yol parçası.",
+    "loseTitle": "Arabalar takılıp kaldı",
+    "winTitle": "Yolun sonu",
+    "winDetail": "Son durağa yiyecek {food}, su {water} ve moral {morale} ile ulaştın."
+  },
+  "road": {
+    "plains": "Ova",
+    "river": "Nehir",
+    "mountain": "Dağ",
+    "town": "Kasaba",
+    "camp": "Kamp"
+  },
+  "event": {
+    "antelope": "Avcıların bir antilop getiriyor.",
+    "dustStorm": "Bir toz fırtınası arabaları dövüyor.",
+    "fish": "Nehir balık kaynıyor.",
+    "flood": "Bir sel unu ıslatıyor.",
+    "spring": "Soğuk bir pınar bütün fıçıları dolduruyor.",
+    "rockslide": "Bir heyelan erzak arabasını gömüyor.",
+    "view": "Geçitten manzara moralleri yükseltiyor.",
+    "thieves": "Kalabalık sokakta hırsızlar iş başında.",
+    "feast": "Salonda ziyafet ve keman.",
+    "bandits": "Haydutlar gece kampa baskın yapıyor."
+  },
+  "res": {
+    "food": "Yiyecek",
+    "water": "Su",
+    "morale": "Moral"
+  },
+  "out": {
+    "food": "Yiyecek {stop}. durakta tükendi. {log}",
+    "water": "Su {stop}. durakta tükendi. {log}",
+    "morale": "Moral {stop}. durakta çöktü. {log}"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "how": "Avanza verso la bandiera in cima. La tua lanterna mostra solo due caselle intorno a te e ogni passo consuma acqua: la boscaglia costa il doppio, la roccia blocca e una sorgente riempie la borraccia una volta.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Avanza di una casella"
+    },
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Tocca una casella accanto per spostarti lì"
+    }
+  ],
+  "hud": {
+    "water": "Acqua",
+    "steps": "Passi"
+  },
+  "game": {
+    "winTitle": "Hai raggiunto la bandiera",
+    "winDetail": {
+      "one": "Mesa attraversata in {count} passo con {water} d’acqua avanzata.",
+      "many": "Mesa attraversata in {count} passi con {water} d’acqua avanzata.",
+      "other": "Mesa attraversata in {count} passi con {water} d’acqua avanzata."
+    },
+    "loseTitle": "La borraccia è a secco",
+    "loseDetail": {
+      "one": "Hai superato {count} fila prima di restare senz’acqua.",
+      "many": "Hai superato {count} file prima di restare senz’acqua.",
+      "other": "Hai superato {count} file prima di restare senz’acqua."
+    }
+  }
+}

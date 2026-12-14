@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Um minijogo de Space Invaders com estética de observatório da fronteira, por Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "Sistema on-line",
+    "soundToggle": "Ativar ou desativar som"
+  },
+  "intro": {
+    "miniGame": "Minijogo {number}",
+    "subtitle": "Defenda a linha. Busque o recorde. Mantenha o sinal vivo."
+  },
+  "layout": {
+    "gameArea": "Área de jogo e placar"
+  },
+  "hud": {
+    "wave": "Onda",
+    "lives": "Vidas"
+  },
+  "canvas": {
+    "label": "Jogo Space Invaders. Use as setas esquerda e direita para mover e a barra de espaço para atirar."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Transmissão recebida",
+      "title": "Pronto, piloto?",
+      "text": "Mova sua nave, desvie dos invasores e sobreviva o máximo que puder.",
+      "button": "Iniciar missão"
+    },
+    "won": {
+      "eyebrow": "Missão cumprida",
+      "title": "Onda repelida!",
+      "text": "Onda {wave} repelida. A frota está recuando — pronto para outra partida?"
+    },
+    "lost": {
+      "eyebrow": "Missão fracassada",
+      "title": "Sinal perdido",
+      "text": "Pontuação final: {score}. A linha precisa de você, piloto."
+    },
+    "keyHint": "Mover <kbd>←</kbd> <kbd>→</kbd> ou <kbd>A</kbd> <kbd>D</kbd> · Atirar <kbd>Espaço</kbd>"
+  },
+  "legend": {
+    "ship": "Sua nave",
+    "invaders": "Invasores",
+    "note": "Não deixe chegarem à linha"
+  },
+  "controls": {
+    "label": "Controles de toque",
+    "left": "Mover para a esquerda",
+    "right": "Mover para a direita",
+    "fire": "Atirar"
+  },
+  "brief": {
+    "title": "Briefing da missão",
+    "text": "Uma frota desconhecida se aproxima. Assuma o controle do interceptador e repila cada onda antes que os invasores rompam a linha.",
+    "objective": "Objetivo",
+    "objectiveValue": "Repelir ondas",
+    "threat": "Nível de ameaça",
+    "threatValue": "Crítico",
+    "controls": "Controles",
+    "controlsValue": "Teclado / toque"
+  },
+  "leaderboard": {
+    "title": "Placar local",
+    "note": "Suas melhores partidas neste dispositivo.",
+    "empty": "Nenhuma partida ainda. Faça história.",
+    "pilot": "Piloto",
+    "clear": "Limpar placar local",
+    "confirmClear": "Limpar o placar local deste dispositivo?"
+  },
+  "tip": {
+    "title": "Dica de piloto",
+    "text": "Continue se movendo. Alvo parado é alvo fácil."
+  },
+  "footer": {
+    "tagline": "Feito por amor ao código limpo."
+  }
+}

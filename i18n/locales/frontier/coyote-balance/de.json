@@ -1,0 +1,79 @@
+{
+  "how": "Lege jede Jahreszeit das Kopfgeld auf Kojoten fest und drücke dann „Nächste Jahreszeit“. Kojoten fressen Kaninchen, und Kaninchen ernähren Kojoten: Zu viel Jagd führt genauso zum Zusammenbruch wie zu wenig. Halte beide Bestände fünf Jahre lang am Leben.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Kopfgeld wählen"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Enter"
+      ],
+      "action": "Kopfgeld, nächste Jahreszeit"
+    }
+  ],
+  "hud": {
+    "year": "Jahr",
+    "rabbits": "Kaninchen",
+    "coyotes": "Kojoten"
+  },
+  "season": {
+    "spring": "Frühling",
+    "summer": "Sommer",
+    "autumn": "Herbst",
+    "winter": "Winter"
+  },
+  "bounty": {
+    "protect": "Schützen",
+    "protectNote": "Kojoten füttern (+10 %)",
+    "none": "Kein Kopfgeld",
+    "noneNote": "In Ruhe lassen",
+    "low": "Kleines Kopfgeld",
+    "lowNote": "Jagd auf ~15 %",
+    "high": "Hohes Kopfgeld",
+    "highNote": "Jagd auf ~35 %"
+  },
+  "chart": {
+    "diesOut": "stirbt aus",
+    "overrun": "Plage",
+    "year": "J{n}"
+  },
+  "game": {
+    "chartAria": "Bestandskurve über fünf Jahre",
+    "bountyGroup": "Kopfgeld",
+    "next": "Nächste Jahreszeit",
+    "intro": "Kojoten fressen Kaninchen, Kaninchen ernähren Kojoten. Wähle ein Kopfgeld und lass die Jahreszeit verstreichen.",
+    "springPassed": "Der Frühling ist vorbei.",
+    "summerPassed": "Der Sommer ist vorbei.",
+    "autumnPassed": "Der Herbst ist vorbei.",
+    "winterPassed": "Der Winter ist vorbei.",
+    "rabbitsScarce": "Die Kaninchen werden knapp!",
+    "coyotesScarce": "Die Kojoten werden knapp!",
+    "rabbitsSwarm": "Die Kaninchen werden zur Plage!",
+    "coyotesSwarm": "Die Kojoten werden zur Plage!",
+    "loseTitle": "Das Gleichgewicht ist dahin",
+    "rabbitsDied": {
+      "one": "Die Kaninchen starben aus, und die Kojoten verhungerten. Du hast {count} Jahreszeit durchgehalten.",
+      "other": "Die Kaninchen starben aus, und die Kojoten verhungerten. Du hast {count} Jahreszeiten durchgehalten."
+    },
+    "coyotesDied": {
+      "one": "Die Kojoten wurden ausgerottet, und die Kaninchen fraßen die Weide kahl. Du hast {count} Jahreszeit durchgehalten.",
+      "other": "Die Kojoten wurden ausgerottet, und die Kaninchen fraßen die Weide kahl. Du hast {count} Jahreszeiten durchgehalten."
+    },
+    "rabbitsOverran": {
+      "one": "Die Kaninchen haben die Weide überrannt. Du hast {count} Jahreszeit durchgehalten.",
+      "other": "Die Kaninchen haben die Weide überrannt. Du hast {count} Jahreszeiten durchgehalten."
+    },
+    "coyotesOverran": {
+      "one": "Die Kojoten haben die Weide überrannt. Du hast {count} Jahreszeit durchgehalten.",
+      "other": "Die Kojoten haben die Weide überrannt. Du hast {count} Jahreszeiten durchgehalten."
+    },
+    "winTitle": "Fünf Jahre im Gleichgewicht",
+    "winDetail": "Beide Bestände leben: {rabbits} Kaninchen und {coyotes} Kojoten."
+  }
+}

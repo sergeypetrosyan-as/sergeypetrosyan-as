@@ -66,7 +66,7 @@ function grant(s: CaseState, id: SourceId, ev: GameEvent[]): void {
 export const locationOpen = (s: CaseState, loc: LocId): boolean => LOCATIONS[loc].unlock <= s.chapter;
 
 export function travelTo(s: CaseState, loc: LocId): GameEvent[] {
-  if (!locationOpen(s, loc)) return [{ t: 'locked', text: `${LOCATIONS[loc].name} is not open to you yet.` }];
+  if (!locationOpen(s, loc)) return [{ t: 'locked', text: `${LOCATIONS[loc].name} is not open to you yet.`, key: 'case.notices.notOpen', params: { loc } }];
   s.loc = loc;
   return [];
 }
@@ -74,7 +74,8 @@ export function travelTo(s: CaseState, loc: LocId): GameEvent[] {
 export const hotspotsAt = (s: CaseState, loc: LocId): Hotspot[] =>
   HOTSPOTS.filter((h) => h.loc === loc && s.chapter >= h.chapters[0] && s.chapter <= h.chapters[1]);
 
-export interface HotspotStatus { open: boolean; done: boolean; reason?: string }
+/** `reasonKey`: translation key of `reason` (undefined → the hotspot's own locked text). */
+export interface HotspotStatus { open: boolean; done: boolean; reason?: string; reasonKey?: string }
 
 export function hotspotStatus(s: CaseState, h: Hotspot): HotspotStatus {
   const done = !!h.source && has(s, h.source);
@@ -86,14 +87,14 @@ export function hotspotStatus(s: CaseState, h: Hotspot): HotspotStatus {
     case 'booth': {
       if (s.chapter >= 3) return { open: true, done };
       if (s.decisions.brisk === 'friendly' && s.chapter >= 2) return { open: true, done };
-      if (s.decisions.brisk === 'friendly') return { open: false, done, reason: 'Brisk gave you the key, but the audit window does not open until tomorrow night.' };
-      if (s.decisions.brisk === 'pressured') return { open: false, done, reason: 'Brisk locked the terminal when you pushed him. It opens with the warrant on the third night.' };
+      if (s.decisions.brisk === 'friendly') return { open: false, done, reason: 'Brisk gave you the key, but the audit window does not open until tomorrow night.', reasonKey: 'case.notices.boothFriendlyWait' };
+      if (s.decisions.brisk === 'pressured') return { open: false, done, reason: 'Brisk locked the terminal when you pushed him. It opens with the warrant on the third night.', reasonKey: 'case.notices.boothPressured' };
       return { open: false, done, reason: h.lockedText };
     }
     case 'safe': {
       if (s.decisions.bleed === 'bleed') return { open: true, done };
       if (s.chapter >= 3) return { open: true, done };
-      if (s.decisions.bleed === 'subpoena') return { open: false, done, reason: 'Subpoena filed. The ledger arrives with the warrant on the third night.' };
+      if (s.decisions.bleed === 'subpoena') return { open: false, done, reason: 'Subpoena filed. The ledger arrives with the warrant on the third night.', reasonKey: 'case.notices.safeSubpoenaFiled' };
       return { open: true, done };
     }
   }
@@ -103,13 +104,13 @@ export function collectHotspot(s: CaseState, hsId: string): GameEvent[] {
   const h = HOTSPOTS.find((x) => x.id === hsId);
   const ev: GameEvent[] = [];
   if (!h || !h.source || h.loc !== s.loc) return ev;
-  if (s.chapter < h.chapters[0] || s.chapter > h.chapters[1]) return [{ t: 'locked', text: h.lockedText ?? 'Not available yet.' }];
+  if (s.chapter < h.chapters[0] || s.chapter > h.chapters[1]) return [{ t: 'locked', text: h.lockedText ?? 'Not available yet.', key: h.lockedText ? `case.hotspots.${h.id}.locked` : 'case.notices.notAvailable' }];
   const st = hotspotStatus(s, h);
-  if (!st.open) return [{ t: 'locked', text: st.reason ?? 'Locked.' }];
+  if (!st.open) return [{ t: 'locked', text: st.reason ?? 'Locked.', key: st.reasonKey ?? (h.lockedText ? `case.hotspots.${h.id}.locked` : 'case.notices.locked') }];
   if (h.kind === 'decision') {
     // the safe: in chapter 3 the subpoena has cleared; earlier the player must decide.
     if (s.decisions.bleed === 'unset') {
-      if (s.chapter < 3) return [{ t: 'locked', text: 'Decide how to open the safe first.' }];
+      if (s.chapter < 3) return [{ t: 'locked', text: 'Decide how to open the safe first.', key: 'case.notices.decideSafeFirst' }];
       s.decisions.bleed = 'subpoena';
     }
   }
@@ -122,14 +123,14 @@ export function collectHotspot(s: CaseState, hsId: string): GameEvent[] {
 /** Decision D2: at the safe, in chapter 2, either bleed the ICE with an illegal decrypt now or file a subpoena. */
 export function decideSafe(s: CaseState, value: 'bleed' | 'subpoena'): GameEvent[] {
   const ev: GameEvent[] = [];
-  if (s.loc !== 'office' || s.chapter < 2 || s.decisions.bleed !== 'unset') return [{ t: 'locked', text: 'Nothing to decide here.' }];
+  if (s.loc !== 'office' || s.chapter < 2 || s.decisions.bleed !== 'unset') return [{ t: 'locked', text: 'Nothing to decide here.', key: 'case.notices.nothingToDecide' }];
   s.decisions.bleed = value;
   if (value === 'bleed') {
     s.flags.bled = true;
     grant(s, 'ev-ledger', ev);
-    ev.push({ t: 'note', text: 'The decrypt card burned out in your hand. The ledger is open and so is the risk.' });
+    ev.push({ t: 'note', text: 'The decrypt card burned out in your hand. The ledger is open and so is the risk.', key: 'case.notices.decryptBurned' });
   } else {
-    ev.push({ t: 'note', text: 'Subpoena filed. The ledger will arrive with the warrant.' });
+    ev.push({ t: 'note', text: 'Subpoena filed. The ledger will arrive with the warrant.', key: 'case.notices.subpoenaNote' });
   }
   settle(s, ev);
   s.turn++;
@@ -189,7 +190,7 @@ export function chapterGoals(s: CaseState): { id: string; text: string; done: bo
 export const canCloseDay = (s: CaseState): boolean => s.chapter < 3 && chapterGoals(s).every((g) => g.done);
 
 export function closeDay(s: CaseState): GameEvent[] {
-  if (!canCloseDay(s)) return [{ t: 'locked', text: 'The night is not finished. Check the goals.' }];
+  if (!canCloseDay(s)) return [{ t: 'locked', text: 'The night is not finished. Check the goals.', key: 'case.notices.nightNotFinished' }];
   s.chapter = (s.chapter + 1) as 2 | 3;
   s.turn++;
   return [{ t: 'chapter', n: s.chapter }];
@@ -206,8 +207,8 @@ export function place(s: CaseState, slot: SlotId, fragId: SourceId | null): Game
   const ev: GameEvent[] = [];
   if (fragId === null) { s.board[slot] = null; return ev; }
   const f = SOURCE_BY_ID[fragId];
-  if (!f || f.kind !== 'fragment' || !has(s, fragId)) return [{ t: 'locked', text: 'You do not hold that fragment.' }];
-  if (slotFor(f) !== slot) return [{ t: 'locked', text: 'The fragment\'s timestamp is outside this slot\'s window.' }];
+  if (!f || f.kind !== 'fragment' || !has(s, fragId)) return [{ t: 'locked', text: 'You do not hold that fragment.', key: 'case.notices.fragmentNotHeld' }];
+  if (slotFor(f) !== slot) return [{ t: 'locked', text: 'The fragment\'s timestamp is outside this slot\'s window.', key: 'case.notices.outsideWindow' }];
   s.board[slot] = fragId;
   s.turn++;
   return ev;
@@ -240,11 +241,11 @@ export function evaluateBoard(s: CaseState): BoardView {
 export function link(s: CaseState, a: SourceId, b: SourceId): GameEvent[] {
   if (a === b || !has(s, a) || !has(s, b)) return [];
   const pair: [SourceId, SourceId] = a < b ? [a, b] : [b, a];
-  if (s.links.some((l) => l[0] === pair[0] && l[1] === pair[1])) return [{ t: 'note', text: 'Already linked.' }];
+  if (s.links.some((l) => l[0] === pair[0] && l[1] === pair[1])) return [{ t: 'note', text: 'Already linked.', key: 'case.notices.alreadyLinked' }];
   s.links.push(pair);
   s.turn++;
   const hit = linkConfirmed(s, pair);
-  return [{ t: 'note', text: hit ? 'Link confirmed: these two sources contradict each other.' : 'Linked. No rule contradicts these two directly.' }];
+  return [{ t: 'note', text: hit ? 'Link confirmed: these two sources contradict each other.' : 'Linked. No rule contradicts these two directly.', key: hit ? 'case.notices.linkConfirmed' : 'case.notices.linkNeutral' }];
 }
 export function unlink(s: CaseState, a: SourceId, b: SourceId): void {
   s.links = s.links.filter((l) => !(l[0] === a && l[1] === b) && !(l[0] === b && l[1] === a));
@@ -307,9 +308,9 @@ function endingFor(s: CaseState, r?: { answers: CheckResult['answers']; supporte
 }
 
 export function submit(s: CaseState, mother?: 'return' | 'seal' | 'release'): GameEvent[] {
-  if (s.chapter < 3) return [{ t: 'locked', text: 'The Magistrate will not hear a Conclusion before the third night.' }];
+  if (s.chapter < 3) return [{ t: 'locked', text: 'The Magistrate will not hear a Conclusion before the third night.', key: 'case.notices.tooEarly' }];
   if (s.ending) return [];
-  if (!s.conclusion.culprit) return [{ t: 'locked', text: 'Name a culprit, or the Magistrate has nothing to hear.' }];
+  if (!s.conclusion.culprit) return [{ t: 'locked', text: 'Name a culprit, or the Magistrate has nothing to hear.', key: 'case.notices.nameCulprit' }];
   if (mother && has(s, 'ev-ledger') && s.conclusion.culprit === 'voss') {
     s.decisions.mother = mother;
     grant(s, 'f-mother', []);
@@ -317,6 +318,21 @@ export function submit(s: CaseState, mother?: 'return' | 'seal' | 'release'): Ga
   s.ending = endingFor(s);
   s.turn++;
   return s.ending ? [{ t: 'ending', id: s.ending }] : [];
+}
+
+/** Same lines as epilogue(), as translation keys under `endings.aftermath` (for display). */
+export function epilogueKeys(s: CaseState): string[] {
+  const out: string[] = [];
+  const cu = s.conclusion.culprit;
+  if (s.ending === 'wrong-hand' && (cu === 'quill' || cu === 'brisk' || cu === 'pell')) out.push(`endings.aftermath.wrong.${cu}`);
+  if (s.decisions.brisk === 'friendly') out.push('endings.aftermath.briskFriendly');
+  if (s.decisions.brisk === 'pressured') out.push('endings.aftermath.briskPressured');
+  if (s.flags.bled) out.push('endings.aftermath.bled');
+  if (s.flags.pellTrust) out.push('endings.aftermath.pellTrust');
+  if (s.decisions.mother === 'return') out.push('endings.aftermath.motherReturn');
+  if (s.decisions.mother === 'seal') out.push('endings.aftermath.motherSeal');
+  if (s.decisions.mother === 'release') out.push('endings.aftermath.motherRelease');
+  return out;
 }
 
 export function epilogue(s: CaseState): string[] {

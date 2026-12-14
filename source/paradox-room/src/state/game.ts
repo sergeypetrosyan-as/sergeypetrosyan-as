@@ -2,15 +2,16 @@
 import type { Action, Dir, FoldKind, GEvent, GState, Level } from '../core/types.ts';
 import { applyAction, cloneState, crystalsLeft, initialState, interactables, stateKey } from '../core/rules.ts';
 import { solve } from '../core/solver.ts';
-import { describeAction } from '../core/describe.ts';
 import { LEVELS } from '../levels/levels.ts';
 import { Renderer } from '../render/renderer.ts';
 import type { ViewRenderer } from '../render/types.ts';
 import { Renderer3D } from '../render3d/scene3d.ts';
 import { Sfx } from '../audio/audio.ts';
 import { Store } from '../storage/save.ts';
-import { UI, sentence, type UICallbacks } from '../ui/ui.ts';
+import { UI, type Txt, type UICallbacks } from '../ui/ui.ts';
 import { commandFor } from './input.ts';
+import { formatNumber, onLangChange } from '../../../../i18n/src';
+import { levelHint, levelText, roomName, t } from '../i18n.ts';
 
 type Mode = 'title' | 'select' | 'play' | 'paused' | 'complete' | 'ending';
 
@@ -19,15 +20,32 @@ const HINT_COOLDOWN = 6000;
 const HINT_MAX = 3;
 const SOFTLOCK_CAP = 150000;
 
+/** Refusal reasons from the rules (ids) -> message keys. Unknown reasons use reasons.fallback. */
 const REASONS: Record<string, string> = {
-  wall: 'A wall blocks the way.',
-  void: 'There is no floor there.',
-  edge: 'The room ends there.',
-  nofloor: 'The fold finds no floor.',
-  farside: 'The far side has no floor. Fold that room first.',
-  doorway: 'Something is standing in the doorway.',
-  locked: 'This room will not fold by hand. Find a lever.',
+  wall: 'reasons.wall',
+  void: 'reasons.void',
+  edge: 'reasons.edge',
+  nofloor: 'reasons.nofloor',
+  farside: 'reasons.farside',
+  doorway: 'reasons.doorway',
+  locked: 'reasons.locked',
 };
+
+const STEP_KEY: Record<Dir, { text: string; keys: string }> = {
+  right: { text: 'describe.stepRight', keys: 'describe.keysRight' },
+  left: { text: 'describe.stepLeft', keys: 'describe.keysLeft' },
+  away: { text: 'describe.stepAway', keys: 'describe.keysAway' },
+  toward: { text: 'describe.stepToward', keys: 'describe.keysToward' },
+};
+const FOLD_KEY: Record<FoldKind, string> = { rollL: 'Q', rollR: 'F', pitchA: 'X', pitchB: 'V' };
+
+/** The localized "next action" line for the third hint (core/describe.ts keeps the pure English version). */
+function describeNext(level: Level, a: Action): { text: string; key: string } {
+  if (a.t === 'move') return { text: t(STEP_KEY[a.dir].text), key: t(STEP_KEY[a.dir].keys) };
+  if (a.t === 'fold') return { text: t('describe.fold', { what: t(`describe.foldName.${a.kind}`) }), key: FOLD_KEY[a.kind] };
+  const o = level.objs[a.obj];
+  return { text: t(o.kind === 'lever' ? 'describe.pullLever' : 'describe.flipSwitch'), key: t('describe.keysUse') };
+}
 
 interface Snap {
   state: GState;
@@ -69,9 +87,11 @@ export class Game implements UICallbacks {
     this.canvas = canvas;
     this.ui = new UI(this.store, this);
     this.renderer = this.makeRenderer(canvas);
-    if (this.renderer.kind === '2d') this.ui.setRendererNote('WebGL 2 is not available in this browser, so the House is drawn in the simpler flat view.');
+    if (this.renderer.kind === '2d') this.ui.setRendererNote('notes.noWebgl');
     this.applySettings();
     window.addEventListener('resize', () => this.onResize());
+    // Switching language re-labels every panel in place; the game itself is untouched.
+    onLangChange(() => this.relocalize());
     window.addEventListener('keydown', (e) => this.onKey(e));
     window.addEventListener('pointerdown', () => this.gesture(), { capture: true });
     this.bindCanvas(canvas);
@@ -106,8 +126,8 @@ export class Game implements UICallbacks {
   private makeRenderer(canvas: HTMLCanvasElement): ViewRenderer {
     try {
       return new Renderer3D(canvas, this.store.data.settings.quality, {
-        onContextLost: () => this.ui.message('The graphics card stopped drawing. Waiting for it to come back.', 0),
-        onContextRestored: () => this.ui.message('The view is back.'),
+        onContextLost: () => this.ui.message(() => t('msg.contextLost'), 0),
+        onContextRestored: () => this.ui.message(() => t('msg.contextRestored')),
         onContextGone: () => this.fallBackTo2D(),
       });
     } catch {
@@ -139,8 +159,8 @@ export class Game implements UICallbacks {
     this.renderer = new Renderer(this.freshCanvas());
     this.renderer.setState(this.level, this.state);
     this.onResize();
-    this.ui.setRendererNote('The 3D view was lost, so the House is now drawn in the simpler flat view.');
-    this.ui.message('The 3D view was lost. Continuing in the flat view.', 0);
+    this.ui.setRendererNote('notes.viewLost');
+    this.ui.message(() => t('msg.viewLost'), 0);
   }
 
   private bindCanvas(canvas: HTMLCanvasElement): void {
@@ -184,6 +204,18 @@ export class Game implements UICallbacks {
     this.running = true;
     this.lastFrame = performance.now();
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  /** Re-label everything for the new language: screens, modals, HUD, rail, message band. */
+  private relocalize(): void {
+    this.ui.relocalize();
+    const playing = this.mode === 'play' || this.mode === 'paused' || this.mode === 'complete';
+    if (playing) {
+      this.ui.labelHud(this.level);
+      this.ui.setFolds(this.foldKinds());
+      this.refreshHud();
+    }
+    this.onResize();
   }
 
   // ------------------------------------------------------------------ settings and helpers
@@ -308,9 +340,10 @@ export class Game implements UICallbacks {
     this.ui.showHud(this.level, this.foldKinds());
     this.ui.hint(null);
     this.refreshInsets();
-    this.renderer.setCaption(sentence(this.level.rooms[this.state.room].name));
+    this.renderer.setCaption(roomName(this.level, this.state.room));
     this.refreshHud();
-    this.ui.message(this.level.intro, 0);
+    const lvl = this.level;
+    this.ui.message(() => levelText(lvl, 'intro'), 0);
     window.setTimeout(() => this.refreshInsets(), 50);
     if (this.ambientFor !== this.level.chapter && this.ambientFor >= 0) {
       this.ambientFor = this.level.chapter;
@@ -356,7 +389,7 @@ export class Game implements UICallbacks {
     this.ui.hintFocus(null);
     this.sfx.undo();
     this.refreshHud();
-    this.ui.message('Room restarted.');
+    this.ui.message(() => t('msg.restarted'));
   }
 
   replay(): void {
@@ -405,7 +438,8 @@ export class Game implements UICallbacks {
       s.muted = !s.muted;
       this.store.save();
       this.applySettings();
-      this.ui.message(s.muted ? 'Sound muted.' : 'Sound on.');
+      const muted = s.muted;
+      this.ui.message(() => t(muted ? 'msg.soundMuted' : 'msg.soundOn'));
       return;
     }
     if (cmd.c === 'orbit' || cmd.c === 'recenter') {
@@ -474,7 +508,7 @@ export class Game implements UICallbacks {
   interact(): void {
     const id = this.hover ?? this.target;
     if (id === null) {
-      this.ui.message('Nothing here to use.');
+      this.ui.message(() => t('msg.nothingToUse'));
       return;
     }
     this.act({ t: 'use', obj: id });
@@ -493,7 +527,8 @@ export class Game implements UICallbacks {
     if (!r.ok) {
       this.sfx.blocked();
       if (a.t === 'move') this.renderer.blockedNudge(a.dir);
-      this.ui.message(REASONS[r.reason] ?? 'That does not work.');
+      const why = REASONS[r.reason] ?? 'reasons.fallback';
+      this.ui.message(() => t(why));
       return;
     }
     if (a.t === 'use') this.renderer.used(a.obj);
@@ -504,7 +539,7 @@ export class Game implements UICallbacks {
     this.turns++;
     this.hintDir = null;
     this.ui.hintFocus(null);
-    let msg = '';
+    let msg: Txt = '';
     let complete = false;
     for (const e of r.events) {
       const m = this.onEvent(e);
@@ -520,7 +555,7 @@ export class Game implements UICallbacks {
     else this.queueSoftlockCheck();
   }
 
-  private onEvent(e: GEvent): string {
+  private onEvent(e: GEvent): Txt {
     const lvl = this.level;
     switch (e.k) {
       case 'step':
@@ -528,7 +563,7 @@ export class Game implements UICallbacks {
         return '';
       case 'fold':
         this.sfx.fold(true);
-        return e.fell ? 'The room turns, and you fall to the new floor.' : 'The room turns.';
+        return () => t(e.fell ? 'msg.foldFall' : 'msg.fold');
       case 'collect': {
         const o = lvl.objs[e.obj];
         if (o.kind === 'shard') {
@@ -538,26 +573,27 @@ export class Game implements UICallbacks {
             d.shards.push(lvl.id);
             this.store.save();
           }
-          return 'A margin note, in a careful hand. Saved.';
+          return () => t('msg.noteFound');
         }
         this.sfx.crystal();
         const left = crystalsLeft(lvl, this.state);
-        return left === 0 ? `Axiom ${lvl.nCrystals} of ${lvl.nCrystals}. The gate is open.` : `Axiom ${lvl.nCrystals - left} of ${lvl.nCrystals} held.`;
+        const total = lvl.nCrystals;
+        return left === 0 ? () => t('msg.axiomLast', { total }) : () => t('msg.axiomHeld', { held: total - left, total });
       }
       case 'latch':
         this.sfx.click();
-        return 'The plate clicks. Something opens.';
+        return () => t('msg.plate');
       case 'toggle':
         this.sfx.click();
-        return e.on ? 'Switch on. A door opens.' : 'Switch off. A door closes.';
+        return () => t(e.on ? 'msg.switchOn' : 'msg.switchOff');
       case 'door':
         this.sfx.door();
         return '';
       case 'portal':
         this.sfx.portal();
-        return 'Through the ring.';
+        return () => t('msg.portal');
       case 'sealed':
-        return `The gate is sealed. ${e.remaining} ${e.remaining === 1 ? 'axiom remains' : 'axioms remain'}.`;
+        return () => t('msg.sealed', { count: e.remaining });
       default:
         return '';
     }
@@ -567,7 +603,7 @@ export class Game implements UICallbacks {
     if (this.mode !== 'play') return;
     const s = this.undoStack.pop();
     if (!s) {
-      this.ui.message('Nothing to undo.');
+      this.ui.message(() => t('msg.nothingToUndo'));
       return;
     }
     const roomChanged = s.state.room !== this.state.room;
@@ -580,7 +616,7 @@ export class Game implements UICallbacks {
     if (roomChanged) this.ui.setFolds(this.foldKinds());
     this.sfx.undo();
     this.refreshHud();
-    this.ui.message('Undone.');
+    this.ui.message(() => t('msg.undone'));
   }
 
   // ------------------------------------------------------------------ HUD
@@ -588,21 +624,21 @@ export class Game implements UICallbacks {
     const lvl = this.level;
     const left = crystalsLeft(lvl, this.state);
     const held = lvl.nCrystals - left;
-    const progress = lvl.nCrystals === 0 ? 'No axioms in this room. The gate is open.' : `${held} of ${lvl.nCrystals} ${lvl.nCrystals === 1 ? 'axiom' : 'axioms'} held`;
-    const note = lvl.nShards > 0 ? (this.store.data.shards.includes(lvl.id) ? 'Found' : 'Hidden here') : null;
+    const progress = lvl.nCrystals === 0 ? t('hud.noAxioms') : t('hud.progress', { held, count: lvl.nCrystals });
+    const note = lvl.nShards > 0 ? t(this.store.data.shards.includes(lvl.id) ? 'hud.noteFound' : 'hud.noteHidden') : null;
     const par = this.parOf(lvl);
     const best = this.store.data.best[lvl.id];
     this.ui.setStats({
       turns: this.turns,
-      refLabel: best !== undefined ? 'Your best' : 'Shortest known',
-      refValue: best !== undefined ? String(best) : par !== undefined ? String(par) : '',
+      refLabel: t(best !== undefined ? 'hud.yourBest' : 'hud.shortestKnown'),
+      refValue: best !== undefined ? formatNumber(best) : par !== undefined ? formatNumber(par) : '',
       progress,
       held,
       total: lvl.nCrystals,
       note,
-      room: sentence(lvl.rooms[this.state.room].name),
+      room: roomName(lvl, this.state.room),
     });
-    this.ui.setObjective(lvl.nCrystals > 0 && left === 0 ? 'All axioms held. Reach the gate.' : lvl.objective);
+    this.ui.setObjective(lvl.nCrystals > 0 && left === 0 ? t('hud.allHeld') : levelText(lvl, 'objective'));
     this.refreshPrompt();
     this.tickHintLabel(performance.now(), true);
     this.refreshInsets();
@@ -627,11 +663,10 @@ export class Game implements UICallbacks {
     }
     const o = this.level.objs[id];
     if (o.kind === 'lever') {
-      const what = { rollL: 'rolls the room left', rollR: 'rolls the room right', pitchA: 'brings the near wall down', pitchB: 'brings the far wall down' }[o.fold as FoldKind];
-      this.ui.setPrompt('Pull the lever', what);
+      this.ui.setPrompt(t('prompt.pullLever'), t(`prompt.lever.${o.fold as FoldKind}`));
     } else {
       const on = (this.state.ctl >> (o.bit as number)) & 1;
-      this.ui.setPrompt(on ? 'Flip the switch off' : 'Flip the switch on', on ? 'the door will close' : 'a door will open');
+      this.ui.setPrompt(t(on ? 'prompt.switchOff' : 'prompt.switchOn'), t(on ? 'prompt.doorWillClose' : 'prompt.doorWillOpen'));
     }
   }
 
@@ -651,30 +686,35 @@ export class Game implements UICallbacks {
     const used = this.hintsUsed.get(lvl.id) ?? 0;
     const now = performance.now();
     if (used >= HINT_MAX) {
-      this.ui.message('No hints left for this room. Start it again from the chapter plans to refresh them.');
+      this.ui.message(() => t('msg.noHintsLeft'));
       return;
     }
     if (now < this.hintReadyAt) {
-      this.ui.message(`The next hint is ready in ${Math.ceil((this.hintReadyAt - now) / 1000)} seconds.`);
+      const secs = Math.ceil((this.hintReadyAt - now) / 1000);
+      this.ui.message(() => t('msg.hintCooldown', { count: secs }));
       return;
     }
     const r = solve(lvl, { from: this.state, cap: SOFTLOCK_CAP });
     if (!r.actions) {
-      this.ui.message(r.capped ? 'The search is too large from here. Try undoing a few turns.' : 'This arrangement can no longer be solved. Undo (Z) or restart (R).', 0);
+      const capped = r.capped;
+      this.ui.message(() => t(capped ? 'msg.searchTooLarge' : 'msg.unsolvable'), 0);
       return;
     }
     const stage = used + 1;
     this.hintsUsed.set(lvl.id, stage);
     this.hintReadyAt = now + HINT_COOLDOWN;
     const next = r.actions[0];
-    let text: string;
-    if (stage === 1) text = lvl.hints[0] ?? 'Look for what a fold would make reachable.';
+    let text: () => string;
+    const steps = r.actions.length;
+    if (stage === 1) text = () => levelHint(lvl, 0) || t('hints.generic');
     else if (stage === 2) {
-      const kind = next.t === 'move' ? 'walking' : next.t === 'fold' ? 'folding the room' : 'using a lever or switch';
-      text = `${lvl.hints[1] ?? ''} The shortest way from here is ${r.actions.length} more turns, and the next one is ${kind}.`.trim();
+      const kind = next.t === 'move' ? 'hints.kindWalk' : next.t === 'fold' ? 'hints.kindFold' : 'hints.kindUse';
+      text = () => `${levelHint(lvl, 1)} ${t('hints.shortest', { count: steps, kind: t(kind) })}`.trim();
     } else {
-      const d = describeAction(lvl, next);
-      text = `${d.text} (${d.key}). Then ${r.actions.length - 1} more turns.`;
+      text = () => {
+        const d = describeNext(lvl, next);
+        return t('hints.next', { action: d.text, key: d.key, count: steps - 1 });
+      };
       if (next.t === 'move') this.hintDir = next.dir;
       else if (next.t === 'fold') this.ui.hintFocus(next.kind);
       else this.ui.hintFocus('use');
@@ -706,7 +746,7 @@ export class Game implements UICallbacks {
         this.solvable.add(stateKey(s));
       }
     } else if (!r.capped) {
-      this.ui.message('No way forward from here. Undo (Z) or restart (R).', 0);
+      this.ui.message(() => t('msg.noWayForward'), 0);
     }
   }
 
@@ -723,7 +763,7 @@ export class Game implements UICallbacks {
     const next = LEVELS[lvl.index + 1];
     if (next) d.last = next.id;
     this.store.save();
-    this.ui.message('The gate opens.');
+    this.ui.message(() => t('msg.gateOpens'));
     const par = this.parOf(lvl) ?? this.turns;
     this.completeTimer = window.setTimeout(() => {
       if (this.mode !== 'complete') return;

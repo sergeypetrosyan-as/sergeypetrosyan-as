@@ -1,0 +1,44 @@
+{
+  "how": "Tap a marshal, then a highlighted junction to step there; tap the marshal again to hold. After both marshals act the outlaw runs. Trap him so he has no safe junction before you run out of turns.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Pick a marshal, then a junction to step to"
+    },
+    {
+      "keys": [
+        "Hold"
+      ],
+      "action": "End the turn with every marshal staying put"
+    }
+  ],
+  "hud": {
+    "map": "Map",
+    "turn": "Turn"
+  },
+  "game": {
+    "mapAria": "Alley map",
+    "holdAll": "Hold all and end turn",
+    "intro": "Tap a marshal, then a highlighted junction. Tap the marshal again to hold.",
+    "marshalAria": "Marshal {n}",
+    "outlawAria": "Outlaw",
+    "junctionAria": "Junction {n}",
+    "winTitle": "Outlaw cornered",
+    "winDetail": {
+      "one": "Caught on {count} map.",
+      "other": "Caught on all {count} maps."
+    },
+    "nowhere": "The outlaw has nowhere left to run.",
+    "reached": "A marshal reached the outlaw!",
+    "cornered": "The outlaw was cornered!",
+    "loseTitle": "The outlaw got away",
+    "loseDetail": {
+      "one": "Map {map}: out of turns after {count}.",
+      "other": "Map {map}: out of turns after {count}."
+    },
+    "ran": "The outlaw ran. Your move."
+  }
+}

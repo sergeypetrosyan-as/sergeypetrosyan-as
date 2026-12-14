@@ -1,0 +1,49 @@
+{
+  "how": "Toque sob o vão para fincar ou tirar pilares e depois mande a carroça. Nenhum trecho de tábuas pode passar do limite da carga, e os pilares são poucos. Marcas de rocha proíbem alguns pontos.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar ponto",
+        "← →",
+        "Espaço"
+      ],
+      "action": "Fincar ou tirar um pilar"
+    },
+    {
+      "keys": [
+        "Botão",
+        "Enter"
+      ],
+      "action": "Mandar a carroça"
+    }
+  ],
+  "hud": {
+    "span": "Vão",
+    "pillars": "Pilares",
+    "collapses": "Desabamentos"
+  },
+  "game": {
+    "pillar": "Pilar",
+    "send": "Mandar a carroça",
+    "gapLimit": "Limite de vão {max}: nenhum trecho de tábuas pode ser maior.",
+    "rock": "Rocha maciça nesse ponto: nenhum pilar cabe.",
+    "noPillars": {
+      "one": "Só há {count} pilar disponível. Tire um primeiro.",
+      "many": "Só há {count} de pilares disponíveis. Tire um primeiro.",
+      "other": "Só há {count} pilares disponíveis. Tire um primeiro."
+    },
+    "rolls": "A carroça avança…",
+    "snap": "Crac! Um trecho de {run} passa do limite {max}.",
+    "crossed": "Atravessou! Um vão mais largo com carga mais pesada.",
+    "tons": "{w} t",
+    "wagonLoad": "Carga da carroça: {w} t",
+    "winTitle": "Todos os vãos vencidos",
+    "winSummary": {
+      "one": "Quatro pontes aguentaram, com {count} desabamento.",
+      "many": "Quatro pontes aguentaram, com {count} de desabamentos.",
+      "other": "Quatro pontes aguentaram, com {count} desabamentos."
+    },
+    "loseTitle": "O desfiladeiro venceu",
+    "loseSummary": "Três desabamentos no vão {span}."
+  }
+}

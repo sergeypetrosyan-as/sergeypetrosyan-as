@@ -1,0 +1,39 @@
+{
+  "how": "Scorri o premi sinistra e destra per cambiare corsia e schivare i cespugli rotolanti. Tocca o premi ↑ per saltare le rocce basse. Raggiungi la città a 2400 m con almeno un cuore.",
+  "controls": [
+    {
+      "keys": [
+        "Scorri",
+        "← →",
+        "A D"
+      ],
+      "action": "Cambia corsia"
+    },
+    {
+      "keys": [
+        "Tocco",
+        "↑",
+        "Spazio"
+      ],
+      "action": "Salta una roccia"
+    }
+  ],
+  "hud": {
+    "distance": "Distanza",
+    "hearts": "Cuori"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "CITTÀ",
+    "hopMark": "SALTA",
+    "hop": "Salta",
+    "loseTitle": "Travolto dai cespugli rotolanti",
+    "loseDetail": "Hai percorso {dist} m su {goal} m.",
+    "winTitle": "Città in vista",
+    "winDetail": {
+      "one": "Hai corso {goal} m con {count} cuore rimasto. Stelle: {stars}.",
+      "many": "Hai corso {goal} m con {count} cuori rimasti. Stelle: {stars}.",
+      "other": "Hai corso {goal} m con {count} cuori rimasti. Stelle: {stars}."
+    }
+  }
+}

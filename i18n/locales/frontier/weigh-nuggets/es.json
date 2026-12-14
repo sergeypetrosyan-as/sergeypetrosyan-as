@@ -1,0 +1,52 @@
+{
+  "how": "Una pepita es falsa y pesa más. Toca las pepitas para ponerlas en el platillo izquierdo o derecho, pesa y mira qué lado baja. Señala la falsa antes de que se te acaben las pesadas.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar pepita"
+      ],
+      "action": "Alternar: fuera, platillo izquierdo, platillo derecho"
+    },
+    {
+      "keys": [
+        "Pesar"
+      ],
+      "action": "Comparar los platillos"
+    },
+    {
+      "keys": [
+        "Señalar la falsa"
+      ],
+      "action": "Acusar a una pepita"
+    }
+  ],
+  "hud": {
+    "round": "Ronda",
+    "weighingsLeft": "Pesadas restantes"
+  },
+  "game": {
+    "weigh": "Pesar",
+    "accuse": "Señalar la falsa",
+    "cancel": "Cancelar acusación",
+    "noteAccuse": "Toca la pepita que creas más pesada. Un fallo termina la partida.",
+    "notePlace": "La falsa pesa más. Toca una pepita para mandarla a la izquierda, a la derecha o de vuelta. Los platillos deben llevar las mismas.",
+    "markLeft": "I ◀",
+    "markRight": "▶ D",
+    "nuggetOff": "Pepita {n}, fuera de la balanza",
+    "nuggetLeft": "Pepita {n}, platillo izquierdo",
+    "nuggetRight": "Pepita {n}, platillo derecho",
+    "left": "Izquierda: {n}",
+    "right": "Derecha: {n}",
+    "logLevel": "{i}. {left} contra {right}: equilibrio, la falsa está fuera",
+    "logLeft": "{i}. {left} contra {right}: baja la izquierda ◀",
+    "logRight": "{i}. {left} contra {right}: baja la derecha ▶",
+    "loseTitle": "Oro de tontos",
+    "loseDetail": "La pepita {n} era auténtica. La falsa era la número {fake}.",
+    "winTitle": "Ensayador del año",
+    "winDetail": {
+      "one": "Encontraste la falsa entre {total} pepitas en {count} pesada.",
+      "many": "Encontraste la falsa entre {total} pepitas en {count} pesadas.",
+      "other": "Encontraste la falsa entre {total} pepitas en {count} pesadas."
+    }
+  }
+}

@@ -13,7 +13,7 @@ export default function orreryRings(ctx: Ctx): Instance {
   let raw: number[] = [], link: number[] = [], sign: number[] = [], opt = 0;
   let groups: HTMLElement[] = [];
 
-  const svg = h('svg', { viewBox: '0 0 300 300', class: 'or-svg', role: 'img', 'aria-label': 'Nested rings with gaps' });
+  const svg = ctx.bindAttr(h('svg', { viewBox: '0 0 300 300', class: 'or-svg', role: 'img' }), 'aria-label', 'game.ringsAria');
   const cards = h('div', { class: 'or-cards' });
   const note = h('p', { class: 'mw-note', role: 'status' });
   const style = h('style', null, `
@@ -24,7 +24,7 @@ export default function orreryRings(ctx: Ctx): Instance {
     .or-card{border:2px solid var(--mw-ember);border-radius:10px;background:var(--mw-role-surface-raised);padding:6px 8px;display:flex;flex-direction:column;gap:4px}
     .or-card b{font:700 .95rem var(--mw-font-slab);color:var(--mw-bone)}.or-card small{color:var(--mw-ash);font-size:.78rem;line-height:1.2}
     .or-card .r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.or-card .mw-btn{min-height:44px;padding:0;font-size:1.2rem}
-    .or-card.al b::after{content:' - aligned';color:var(--mw-rose);font-size:.8rem}
+    .or-card.al b::after{content:' - ' attr(data-aligned);color:var(--mw-rose);font-size:.8rem}
   `);
   ctx.root.append(style, h('div', { class: 'or' }, svg, cards, note));
 
@@ -85,32 +85,32 @@ export default function orreryRings(ctx: Ctx): Instance {
     }
     svg.append(h('circle', { cx: 150, cy: 150, r: 14, fill: 'var(--mw-night)', stroke: 'var(--mw-ember)', 'stroke-width': 3 }), h('polygon', { points: '150,141 153,148 160,148 154,153 156,160 150,156 144,160 146,153 140,148 147,148', fill: 'var(--mw-rose)' }));
     cards.replaceChildren(...Array.from({ length: R }, (_, i) => h('div', { class: 'or-card', 'data-card': i },
-      h('b', null, `Ring ${i + 1}`),
+      ctx.bindAttr(h('b', null, ctx.text('game.ring', { n: i + 1 })), 'data-aligned', 'game.aligned'),
       h('div', { class: 'r' },
-        h('button', { class: 'mw-btn', type: 'button', 'data-ring': i, 'data-dir': -1, 'aria-label': `Turn ring ${i + 1} left`, onclick: () => turn(i, -1) }, '↺'),
-        h('button', { class: 'mw-btn', type: 'button', 'data-ring': i, 'data-dir': 1, 'aria-label': `Turn ring ${i + 1} right`, onclick: () => turn(i, 1) }, '↻')),
-      h('small', null, `Also turns ring ${link[i] + 1} ${sign[i] > 0 ? 'the same way' : 'the other way'}.`))));
-    note.textContent = 'Line every gap up under the rose marker at the top. Each turn costs one.';
+        ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-ring': i, 'data-dir': -1, onclick: () => turn(i, -1) }, '↺'), 'aria-label', 'game.turnLeftAria', { n: i + 1 }),
+        ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-ring': i, 'data-dir': 1, onclick: () => turn(i, 1) }, '↻'), 'aria-label', 'game.turnRightAria', { n: i + 1 })),
+      h('small', null, ctx.text(sign[i] > 0 ? 'game.dragsSame' : 'game.dragsOther', { n: link[i] + 1 })))));
+    ctx.bind(note, 'game.intro');
     paint(); hud();
   }
   function paint(): void {
     groups.forEach((g, i) => { g.style.transform = `rotate(${raw[i] * (360 / P)}deg)`; const l = g.querySelector('.or-lbl') as unknown as HTMLElement; l.style.transformBox = 'fill-box'; l.style.transformOrigin = 'center'; l.style.transition = 'transform .25s ease-out'; l.style.transform = `rotate(${-raw[i] * (360 / P)}deg)`; });
     cards.childNodes.forEach((c, i) => (c as HTMLElement).classList.toggle('al', mod(raw[i]) === 0));
   }
-  function hud(): void { ctx.hud('Orrery', `${round + 1}/${ROUNDS.length}`); ctx.hud('Turns left', budget - turns); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.orrery', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.turnsLeft', budget - turns); ctx.hud('common:score', score); }
   /** The one action: turn ring i one notch (d = -1 left, +1 right); it drags its linked ring along. */
   function turn(i: number, d: number): void {
     if (ctx.finished || adv >= 0) return;
     raw = apply(raw, i, d); turns++; ctx.sfx('tap'); paint(); hud();
-    if (aligned(raw)) { score += 300 + (budget - turns) * 40; ctx.sfx('good'); note.textContent = 'Aligned! The star shines through.'; adv = 0; }
-    else if (turns >= budget) ctx.finish({ result: 'lose', score, title: 'Out of turns', detail: `The gaps stayed crooked on orrery ${round + 1}. Check which ring each one drags.` });
+    if (aligned(raw)) { score += 300 + (budget - turns) * 40; ctx.sfx('good'); ctx.bind(note, 'game.alignedNote'); adv = 0; }
+    else if (turns >= budget) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { n: round + 1 } });
   }
   function update(dt: number): void {
     if (adv < 0 || ctx.finished) return;
     adv += dt;
     if (adv > 0.9) {
       round++;
-      if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'The orrery turns true', detail: 'All three orreries aligned.' }); } else build();
+      if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail' }); } else build();
     }
   }
   ctx.loop(update, () => {});

@@ -1,0 +1,51 @@
+{
+  "how": "Frappez au rythme des sabots. À mi-mesure, le battement se tait : continuez à la même cadence. Votre écart moyen sur les temps muets doit rester sous la limite pour gagner le cheval suivant.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Espace"
+      ],
+      "action": "Coup de sabot"
+    }
+  ],
+  "hud": {
+    "horse": "Cheval",
+    "limit": "Limite",
+    "avgError": "Écart moyen"
+  },
+  "game": {
+    "ms": "{ms} ms",
+    "beat": "temps",
+    "silent": "muet",
+    "tap": "Frapper",
+    "miss": "raté",
+    "trotsOut": {
+      "dusty": "Poussière part au trot",
+      "copper": "Cuivre part au trot",
+      "ember": "Braise part au trot",
+      "midnight": "Minuit part au trot"
+    },
+    "introNote": "Touchez pour commencer. Frappez chaque temps ; quand le son se tait, gardez la cadence. Écart moyen maximal : {limit} ms.",
+    "listen": "Écoutez, puis suivez le rythme",
+    "listenNote": "D’abord les temps sonores. Puis le silence : continuez.",
+    "silentNow": "Silence : gardez la cadence",
+    "silentNote": "Vos frappes comptent toujours.",
+    "steady": "Trot régulier",
+    "wandered": "Le trot s’est déréglé",
+    "roundNote": "Écart moyen {avg} ms (limite {limit} ms).",
+    "loseTitle": "Cadence perdue",
+    "outpaced": {
+      "dusty": "Poussière a semé votre cadence : {avg} ms d’écart moyen sur les temps muets.",
+      "copper": "Cuivre a semé votre cadence : {avg} ms d’écart moyen sur les temps muets.",
+      "ember": "Braise a semé votre cadence : {avg} ms d’écart moyen sur les temps muets.",
+      "midnight": "Minuit a semé votre cadence : {avg} ms d’écart moyen sur les temps muets."
+    },
+    "winTitle": "Cavalier sûr",
+    "winDetail": {
+      "one": "Vous avez tenu la cadence avec {count} cheval.",
+      "many": "Vous avez tenu la cadence avec les {count} chevaux.",
+      "other": "Vous avez tenu la cadence avec les {count} chevaux."
+    }
+  }
+}

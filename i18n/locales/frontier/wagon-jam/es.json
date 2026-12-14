@@ -1,0 +1,46 @@
+{
+  "how": "Arrastra las carretas por sus carriles para abrir paso. Saca la carreta rosa del CORREO por la puerta de la derecha con los menos movimientos posibles.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar"
+      ],
+      "action": "Deslizar una carreta por su carril"
+    },
+    {
+      "keys": [
+        "Tab",
+        "←",
+        "→",
+        "↑",
+        "↓"
+      ],
+      "action": "Elegir una carreta y moverla"
+    }
+  ],
+  "hud": {
+    "moves": "Movimientos",
+    "par": "Par"
+  },
+  "game": {
+    "yard": "Patio de carretas",
+    "gate": "PUERTA",
+    "mail": "CORREO",
+    "mailWagon": "Carreta del correo",
+    "wagonUpDown": "Carreta {n}, se mueve arriba y abajo",
+    "wagonLeftRight": "Carreta {n}, se mueve a izquierda y derecha",
+    "note": "Arrastra una carreta por su carril (o selecciónala y usa las flechas). Saca la carreta del CORREO por la puerta.",
+    "winTitle": "El correo pasa",
+    "winDetail": {
+      "one": "Puerta despejada en {count} movimiento. El par era {par}.",
+      "many": "Puerta despejada en {count} movimientos. El par era {par}.",
+      "other": "Puerta despejada en {count} movimientos. El par era {par}."
+    },
+    "loseTitle": "Atasco",
+    "loseDetail": {
+      "one": "Se acabó el {count} movimiento permitido antes de que el correo llegara a la puerta.",
+      "many": "Se acabaron los {count} movimientos permitidos antes de que el correo llegara a la puerta.",
+      "other": "Se acabaron los {count} movimientos permitidos antes de que el correo llegara a la puerta."
+    }
+  }
+}

@@ -7,12 +7,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'i18n/**'
       - 'source/mystical-western-tanks/**'
       - 'design/19_mystical-western/**'
       - 'games/mystical-western-tanks/**'
       - '.github/workflows/mystical-western-tanks-build.yml'
   pull_request:
     paths:
+      - 'i18n/**'
       - 'source/mystical-western-tanks/**'
       - 'design/19_mystical-western/**'
   workflow_dispatch:

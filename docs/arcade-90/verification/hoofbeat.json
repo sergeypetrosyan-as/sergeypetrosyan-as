@@ -3,8 +3,8 @@
   "title": "Hoofbeat",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:33:07.024Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:52.957Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/hoofbeat/"
+      "detail": "http://localhost:5403/games/hoofbeat/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1609,\"title\":\"Steady rider\",\"detail\":\"You kept the tempo on all 4 horses.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1609,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":4}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Lost the beat\",\"detail\":\"Dusty outpaced your timing: 310 ms average error on the silent beats.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.outpaced.dusty\",\"params\":{\"avg\":310}}"
     },
     {
       "name": "mobile first screen fits",

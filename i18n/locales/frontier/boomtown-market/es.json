@@ -1,0 +1,43 @@
+{
+  "how": "Compra mercancía donde esté barata y cabalga a un campamento a un día de camino donde se venda cara. Las flechas muestran cómo se moverá el precio mañana. Alcanza la meta de fortuna en treinta días.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Comprar, vender o cabalgar a un campamento iluminado"
+    }
+  ],
+  "hud": {
+    "day": "Día",
+    "cash": "Efectivo",
+    "cargo": "Carga",
+    "goal": "Meta"
+  },
+  "game": {
+    "goods": {
+      "flour": "Harina",
+      "hides": "Cueros",
+      "whiskey": "Whisky",
+      "silver": "Plata"
+    },
+    "wait": "Esperar un día aquí",
+    "pricesAria": "Precios de hoy en todos los campamentos",
+    "youAreAt": "Estás en {camp}",
+    "rideTo": "Cabalgar a {camp}",
+    "tooFar": "Demasiado lejos: {camp}",
+    "all": "Todo",
+    "max": "Máx.",
+    "sellAllAria": "Vender todo: {good}",
+    "sellOneAria": "Vender una unidad: {good}",
+    "buyOneAria": "Comprar una unidad: {good}",
+    "buyMaxAria": "Comprar el máximo: {good}",
+    "today": "Hoy",
+    "lastDay": "Último día: cualquier movimiento cierra la temporada y vende tu carga aquí.",
+    "tip": "Las flechas muestran el precio de mañana. Compra barato donde baja y cabalga a un campamento donde sube.",
+    "winTitle": "Fortuna de la fiebre del oro",
+    "loseTitle": "Lejos de la meta",
+    "summary": "Cerraste la temporada con ${final}; la meta era ${target}."
+  }
+}

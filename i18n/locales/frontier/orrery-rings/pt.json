@@ -1,0 +1,30 @@
+{
+  "how": "Gire um anel para a esquerda ou para a direita para alinhar a abertura sob a marca rosa no topo. Cada anel arrasta um vizinho junto, então planeje seus giros.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Girar um anel um dente"
+    }
+  ],
+  "hud": {
+    "orrery": "Planetário",
+    "turnsLeft": "Giros restantes"
+  },
+  "game": {
+    "ringsAria": "Anéis aninhados com aberturas",
+    "ring": "Anel {n}",
+    "aligned": "alinhado",
+    "turnLeftAria": "Girar o anel {n} para a esquerda",
+    "turnRightAria": "Girar o anel {n} para a direita",
+    "dragsSame": "Também gira o anel {n} no mesmo sentido.",
+    "dragsOther": "Também gira o anel {n} no sentido contrário.",
+    "intro": "Alinhe todas as aberturas sob a marca rosa no topo. Cada giro custa um.",
+    "alignedNote": "Alinhado! A estrela brilha através.",
+    "winTitle": "O planetário gira certinho",
+    "winDetail": "Os três planetários alinhados.",
+    "loseTitle": "Sem giros",
+    "loseDetail": "As aberturas ficaram tortas no planetário {n}. Veja qual anel cada um arrasta."
+  }
+}

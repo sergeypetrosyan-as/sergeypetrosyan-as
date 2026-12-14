@@ -1,0 +1,45 @@
+{
+  "how": "Da nove buche spuntano talpe e cappelli dello sceriffo. Colpisci ogni talpa prima che si rintani (+10), ma lascia stare il cappello: tre colpi ai cappelli chiudono la giornata. Fai 180 punti prima del tramonto.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Colpisci una talpa"
+    },
+    {
+      "keys": [
+        "1",
+        "9"
+      ],
+      "action": "Buche disposte come un tastierino numerico"
+    }
+  ],
+  "hud": {
+    "lives": "Vite"
+  },
+  "game": {
+    "gopher": "TALPA",
+    "hat": "CAPPELLO",
+    "hole": "Buca {n}",
+    "holeGopher": "Buca {n}: talpa",
+    "holeHat": "Buca {n}: cappello dello sceriffo, non toccare",
+    "legend": "TALPA marrone: colpiscila. ★ CAPPELLO rosso: lascialo.",
+    "hatTaps": "Colpi al cappello concessi: {count}",
+    "hatTitle": "Cappello dello sceriffo colpito",
+    "hatSummary": {
+      "one": "Hai colpito tre cappelli dello sceriffo dopo {count} talpa.",
+      "many": "Hai colpito tre cappelli dello sceriffo dopo {count} talpe.",
+      "other": "Hai colpito tre cappelli dello sceriffo dopo {count} talpe."
+    },
+    "winTitle": "Tramonto, campo ripulito",
+    "winSummary": {
+      "one": "{score} punti e {count} cappello di margine.",
+      "many": "{score} punti e {count} cappelli di margine.",
+      "other": "{score} punti e {count} cappelli di margine."
+    },
+    "loseTitle": "Le talpe hanno vinto la giornata",
+    "loseSummary": "{score} punti su {goal} prima del tramonto."
+  }
+}

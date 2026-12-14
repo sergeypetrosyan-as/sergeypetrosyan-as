@@ -1,0 +1,41 @@
+{
+  "how": "每行每列的数字表示铁格连续段的长度。推断出哪些格子必须填满，给它们烙印，并标出确定为空的格子。",
+  "controls": [
+    {
+      "keys": [
+        "点击"
+      ],
+      "action": "烙印或标记格子"
+    },
+    {
+      "keys": [
+        "烙印",
+        "标记为空"
+      ],
+      "action": "切换工具"
+    }
+  ],
+  "hud": {
+    "brand": "烙印",
+    "mistakes": "失误",
+    "time": "用时",
+    "seconds": "{s} 秒"
+  },
+  "game": {
+    "toolBrand": "烙印",
+    "toolMark": "标记为空",
+    "cellOpen": "第 {row} 行第 {col} 列：未定",
+    "cellBranded": "第 {row} 行第 {col} 列：已烙印",
+    "cellEmpty": "第 {row} 行第 {col} 列：已标为空",
+    "rules": "数字表示每行每列中填满的连续段长度。划掉的数字表示已完成。",
+    "wasIron": "那一格是铁：已揭示。",
+    "wasEmpty": "那一格是空的：已标记。",
+    "branded": "烙印完成！",
+    "loseTitle": "铁已冷却",
+    "loseSummary": "第 {brand} 个烙印错了三格。根据连续段推理，别靠猜。",
+    "winTitle": "烙印全部完成",
+    "winSummary": {
+      "other": "{seconds} 秒完成三个烙印，失误 {count} 次。"
+    }
+  }
+}

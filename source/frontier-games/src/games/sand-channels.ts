@@ -1,4 +1,5 @@
 import { makeRng } from '../core/rng';
+import { canvasFont } from '../../../../i18n/src';
 import type { Ctx, Instance } from '../core/types';
 
 /** Sand Channels: draw a few ledges, release the sand, and steer enough grains into every cup. Three levels. */
@@ -51,11 +52,12 @@ const finished = (w: World, L: Level): boolean => w.emitted >= L.grains && w.gs.
 
 export default function sandChannels(ctx: Ctx): Instance {
   const cv = ctx.canvas(W, H), g = cv.g, c = ctx.c;
+  /** `banner` is a translation key; the canvas draws it translated every frame. */
   let lv = 0, L = LEVELS[0], ledges: Seg[] = [], phase: 'draw' | 'run' | 'clear' = 'draw', w = newWorld(L, 1), seed = 1, timer = 0, spare = 0, preview: Seg | null = null, banner = '';
   const seedFor = (): number => seed * 131 + lv * 17 + 5;
 
-  function hud(): void { ctx.hud('Level', `${lv + 1}/${LEVELS.length}`); ctx.hud('Ledges left', L.ledges - ledges.length); ctx.hud('Per cup', L.quota); }
-  function start(i: number): void { lv = i; L = LEVELS[i]; ledges = []; phase = 'draw'; w = newWorld(L, seedFor()); preview = null; banner = 'Drag on the map to draw ledges, then release the sand.'; hud(); }
+  function hud(): void { ctx.hud('hud.level', `${lv + 1}/${LEVELS.length}`); ctx.hud('hud.ledgesLeft', L.ledges - ledges.length); ctx.hud('hud.perCup', L.quota); }
+  function start(i: number): void { lv = i; L = LEVELS[i]; ledges = []; phase = 'draw'; w = newWorld(L, seedFor()); preview = null; banner = 'game.drawHint'; hud(); }
   /** Draw one ledge from (ax,ay) to (bx,by); long strokes are cut to the maximum length. */
   function addLedge(ax: number, ay: number, bx: number, by: number): boolean {
     if (phase !== 'draw' || ctx.finished || ledges.length >= L.ledges) return false;
@@ -64,18 +66,18 @@ export default function sandChannels(ctx: Ctx): Instance {
     ctx.sfx('tap'); hud(); return true;
   }
   function undo(): void { if (phase === 'draw' && ledges.length) { ledges.pop(); ctx.sfx('tick'); hud(); } }
-  function release(): void { if (phase !== 'draw' || ctx.finished) return; phase = 'run'; w = newWorld(L, seedFor()); banner = 'Sand is running...'; ctx.sfx('good'); }
+  function release(): void { if (phase !== 'draw' || ctx.finished) return; phase = 'run'; w = newWorld(L, seedFor()); banner = 'game.running'; ctx.sfx('good'); }
   function update(): void {
     if (ctx.finished) return;
     if (phase === 'run') {
       stepWorld(w, L, ledges);
       if (cleared(w, L)) {
         spare += L.ledges - ledges.length;
-        if (lv === LEVELS.length - 1) { phase = 'clear'; ctx.sfx('win'); ctx.finish({ result: 'win', score: 500 + spare * 60, title: 'Every cup is full', detail: `All ${LEVELS.length} levels filled with ${spare} spare ledge${spare === 1 ? '' : 's'}.` }); }
-        else { phase = 'clear'; timer = 70; banner = 'Cups full. Next level...'; ctx.sfx('good'); }
+        if (lv === LEVELS.length - 1) { phase = 'clear'; ctx.sfx('win'); ctx.finish({ result: 'win', score: 500 + spare * 60, title: 'game.winTitle', detail: 'game.winDetail', params: { levels: LEVELS.length, count: spare } }); }
+        else { phase = 'clear'; timer = 70; banner = 'game.nextLevel'; ctx.sfx('good'); }
       } else if (finished(w, L)) {
         ctx.sfx('lose'); phase = 'clear';
-        ctx.finish({ result: 'lose', score: lv * 100 + w.count.reduce((a, b) => a + b, 0), title: 'The sand slipped away', detail: `Level ${lv + 1}: cups held ${w.count.join(', ')} of ${L.quota} grains each.` });
+        ctx.finish({ result: 'lose', score: lv * 100 + w.count.reduce((a, b) => a + b, 0), title: 'game.loseTitle', detail: 'game.loseDetail', params: { level: lv + 1, counts: w.count.join(' · '), quota: L.quota } });
       }
     } else if (phase === 'clear' && !ctx.finished && --timer <= 0) start(lv + 1);
   }
@@ -91,14 +93,14 @@ export default function sandChannels(ctx: Ctx): Instance {
       const x0 = cup.x - cup.w / 2, n = w.count[i];
       bar(x0 + 4, CUPY + 4, cup.w - 8, 60, n / L.quota, n >= L.quota ? c.rose : c.tan);
       g.strokeStyle = n >= L.quota ? c.rose : c.bone; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, CUPY - 14); g.lineTo(x0, CUPY + 64); g.lineTo(x0 + cup.w, CUPY + 64); g.lineTo(x0 + cup.w, CUPY - 14); g.stroke();
-      g.fillStyle = c.bone; g.font = `700 20px ${getComputedStyle(document.body).fontFamily}`; g.textAlign = 'center'; g.fillText(`${n}/${L.quota}`, cup.x, CUPY - 24);
+      g.fillStyle = c.bone; g.font = canvasFont(`700 20px ${getComputedStyle(document.body).fontFamily}`); g.textAlign = 'center'; g.fillText(`${n}/${L.quota}`, cup.x, CUPY - 24);
     });
     // rocks: hatched, grey-brown, clearly not drawable
     for (const r of L.rocks) { g.strokeStyle = c.mesa; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(r.ax, r.ay); g.lineTo(r.bx, r.by); g.stroke(); g.strokeStyle = c.ink; g.lineWidth = 2; g.setLineDash([3, 8]); g.beginPath(); g.moveTo(r.ax, r.ay); g.lineTo(r.bx, r.by); g.stroke(); g.setLineDash([]); }
     for (const s of ledges) { g.strokeStyle = c.bone; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(s.bx, s.by); g.stroke(); g.fillStyle = c.rose; g.beginPath(); g.arc(s.bx, s.by, 3, 0, 7); g.fill(); }
     if (preview) { g.strokeStyle = c.rose; g.lineWidth = 5; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(preview.ax, preview.ay); g.lineTo(preview.bx, preview.by); g.stroke(); g.setLineDash([]); }
     g.fillStyle = c.tan; for (const p of w.gs) { g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill(); }
-    g.fillStyle = c.ash; g.font = `600 16px ${getComputedStyle(document.body).fontFamily}`; g.textAlign = 'center'; g.fillText(banner, W / 2, 92);
+    g.fillStyle = c.ash; g.font = canvasFont(`600 16px ${getComputedStyle(document.body).fontFamily}`); g.textAlign = 'center'; if (banner) g.fillText(ctx.t(banner), W / 2, 92, W - 24);
   }
   let down: { x: number; y: number } | null = null;
   const clampEnd = (a: { x: number; y: number }, p: { x: number; y: number }): Seg => { const d = Math.hypot(p.x - a.x, p.y - a.y), k = d > MAXLEN ? MAXLEN / d : 1; return { ax: a.x, ay: a.y, bx: a.x + (p.x - a.x) * k, by: a.y + (p.y - a.y) * k }; };
@@ -106,7 +108,7 @@ export default function sandChannels(ctx: Ctx): Instance {
   ctx.on(cv.el, 'pointermove', (e: PointerEvent) => { if (down) preview = clampEnd(down, cv.pt(e)); });
   ctx.on(cv.el, 'pointerup', (e: PointerEvent) => { if (!down) return; const s = clampEnd(down, cv.pt(e)); down = null; preview = null; addLedge(s.ax, s.ay, s.bx, s.by); });
   ctx.keys({ z: (d) => d && undo(), Backspace: (d) => d && undo(), ' ': (d) => d && release(), Enter: (d) => d && release() });
-  ctx.pad([{ key: 'z', label: 'Undo ledge' }, { key: ' ', label: 'Release sand', wide: true }]);
+  ctx.pad([{ key: 'z', label: 'pad.undo' }, { key: ' ', label: 'pad.release', wide: true }]);
   ctx.loop(update, draw);
 
   /** Test bot: search random ledge layouts in the same simulation the game runs, then draw the one that fills every cup. */

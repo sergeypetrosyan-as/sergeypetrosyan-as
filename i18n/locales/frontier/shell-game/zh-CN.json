@@ -1,0 +1,44 @@
+{
+  "how": "记住金块的位置，点击把它盖住，在交换中盯紧它的杯子，然后点击盖着金块的杯子。共六轮，一轮比一轮快；猜错两次，骗子就赢了。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "空格键"
+      ],
+      "action": "盖住金块"
+    },
+    {
+      "keys": [
+        "点击杯子",
+        "1 到 5"
+      ],
+      "action": "选择杯子"
+    }
+  ],
+  "hud": {
+    "round": "回合",
+    "misses": "失误"
+  },
+  "game": {
+    "cover": "盖住金块",
+    "memorise": "记住金块，然后盖住它。",
+    "follow": "盯紧它……",
+    "whichCup": "金块在哪个杯子下面？",
+    "found": "找到了！",
+    "missed": "空的。金块在另一个杯子下面。",
+    "foundTag": "✓ 找到",
+    "emptyTag": "✕ 空的",
+    "hintCover": "点击任意位置或按空格键盖住它",
+    "hintPick": "点击杯子，或按它的编号",
+    "swapsLeft": "剩余交换：{n}",
+    "winTitle": "鹰一样的眼睛",
+    "winSummary": {
+      "other": "六轮全过，失误 {count} 次。"
+    },
+    "loseTitle": "被骗子耍了",
+    "loseSummary": {
+      "other": "猜错两次。你闯过了 {count} 轮中的 {n} 轮。"
+    }
+  }
+}

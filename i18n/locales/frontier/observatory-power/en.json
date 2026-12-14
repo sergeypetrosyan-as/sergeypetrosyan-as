@@ -1,0 +1,56 @@
+{
+  "how": "Use the + and − buttons to share the battery between lamp, motor and cooling. Keep light, aim and heat inside their hatched bands until dawn, while the battery weakens and the weather turns.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−"
+      ],
+      "action": "Add or remove one step of power on a load"
+    }
+  ],
+  "hud": {
+    "untilDawn": "Until dawn",
+    "strain": "Strain"
+  },
+  "game": {
+    "gauge": {
+      "light": "Light",
+      "aim": "Aim",
+      "heat": "Heat"
+    },
+    "load": {
+      "lamp": "Lamp",
+      "motor": "Motor",
+      "cooling": "Cooling"
+    },
+    "less": {
+      "lamp": "Less power to the lamp",
+      "motor": "Less power to the motor",
+      "cooling": "Less power to the cooling"
+    },
+    "more": {
+      "lamp": "More power to the lamp",
+      "motor": "More power to the motor",
+      "cooling": "More power to the cooling"
+    },
+    "now": "Now:",
+    "incoming": "Incoming:",
+    "event": {
+      "cloud": "Cloud bank: the lamp must burn brighter.",
+      "wind": "Gale: the dome needs a stronger motor.",
+      "heat": "Heat wave: the room runs hotter."
+    },
+    "brownout": "Brownout: the battery weakens and a load was trimmed.",
+    "calm": "Calm sky. Keep every gauge in its hatched band.",
+    "tooLow": "▼ TOO LOW",
+    "tooHigh": "▲ TOO HIGH",
+    "inBand": "In band",
+    "battery": "Battery output {used} / {supply}",
+    "seconds": "{s} s",
+    "loseTitle": "The night won",
+    "loseDetail": "A gauge stayed out of band too long at {time} s of {night}.",
+    "winTitle": "Dawn at the observatory",
+    "winDetail": "The lamp, motor and cooling held all night."
+  }
+}

@@ -3,8 +3,8 @@
   "title": "Sandstorm Beacons",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:36:40.982Z",
-  "base": "built output",
+  "at": "2026-12-13T17:53:48.721Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/sandstorm-beacons/"
+      "detail": "http://localhost:5414/games/sandstorm-beacons/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1175,\"title\":\"Water at last\",\"detail\":\"You crossed 3 dunes and reached every well.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1175,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The storm wins\",\"detail\":\"Dune 1: your water ran out 14 squares from the well.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"dune\":1,\"count\":14}}"
     },
     {
       "name": "mobile first screen fits",

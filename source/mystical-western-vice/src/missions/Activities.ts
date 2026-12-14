@@ -8,6 +8,7 @@ import type { MissionDef, MissionRun, Step } from './MissionSystem';
 import { eliminate, goTo, run, setup, setWeather, spawn, wait } from './Steps';
 import { SHARDS } from '../world/WorldMap';
 import { waveStep } from './Waves';
+import { dec1, frac, k, money, num, t, upper } from '../i18n';
 
 const _col = new THREE.Color();
 const _a = new THREE.Vector3();
@@ -46,11 +47,11 @@ function raceStep(course: Course): Step {
   const next: Vec2[] = [];
   let beam = 0;
   return {
-    text: (c) => (c.fleet.current ? 'Hit every checkpoint' : 'Get back in the car'),
-    progress: (_c, r) => `${r.num('cp')} / ${course.points.length}`,
+    text: (c) => t(c.fleet.current ? 'activities.race.obj' : 'activities.race.backInCar'),
+    progress: (_c, r) => frac(r.num('cp'), course.points.length),
     targets: (_c, r) => { next[0] = course.points[Math.min(r.num('cp'), course.points.length - 1)]; return next; },
     timer: (_c, r) => course.par * 1.6 - r.stepTime,
-    failText: 'Too slow — the clock ran out.',
+    failText: 'activities.race.fail',
     enter: (_c, r) => { r.data.set('cp', 0); },
     update: (c, r, dt) => {
       const i = r.num('cp');
@@ -64,11 +65,11 @@ function raceStep(course: Course): Step {
         r.data.set('cp', i + 1);
         c.audio.objective();
         if (i + 1 >= course.points.length) {
-          const t = r.stepTime;
-          const prize = t <= course.gold ? 420 : t <= course.par ? 230 : 90;
-          const medal = t <= course.gold ? 'GOLD' : t <= course.par ? 'SILVER' : 'BRONZE';
-          const best = c.progress.best(course.id, Math.round(t * 10) / 10, true);
-          c.hud.banner({ kicker: `${medal} · ${t.toFixed(1)}s`, title: course.title.toUpperCase(), sub: best ? 'NEW BEST TIME' : `+$${prize}`, tone: 'passed' });
+          const time = r.stepTime;
+          const prize = time <= course.gold ? 420 : time <= course.par ? 230 : 90;
+          const medal = time <= course.gold ? 'gold' : time <= course.par ? 'silver' : 'bronze';
+          const best = c.progress.best(course.id, Math.round(time * 10) / 10, true);
+          c.hud.banner({ kicker: `${t(k('activities', 'race', 'medal', medal))} · ${t('units.s', { n: dec1(time) })}`, title: upper(t(k('missions', course.id, 'title'))), sub: best ? t('banners.newBestTime') : `+${money(prize)}`, tone: 'passed' });
           c.audio.missionPassed();
           c.addCash(prize);
           c.progress.count('races');
@@ -83,7 +84,7 @@ function raceStep(course: Course): Step {
 function raceDef(course: Course): MissionDef {
   return {
     id: course.id, title: course.title, kind: 'activity', giver: '', giverName: 'Time trial', place: course.place, repeatable: true,
-    summary: `Checkpoint race against the clock. Gold under ${course.gold}s, silver under ${course.par}s.`,
+    summary: 'activities.race.summary', params: { gold: course.gold, par: course.par, top: 420 },
     cash: 0, rewardText: 'Up to $420', pitch: [], onDeath: quiet,
     steps: () => [raceStep(course)],
   };
@@ -94,11 +95,11 @@ const GALLERY_TIME = 30;
 
 const gallery: MissionDef = {
   id: 'gallery', title: 'Bottle Line', kind: 'activity', giver: '', giverName: 'Iron & Powder', place: 'Dustwater', repeatable: true,
-  summary: 'Ten bottles on the rail behind the gunsmith. Thirty seconds.',
+  summary: 'Ten bottles on the rail behind the gunsmith. Thirty seconds.', params: { bottle: 8, sweep: 70 },
   cash: 0, rewardText: '$8 a bottle, +$70 for a clean sweep', pitch: [], onDeath: quiet,
   steps: () => [{
-    text: 'Shoot the bottles off the rail',
-    progress: (c, r) => `${10 - c.props.bottlesStanding} / 10 · ${Math.max(0, Math.ceil(GALLERY_TIME - r.stepTime))}s`,
+    text: 'missions.gallery.obj',
+    progress: (c, r) => `${frac(10 - c.props.bottlesStanding, 10)} · ${t('units.s', { n: num(Math.max(0, Math.ceil(GALLERY_TIME - r.stepTime))) })}`,
     enter: (c, r) => {
       c.props.setGallery(true);
       c.wanted.suspended = true;
@@ -109,7 +110,7 @@ const gallery: MissionDef = {
       if (hit < 10 && r.stepTime < GALLERY_TIME) return false;
       const prize = hit * 8 + (hit === 10 ? 70 : 0);
       const best = c.progress.best('galleryBest', hit);
-      c.hud.banner({ kicker: `${hit} / 10 BOTTLES`, title: hit === 10 ? 'CLEAN SWEEP' : 'TIME', sub: best && hit > 0 ? 'NEW BEST' : `+$${prize}`, tone: 'passed' });
+      c.hud.banner({ kicker: t('missions.gallery.bottles', { n: frac(hit, 10) }), title: hit === 10 ? t('missions.gallery.cleanSweep') : t('missions.gallery.time'), sub: best && hit > 0 ? t('banners.newBest') : `+${money(prize)}`, tone: 'passed' });
       if (prize > 0) c.addCash(prize);
       return true;
     },
@@ -129,7 +130,7 @@ function duelStep(): Step {
     c.hud.duel(state, detail);
   };
   return {
-    text: 'Wait for the bell. Then draw.',
+    text: 'missions.duel.obj',
     enter: (c, r) => {
       const a = ANCHORS.duelRival;
       rival = c.hostiles.spawn('gunner', a.x, a.z, { group: 'm:duel', brain: 'guard' });
@@ -145,7 +146,7 @@ function duelStep(): Step {
       timer = 1.8;
       const wins = c.progress.stats.duelsWon ?? 0;
       reaction = Math.max(0.3, 0.62 - wins * 0.03) + Math.random() * 0.12;
-      c.hud.duel('ready', `Stake $${STAKE}`);
+      c.hud.duel('ready', t('missions.duel.stake', { cash: money(STAKE) }));
       r.cleanups.push(() => {
         c.player.frozen = false;
         c.hud.duel(null);
@@ -157,7 +158,7 @@ function duelStep(): Step {
       if (phase === 'ready') {
         if (timer <= 0) { phase = 'steady'; timer = 1.4 + Math.random() * 2.6; c.hud.duel('steady'); }
       } else if (phase === 'steady') {
-        if (fired) end(c, 'foul', `Drew early — stake forfeit`);
+        if (fired) end(c, 'foul', t('missions.duel.foul'));
         else if (timer <= 0) { phase = 'draw'; drawAt = 0; c.hud.duel('draw'); c.audio.duelBell(); }
       } else if (phase === 'draw') {
         drawAt += dt;
@@ -174,7 +175,7 @@ function duelStep(): Step {
           c.progress.count('duelsWon');
           c.progress.addHonor(1);
           c.addCash(prize);
-          end(c, 'won', `${Math.round(drawAt * 1000)} ms · +$${prize}`);
+          end(c, 'won', t('missions.duel.won', { ms: Math.round(drawAt * 1000), cash: money(prize) }));
         } else if (drawAt >= reaction) {
           c.audio.enemyShoot(10);
           if (rival) {
@@ -183,7 +184,7 @@ function duelStep(): Step {
             c.fx.tracer(_a, _b, _col.set(PALETTE.hostile), 0.05);
           }
           c.damagePlayer(70, ANCHORS.duelRival.x, ANCHORS.duelRival.z);
-          end(c, 'lost', `Too slow by ${Math.round((drawAt - reaction + 0.05) * 1000)} ms`);
+          end(c, 'lost', t('missions.duel.lost', { ms: Math.round((drawAt - reaction + 0.05) * 1000) }));
         }
       } else if (timer <= 0) return true;
       return false;
@@ -193,15 +194,15 @@ function duelStep(): Step {
 
 const duel: MissionDef = {
   id: 'duel', title: 'High Noon', kind: 'activity', giver: '', giverName: 'Main Street', place: 'Dustwater', repeatable: true, hours: [10, 15],
-  summary: `Stand on the line around noon. Draw on the bell, not before. $${STAKE} stake.`,
+  summary: 'missions.duel.summary', params: { stake: STAKE, min: 200 },
   cash: 0, rewardText: '$200 and up, rising with your streak', pitch: [], onDeath: quiet,
   steps: () => [duelStep()],
 };
 
 // ----------------------------------------------------------------- bounties
 const BOUNTY_SITES: Array<Vec2 & { name: string }> = [
-  { x: -470, z: 30, name: 'the west fence line' }, { x: -205, z: -135, name: 'north of the crossing' }, { x: -420, z: 150, name: 'the south flats' },
-  { x: -545, z: 62, name: "the basin's edge" }, { x: -150, z: 150, name: 'the bypass scrub' }, { x: -380, z: -120, name: 'the north wash' },
+  { x: -470, z: 30, name: 'missions.bounty.sites.westFence' }, { x: -205, z: -135, name: 'missions.bounty.sites.northCrossing' }, { x: -420, z: 150, name: 'missions.bounty.sites.southFlats' },
+  { x: -545, z: 62, name: 'missions.bounty.sites.basinEdge' }, { x: -150, z: 150, name: 'missions.bounty.sites.bypassScrub' }, { x: -380, z: -120, name: 'missions.bounty.sites.northWash' },
 ];
 const BOUNTY_NAMES = ['"Dutch" Malloy', 'Hattie Crane', 'One-Eye Bishop', '"Silk" Varga', 'Tom Ashdown', 'Marta Vey'];
 
@@ -219,15 +220,15 @@ function bountyDef(): MissionDef {
       name = BOUNTY_NAMES[Math.floor(Math.random() * BOUNTY_NAMES.length)];
       return [
         run((cx) => {
-          cx.hud.toast(`Wanted: ${name}, last seen at ${site.name}.`, 'info');
+          cx.hud.toast(t('missions.bounty.wanted', { name, place: t(site.name) }), 'info');
           const kinds = ['gunner', 'enforcer', 'gunner', 'enforcer'] as const;
           kinds.forEach((kind, i) => {
             if (!cx.collision.nav.sampleRing(site.x, site.z, 2, 10, spot)) return;
             cx.hostiles.spawn(kind, spot.x, spot.z, { group: 'm:bounty', brain: 'guard', health: i === 0 ? 2.4 : 1 });
           });
         }),
-        goTo(site, 45, `Ride out to ${site.name}`),
-        eliminate('bounty', `Bring in ${name} and the gang`),
+        { ...goTo(site, 45, 'missions.bounty.rideOut'), text: () => t('missions.bounty.rideOut', { place: t(site.name) }) },
+        { ...eliminate('bounty', 'missions.bounty.bringIn'), text: () => t('missions.bounty.bringIn', { name }) },
       ];
     },
   };
@@ -279,15 +280,15 @@ const henge: MissionDef = {
     setup((c) => {
       c.wanted.suspended = true;
       c.audio.spirit();
-      c.hud.subtitle('The stones', 'You carry pieces of the moon. Show us you can keep them.', 4);
+      c.hud.subtitle(t('speakers.stones'), t('missions.henge.stonesSay'), 4);
     }),
     setWeather('bloodmoon'),
-    wait(2.5, 'The stones are waking…'),
+    wait(2.5, 'missions.henge.waking'),
     spawn('trial', ring(4, 11, 0)),
-    eliminate('trial', 'Outlast the first circle'),
+    eliminate('trial', 'missions.henge.circle1'),
     run((c) => c.audio.spirit()),
     spawn('trial', ring(5, 12, 0.6)),
-    eliminate('trial', 'Outlast the second circle'),
+    eliminate('trial', 'missions.henge.circle2'),
   ],
   onComplete: (c) => {
     let marked = 0;
@@ -296,7 +297,7 @@ const henge: MissionDef = {
       c.progress.flags.add(`hint:${i}`);
       marked++;
     }
-    c.hud.banner({ kicker: 'MOONFALL TRIAL', title: 'THE STONES ARE QUIET', sub: marked ? `${marked} shard${marked > 1 ? 's' : ''} marked on your map` : '+$300', tone: 'passed' });
+    c.hud.banner({ kicker: upper(t('missions.henge.title')), title: t('missions.henge.quiet'), sub: marked ? t('missions.henge.marked', { count: marked }) : `+${money(300)}`, tone: 'passed' });
     c.audio.missionPassed();
   },
 };
@@ -308,6 +309,7 @@ export interface ActivityTrigger {
   id: string;
   x: number;
   z: number;
+  /** Translation key of the prompt (see `activityLabel`). */
   label: string;
   /** Must be driving to start (races). */
   vehicle: boolean;
@@ -318,10 +320,15 @@ export interface ActivityTrigger {
 }
 
 export const ACTIVITY_TRIGGERS: readonly ActivityTrigger[] = [
-  ...COURSES.map((co) => ({ id: co.id, x: co.start.x, z: co.start.z, label: `Race: ${co.title}`, vehicle: true, stake: 0, shards: 0 })),
-  { id: 'gallery', x: ANCHORS.galleryStand.x, z: ANCHORS.galleryStand.z, label: 'Shooting gallery: Bottle Line', vehicle: false, stake: 0, shards: 0 },
-  { id: 'duel', x: ANCHORS.duelPlayer.x, z: ANCHORS.duelPlayer.z, label: `Duel at High Noon ($${STAKE} stake)`, vehicle: false, stake: STAKE, shards: 0 },
-  { id: 'bounty', x: ANCHORS.bountyBoard.x, z: ANCHORS.bountyBoard.z, label: 'Take a bounty from the board', vehicle: false, stake: 0, shards: 0 },
-  { id: 'arena', x: ANCHORS.arenaTotem.x, z: ANCHORS.arenaTotem.z + 1.6, label: 'Enter the Nightfall Arena', vehicle: false, stake: 0, shards: 0 },
-  { id: 'henge', x: HENGE.x, z: HENGE.z, label: 'Touch the altar', vehicle: false, stake: 0, shards: 3 },
+  ...COURSES.map((co) => ({ id: co.id, x: co.start.x, z: co.start.z, label: 'activities.trigger.race', vehicle: true, stake: 0, shards: 0 })),
+  { id: 'gallery', x: ANCHORS.galleryStand.x, z: ANCHORS.galleryStand.z, label: 'activities.trigger.gallery', vehicle: false, stake: 0, shards: 0 },
+  { id: 'duel', x: ANCHORS.duelPlayer.x, z: ANCHORS.duelPlayer.z, label: 'activities.trigger.duel', vehicle: false, stake: STAKE, shards: 0 },
+  { id: 'bounty', x: ANCHORS.bountyBoard.x, z: ANCHORS.bountyBoard.z, label: 'activities.trigger.bounty', vehicle: false, stake: 0, shards: 0 },
+  { id: 'arena', x: ANCHORS.arenaTotem.x, z: ANCHORS.arenaTotem.z + 1.6, label: 'activities.trigger.arena', vehicle: false, stake: 0, shards: 0 },
+  { id: 'henge', x: HENGE.x, z: HENGE.z, label: 'activities.trigger.henge', vehicle: false, stake: 0, shards: 3 },
 ];
+
+/** The prompt / map label for an activity trigger in the active language. */
+export function activityLabel(tr: ActivityTrigger): string {
+  return t(tr.label, { title: t(k('missions', tr.id, 'title')), stake: money(tr.stake) });
+}

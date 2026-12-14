@@ -1,0 +1,481 @@
+{
+  "page": {
+    "gameTitle": "{title} | Mystical Western Arcade",
+    "gameDescription": "{title}: {line} Ein kleines Browserspiel der Mystical Western Arcade.",
+    "catalogTitle": "Katalog der Sternwarte | Mystical Western Arcade",
+    "catalogDescription": "Neunzig kleine Browserspiele in der Mystical Western Arcade: Timing, Deduktion, Raumrätsel, Planung, Simulation, Erkundung, Action, Gedächtnis, Duelle und Tüftelei."
+  },
+  "shell": {
+    "status": "Status",
+    "controls": "Steuerung",
+    "backToCatalog": "← Katalog",
+    "playfield": "Spielfeld von {title}",
+    "wellPlayed": "Gut gespielt",
+    "notThisTime": "Diesmal nicht",
+    "loadFailTitle": "Diese Karte lädt nicht",
+    "loadFailBody": "Lade die Seite neu. Klappt es weiterhin nicht, geh zurück zum Katalog und wähle ein anderes Spiel.",
+    "notDrawn": "Diese Karte ist noch nicht gezogen"
+  },
+  "catalog": {
+    "backHome": "← Arcade-Startseite",
+    "title": "Katalog der Sternwarte",
+    "lead": "{fresh} neue Spiele und die ursprünglichen zehn. Jedes ist ein vollständiges kleines Spiel: auf dem ersten Bildschirm gelernt, eine Runde gespielt, gleich noch mal.",
+    "search": "Spiele suchen",
+    "filterLabel": "Nach Spielart filtern",
+    "all": "Alle",
+    "originalTen": "Die ersten zehn",
+    "count": {
+      "one": "{count} Spiel",
+      "other": "{count} Spiele"
+    },
+    "noMatch": "Kein Spiel passt. Leere die Suche oder wähle eine andere Spielart.",
+    "playAria": "{title} spielen",
+    "suitOf": "Farbe: {suit}"
+  },
+  "categories": {
+    "timing": {
+      "name": "Gespür",
+      "suit": "Glocken",
+      "blurb": "Ein gut gewählter Moment entscheidet."
+    },
+    "deduction": {
+      "name": "Deduktion",
+      "suit": "Laternen",
+      "blurb": "Hinweise rein, eine Antwort raus."
+    },
+    "spatial": {
+      "name": "Raum",
+      "suit": "Tafelberge",
+      "blurb": "Formen, Wege und Passform."
+    },
+    "planning": {
+      "name": "Planung",
+      "suit": "Planwagen",
+      "blurb": "Erst entscheiden, dann zuschauen."
+    },
+    "simulation": {
+      "name": "Simulation",
+      "suit": "Brunnen",
+      "blurb": "Stups ein lebendes System an."
+    },
+    "exploration": {
+      "name": "Erkundung",
+      "suit": "Kompasse",
+      "blurb": "Unbekanntes Land, kurze Sicht."
+    },
+    "action": {
+      "name": "Action",
+      "suit": "Sporen",
+      "blurb": "Erst die Hände, dann der Kopf."
+    },
+    "memory": {
+      "name": "Gedächtnis",
+      "suit": "Sterne",
+      "blurb": "Behalte es im Kopf."
+    },
+    "duel": {
+      "name": "Duell",
+      "suit": "Schwerter",
+      "blurb": "Ein Gegner, der zurückschlägt."
+    },
+    "craft": {
+      "name": "Tüftelei",
+      "suit": "Zahnräder",
+      "blurb": "Bau es, dann urteilt die Physik."
+    }
+  },
+  "concepts": {
+    "noon-draw": {
+      "title": "Duell um zwölf",
+      "line": "Warte auf die Glocke und zieh schneller als der Revolverheld."
+    },
+    "windmill-gap": {
+      "title": "Durch die Flügel",
+      "line": "Schnipp einen Kiesel durch die Lücken einer drehenden Windmühle."
+    },
+    "telegraph-taps": {
+      "title": "Telegrafentakt",
+      "line": "Lausche dem Rhythmus in der Leitung und tippe ihn nach."
+    },
+    "hoofbeat": {
+      "title": "Hufschlag",
+      "line": "Halte den Trab, wenn der Takt verstummt."
+    },
+    "pour-the-shot": {
+      "title": "Bis zum Strich",
+      "line": "Halte zum Einschenken, lass am Strich los, den du nicht mehr siehst."
+    },
+    "lasso-loop": {
+      "title": "Lassowurf",
+      "line": "Pass den Wurf ab, damit die Schlinge über den Stier fällt."
+    },
+    "fuse-walk": {
+      "title": "Kurze Lunte",
+      "line": "Lösch jede brennende Lunte so spät, wie du dich traust."
+    },
+    "count-to-seven": {
+      "title": "Zähl bis sieben",
+      "line": "Stopp eine verborgene Uhr bei genau sieben Sekunden."
+    },
+    "roundhouse": {
+      "title": "Drehscheibe",
+      "line": "Dreh die Scheibe aufs richtige Gleis, bevor die Lok einfährt."
+    },
+    "sheriffs-gallows": {
+      "title": "Wer erschoss den Sheriff?",
+      "line": "Trag fünf Aussagen in ein Raster ein, bis ein Verdächtiger übrig bleibt."
+    },
+    "vault-cipher": {
+      "title": "Tresorcode",
+      "line": "Knack den Code aus vier Symbolen anhand der Rückmeldung des Schlosses."
+    },
+    "star-sweep": {
+      "title": "Sternenräumer",
+      "line": "Räum den Himmel ab, ohne einen versteckten Stern zu berühren."
+    },
+    "saloon-liars": {
+      "title": "Lügner im Saloon",
+      "line": "Fünf Gäste, jeder lügt oder sagt die Wahrheit. Wer ist wer?"
+    },
+    "weigh-nuggets": {
+      "title": "Nuggets wiegen",
+      "line": "Eines von neun Nuggets ist falsch. Du hast zwei Wägungen."
+    },
+    "dowsing-rod": {
+      "title": "Wünschelrute",
+      "line": "Finde die verborgene Quelle daran, wie warm sich jede Probe anfühlt."
+    },
+    "cipher-wheel": {
+      "title": "Chiffrierrad",
+      "line": "Dreh ein Messingrad, bis das Telegramm Sinn ergibt."
+    },
+    "rule-finder": {
+      "title": "Die geheime Regel",
+      "line": "Prüf Karten gegen eine geheime Regel und nenne sie dann."
+    },
+    "iron-nonogram": {
+      "title": "Brenneisen-Nonogramm",
+      "line": "Brenn das Bild anhand der Zahlen an den Rändern ein."
+    },
+    "wagon-jam": {
+      "title": "Wagenstau",
+      "line": "Schieb die Wagen beiseite, um den Postwagen zu befreien."
+    },
+    "corral-fit": {
+      "title": "Passender Pferch",
+      "line": "Setz jedes Zaunstück lückenlos in den Pferch."
+    },
+    "moonbeam-mirrors": {
+      "title": "Mondlichtspiegel",
+      "line": "Dreh die Spiegel, bis Mondlicht jede Laterne erreicht."
+    },
+    "aqueduct": {
+      "title": "Aquädukt",
+      "line": "Dreh die Steinrinnen, bis Wasser jeden Trog erreicht."
+    },
+    "lantern-row": {
+      "title": "Laternenreihe",
+      "line": "Jeder Klick schaltet eine Laterne und ihre Nachbarn um. Zünde alle an."
+    },
+    "map-fold": {
+      "title": "Karte falten",
+      "line": "Falte die Papierkarte, bis jede Markierung auf einer anderen liegt."
+    },
+    "dice-drift": {
+      "title": "Rollender Würfel",
+      "line": "Roll einen Würfel übers Raster, bis seine Seiten die Marken treffen."
+    },
+    "powder-push": {
+      "title": "Pulverfässer",
+      "line": "Schieb die Pulverfässer auf die markierten Felder."
+    },
+    "orrery-rings": {
+      "title": "Planetariumsringe",
+      "line": "Dreh die verschachtelten Messingringe, bis die Lücken fluchten."
+    },
+    "mail-route": {
+      "title": "Postroute",
+      "line": "Zieh eine Spur, die jede Poststation vor der Dämmerung erreicht."
+    },
+    "pack-the-wagon": {
+      "title": "Wagen beladen",
+      "line": "Belade den Wagen für den Treck, ohne die Achse zu brechen."
+    },
+    "shift-roster": {
+      "title": "Schichtplan",
+      "line": "Teil jeden Mann einer Schicht zu, damit kein Posten leer bleibt."
+    },
+    "program-courier": {
+      "title": "Kurier programmieren",
+      "line": "Reih die Züge des Kuriers auf, drück Los und sieh ihm zu."
+    },
+    "barn-raising": {
+      "title": "Scheunenbau",
+      "line": "Ordne die Arbeiten so, dass nichts vor seinem Fundament gebaut wird."
+    },
+    "fair-calendar": {
+      "title": "Jahrmarktkalender",
+      "line": "Wähl die Jahrmarktstermine, die sich nicht überschneiden und am meisten bringen."
+    },
+    "telegraph-lines": {
+      "title": "Telegrafenleitungen",
+      "line": "Verbinde alle Städte, ohne das Budget zu sprengen."
+    },
+    "drive-pace": {
+      "title": "Viehtrieb",
+      "line": "Leg jeden Tag das Tempo fest, damit die Herde lebend den Markt erreicht."
+    },
+    "crop-rotation": {
+      "title": "Fruchtfolge",
+      "line": "Bepflanze vier Jahreszeiten, ohne ein Feld auszulaugen."
+    },
+    "saloon-prices": {
+      "title": "Saloonpreise",
+      "line": "Leg den Preis für einen Drink fest und sieh, wie die Gäste reagieren."
+    },
+    "pump-house": {
+      "title": "Pumpenhaus",
+      "line": "Halte den Tank voll, während der Durst der Stadt steigt und fällt."
+    },
+    "firebreak": {
+      "title": "Brandschneise",
+      "line": "Schlag Schneisen ins trockene Gestrüpp, bevor das Feuer dreht."
+    },
+    "coyote-balance": {
+      "title": "Kojoten und Hasen",
+      "line": "Setz das Kopfgeld so, dass Kojoten und Hasen das Jahr überleben."
+    },
+    "fever-town": {
+      "title": "Fieberstadt",
+      "line": "Schließ Türen und schick Ärzte, bevor das Fieber die Stadt leert."
+    },
+    "boomtown-market": {
+      "title": "Goldrauschmarkt",
+      "line": "Kauf billig in einem Lager und verkauf teuer im nächsten."
+    },
+    "observatory-power": {
+      "title": "Sternwartenstrom",
+      "line": "Verteil eine schwächelnde Batterie auf Lampe, Motor und Kühlung."
+    },
+    "rail-depot": {
+      "title": "Güterbahnhof",
+      "line": "Belade Waggons und schick Züge los, damit sich nichts staut."
+    },
+    "ice-house": {
+      "title": "Eiskeller",
+      "line": "Öffne und schließe die Lüftung, damit das Eis den Sommer übersteht."
+    },
+    "fog-mesa": {
+      "title": "Nebelberg",
+      "line": "Überquere den Tafelberg – der Nebel lichtet sich nur um deine Laterne."
+    },
+    "cave-echo": {
+      "title": "Höhlenecho",
+      "line": "Ruf ins Dunkel und finde den Weg anhand der Echos."
+    },
+    "star-wander": {
+      "title": "Sternenwanderung",
+      "line": "Streif über den Himmel und vervollständige die verborgenen Sternbilder."
+    },
+    "ghost-town-rooms": {
+      "title": "Geisterstadt",
+      "line": "Öffne die Türen einer toten Stadt und finde den einen sicheren Schlüssel."
+    },
+    "compass-maze": {
+      "title": "Kompasslabyrinth",
+      "line": "Finde den Ausgang mit Kompass und Schrittzähler."
+    },
+    "sandstorm-beacons": {
+      "title": "Leuchtfeuer im Sturm",
+      "line": "Entzünde Leuchtfeuer, um weiter zu sehen, bevor der Sturm kommt."
+    },
+    "deep-shaft": {
+      "title": "Tiefer Schacht",
+      "line": "Grab nach Erz und komm mit Luft zum Atmen wieder raus."
+    },
+    "trail-events": {
+      "title": "Abenteuer am Trail",
+      "line": "Wähl Abzweigungen und stell dich allem, was der Weg bringt."
+    },
+    "salt-mirage": {
+      "title": "Salzspiegelung",
+      "line": "Finde das echte Wasser zwischen den Luftspiegelungen einer Salzwüste."
+    },
+    "bullet-moon": {
+      "title": "Kugelmond",
+      "line": "Lenk deine Laterne durch den langsamen Kugelhagel des Mondes."
+    },
+    "tumble-run": {
+      "title": "Steppenläufer",
+      "line": "Wechsel zwischen drei Bahnen, immer vor den Steppenrollern."
+    },
+    "dust-devil": {
+      "title": "Staubteufel",
+      "line": "Lass einen Wirbel wachsen, indem du alles schluckst, was kleiner ist."
+    },
+    "gatling-gallery": {
+      "title": "Gatling-Schießbude",
+      "line": "Triff die Ziele, verschone die Bürger, spar Munition."
+    },
+    "vulture-glide": {
+      "title": "Geiergleitflug",
+      "line": "Eine Taste hebt den Geier durch die Felsnadeln der Schlucht."
+    },
+    "herding-dog": {
+      "title": "Hütehund",
+      "line": "Lauf mit dem Hund um die Herde und treib sie in den Pferch."
+    },
+    "spark-chain": {
+      "title": "Kettenfunke",
+      "line": "Ein Funke, eine Chance, das ganze Feld zu zünden."
+    },
+    "gopher-holes": {
+      "title": "Präriehunde hauen",
+      "line": "Hau die Präriehunde, lass den Hut des Sheriffs in Ruhe."
+    },
+    "comet-sling": {
+      "title": "Kometenschleuder",
+      "line": "Schleuder einen Kometen um Planeten herum ins Ziel."
+    },
+    "tarot-pairs": {
+      "title": "Tarot-Paare",
+      "line": "Deck die Karten auf und finde jedes Arkana-Paar."
+    },
+    "shell-game": {
+      "title": "Hütchenspiel",
+      "line": "Behalte das Nugget im Auge, während die Becher gleiten."
+    },
+    "constellation-recall": {
+      "title": "Sternbild merken",
+      "line": "Eine Figur blitzt am Himmel auf – zeichne sie nach."
+    },
+    "bell-tower": {
+      "title": "Glockenturm",
+      "line": "Wiederhole die Reihenfolge der Stadtglocken."
+    },
+    "spot-the-change": {
+      "title": "Was ist anders?",
+      "line": "Die Stadt ändert sich im Wimpernschlag. Was hat sich bewegt?"
+    },
+    "wanted-posters": {
+      "title": "Steckbriefe",
+      "line": "Präg dir den Steckbrief ein und erkenne den Gesetzlosen in der Reihe."
+    },
+    "brand-sequence": {
+      "title": "Brandzeichen-Folge",
+      "line": "Finde heraus, welches Zeichen in jeder Reihe als Nächstes kommt."
+    },
+    "running-count": {
+      "title": "Mitzählen",
+      "line": "Zähl laufend mit, während Karten vorbeifliegen."
+    },
+    "lantern-path": {
+      "title": "Laternenpfad",
+      "line": "Laternen zeigen den Weg nur einmal. Geh ihn aus dem Gedächtnis."
+    },
+    "canyon-connect": {
+      "title": "Vier im Canyon",
+      "line": "Lass Steine fallen und bring vier in eine Reihe, bevor es der Gegner tut."
+    },
+    "mesa-draughts": {
+      "title": "Tafelberg-Dame",
+      "line": "Überspring die Steine des Gegners auf einem kleinen Brett."
+    },
+    "stone-piles": {
+      "title": "Steinhaufen",
+      "line": "Nimm Steine von den Haufen – wer den letzten nimmt, verliert."
+    },
+    "land-grab": {
+      "title": "Landnahme",
+      "line": "Steck Claims ab und zäune mehr Land ein als der Gegner."
+    },
+    "bluff-dice": {
+      "title": "Bluffwürfel",
+      "line": "Biete auf verdeckte Würfel, entlarve den Bluff, bewahr die Nerven."
+    },
+    "tarot-trick": {
+      "title": "Tarot-Stiche",
+      "line": "Mach Stiche mit einer Hand voll Tarotkarten."
+    },
+    "marshal-chase": {
+      "title": "Marshal-Jagd",
+      "line": "Stell den Gesetzlosen auf einem Plan voller Hintergassen."
+    },
+    "gavel-auction": {
+      "title": "Zum Ersten, zum Zweiten",
+      "line": "Biete auf Posten gegen Rivalen mit verdecktem Budget."
+    },
+    "sowing-pits": {
+      "title": "Saatmulden",
+      "line": "Säe Samen durch die Mulden und erobere den Vorrat des Gegners."
+    },
+    "sand-channels": {
+      "title": "Sandrinnen",
+      "line": "Zeichne Rampen, damit fallender Sand jeden Becher füllt."
+    },
+    "plank-bridge": {
+      "title": "Bohlenbrücke",
+      "line": "Setz Pfeiler, damit der Wagen die Spannweite überquert."
+    },
+    "domino-fall": {
+      "title": "Dominoeffekt",
+      "line": "Stell die Steine so auf, dass ein Stoß alle umwirft."
+    },
+    "wind-cannon": {
+      "title": "Kanone im Wind",
+      "line": "Stell Winkel und Ladung ein, lies den Wind, triff das Ziel."
+    },
+    "balance-mobile": {
+      "title": "Mobile im Gleichgewicht",
+      "line": "Häng die Gewichte so, dass das Mobile waagerecht hängt."
+    },
+    "canal-lock": {
+      "title": "Kanalschleuse",
+      "line": "Öffne die Schütze in der richtigen Reihenfolge, um den Kahn zu heben."
+    },
+    "cog-train": {
+      "title": "Räderwerk",
+      "line": "Lass die Zahnräder greifen, bis sich das letzte richtig herum dreht."
+    },
+    "rope-cut": {
+      "title": "Seil kappen",
+      "line": "Kapp die Seile der Reihe nach, damit die Laterne in die Lampe fällt."
+    },
+    "pigment-mix": {
+      "title": "Farben mischen",
+      "line": "Misch die drei Pigmente passend zum Sonnenuntergangsmuster."
+    }
+  },
+  "originals": {
+    "unfall": {
+      "line": "Ein Spiel mit der Zeitlinse"
+    },
+    "mystical-western-tanks": {
+      "line": "Panzerkampf in der 3D-Arena"
+    },
+    "mystical-western-vice": {
+      "line": "Einbruch der Nacht in 3D"
+    },
+    "mystical-western-space-invaders": {
+      "line": "Verteidige das Raster"
+    },
+    "mystical-western-overdrive": {
+      "line": "Verbrenn die Reserve. Nimm den Grat."
+    },
+    "paradox-room": {
+      "line": "Wo der Boden ist, ist Ansichtssache."
+    },
+    "ghost-signal": {
+      "line": "Erinnerungen lügen. Zeitstempel nicht."
+    },
+    "blackout-protocol": {
+      "line": "Licht aus. Die Dunkelheit gehört dir."
+    },
+    "void-survivor": {
+      "line": "Füttere die Leere. Brich den Schwarm."
+    },
+    "mystical-western-jump": {
+      "line": "Mystical-Western-Plattformer"
+    }
+  }
+}

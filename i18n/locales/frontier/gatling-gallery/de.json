@@ -1,0 +1,47 @@
+{
+  "how": "Ziele und tippe zum Feuern: Kugeln brauchen Zeit, also halte bei den laufenden roten Banditen vor. Verschone die blassen Städter, zähle deine Kugeln und lade nach, bevor die Trommel leer ist.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Auf diese Stelle feuern"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Leertaste",
+        "R"
+      ],
+      "action": "Zielen, feuern, nachladen"
+    }
+  ],
+  "hud": {
+    "bounty": "Kopfgeld",
+    "time": "Zeit",
+    "ammo": "Munition",
+    "strikes": "Patzer"
+  },
+  "game": {
+    "townsfolkHit": "Ein Städter! -$100",
+    "reloading": "Lade nach…",
+    "reserve": "Vorrat: {n}",
+    "reload": "NACHLADEN (R)",
+    "legendOutlaw": "Rot + Kreuz = Bandit",
+    "legendTownsfolk": "Blass + Ring = Städter, nicht schießen",
+    "legendLead": "Vorhalten: Kugeln brauchen Zeit",
+    "winTitle": "Schießbude leergeräumt",
+    "winDetail": {
+      "one": "Du hast ${bounty} kassiert. Treffer: {hits} bei {count} Schuss.",
+      "other": "Du hast ${bounty} kassiert. Treffer: {hits} bei {count} Schüssen."
+    },
+    "strikesTitle": "Städter getroffen",
+    "strikesDetail": "Drei Städter wurden getroffen. Der Sheriff schließt die Schießbude.",
+    "dryTitle": "Keine Kugeln mehr",
+    "dryDetail": "Leergeschossen bei ${bounty} von ${goal}.",
+    "timeTitle": "Die Zeit ist um",
+    "timeDetail": "Die Schießbude schloss bei ${bounty} von ${goal}."
+  }
+}

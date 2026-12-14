@@ -1,0 +1,45 @@
+{
+  "how": "Tippe ein Gewicht an, dann eine Kerbe am Stab, um es aufzuhängen. Jedes Gewicht zieht mit seiner Zahl mal seinem Abstand zur Mitte, und beide Seiten müssen gleich stark ziehen. Häng alle Gewichte auf, bevor die Zeit abläuft.",
+  "controls": [
+    {
+      "keys": [
+        "Gewicht antippen"
+      ],
+      "action": "Es aufnehmen"
+    },
+    {
+      "keys": [
+        "Kerbe antippen"
+      ],
+      "action": "Dort aufhängen"
+    },
+    {
+      "keys": [
+        "Hängendes Gewicht antippen"
+      ],
+      "action": "Es zurücknehmen"
+    }
+  ],
+  "hud": {
+    "mobile": "Hängemobile",
+    "time": "Zeit"
+  },
+  "game": {
+    "mobileAria": "Hängendes Mobile",
+    "slotLeft": "Kerbe links {d}",
+    "slotRight": "Kerbe rechts {d}",
+    "slotLeftHung": "Kerbe links {d}, Gewicht {w}",
+    "slotRightHung": "Kerbe rechts {d}, Gewicht {w}",
+    "weightAria": "Gewicht {w}",
+    "intro": "Tippe ein Gewicht an, dann eine Kerbe. Gewicht × Abstand links muss rechts gleich sein.",
+    "pickFirst": "Nimm zuerst ein Gewicht vom Tablett.",
+    "level": "Im Lot! Das Mobile hängt still.",
+    "winTitle": "Hängt im Lot",
+    "winDetail": {
+      "one": "{count} Mobile ausbalanciert.",
+      "other": "Alle {count} Mobiles ausbalanciert."
+    },
+    "loseTitle": "Zu Boden gekracht",
+    "loseDetail": "Mobile {n} war nicht rechtzeitig im Gleichgewicht."
+  }
+}

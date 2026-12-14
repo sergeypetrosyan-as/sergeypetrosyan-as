@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma"
+  },
+  "nav": {
+    "arcadeShort": "← Arcade",
+    "backToArcade": "Volver a MYSTICAL WESTERN ARCADE",
+    "catalog": "Catálogo",
+    "backToCatalog": "Volver al catálogo"
+  },
+  "actions": {
+    "play": "Jugar",
+    "playAgain": "Jugar de nuevo",
+    "pause": "Pausa",
+    "resume": "Reanudar",
+    "restart": "Reiniciar",
+    "settings": "Ajustes",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "continue": "Continuar",
+    "done": "Listo",
+    "retry": "Reintentar",
+    "next": "Siguiente"
+  },
+  "sound": {
+    "label": "Sonido",
+    "on": "Sonido activado",
+    "off": "Sonido desactivado"
+  },
+  "status": {
+    "loading": "Cargando…"
+  },
+  "score": "Puntuación",
+  "best": "Récord"
+}

@@ -3,8 +3,8 @@
   "title": "Roundhouse",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:40:13.699Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:24.745Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:3981/games/roundhouse/"
+      "detail": "http://localhost:5408/games/roundhouse/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2250,\"title\":\"Every engine stabled\",\"detail\":\"18 engines in, 0 wrecked.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2250,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":18,\"wrecks\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Roundhouse wrecked\",\"detail\":\"0 engines stabled before the third wreck.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

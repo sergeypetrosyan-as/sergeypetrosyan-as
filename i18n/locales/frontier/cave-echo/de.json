@@ -1,0 +1,51 @@
+{
+  "how": "Die Höhle ist dunkel. Drücke „Echo“, um zu hören, wie weit jede Richtung reicht, bis eine Wand zurückhallt, und geh dann zum Sternausgang. Schritte, Anstoßen und Echos kosten Luft.",
+  "controls": [
+    {
+      "keys": [
+        "← ↑ ↓ →",
+        "WASD"
+      ],
+      "action": "Ein Feld gehen"
+    },
+    {
+      "keys": [
+        "Leertaste",
+        "Echo-Schaltfläche"
+      ],
+      "action": "Echo in alle vier Richtungen (2 Luft)"
+    }
+  ],
+  "hud": {
+    "cave": "Höhle",
+    "air": "Luft"
+  },
+  "game": {
+    "ping": "Echo",
+    "hint": "Pfeile: gehen. Leertaste: Echo ({cost} Luft).",
+    "caveIntro": "Höhle {n}: Finde im Dunkeln den Sternausgang.",
+    "noAir": "Zu wenig Luft für ein Echo.",
+    "echoes": "Echos: {list}",
+    "echoDir": "{d} {n}",
+    "listSep": ", ",
+    "winTitle": "Hinaus ins Sternenlicht",
+    "winSummary": "Alle drei Höhlen durchquert, {air} Luft übrig.",
+    "loseTitle": "Die Luft ging aus",
+    "loseSummary": {
+      "one": "In Höhle {cave} fehlte dir noch {count} Schritt zum Ausgang.",
+      "other": "In Höhle {cave} fehlten dir noch {count} Schritte zum Ausgang."
+    }
+  },
+  "dir": {
+    "up": "oben",
+    "right": "rechts",
+    "down": "unten",
+    "left": "links"
+  },
+  "thud": {
+    "up": "Rums. Oben ist eine Wand.",
+    "right": "Rums. Rechts ist eine Wand.",
+    "down": "Rums. Unten ist eine Wand.",
+    "left": "Rums. Links ist eine Wand."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "how": "Ein Nugget ist eine schwerere Fälschung. Tippe Nuggets an, um sie auf die linke oder rechte Waagschale zu legen, wiege und sieh, welche Seite sinkt. Entlarve dann die Fälschung, bevor dir die Wägungen ausgehen.",
+  "controls": [
+    {
+      "keys": [
+        "Nugget antippen"
+      ],
+      "action": "Wechseln: neben der Waage, linke Schale, rechte Schale"
+    },
+    {
+      "keys": [
+        "Wiegen"
+      ],
+      "action": "Schalen vergleichen"
+    },
+    {
+      "keys": [
+        "Fälschung benennen"
+      ],
+      "action": "Ein Nugget beschuldigen"
+    }
+  ],
+  "hud": {
+    "round": "Runde",
+    "weighingsLeft": "Wägungen übrig"
+  },
+  "game": {
+    "weigh": "Wiegen",
+    "accuse": "Fälschung benennen",
+    "cancel": "Anklage zurückziehen",
+    "noteAccuse": "Tippe das Nugget an, das du für schwerer hältst. Ein Fehlgriff beendet die Runde.",
+    "notePlace": "Die Fälschung ist schwerer. Tippe ein Nugget an, um es nach links, nach rechts oder zurück zu legen. Beide Schalen brauchen gleich viele.",
+    "markLeft": "L ◀",
+    "markRight": "▶ R",
+    "nuggetOff": "Nugget {n}, neben der Waage",
+    "nuggetLeft": "Nugget {n}, linke Schale",
+    "nuggetRight": "Nugget {n}, rechte Schale",
+    "left": "Links: {n}",
+    "right": "Rechts: {n}",
+    "logLevel": "{i}. {left} gegen {right}: Gleichgewicht, die Fälschung liegt nicht auf der Waage",
+    "logLeft": "{i}. {left} gegen {right}: links sinkt ◀",
+    "logRight": "{i}. {left} gegen {right}: rechts sinkt ▶",
+    "loseTitle": "Katzengold",
+    "loseDetail": "Nugget {n} war echt. Die Fälschung war Nummer {fake}.",
+    "winTitle": "Prüfer des Jahres",
+    "winDetail": {
+      "one": "Fälschung unter {total} Nuggets mit {count} Wägung gefunden.",
+      "other": "Fälschung unter {total} Nuggets mit {count} Wägungen gefunden."
+    }
+  }
+}

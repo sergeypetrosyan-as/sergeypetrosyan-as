@@ -1,0 +1,62 @@
+{
+  "how": "A ogni bivio scegli una di tre strade. Ognuna mostra il suo costo certo in cibo, acqua e morale, più i pericoli che può nascondere. Raggiungi la nona tappa senza che nessuno dei tre arrivi a zero.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Prendi una strada"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Strada a sinistra / al centro / a destra"
+    }
+  ],
+  "hud": {
+    "stop": "Tappa",
+    "supplies": "Scorte"
+  },
+  "game": {
+    "intro": "Scegli una strada. I costi certi sono indicati; la pista può riservare una sorpresa.",
+    "chance": "Possibile:",
+    "percent": "{n}%",
+    "quiet": "Un tratto senza sorprese.",
+    "loseTitle": "I carri si fermano",
+    "winTitle": "Fine del viaggio",
+    "winDetail": "Hai raggiunto l’ultima tappa con cibo {food}, acqua {water} e morale {morale}."
+  },
+  "road": {
+    "plains": "Pianura",
+    "river": "Fiume",
+    "mountain": "Montagna",
+    "town": "Città",
+    "camp": "Accampamento"
+  },
+  "event": {
+    "antelope": "I tuoi cacciatori tornano con un’antilope.",
+    "dustStorm": "Una tempesta di sabbia sferza i carri.",
+    "fish": "Il fiume brulica di pesci.",
+    "flood": "Una piena inzuppa la farina.",
+    "spring": "Una sorgente fredda riempie ogni barile.",
+    "rockslide": "Una frana seppellisce un carro di scorte.",
+    "view": "La vista dal valico solleva il morale.",
+    "thieves": "I ladri battono la strada affollata.",
+    "feast": "Banchetto e violino al saloon.",
+    "bandits": "I banditi assaltano l’accampamento di notte."
+  },
+  "res": {
+    "food": "Cibo",
+    "water": "Acqua",
+    "morale": "Morale"
+  },
+  "out": {
+    "food": "Il cibo è finito alla tappa {stop}. {log}",
+    "water": "L’acqua è finita alla tappa {stop}. {log}",
+    "morale": "Il morale è crollato alla tappa {stop}. {log}"
+  }
+}

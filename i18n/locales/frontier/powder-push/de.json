@@ -1,0 +1,49 @@
+{
+  "how": "Lauf gegen ein Pulverfass, um es ein Feld weiterzuschieben. Du kannst nur schieben, nie ziehen. Bedecke jede Sternmarke mit einem Fass, bevor die Züge ausgehen; Rückgängig kostet einen Zug.",
+  "controls": [
+    {
+      "keys": [
+        "Pfeiltasten",
+        "WASD"
+      ],
+      "action": "Schritt / schieben"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Rückgängig (kostet einen Zug)"
+    },
+    {
+      "keys": [
+        "Hof antippen"
+      ],
+      "action": "Schritt in Tipprichtung"
+    }
+  ],
+  "hud": {
+    "yard": "Hof",
+    "movesLeft": "Züge übrig"
+  },
+  "pad": {
+    "undo": "Rückgängig",
+    "restart": "Neustart (+9)"
+  },
+  "game": {
+    "yardGoal": {
+      "one": "Hof {yard} von {total}: Schieb {count} Fass auf den Stern.",
+      "other": "Hof {yard} von {total}: Schieb {count} Fässer auf die Sterne."
+    },
+    "wedged": "Ein Fass steckt in einer Ecke fest. Mach den Zug rückgängig (kostet einen Zug).",
+    "winTitle": "Hof geräumt",
+    "winSummary": {
+      "one": "Alle {total} Höfe geräumt, {count} Zug übrig.",
+      "other": "Alle {total} Höfe geräumt, {count} Züge übrig."
+    },
+    "loseTitle": "Lunte abgebrannt",
+    "loseSummary": {
+      "one": "Keine Züge mehr in Hof {yard}; {placed} von {count} Fass am Ziel.",
+      "other": "Keine Züge mehr in Hof {yard}; {placed} von {count} Fässern am Ziel."
+    }
+  }
+}

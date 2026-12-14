@@ -1,0 +1,45 @@
+{
+  "how": "Toque em uma seta para escolher uma linha de dobra e ver o resultado, depois aperte Dobrar. Os dois lados se espelham sobre a linha tracejada. Junte todas as estrelas em uma casa antes que as dobras acabem.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Escolher a linha de dobra"
+    },
+    {
+      "keys": [
+        "Dobrar",
+        "Desfazer"
+      ],
+      "action": "Confirmar ou voltar atrás"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "foldsLeft": "Dobras restantes",
+    "marksApart": "Casas com estrelas"
+  },
+  "game": {
+    "fold": "Dobrar na linha",
+    "undo": "Desfazer",
+    "after": "Depois desta dobra:",
+    "pick": "Escolha uma seta para ver a dobra.",
+    "note": "Os dois lados se espelham sobre a linha tracejada. Junte todas as estrelas.",
+    "lineCols": "Escolher a linha de dobra entre as colunas {a} e {b}",
+    "lineRows": "Escolher a linha de dobra entre as linhas {a} e {b}",
+    "winTitle": "Todas as estrelas juntas",
+    "winSummary": {
+      "one": "{count} mapa dobrado com as estrelas juntas.",
+      "many": "Os {count} mapas dobrados com as estrelas juntas.",
+      "other": "Os {count} mapas dobrados com as estrelas juntas."
+    },
+    "loseTitle": "Sem dobras",
+    "loseSummary": {
+      "one": "Mapa {map}: as estrelas ainda estavam em {count} casa.",
+      "many": "Mapa {map}: as estrelas ainda estavam em {count} casas.",
+      "other": "Mapa {map}: as estrelas ainda estavam em {count} casas."
+    }
+  }
+}

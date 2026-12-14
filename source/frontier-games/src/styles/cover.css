@@ -1,0 +1,6 @@
+/* A cover with its suit plate as live text (core/suit-cover.ts). The overlay SVG shares the cover's
+   300x500 coordinates, so the label sits on the plate at any size. */
+.mw-suitcover { position: relative; display: block; flex: none; }
+.mw-suitcover > img { display: block; }
+.mw-suit-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mw-suit { font: italic 700 19px Georgia, 'Times New Roman', var(--mw-font-body), serif; fill: var(--mw-bone); }

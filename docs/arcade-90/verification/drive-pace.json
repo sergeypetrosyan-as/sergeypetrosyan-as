@@ -3,8 +3,8 @@
   "title": "Cattle Drive Pace",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:35:30.251Z",
-  "base": "built output",
+  "at": "2026-12-13T18:00:18.700Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/drive-pace/"
+      "detail": "http://localhost:5416/games/drive-pace/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"day\":0,\"s\":{\"miles\":0,\"head\":100,\"str\":80,\"water\":70}} -> {\"day\":1,\"s\":{\"miles\":12,\"head\":100,\"str\":79,\"water\":100,\"note\":\"\"}}"
+      "detail": "{\"day\":0,\"s\":{\"miles\":0,\"head\":100,\"str\":80,\"water\":70}} -> {\"day\":1,\"s\":{\"miles\":12,\"head\":100,\"str\":79,\"water\":100,\"notes\":[]}}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":635,\"title\":\"Market by sundown\",\"detail\":\"113 miles with 70 head.\"}"
+      "detail": "{\"result\":\"win\",\"score\":635,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"miles\":113,\"count\":70}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":274,\"title\":\"The herd fell short\",\"detail\":\"Only 2 head survived; 70 were needed.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":274,\"title\":\"game.loseTitle\",\"detail\":\"game.tooFew\",\"params\":{\"count\":2,\"keep\":70}}"
     },
     {
       "name": "mobile first screen fits",

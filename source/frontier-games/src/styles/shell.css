@@ -27,7 +27,11 @@ a { color: var(--mw-rose); }
 .mw-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font: 600 0.95rem/1 var(--mw-font-slab); color: var(--mw-tan); text-decoration: none; white-space: nowrap; }
 .mw-back:hover { color: var(--mw-bone); }
 .mw-name { flex: 1; margin: 0; text-align: center; font: 700 1.05rem/1.1 var(--mw-font-slab); letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mw-tools { display: flex; gap: 6px; }
+.mw-tools { display: flex; gap: 6px; align-items: center; }
+.mw-lang { --lsw-font: var(--mw-font-slab); --lsw-bg: transparent; --lsw-line: var(--mw-ember); display: flex; }
+.mw-lang .lsw-btn { min-height: 44px; padding: 0 10px; color: var(--mw-ash); }
+.mw-lang .lsw-btn:hover { color: var(--mw-bone); }
+.mw-name { min-width: 0; }
 .mw-icon { min-height: 44px; padding: 0 12px; border: 1px solid var(--mw-ember); border-radius: 999px; background: transparent; color: var(--mw-ash); font: 600 0.82rem/1 var(--mw-font-slab); cursor: pointer; }
 .mw-icon:hover { color: var(--mw-bone); border-color: var(--mw-rose); }
 
@@ -98,5 +102,7 @@ input[type='range'] { accent-color: var(--mw-red); width: 100%; min-height: 32px
   .mw-controls li { justify-content: center; }
   .mw-name { font-size: 0.95rem; }
   .mw-icon { padding: 0 9px; }
+  .mw-lang .lsw-btn { padding: 0 7px; gap: 5px; }
+  .mw-lang .lsw-chev { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

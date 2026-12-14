@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Noon Draw: five duels. A bell rings at a random moment; draw before the gunslinger or lose the duel. */
 const DUELS = 5;
@@ -11,12 +11,12 @@ export default function noonDraw(ctx: Ctx): Instance {
   let phase: Phase = 'wait';
   let rand = makeRng(1);
   let t = 0, delay = 2, duel = 1, wins = 0, score = 0, lastMs = 0;
-  let rival = 330, msg = '';
+  let rival = 330;
 
-  const bell = h('div', { class: 'nd-bell', 'aria-hidden': 'true' }, 'BELL');
+  const bell = h('div', { class: 'nd-bell', 'aria-hidden': 'true' }, ctx.text('game.bell'));
   const say = h('p', { class: 'mw-big nd-say', role: 'status' });
   const sub = h('p', { class: 'mw-note' });
-  const draw = h('button', { class: 'mw-btn primary nd-draw', type: 'button', 'data-draw': '' }, 'Draw');
+  const draw = h('button', { class: 'mw-btn primary nd-draw', type: 'button', 'data-draw': '' }, ctx.text('game.draw'));
   const style = h('style', null, `
     .nd-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100%;text-align:center}
     .nd-bell{width:96px;height:96px;display:grid;place-items:center;border-radius:50% 50% 12px 12px;border:3px solid var(--mw-ember);color:var(--mw-smoke);font:700 .9rem var(--mw-font-slab);background:var(--mw-night)}
@@ -26,38 +26,39 @@ export default function noonDraw(ctx: Ctx): Instance {
   const wrap = h('div', { class: 'nd-wrap', 'data-phase': 'wait' }, bell, say, sub, draw);
   ctx.root.append(style, wrap);
 
-  function show(text: string, note: string): void { say.textContent = text; sub.textContent = note; wrap.dataset.phase = phase; }
-  function hud(): void { ctx.hud('Duel', `${duel}/${DUELS}`); ctx.hud('Won', wins); ctx.hud('Score', score); }
+  /** Both lines are translation keys, so they re-translate live if the language changes mid-duel. */
+  function show(text: string, note: string, params?: I18nParams): void { ctx.bind(say, text, params); ctx.bind(sub, note, params); wrap.dataset.phase = phase; }
+  function hud(): void { ctx.hud('hud.duel', `${duel}/${DUELS}`); ctx.hud('hud.won', wins); ctx.hud('common:score', score); }
 
   function beginDuel(): void {
     phase = 'wait'; t = 0; delay = 1.2 + rand() * 2.4; rival = Math.max(240, 360 - duel * 18 + rand() * 40);
-    show('Wait for the bell…', 'Tap too soon and the duel is lost.');
+    show('game.wait', 'game.waitNote');
   }
-  function endDuel(won: boolean, text: string): void {
-    phase = 'result'; t = 0; msg = text;
+  function endDuel(won: boolean, note: string, params?: I18nParams): void {
+    phase = 'result'; t = 0;
     if (won) { wins++; ctx.sfx('good'); } else ctx.sfx('bad');
-    show(won ? 'You win the duel' : 'You lose the duel', msg);
+    show(won ? 'game.duelWon' : 'game.duelLost', note, params);
     hud();
   }
   /** The one player action: tap, click or Space. */
   function press(): void {
     if (ctx.finished) return;
-    if (phase === 'wait') { endDuel(false, 'You drew before the bell. A false start loses.'); return; }
+    if (phase === 'wait') { endDuel(false, 'game.falseStart'); return; }
     if (phase === 'bell') {
       lastMs = Math.round(t * 1000);
       const won = lastMs < rival;
       if (won) score += Math.max(50, Math.round(1000 - lastMs));
-      endDuel(won, `You: ${lastMs} ms. Gunslinger: ${Math.round(rival)} ms.`);
+      endDuel(won, 'game.times', { you: lastMs, rival: Math.round(rival) });
     }
   }
   function update(dt: number): void {
     t += dt;
-    if (phase === 'wait' && t >= delay) { phase = 'bell'; t = 0; ctx.sfx('tap'); show('NOW!', 'Draw!'); }
-    else if (phase === 'bell' && t > 1.2) endDuel(false, 'Too slow. The gunslinger drew first.');
+    if (phase === 'wait' && t >= delay) { phase = 'bell'; t = 0; ctx.sfx('tap'); show('game.now', 'game.drawNow'); }
+    else if (phase === 'bell' && t > 1.2) endDuel(false, 'game.tooSlow');
     else if (phase === 'result' && t > 1.4) {
       if (duel >= DUELS || wins >= NEED || duel - wins > DUELS - NEED) {
         const result: Result = wins >= NEED ? 'win' : 'lose';
-        ctx.finish({ result, score, title: result === 'win' ? 'Fastest in town' : 'Quicker hands needed', detail: `You won ${wins} of ${duel} duels.` });
+        ctx.finish({ result, score, title: result === 'win' ? 'game.winTitle' : 'game.loseTitle', detail: 'game.summary', params: { count: duel, wins } });
       } else { duel++; hud(); beginDuel(); }
     }
   }

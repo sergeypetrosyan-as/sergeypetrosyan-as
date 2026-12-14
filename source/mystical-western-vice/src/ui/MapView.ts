@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import type { Vec2 } from '../game/Types';
 import { BOUNDS, PLACES, type Place } from '../world/WorldMap';
 import type { MapBlock } from '../world/WorldLayout';
@@ -115,7 +116,7 @@ export class MapView {
     for (const p of PLACES) {
       const known = this.isKnown(p);
       const x = sx(p.x), y = sz(p.z) - Math.min(18, p.radius * s * 0.5) - 6;
-      g.font = `${p.kind === 'town' ? 700 : 600} ${p.kind === 'town' ? 13 : 11}px "Zilla Slab", Georgia, serif`;
+      g.font = canvasFont(`${p.kind === 'town' ? 700 : 600} ${p.kind === 'town' ? 13 : 11}px "Zilla Slab", Georgia, serif`);
       const label = known ? p.name.toUpperCase() : '?';
       g.lineWidth = 3.5;
       g.strokeStyle = 'rgba(21, 6, 7, 0.92)';
@@ -124,7 +125,7 @@ export class MapView {
       g.fillText(label, x, y);
     }
 
-    g.font = '600 10px "Zilla Slab", Georgia, serif';
+    g.font = canvasFont('600 10px "Zilla Slab", Georgia, serif');
     g.textAlign = 'left';
     for (const m of this.state.markers) {
       const x = sx(m.x), y = sz(m.z);

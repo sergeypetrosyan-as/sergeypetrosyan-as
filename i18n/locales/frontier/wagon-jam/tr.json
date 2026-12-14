@@ -1,0 +1,44 @@
+{
+  "how": "Yolu açmak için arabaları kendi şeritlerinde sürükle. Pembe POSTA arabasını olabildiğince az hamleyle sağdaki kapıdan çıkar.",
+  "controls": [
+    {
+      "keys": [
+        "Sürükle"
+      ],
+      "action": "Arabayı şeridinde kaydır"
+    },
+    {
+      "keys": [
+        "Tab",
+        "←",
+        "→",
+        "↑",
+        "↓"
+      ],
+      "action": "Araba seç ve kaydır"
+    }
+  ],
+  "hud": {
+    "moves": "Hamle",
+    "par": "Par"
+  },
+  "game": {
+    "yard": "Araba avlusu",
+    "gate": "KAPI",
+    "mail": "POSTA",
+    "mailWagon": "Posta arabası",
+    "wagonUpDown": "Araba {n}, yukarı ve aşağı kayar",
+    "wagonLeftRight": "Araba {n}, sola ve sağa kayar",
+    "note": "Bir arabayı şeridinde sürükle (ya da seçip ok tuşlarını kullan). POSTA arabasını kapıdan çıkar.",
+    "winTitle": "Posta yolunu buldu",
+    "winDetail": {
+      "one": "Kapı {count} hamlede açıldı. Par {par} idi.",
+      "other": "Kapı {count} hamlede açıldı. Par {par} idi."
+    },
+    "loseTitle": "Sıkışıp kaldın",
+    "loseDetail": {
+      "one": "Posta kapıya varmadan {count} hamle hakkın bitti.",
+      "other": "Posta kapıya varmadan {count} hamle hakkın bitti."
+    }
+  }
+}

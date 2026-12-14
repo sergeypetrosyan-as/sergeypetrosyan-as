@@ -3,8 +3,8 @@
   "title": "Dowsing Rod",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:33:57.182Z",
-  "base": "built output",
+  "at": "2026-12-13T17:53:33.589Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/dowsing-rod/"
+      "detail": "http://localhost:5414/games/dowsing-rod/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"Water struck\",\"detail\":\"You found the spring with 3 probes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The well runs dry\",\"detail\":\"The spring was in column 2, row 6.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"col\":2,\"row\":6}}"
     },
     {
       "name": "mobile first screen fits",

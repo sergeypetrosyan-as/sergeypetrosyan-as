@@ -1,4 +1,5 @@
 import type { DialogueView, GameApi } from '../game/api.ts';
+import { firmName, num, onLangChange, t } from '../i18n.ts';
 import { clear, h, meter, reducedMotion, sfx } from './dom.ts';
 
 /** Conversation sheet: speaker, typed-on text, numbered replies, and how they feel about you. */
@@ -28,7 +29,7 @@ export function createDialogue(api: GameApi, root: HTMLElement, onOpenChange: ()
     text.textContent = view.text;
   };
 
-  const render = (v: DialogueView): void => {
+  const render = (v: DialogueView, instant = false): void => {
     name.textContent = v.speaker;
     role.textContent = v.role;
     clear(mood);
@@ -37,15 +38,15 @@ export function createDialogue(api: GameApi, root: HTMLElement, onOpenChange: ()
       if (a) {
         const firm = api.sim.firm(a.firm);
         mood.append(
-          h('span', { class: 'dl-m' }, h('span', { class: 'cap', text: 'Thinks of you' }), meter(a.opinion / 100, { centred: true, title: `${a.opinion.toFixed(0)} of ±100` })),
-          h('span', { class: 'dl-m' }, h('span', { class: 'cap', text: 'Getting by' }), meter(a.wellbeing, { tone: a.wellbeing < 0.5 ? 'is-bad' : 'is-good' })),
-          h('span', { class: 'dl-m cap', text: firm ? firm.name : 'Out of work' }),
+          h('span', { class: 'dl-m' }, h('span', { class: 'cap', text: t('people.thinksOfYou') }), meter(a.opinion / 100, { centred: true, title: t('people.opinionOf', { value: num(Math.round(a.opinion)) }) })),
+          h('span', { class: 'dl-m' }, h('span', { class: 'cap', text: t('people.gettingBy') }), meter(a.wellbeing, { tone: a.wellbeing < 0.5 ? 'is-bad' : 'is-good' })),
+          h('span', { class: 'dl-m cap', text: firm ? firmName(firm) : t('people.outOfWork') }),
         );
       }
     }
     window.clearInterval(typer);
     typer = 0;
-    if (reducedMotion() || v.text.length < 4) text.textContent = v.text;
+    if (instant || reducedMotion() || v.text.length < 4) text.textContent = v.text;
     else {
       let i = 0;
       text.textContent = '';
@@ -68,8 +69,12 @@ export function createDialogue(api: GameApi, root: HTMLElement, onOpenChange: ()
         }, h('kbd', { class: 'key', text: String(i + 1) }), h('span', { class: 'dl-o-l', text: o.label }), o.hint ? h('span', { class: 'dl-o-h num', text: o.hint }) : null),
       );
     });
-    if (!v.options.length) opts.append(h('button', { class: 'dl-opt', type: 'button', onclick: () => api.closeDialogue() }, h('kbd', { class: 'key', text: 'Esc' }), h('span', { class: 'dl-o-l', text: 'Leave it there.' })));
+    if (!v.options.length) opts.append(h('button', { class: 'dl-opt', type: 'button', onclick: () => api.closeDialogue() }, h('kbd', { class: 'key', text: 'Esc' }), h('span', { class: 'dl-o-l', text: t('dlg.common.leaveItThere') })));
   };
+  // The open conversation re-reads its (lazy) texts in the new language, without retyping.
+  onLangChange(() => {
+    if (view) render(view, true);
+  });
 
   api.events.on('dialogue', ({ view: v }) => {
     const was = !!view;

@@ -1,0 +1,33 @@
+{
+  "how": "길게 눌러 잔에 따르고 점선에서 손을 떼세요. 잔이 찰수록 선이 흐려지니 물줄기를 잘 가늠하세요. 다섯 잔 동안 흘린 양의 합계를 한도 아래로 유지하세요.",
+  "controls": [
+    {
+      "keys": [
+        "길게 누르기",
+        "스페이스"
+      ],
+      "action": "따르기"
+    },
+    {
+      "keys": [
+        "떼기"
+      ],
+      "action": "멈추기"
+    }
+  ],
+  "hud": {
+    "glass": "잔",
+    "spill": "흘린 양"
+  },
+  "game": {
+    "holdToPour": "길게 눌러 따르기",
+    "ready": "선을 기억하고 길게 눌러 따르세요",
+    "pouring": "선에 닿으면 손을 떼세요",
+    "overflow": "넘침: {amount} 초과",
+    "overLine": "선보다 {amount} 위",
+    "shortLine": "선까지 {amount} 부족",
+    "winTitle": "흔들림 없는 손",
+    "loseTitle": "카운터가 흥건하다",
+    "summary": "흘린 양 합계 {spill}, 한도 {limit}."
+  }
+}

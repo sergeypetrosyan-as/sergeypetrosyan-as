@@ -1,0 +1,48 @@
+{
+  "how": "Mire e toque para atirar: as balas levam tempo para chegar, então antecipe os foras da lei vermelhos em movimento. Poupe os moradores pálidos, conte suas balas e recarregue antes que o tambor esvazie.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Atirar naquele ponto"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Espaço",
+        "R"
+      ],
+      "action": "Mirar, atirar, recarregar"
+    }
+  ],
+  "hud": {
+    "bounty": "Recompensa",
+    "time": "Tempo",
+    "ammo": "Munição",
+    "strikes": "Faltas"
+  },
+  "game": {
+    "townsfolkHit": "Um morador! -$100",
+    "reloading": "Recarregando…",
+    "reserve": "Reserva: {n}",
+    "reload": "RECARREGAR (R)",
+    "legendOutlaw": "Vermelho + cruz = fora da lei",
+    "legendTownsfolk": "Pálido + anel = morador, não atire",
+    "legendLead": "Mire à frente: as balas levam tempo",
+    "winTitle": "Galeria limpa",
+    "winDetail": {
+      "one": "Você juntou ${bounty}. Acertos: {hits} em {count} tiro.",
+      "many": "Você juntou ${bounty}. Acertos: {hits} em {count} tiros.",
+      "other": "Você juntou ${bounty}. Acertos: {hits} em {count} tiros."
+    },
+    "strikesTitle": "Moradores feridos",
+    "strikesDetail": "Três moradores foram atingidos. O xerife fecha a galeria.",
+    "dryTitle": "Sem balas",
+    "dryDetail": "Você ficou sem balas com ${bounty} de ${goal}.",
+    "timeTitle": "O tempo acabou",
+    "timeDetail": "A galeria fechou com ${bounty} de ${goal}."
+  }
+}

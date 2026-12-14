@@ -1,16 +1,19 @@
 /** Every screen outside a match, and the router between them. */
-import { LEVELS, LEVEL_NAMES, type Level } from '../ai/ai.ts';
+import { LEVELS, type Level } from '../ai/ai.ts';
 import { audio } from '../audio/audio.ts';
-import { CARDS, CHOIRS, CHOIR_INFO, COLLECTIBLE } from '../engine/cards.ts';
+import { CARDS, CHOIRS, COLLECTIBLE } from '../engine/cards.ts';
 import { STARTER_DECKS, deckProblem, maxCopies } from '../engine/decks.ts';
-import { OMENS } from '../engine/omens.ts';
 import type { CardId, Choir } from '../engine/types.ts';
 import { DECK_SIZE } from '../engine/types.ts';
 import { NIGHTS, dailyFor, nightConfig } from '../meta/campaign.ts';
 import {
-  ACHIEVEMENTS, FINISHES, RANKS, activeDeck, allDecks, buyFinish, castCard, castCost, collectionProgress, deckChoir, deleteDeck, rankOf, saveDeck,
+  ACHIEVEMENTS, FINISHES, activeDeck, allDecks, buyFinish, castCard, castCost, collectionProgress, deckChoir, deleteDeck, rankOf, saveDeck,
 } from '../meta/progression.ts';
 import { store } from '../meta/store.ts';
+import {
+  achName, achText, cardName, choirName, dayText, deckBlurb, deckName, finishName, finishNote, levelName, messageText,
+  mountLanguageSwitcher, nightIntro, nightRival, nightRule, nightTitle, num, omenName, onLangChange, percent, rankName, signed, t,
+} from '../i18n.ts';
 import { CHOIR_COLOR, glyph } from './art.ts';
 import { cardEl, inspect, tilt } from './cardview.ts';
 import { type Child, clear, confirmBox, h, toast } from './dom.ts';
@@ -22,8 +25,16 @@ const newSeed = (): number => (Math.random() * 2 ** 31) | 0;
 
 export class App {
   private match: MatchView | null = null;
+  /** Rebuilds the screen on show, for a language switch outside a match (null during a match). */
+  private redraw: (() => void) | null = null;
+  /** True while `redraw` runs: keep the scroll position and the focus where they are. */
+  private relocalizing = false;
+  /** Language switchers of the screen on show, and of the one being built. */
+  private switchers: (() => void)[] = [];
+  private pendingSwitchers: (() => void)[] = [];
 
   constructor(private host: HTMLElement, private sky: Sky) {
+    onLangChange(() => this.relocalize());
     store.subscribe((s) => this.applySettings(s.settings));
     this.applySettings(store.get().settings);
     window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
@@ -37,11 +48,40 @@ export class App {
     this.sky.setStill(reduce);
   }
 
-  private show(el: HTMLElement): void {
+  /** Screens are plain DOM built from the save: on a language switch the open one is rebuilt in place. */
+  private relocalize(): void {
+    if (this.match || !this.redraw) return;
+    const hadSwitcher = !!document.activeElement?.closest('.lsw');
+    const y = window.scrollY;
+    const top = this.host.scrollTop;
+    this.relocalizing = true;
+    try {
+      this.redraw();
+    } finally {
+      this.relocalizing = false;
+    }
+    window.scrollTo(0, y);
+    this.host.scrollTop = top;
+    if (hadSwitcher) this.host.querySelector<HTMLElement>('.lsw-btn')?.focus({ preventScroll: true });
+  }
+
+  /** The language switcher, mounted into a screen (menu and settings; the pause dialog mounts its own). */
+  private switcher(placement: 'up' | 'down' = 'down'): HTMLElement {
+    const host = h('div', { class: 'lang-slot' });
+    this.pendingSwitchers.push(mountLanguageSwitcher(host, { placement }));
+    return host;
+  }
+
+  private show(el: HTMLElement, redraw: (() => void) | null = null): void {
     this.match?.destroy();
     this.match = null;
+    this.redraw = redraw;
+    for (const off of this.switchers) off();
+    this.switchers = this.pendingSwitchers;
+    this.pendingSwitchers = [];
     clear(this.host);
     this.host.append(el);
+    if (this.relocalizing) return;
     el.classList.add('enter');
     window.scrollTo(0, 0);
     this.host.scrollTop = 0;
@@ -53,7 +93,7 @@ export class App {
   /* ------------------------------------------------------------ frame */
 
   private page(title: string, sub: string, ...body: Child[]): HTMLElement {
-    const back = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back to the menu' }, '←');
+    const back = h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('page.back') }, '←');
     back.addEventListener('click', () => this.menu());
     this.sky.set(0);
     return h('div', { class: 'page' }, h('header', { class: 'page-top' }, back, h('div', {}, h('h1', {}, title), h('p', {}, sub)), this.chip()), h('div', { class: 'page-body' }, ...body));
@@ -65,9 +105,9 @@ export class App {
     const pct = r.next ? ((s.xp - r.floor) / (r.next - r.floor)) * 100 : 100;
     return h(
       'div',
-      { class: 'chip', title: r.next ? `${r.next - s.xp} XP to the next rank` : 'Highest rank' },
-      h('span', { class: 'rank' }, r.name, h('i', { class: 'bar' }, h('i', { style: `width:${pct}%` }))),
-      h('span', { class: 'filings', title: 'Filings: brass shavings, spent at the foundry' }, h('span', { html: glyph('gear') }), String(s.filings)),
+      { class: 'chip', title: r.next ? t('chip.toNext', { count: r.next - s.xp }) : t('chip.highest') },
+      h('span', { class: 'rank' }, rankName(r.index), h('i', { class: 'bar' }, h('i', { style: `width:${pct}%` }))),
+      h('span', { class: 'filings', title: t('chip.filings') }, h('span', { html: glyph('gear') }), num(s.filings)),
     );
   }
 
@@ -87,28 +127,28 @@ export class App {
       h(
         'div',
         { class: 'brand' },
-        h('p', { class: 'eyebrow' }, 'Bells of the Stalled Dusk'),
-        h('h1', { class: 'logo' }, 'SKY', h('span', { class: 'hinge', html: glyph('pendulum') }), 'HINGE'),
-        h('p', { class: 'tag' }, 'The sky stopped at dusk nine hundred years ago. Hang bells on the great Dial, ride the Hand, and pull it toward morning.'),
+        h('p', { class: 'eyebrow' }, t('menu.eyebrow')),
+        h('h1', { class: 'logo', 'aria-label': 'SKYHINGE' }, 'SKY', h('span', { class: 'hinge', html: glyph('pendulum') }), 'HINGE'),
+        h('p', { class: 'tag' }, t('menu.tagline')),
       ),
       h(
         'nav',
-        { class: 'menu-list', 'aria-label': 'Main menu' },
-        !s.tutorialDone ? item('First lesson', 'Learn to ring in one short night', () => this.tutorial(), true) : null,
-        item('The Long Vigil', next ? `Night ${s.vigil + 1} of ${NIGHTS.length}: ${next.rival}` : 'All eight nights cleared', () => this.vigil(), s.tutorialDone),
-        item('Open Ringing', 'Any deck against any rival, three levels', () => this.open()),
-        item('Daily Toll', `${CHOIR_INFO[today.playerChoir].name} vs ${CHOIR_INFO[today.rivalChoir].name}`, () => this.daily(), false, daily?.won ? 'Answered' : 'New'),
-        item('Two Ringers', 'Pass-and-play on one device', () => this.hotseat()),
-        item('Foundry', 'Your cards, decks and casting', () => this.collection()),
-        item('Almanac', 'Records, honours and dial finishes', () => this.almanac()),
+        { class: 'menu-list', 'aria-label': t('menu.navLabel') },
+        !s.tutorialDone ? item(t('menu.lesson.label'), t('menu.lesson.sub'), () => this.tutorial(), true) : null,
+        item(t('menu.vigil.label'), next ? t('menu.vigil.next', { n: s.vigil + 1, total: NIGHTS.length, rival: nightRival(next.id) }) : t('menu.vigil.done'), () => this.vigil(), s.tutorialDone),
+        item(t('menu.open.label'), t('menu.open.sub'), () => this.open()),
+        item(t('menu.daily.label'), t('menu.daily.sub', { a: choirName(today.playerChoir), b: choirName(today.rivalChoir) }), () => this.daily(), false, daily?.won ? t('menu.daily.answered') : t('menu.daily.new')),
+        item(t('menu.hotseat.label'), t('menu.hotseat.sub'), () => this.hotseat()),
+        item(t('menu.foundry.label'), t('menu.foundry.sub'), () => this.collection()),
+        item(t('menu.almanac.label'), t('menu.almanac.sub'), () => this.almanac()),
         h('div', { class: 'menu-small' },
-          s.tutorialDone ? h('button', { class: 'link', type: 'button', onclick: () => this.tutorial() }, 'Replay lesson') : null,
-          h('button', { class: 'link', type: 'button', onclick: () => showRules() }, 'How to ring'),
-          h('button', { class: 'link', type: 'button', onclick: () => this.settings() }, 'Settings')),
+          s.tutorialDone ? h('button', { class: 'link', type: 'button', onclick: () => this.tutorial() }, t('menu.replayLesson')) : null,
+          h('button', { class: 'link', type: 'button', onclick: () => showRules() }, t('menu.howTo')),
+          h('button', { class: 'link', type: 'button', onclick: () => this.settings() }, t('common:actions.settings'))),
       ),
-      h('div', { class: 'menu-foot' }, this.chip(), h('span', {}, `Deck: ${activeDeck(s).name}`)),
+      h('div', { class: 'menu-foot' }, this.chip(), this.switcher('up'), h('span', {}, t('menu.deck', { name: deckName(activeDeck(s)) }))),
     );
-    this.show(el);
+    this.show(el, () => this.menu());
   }
 
   /* ----------------------------------------------------------- matches */
@@ -121,10 +161,10 @@ export class App {
   }
 
   tutorial(): void {
-    const t = tutorialConfig();
+    const lesson = tutorialConfig();
     this.play({
-      mode: 'tutorial', config: t.config, prepare: t.prepare, seats: ['human', 'easy'], level: 'easy',
-      title: 'First lesson', rivalName: 'Brother Tamsin', coach: tutorialCoach,
+      mode: 'tutorial', config: lesson.config, prepare: lesson.prepare, seats: ['human', 'easy'], level: 'easy',
+      title: () => t('menu.lesson.label'), rivalName: () => nightRival('tamsin'), coach: tutorialCoach,
       onAgain: () => this.tutorial(),
     });
   }
@@ -134,7 +174,7 @@ export class App {
     const deck = activeDeck(store.get()).cards;
     this.play({
       mode: 'vigil', config: nightConfig(n, deck, newSeed()), seats: ['human', n.level], level: n.level,
-      title: `Night ${i + 1}: ${n.title}`, rivalName: n.rival, night: i,
+      title: () => t('vigil.matchTitle', { n: i + 1, title: nightTitle(n.id) }), rivalName: () => nightRival(n.id), night: i,
       onAgain: () => this.playNight(i),
       onNext: i + 1 < NIGHTS.length ? () => this.vigil() : undefined,
       onMenu: () => this.vigil(),
@@ -148,58 +188,53 @@ export class App {
       const done = i < s.vigil;
       const open = i <= s.vigil;
       const c = CHOIR_COLOR[n.choir];
-      const reward = n.reward.card ? CARDS[n.reward.card].name : '';
+      const reward = n.reward.card ? cardName(n.reward.card) : '';
       list.append(
         h(
           'li',
           { class: `night${done ? ' done' : ''}${open ? '' : ' locked'}${i === s.vigil ? ' current' : ''}`, style: `--c:${c.main}` },
-          h('span', { class: 'num' }, String(i + 1)),
+          h('span', { class: 'num' }, num(i + 1)),
           h('div', { class: 'who' },
-            h('b', {}, n.rival),
-            h('span', {}, n.title),
-            open ? h('p', {}, n.intro) : h('p', {}, 'Clear the night before to face this ringer.'),
-            open ? h('p', { class: 'house' }, h('b', {}, 'House rule: '), n.rule) : null),
+            h('b', {}, nightRival(n.id)),
+            h('span', {}, nightTitle(n.id)),
+            open ? h('p', {}, nightIntro(n.id)) : h('p', {}, t('vigil.locked')),
+            open ? h('p', { class: 'house' }, h('b', {}, t('vigil.houseRule')), ' ', nightRule(n.id)) : null),
           h('div', { class: 'side' },
-            h('span', { class: 'lvl' }, `${CHOIR_INFO[n.choir].name} · ${LEVEL_NAMES[n.level]}`),
-            h('span', { class: 'prize' }, done ? 'Cleared' : `Prize: ${n.reward.filings} filings${reward ? ` + ${reward}` : ''}`),
-            open ? h('button', { class: `btn${i === s.vigil ? ' primary' : ''}`, type: 'button', onclick: () => this.playNight(i) }, done ? 'Ring again' : 'Ring') : h('span', { class: 'lock', html: glyph('chain') })),
+            h('span', { class: 'lvl' }, `${choirName(n.choir)} · ${levelName(n.level)}`),
+            h('span', { class: 'prize' }, done ? t('vigil.cleared') : reward ? t('vigil.prizeCard', { count: n.reward.filings, card: reward }) : t('vigil.prize', { count: n.reward.filings })),
+            open ? h('button', { class: `btn${i === s.vigil ? ' primary' : ''}`, type: 'button', onclick: () => this.playNight(i) }, done ? t('vigil.ringAgain') : t('vigil.ring')) : h('span', { class: 'lock', html: glyph('chain') })),
         ),
       );
     });
-    this.show(this.page('The Long Vigil', 'Eight ringers who keep the sky where it is. Beat them in order.', this.deckPicker(), list));
+    this.show(this.page(t('menu.vigil.label'), t('vigil.sub'), this.deckPicker(), list), () => this.vigil());
   }
 
   /** A row for choosing the deck you take into a match. */
   private deckPicker(onChange?: () => void): HTMLElement {
     const s = store.get();
-    const sel = h('select', { 'aria-label': 'Your deck' }, ...allDecks(s).map((d) => h('option', { value: d.id, selected: d.id === s.activeDeck }, `${d.name} (${CHOIR_INFO[deckChoir(d.cards)].name})`)));
+    const sel = h('select', { 'aria-label': t('deckPick.label') }, ...allDecks(s).map((d) => h('option', { value: d.id, selected: d.id === s.activeDeck }, t('deckPick.option', { name: deckName(d), choir: choirName(deckChoir(d.cards)) }))));
     sel.addEventListener('change', () => {
       store.update((x) => ({ ...x, activeDeck: sel.value }));
       onChange?.();
     });
-    return h('label', { class: 'deck-pick' }, h('span', {}, 'Your deck'), sel, h('button', { class: 'link', type: 'button', onclick: () => this.decks() }, 'Edit decks'));
+    return h('label', { class: 'deck-pick' }, h('span', {}, t('deckPick.label')), sel, h('button', { class: 'link', type: 'button', onclick: () => this.decks() }, t('deckPick.edit')));
   }
 
-  open(): void {
-    let level: Level = 'medium';
-    let rival = 'random';
-    const levels = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Rival level' });
-    const notes: Record<Level, string> = {
-      easy: 'Looks four hours ahead and often misjudges. Good for learning a deck.',
-      medium: 'Reads the whole Dial a revolution ahead and plays the best move it sees.',
-      hard: 'Also imagines your likely hands and replies, and avoids moves you could punish.',
-    };
+  open(picked: { level: Level; rival: string } = { level: 'medium', rival: 'random' }): void {
+    let level: Level = picked.level;
+    let rival = picked.rival;
+    const levels = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': t('open.levelGroup') });
     const note = h('p', { class: 'hint' });
     const drawLevels = (): void => {
       clear(levels);
-      for (const l of LEVELS) levels.append(h('button', { class: `seg-btn${l === level ? ' on' : ''}`, type: 'button', role: 'radio', 'aria-checked': String(l === level), onclick: () => { level = l; drawLevels(); } }, LEVEL_NAMES[l]));
-      note.textContent = notes[level];
+      for (const l of LEVELS) levels.append(h('button', { class: `seg-btn${l === level ? ' on' : ''}`, type: 'button', role: 'radio', 'aria-checked': String(l === level), onclick: () => { level = l; drawLevels(); } }, levelName(l)));
+      note.textContent = t(`open.notes.${level}`);
     };
     drawLevels();
     const rivals = h('div', { class: 'rival-grid' });
     const drawRivals = (): void => {
       clear(rivals);
-      const opts = [{ id: 'random', name: 'Any foundry', blurb: 'A foundry deck chosen at random.', choir: 'unsung' as Choir }, ...STARTER_DECKS];
+      const opts = [{ id: 'random', name: t('open.anyName'), blurb: t('open.anyBlurb'), choir: 'unsung' as Choir }, ...STARTER_DECKS.map((d) => ({ ...d, name: deckName(d), blurb: deckBlurb(d.id) }))];
       for (const d of opts) {
         const c = CHOIR_COLOR[d.choir];
         rivals.append(h('button', { class: `rival-opt${rival === d.id ? ' on' : ''}`, type: 'button', style: `--c:${c.main}`, onclick: () => { rival = d.id; drawRivals(); } }, h('b', {}, d.name), h('span', {}, d.blurb)));
@@ -211,13 +246,14 @@ export class App {
       const go = (): void => {
         this.play({
           mode: 'open', config: { seed: newSeed(), decks: [activeDeck(store.get()).cards, pick.cards] }, seats: ['human', level], level,
-          title: 'Open Ringing', rivalName: `${CHOIR_INFO[pick.choir].name} ringer`, onAgain: go, onMenu: () => this.open(),
+          title: () => t('menu.open.label'), rivalName: () => t('open.rivalName', { choir: choirName(pick.choir) }), onAgain: go, onMenu: () => this.open({ level, rival }),
         });
       };
       go();
     };
-    this.show(this.page('Open Ringing', 'A casual night. Wins pay filings; harder rivals pay more.',
-      h('div', { class: 'panel' }, this.deckPicker(), h('h3', {}, 'Rival'), rivals, h('h3', {}, 'Level'), levels, note, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: start }, 'Ring')))));
+    this.show(this.page(t('menu.open.label'), t('open.sub'),
+      h('div', { class: 'panel' }, this.deckPicker(), h('h3', {}, t('open.rival')), rivals, h('h3', {}, t('open.level')), levels, note, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: start }, t('vigil.ring'))))),
+    () => this.open({ level, rival }));
   }
 
   daily(): void {
@@ -225,41 +261,42 @@ export class App {
     const rec = store.get().daily[d.key];
     const run = (): void => this.play({
       mode: 'daily', config: { seed: d.seed, decks: [d.playerDeck, d.rivalDeck], omens: d.omens, first: 0 }, seats: ['human', d.level], level: d.level,
-      title: `Daily Toll · ${d.key}`, rivalName: `${CHOIR_INFO[d.rivalChoir].name} ringer`, dailyKey: d.key, onAgain: run, onMenu: () => this.daily(),
+      title: () => t('daily.matchTitle', { date: dayText(d.key) }), rivalName: () => t('open.rivalName', { choir: choirName(d.rivalChoir) }), dailyKey: d.key, onAgain: run, onMenu: () => this.daily(),
     });
     const preview = h('div', { class: 'mini-deck' }, ...[...new Set(d.playerDeck)].map((id) => {
-      const el = cardEl(id, { size: 'sm', count: `×${d.playerDeck.filter((x) => x === id).length}` });
+      const el = cardEl(id, { size: 'sm', count: `×${num(d.playerDeck.filter((x) => x === id).length)}` });
       el.addEventListener('click', () => inspect(id));
       return el;
     }));
-    this.show(this.page('Daily Toll', 'The same borrowed deck, rival, deal and omens for every ringer today.',
+    this.show(this.page(t('menu.daily.label'), t('daily.sub'),
       h('div', { class: 'panel' },
-        h('p', { class: 'eyebrow' }, d.key),
-        h('h2', {}, `${CHOIR_INFO[d.playerChoir].name} against ${CHOIR_INFO[d.rivalChoir].name}`),
-        h('p', {}, 'Omens tonight: ', ...d.omens.map((o, i) => h('span', { class: 'omen-tag' }, `${i + 1}. ${OMENS[o].name}`))),
-        h('p', { class: 'hint' }, rec ? (rec.won ? `Answered today (best Sky ${rec.sky > 0 ? '+' : ''}${rec.sky}). Replays are for the record only.` : `Tried today (best Sky ${rec.sky}). A win still pays 50 filings.`) : 'The first win today pays 50 extra filings. Win on consecutive days to build a streak.'),
-        h('p', {}, `Current streak: ${store.get().dailyStreak} day${store.get().dailyStreak === 1 ? '' : 's'}.`),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: run }, rec ? 'Ring again' : 'Ring the Toll')),
-        h('h3', {}, 'Your borrowed deck'),
-        preview)));
+        h('p', { class: 'eyebrow' }, dayText(d.key)),
+        h('h2', {}, t('daily.vs', { a: choirName(d.playerChoir), b: choirName(d.rivalChoir) })),
+        h('p', {}, t('daily.omens'), ' ', ...d.omens.map((o, i) => h('span', { class: 'omen-tag' }, `${num(i + 1)}. ${omenName(o)}`))),
+        h('p', { class: 'hint' }, rec ? (rec.won ? t('daily.answered', { sky: signed(rec.sky) }) : t('daily.tried', { sky: signed(rec.sky), count: 50 })) : t('daily.firstWin', { count: 50 })),
+        h('p', {}, t('daily.streak', { count: store.get().dailyStreak })),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: run }, rec ? t('vigil.ringAgain') : t('daily.ring'))),
+        h('h3', {}, t('daily.borrowed')),
+        preview)), () => this.daily());
   }
 
-  hotseat(): void {
+  hotseat(chosen?: [string, string]): void {
     const s = store.get();
-    const pickers = [0, 1].map((p) => h('select', { 'aria-label': p === 0 ? 'Dawn deck' : 'Dusk deck' }, ...allDecks(s).map((d, i) => h('option', { value: d.id, selected: i === p }, d.name))));
+    const pickers = [0, 1].map((p) => h('select', { 'aria-label': p === 0 ? t('hotseat.dawnDeck') : t('hotseat.duskDeck') }, ...allDecks(s).map((d, i) => h('option', { value: d.id, selected: chosen ? d.id === chosen[p] : i === p }, deckName(d)))));
     const go = (): void => {
       const decks = allDecks(store.get());
       const a = decks.find((d) => d.id === pickers[0].value)!.cards;
       const b = decks.find((d) => d.id === pickers[1].value)!.cards;
-      const run = (): void => this.play({ mode: 'hotseat', config: { seed: newSeed(), decks: [a, b] }, seats: ['human', 'human'], level: 'medium', title: 'Two Ringers', rivalName: 'Dusk', onAgain: run, onMenu: () => this.hotseat() });
+      const run = (): void => this.play({ mode: 'hotseat', config: { seed: newSeed(), decks: [a, b] }, seats: ['human', 'human'], level: 'medium', title: () => t('menu.hotseat.label'), rivalName: () => t('match.dusk'), onAgain: run, onMenu: () => this.hotseat() });
       run();
     };
-    this.show(this.page('Two Ringers', 'Two people, one device. Hands are hidden between turns.',
+    this.show(this.page(t('menu.hotseat.label'), t('hotseat.sub'),
       h('div', { class: 'panel' },
-        h('label', { class: 'deck-pick' }, h('span', {}, 'Dawn rings with'), pickers[0]),
-        h('label', { class: 'deck-pick' }, h('span', {}, 'Dusk rings with'), pickers[1]),
-        h('p', { class: 'hint' }, 'Pass-and-play nights pay no filings and do not count toward records.'),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: go }, 'Begin')))));
+        h('label', { class: 'deck-pick' }, h('span', {}, t('hotseat.dawnWith')), pickers[0]),
+        h('label', { class: 'deck-pick' }, h('span', {}, t('hotseat.duskWith')), pickers[1]),
+        h('p', { class: 'hint' }, t('hotseat.note')),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: go }, t('hotseat.begin'))))),
+    () => this.hotseat([pickers[0].value, pickers[1].value]));
   }
 
   /* -------------------------------------------------------- collection */
@@ -267,31 +304,31 @@ export class App {
   collection(filter: Choir | 'all' = 'all'): void {
     const s = store.get();
     const prog = collectionProgress(s);
-    const tabs = h('div', { class: 'seg' }, ...(['all', ...CHOIRS] as (Choir | 'all')[]).map((c) => h('button', { class: `seg-btn${c === filter ? ' on' : ''}`, type: 'button', onclick: () => this.collection(c) }, c === 'all' ? 'All' : CHOIR_INFO[c].name)));
+    const tabs = h('div', { class: 'seg' }, ...(['all', ...CHOIRS] as (Choir | 'all')[]).map((c) => h('button', { class: `seg-btn${c === filter ? ' on' : ''}`, type: 'button', onclick: () => this.collection(c) }, c === 'all' ? t('foundry.all') : choirName(c))));
     const grid = h('div', { class: 'card-grid' });
     for (const def of COLLECTIBLE) {
       if (filter !== 'all' && def.choir !== filter) continue;
       const have = s.owned[def.id] ?? 0;
       const max = maxCopies(def.id);
-      const el = cardEl(def.id, { size: 'sm', dim: have === 0, count: `${have}/${max}` });
+      const el = cardEl(def.id, { size: 'sm', dim: have === 0, count: `${num(have)}/${num(max)}` });
       tilt(el, 10);
       el.tabIndex = 0;
       el.addEventListener('click', () => inspect(def.id));
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') inspect(def.id); });
       const cost = castCost(def.id);
-      const cast = h('button', { class: 'btn small', type: 'button', disabled: have >= max || s.filings < cost }, have >= max ? 'Complete' : `Cast · ${cost}`);
+      const cast = h('button', { class: 'btn small', type: 'button', disabled: have >= max || s.filings < cost }, have >= max ? t('foundry.complete') : t('foundry.cast', { cost }));
       cast.addEventListener('click', () => {
         const r = castCard(store.get(), def.id);
-        if (typeof r === 'string') { toast(r, 'warn'); audio.deny(); return; }
+        if (typeof r === 'string') { toast(messageText(r), 'warn'); audio.deny(); return; }
         store.set(r);
         audio.strike(def.choir, 3, false);
-        toast(`${def.name} cast. You own ${r.owned[def.id]}.`, 'good');
+        toast(t('foundry.castDone', { card: cardName(def.id), count: r.owned[def.id] }), 'good');
         this.collection(filter);
       });
       grid.append(h('div', { class: 'grid-cell' }, el, cast));
     }
-    this.show(this.page('Foundry', `${prog.owned} of ${prog.total} cards cast. Filings come only from ringing; every card is also won in the Vigil or by casting.`,
-      h('div', { class: 'row spread' }, tabs, h('button', { class: 'btn', type: 'button', onclick: () => this.decks() }, 'Decks')), grid));
+    this.show(this.page(t('menu.foundry.label'), t('foundry.sub', { owned: prog.owned, total: prog.total }),
+      h('div', { class: 'row spread' }, tabs, h('button', { class: 'btn', type: 'button', onclick: () => this.decks() }, t('decks.title'))), grid), () => this.collection(filter));
   }
 
   decks(): void {
@@ -304,42 +341,42 @@ export class App {
       list.append(
         h('div', { class: `deck-row${d.id === s.activeDeck ? ' active' : ''}`, style: `--c:${c.main}` },
           h('span', { class: 'sigil', html: glyph(starter ? CARDS[d.cards[0]].emblem : 'cups') }),
-          h('div', {}, h('b', {}, d.name), h('span', {}, `${CHOIR_INFO[choir].name}${starter ? ' · foundry deck' : ''}`)),
+          h('div', {}, h('b', {}, deckName(d)), h('span', {}, starter ? t('decks.foundryDeck', { choir: choirName(choir) }) : choirName(choir))),
           h('div', { class: 'row' },
-            d.id === s.activeDeck ? h('span', { class: 'tag' }, 'In use') : h('button', { class: 'btn small', type: 'button', onclick: () => { store.update((x) => ({ ...x, activeDeck: d.id })); this.decks(); } }, 'Use'),
-            h('button', { class: 'btn small ghost', type: 'button', onclick: () => this.builder(starter ? { id: `d${Date.now()}`, name: `${d.name} II`, cards: [...d.cards] } : d) }, starter ? 'Copy' : 'Edit'),
-            starter ? null : h('button', { class: 'btn small danger', type: 'button', onclick: () => confirmBox('Delete deck?', `${d.name} will be gone for good.`, 'Delete', () => { store.set(deleteDeck(store.get(), d.id)); this.decks(); }) }, 'Delete'))),
+            d.id === s.activeDeck ? h('span', { class: 'tag' }, t('decks.inUse')) : h('button', { class: 'btn small', type: 'button', onclick: () => { store.update((x) => ({ ...x, activeDeck: d.id })); this.decks(); } }, t('decks.use')),
+            h('button', { class: 'btn small ghost', type: 'button', onclick: () => this.builder(starter ? { id: `d${Date.now()}`, name: t('decks.copyName', { name: deckName(d) }).slice(0, 24), cards: [...d.cards] } : d) }, starter ? t('decks.copy') : t('decks.edit')),
+            starter ? null : h('button', { class: 'btn small danger', type: 'button', onclick: () => confirmBox(t('decks.deleteTitle'), t('decks.deleteText', { name: d.name }), t('decks.delete'), () => { store.set(deleteDeck(store.get(), d.id)); this.decks(); }) }, t('decks.delete')))),
       );
     }
-    this.show(this.page('Decks', 'Sixteen cards. Two copies of a card at most, one of a masterwork.',
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => this.builder({ id: `d${Date.now()}`, name: 'New deck', cards: [] }) }, 'New deck'), h('button', { class: 'btn', type: 'button', onclick: () => this.collection() }, 'Foundry')),
-      list));
+    this.show(this.page(t('decks.title'), t('decks.sub'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => this.builder({ id: `d${Date.now()}`, name: t('decks.newName'), cards: [] }) }, t('decks.newDeck')), h('button', { class: 'btn', type: 'button', onclick: () => this.collection() }, t('menu.foundry.label'))),
+      list), () => this.decks());
   }
 
-  private builder(deck: { id: string; name: string; cards: CardId[] }): void {
+  private builder(deck: { id: string; name: string; cards: CardId[] }, startFilter: Choir | 'all' = 'all'): void {
     const cards = [...deck.cards];
-    let filter: Choir | 'all' = 'all';
+    let filter: Choir | 'all' = startFilter;
     const owned = store.get().owned;
-    const name = h('input', { type: 'text', value: deck.name, maxlength: 24, 'aria-label': 'Deck name' }) as HTMLInputElement;
+    const name = h('input', { type: 'text', value: deck.name, maxlength: 24, 'aria-label': t('builder.nameLabel') }) as HTMLInputElement;
     const pool = h('div', { class: 'card-grid compact' });
     const listEl = h('ol', { class: 'deck-cards' });
     const problemEl = h('p', { class: 'hint' });
-    const curve = h('div', { class: 'curve', 'aria-label': 'Weights in this deck' });
-    const save = h('button', { class: 'btn primary', type: 'button' }, 'Save deck');
+    const curve = h('div', { class: 'curve', 'aria-label': t('builder.curveLabel') });
+    const save = h('button', { class: 'btn primary', type: 'button' }, t('builder.save'));
     const tabs = h('div', { class: 'seg' });
     const count = (id: CardId): number => cards.filter((x) => x === id).length;
     const draw = (): void => {
       clear(tabs);
-      for (const c of ['all', ...CHOIRS] as (Choir | 'all')[]) tabs.append(h('button', { class: `seg-btn${c === filter ? ' on' : ''}`, type: 'button', onclick: () => { filter = c; draw(); } }, c === 'all' ? 'All' : CHOIR_INFO[c].name));
+      for (const c of ['all', ...CHOIRS] as (Choir | 'all')[]) tabs.append(h('button', { class: `seg-btn${c === filter ? ' on' : ''}`, type: 'button', onclick: () => { filter = c; draw(); } }, c === 'all' ? t('foundry.all') : choirName(c)));
       clear(pool);
       for (const def of COLLECTIBLE) {
         if ((owned[def.id] ?? 0) === 0 || (filter !== 'all' && def.choir !== filter)) continue;
         const left = Math.min(owned[def.id], maxCopies(def.id)) - count(def.id);
-        const el = cardEl(def.id, { size: 'sm', dim: left <= 0, count: `${count(def.id)}/${Math.min(owned[def.id], maxCopies(def.id))}` });
+        const el = cardEl(def.id, { size: 'sm', dim: left <= 0, count: `${num(count(def.id))}/${num(Math.min(owned[def.id], maxCopies(def.id)))}` });
         el.tabIndex = 0;
         const add = (): void => {
-          if (left <= 0) { toast(`No more copies of ${def.name} to add.`, 'warn'); return; }
-          if (cards.length >= DECK_SIZE) { toast(`A deck holds ${DECK_SIZE} cards.`, 'warn'); return; }
+          if (left <= 0) { toast(t('builder.noMore', { card: cardName(def.id) }), 'warn'); return; }
+          if (cards.length >= DECK_SIZE) { toast(t('builder.full', { count: DECK_SIZE }), 'warn'); return; }
           cards.push(def.id);
           audio.pick();
           draw();
@@ -350,41 +387,44 @@ export class App {
         pool.append(el);
       }
       clear(listEl);
-      const ids = [...new Set(cards)].sort((a, b) => CARDS[a].weight - CARDS[b].weight || CARDS[a].name.localeCompare(CARDS[b].name));
+      const ids = [...new Set(cards)].sort((a, b) => CARDS[a].weight - CARDS[b].weight || cardName(a).localeCompare(cardName(b)));
       for (const id of ids) {
         const def = CARDS[id];
         const c = CHOIR_COLOR[def.choir];
         listEl.append(h('li', { style: `--c:${c.main}` },
-          h('span', { class: 'w' }, def.kind === 'bell' ? String(def.weight) : '•'),
-          h('button', { class: 'link', type: 'button', onclick: () => inspect(id) }, def.name),
-          h('span', { class: 'n' }, `×${count(id)}`),
-          h('button', { class: 'icon-btn small', type: 'button', 'aria-label': `Remove one ${def.name}`, onclick: () => { cards.splice(cards.indexOf(id), 1); draw(); } }, '−')));
+          h('span', { class: 'w' }, def.kind === 'bell' ? num(def.weight) : '•'),
+          h('button', { class: 'link', type: 'button', onclick: () => inspect(id) }, cardName(id)),
+          h('span', { class: 'n' }, `×${num(count(id))}`),
+          h('button', { class: 'icon-btn small', type: 'button', 'aria-label': t('builder.removeOne', { card: cardName(id) }), onclick: () => { cards.splice(cards.indexOf(id), 1); draw(); } }, '−')));
       }
       clear(curve);
       const bins = [1, 2, 3, 4, 5, 6].map((w) => cards.filter((id) => CARDS[id].kind === 'bell' && CARDS[id].weight === w).length);
       const strokes = cards.filter((id) => CARDS[id].kind === 'stroke').length;
       const max = Math.max(1, ...bins, strokes);
-      bins.forEach((n, i) => curve.append(h('div', { class: 'col' }, h('i', { style: `height:${(n / max) * 100}%` }), h('span', {}, String(i + 1)))));
-      curve.append(h('div', { class: 'col stroke' }, h('i', { style: `height:${(strokes / max) * 100}%` }), h('span', {}, 'S')));
+      bins.forEach((n, i) => curve.append(h('div', { class: 'col' }, h('i', { style: `height:${(n / max) * 100}%` }), h('span', {}, num(i + 1)))));
+      curve.append(h('div', { class: 'col stroke' }, h('i', { style: `height:${(strokes / max) * 100}%` }), h('span', {}, t('builder.strokeMark'))));
       const problem = deckProblem(cards, owned);
-      problemEl.textContent = problem ?? `Ready: ${cards.length} cards.`;
+      problemEl.textContent = problem ? messageText(problem) : t('builder.ready', { count: cards.length });
       problemEl.classList.toggle('ok', !problem);
       save.disabled = !!problem;
-      save.textContent = `Save deck (${cards.length}/${DECK_SIZE})`;
+      save.textContent = t('builder.saveCount', { n: cards.length, size: DECK_SIZE });
     };
     save.addEventListener('click', () => {
-      const r = saveDeck(store.get(), { id: deck.id, name: name.value, cards });
-      if (typeof r === 'string') { toast(r, 'warn'); return; }
+      // An empty name falls back to one in the player's language (the save code's own fallback is English).
+      const r = saveDeck(store.get(), { id: deck.id, name: name.value.trim() ? name.value : t('builder.unnamed'), cards });
+      if (typeof r === 'string') { toast(messageText(r), 'warn'); return; }
       store.set(r);
-      toast('Deck saved and set to use.', 'good');
+      toast(t('builder.saved'), 'good');
       this.decks();
     });
     draw();
-    this.show(this.page('Deck builder', 'Click a card to add it. Right-click to inspect.',
+    this.show(this.page(t('builder.title'), t('builder.sub'),
       h('div', { class: 'builder' },
         h('div', { class: 'pool' }, tabs, pool),
-        h('aside', { class: 'deck-side panel' }, name, curve, h('p', { class: 'eyebrow' }, 'Weight curve (S = strokes)'), listEl, problemEl,
-          h('div', { class: 'row' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => this.decks() }, 'Cancel'), save)))));
+        h('aside', { class: 'deck-side panel' }, name, curve, h('p', { class: 'eyebrow' }, t('builder.curveNote')), listEl, problemEl,
+          h('div', { class: 'row' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => this.decks() }, t('ui.cancel')), save)))),
+    // Unsaved work survives a language switch: the builder is rebuilt from what is on screen.
+    () => this.builder({ id: deck.id, name: name.value, cards }, filter));
   }
 
   /* ------------------------------------------------------------ almanac */
@@ -392,39 +432,39 @@ export class App {
   almanac(): void {
     const s = store.get();
     const r = s.records;
-    const rate = (w: number, p: number): string => (p ? `${Math.round((w / p) * 100)}%` : '—');
+    const rate = (w: number, p: number): string => (p ? percent(Math.round((w / p) * 100) / 100) : '—');
     const r0 = rankOf(s.xp);
     const finishes = h('div', { class: 'finishes' }, ...FINISHES.map((f) => {
       const have = s.finishes.includes(f.id);
       const on = s.finish === f.id;
       const b = h('button', { class: `finish-opt finish-${f.id}${on ? ' on' : ''}`, type: 'button', disabled: !have && s.filings < f.cost },
-        h('span', { class: 'swatch' }), h('b', {}, f.name), h('span', {}, f.note), h('em', {}, on ? 'In use' : have ? 'Use' : `${f.cost} filings`));
+        h('span', { class: 'swatch' }), h('b', {}, finishName(f.id)), h('span', {}, finishNote(f.id)), h('em', {}, on ? t('decks.inUse') : have ? t('decks.use') : t('almanac.cost', { count: f.cost })));
       b.addEventListener('click', () => {
         const res = buyFinish(store.get(), f.id);
-        if (typeof res === 'string') { toast(res, 'warn'); return; }
+        if (typeof res === 'string') { toast(messageText(res), 'warn'); return; }
         store.set(res);
         this.almanac();
       });
       return b;
     }));
-    this.show(this.page('Almanac', `${r0.name}${r0.next ? ` · ${r0.next - s.xp} XP to ${RANKS[r0.index + 1].name}` : ''}`,
+    this.show(this.page(t('menu.almanac.label'), r0.next ? t('almanac.toNext', { rank: rankName(r0.index), count: r0.next - s.xp, next: rankName(r0.index + 1) }) : rankName(r0.index),
       h('div', { class: 'almanac' },
-        h('section', { class: 'panel' }, h('h3', {}, 'Records'),
+        h('section', { class: 'panel' }, h('h3', {}, t('almanac.records')),
           h('dl', { class: 'records' },
-            h('dt', {}, 'Nights rung'), h('dd', {}, String(r.played)),
-            h('dt', {}, 'Won / lost / level'), h('dd', {}, `${r.won} / ${r.lost} / ${r.drawn}`),
-            h('dt', {}, 'Win rate'), h('dd', {}, rate(r.won, r.played)),
-            h('dt', {}, 'Won outright (Daybreak)'), h('dd', {}, String(r.daybreaks)),
-            h('dt', {}, 'Best streak'), h('dd', {}, String(r.bestStreak)),
-            h('dt', {}, 'Loudest strike'), h('dd', {}, String(r.bestStrike)),
-            h('dt', {}, 'Sky pulled, all time'), h('dd', {}, String(r.pulled)),
-            h('dt', {}, 'Rival bells silenced'), h('dd', {}, String(r.silenced)),
-            h('dt', {}, 'Vigil'), h('dd', {}, `${s.vigil} of ${NIGHTS.length}`),
-            h('dt', {}, 'Daily streak'), h('dd', {}, String(s.dailyStreak)),
-            ...LEVELS.flatMap((l) => [h('dt', {}, `vs ${LEVEL_NAMES[l]}`), h('dd', {}, `${r.byLevel[l].won}/${r.byLevel[l].played} (${rate(r.byLevel[l].won, r.byLevel[l].played)})`)]))),
-        h('section', { class: 'panel' }, h('h3', {}, `Honours · ${Object.keys(s.achievements).length} of ${ACHIEVEMENTS.length}`),
-          h('ul', { class: 'honours' }, ...ACHIEVEMENTS.map((a) => h('li', { class: s.achievements[a.id] ? 'got' : '' }, h('span', { html: glyph(s.achievements[a.id] ? 'star' : 'plain') }), h('div', {}, h('b', {}, a.name), h('span', {}, a.text)))))),
-        h('section', { class: 'panel' }, h('h3', {}, 'Dial finishes'), h('p', { class: 'hint' }, 'Cosmetic only. Bought with filings.'), finishes))));
+            h('dt', {}, t('almanac.played')), h('dd', {}, num(r.played)),
+            h('dt', {}, t('almanac.wld')), h('dd', {}, `${num(r.won)} / ${num(r.lost)} / ${num(r.drawn)}`),
+            h('dt', {}, t('almanac.winRate')), h('dd', {}, rate(r.won, r.played)),
+            h('dt', {}, t('almanac.daybreaks')), h('dd', {}, num(r.daybreaks)),
+            h('dt', {}, t('almanac.bestStreak')), h('dd', {}, num(r.bestStreak)),
+            h('dt', {}, t('almanac.loudest')), h('dd', {}, num(r.bestStrike)),
+            h('dt', {}, t('almanac.pulled')), h('dd', {}, num(r.pulled)),
+            h('dt', {}, t('almanac.silenced')), h('dd', {}, num(r.silenced)),
+            h('dt', {}, t('menu.vigil.label')), h('dd', {}, t('almanac.vigilValue', { n: s.vigil, total: NIGHTS.length })),
+            h('dt', {}, t('almanac.dailyStreak')), h('dd', {}, num(s.dailyStreak)),
+            ...LEVELS.flatMap((l) => [h('dt', {}, t('almanac.vsLevel', { level: levelName(l) })), h('dd', {}, `${num(r.byLevel[l].won)}/${num(r.byLevel[l].played)} (${rate(r.byLevel[l].won, r.byLevel[l].played)})`)]))),
+        h('section', { class: 'panel' }, h('h3', {}, t('almanac.honours', { n: Object.keys(s.achievements).length, total: ACHIEVEMENTS.length })),
+          h('ul', { class: 'honours' }, ...ACHIEVEMENTS.map((a) => h('li', { class: s.achievements[a.id] ? 'got' : '' }, h('span', { html: glyph(s.achievements[a.id] ? 'star' : 'plain') }), h('div', {}, h('b', {}, achName(a.id)), h('span', {}, achText(a.id))))))),
+        h('section', { class: 'panel' }, h('h3', {}, t('almanac.finishes')), h('p', { class: 'hint' }, t('almanac.finishesNote')), finishes))), () => this.almanac());
   }
 
   /* ----------------------------------------------------------- settings */
@@ -445,17 +485,18 @@ export class App {
     const speed = h('div', { class: 'seg' });
     const drawSpeed = (): void => {
       clear(speed);
-      for (const v of ['calm', 'brisk', 'swift'] as const) speed.append(h('button', { class: `seg-btn${store.get().settings.speed === v ? ' on' : ''}`, type: 'button', onclick: () => { store.update((x) => { x.settings.speed = v; return x; }); drawSpeed(); } }, v));
+      for (const v of ['calm', 'brisk', 'swift'] as const) speed.append(h('button', { class: `seg-btn${store.get().settings.speed === v ? ' on' : ''}`, type: 'button', onclick: () => { store.update((x) => { x.settings.speed = v; return x; }); drawSpeed(); } }, t(`settings.speeds.${v}`)));
     };
     drawSpeed();
-    this.show(this.page('Settings', 'Saved on this device.',
+    this.show(this.page(t('common:actions.settings'), t('settings.sub'),
       h('div', { class: 'panel settings' },
-        h('h3', {}, 'Sound'), slider('Master', 'master'), slider('Music and wind', 'music'), slider('Bells and effects', 'sfx'),
-        h('h3', {}, 'Play'), h('div', { class: 'set-row' }, h('span', {}, 'Animation speed'), speed),
-        toggle('Reduce motion', 'reduceMotion', 'Stills the sky, shortens movement. Also follows your system setting.'),
-        toggle('Hints', 'hints', 'Show what to do next in the status line.'),
-        h('h3', {}, 'Progress'),
-        h('div', { class: 'row' }, h('button', { class: 'btn danger', type: 'button', onclick: () => confirmBox('Erase all progress?', 'Your cards, decks, filings, records and honours on this device will be reset. This cannot be undone.', 'Erase', () => { store.reset(); toast('Progress erased.'); this.menu(); }) }, 'Erase progress')),
-        h('details', {}, h('summary', {}, 'Full rules'), rulesBody()))));
+        h('h3', {}, t('common:language.label')), h('div', { class: 'set-row' }, h('span', {}, t('settings.languageNote')), this.switcher('down')),
+        h('h3', {}, t('common:sound.label')), slider(t('settings.master'), 'master'), slider(t('settings.music'), 'music'), slider(t('settings.sfx'), 'sfx'),
+        h('h3', {}, t('settings.play')), h('div', { class: 'set-row' }, h('span', {}, t('settings.speed')), speed),
+        toggle(t('settings.reduceMotion'), 'reduceMotion', t('settings.reduceMotionNote')),
+        toggle(t('settings.hints'), 'hints', t('settings.hintsNote')),
+        h('h3', {}, t('settings.progress')),
+        h('div', { class: 'row' }, h('button', { class: 'btn danger', type: 'button', onclick: () => confirmBox(t('settings.eraseTitle'), t('settings.eraseText'), t('settings.eraseYes'), () => { store.reset(); toast(t('settings.erased')); this.menu(); }) }, t('settings.erase'))),
+        h('details', {}, h('summary', {}, t('settings.fullRules')), rulesBody()))), () => this.settings());
   }
 }

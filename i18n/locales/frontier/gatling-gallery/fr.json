@@ -1,0 +1,48 @@
+{
+  "how": "Visez et touchez pour tirer : les balles mettent du temps à arriver, alors anticipez les hors-la-loi rouges en mouvement. Épargnez les citadins pâles, comptez vos balles et rechargez avant que le barillet soit vide.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Tirer à cet endroit"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Espace",
+        "R"
+      ],
+      "action": "Viser, tirer, recharger"
+    }
+  ],
+  "hud": {
+    "bounty": "Prime",
+    "time": "Temps",
+    "ammo": "Munitions",
+    "strikes": "Fautes"
+  },
+  "game": {
+    "townsfolkHit": "Un citadin ! -100 $",
+    "reloading": "Rechargement…",
+    "reserve": "Réserve : {n}",
+    "reload": "RECHARGER (R)",
+    "legendOutlaw": "Rouge + croix = hors-la-loi",
+    "legendTownsfolk": "Pâle + anneau = citadin, ne tirez pas",
+    "legendLead": "Visez devant : les balles mettent du temps",
+    "winTitle": "Stand nettoyé",
+    "winDetail": {
+      "one": "Vous avez récolté {bounty} $. Cibles touchées : {hits} sur {count} tir.",
+      "many": "Vous avez récolté {bounty} $. Cibles touchées : {hits} sur {count} tirs.",
+      "other": "Vous avez récolté {bounty} $. Cibles touchées : {hits} sur {count} tirs."
+    },
+    "strikesTitle": "Citadins touchés",
+    "strikesDetail": "Trois citadins ont été touchés. Le shérif ferme le stand.",
+    "dryTitle": "Plus de balles",
+    "dryDetail": "À sec avec {bounty} $ sur {goal} $.",
+    "timeTitle": "Temps écoulé",
+    "timeDetail": "Le stand a fermé à {bounty} $ sur {goal} $."
+  }
+}

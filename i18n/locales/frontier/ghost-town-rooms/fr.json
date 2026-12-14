@@ -1,0 +1,91 @@
+{
+  "how": "Ouvrez une porte, observez la pièce et prenez ou laissez ce qu’elle contient. Les clés correspondent aux serrures par leur symbole et se brisent une fois utilisées. Enchaînez les bonnes clés jusqu’au coffre de la banque avant le crépuscule et évitez les pièces froides.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Ouvrir une porte, prendre ou laisser un objet"
+    }
+  ],
+  "hud": {
+    "town": "Ville",
+    "hours": "Heures",
+    "nerve": "Sang-froid"
+  },
+  "game": {
+    "keyItem": {
+      "iron": "Clé de fer",
+      "brass": "Clé de laiton",
+      "copper": "Clé de cuivre",
+      "tin": "Clé d’étain",
+      "vault": "Clé de la chambre forte"
+    },
+    "place": {
+      "barber": "Barbier",
+      "dryGoods": "Bazar",
+      "chapel": "Chapelle",
+      "stables": "Écuries",
+      "telegraph": "Télégraphe",
+      "jail": "Prison",
+      "hotel": "Hall de l’hôtel",
+      "smithy": "Forge",
+      "undertaker": "Croque-mort"
+    },
+    "junk": {
+      "tinCup": "Gobelet en fer-blanc",
+      "spurs": "Éperons rouillés",
+      "letter": "Lettre déchirée",
+      "lantern": "Lanterne éteinte",
+      "spoon": "Cuillère tordue",
+      "cards": "Cartes à jouer",
+      "bible": "Bible poussiéreuse",
+      "clock": "Horloge cassée"
+    },
+    "hint": {
+      "draft": "Un courant d’air froid filtre sous la porte.",
+      "whisper": "De faibles murmures à l’intérieur.",
+      "frost": "Le givre couvre la poignée.",
+      "dust": "De la poussière et un gond qui grince.",
+      "boards": "Planches blanchies par le soleil, silence.",
+      "bell": "Une clochette rouillée pend au-dessus."
+    },
+    "salt": "Pot de sel",
+    "opened": "Ouverte ✓",
+    "locked": "Verrouillée {sym}",
+    "unlocked": "Ouverte à tous",
+    "safe": "Coffre de la banque : verrouillé ✚",
+    "safeHaveKey": "Coffre de la banque : verrouillé ✚ (vous avez la clé de la chambre forte)",
+    "inside": "À l’intérieur : {room}",
+    "pickDoor": "Choisissez une porte",
+    "saltNote": "{item} (protège d’une pièce froide)",
+    "take": "Prendre",
+    "nothingHere": "Plus rien ici.",
+    "readDoors": "Lisez chaque porte : le symbole de sa serrure et l’impression que donne la pièce.",
+    "pack": "Sac {n}/{max}",
+    "leave": "Laisser",
+    "packEmpty": "Vide. Une clé se brise en ouvrant sa porte.",
+    "intro": "Ouvrez une porte. Les pièces froides coûtent du sang-froid. Chaque clé n’ouvre que la porte à son symbole.",
+    "needKey": "{room} : verrouillé. Il faut une clé {sym}.",
+    "keySnaps": "{item} : elle tourne et se brise dans la serrure.",
+    "saltHolds": "Une forme glacée se dresse, mais le sel la retient.",
+    "coldHand": "Une main glacée vous saisit : sang-froid −1.",
+    "quiet": "La pièce est calme.",
+    "packFull": "Votre sac est plein. Laissez d’abord quelque chose.",
+    "took": "Pris : {item}.",
+    "left": "Laissé : {item} ({room}).",
+    "safeNeedsKey": "Le coffre exige la clé de la chambre forte ✚.",
+    "safeOpen": "Coffre ouvert. En route vers la prochaine ville morte.",
+    "nerveTitle": "Vous perdez votre sang-froid",
+    "nerveDetail": "Les pièces froides ont eu raison de vous dans la ville {town}.",
+    "duskTitle": "Le crépuscule tombe",
+    "duskDetail": "La lumière a manqué avant que vous n’atteigniez le coffre dans la ville {town}.",
+    "winTitle": "Coffre forcé",
+    "winDetail": {
+      "one": "Vous avez ouvert les {safes} coffres. Sang-froid restant dans la dernière ville : {count}.",
+      "many": "Vous avez ouvert les {safes} coffres. Sang-froid restant dans la dernière ville : {count}.",
+      "other": "Vous avez ouvert les {safes} coffres. Sang-froid restant dans la dernière ville : {count}."
+    }
+  }
+}

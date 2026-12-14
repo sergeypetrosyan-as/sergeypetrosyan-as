@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive: a night-time 3D arcade racer. Drift to charge your reserve, boost past three rivals and cut the Spine, a faster inner route whose gates only open for a charged car."
+  },
+  "a11y": {
+    "view": "Mystical Western Overdrive race view",
+    "mainMenu": "Main menu",
+    "pauseMenu": "Pause menu",
+    "trackList": "Track",
+    "profile": "Elevation profile of one lap"
+  },
+  "title": {
+    "tagline": "Burn the reserve. Cut the Spine.",
+    "hint": "Drive with W A S D or the arrow keys. Hold Shift to drift, B to boost."
+  },
+  "menu": {
+    "start": "Start a race",
+    "guide": "How to drive",
+    "records": "Personal bests"
+  },
+  "nav": {
+    "backToMenu": "Back to menu"
+  },
+  "hud": {
+    "lapOf": "Lap {lap} of {total}",
+    "unitKmh": "km/h",
+    "reserve": "Reserve",
+    "boost": "Boost",
+    "spineIn": "In the Spine",
+    "spineOpen": "Spine open",
+    "spineSealedBelow": "Spine sealed below {pct}",
+    "nextGate": "next gate {dist} m",
+    "leader": "Leader",
+    "split": "Split {n}",
+    "lapTime": "Lap {n}",
+    "go": "Go"
+  },
+  "messages": {
+    "spineHint": "The lit centre channel is the Spine. Its gates open at {pct} reserve.",
+    "checkpoint": "Checkpoint {n}",
+    "lap": "Lap {n}",
+    "finalLap": "Final lap",
+    "finish": "Finish",
+    "spineSealed": "Spine sealed. Charge your reserve first."
+  },
+  "announce": {
+    "start": {
+      "one": "{track}. {count} lap. Get ready.",
+      "other": "{track}. {count} laps. Get ready."
+    },
+    "checkpoint": {
+      "one": "Checkpoint {n}, {seconds} second",
+      "other": "Checkpoint {n}, {seconds} seconds"
+    },
+    "lap": {
+      "one": "Lap {done} complete, {seconds} second. Lap {next}.",
+      "other": "Lap {done} complete, {seconds} seconds. Lap {next}."
+    },
+    "finish": "Finished in position {pos}.",
+    "position": "Position {pos} of {total}",
+    "gateOpen": "Spine gate open.",
+    "gateSealed": "Spine gate sealed. Reserve too low.",
+    "results": "Results. Position {pos}. Total time {time}."
+  },
+  "notice": {
+    "dismiss": "Dismiss",
+    "glLost": "The browser interrupted the graphics. Waiting for it to restore them. If nothing happens, reload the page.",
+    "glRestored": "Graphics restored.",
+    "no3d": "The 3D view could not start on this device.",
+    "noWebgl": "WebGL is not available in this browser.",
+    "fallback2d": "{reason} You are seeing the simplified 2D view. For full 3D graphics, turn on hardware acceleration in your browser settings, update the browser, then reload."
+  },
+  "touch": {
+    "steerLeft": "Steer left",
+    "steerRight": "Steer right",
+    "drift": "Drift",
+    "boost": "Boost",
+    "brake": "Brake",
+    "gas": "Gas"
+  },
+  "setup": {
+    "heading": "Choose a track",
+    "trackMeta": "{km} km, {tagline}",
+    "profileCaption": "Elevation over one lap. Shaded bands are the Spine zones.",
+    "facts": {
+      "lapLength": "Lap length",
+      "climb": "Climb per lap",
+      "gates": "Spine gates",
+      "sharpest": "Sharpest bend"
+    },
+    "bend": {
+      "hairpin": "Hairpin",
+      "tight": "Tight",
+      "medium": "Medium",
+      "open": "Open"
+    },
+    "difficulty": "Difficulty",
+    "gateThreshold": "Spine gates open at {pct} reserve.",
+    "noBest": "No personal best on this track and difficulty yet.",
+    "best": "Your best: {race} race, {lap} lap, best finish {place}.",
+    "startOn": "Start race on {track}"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["first", "second", "third", "fourth"],
+  "tracks": {
+    "tagline": {
+      "halogen": "waterfront warm-up",
+      "violet": "hill district drop",
+      "meridian": "financial canyon sprint"
+    },
+    "blurb": {
+      "halogen": "Wide avenues, gentle sweepers and a long glowing quay. The Spine runs under the harbour lights.",
+      "violet": "The road climbs over the old terraces and falls away. Crests hide the next gate, so watch your reserve.",
+      "meridian": "Long flat-out straights between glass cliffs, then violent esses. The Spine is the only honest shortcut."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "Cruise",
+      "velocity": "Velocity",
+      "redline": "Redline"
+    },
+    "blurb": {
+      "cruise": "Forgiving grip, fast reserve, gentle rivals.",
+      "velocity": "The intended race. Rivals push hard.",
+      "redline": "Slippery grip, slow reserve, rivals at full speed."
+    }
+  },
+  "guide": {
+    "controls": "Controls",
+    "keys": {
+      "accelerate": "Accelerate",
+      "brake": "Brake and reverse",
+      "steer": "Steer",
+      "drift": "Drift",
+      "boost": "Boost",
+      "sound": "Sound on or off"
+    },
+    "tips": {
+      "charge": "<b>Drift to charge.</b> Hold Shift while you steer at speed. Sliding, and driving cleanly, fill the reserve gauge under the speed.",
+      "boost": "<b>Boost spends it.</b> Hold B on straights and to overtake. The gauge drains fast.",
+      "spine": "<b>Cut the Spine.</b> The lit channel down the middle is shorter and faster. Its gate only opens if your reserve is past the notch on the gauge as you reach it; a sealed gate throws you out and costs most of your speed.",
+      "barriers": "<b>Stay off the barriers.</b> The shoulder slows you and walls hurt. Three laps, four checkpoints a lap."
+    }
+  },
+  "settings": {
+    "volume": "Master volume",
+    "mute": "Mute all sound (M)",
+    "music": "Music",
+    "comfort": "Comfort",
+    "shake": "Camera shake on impacts",
+    "streaks": "Speed streaks",
+    "reduceFlash": "Reduce flashing",
+    "highContrast": "High contrast road and HUD",
+    "graphics": "Graphics quality"
+  },
+  "quality": {
+    "name": {
+      "auto": "Auto",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "status": {
+      "low": "Low: no bloom or shadows and a thinner city. For older or battery-saving laptops.",
+      "medium": "Medium: bloom, car shadows and most of the city. The target for most laptops.",
+      "high": "High: sharper image, soft shadows, the full city and more street lights."
+    },
+    "autoChose": "Auto chose {level} for this device. It steps down if frames run slow.",
+    "fallback2d": "Running the simplified 2D view because WebGL is not available. Quality options need the 3D view."
+  },
+  "records": {
+    "erase": "Erase personal bests",
+    "confirm": "Erase every personal best on this device? This cannot be undone.",
+    "confirmYes": "Erase",
+    "confirmNo": "Keep them",
+    "table": {
+      "track": "Track",
+      "difficulty": "Difficulty",
+      "bestRace": "Best race",
+      "bestLap": "Best lap",
+      "bestPlace": "Best place",
+      "races": "Races"
+    }
+  },
+  "pause": {
+    "heading": "Paused",
+    "restart": "Restart race",
+    "quit": "Quit to menu"
+  },
+  "results": {
+    "placeBadge": "P{place}",
+    "finished": ["You finished first", "You finished second", "You finished third", "You finished fourth"],
+    "trackLine": "{track} on {difficulty}, total {total}",
+    "table": {
+      "pos": "Pos",
+      "driver": "Driver",
+      "time": "Time",
+      "gap": "Gap"
+    },
+    "you": "{name} (you)",
+    "winner": "Winner",
+    "yourLaps": "Your laps",
+    "lap": "Lap {n}",
+    "bestTags": {
+      "race": "race time",
+      "lap": "lap time",
+      "place": "finishing place"
+    },
+    "newBest": "New personal best: {list}. Your fastest lap is highlighted.",
+    "noNewBest": "No new personal best this time. Your fastest lap is highlighted.",
+    "raceAgain": "Race {track} again",
+    "nextTrack": "Next track: {track}"
+  },
+  "tutorial": {
+    "heading": "Your first night, Juno",
+    "steps": {
+      "drive": "<kbd>W</kbd> or <kbd>↑</kbd> to accelerate, <kbd>S</kbd> or <kbd>↓</kbd> to brake, <kbd>A</kbd> <kbd>D</kbd> or the arrows to steer.",
+      "drift": "Hold <kbd>Shift</kbd> while turning to drift. Drifting fills the reserve gauge.",
+      "boost": "Hold <kbd>B</kbd> to boost. It spends the reserve.",
+      "spine": "The lit centre channel is the <b>Spine</b>. Its gate opens only when your reserve is past the notch on the gauge."
+    },
+    "ok": "Go to the menu"
+  },
+  "fatal": {
+    "heading": "The game cannot start",
+    "noView": "The game view is missing from the page. Reload to try again.",
+    "noCanvas": "This browser cannot draw the game: neither WebGL nor Canvas 2D is available. Try a recent Chrome, Edge, Firefox or Safari.",
+    "failed": "Mystical Western Overdrive failed to start. Reload the page; if it keeps happening, the details are in the browser console."
+  },
+  "world": {
+    "spineOpen": "Spine open",
+    "spineExit": "Spine exit",
+    "sealedBelow": "Spine sealed below {pct}",
+    "gateSealed": "Sealed, need {pct}",
+    "checkpoint": "Checkpoint {n}",
+    "transitLine": "{name} transit line",
+    "signWords": {
+      "motel": "MOTEL",
+      "diner": "DINER",
+      "depot": "DEPOT",
+      "oasis": "OASIS",
+      "assay": "ASSAY",
+      "livery": "LIVERY",
+      "saloon": "SALOON",
+      "star": "STAR",
+      "comet": "COMET",
+      "orbit": "ORBIT",
+      "mesa": "MESA",
+      "fuel": "FUEL",
+      "inn": "INN"
+    },
+    "signLines": ["Open all night", "Rooms by the moon", "Water and fuel", "Last stop west", "Mesa line"]
+  }
+}

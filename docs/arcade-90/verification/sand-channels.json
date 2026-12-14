@@ -3,8 +3,8 @@
   "title": "Sand Channels",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:39:06.560Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:51.410Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/sand-channels/"
+      "detail": "http://localhost:5409/games/sand-channels/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":500,\"title\":\"Every cup is full\",\"detail\":\"All 3 levels filled with 0 spare ledges.\"}"
+      "detail": "{\"result\":\"win\",\"score\":500,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"levels\":3,\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The sand slipped away\",\"detail\":\"Level 1: cups held 0, 0 of 22 grains each.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"level\":1,\"counts\":\"0 · 0\",\"quota\":22}}"
     },
     {
       "name": "mobile first screen fits",

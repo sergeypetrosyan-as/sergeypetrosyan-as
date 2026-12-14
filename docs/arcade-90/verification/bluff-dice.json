@@ -3,8 +3,8 @@
   "title": "Bluff Dice",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:38:39.582Z",
-  "base": "built output",
+  "at": "2026-12-13T17:55:21.687Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/bluff-dice/"
+      "detail": "http://localhost:5404/games/bluff-dice/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":850,\"title\":\"Nerve of steel\",\"detail\":\"Rival is out of dice. You kept 2.\"}"
+      "detail": "{\"result\":\"win\",\"score\":850,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":2}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Called out\",\"detail\":\"You lost all your dice after 3 rounds.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"count\":3}}"
     },
     {
       "name": "mobile first screen fits",

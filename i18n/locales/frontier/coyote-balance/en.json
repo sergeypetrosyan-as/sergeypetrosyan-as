@@ -1,0 +1,79 @@
+{
+  "how": "Each season choose the coyote bounty, then press Next season. Coyotes eat rabbits and rabbits feed coyotes, so too much hunting or too little both end in collapse. Keep both herds alive for five years.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Pick a bounty level"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Enter"
+      ],
+      "action": "Bounty, next season"
+    }
+  ],
+  "hud": {
+    "year": "Year",
+    "rabbits": "Rabbits",
+    "coyotes": "Coyotes"
+  },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
+  },
+  "bounty": {
+    "protect": "Protect",
+    "protectNote": "Feed coyotes (+10%)",
+    "none": "None",
+    "noneNote": "Leave them be",
+    "low": "Low bounty",
+    "lowNote": "Hunt about 15%",
+    "high": "High bounty",
+    "highNote": "Hunt about 35%"
+  },
+  "chart": {
+    "diesOut": "dies out",
+    "overrun": "overrun",
+    "year": "Y{n}"
+  },
+  "game": {
+    "chartAria": "Population chart over five years",
+    "bountyGroup": "Bounty",
+    "next": "Next season",
+    "intro": "Coyotes eat rabbits; rabbits feed coyotes. Pick a bounty, then pass the season.",
+    "springPassed": "Spring passed.",
+    "summerPassed": "Summer passed.",
+    "autumnPassed": "Autumn passed.",
+    "winterPassed": "Winter passed.",
+    "rabbitsScarce": "Rabbits are getting scarce!",
+    "coyotesScarce": "Coyotes are getting scarce!",
+    "rabbitsSwarm": "Rabbits are swarming!",
+    "coyotesSwarm": "Coyotes are swarming!",
+    "loseTitle": "The balance broke",
+    "rabbitsDied": {
+      "one": "The rabbits died out and the coyotes starved. You held out {count} season.",
+      "other": "The rabbits died out and the coyotes starved. You held out {count} seasons."
+    },
+    "coyotesDied": {
+      "one": "The coyotes were wiped out and the rabbits ate the range bare. You held out {count} season.",
+      "other": "The coyotes were wiped out and the rabbits ate the range bare. You held out {count} seasons."
+    },
+    "rabbitsOverran": {
+      "one": "Rabbits overran the range. You held out {count} season.",
+      "other": "Rabbits overran the range. You held out {count} seasons."
+    },
+    "coyotesOverran": {
+      "one": "Coyotes overran the range. You held out {count} season.",
+      "other": "Coyotes overran the range. You held out {count} seasons."
+    },
+    "winTitle": "Five balanced years",
+    "winDetail": "Both herds are alive: {rabbits} rabbits and {coyotes} coyotes."
+  }
+}

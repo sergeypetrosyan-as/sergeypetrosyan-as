@@ -1,0 +1,44 @@
+{
+  "how": "Bir şerife, ardından oraya gitmesi için vurgulu bir kavşağa dokun; yerinde kalması için şerife yeniden dokun. İki şerif de hamlesini yapınca kanun kaçağı kaçar. Turların bitmeden onu güvenli kavşağı kalmayacak şekilde köşeye sıkıştır.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Bir şerif, sonra gideceği kavşağı seç"
+    },
+    {
+      "keys": [
+        "Bekle"
+      ],
+      "action": "Bütün şerifler yerinde kalarak turu bitir"
+    }
+  ],
+  "hud": {
+    "map": "Harita",
+    "turn": "Tur"
+  },
+  "game": {
+    "mapAria": "Ara sokak haritası",
+    "holdAll": "Hepsi beklesin, turu bitir",
+    "intro": "Bir şerife, sonra vurgulu bir kavşağa dokun. Yerinde kalması için şerife yeniden dokun.",
+    "marshalAria": "Şerif {n}",
+    "outlawAria": "Kanun kaçağı",
+    "junctionAria": "Kavşak {n}",
+    "winTitle": "Kaçak köşeye sıkıştı",
+    "winDetail": {
+      "one": "{count} haritanın hepsinde yakalandı.",
+      "other": "{count} haritanın hepsinde yakalandı."
+    },
+    "nowhere": "Kaçağın kaçacak yeri kalmadı.",
+    "reached": "Bir şerif kaçağa yetişti!",
+    "cornered": "Kaçak köşeye sıkıştırıldı!",
+    "loseTitle": "Kaçak elden kaçtı",
+    "loseDetail": {
+      "one": "Harita {map}: {count} turun sonunda tur kalmadı.",
+      "other": "Harita {map}: {count} turun sonunda tur kalmadı."
+    },
+    "ran": "Kaçak kaçtı. Sıra sende."
+  }
+}

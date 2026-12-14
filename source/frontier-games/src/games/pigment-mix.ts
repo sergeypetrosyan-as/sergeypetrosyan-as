@@ -4,7 +4,7 @@ import type { Ctx, Instance, Result } from '../core/types';
 
 /** Pigment Mix: slide cochineal, bone and soot to match the sunset swatch. Mixes blend by share, so only the ratio matters. Each round is tighter. */
 const ROUNDS = [34, 26, 18, 12], TRIES = 3;
-const NAMES = ['Cochineal', 'Bone', 'Soot'], ROLE = ['red', 'bone', 'ink'];
+const PIGMENTS = ['cochineal', 'bone', 'soot'], ROLE = ['red', 'bone', 'ink']; // pigment ids: translation keys (game.pigments.<id>)
 type RGB = [number, number, number];
 const toRgb = (hex: string): RGB => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const dist = (a: RGB, b: RGB): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -19,16 +19,16 @@ export default function pigmentMix(ctx: Ctx): Instance {
   let round = 0, tries = TRIES, score = 0, adv = -1;
   let w = [34, 33, 33], tw = [50, 30, 20], misses: number[][] = [];
 
-  const swTarget = h('div', { class: 'pm-sw', 'aria-label': 'Sunset swatch to match' }, h('span', null, 'Sunset swatch'));
-  const swMix = h('div', { class: 'pm-sw', 'aria-label': 'Your mix' }, h('span', null, 'Your mix'));
-  const tri = h('svg', { viewBox: '0 0 120 104', class: 'pm-tri', role: 'img', 'aria-label': 'Triangle chart: where your mix sits between the three pigments' });
-  const sliders = NAMES.map((n, i) => {
+  const swTarget = ctx.bindAttr(h('div', { class: 'pm-sw' }, h('span', null, ctx.text('game.swatch'))), 'aria-label', 'game.swatchAria');
+  const swMix = ctx.bindAttr(h('div', { class: 'pm-sw' }, h('span', null, ctx.text('game.mix'))), 'aria-label', 'game.mix');
+  const tri = ctx.bindAttr(h('svg', { viewBox: '0 0 120 104', class: 'pm-tri', role: 'img' }), 'aria-label', 'game.triAria');
+  const sliders = PIGMENTS.map((id, i) => {
     const out = h('output', null, '0');
-    const inp = h('input', { type: 'range', min: 0, max: 100, step: 1, value: w[i], 'aria-label': `${n} amount`, 'data-slider': i }) as HTMLInputElement;
+    const inp = ctx.bindAttr(h('input', { type: 'range', min: 0, max: 100, step: 1, value: w[i], 'data-slider': i }) as HTMLInputElement, 'aria-label', `game.amount.${id}`);
     ctx.on(inp, 'input', () => setAmount(i, Number(inp.value)));
-    return { inp, out, row: h('label', { class: 'pm-row' }, h('span', { class: 'pm-dot', style: { background: `var(--mw-${ROLE[i]})` } }), h('b', null, n), inp, out) };
+    return { inp, out, row: h('label', { class: 'pm-row' }, h('span', { class: 'pm-dot', style: { background: `var(--mw-${ROLE[i]})` } }), h('b', null, ctx.text(`game.pigments.${id}`)), inp, out) };
   });
-  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-submit': '', style: { width: '100%', minHeight: '48px' }, onclick: () => submit() }, 'Match it');
+  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-submit': '', style: { width: '100%', minHeight: '48px' }, onclick: () => submit() }, ctx.text('game.match'));
   const note = h('p', { class: 'mw-note', role: 'status' });
   const style = h('style', null, `
     .pm{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
@@ -56,12 +56,12 @@ export default function pigmentMix(ctx: Ctx): Instance {
       ...TRI.map((p, i) => h('circle', { cx: p[0], cy: p[1], r: 8, fill: `var(--mw-${ROLE[i]})`, stroke: 'var(--mw-bone)', 'stroke-width': 2 })),
       ...misses.map((a) => { const [x, y] = bary(a); return h('path', { d: `M${x - 3},${y - 3}L${x + 3},${y + 3}M${x + 3},${y - 3}L${x - 3},${y + 3}`, stroke: 'var(--mw-red)', 'stroke-width': 2, 'stroke-linecap': 'round' }); }),
       h('circle', { cx: mx, cy: my, r: 6, fill: m ? css(m) : 'none', stroke: 'var(--mw-white)', 'stroke-width': 2.5 }),
-      h('text', { x: 60, y: 28, 'text-anchor': 'middle', fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, 'red'),
-      h('text', { x: 24, y: 78, fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, 'light'),
-      h('text', { x: 96, y: 78, 'text-anchor': 'end', fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, 'dark'),
+      h('text', { x: 60, y: 28, 'text-anchor': 'middle', fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, ctx.t('game.tri.red')),
+      h('text', { x: 24, y: 78, fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, ctx.t('game.tri.light')),
+      h('text', { x: 96, y: 78, 'text-anchor': 'end', fill: 'var(--mw-bone)', style: { font: '700 8px var(--mw-font-slab)' } }, ctx.t('game.tri.dark')),
     );
   }
-  function hud(): void { ctx.hud('Swatch', `${round + 1}/${ROUNDS.length}`); ctx.hud('Tries', tries); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.swatch', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.tries', tries); ctx.hud('common:score', score); }
   function build(): void {
     adv = -1; tries = TRIES; misses = [];
     for (let k = 0; k < 50; k++) {
@@ -70,7 +70,7 @@ export default function pigmentMix(ctx: Ctx): Instance {
       if (nz >= 2 && m && dist(m, blend([34, 33, 33])!) > 40) break;
     }
     w = [34, 33, 33];
-    note.textContent = 'Slide the pigments until your mix matches the swatch. Only the ratio counts, and the triangle shows where your mix sits.';
+    ctx.bind(note, 'game.rules');
     render(); hud();
   }
   /** The slider action: set one pigment amount (0 to 100). */
@@ -80,19 +80,20 @@ export default function pigmentMix(ctx: Ctx): Instance {
     if (ctx.finished || adv >= 0) return;
     const m = blend(w); if (!m) return;
     const t = blend(tw)!, d = dist(m, t), tol = ROUNDS[round];
-    if (d <= tol) { score += 200 + tries * 100 + Math.round((tol - d) * 5); ctx.sfx('good'); adv = 0; note.textContent = `Matched! ${Math.round(100 - d / 3)}% close.`; render(); hud(); return; }
+    if (d <= tol) { score += 200 + tries * 100 + Math.round((tol - d) * 5); ctx.sfx('good'); adv = 0; ctx.bind(note, 'game.matched', { pct: Math.round(100 - d / 3) }); render(); hud(); return; }
     tries--; misses.push(w.slice()); ctx.sfx('bad');
     const dl = lum(m) - lum(t), redder = (m[0] - (m[1] + m[2]) / 2) - (t[0] - (t[1] + t[2]) / 2);
-    const hint = Math.abs(dl) > Math.abs(redder) * 0.6 && Math.abs(dl) > 10 ? (dl > 0 ? 'Too light: add soot or cochineal.' : 'Too dark: add bone.') : redder > 0 ? 'Too red: add bone or soot.' : 'Not red enough: add cochineal.';
-    note.textContent = `${Math.round(100 - d / 3)}% close, need within ${Math.round(100 - tol / 3)}%. ${hint}`;
+    const hint = Math.abs(dl) > Math.abs(redder) * 0.6 && Math.abs(dl) > 10 ? (dl > 0 ? 'tooLight' : 'tooDark') : redder > 0 ? 'tooRed' : 'notRed';
+    ctx.bind(note, `game.miss.${hint}`, { pct: Math.round(100 - d / 3), need: Math.round(100 - tol / 3) });
     render(); hud();
-    if (tries <= 0) ctx.finish({ result: 'lose', score, title: 'The sunset got away', detail: `Three misses on swatch ${round + 1}. Compare the swatches, then adjust one pigment at a time.` });
+    if (tries <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { swatch: round + 1 } });
   }
   function update(dt: number): void {
     if (adv < 0 || ctx.finished) return;
     adv += dt;
-    if (adv > 1) { round++; if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'Every sunset matched', detail: 'Four swatches matched, each tighter than the last.' }); } else build(); }
+    if (adv > 1) { round++; if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary' }); } else build(); }
   }
+  ctx.onLang(render); // the triangle's corner words are drawn at render time
   ctx.loop(update, () => {});
 
   return {

@@ -1,0 +1,49 @@
+{
+  "how": "サイコロの隣のマスをタップして、そこへ転がそう。番号付きのマークを順番に目指し、各マークが求める目を上面にして止めること。手数が尽きる前に。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "サイコロを隣のマスへ転がす"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "サイコロを転がす"
+    }
+  ],
+  "hud": {
+    "map": "マップ",
+    "rollsLeft": "残り手数",
+    "marks": "マーク"
+  },
+  "game": {
+    "undo": "1手戻す",
+    "rollUp": "上へ転がす",
+    "rollDown": "下へ転がす",
+    "rollRight": "右へ転がす",
+    "rollLeft": "左へ転がす",
+    "cellAria": "{row}行{col}列",
+    "markTitle": "マーク{mark}：上面{face}",
+    "dieAria": "サイコロ、上面{face}",
+    "top": "上面 {face}",
+    "north": "北面 {face}",
+    "east": "東面 {face}",
+    "next": "次：マーク{mark}は上面{face}が必要。向かい合う面の和は7。",
+    "allMarks": "すべてのマークに到達。",
+    "winTitle": "サイコロ、ぴたり",
+    "winDetail": {
+      "other": "全{count}マップをクリア。"
+    },
+    "loseTitle": "手数切れ",
+    "loseDetail": {
+      "other": "マップ{map}：マーク{count}個中{reached}個に到達。"
+    }
+  }
+}

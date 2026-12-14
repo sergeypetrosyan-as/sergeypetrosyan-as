@@ -3,8 +3,8 @@
   "title": "Bullet Moon",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:36:59.557Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:08.298Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/bullet-moon/"
+      "detail": "http://localhost:5418/games/bullet-moon/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"x\":240,\"y\":560,\"hp\":3,\"t\":0.3,\"shots\":0} -> {\"x\":240,\"y\":560,\"hp\":3,\"t\":0.6,\"shots\":0}"
+      "detail": "{\"x\":240,\"y\":560,\"hp\":3,\"t\":0.3,\"shots\":0} -> {\"x\":237,\"y\":560,\"hp\":3,\"t\":0.7,\"shots\":0}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1050,\"title\":\"Dawn breaks\",\"detail\":\"The lantern lasted the whole night with 3 of 3 lives left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1050,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"hp\":3,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":115,\"title\":\"The moon wins this night\",\"detail\":\"The lantern went out after 12 of 45 seconds.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":115,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"secs\":12,\"count\":45}}"
     },
     {
       "name": "mobile first screen fits",

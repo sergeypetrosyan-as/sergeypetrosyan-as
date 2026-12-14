@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, shuffle } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Cog Train: place gears on the pegboard between the motor and the goal so the goal turns the right way at the right speed. Three machines, three test runs each. */
 const COLS = 5, ROWS = 3, M = 5, G = 9, MOTOR_T = 12, TEETH = [6, 8, 12, 16, 24], RUNS = 3;
@@ -14,7 +14,10 @@ const nbrs = (c: number): number[] => { const x = c % COLS, y = Math.floor(c / C
 
 export default function cogTrain(ctx: Ctx): Instance {
   let rand = makeRng(1);
-  let level = 1, score = 0, runs = RUNS, goalT = 8, target: Rate = { s: 1, num: 1, den: 1 }, msg = '', sel = -1;
+  let level = 1, score = 0, runs = RUNS, goalT = 8, target: Rate = { s: 1, num: 1, den: 1 }, sel = -1;
+  /** The status line as a translation key, so it re-translates live. */
+  let msg = '', msgParams: I18nParams | undefined;
+  const say = (key: string, params?: I18nParams): void => { msg = key; msgParams = params; };
   let gears: Gear[] = [], solution: { cell: number; gear: Gear }[] = [], spin: Map<number, Rate> | null = null, jam = false;
 
   const style = h('style', null, `
@@ -39,9 +42,9 @@ export default function cogTrain(ctx: Ctx): Instance {
     .cg-row{display:flex;gap:8px;width:100%}
     .cg-row .mw-btn{flex:1;min-height:48px}
   `);
-  const goalEl = h('p', { class: 'cg-goal' }), board = h('div', { class: 'cg-board' }), tray = h('div', { class: 'cg-tray', 'aria-label': 'Gear tray' });
+  const goalEl = h('p', { class: 'cg-goal' }), board = h('div', { class: 'cg-board' }), tray = ctx.bindAttr(h('div', { class: 'cg-tray' }), 'aria-label', 'game.trayAria');
   const note = h('p', { class: 'mw-note', role: 'status' });
-  ctx.root.append(style, h('div', { class: 'cg' }, goalEl, board, tray, note, h('div', { class: 'cg-row' }, h('button', { class: 'mw-btn primary', type: 'button', 'data-run': '', onclick: () => run() }, 'Run the train'))));
+  ctx.root.append(style, h('div', { class: 'cg' }, goalEl, board, tray, note, h('div', { class: 'cg-row' }, h('button', { class: 'mw-btn primary', type: 'button', 'data-run': '', onclick: () => run() }, ctx.text('game.run')))));
 
   function gearSvg(a: number, b: number, fixed: boolean, label: string, rate?: Rate): SVGElement {
     const R = 14 + 0.7 * a, bumps = Math.max(4, Math.round(a / 2)); let d = '';
@@ -72,20 +75,20 @@ export default function cogTrain(ctx: Ctx): Instance {
   }
   function render(): void {
     const at = new Map<number, Gear>(); gears.forEach((q) => q.at >= 0 && at.set(q.at, q));
-    goalEl.textContent = `Goal gear (${goalT} teeth) must turn ${fmt(target)} of the motor`;
+    ctx.bind(goalEl, 'game.goal', { count: goalT, rate: fmt(target) });
     const cells: HTMLElement[] = [];
     for (let c = 0; c < COLS * ROWS; c++) {
       const q = at.get(c), fixedCell = c === M || c === G, rate = spin?.get(c);
-      const peg = h('button', { class: 'cg-peg' + (fixedCell ? ' fix' : '') + (jam && q ? ' jam' : ''), type: 'button', 'data-peg': c, 'aria-label': c === M ? `Motor, ${MOTOR_T} teeth` : c === G ? `Goal gear, ${goalT} teeth` : q ? `Gear ${q.a === q.b ? q.a : `${q.a} in, ${q.b} out`}, tap to remove` : 'Empty peg', onclick: () => tapPeg(c) });
-      if (c === M) peg.append(h('span', { class: 'cg-tag' }, 'MOTOR'), gearSvg(MOTOR_T, MOTOR_T, true, `${MOTOR_T}`, { s: 1, num: 1, den: 1 }));
-      else if (c === G) peg.append(h('span', { class: 'cg-tag' }, 'GOAL'), gearSvg(goalT, goalT, true, `${goalT}`, rate));
+      const peg = h('button', { class: 'cg-peg' + (fixedCell ? ' fix' : '') + (jam && q ? ' jam' : ''), type: 'button', 'data-peg': c, 'aria-label': c === M ? ctx.t('game.motorAria', { count: MOTOR_T }) : c === G ? ctx.t('game.goalAria', { count: goalT }) : q ? (q.a === q.b ? ctx.t('game.pegGear', { count: q.a }) : ctx.t('game.pegCompound', { a: q.a, b: q.b })) : ctx.t('game.emptyPeg'), onclick: () => tapPeg(c) });
+      if (c === M) peg.append(h('span', { class: 'cg-tag' }, ctx.t('game.motorTag')), gearSvg(MOTOR_T, MOTOR_T, true, `${MOTOR_T}`, { s: 1, num: 1, den: 1 }));
+      else if (c === G) peg.append(h('span', { class: 'cg-tag' }, ctx.t('game.goalTag')), gearSvg(goalT, goalT, true, `${goalT}`, rate));
       else if (q) peg.append(gearSvg(q.a, q.b, false, q.a === q.b ? `${q.a}` : `${q.a}/${q.b}`, rate));
       cells.push(peg);
     }
     board.replaceChildren(...cells);
-    tray.replaceChildren(...gears.filter((q) => q.at < 0).map((q) => { const b = h('button', { class: 'cg-g' + (sel === q.id ? ' pick' : ''), type: 'button', 'data-gear': q.id, 'aria-label': q.a === q.b ? `Gear ${q.a} teeth` : `Compound gear, ${q.a} teeth in, ${q.b} teeth out`, onclick: () => pickGear(q.id) }); b.append(gearSvg(q.a, q.b, false, q.a === q.b ? `${q.a}` : `${q.a}/${q.b}`)); return b; }));
-    note.textContent = msg;
-    ctx.hud('Machine', `${level}/${LEVELS.length}`); ctx.hud('Runs left', runs); ctx.hud('Score', score);
+    tray.replaceChildren(...gears.filter((q) => q.at < 0).map((q) => { const b = h('button', { class: 'cg-g' + (sel === q.id ? ' pick' : ''), type: 'button', 'data-gear': q.id, 'aria-label': q.a === q.b ? ctx.t('game.trayGear', { count: q.a }) : ctx.t('game.trayCompound', { a: q.a, b: q.b }), onclick: () => pickGear(q.id) }); b.append(gearSvg(q.a, q.b, false, q.a === q.b ? `${q.a}` : `${q.a}/${q.b}`)); return b; }));
+    note.textContent = msg ? ctx.t(msg, msgParams) : '';
+    ctx.hud('hud.machine', `${level}/${LEVELS.length}`); ctx.hud('hud.runsLeft', runs); ctx.hud('common:score', score);
   }
   function build(): void {
     const cfg = LEVELS[level - 1]; runs = RUNS; sel = -1; spin = null; jam = false; goalT = TEETH[Math.floor(rand() * TEETH.length)];
@@ -113,7 +116,7 @@ export default function cogTrain(ctx: Ctx): Instance {
       gears = shuffle(rand, gears);
       break;
     }
-    msg = 'Pick a gear from the tray, then a peg. Tap a placed gear to take it back.'; render();
+    say('game.intro'); render();
   }
   function pickGear(id: number): void { if (ctx.finished) return; sel = sel === id ? -1 : id; spin = null; ctx.sfx('tick'); render(); }
   /** Place the selected gear on an empty peg, or lift a placed gear back to the tray. */
@@ -129,16 +132,18 @@ export default function cogTrain(ctx: Ctx): Instance {
     if (ctx.finished) return;
     const r = simulate(); spin = r.rates; jam = r.jam; const out = r.rates.get(G);
     if (!r.jam && out && same(out, target)) {
-      score += 200 + runs * 50; ctx.sfx('good'); msg = `The goal turns ${fmt(out)}. Machine ${level} runs true.`; render();
-      if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'The train runs true', detail: `All ${LEVELS.length} machines delivered the right speed and direction.` }); return; }
+      score += 200 + runs * 50; ctx.sfx('good'); say('game.runsTrue', { rate: fmt(out), level }); render();
+      if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
       level++; build(); return;
     }
     runs--; ctx.sfx('bad');
-    msg = r.jam ? 'The gears jam: a gear touches two drivers. Give each gear one way in.' : out ? `The goal turns ${fmt(out)} but needs ${fmt(target)}.` : 'The motor never reaches the goal gear.';
+    if (r.jam) say('game.jam'); else if (out) say('game.wrongRate', { rate: fmt(out), target: fmt(target) }); else say('game.noReach');
     if (r.jam) spin = null;
     render();
-    if (runs <= 0) ctx.finish({ result: 'lose', score, title: 'The train seized', detail: `Machine ${level}: out of test runs before the goal turned ${fmt(target)}.` });
+    if (runs <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { level, rate: fmt(target) } });
   }
+
+  ctx.onLang(render); // peg and tray aria-labels, tags and the status line are composed at render time
 
   return {
     destroy() {},

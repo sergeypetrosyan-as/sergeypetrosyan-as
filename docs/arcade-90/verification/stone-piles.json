@@ -3,8 +3,8 @@
   "title": "Stone Piles",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:38:29.417Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:34.328Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/stone-piles/"
+      "detail": "http://localhost:5402/games/stone-piles/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"The rival is beaten\",\"detail\":\"You won 2 of 2 games without taking the last stone.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"wins\":2,\"count\":2}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Outplayed\",\"detail\":\"Leave the rival an even count of single stones when only singles remain.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\"}"
     },
     {
       "name": "mobile first screen fits",

@@ -10,7 +10,7 @@ import { Sound } from './audio/sound.ts';
 import { buildMeta, buy as buyVault } from './meta/unlocks.ts';
 import { Fx } from './render/fx.ts';
 import type { StickView } from './render/hud.ts';
-import { LEVEL_NAME, PRESETS, detectLevel, resolve, stepDown, type Level } from './render/quality.ts';
+import { PRESETS, detectLevel, resolve, stepDown, type Level } from './render/quality.ts';
 import { Renderer } from './render/renderer.ts';
 import { Renderer3D } from './render/three/renderer3d.ts';
 import type { GameRenderer } from './render/types.ts';
@@ -19,6 +19,8 @@ import type { ArenaId, Input, World } from './sim/types.ts';
 import { DT, chooseCard, createWorld, emptyInput, rerollChoice, step, summarize, type RunSummary } from './sim/world.ts';
 import { loadSave, writeSave, type Save } from './storage/save.ts';
 import { Ui, fmtTime } from './ui/ui.ts';
+import { bindMeta, bindText, bindTitle, setupI18n } from '../../../i18n/src';
+import { NS, t } from './i18n.ts';
 
 type App = 'menu' | 'playing' | 'paused' | 'levelup' | 'ending' | 'summary';
 
@@ -31,9 +33,15 @@ const notice = document.getElementById('notice') as HTMLElement;
 const noticeText = document.getElementById('noticeText') as HTMLElement;
 document.getElementById('noticeClose')?.addEventListener('click', () => notice.classList.add('hidden'));
 
-function showNotice(text: string): void {
-  noticeText.textContent = text;
+/** Shows a dismissible notice; `key` is a translation key so the text follows language changes. */
+function showNotice(key: string): void {
+  bindText(noticeText, key);
   notice.classList.remove('hidden');
+}
+
+function showFatal(key: string): void {
+  bindText(fatal, key);
+  fatal.classList.remove('hidden');
 }
 
 /** Probe WebGL2 once to pick an automatic quality level, then release the probe context. */
@@ -57,31 +65,33 @@ const fx = new Fx();
 fx.budget = preset().particles;
 
 let renderer: GameRenderer;
-try {
-  const r3 = new Renderer3D(view, canvas, preset());
-  r3.onContext = (lost) => {
-    if (lost) {
-      pause();
-      showNotice('The graphics card reset and the 3D view was lost. The run is paused; it will come back on its own in a moment.');
-    } else {
-      notice.classList.add('hidden');
-      ui.announce('3D view restored.');
-    }
-  };
-  renderer = r3;
-} catch (err3d) {
-  console.warn('WebGL renderer unavailable, using Canvas 2D.', err3d);
-  view.classList.add('hidden');
+/** Built in boot(), after the language files are loaded, so its notices are translated. */
+function createRenderer(): void {
   try {
-    renderer = new Renderer(canvas);
-    showNotice('3D graphics could not start because WebGL is unavailable or blocked in this browser, so you are playing the flat 2D view. Turning on hardware acceleration usually fixes this.');
-  } catch (err) {
-    fatal.textContent = 'This browser cannot draw the game: neither WebGL nor Canvas 2D is available.';
-    fatal.classList.remove('hidden');
-    throw err;
+    const r3 = new Renderer3D(view, canvas, preset());
+    r3.onContext = (lost) => {
+      if (lost) {
+        pause();
+        showNotice('notices.contextLost');
+      } else {
+        notice.classList.add('hidden');
+        ui.announce(t('announce.viewRestored'));
+      }
+    };
+    renderer = r3;
+  } catch (err3d) {
+    console.warn('WebGL renderer unavailable, using Canvas 2D.', err3d);
+    view.classList.add('hidden');
+    try {
+      renderer = new Renderer(canvas);
+      showNotice('notices.no3d');
+    } catch (err) {
+      showFatal('errors.noCanvas');
+      throw err;
+    }
   }
+  document.body.dataset.renderer = renderer.kind;
 }
-document.body.dataset.renderer = renderer.kind;
 const sound = new Sound();
 sound.volume = save.settings.volume;
 sound.muted = save.settings.muted;
@@ -125,7 +135,7 @@ function applyQuality(): void {
     appliedLevel = p.level;
     renderer.setQuality(p);
   }
-  ui.setQualityNote(save.settings.quality === 'auto' ? `Auto is using ${LEVEL_NAME[p.level]} on this device.` : '');
+  ui.setQualityNote(save.settings.quality === 'auto' ? p.level : null);
 }
 
 // ---------------------------------------------------------------- run lifecycle
@@ -151,7 +161,7 @@ function startRun(): void {
   inp.toggleHold = false;
   app = 'playing';
   ui.close();
-  ui.announce('Run started. Survive.');
+  ui.announce(t('announce.runStarted'));
   setTouchVisible(true);
 }
 
@@ -213,9 +223,9 @@ function finishRun(): void {
   app = 'summary';
   sound.setDuck(true);
   setTouchVisible(false);
-  ui.renderSummary(sum, bests, world.arena === 'foundry' ? 'Ring Foundry' : 'The Hollow');
+  ui.renderSummary(sum, bests, world.arena === 'foundry' ? 'foundry' : 'hollow');
   ui.open('summary');
-  ui.announce(`${sum.won ? 'Victory' : 'Run over'}. Rating ${sum.rating}. ${sum.kills} kills in ${fmtTime(sum.time)}.`);
+  ui.announce(t('announce.runEnd', { outcome: sum.won ? t('announce.victory') : t('announce.runOver'), rating: sum.rating, count: sum.kills, time: fmtTime(sum.time) }));
 }
 
 function setTouchVisible(v: boolean): void {
@@ -246,7 +256,7 @@ const ui = new Ui(
         save.shards = r.shards;
         persist();
         ui.renderVault();
-        ui.announce('Purchased.');
+        ui.announce(t('announce.purchased'));
       }
     },
     arena: (id: ArenaId) => {
@@ -331,8 +341,8 @@ window.addEventListener('blur', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause();
 });
-window.addEventListener('resize', () => renderer.resize());
-window.addEventListener('orientationchange', () => renderer.resize());
+window.addEventListener('resize', () => renderer?.resize()); // renderer is created in boot()
+window.addEventListener('orientationchange', () => renderer?.resize());
 
 canvas.addEventListener('pointermove', (e) => {
   mouseX = e.clientX;
@@ -450,8 +460,8 @@ function frame(now: number): void {
           fx.handle(w, save.settings);
           sound.handle(w);
           for (const ev of w.events) {
-            if (ev.t === 'bossWarn') ui.announce('Warning: the Core Warden approaches.');
-            else if (ev.t === 'wave' && (ev.a ?? 1) > 1) ui.announce(`Wave ${ev.a}`);
+            if (ev.t === 'bossWarn') ui.announce(t('announce.bossWarn'));
+            else if (ev.t === 'wave' && (ev.a ?? 1) > 1) ui.announce(t('hud.wave', { wave: ev.a ?? 1 }));
           }
           w.events.length = 0;
         }
@@ -477,8 +487,7 @@ function frame(now: number): void {
     trackFrameRate(rawDt);
   } catch (err) {
     crashed = true;
-    fatal.textContent = 'Something went wrong and the game stopped. Reload the page to continue.';
-    fatal.classList.remove('hidden');
+    showFatal('errors.crashed');
     console.error(err);
   }
 }
@@ -502,7 +511,7 @@ function trackFrameRate(frameDelta: number): void {
       if (slowFrames / sampleFrames > 0.5 && detected !== 'low') {
         detected = stepDown(detected);
         applyQuality();
-        ui.announce(`Graphics lowered to ${LEVEL_NAME[detected]} to keep the game smooth.`);
+        ui.announce(t('announce.qualityLowered', { level: t(`quality.${detected}`) }));
       }
     }
   }
@@ -510,7 +519,14 @@ function trackFrameRate(frameDelta: number): void {
 
 // ---------------------------------------------------------------- boot
 
-function boot(): void {
+async function boot(): Promise<void> {
+  // Language files first (English + the visitor's language), then the renderer and the first screen.
+  // The switcher lives in the menu, settings and pause screens: the top corners belong to the HUD.
+  await setupI18n({ ns: NS, files: import.meta.glob('../../../i18n/locales/void-survivor/*.json'), switcher: 'none' }).catch((err) => console.error('[i18n] setup failed', err));
+  bindTitle('meta.title');
+  bindMeta('description', 'meta.description');
+  ui.mountI18n();
+  createRenderer();
   applySettings();
   applyQuality();
   renderer.resize();
@@ -541,4 +557,4 @@ function boot(): void {
   });
 }
 
-boot();
+void boot();

@@ -3,8 +3,8 @@
   "title": "Wanted Posters",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:38:00.634Z",
-  "base": "built output",
+  "at": "2026-12-13T17:53:55.866Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/wanted-posters/"
+      "detail": "http://localhost:5414/games/wanted-posters/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1205,\"title\":\"Sharp eyes, Marshal\",\"detail\":\"You picked 5 of 5 outlaws from the lineup.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1205,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"right\":5,\"count\":5}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The outlaw rides free\",\"detail\":\"You named 0 outlaws before the second wrong man.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

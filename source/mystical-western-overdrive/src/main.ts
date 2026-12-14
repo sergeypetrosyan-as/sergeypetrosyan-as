@@ -6,12 +6,13 @@ import '@fontsource/zilla-slab/latin-700.css';
 import '@fontsource/public-sans/latin-400.css';
 import '@fontsource/public-sans/latin-600.css';
 import './styles.css';
+import { bindMeta, bindText, bindTitle, setupI18n } from '../../../i18n/src';
 import { Game } from './game/Game';
 
-function fail(text: string): void {
+function fail(key: string): void {
   document.querySelectorAll<HTMLElement>('.screen').forEach((s) => (s.hidden = true));
-  const t = document.getElementById('fatalText');
-  if (t) t.textContent = text;
+  const el = document.getElementById('fatalText');
+  if (el) bindText(el, `mystical-western-overdrive:${key}`);
   const f = document.getElementById('s-fatal');
   if (f) f.hidden = false;
 }
@@ -28,16 +29,26 @@ function hasWebGL2(): boolean {
   }
 }
 
-function boot(): void {
+async function boot(): Promise<void> {
+  try {
+    // Languages first: every screen, HUD label and painted banner is built in the active language.
+    // The switcher lives in the title, pause and settings screens (mounted by the Ui), not in a corner
+    // where it would cover the race clock.
+    await setupI18n({ ns: 'mystical-western-overdrive', files: import.meta.glob('../../../i18n/locales/mystical-western-overdrive/*.json'), switcher: 'none' });
+    bindTitle('meta.title');
+    bindMeta('description', 'meta.description');
+  } catch (err) {
+    console.error('i18n failed to load; continuing in English', err);
+  }
   const canvas = document.getElementById('view') as HTMLCanvasElement | null;
   if (!canvas) {
-    fail('The game view is missing from the page. Reload to try again.');
+    fail('fatal.noView');
     return;
   }
   const q = new URLSearchParams(location.search);
   const want3d = q.get('renderer') !== '2d' && hasWebGL2();
   if (!want3d && !document.createElement('canvas').getContext('2d')) {
-    fail('This browser cannot draw the game: neither WebGL nor Canvas 2D is available. Try a recent Chrome, Edge, Firefox or Safari.');
+    fail('fatal.noCanvas');
     return;
   }
   let game: Game;
@@ -51,7 +62,7 @@ function boot(): void {
     });
   } catch (err) {
     console.error(err);
-    fail('Mystical Western Overdrive failed to start. Reload the page; if it keeps happening, the details are in the browser console.');
+    fail('fatal.failed');
     return;
   }
   game.start();
@@ -67,4 +78,5 @@ function whenFonts(): Promise<unknown> {
   return Promise.race([want, new Promise((r) => setTimeout(r, 1500))]);
 }
 
-whenFonts().then(boot, boot);
+const run = (): void => void boot();
+whenFonts().then(run, run);

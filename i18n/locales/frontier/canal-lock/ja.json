@@ -1,0 +1,34 @@
+{
+  "how": "バルブをタップすると、水が1単位、空いている方の閘室へ流れる。はしけは水位が同じ隣の閘室にしか進めない。最後の閘室まで運ぼう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "バルブを開く／はしけを進める"
+    }
+  ],
+  "hud": {
+    "canal": "運河",
+    "movesLeft": "残り手数"
+  },
+  "game": {
+    "chamber": "閘室{n}、水位{water}/{cap}",
+    "chamberBarge": "閘室{n}、水位{water}/{cap}、はしけがいる",
+    "chamberSail": "閘室{n}、水位{water}/{cap}、タップでここへ進む",
+    "goal": "ゴール",
+    "barge": "はしけ",
+    "sail": "進む",
+    "valveEqual": "バルブ{n}：水位は同じ",
+    "valveRight": "バルブ{n}：水を右へ流す",
+    "valveLeft": "バルブ{n}：水を左へ流す",
+    "hint": "バルブは水を1単位、空いている方の閘室へ送る。はしけは水位が同じ閘室の間しか進めない。",
+    "winTitle": "はしけが通り抜けた",
+    "winDetail": {
+      "other": "{count}本の運河をすべて突破した。"
+    },
+    "loseTitle": "はしけが立ち往生",
+    "loseDetail": "運河{canal}：手数が尽きた。"
+  }
+}

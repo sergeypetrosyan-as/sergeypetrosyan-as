@@ -5,8 +5,7 @@ import { GarageStage } from '../render/GarageStage.ts';
 import { MatchScene } from '../render/MatchScene.ts';
 import { Renderer3D } from '../render/Renderer3D.ts';
 import type { RayHit } from '../sim/collision.ts';
-import { ARENA_INFO } from '../sim/arenas.ts';
-import { DIFFICULTIES, MODES, PAINTS, WEAPONS, type Loadout } from '../sim/content.ts';
+import { PAINTS, WEAPONS, type Loadout } from '../sim/content.ts';
 import { clamp } from '../sim/math.ts';
 import { segmentTank } from '../sim/projectiles.ts';
 import type { WeaponId } from '../sim/types.ts';
@@ -15,6 +14,8 @@ import { Hud } from '../ui/Hud.ts';
 import { Menus, type ScreenId } from '../ui/Menus.ts';
 import { Tutorial } from '../ui/Tutorial.ts';
 import { $ } from '../ui/dom.ts';
+import { arenaName, modeName, t } from '../ui/i18n.ts';
+import { bindText } from '../../../../i18n/src';
 import { Input } from './Input.ts';
 import { applyMatch, type MatchSummary, type Profile } from './progression.ts';
 import { loadProfile, loadSettings, resetProfile, saveProfile, saveSettings, type Settings } from './Storage.ts';
@@ -123,7 +124,7 @@ export class Game {
       e.preventDefault();
       this.contextLost = true;
       if (this.phase === 'playing') this.pause();
-      $('loadText').textContent = 'GRAPHICS CONTEXT LOST — RESTORING…';
+      bindText($('loadText'), 'mystical-western-tanks:loading.contextLost');
       $('loading').classList.remove('hidden');
     });
     on(canvas, 'webglcontextrestored', () => {
@@ -158,6 +159,8 @@ export class Game {
       this.phase = 'menu';
     }
     this.input.enabled = s === 'none' && this.phase === 'playing';
+    // The language switcher lives on menu screens only; during a match it would cover the kill feed.
+    document.documentElement.classList.toggle('mwt-in-match', s === 'none');
     if (s === 'garage' || s === 'menu' || s === 'modes') this.previewLoadout(s === 'garage' ? null : this.profile.loadout);
   }
 
@@ -232,7 +235,7 @@ export class Game {
     this.phase = 'loading';
     this.menus.show('none');
     const m = this.profile.match;
-    $('loadText').textContent = `DEPLOYING TO ${ARENA_INFO[m.arena].name}…`;
+    bindText($('loadText'), 'mystical-western-tanks:loading.deploying', { arena: arenaName(m.arena) });
     $('loadBar').style.width = '40%';
     $('loading').classList.remove('hidden');
     window.setTimeout(() => this.buildMatch(), 30);
@@ -264,7 +267,7 @@ export class Game {
     this.wasAlive = true;
     this.endTimer = -1;
     this.combatHeat = 0;
-    this.menus.setPauseInfo(`${MODES[m.mode].name} · ${ARENA_INFO[m.arena].name} · ${DIFFICULTIES[m.difficulty].name}`);
+    this.menus.setPauseInfo(m.mode, m.arena, m.difficulty);
     $('loading').classList.add('hidden');
     $('loadBar').style.width = '100%';
     this.hud.show(true);
@@ -580,7 +583,7 @@ export class Game {
           break;
         case 'matchEnd':
           this.audio.matchEnd(w.playerResult() === 'win');
-          this.hud.banner(MODES[w.mode].name, w.playerResult() === 'win' ? 'VICTORY' : w.playerResult() === 'loss' ? 'DEFEAT' : 'DRAW', w.playerResult() === 'loss' ? 'red' : '');
+          this.hud.banner(modeName(w.mode), t(w.playerResult() === 'win' ? 'results.victory' : w.playerResult() === 'loss' ? 'results.defeat' : 'results.draw'), w.playerResult() === 'loss' ? 'red' : '');
           this.endTimer = 3;
           this.input.enabled = false;
           this.tutorial.stop();

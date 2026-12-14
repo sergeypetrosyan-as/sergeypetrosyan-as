@@ -1,0 +1,69 @@
+{
+  "how": "Tú y tu rival tienen tres dados ocultos cada uno. Apuesta cuántos dados de una cara hay en toda la mesa; después sube la apuesta o canta farol. Quien se equivoque pierde un dado; el primero en perder los tres, pierde.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "Cara"
+      ],
+      "action": "Elegir apuesta"
+    },
+    {
+      "keys": [
+        "Apostar"
+      ],
+      "action": "Hacerla"
+    },
+    {
+      "keys": [
+        "Cantar farol"
+      ],
+      "action": "Desafiar la última apuesta"
+    }
+  ],
+  "hud": {
+    "yourDice": "Tus dados",
+    "rivalDice": "Dados del rival",
+    "rounds": "Rondas"
+  },
+  "game": {
+    "rival": "El rival",
+    "yourDiceNote": "Tus dados (solo tú puedes verlos)",
+    "rivalDiceAria": "Dados del rival",
+    "yourDiceAria": "Tus dados",
+    "fewer": "Menos",
+    "more": "Más",
+    "callBluff": "Cantar farol",
+    "nextRound": "Siguiente ronda",
+    "hiddenDie": "Dado oculto",
+    "dieAria": "Dado con {face}",
+    "faceAria": "Cara {face}",
+    "bidButton": "Apostar {n} × {face}",
+    "youOpen": "Abres tú la apuesta.",
+    "youBidStatus": "Tu apuesta: {n} × {face}",
+    "rivalBids": "El rival apuesta: {n} × {face}. Sube o canta farol.",
+    "rivalThinks": "Apuestas {n} × {face}. El rival piensa…",
+    "hint": {
+      "one": "En la mesa hay {count} dado. Tienes {mine} con la cara {face}; espera unos {expect} en la mesa.",
+      "many": "En la mesa hay {count} de dados. Tienes {mine} con la cara {face}; espera unos {expect} en la mesa.",
+      "other": "En la mesa hay {count} dados. Tienes {mine} con la cara {face}; espera unos {expect} en la mesa."
+    },
+    "youCallStands": "Cantas farol. En la mesa hay {real} × {face} y la apuesta era {bid}: la apuesta vale. Pierdes un dado.",
+    "youCallBluff": "Cantas farol. En la mesa hay {real} × {face} y la apuesta era {bid}: era un farol. El rival pierde un dado.",
+    "rivalCallStands": "El rival canta farol. En la mesa hay {real} × {face} y la apuesta era {bid}: la apuesta vale. El rival pierde un dado.",
+    "rivalCallBluff": "El rival canta farol. En la mesa hay {real} × {face} y la apuesta era {bid}: era un farol. Pierdes un dado.",
+    "winTitle": "Nervios de acero",
+    "winSummary": {
+      "one": "El rival se quedó sin dados. Conservaste {count} dado.",
+      "many": "El rival se quedó sin dados. Conservaste {count} de dados.",
+      "other": "El rival se quedó sin dados. Conservaste {count} dados."
+    },
+    "loseTitle": "Te pillaron",
+    "loseSummary": {
+      "one": "Perdiste todos tus dados tras {count} ronda.",
+      "many": "Perdiste todos tus dados tras {count} de rondas.",
+      "other": "Perdiste todos tus dados tras {count} rondas."
+    }
+  }
+}

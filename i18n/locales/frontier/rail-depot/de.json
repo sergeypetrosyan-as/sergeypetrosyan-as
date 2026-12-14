@@ -1,0 +1,63 @@
+{
+  "how": "Kisten stapeln sich im Hof. Wähle, welchen Zug der einzige Verlader füllt, und schick volle Züge los. Läuft der Hof über, ist die Schicht verloren. Übersteh drei Schichten.",
+  "controls": [
+    {
+      "keys": [
+        "Laden antippen",
+        "1 2 3"
+      ],
+      "action": "Verlader auf einen Zug richten"
+    },
+    {
+      "keys": [
+        "Senden antippen",
+        "Q W E"
+      ],
+      "action": "Diesen Zug abfertigen"
+    }
+  ],
+  "hud": {
+    "shift": "Schicht",
+    "sent": "Versandt"
+  },
+  "pad": {
+    "load1": "Laden 1",
+    "load2": "Laden 2",
+    "load3": "Laden 3",
+    "send1": "Senden 1",
+    "send2": "Senden 2",
+    "send3": "Senden 3"
+  },
+  "cargo": {
+    "silver": "Silber",
+    "cattle": "Vieh",
+    "grain": "Getreide",
+    "timber": "Holz"
+  },
+  "train": {
+    "silver": "{g} Silberzug",
+    "cattle": "{g} Viehzug",
+    "grain": "{g} Getreidezug",
+    "timber": "{g} Holzzug"
+  },
+  "game": {
+    "yard": "Hof",
+    "fullSoon": "BALD VOLL",
+    "load": "Laden",
+    "send": "Senden",
+    "loadAria": "Gleis {n} beladen",
+    "sendAria": "Zug auf Gleis {n} abschicken",
+    "nextTrain": "Nächster Zug in {sec} s",
+    "intro": "Belade einen Zug, dessen Fracht sich stapelt, und schick ihn dann los. Leere Gleise bekommen bald einen neuen Zug.",
+    "loseTitle": "Hof läuft über",
+    "loseSummary": {
+      "one": "In Schicht {shift} ist Fracht aufs Hauptgleis gefallen. {count} Kiste wurde versandt.",
+      "other": "In Schicht {shift} ist Fracht aufs Hauptgleis gefallen. {count} Kisten wurden versandt."
+    },
+    "winTitle": "Das Depot lief weiter",
+    "winSummary": {
+      "one": "Drei Schichten ohne Überlauf; {count} Kiste versandt.",
+      "other": "Drei Schichten ohne Überlauf; {count} Kisten versandt."
+    }
+  }
+}

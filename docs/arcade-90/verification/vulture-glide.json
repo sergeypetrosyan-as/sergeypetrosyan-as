@@ -3,8 +3,8 @@
   "title": "Vulture Glide",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:37:17.140Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:45.650Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/vulture-glide/"
+      "detail": "http://localhost:5404/games/vulture-glide/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"started\":false,\"y\":307,\"vy\":0,\"score\":0} -> {\"started\":true,\"y\":255,\"vy\":73,\"score\":0}"
+      "detail": "{\"started\":false,\"y\":307,\"vy\":0,\"score\":0} -> {\"started\":true,\"y\":257,\"vy\":98,\"score\":0}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1400,\"title\":\"Through the canyon\",\"detail\":\"Cleared 12 needle gaps.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1400,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":12}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Grounded\",\"detail\":\"The vulture hit the canyon floor after 0 gaps.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.crashFloor\",\"params\":{\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

@@ -4,6 +4,9 @@ import type { Ctx } from '../game/Context';
 import { ARENA, PALETTE } from '../game/GameConfig';
 import type { RayHit } from '../world/CollisionWorld';
 import type { MissionRun, Step } from './MissionSystem';
+import { enemyLabel } from '../enemies/labels';
+import { formatNumber } from '../../../../i18n/src';
+import { frac, num, t } from '../i18n';
 
 interface WaveSpec {
   total: number;
@@ -82,13 +85,13 @@ export function waveStep(cfg: WaveConfig): Step {
     spawnTimer = 0.5;
     phase = 'active';
     const final = n === cfg.waves;
-    c.hud.banner({ kicker: final ? 'FINAL WAVE' : `WAVE ${n} / ${cfg.waves}`, title: final ? 'LAST STAND' : 'RED HAND INBOUND', sub: `${spec.total} TARGETS`, tone: 'arena' });
+    c.hud.banner({ kicker: final ? t('waves.final') : t('waves.waveOf', { n: frac(n, cfg.waves) }), title: final ? t('waves.lastStand') : t('waves.inbound'), sub: t('waves.targets', { count: spec.total }), tone: 'arena' });
     c.audio.missionStart();
   };
 
   return {
-    text: () => (phase === 'active' ? (wave === cfg.waves ? 'Final wave — leave none standing' : 'Hold the plaza') : phase === 'intro' ? 'They are coming. Hold the plaza.' : 'Catch your breath'),
-    progress: () => (phase === 'active' ? `${spec.total - killed} left` : `Next wave in ${Math.ceil(Math.max(0, timer))}`),
+    text: () => t(phase === 'active' ? (wave === cfg.waves ? 'waves.obj.final' : 'waves.obj.hold') : phase === 'intro' ? 'waves.obj.intro' : 'waves.obj.breather'),
+    progress: () => (phase === 'active' ? t('objectives.left', { count: spec.total - killed }) : t('waves.nextIn', { n: num(Math.ceil(Math.max(0, timer))) })),
     enter: (c, r: MissionRun) => {
       wave = 0;
       phase = 'intro';
@@ -110,7 +113,7 @@ export function waveStep(cfg: WaveConfig): Step {
         r.add('score', pts);
         r.add('kills');
         if (head) r.add('heads');
-        c.hud.feed(`+${pts}  ${e.def.label}`, roadkill ? 'ROADKILL' : head ? 'HEADSHOT' : mult > 1 ? `x${mult}` : '');
+        c.hud.feed(`+${formatNumber(pts)}  ${enemyLabel(e.def)}`, roadkill ? t('hud.feed.roadkill') : head ? t('hud.feed.headshot') : mult > 1 ? `x${num(mult)}` : '');
         if (mult > 1) c.audio.combo(mult);
       };
       c.listeners.kill.add(onKill);
@@ -166,7 +169,7 @@ export function waveStep(cfg: WaveConfig): Step {
           }
           phase = 'intermission';
           timer = 7;
-          c.hud.banner({ kicker: `WAVE ${wave} CLEARED`, title: 'STREETS QUIET', sub: `+${bonus} · +25 HEALTH`, tone: 'arena' });
+          c.hud.banner({ kicker: t('waves.cleared', { n: wave }), title: t('waves.quiet'), sub: `+${formatNumber(bonus)} · ${t('waves.healthBonus', { n: 25 })}`, tone: 'arena' });
         }
       }
       c.hud.setArena({

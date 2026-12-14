@@ -1,0 +1,57 @@
+{
+  "how": "Gün batımı örneğine uyan bir renk karmak için koşnil, kemik ve isi kaydır. Yalnızca üçünün oranı önemli ve her örnek için üç hakkın var.",
+  "controls": [
+    {
+      "keys": [
+        "Sürükle",
+        "←",
+        "→"
+      ],
+      "action": "Pigmenti kaydır"
+    },
+    {
+      "keys": [
+        "Eşleştir"
+      ],
+      "action": "Karışımı değerlendir"
+    }
+  ],
+  "hud": {
+    "swatch": "Örnek",
+    "tries": "Hak"
+  },
+  "game": {
+    "swatch": "Gün batımı örneği",
+    "swatchAria": "Eşleştirilecek gün batımı örneği",
+    "mix": "Karışımın",
+    "triAria": "Üçgen grafik: karışımının üç pigment arasındaki yeri",
+    "pigments": {
+      "cochineal": "Koşnil",
+      "bone": "Kemik",
+      "soot": "İs"
+    },
+    "amount": {
+      "cochineal": "Koşnil miktarı",
+      "bone": "Kemik miktarı",
+      "soot": "İs miktarı"
+    },
+    "match": "Eşleştir",
+    "tri": {
+      "red": "kırmızı",
+      "light": "açık",
+      "dark": "koyu"
+    },
+    "rules": "Karışımın örnekle eşleşene kadar pigmentleri kaydır. Yalnızca oran önemli; üçgen, karışımının nerede durduğunu gösterir.",
+    "matched": "Eşleşti! %{pct} yakın.",
+    "miss": {
+      "tooLight": "%{pct} yakın, en az %{need} gerekli. Fazla açık: is ya da koşnil ekle.",
+      "tooDark": "%{pct} yakın, en az %{need} gerekli. Fazla koyu: kemik ekle.",
+      "tooRed": "%{pct} yakın, en az %{need} gerekli. Fazla kırmızı: kemik ya da is ekle.",
+      "notRed": "%{pct} yakın, en az %{need} gerekli. Yeterince kırmızı değil: koşnil ekle."
+    },
+    "loseTitle": "Gün batımı kaçtı",
+    "loseSummary": "{swatch}. örnekte üç ıska. Örnekleri karşılaştır, sonra her seferinde tek pigment ayarla.",
+    "winTitle": "Bütün gün batımları eşleşti",
+    "winSummary": "Dört örnek eşleşti, her biri bir öncekinden daha zorlu."
+  }
+}

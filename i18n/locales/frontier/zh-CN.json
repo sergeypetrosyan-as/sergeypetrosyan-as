@@ -1,0 +1,480 @@
+{
+  "page": {
+    "gameTitle": "{title}｜Mystical Western Arcade",
+    "gameDescription": "{title}：{line} Mystical Western Arcade 中的一款浏览器小游戏。",
+    "catalogTitle": "天文台目录｜Mystical Western Arcade",
+    "catalogDescription": "Mystical Western Arcade 中的九十款浏览器小游戏：时机、推理、空间解谜、规划、模拟、探索、动作、记忆、对决与机巧。"
+  },
+  "shell": {
+    "status": "状态",
+    "controls": "操作",
+    "backToCatalog": "← 目录",
+    "playfield": "{title} 游戏区域",
+    "wellPlayed": "打得漂亮",
+    "notThisTime": "这次不行",
+    "loadFailTitle": "这张牌加载不出来",
+    "loadFailBody": "请刷新页面。如果仍然失败，请返回目录选择其他游戏。",
+    "notDrawn": "这张牌还没有抽出"
+  },
+  "catalog": {
+    "backHome": "← 街机大厅",
+    "title": "天文台目录",
+    "lead": "{fresh} 款新游戏，外加最初的十款。每一款都是完整的小游戏：第一屏就能上手，玩完一局，再来一局。",
+    "search": "搜索游戏",
+    "filterLabel": "按玩法筛选",
+    "all": "全部",
+    "originalTen": "最初十款",
+    "count": {
+      "other": "{count} 款游戏"
+    },
+    "noMatch": "没有匹配的游戏。清空搜索或换一种玩法。",
+    "playAria": "开始游戏：{title}",
+    "suitOf": "{suit}花色"
+  },
+  "categories": {
+    "timing": {
+      "name": "时机",
+      "suit": "铃铛",
+      "blurb": "一个拿捏得当的瞬间定胜负。"
+    },
+    "deduction": {
+      "name": "推理",
+      "suit": "提灯",
+      "blurb": "线索进来，答案只有一个。"
+    },
+    "spatial": {
+      "name": "空间",
+      "suit": "台地",
+      "blurb": "形状、路径与拼合。"
+    },
+    "planning": {
+      "name": "规划",
+      "suit": "篷车",
+      "blurb": "先做决定，再看它运转。"
+    },
+    "simulation": {
+      "name": "模拟",
+      "suit": "水井",
+      "blurb": "轻推一个活的系统。"
+    },
+    "exploration": {
+      "name": "探索",
+      "suit": "罗盘",
+      "blurb": "未知之地，视野有限。"
+    },
+    "action": {
+      "name": "动作",
+      "suit": "马刺",
+      "blurb": "先动手，后动脑。"
+    },
+    "memory": {
+      "name": "记忆",
+      "suit": "星辰",
+      "blurb": "全都记在脑子里。"
+    },
+    "duel": {
+      "name": "对决",
+      "suit": "长剑",
+      "blurb": "一个会还手的对手。"
+    },
+    "craft": {
+      "name": "机巧",
+      "suit": "齿轮",
+      "blurb": "搭好它，让物理来评判。"
+    }
+  },
+  "concepts": {
+    "noon-draw": {
+      "title": "正午对决",
+      "line": "等钟声响起，抢在枪手之前拔枪。"
+    },
+    "windmill-gap": {
+      "title": "穿过风车",
+      "line": "把石子弹过旋转风车叶片间的空隙。"
+    },
+    "telegraph-taps": {
+      "title": "电报节拍",
+      "line": "听清电线上的节奏，再敲回去。"
+    },
+    "hoofbeat": {
+      "title": "马蹄声",
+      "line": "节拍消失后，继续保持小跑的节奏。"
+    },
+    "pour-the-shot": {
+      "title": "倒到刻度",
+      "line": "按住倒酒，在已经看不见的刻度线上松手。"
+    },
+    "lasso-loop": {
+      "title": "套索时机",
+      "line": "看准时机，让绳圈套住路过的小公牛。"
+    },
+    "fuse-walk": {
+      "title": "引信惊魂",
+      "line": "尽可能晚地掐灭每根燃烧的引信。"
+    },
+    "count-to-seven": {
+      "title": "数到七",
+      "line": "让隐藏的计时器正好停在七秒。"
+    },
+    "roundhouse": {
+      "title": "转车台",
+      "line": "在机车驶入前把转盘转到正确的轨道。"
+    },
+    "sheriffs-gallows": {
+      "title": "谁杀了警长",
+      "line": "把五条证词填进表格，直到只剩一名嫌犯。"
+    },
+    "vault-cipher": {
+      "title": "保险柜密码",
+      "line": "根据锁芯反馈破解四符号的保险柜密码。"
+    },
+    "star-sweep": {
+      "title": "扫星",
+      "line": "清空夜空，别碰到任何一颗隐藏的星星。"
+    },
+    "saloon-liars": {
+      "title": "酒馆骗子",
+      "line": "五位酒客，各自说谎或说真话。谁是谁？"
+    },
+    "weigh-nuggets": {
+      "title": "称金块",
+      "line": "九块金块中有一块是假的，你只能称两次。"
+    },
+    "dowsing-rod": {
+      "title": "探水杖",
+      "line": "凭每次探测的冷热找出地下泉眼。"
+    },
+    "cipher-wheel": {
+      "title": "密码轮",
+      "line": "转动黄铜轮，直到电报读得通。"
+    },
+    "rule-finder": {
+      "title": "隐藏规则",
+      "line": "用卡牌试探隐藏规则，然后说出它。"
+    },
+    "iron-nonogram": {
+      "title": "烙铁数织",
+      "line": "按边缘的数字把图案烙出来。"
+    },
+    "wagon-jam": {
+      "title": "篷车堵塞",
+      "line": "挪开篷车，放出那辆运邮件的车。"
+    },
+    "corral-fit": {
+      "title": "围栏拼图",
+      "line": "把所有栅栏块严丝合缝地塞进畜栏。"
+    },
+    "moonbeam-mirrors": {
+      "title": "月光镜阵",
+      "line": "转动镜子，把月光送到每一盏提灯。"
+    },
+    "aqueduct": {
+      "title": "引水渠",
+      "line": "旋转石槽，让水流到每一个饮水槽。"
+    },
+    "lantern-row": {
+      "title": "一排提灯",
+      "line": "每次点击都会切换一盏灯及其邻灯。把它们全部点亮。"
+    },
+    "map-fold": {
+      "title": "折地图",
+      "line": "折叠纸地图，直到每个标记都与另一个重合。"
+    },
+    "dice-drift": {
+      "title": "滚骰子",
+      "line": "在网格上滚动骰子，让各面对准标记。"
+    },
+    "powder-push": {
+      "title": "推火药桶",
+      "line": "把火药桶推到标记位置上。"
+    },
+    "orrery-rings": {
+      "title": "星仪圆环",
+      "line": "转动层层嵌套的黄铜环，直到缺口对齐。"
+    },
+    "mail-route": {
+      "title": "邮路",
+      "line": "画出一条路线，在黄昏前经过所有邮局。"
+    },
+    "pack-the-wagon": {
+      "title": "装车上路",
+      "line": "为旅途装满篷车，但别压断车轴。"
+    },
+    "shift-roster": {
+      "title": "排班表",
+      "line": "给每个人排好班，让每个岗位都有人。"
+    },
+    "program-courier": {
+      "title": "编程信使",
+      "line": "排好信使的步骤，按下出发，看它跑。"
+    },
+    "barn-raising": {
+      "title": "盖谷仓",
+      "line": "安排工序，别在地基之前盖任何东西。"
+    },
+    "fair-calendar": {
+      "title": "集市日程",
+      "line": "挑选互不冲突、收益最高的集市活动。"
+    },
+    "telegraph-lines": {
+      "title": "电报线路",
+      "line": "在预算之内把所有小镇连起来。"
+    },
+    "drive-pace": {
+      "title": "赶牛节奏",
+      "line": "定好每天的步速，让牛群活着抵达市场。"
+    },
+    "crop-rotation": {
+      "title": "轮作",
+      "line": "安排四季种植，别让任何一块地贫瘠。"
+    },
+    "saloon-prices": {
+      "title": "酒馆定价",
+      "line": "给酒定价，看今晚的客人如何回应。"
+    },
+    "pump-house": {
+      "title": "水泵房",
+      "line": "小镇的口渴时起时落，保持水箱水位稳定。"
+    },
+    "firebreak": {
+      "title": "防火带",
+      "line": "趁野火转向之前，在干灌木中开出隔离带。"
+    },
+    "coyote-balance": {
+      "title": "郊狼与野兔",
+      "line": "设定赏金，让郊狼和野兔都能熬过这一年。"
+    },
+    "fever-town": {
+      "title": "热病小镇",
+      "line": "关门、派医生，别让热病把小镇清空。"
+    },
+    "boomtown-market": {
+      "title": "淘金镇集市",
+      "line": "在一个营地低价买进，到下一个营地高价卖出。"
+    },
+    "observatory-power": {
+      "title": "天文台电力",
+      "line": "用一块快没电的电池兼顾灯、马达和冷却。"
+    },
+    "rail-depot": {
+      "title": "铁路货站",
+      "line": "装车发车，别让货物堆积。"
+    },
+    "ice-house": {
+      "title": "冰窖",
+      "line": "开关通风口，让冰撑过整个夏天。"
+    },
+    "fog-mesa": {
+      "title": "雾中台地",
+      "line": "穿越台地，雾气只在你的提灯周围散开。"
+    },
+    "cave-echo": {
+      "title": "洞穴回声",
+      "line": "向黑暗发出声响，靠回声辨路。"
+    },
+    "star-wander": {
+      "title": "星空漫游",
+      "line": "在夜空中漫游，补全隐藏的星座。"
+    },
+    "ghost-town-rooms": {
+      "title": "鬼镇房间",
+      "line": "推开死寂小镇的门，找出唯一安全的钥匙。"
+    },
+    "compass-maze": {
+      "title": "罗盘迷宫",
+      "line": "靠罗盘和计步器找到出口。"
+    },
+    "sandstorm-beacons": {
+      "title": "沙暴烽火",
+      "line": "在沙暴来临前点燃烽火，扩大视野。"
+    },
+    "deep-shaft": {
+      "title": "深井矿坑",
+      "line": "向下挖矿，还要留着空气爬出来。"
+    },
+    "trail-events": {
+      "title": "旅途奇遇",
+      "line": "在岔路口做出选择，迎接路上的一切。"
+    },
+    "salt-mirage": {
+      "title": "盐滩蜃景",
+      "line": "在盐滩的海市蜃楼中找到真正的水。"
+    },
+    "bullet-moon": {
+      "title": "弹幕之月",
+      "line": "让提灯穿过月亮缓慢的弹雨。"
+    },
+    "tumble-run": {
+      "title": "风滚草快跑",
+      "line": "在三条道间滑动，跑在风滚草前面。"
+    },
+    "dust-devil": {
+      "title": "沙尘旋风",
+      "line": "吞下比你小的一切，让旋风越长越大。"
+    },
+    "gatling-gallery": {
+      "title": "加特林靶场",
+      "line": "击中靶子，别伤镇民，留意弹药。"
+    },
+    "vulture-glide": {
+      "title": "秃鹫滑翔",
+      "line": "一个按键，托着秃鹫穿过峡谷石针。"
+    },
+    "herding-dog": {
+      "title": "牧羊犬",
+      "line": "让狗绕着牛群跑，把它们赶进围栏。"
+    },
+    "spark-chain": {
+      "title": "火花连锁",
+      "line": "一颗火花，一次机会，引爆整片场地。"
+    },
+    "gopher-holes": {
+      "title": "打地鼠",
+      "line": "敲打地鼠，别碰警长的帽子。"
+    },
+    "comet-sling": {
+      "title": "彗星弹弓",
+      "line": "让彗星绕过行星，击中目标。"
+    },
+    "tarot-pairs": {
+      "title": "塔罗配对",
+      "line": "翻开卡牌，配齐每一对阿尔卡那。"
+    },
+    "shell-game": {
+      "title": "猜杯子",
+      "line": "杯子滑动时，紧盯那块金子。"
+    },
+    "constellation-recall": {
+      "title": "星座回忆",
+      "line": "星空中闪过一个图形，把它画回来。"
+    },
+    "bell-tower": {
+      "title": "钟楼",
+      "line": "重复小镇钟声的敲响顺序。"
+    },
+    "spot-the-change": {
+      "title": "找不同",
+      "line": "一眨眼小镇就变了。什么动了？"
+    },
+    "wanted-posters": {
+      "title": "通缉令",
+      "line": "看清通缉令，再从队列中认出逃犯。"
+    },
+    "brand-sequence": {
+      "title": "烙印序列",
+      "line": "推断每一行接下来是哪个烙印。"
+    },
+    "running-count": {
+      "title": "连续计数",
+      "line": "卡牌飞过时，持续记住总数。"
+    },
+    "lantern-path": {
+      "title": "提灯小径",
+      "line": "提灯只照亮一次路径。凭记忆走完它。"
+    },
+    "canyon-connect": {
+      "title": "峡谷四连",
+      "line": "投下石子，抢在对手前连成四个。"
+    },
+    "mesa-draughts": {
+      "title": "台地跳棋",
+      "line": "在小棋盘上跳吃对手的棋子。"
+    },
+    "stone-piles": {
+      "title": "取石堆",
+      "line": "从石堆中取石，拿走最后一颗的人输。"
+    },
+    "land-grab": {
+      "title": "圈地",
+      "line": "在网格上立桩占地，圈得比对手更多。"
+    },
+    "bluff-dice": {
+      "title": "吹牛骰",
+      "line": "对暗骰叫点，揭穿吹牛，稳住心态。"
+    },
+    "tarot-trick": {
+      "title": "塔罗吃墩",
+      "line": "用一手塔罗牌赢下牌墩。"
+    },
+    "marshal-chase": {
+      "title": "执法官追捕",
+      "line": "在小巷地图上把逃犯逼进死角。"
+    },
+    "gavel-auction": {
+      "title": "一锤定音",
+      "line": "与预算保密的对手竞拍拍品。"
+    },
+    "sowing-pits": {
+      "title": "播种棋",
+      "line": "沿着坑播撒种子，夺取对手的仓储。"
+    },
+    "sand-channels": {
+      "title": "沙之渠",
+      "line": "画出斜坡，让落沙填满每个杯子。"
+    },
+    "plank-bridge": {
+      "title": "木板桥",
+      "line": "立起桥墩，让篷车驶过桥跨。"
+    },
+    "domino-fall": {
+      "title": "多米诺骨牌",
+      "line": "摆好骨牌，一推全倒。"
+    },
+    "wind-cannon": {
+      "title": "风中大炮",
+      "line": "设定角度和装药，读懂风向，命中目标。"
+    },
+    "balance-mobile": {
+      "title": "平衡吊饰",
+      "line": "挂好砝码，让吊饰保持水平。"
+    },
+    "canal-lock": {
+      "title": "运河船闸",
+      "line": "按正确顺序打开闸门，把驳船升起来。"
+    },
+    "cog-train": {
+      "title": "齿轮传动",
+      "line": "让齿轮咬合，使最后一个朝正确方向转。"
+    },
+    "rope-cut": {
+      "title": "割绳子",
+      "line": "按顺序割断绳子，让提灯落进灯座。"
+    },
+    "pigment-mix": {
+      "title": "调色",
+      "line": "混合三种颜料，调出日落色卡的颜色。"
+    }
+  },
+  "originals": {
+    "unfall": {
+      "line": "一款时间透镜游戏"
+    },
+    "mystical-western-tanks": {
+      "line": "3D 竞技场坦克大战"
+    },
+    "mystical-western-vice": {
+      "line": "3D 夜幕降临"
+    },
+    "mystical-western-space-invaders": {
+      "line": "守住网格"
+    },
+    "mystical-western-overdrive": {
+      "line": "燃尽储备，抄近道穿过脊线。"
+    },
+    "paradox-room": {
+      "line": "地板在哪，见仁见智。"
+    },
+    "ghost-signal": {
+      "line": "记忆会骗人，时间戳不会。"
+    },
+    "blackout-protocol": {
+      "line": "切断灯光，主宰黑暗。"
+    },
+    "void-survivor": {
+      "line": "喂饱虚空，击溃虫群。"
+    },
+    "mystical-western-jump": {
+      "line": "Mystical Western 平台跳跃游戏"
+    }
+  }
+}

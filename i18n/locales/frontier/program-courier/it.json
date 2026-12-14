@@ -1,0 +1,71 @@
+{
+  "how": "Aggiungi carte istruzione al programma: Avanti, Gira a sinistra, Gira a destra o Ancora. Premi Avvia e il corriere segue le tue carte per raccogliere ogni pacco e finire all’ufficio postale.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Aggiungi una carta; tocca una carta per toglierla"
+    },
+    {
+      "keys": [
+        "↑",
+        "←",
+        "→",
+        "A",
+        "Enter"
+      ],
+      "action": "Avanti, sinistra, destra, ancora, avvia"
+    }
+  ],
+  "hud": {
+    "map": "Mappa",
+    "cards": "Carte",
+    "runs": "Tentativi"
+  },
+  "game": {
+    "card": {
+      "forward": "Avanti",
+      "left": "Sinistra",
+      "right": "Destra",
+      "again": "Ancora"
+    },
+    "mapAria": "Mappa",
+    "run": "Avvia",
+    "clear": "Svuota",
+    "removeCard": "Togli la carta {n}: {card}",
+    "intro": {
+      "one": "Raccogli il pacco ★, poi termina il programma sull’ufficio postale. Anello tratteggiato: partenza.",
+      "many": "Raccogli tutti i {count} pacchi ★, poi termina il programma sull’ufficio postale. Anello tratteggiato: partenza.",
+      "other": "Raccogli tutti i {count} pacchi ★, poi termina il programma sull’ufficio postale. Anello tratteggiato: partenza."
+    },
+    "running": "In esecuzione…",
+    "delivered": {
+      "one": "Consegnato con {count} carta.",
+      "many": "Consegnato con {count} carte.",
+      "other": "Consegnato con {count} carte."
+    },
+    "deliveredGold": {
+      "one": "Consegnato con {count} carta: distintivo d’oro.",
+      "many": "Consegnato con {count} carte: distintivo d’oro.",
+      "other": "Consegnato con {count} carte: distintivo d’oro."
+    },
+    "failOffice": "Il programma è finito lontano dall’ufficio postale.",
+    "failParcels": "Il programma è finito con dei pacchi ancora sulla mappa.",
+    "failRock": "Il corriere ha urtato una roccia o il bordo della mappa.",
+    "runsLeft": {
+      "one": "Resta {count} tentativo. Cambia le carte e riprova.",
+      "many": "Restano {count} tentativi. Cambia le carte e riprova.",
+      "other": "Restano {count} tentativi. Cambia le carte e riprova."
+    },
+    "winTitle": "Posta consegnata",
+    "winDetail": {
+      "one": "Tutte le {maps} mappe superate con {count} distintivo d’oro.",
+      "many": "Tutte le {maps} mappe superate con {count} distintivi d’oro.",
+      "other": "Tutte le {maps} mappe superate con {count} distintivi d’oro."
+    },
+    "loseTitle": "La posta è in ritardo",
+    "loseDetail": "Tentativi esauriti sulla mappa {map}."
+  }
+}

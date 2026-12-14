@@ -6,6 +6,8 @@ export interface VaultItem {
   id: string;
   name: string;
   desc: string;
+  /** numbers shown in the translated description (`vault.items.<id>.desc`) */
+  vars?: Record<string, number>;
   /** cost per tier (length = number of tiers) */
   cost: number[];
   group: 'weapon' | 'bonus' | 'start' | 'arena';
@@ -15,11 +17,11 @@ export const VAULT: VaultItem[] = [
   { id: 'w_homing', name: 'Seeker Swarm', desc: 'Unlocks homing missiles in the upgrade pool. Pairs with Lance Beam and Detonation.', cost: [40], group: 'weapon' },
   { id: 'w_pierce', name: 'Lance Beam', desc: 'Unlocks the piercing beam. Pairs with Seeker Swarm.', cost: [60], group: 'weapon' },
   { id: 'w_chain', name: 'Chain Arc', desc: 'Unlocks lightning that jumps between enemies. Pairs with Siphon.', cost: [90], group: 'weapon' },
-  { id: 'b_hp', name: 'Hull Plating', desc: 'Start every run with +10 max HP per tier.', cost: [50, 90, 140], group: 'bonus' },
-  { id: 'b_speed', name: 'Thruster Tuning', desc: 'Start every run with +4% move speed per tier.', cost: [60, 110], group: 'bonus' },
-  { id: 'b_luck', name: 'Lucky Charm', desc: 'Start every run with +0.1 luck per tier.', cost: [70, 120], group: 'bonus' },
+  { id: 'b_hp', name: 'Hull Plating', desc: 'Start every run with +10 max HP per tier.', vars: { hp: 10 }, cost: [50, 90, 140], group: 'bonus' },
+  { id: 'b_speed', name: 'Thruster Tuning', desc: 'Start every run with +4% move speed per tier.', vars: { pct: 4 }, cost: [60, 110], group: 'bonus' },
+  { id: 'b_luck', name: 'Lucky Charm', desc: 'Start every run with +0.1 luck per tier.', vars: { luck: 0.1 }, cost: [70, 120], group: 'bonus' },
   { id: 'b_reroll', name: 'Spare Circuit', desc: 'One extra reroll of upgrade cards each run.', cost: [80], group: 'bonus' },
-  { id: 's_siphon', name: 'Primed Siphon', desc: 'Start every run with Siphon level 1 already installed.', cost: [120], group: 'start' },
+  { id: 's_siphon', name: 'Primed Siphon', desc: 'Start every run with Siphon level 1 already installed.', vars: { level: 1 }, cost: [120], group: 'start' },
   { id: 'a_foundry', name: 'Arena: Ring Foundry', desc: 'A circular arena with periodic lightning lanes.', cost: [150], group: 'arena' },
 ];
 

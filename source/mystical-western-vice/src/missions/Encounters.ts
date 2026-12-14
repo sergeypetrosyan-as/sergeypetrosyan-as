@@ -1,5 +1,6 @@
 import type { Ctx } from '../game/Context';
 import { line } from '../npc/Lines';
+import { t } from '../i18n';
 import type { RayHit } from '../world/CollisionWorld';
 import { inCity, roadAt } from '../world/WorldMap';
 
@@ -71,8 +72,8 @@ export class Encounters {
     c.hostiles.spawn('gunner', x, z, { group: GROUP });
     c.hostiles.spawn('enforcer', x + 2, z + 1.5, { group: GROUP });
     c.hostiles.spawn('gunner', x - 2, z + 2, { group: GROUP });
-    c.hud.subtitle('Red Hand', line('redhand'), 3);
-    c.hud.toast('Ambush!', 'warn');
+    c.hud.subtitle(t('speakers.redHand'), line('redhand'), 3);
+    c.hud.toast(t('toasts.ambush'), 'warn');
     this.begin('ambush', x, z);
   }
 
@@ -101,7 +102,7 @@ export class Encounters {
     const n = 2 + Math.floor(Math.random() * 2);
     for (let i = 0; i < n; i++) c.hostiles.spawn('wraith', _c.x + i * 1.5, _c.z + (i % 2) * 2, { group: GROUP });
     c.audio.spirit();
-    c.hud.toast('Something cold is moving out there…', 'warn');
+    c.hud.toast(t('toasts.haunting'), 'warn');
     this.begin('haunting', _c.x, _c.z);
   }
 
@@ -116,9 +117,9 @@ export class Encounters {
     c.progress.count('encounters');
     if (kind === 'shakedown') {
       c.progress.addHonor(4);
-      c.addCash(40, 'A grateful stranger');
+      c.addCash(40, t('toasts.gratefulStranger'));
     } else if (kind === 'ambush') c.progress.addHonor(1);
-    else if (kind === 'haunting') c.addCash(60, 'Grave silver');
+    else if (kind === 'haunting') c.addCash(60, t('toasts.graveSilver'));
   }
 
   reset(): void {

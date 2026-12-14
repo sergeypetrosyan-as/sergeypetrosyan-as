@@ -1,0 +1,45 @@
+{
+  "how": "De nueve agujeros asoman topos y sombreros del sheriff. Golpea cada topo antes de que se esconda (+10), pero no toques el sombrero: tres golpes al sombrero acaban el día. Consigue 180 puntos antes del ocaso.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Golpear un topo"
+    },
+    {
+      "keys": [
+        "1",
+        "9"
+      ],
+      "action": "Agujeros dispuestos como un teclado numérico"
+    }
+  ],
+  "hud": {
+    "lives": "Vidas"
+  },
+  "game": {
+    "gopher": "TOPO",
+    "hat": "SOMBRERO",
+    "hole": "Agujero {n}",
+    "holeGopher": "Agujero {n}: topo",
+    "holeHat": "Agujero {n}: sombrero del sheriff, no tocar",
+    "legend": "TOPO marrón: golpéalo. ★ SOMBRERO rojo: déjalo.",
+    "hatTaps": "Golpes al sombrero permitidos: {count}",
+    "hatTitle": "Golpeaste el sombrero del sheriff",
+    "hatSummary": {
+      "one": "Golpeaste tres sombreros del sheriff tras atrapar {count} topo.",
+      "many": "Golpeaste tres sombreros del sheriff tras atrapar {count} topos.",
+      "other": "Golpeaste tres sombreros del sheriff tras atrapar {count} topos."
+    },
+    "winTitle": "Ocaso, campo limpio",
+    "winSummary": {
+      "one": "{score} puntos y {count} sombrero de margen.",
+      "many": "{score} puntos y {count} sombreros de margen.",
+      "other": "{score} puntos y {count} sombreros de margen."
+    },
+    "loseTitle": "Los topos se salieron con la suya",
+    "loseSummary": "{score} de {goal} puntos antes del ocaso."
+  }
+}

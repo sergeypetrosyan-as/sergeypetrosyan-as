@@ -1,0 +1,73 @@
+{
+  "how": "Toque nos trabalhos na ordem em que devem ser construídos. Cada trabalho precisa dos pré-requisitos prontos e deve terminar até o dia do prazo. Três celeiros, quatro erros permitidos.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar um trabalho"
+      ],
+      "action": "Construí-lo em seguida"
+    },
+    {
+      "keys": [
+        "Tocar um já construído"
+      ],
+      "action": "Retirá-lo junto com os seguintes"
+    }
+  ],
+  "hud": {
+    "barn": "Celeiro",
+    "built": "Feitos",
+    "mistakes": "Erros"
+  },
+  "job": {
+    "footing": "Alicerce",
+    "posts": "Postes",
+    "frame": "Estrutura",
+    "floor": "Piso",
+    "walls": "Paredes",
+    "rafters": "Caibros",
+    "roof": "Telhado",
+    "doors": "Portas",
+    "loft": "Palheiro",
+    "paint": "Pintura"
+  },
+  "jobShort": {
+    "footing": "Alic.",
+    "posts": "Post.",
+    "frame": "Estr.",
+    "floor": "Piso",
+    "walls": "Par.",
+    "rafters": "Caib.",
+    "roof": "Telh.",
+    "doors": "Port.",
+    "loft": "Palh.",
+    "paint": "Pint."
+  },
+  "game": {
+    "intro": "Régua de dias: toque num trabalho abaixo para construí-lo em seguida. Toque num já construído para retirá-lo junto com os seguintes.",
+    "segAria": "{job}, dias {from} a {to}. Remover",
+    "day": "Dia {n}",
+    "dayOf": "Dia {n} de {total}",
+    "dur": {
+      "one": "{count} dia",
+      "many": "{count} dias",
+      "other": "{count} dias"
+    },
+    "due": "prazo: dia {n}",
+    "after": "depois de {jobs}",
+    "noPre": "sem pré-requisito",
+    "start": "Comece com um trabalho que não precise de nada antes.",
+    "rejectedNeeds": "Recusado: {job} precisa antes de {pre}.",
+    "rejectedLate": "Recusado: {job} terminaria no dia {day}, depois do prazo, o dia {due}.",
+    "built": "{job}: pronto, dia {day}.",
+    "next": "Celeiro {n} erguido. O próximo é maior.",
+    "loseTitle": "O celeiro desabou",
+    "loseDetail": "Trabalhos demais fora de ordem ou depois do prazo.",
+    "winTitle": "Celeiro de pé",
+    "winDetail": {
+      "one": "Os {total} celeiros erguidos com {count} erro.",
+      "many": "Os {total} celeiros erguidos com {count} erros.",
+      "other": "Os {total} celeiros erguidos com {count} erros."
+    }
+  }
+}

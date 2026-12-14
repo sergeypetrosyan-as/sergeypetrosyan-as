@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Լեզու",
+    "change": "Փոխել լեզուն"
+  },
+  "nav": {
+    "arcadeShort": "← Արկադ",
+    "backToArcade": "Վերադառնալ MYSTICAL WESTERN ARCADE",
+    "catalog": "Կատալոգ",
+    "backToCatalog": "Վերադառնալ կատալոգ"
+  },
+  "actions": {
+    "play": "Խաղալ",
+    "playAgain": "Խաղալ կրկին",
+    "pause": "Դադար",
+    "resume": "Շարունակել",
+    "restart": "Սկսել նորից",
+    "settings": "Կարգավորումներ",
+    "back": "Հետ",
+    "close": "Փակել",
+    "continue": "Շարունակել",
+    "done": "Պատրաստ է",
+    "retry": "Կրկին փորձել",
+    "next": "Հաջորդը"
+  },
+  "sound": {
+    "label": "Ձայն",
+    "on": "Ձայնը միացված է",
+    "off": "Ձայնն անջատված է"
+  },
+  "status": {
+    "loading": "Բեռնվում է…"
+  },
+  "score": "Միավորներ",
+  "best": "Լավագույնը"
+}

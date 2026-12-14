@@ -1,0 +1,62 @@
+{
+  "how": "Each day you may send one doctor to a sick house and close two doors, then the fever spreads along the lanes. Keep fewer than five houses from being lost for ten days.",
+  "controls": [
+    {
+      "keys": [
+        "Send doctor",
+        "tap sick house"
+      ],
+      "action": "Cure it now"
+    },
+    {
+      "keys": [
+        "Close door",
+        "tap house"
+      ],
+      "action": "Shut it for today"
+    },
+    {
+      "keys": [
+        "End the day"
+      ],
+      "action": "Let the fever spread"
+    }
+  ],
+  "hud": {
+    "day": "Day",
+    "sick": "Sick",
+    "lost": "Lost"
+  },
+  "game": {
+    "endDay": "End the day",
+    "sendDoctor": "Send doctor ({n})",
+    "closeDoor": "Close door ({n})",
+    "healthy": "Healthy",
+    "sick": "Sick",
+    "recovered": "Recovered",
+    "lost": "Lost",
+    "sickDay": "day {day}/{max}",
+    "closed": "closed",
+    "houseAria": "House {n}: {state}",
+    "houseClosedAria": "House {n}: {state}, door closed",
+    "intro": "Pick a tool, tap houses, then end the day. Sick houses pass the fever along lanes.",
+    "doctorOnlySick": "The doctor can only treat a sick house, once a day.",
+    "treated": "House {n} treated and recovered.",
+    "shut": "House {n} is shut: it cannot catch or pass the fever today.",
+    "noDoors": "No doors left today. Tap a closed house to reopen it.",
+    "dayOver": {
+      "one": "Day {day} over. {count} house was sick going in.",
+      "other": "Day {day} over. {count} houses were sick going in."
+    },
+    "winTitle": "The fever breaks",
+    "winSummary": {
+      "one": "{count} house stands. {cases} cases in all, {lost} lost.",
+      "other": "{count} houses stand. {cases} cases in all, {lost} lost."
+    },
+    "loseTitle": "The town empties",
+    "loseSummary": {
+      "one": "{count} house was lost to the fever by day {day}.",
+      "other": "{count} houses were lost to the fever by day {day}."
+    }
+  }
+}

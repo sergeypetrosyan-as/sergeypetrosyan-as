@@ -1,0 +1,53 @@
+{
+  "how": "Pick four different symbols and press Try the lock. It tells you how many are exact (right place) and how many are misplaced. Open the vault within seven tries.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "1 to 6"
+      ],
+      "action": "Place a symbol"
+    },
+    {
+      "keys": [
+        "Tap slot",
+        "Backspace"
+      ],
+      "action": "Remove a symbol"
+    },
+    {
+      "keys": [
+        "Button",
+        "Enter"
+      ],
+      "action": "Try the lock"
+    }
+  ],
+  "hud": {
+    "triesLeft": "Tries left"
+  },
+  "game": {
+    "tryLock": "Try the lock",
+    "note": "Full ● = right symbol, right place. ○ = right symbol, wrong place. Symbols never repeat.",
+    "exact": "{n} exact",
+    "misplaced": "{n} misplaced",
+    "place": "Place {sym}",
+    "clear": "Clear {sym}",
+    "emptySlot": "Empty slot",
+    "winTitle": "Vault open",
+    "winSummary": {
+      "one": "Cracked in {count} try.",
+      "other": "Cracked in {count} tries."
+    },
+    "loseTitle": "Vault stays shut",
+    "loseSummary": "The code was {code}."
+  },
+  "sym": {
+    "star": "star",
+    "moon": "moon",
+    "sun": "sun",
+    "cross": "cross",
+    "diamond": "diamond",
+    "triangle": "triangle"
+  }
+}

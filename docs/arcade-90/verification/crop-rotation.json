@@ -3,8 +3,8 @@
   "title": "Crop Rotation",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:35:34.625Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:10.190Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/crop-rotation/"
+      "detail": "http://localhost:5417/games/crop-rotation/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2400,\"title\":\"Fields and market fed\",\"detail\":\"Three years of orders filled.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2400,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The market turned you away\",\"detail\":\"Spring orders were never met in year 1. Plan the soil before you plant.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary.spring\",\"params\":{\"year\":1}}"
     },
     {
       "name": "mobile first screen fits",

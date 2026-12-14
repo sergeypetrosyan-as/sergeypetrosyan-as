@@ -3,8 +3,8 @@
   "title": "Wagon Jam",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:34:16.366Z",
-  "base": "built output",
+  "at": "2026-12-13T17:53:53.682Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/wagon-jam/"
+      "detail": "http://localhost:5418/games/wagon-jam/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"Mail gets through\",\"detail\":\"The gate is clear in 6 moves. Par was 6.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":6,\"par\":6}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Jammed up\",\"detail\":\"You ran out of the 20 moves allowed before the mail reached the gate.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":20}}"
     },
     {
       "name": "mobile first screen fits",

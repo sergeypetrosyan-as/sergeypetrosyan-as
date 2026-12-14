@@ -1,0 +1,48 @@
+{
+  "how": "Cruza las dunas hasta el pozo. La tormenta reduce tu visión; enciende una baliza y el terreno a su alrededor quedará visible para siempre.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "→",
+        "↓"
+      ],
+      "action": "Caminar (o toca junto a ti)"
+    },
+    {
+      "keys": [
+        "Espacio",
+        "B"
+      ],
+      "action": "Encender una baliza"
+    }
+  ],
+  "hud": {
+    "dune": "Duna",
+    "water": "Agua",
+    "sight": "Visión",
+    "well": "Pozo"
+  },
+  "game": {
+    "mapAria": "Mapa de dunas",
+    "beacon": {
+      "one": "Encender baliza (queda {count})",
+      "many": "Encender baliza (quedan {count})",
+      "other": "Encender baliza (quedan {count})"
+    },
+    "hint": "Muévete con las flechas o toca junto a ti. La tormenta oculta el terreno oscuro; el iluminado sigue a la vista. La ★ es el pozo.",
+    "winTitle": "Por fin, agua",
+    "winDetail": {
+      "one": "Cruzaste {count} duna y llegaste a todos los pozos.",
+      "many": "Cruzaste {count} dunas y llegaste a todos los pozos.",
+      "other": "Cruzaste {count} dunas y llegaste a todos los pozos."
+    },
+    "loseTitle": "Gana la tormenta",
+    "loseDetail": {
+      "one": "Duna {dune}: te quedaste sin agua a {count} casilla del pozo.",
+      "many": "Duna {dune}: te quedaste sin agua a {count} casillas del pozo.",
+      "other": "Duna {dune}: te quedaste sin agua a {count} casillas del pozo."
+    }
+  }
+}

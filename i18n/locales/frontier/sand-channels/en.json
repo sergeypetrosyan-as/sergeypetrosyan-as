@@ -1,0 +1,44 @@
+{
+  "how": "Drag across the map to draw a few ledges, then press Release sand. Sand slides down your slopes: steer enough grains into every cup to fill its meter. Three levels.",
+  "controls": [
+    {
+      "keys": [
+        "Drag"
+      ],
+      "action": "Draw a ledge"
+    },
+    {
+      "keys": [
+        "Space"
+      ],
+      "action": "Release the sand"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Undo the last ledge"
+    }
+  ],
+  "hud": {
+    "level": "Level",
+    "ledgesLeft": "Ledges left",
+    "perCup": "Per cup"
+  },
+  "pad": {
+    "undo": "Undo ledge",
+    "release": "Release sand"
+  },
+  "game": {
+    "drawHint": "Drag on the map to draw ledges, then release the sand.",
+    "running": "Sand is running…",
+    "nextLevel": "Cups full. Next level…",
+    "winTitle": "Every cup is full",
+    "winDetail": {
+      "one": "All {levels} levels filled with {count} spare ledge.",
+      "other": "All {levels} levels filled with {count} spare ledges."
+    },
+    "loseTitle": "The sand slipped away",
+    "loseDetail": "Level {level}: cups held {counts} of {quota} grains each."
+  }
+}

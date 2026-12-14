@@ -1,0 +1,381 @@
+{
+  "meta": {
+    "title": "BLACKOUT PROTOCOL",
+    "description": "BLACKOUT PROTOCOL：見下ろし型3Dステルス＆ハッキングゲーム。懐中電灯と視界コーンを読み、エネルギーをカメラのループ、デコイ、レーザー切断に使い、誰にも見られずに脱出せよ。"
+  },
+  "a11y": {
+    "view": "BLACKOUT PROTOCOL ゲーム画面",
+    "view3d": "BLACKOUT PROTOCOL 3Dゲーム画面",
+    "objectives": "目標",
+    "kit": "侵入キット",
+    "facilityAlert": "施設警戒度",
+    "energy": "エネルギー",
+    "visibility": "視認されやすさ",
+    "touchControls": "タッチ操作",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "moveLeft": "左へ移動",
+    "moveRight": "右へ移動",
+    "terminalDialog": "端末への侵入",
+    "ratingValue": "評価 {rating}",
+    "objectiveDone": "{label}、完了",
+    "objectiveUpdated": "目標が更新されました",
+    "missionButton": "{name}、{status}。ブリーフィングを開く。",
+    "missionButtonBest": "{name}、{status}、最高評価 {rating}。ブリーフィングを開く。",
+    "missionLocked": "ロック中"
+  },
+  "title": {
+    "tagline": "灯りを消せ。闇を支配しろ。",
+    "continue": "ミッションを続ける",
+    "continueFrom": "「{mission}」をチェックポイントから再開",
+    "missions": "ミッション選択",
+    "help": "遊び方",
+    "controls": "WASDまたは矢印キーで移動、Shift長押しで忍び足、Eで調べる、Spaceでハック。Escで一時停止、Mで消音。"
+  },
+  "missionSelect": {
+    "title": "事件ファイル",
+    "back": "タイトルへ戻る",
+    "file": "ファイル {n}",
+    "locked": "ロック中。先にファイル {n} をクリアしてください。",
+    "notCleared": "未クリア",
+    "best": "{score}点、{time}"
+  },
+  "briefing": {
+    "fileOf": "ファイル {n}/{total}、{place}",
+    "handler": "ハンドラー Marrow、工作員",
+    "nameWithheld": "氏名非公開",
+    "par": "目標タイム {time}",
+    "objectives": "目標",
+    "fieldNotes": "現場メモ",
+    "start": "ミッション開始",
+    "back": "ミッション一覧へ"
+  },
+  "hud": {
+    "file": "ファイル {n}",
+    "par": "目標",
+    "facility": "施設",
+    "alert": {
+      "calm": "平常",
+      "caution": "注意",
+      "danger": "危険",
+      "lockdown": "封鎖"
+    },
+    "cell": "電力",
+    "light": "光量",
+    "link": "回線",
+    "lightHidden": "隠密",
+    "lightShadow": "影",
+    "lightLit": "明所",
+    "vis": {
+      "inLocker": "ロッカー内",
+      "litWalking": "明所・歩行",
+      "litSneaking": "明所・忍び足",
+      "shadowWalking": "影・歩行",
+      "shadowSneaking": "影・忍び足"
+    },
+    "noDevice": "範囲内に機器なし",
+    "distance": {
+      "other": "{dist}マス"
+    },
+    "moreDevices": "他{count}件",
+    "need": "必要 {cost}",
+    "actionCost": "{action}：{cost}",
+    "decoyCost": "デコイ：{cost}",
+    "keys": "<kbd>Tab</kbd> 次の機器 <kbd>Space</kbd> ハック <kbd>F</kbd> デコイ <kbd>Z</kbd> 長押しで計画",
+    "liftCloses": "エレベーター閉鎖まで"
+  },
+  "devices": {
+    "camera": "カメラ",
+    "door": "ドア",
+    "laserGrid": "レーザーグリッド"
+  },
+  "hacks": {
+    "loopCamera": "カメラをループ",
+    "unlockDoor": "ドアを解錠",
+    "lockDoor": "ドアを施錠",
+    "cutGrid": "グリッド切断"
+  },
+  "touch": {
+    "use": "調べる",
+    "hack": "ハック",
+    "nextDevice": "次の機器",
+    "decoy": "デコイ",
+    "sneak": "忍び足"
+  },
+  "puzzle": {
+    "title": "端末 {id}：{label}",
+    "plateTitle": "端末 {id}",
+    "memorise": "シーケンスを記憶せよ",
+    "repeat": "再入力：{done}/{total}",
+    "granted": "アクセス許可",
+    "intrusion": "侵入を検知",
+    "hint": "矢印キーかWASDで再入力。EscかEでペナルティなしに離脱。キーを間違えると端末がロックされ、警報が鳴る。",
+    "hiddenCell": "非表示",
+    "dir": {
+      "up": "上",
+      "right": "右",
+      "down": "下",
+      "left": "左"
+    },
+    "plate": {
+      "complete": "完了",
+      "locked": "ロック {secs}秒",
+      "open": "セッション中",
+      "standby": "待機中"
+    }
+  },
+  "terminals": {
+    "manifestDownload": "積荷目録のダウンロード",
+    "westDoorOverride": "西ドアのオーバーライド",
+    "auditLogCopy": "監査ログのコピー",
+    "relay": "リレー {id}",
+    "corePurge": "コアのパージ"
+  },
+  "items": {
+    "energyCell": "エネルギーセル",
+    "keycardRed": "赤のカードキー",
+    "keycardBlue": "青のカードキー",
+    "keycardYellow": "黄のカードキー",
+    "shardAlpha": "シャード ALPHA",
+    "shardBeta": "シャード BETA",
+    "rootKey": "ルートキー",
+    "data": "データ"
+  },
+  "world": {
+    "loopTimer": "ループ {secs}",
+    "offline": "停止中",
+    "looped": "ループ中 {secs}秒",
+    "offlineLabel": "停止中"
+  },
+  "toasts": {
+    "infiltrate": "潜入開始。闇から出るな。",
+    "restarted": "チェックポイントから再開",
+    "retryPenalty": "リトライ：ペナルティ適用",
+    "objectiveDone": "目標達成：{label}",
+    "notEnoughEnergy": "エネルギー不足（必要 {cost}）",
+    "noDevice": "範囲内に機器なし",
+    "outOfRange": "対象が範囲外",
+    "feedAlreadyLooped": "映像はすでにループ中",
+    "cameraLooped": {
+      "other": "カメラをループ：{count}秒間無効"
+    },
+    "doorObstructed": "ドアがふさがっている",
+    "doorLocked": "ドアを施錠した",
+    "doorUnlocked": "ドアを解錠した",
+    "gridAlreadyDown": "グリッドはすでに停止中",
+    "gridCut": {
+      "other": "グリッドを{count}秒間切断。警報エコーが発生"
+    },
+    "decoyActive": "デコイは作動中",
+    "decoyDeployed": {
+      "other": "デコイ設置：{count}秒"
+    },
+    "hiddenInLocker": "ロッカーに隠れた",
+    "terminalDone": "端末は完了済み",
+    "terminalLockedOut": {
+      "other": "端末ロック中（{count}秒）"
+    },
+    "accessDenied": "アクセス拒否。未達成：{list}",
+    "nothingHere": "調べられるものはない",
+    "purgeRunning": "パージ実行中、全灯消灯。エレベーターへ急げ",
+    "doorUnlockedByTerminal": "端末がドアを解錠した",
+    "terminalComplete": "{label}：完了",
+    "intrusionLockedOut": "侵入を検知。端末がロックされた",
+    "needsKeycard": {
+      "red": "施錠中。赤のカードキーかハックが必要",
+      "blue": "施錠中。青のカードキーかハックが必要",
+      "yellow": "施錠中。黄のカードキーかハックが必要"
+    },
+    "lockedNoCard": "施錠中。ハックするか別の道を探せ",
+    "laserTripped": "レーザーに接触。警報",
+    "energyCell": "エネルギーセル +{amount}",
+    "itemAcquired": "{item}を入手",
+    "itemSecured": "{item}を確保",
+    "checkpointSaved": "チェックポイントを保存",
+    "cameraSpotted": "カメラに見つかった"
+  },
+  "settings": {
+    "title": "設定",
+    "volume": "音量",
+    "mute": "消音（M）",
+    "colorblind": "色覚に配慮した検知カラー",
+    "colorblindNote": "骨色・ローズ・赤を明度で区別し、常に模様付きで表示",
+    "cones": "視界コーンを表示",
+    "conesNote": "懐中電灯、アイコン、疑念ゲージは表示されたまま",
+    "reduceMotion": "動きと点滅を抑える",
+    "difficulty": "難易度",
+    "diffEasy": "イージー：発見が遅く、エネルギー回復が速い",
+    "diffNormal": "ノーマル",
+    "diffHard": "ハード：発見が速く、パズルが長い",
+    "quality": "グラフィック品質",
+    "qualityAuto": "自動",
+    "qualityAutoDetected": "自動（{tier}を検出）",
+    "qualityLow": "低",
+    "qualityMedium": "中",
+    "qualityHigh": "高",
+    "qualityNote": "解像度、影、ブルーム、もや",
+    "quality2d": "2D戦術ビュー使用中のため、この設定は無効です",
+    "language": "言語"
+  },
+  "help": {
+    "title": "遊び方",
+    "controls": "操作",
+    "keyMove": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> または矢印キー",
+    "move": "移動",
+    "keySneak": "<kbd>Shift</kbd> または <kbd>C</kbd> 長押し",
+    "sneak": "忍び足：遅く、ほぼ無音で、敵に気づかれる距離が短くなる",
+    "interact": "調べる：端末、ロッカー（入る・出る）",
+    "keyNext": "<kbd>Tab</kbd> または <kbd>Q</kbd>",
+    "next": "範囲内の次のハック可能な機器",
+    "keyHack": "<kbd>Space</kbd>、<kbd>H</kbd> または <kbd>Enter</kbd>",
+    "hack": "選択中の機器をハック",
+    "decoy": "前方にデコイを置く",
+    "keyZoom": "<kbd>Z</kbd> 長押し",
+    "zoom": "ズームアウトしてルートを計画",
+    "keyPause": "<kbd>Esc</kbd> または <kbd>P</kbd>",
+    "pause": "一時停止（Escで端末パズルから離脱）",
+    "mute": "消音",
+    "rulesTitle": "闇の掟",
+    "rules": [
+      "警備員に見えるのは、懐中電灯のコーン内で視線が通っている場合だけ。壁、ロッカー、閉じたドアが視線を遮る。カメラも同じ仕組みだ。",
+      "照明のない床（縞鋼板、天井灯なし）では視認距離が40%に縮む。忍び足ならさらに4分の1縮む。ロッカーに入れば完全に隠れられる。ただし入るところを警備員に見られたら意味はない。",
+      "警備員の頭上のゲージは、あなたを見ている間たまっていく。白い目盛りが疑念に変わる境目だ。疑問符の三角形：不審。感嘆符のひし形：警戒、追跡中。三つの点のリング：15秒間捜索。",
+      "足元のリングは視認されやすさを示す。明所では光線付きの実線、暗所では破線になる。",
+      "エネルギーはハックに使う：カメラのループ（35）、ドアの施錠・解錠（15）、デコイ設置（20）、レーザーグリッド切断（30）。ハックをやめて1秒たつと回復が始まる。",
+      "端末では表示されたシーケンスを記憶して再入力する。キーを間違えると端末がロックされ、警報が鳴る。すべての目標を達成したら、脱出地点へ向かえ。"
+    ],
+    "back": "タイトルへ戻る"
+  },
+  "pause": {
+    "title": "一時停止中",
+    "checkpoint": "チェックポイントから再開",
+    "restart": "ミッションをやり直す",
+    "quit": "ミッション選択へ"
+  },
+  "compromised": {
+    "title": "発覚",
+    "caught": "警備員に捕まった。最後のチェックポイントから再起動する。",
+    "lockdown": "施設警戒度が100に達し、建物が封鎖された。最後のチェックポイントから再起動する。",
+    "timeout": "エレベーターにたどり着く前に封鎖が完了した。最後のチェックポイントから再起動する。"
+  },
+  "results": {
+    "report": "作戦報告書",
+    "time": "タイム",
+    "timeValue": "{time}（目標 {par}）",
+    "peakAlert": "最大警戒度",
+    "spotted": "発見回数",
+    "alarms": "警報",
+    "hacks": "ハック回数",
+    "retries": "リトライ",
+    "score": "スコア",
+    "bestOnFile": "自己ベスト",
+    "approach": "プレイスタイル：",
+    "next": "次のミッション",
+    "closingNote": "最後のメモを読む",
+    "replay": "もう一度プレイ",
+    "missionSelect": "ミッション選択",
+    "tags": {
+      "ghost": "ゴースト",
+      "hacker": "ハッカー",
+      "decoyArtist": "デコイ使い",
+      "lockpicker": "錠前破り",
+      "shadowWalker": "影歩き",
+      "loud": "派手好き",
+      "improviser": "臨機応変"
+    }
+  },
+  "epilogue": {
+    "stamp": "Carrow Reach, 03:12",
+    "closingNote": "最後のメモ",
+    "title": "グリッドは盲目となった",
+    "body": "地区の灯りはすべて消え、WARDENは沈黙した。一夜限り、Carrow Reachは闇に沈む。Marrowが回線で送ってきたのは、ただ一言。「走れ」",
+    "complete": "キャンペーンクリア。ミッションをリプレイして評価を上げるか、難易度ハードに挑戦しよう。"
+  },
+  "error": {
+    "title": "信号途絶",
+    "body": "シミュレーションで問題が発生しました。進行状況は保存されています。",
+    "back": "タイトルへ戻る"
+  },
+  "notices": {
+    "contextLost": "グラフィックコンテキストが失われました。3Dビューの復元を試みています。",
+    "fallback2d": "グラフィックドライバーのリセット後に3Dビューを復元できなかったため、2D戦術ビューに切り替えました。",
+    "noWebgl": "このブラウザーではWebGLを利用できないため、2D戦術ビューで表示しています。ルールは同じです。"
+  },
+  "missions": {
+    "coldEntry": {
+      "name": "コールド・エントリー",
+      "subtitle": "Halcyon 貨物別館",
+      "briefing": [
+        "Marrow：「闇へようこそ、Null。この別館は各地区へ抑圧装置を出荷し、木箱を一つ残らず一冊の積荷目録に記録している」",
+        "積荷目録は金庫室の端末にある。金庫室のドアは赤のカードキーで封鎖されている。警備員は二人、カメラは一台。ここでお前の顔を見た者はいない。そのままでいろ。"
+      ],
+      "hints": [
+        "影のマスでは警備員の視界が40%に縮む。忍び足ならさらに縮む。",
+        "金庫室のドアは、オフィスにある赤のカードキーで開けるか、エネルギー15でハックして開けられる。",
+        "廊下のカメラはループさせる（エネルギー35）か、影の区間を忍び足で抜けて避けられる。"
+      ],
+      "objectives": {
+        "manifest": "出荷積荷目録をダウンロード（金庫室の端末）",
+        "extract": "脱出用の搬出口へ向かう"
+      }
+    },
+    "lattice": {
+      "name": "格子",
+      "subtitle": "Vantage タワー、サーバーフロア",
+      "briefing": [
+        "Marrow：「WARDENは巡回スケジュールを二つのメモリシャードに保存している。Alphaは東、Betaは中央サーバー室だ。どちらの部屋もレーザー格子の向こうにある」",
+        "東の格子は明滅している。中央のは違う。グリッドを切断すると、警報エコーが警備員を制御廊下へ引き寄せる。エネルギーは計画的に使え。"
+      ],
+      "hints": [
+        "明滅するグリッドは、消えている間なら無料で通れる。レーザーのマスの上に立ったときだけ作動する。",
+        "西サーバー室の端末で、中央の部屋への施錠ドアが開く。出入りの別ルートになる。",
+        "グリッドの切断は5秒間で、廊下に警報が伝わる。中に入る前に、中央の部屋のカメラをループさせておけ。"
+      ],
+      "objectives": {
+        "shardA": "シャード ALPHA を回収（東サーバー室）",
+        "shardB": "シャード BETA を回収（中央サーバー室）",
+        "extract": "西の脱出用エレベーターへ向かう"
+      }
+    },
+    "glassArchive": {
+      "name": "ガラスの記録庫",
+      "subtitle": "Meridian Records 記録庫",
+      "briefing": [
+        "Marrow：「Halcyonと停電を結びつける監査ログは記録庫棟にある。カードキーが二枚いる。赤は管理事務所、青は警備センターだ」",
+        "警備センターは明滅するレーザー帯で区切られている。アトリウムには持ち場を決して離れない男がいる。メンテナンス通路を使うか、何か見るものを与えてやれ。"
+      ],
+      "hints": [
+        "赤のカードで警備センターのドアが開く。青のカードは明滅するレーザー帯の向こう、センターの警備員の北側にある。",
+        "通ったドアを施錠すれば巡回を締め出せる。ロッカーなら完全に隠れられるが、入るところを警備員に見られたら意味はない。",
+        "監査端末は制限時間が短い。パターンをよく見て、迷わず再入力しろ。"
+      ],
+      "objectives": {
+        "card_red": "赤のカードキーを入手（管理事務所）",
+        "card_blue": "青のカードキーを入手（警備センター）",
+        "audit": "監査ログをコピー（記録庫の端末）",
+        "extract": "搬出口のエレベーターへ向かう"
+      }
+    },
+    "blackout": {
+      "name": "大停電",
+      "subtitle": "Prometheus コア",
+      "briefing": [
+        "Marrow：「いよいよだ。WARDENの頭脳はPrometheusコアにある。北の金庫室でルートキーを奪い、リレー端末を三つ起動して、コアをパージしろ」",
+        "パージで地区の灯りがすべて消え、40秒の封鎖が始まる。警備員は全員コアへ走ってくる。コアとエレベーターの間にドアは一つだけ。通ったら施錠しろ。"
+      ],
+      "hints": [
+        "北西棟のリレー R1 を起動すると金庫室の横のドアが開き、レーザーのある正面入口を避けられる。",
+        "キーとリレー三つがそろうまで、コア端末は受け付けない。",
+        "パージ後は忍び足ではなく普通に歩け。全マスが影になり、カメラも死んでいる。エレベーターのドアは通ったら施錠しろ（エネルギー15）。"
+      ],
+      "objectives": {
+        "key": "ルートキーを入手（北の金庫室）",
+        "r1": "リレー R1 を起動（北西棟）",
+        "r2": "リレー R2 を起動（北東棟）",
+        "r3": "リレー R3 を起動（南西棟）",
+        "purge": "コアをパージ（中央端末）",
+        "extract": "封鎖終了前に屋上エレベーターへ向かう"
+      }
+    }
+  }
+}

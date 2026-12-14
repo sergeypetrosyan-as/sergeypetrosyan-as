@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE — a 3D arena tank shooter. Drive, aim an independent turret, fight bot tanks across two arenas in Team Deathmatch, Free-for-All and Control Point, then upgrade your build in the garage."
+  },
+  "a11y": {
+    "gameView": "MYSTICAL WESTERN TANKS game view",
+    "mainMenu": "Main menu",
+    "graphicsQuality": "Graphics quality"
+  },
+  "teams": {
+    "riders": "RIDERS",
+    "outlaws": "OUTLAWS"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "YOU",
+    "leader": "LEADER",
+    "botTag": "BOT",
+    "fps": "{fps} FPS",
+    "fight": "FIGHT",
+    "hull": "HULL",
+    "boost": "BOOST",
+    "armor": "ARM {value}",
+    "fireKey": "LMB"
+  },
+  "controlPoint": {
+    "neutral": "NEUTRAL",
+    "contested": "CONTESTED",
+    "capturing": "CAPTURING",
+    "ridersHold": "RIDERS HOLD",
+    "outlawsHold": "OUTLAWS HOLD"
+  },
+  "weaponState": {
+    "ready": "READY",
+    "reloading": "RELOADING",
+    "overheated": "OVERHEATED",
+    "venting": "VENTING",
+    "heatCritical": "HEAT CRITICAL",
+    "heat": "HEAT",
+    "charging": "CHARGING",
+    "cycling": "CYCLING"
+  },
+  "abilityState": {
+    "active": "ACTIVE",
+    "ready": "READY",
+    "charging": "CHARGING"
+  },
+  "chips": {
+    "overdrive": "OVERDRIVE {seconds}s",
+    "nitro": "NITRO {seconds}s",
+    "aegis": "AEGIS {seconds}s",
+    "spawnShield": "SPAWN SHIELD",
+    "jolted": "JOLTED",
+    "turretJammed": "TURRET JAMMED",
+    "selfRepair": "SELF-REPAIR"
+  },
+  "streak": {
+    "rampage": "RAMPAGE",
+    "quadKill": "QUAD KILL",
+    "tripleKill": "TRIPLE KILL",
+    "doubleKill": "DOUBLE KILL",
+    "enemyDestroyed": "ENEMY DESTROYED"
+  },
+  "respawn": {
+    "destroyed": "DESTROYED",
+    "selfDestructed": "SELF-DESTRUCTED",
+    "destroyedBy": "DESTROYED BY {name}",
+    "hint": "Respawning — press <kbd>Tab</kbd> for the scoreboard"
+  },
+  "banner": {
+    "controlPoint": "CONTROL POINT",
+    "captured": "CAPTURED",
+    "lost": "LOST",
+    "neutralised": "NEUTRALISED",
+    "pickup": "PICKUP",
+    "hullRepaired": "HULL REPAIRED",
+    "overdrive": "OVERDRIVE ×1.5 DMG",
+    "nitroCharged": "NITRO CHARGED",
+    "overheated": "OVERHEATED"
+  },
+  "scoreboard": {
+    "tank": "TANK",
+    "kills": "K",
+    "killsFull": "Kills",
+    "deaths": "D",
+    "deathsFull": "Deaths",
+    "assists": "A",
+    "assistsFull": "Assists",
+    "damage": "DMG",
+    "score": "SCORE",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "FREE-FOR-ALL · FIRST TO {limit}"
+  },
+  "tutorial": {
+    "skip": "SKIP TUTORIAL",
+    "step": "{step} / {total}",
+    "steps": [
+      "Drive with <kbd>W</kbd> <kbd>S</kbd> and turn the hull with <kbd>A</kbd> <kbd>D</kbd>.",
+      "Move the mouse to aim — the turret turns on its own, independent of the hull.",
+      "<b>Left-click</b> to fire. The small ring shows where your barrel points right now.",
+      "Hold <kbd>Shift</kbd> while driving forward to boost.",
+      "When the ring fills, press <kbd>Space</kbd> for <b>{ability}</b>.",
+      "<kbd>R</kbd> reloads or vents heat, <kbd>Tab</kbd> shows the score, <kbd>Esc</kbd> pauses. Good hunting!"
+    ]
+  },
+  "menu": {
+    "eyebrow": "3D TANK COMBAT",
+    "deploy": "DEPLOY",
+    "modesArenas": "MODES & ARENAS",
+    "garage": "GARAGE",
+    "controls": "CONTROLS",
+    "deviceNote": "Offline matches against bots (tagged BOT). Desktop · keyboard & mouse."
+  },
+  "profile": {
+    "defaultCallsign": "PILOT",
+    "levelShort": "LV",
+    "creditsShort": "CR",
+    "xp": "{xp} / {need} XP"
+  },
+  "career": {
+    "title": "CAREER",
+    "matches": "Matches",
+    "wins": "Wins",
+    "killsDeaths": "Kills / deaths",
+    "bestStreak": "Best streak",
+    "damageDealt": "Damage dealt",
+    "timeInCombat": "Time in combat",
+    "currentBuild": "CURRENT BUILD",
+    "upgrades": "upgrades {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "MATCH SETUP",
+    "mode": "MODE",
+    "arena": "ARENA",
+    "difficulty": "Bot difficulty",
+    "scoreLimit": "Score limit",
+    "timeLimit": "Time limit",
+    "deploy": "DEPLOY ↗",
+    "teamTag": "4 V 4 · BOTS",
+    "ffaTag": "8 TANKS · BOTS",
+    "minutes": {
+      "one": "{count} MIN",
+      "other": "{count} MIN"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "HULLS",
+      "turrets": "TURRETS",
+      "paint": "PAINT",
+      "upgrades": "UPGRADES"
+    },
+    "equipped": "EQUIPPED",
+    "owned": "OWNED",
+    "locked": "LOCKED · LV {level}",
+    "equip": "EQUIP",
+    "buy": "BUY · ◆ {cost}",
+    "needMore": "NEED ◆ {amount} MORE",
+    "reachLevel": "REACH LEVEL {level}",
+    "abilityLine": "Ability: {ability}.",
+    "paintDesc": "Body finish with a matching emissive trim (team colours still apply in team modes).",
+    "upgradeLevel": "LV {level}/{max}",
+    "upgradeDesc": "{effect} per level. Applies to every hull and turret.",
+    "maxed": "MAXED",
+    "upgradeButton": "UPGRADE · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "HULL",
+    "armor": "ARMOR",
+    "topSpeed": "TOP SPEED",
+    "turning": "TURNING",
+    "damagePerShot": "DMG / SHOT",
+    "fireRate": "FIRE RATE",
+    "sustained": "SUSTAINED",
+    "range": "RANGE",
+    "turret": "TURRET",
+    "abilityRecharge": "Recharges in {seconds}s (faster when dealing damage)."
+  },
+  "units": {
+    "kmh": "{value} km/h",
+    "degPerSec": "{value}°/s",
+    "perSec": "{value}/s",
+    "dps": "{value} dps",
+    "meters": "{value} m",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "SETTINGS",
+    "audio": "AUDIO",
+    "masterVolume": "Master volume",
+    "effectsVolume": "Effects volume",
+    "musicVolume": "Music volume",
+    "muteAll": "Mute all audio <kbd>M</kbd>",
+    "controlsCamera": "CONTROLS & CAMERA",
+    "sensitivity": "Mouse sensitivity",
+    "fov": "Field of view",
+    "smoothing": "Camera smoothing",
+    "cameraDistance": "Default camera distance",
+    "invertY": "Invert mouse Y",
+    "shake": "Camera shake",
+    "graphics": "GRAPHICS",
+    "quality": "Quality",
+    "qualityLevels": {
+      "low": "LOW",
+      "medium": "MEDIUM",
+      "high": "HIGH"
+    },
+    "qualityNote": {
+      "low": "Low: no shadows, bloom or dynamic lights. Applies from the next match.",
+      "medium": "Medium: soft shadows, bloom, a few dynamic lights. Applies from the next match.",
+      "high": "High: sharper shadows, all arena lights, higher resolution. Applies from the next match."
+    },
+    "showFps": "Show FPS counter",
+    "resetProgress": "RESET PROGRESS",
+    "resetConfirm": "Reset level, credits, unlocks and upgrades? This cannot be undone."
+  },
+  "controls": {
+    "driveForwardReverse": "Drive forward / reverse",
+    "turnHull": "Turn the hull",
+    "mouse": "Mouse",
+    "orbitAim": "Orbit camera & aim turret",
+    "leftClick": "Left click",
+    "fire": "Fire",
+    "wheel": "Wheel",
+    "zoom": "Zoom camera",
+    "boost": "Boost (uses boost meter)",
+    "ability": "Hull ability when charged",
+    "reload": "Reload / vent heat",
+    "scoreboard": "Scoreboard (hold)",
+    "pause": "Pause & release mouse",
+    "mute": "Mute",
+    "tips": [
+      "Hull and turret are independent: drive one way, shoot another. The small circle shows where your barrel points <i>right now</i>; the crosshair is where it is heading.",
+      "Stay out of fire for 6 seconds and your hull slowly self-repairs. Rose-star repair stations patch you up instantly.",
+      "<b class=\"c-amber\">NOVA</b> rockets arc — aim above targets behind cover. <b class=\"c-cyan\">RAIL</b> charges for a beat before it fires.",
+      "Abilities: <b>HORNET</b> phase-dash, <b>VANGUARD</b> aegis shield, <b>BASTION</b> shockwave slam."
+    ],
+    "gotIt": "GOT IT"
+  },
+  "pause": {
+    "title": "PAUSED",
+    "restartMatch": "RESTART MATCH",
+    "quitToMenu": "QUIT TO MENU"
+  },
+  "results": {
+    "victory": "VICTORY",
+    "defeat": "DEFEAT",
+    "draw": "DRAW",
+    "ridersScore": "RIDERS {score}",
+    "outlawsScore": "{score} OUTLAWS",
+    "placed": "PLACED #{rank} OF {total}",
+    "levelUp": "LEVEL UP · LV {level}",
+    "nowAvailable": "NOW AVAILABLE",
+    "rewards": "REWARDS",
+    "kda": "Kills / deaths / assists",
+    "damageDealt": "Damage dealt",
+    "bestStreak": "Best streak",
+    "experience": "Experience",
+    "credits": "Credits",
+    "xpGain": "+{xp} XP",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "MAIN MENU"
+  },
+  "lock": {
+    "engage": "CLICK TO ENGAGE",
+    "hint": "The turret needs your mouse. <kbd>Esc</kbd> pauses and releases it."
+  },
+  "loading": {
+    "init": "INITIALISING…",
+    "deploying": "DEPLOYING TO {arena}…",
+    "contextLost": "GRAPHICS CONTEXT LOST — RESTORING…"
+  },
+  "fatal": {
+    "title": "SIGNAL LOST",
+    "noWebgl": "Your browser could not start WebGL, which this game needs.",
+    "noWebgl2": "Your browser could not start WebGL 2, which MYSTICAL WESTERN TANKS needs to render the arena.",
+    "startFailed": "The game failed to start on this device. Details are in the browser console.",
+    "browserHint": "Try a recent Chrome, Edge or Firefox with hardware acceleration enabled.",
+    "backToArcade": "BACK TO ARCADE"
+  },
+  "signs": {
+    "containment": "CONTAINMENT",
+    "dock": "DOCK {number}",
+    "lab": "LAB {number} · VOID"
+  },
+  "modeNames": {
+    "tdm": "TEAM DEATHMATCH",
+    "ffa": "FREE-FOR-ALL",
+    "cp": "CONTROL POINT"
+  },
+  "modeBlurbs": {
+    "tdm": "Riders versus outlaws, four tanks a side. Every destroyed enemy scores for your team.",
+    "ffa": "Eight tanks, no friends. First to the frag limit — or the most frags at the buzzer — wins.",
+    "cp": "Capture the central uplink and hold it. The owning team earns a point every second."
+  },
+  "arenaSubtitles": {
+    "docks": "Container port · elevated walkways · central pier",
+    "void": "Research facility · reactor core · energy barriers"
+  },
+  "difficultyNames": {
+    "rookie": "ROOKIE",
+    "veteran": "VETERAN",
+    "elite": "ELITE"
+  },
+  "hullRoles": {
+    "hornet": "LIGHT RAIDER",
+    "vanguard": "MAIN BATTLE",
+    "bastion": "SIEGE HEAVY"
+  },
+  "hullBlurbs": {
+    "hornet": "Low, quick and twitchy. Flanks fast, folds under focused fire.",
+    "vanguard": "The all-rounder. Balanced speed and plating with a tactical shield.",
+    "bastion": "A rolling fortress. Slow to turn, brutal up close with its shockwave."
+  },
+  "weaponNames": {
+    "plasma": "PLASMA CANNON",
+    "rail": "RAIL DRIVER",
+    "volt": "VOLT EMITTER",
+    "nova": "NOVA ROCKETS"
+  },
+  "weaponRoles": {
+    "plasma": "BALANCED",
+    "rail": "SNIPER",
+    "volt": "BRAWLER",
+    "nova": "ARTILLERY"
+  },
+  "weaponBlurbs": {
+    "plasma": "Eight-round magazine of hot plasma slugs with a small splash. Reliable at any range.",
+    "rail": "Charges for a beat, then drives a slug through 50% of armor. Long cooldown — make it count.",
+    "volt": "A short-range arc stream. Each hit jolts the target. Watch the heat — R vents early.",
+    "nova": "Four-rocket rack. Arcing shots with a 6 m blast that pushes tanks around. Lob over cover."
+  },
+  "abilityNames": {
+    "dash": "PHASE DASH",
+    "aegis": "AEGIS SHIELD",
+    "shockwave": "SHOCKWAVE"
+  },
+  "abilityBlurbs": {
+    "dash": "A burst of thrust that halves incoming damage while it lasts.",
+    "aegis": "A hard-light dome that blocks 60% of damage for 5 seconds.",
+    "shockwave": "A ground slam: heavy damage and knockback within 12 m, jams turrets."
+  },
+  "paintNames": {
+    "graphite": "MOONLIGHT",
+    "arctic": "BONE & SADDLE",
+    "ultraviolet": "WINE CELLAR",
+    "ember": "MESA DUSK",
+    "chrome": "DUST DEVIL",
+    "midnight": "CARVED MOON"
+  },
+  "upgradeNames": {
+    "damage": "DAMAGE CORE",
+    "armor": "COMPOSITE PLATING",
+    "speed": "DRIVE COILS",
+    "reload": "LOADER SERVO"
+  },
+  "upgradeEffects": {
+    "damage": "+6% weapon damage",
+    "armor": "+7 armor",
+    "speed": "+4% top speed",
+    "reload": "-6% cooldown & reload"
+  }
+}

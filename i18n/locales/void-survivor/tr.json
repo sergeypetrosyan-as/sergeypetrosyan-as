@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "VOID SURVIVOR",
+    "description": "VOID SURVIVOR: 3D roguelite hayatta kalma aksiyon oyunu. Boşluğu Öz ile besle, bir Siper Alanı kur ve onu sürünün ortasında infilak ettir. Tarayıcında çevrimdışı oynanır."
+  },
+  "a11y": {
+    "gameView": "VOID SURVIVOR oyun ekranı"
+  },
+  "touch": {
+    "hold": "Tut",
+    "release": "Boşalt"
+  },
+  "menu": {
+    "tagline": "Boşluğu besle. Sürüyü dağıt.",
+    "shardsInLocker": { "one": "parça dolapta", "other": "parça dolapta" },
+    "bestRun": {
+      "one": "En uzun tur {time}, {wave}. dalgada {count} öldürme.",
+      "other": "En uzun tur {time}, {wave}. dalgada {count} öldürme."
+    },
+    "runsLogged": { "one": "{count} tur kaydedildi.", "other": "{count} tur kaydedildi." },
+    "noRuns": "Henüz kayıtlı tur yok. En iyi turun burada görünecek.",
+    "arena": "Arena",
+    "arenaLocked": "Mahzen'den aç",
+    "start": "Tura başla",
+    "openVault": "Mahzen'i aç",
+    "howToPlay": "Nasıl oynanır",
+    "hint": "WASD veya ok tuşlarıyla hareket et. Wick kendi kendine ateş eder. E Rezervi boşaltır, Q onu tutar, P duraklatır."
+  },
+  "arenas": {
+    "hollow": "Çukur",
+    "foundry": "Halka Dökümhanesi"
+  },
+  "vault": {
+    "title": "Mahzen",
+    "sub": "Hurdacılar loncasının dolabı. Burada aldığın her şey tüm turlarda seninle kalır.",
+    "shards": { "one": "parça", "other": "parça" },
+    "tiersOwned": "{total} kademeden {owned} tanesi alındı",
+    "maxed": "Maksimum",
+    "owned": "Alındı",
+    "buy": { "one": "{count} parçaya satın al", "other": "{count} parçaya satın al" },
+    "needMore": { "one": "{count} parça daha gerekiyor", "other": "{count} parça daha gerekiyor" },
+    "items": {
+      "w_homing": { "name": "Avcı Sürüsü", "desc": "Güdümlü füzeleri geliştirme havuzuna ekler. Mızrak Işını ve İnfilak ile uyumludur." },
+      "w_pierce": { "name": "Mızrak Işını", "desc": "Delici ışını açar. Avcı Sürüsü ile uyumludur." },
+      "w_chain": { "name": "Zincir Ark", "desc": "Düşmandan düşmana sıçrayan şimşeği açar. Sifon ile uyumludur." },
+      "b_hp": { "name": "Gövde Kaplaması", "desc": "Her tura kademe başına +{hp} maks. canla başla." },
+      "b_speed": { "name": "İtici Ayarı", "desc": "Her tura kademe başına +%{pct} hareket hızıyla başla." },
+      "b_luck": { "name": "Uğur Muskası", "desc": "Her tura kademe başına +{luck} şansla başla." },
+      "b_reroll": { "name": "Yedek Devre", "desc": "Her turda geliştirme kartları için bir ek değiştirme hakkı." },
+      "s_siphon": { "name": "Hazır Sifon", "desc": "Her tura {level}. seviye Sifon takılı olarak başla." },
+      "a_foundry": { "name": "Arena: Halka Dökümhanesi", "desc": "Belirli aralıklarla şimşek şeritlerinin çaktığı dairesel bir arena." }
+    }
+  },
+  "settings": {
+    "quality": "Grafik kalitesi",
+    "autoUsing": "Otomatik, bu cihazda “{level}” ayarını kullanıyor.",
+    "volume": "Ses düzeyi",
+    "mute": "Sessiz (M)",
+    "shake": "Ekran sarsıntısı",
+    "reducedFlash": "Azaltılmış parlama",
+    "outline": "Düşman mermilerine dış çizgi",
+    "damageNumbers": "Hasar sayıları",
+    "aim": "Nişan",
+    "aimNearest": "En yakın düşman",
+    "aimMouse": "Fare imleci",
+    "aimMove": "Hareket yönü"
+  },
+  "quality": {
+    "auto": "Otomatik",
+    "low": "Düşük",
+    "medium": "Orta",
+    "high": "Yüksek"
+  },
+  "howto": {
+    "move": "WASD veya ok tuşlarıyla <b>hareket et</b> (dokunmatik: solda sürükle). Wick kendi kendine ateş eder.",
+    "essence": "Seviye atlamak için <b>Öz topla</b>, sonra üç modülden birini tak (1–3 tuşları, 4 seti değiştirir).",
+    "siphon": "<b>Sifon</b> öldürmeleri Rezerve çevirir. <b>Siper Alanı</b> onu mermileri yutan ve düşmanları yakan bir kubbeye harcar.",
+    "detonation": "<b>İnfilak</b>, Alan kırıldığında ya da E veya Space tuşuna bastığında tetiklenir. Rezervi tutup daha büyük bir patlama biriktirmek için Q'ya bas.",
+    "floor": "Zemini oku: kırmızı çizgiler atış, soluk şeritli oklar hücum, çizgili şeritler ve kırmızı halkalar tehlikedir. Kum rengi kalkan plakalarını yandan dolaş.",
+    "win": "{minutes} dakika hayatta kal ya da Son Muhafız'ı devir. Kazandığın parçalarla Mahzen'den kalıcı ganimetler alırsın."
+  },
+  "pause": {
+    "title": "Duraklatıldı",
+    "restart": "Turu yeniden başlat (R)",
+    "quit": "Menüye dön"
+  },
+  "levelup": {
+    "title": "Seviye {level}",
+    "chestTitle": "Sandık ganimeti",
+    "sub": "Wick'te bol bol Öz var. Bir modül tak.",
+    "chestSub": "Nadir aksamla dolu mühürlü bir zula. Bir modül tak.",
+    "reroll": { "one": "Seti değiştir (4), {count} hak kaldı", "other": "Seti değiştir (4), {count} hak kaldı" },
+    "noRerolls": "Değiştirme hakkı kalmadı",
+    "announceLevel": "Seviye atladın",
+    "announce": "{title}. Üç modülden birini seç."
+  },
+  "card": {
+    "aria": "“{name}” modülünü tak, {state}. {desc} Tuş {key}.",
+    "stateSingle": "tek kullanımlık",
+    "stateNew": "yeni, seviye 1/{max}",
+    "stateLevel": "seviye {level}/{max}",
+    "newModule": "Yeni modül",
+    "upgradeTo": "{level}. seviyeye yükselt",
+    "completes": "“{synergy}” sinerjisini tamamlar"
+  },
+  "cardKind": {
+    "weapon": "Silah",
+    "signature": "Özel çekirdek",
+    "passive": "Pasif",
+    "filler": "Tek seferlik destek"
+  },
+  "upgrades": {
+    "pulse": {
+      "name": "Darbe Yükseltici",
+      "desc": { "one": "Darbe Topu: {dmg} hasar, salvo başına {count} atış.", "other": "Darbe Topu: {dmg} hasar, salvo başına {count} atış." }
+    },
+    "orbit": {
+      "name": "Yörünge Bıçakları",
+      "desc": { "one": "Etrafında {count} bıçak döner, vuruş başına {dmg} hasar.", "other": "Etrafında {count} bıçak döner, vuruş başına {dmg} hasar." }
+    },
+    "homing": {
+      "name": "Avcı Sürüsü",
+      "desc": { "one": "{count} güdümlü füze ateşler, {dmg} hasar.", "other": "{count} güdümlü füze ateşler, {dmg} hasar." }
+    },
+    "pierce": {
+      "name": "Mızrak Işını",
+      "desc": "Işın hattaki tüm düşmanları deler: {dmg} hasar.",
+      "descTwin": "Işın hattaki tüm düşmanları deler: {dmg} hasar, çift ışın."
+    },
+    "chain": {
+      "name": "Zincir Ark",
+      "desc": { "one": "Şimşek {count} kez sıçrar, {dmg} hasar, kalkanları yok sayar.", "other": "Şimşek {count} kez sıçrar, {dmg} hasar, kalkanları yok sayar." }
+    },
+    "vitality": { "name": "Dayanıklılık", "desc": "+{hp} maks. can ve {heal} iyileşme." },
+    "regen": { "name": "Yenilenme", "desc": "Saniyede {hp} can yeniler." },
+    "swift": { "name": "Çevik İticiler", "desc": "+%{pct} hareket hızı." },
+    "magnet": { "name": "Mıknatıs Çekirdek", "desc": "+%{pct} toplama yarıçapı." },
+    "overclock": { "name": "Hız Aşırtma", "desc": "Silahlar %{pct} daha hızlı soğur." },
+    "fortune": { "name": "Kısmet", "desc": "Şans {luck}: daha nadir kartlar, daha çok sandık ve parça." },
+    "plating": { "name": "Zırh Plakası", "desc": "%{pct} daha az hasar al." },
+    "siphon": { "name": "Sifon", "desc": "Öldürmeler Rezervini ×{mul} doldurur (sınır {cap})." },
+    "bulwark": { "name": "Siper Alanı", "desc": "Rezerv, mermileri yutan ve düşmanları yakan bir kalkan halkasına dönüşür (+%{pct} yanma)." },
+    "detonation": { "name": "İnfilak", "desc": "Alanın kırılması veya boşaltma (E), harcanan Rezerv kadar patlar (+%{pct} güç)." },
+    "overcharge": { "name": "Aşırı Yük", "desc": "Her şeye +%{pct} hasar." },
+    "repair": { "name": "Tamir Kiti", "desc": "Maks. canın %{pct} kadarını hemen iyileştir." },
+    "cache": {
+      "name": "Parça Zulası",
+      "desc": { "one": "Hemen {count} parça kazan.", "other": "Hemen {count} parça kazan." }
+    }
+  },
+  "synergies": {
+    "seekerLance": "Avcı Mızrak",
+    "leechArc": "Sülük Ark",
+    "bladedField": "Bıçaklı Alan",
+    "clusterBurst": "Misket Patlaması",
+    "voidReactor": "Boşluk Reaktörü"
+  },
+  "enemies": {
+    "swarm": "Sürüklenen",
+    "spitter": "Tükürgeç",
+    "rammer": "Koçbaşı",
+    "cleaver": "Satır",
+    "splitlet": "Bölüngeç",
+    "aegis": "Egis",
+    "caster": "Boşluk Büyücüsü",
+    "warden": "Çekirdek Muhafızı"
+  },
+  "hud": {
+    "hull": "Gövde",
+    "essence": "Öz",
+    "level": "Sv {level}",
+    "reserve": "Rezerv",
+    "fieldUp": "Alan açık",
+    "holding": "Tutuluyor",
+    "charging": "Doluyor",
+    "release": "Boşalt",
+    "releaseCooling": "Boşaltma soğuyor",
+    "hold": "Tut",
+    "stopHolding": "Bırak",
+    "wave": "Dalga {wave}",
+    "finalWarden": "Son Muhafız",
+    "coreWarden": "Çekirdek Muhafızı, kademe {tier}",
+    "armourOpen": "Zırh açık",
+    "kills": { "one": "öldürme", "other": "öldürme" },
+    "chain": { "one": "Seri ×{count}", "other": "Seri ×{count}" }
+  },
+  "fx": {
+    "shard": { "one": "+{count} parça", "other": "+{count} parça" },
+    "chestOpened": "Sandık açıldı",
+    "coreWardenWarn": "Uyarı: Çekirdek Muhafızı geliyor",
+    "finalWardenWarn": "Uyarı: Son Muhafız",
+    "wardenOpens": "Muhafız açık verdi",
+    "wardenDown": "Muhafız düştü",
+    "victory": "Zafer"
+  },
+  "summary": {
+    "titleWon": "Wick kurtarıldı",
+    "titleLost": "Sinyal kayıp",
+    "lineWon": {
+      "one": "Hurdacı dron, “{arena}” arenasından {time} sonra {count} öldürmeyle döndü.",
+      "other": "Hurdacı dron, “{arena}” arenasından {time} sonra {count} öldürmeyle döndü."
+    },
+    "lineLost": "Wick, “{arena}” arenasında {time} anında, {wave}. dalgada karardı.",
+    "ratingAria": "Derece {rating}",
+    "time": "Süre",
+    "wave": "Dalga",
+    "kills": "Öldürme",
+    "damage": "Verilen hasar",
+    "level": "Seviye",
+    "wardens": "Düşen Muhafızlar",
+    "bestChain": "En iyi seri",
+    "detonations": "İnfilaklar",
+    "newBest": "Yeni rekor",
+    "killsByType": "Türe göre öldürme",
+    "picks": "Alınış sırasına göre modüller",
+    "shardsEarned": "Kazanılan parça",
+    "noKills": "Bu sefer hiçbir şey.",
+    "noPicks": "Hiç modül alınmadı.",
+    "shardsCollected": "Toplanan kristaller",
+    "shardsTime": "Hayatta kalma süresi",
+    "shardsKills": "Öldürme",
+    "shardsWardens": "Muhafızlar",
+    "shardsWin": "Zafer bonusu",
+    "total": "Toplam",
+    "again": "Tekrar oyna (R)",
+    "menu": "Menüye dön"
+  },
+  "announce": {
+    "runStarted": "Tur başladı. Hayatta kal.",
+    "runEnd": {
+      "one": "{outcome}. Derece {rating}. {time} içinde {count} öldürme.",
+      "other": "{outcome}. Derece {rating}. {time} içinde {count} öldürme."
+    },
+    "victory": "Zafer",
+    "runOver": "Tur bitti",
+    "purchased": "Satın alındı.",
+    "bossWarn": "Uyarı: Çekirdek Muhafızı yaklaşıyor.",
+    "viewRestored": "3D görünüm geri geldi.",
+    "qualityLowered": "Oyun akıcı kalsın diye grafikler “{level}” seviyesine düşürüldü."
+  },
+  "notices": {
+    "contextLost": "Ekran kartı sıfırlandı ve 3D görünüm kayboldu. Tur duraklatıldı; birazdan kendiliğinden geri gelecek.",
+    "no3d": "WebGL bu tarayıcıda kullanılamadığı ya da engellendiği için 3D grafikler başlatılamadı; düz 2D görünümde oynuyorsun. Donanım hızlandırmayı açmak genellikle sorunu çözer.",
+    "dismiss": "Kapat"
+  },
+  "errors": {
+    "noCanvas": "Bu tarayıcı oyunu çizemiyor: ne WebGL ne de Canvas 2D kullanılabilir.",
+    "crashed": "Bir şeyler ters gitti ve oyun durdu. Devam etmek için sayfayı yenile."
+  }
+}

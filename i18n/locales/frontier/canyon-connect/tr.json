@@ -1,0 +1,41 @@
+{
+  "how": "Yıldızlı kemik taşını bırakmak için bir sütuna dokun. Rakibin X işaretli kırmızı taşlarından önce yatay, dikey ya da çapraz dört taşı sıraya diz. Her rövanşta rakip daha akıllı olur.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "O sütuna taş bırak"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Boşluk"
+      ],
+      "action": "Nişan al ve bırak"
+    }
+  ],
+  "hud": {
+    "rival": "Rakip",
+    "stones": "Taşlar"
+  },
+  "game": {
+    "drop": "Bırak",
+    "winTitle": "Dördü bir hizada",
+    "winDetail": {
+      "one": "{rival} rakibini {count} atışta yendin.",
+      "other": "{rival} rakibini {count} atışta yendin."
+    },
+    "loseTitle": "Rakip dördü dizdi",
+    "loseDetail": "Kazanan: {rival}. Yan yana üçlere dikkat et.",
+    "drawTitle": "Kanyon doldu: berabere",
+    "drawDetail": "Kimse dördü dizemedi, geçit rakipte kaldı."
+  },
+  "rivals": {
+    "greenhorn": "Acemi",
+    "drifter": "Serseri",
+    "gunslinger": "Silahşor",
+    "marshal": "Şerif"
+  }
+}

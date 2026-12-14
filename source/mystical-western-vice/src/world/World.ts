@@ -10,7 +10,8 @@ import { createLayout, type WorldLayout } from './WorldLayout';
 const REDUCED_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Lets the loading screen paint between generation stages. */
-export type BuildProgress = (fraction: number, label: string) => Promise<void>;
+/** `labelKey` is a translation key for the loading screen. */
+export type BuildProgress = (fraction: number, labelKey: string) => Promise<void>;
 
 /**
  * Owns the static world: city and desert geometry, collision, the sky and the
@@ -34,15 +35,15 @@ export class World {
   }
 
   async build(progress: BuildProgress, poolLights: number): Promise<void> {
-    await progress(0.08, 'Raising Vice City');
+    await progress(0.08, 'loading.raisingCity');
     const city = new CityGenerator(this.collision, this.layout);
     city.generate();
     this.root.add(city.group);
-    await progress(0.4, 'Laying out the Red Basin');
+    await progress(0.4, 'loading.layingBasin');
     this.desert = new DesertGenerator(this.collision, this.layout);
     this.desert.generate();
     this.root.add(this.desert.group);
-    await progress(0.7, 'Charting the trails');
+    await progress(0.7, 'loading.chartingTrails');
     this.collision.buildNav();
     this.lights = new LightPool(this.layout.lightSpots, 7);
     this.lights.setActive(poolLights);

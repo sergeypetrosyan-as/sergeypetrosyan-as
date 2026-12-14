@@ -1,0 +1,43 @@
+{
+  "how": "Malları ucuz oldukları yerde al, sonra bir günlük mesafede, pahalı satıldıkları bir kampa at sür. Oklar fiyatın yarın nasıl değişeceğini gösterir. Otuz günde servet hedefine ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Al, sat ya da ışıklı bir kampa git"
+    }
+  ],
+  "hud": {
+    "day": "Gün",
+    "cash": "Nakit",
+    "cargo": "Yük",
+    "goal": "Hedef"
+  },
+  "game": {
+    "goods": {
+      "flour": "Un",
+      "hides": "Deri",
+      "whiskey": "Viski",
+      "silver": "Gümüş"
+    },
+    "wait": "Burada bir gün bekle",
+    "pricesAria": "Bugün tüm kamplardaki fiyatlar",
+    "youAreAt": "Buradasın: {camp}",
+    "rideTo": "Şuraya git: {camp}",
+    "tooFar": "Çok uzak: {camp}",
+    "all": "Tümü",
+    "max": "Azami",
+    "sellAllAria": "Tümünü sat: {good}",
+    "sellOneAria": "Bir tane sat: {good}",
+    "buyOneAria": "Bir tane al: {good}",
+    "buyMaxAria": "Alabildiğin kadar al: {good}",
+    "today": "Bugün",
+    "lastDay": "Son gün: herhangi bir hamle sezonu bitirir ve yükünü burada satar.",
+    "tip": "Oklar yarınki fiyat hareketini gösterir. Düştüğü yerde ucuza al, yükseldiği kampa götür.",
+    "winTitle": "Altına hücum serveti",
+    "loseTitle": "Hedefin gerisinde",
+    "summary": "Sezonu ${final} ile kapattın; hedef ${target} idi."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "how": "在地图上拖动画出几道挡板，然后点击“倒沙”。沙子会顺着你的斜坡滑落：把足够的沙粒引进每个杯子，填满它的刻度。共三关。",
+  "controls": [
+    {
+      "keys": [
+        "拖动"
+      ],
+      "action": "画一道挡板"
+    },
+    {
+      "keys": [
+        "空格键"
+      ],
+      "action": "倒下沙子"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "撤销上一道挡板"
+    }
+  ],
+  "hud": {
+    "level": "关卡",
+    "ledgesLeft": "剩余挡板",
+    "perCup": "每杯目标"
+  },
+  "pad": {
+    "undo": "撤销挡板",
+    "release": "倒沙"
+  },
+  "game": {
+    "drawHint": "在地图上拖动画出挡板，然后倒沙。",
+    "running": "沙子正在落下……",
+    "nextLevel": "杯子已满。进入下一关……",
+    "winTitle": "每个杯子都满了",
+    "winDetail": {
+      "other": "{levels} 关全部填满，还剩 {count} 道挡板未用。"
+    },
+    "loseTitle": "沙子流走了",
+    "loseDetail": "第 {level} 关：各杯沙粒为 {counts}，每杯需要 {quota}。"
+  }
+}

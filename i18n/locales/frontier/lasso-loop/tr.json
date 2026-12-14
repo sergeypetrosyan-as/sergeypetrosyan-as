@@ -1,0 +1,32 @@
+{
+  "how": "Patikanın üzerinde bir kement ilmeği sallanıyor, büyüyüp küçülüyor. İlmek bir dananın üstündeyken ve onu çevreleyecek kadar geniş ama fazla geniş değilken herhangi bir yere dokunup fırlat.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Boşluk"
+      ],
+      "action": "Kementi fırlat"
+    }
+  ],
+  "hud": {
+    "herd": "Sürü",
+    "roped": "Yakalanan",
+    "missesLeft": "Kalan ıska"
+  },
+  "game": {
+    "coiling": "İp toplanıyor…",
+    "nextHerd": "Sıradaki sürü",
+    "hint": "İlmek bir danayı çevrelediğinde dokunup fırlat",
+    "winTitle": "Bütün sürü yakalandı",
+    "winSummary": {
+      "one": "{count} dana yakaladın. Yedekte kalan ıska: {spare}.",
+      "other": "{count} dana yakaladın. Yedekte kalan ıska: {spare}."
+    },
+    "loseTitle": "Sürü kaçtı",
+    "loseSummary": {
+      "one": "Üçüncü ıskadan önce {count} dana yakaladın.",
+      "other": "Üçüncü ıskadan önce {count} dana yakaladın."
+    }
+  }
+}

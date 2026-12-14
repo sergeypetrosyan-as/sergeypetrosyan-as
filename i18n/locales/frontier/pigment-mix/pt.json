@@ -1,0 +1,57 @@
+{
+  "how": "Deslize cochonilha, osso e fuligem para misturar uma cor que combine com a amostra do pôr do sol. Só a proporção dos três conta, e você tem três tentativas por amostra.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar",
+        "←",
+        "→"
+      ],
+      "action": "Deslizar um pigmento"
+    },
+    {
+      "keys": [
+        "Comparar"
+      ],
+      "action": "Julgar sua mistura"
+    }
+  ],
+  "hud": {
+    "swatch": "Amostra",
+    "tries": "Tentativas"
+  },
+  "game": {
+    "swatch": "Amostra do pôr do sol",
+    "swatchAria": "Amostra do pôr do sol a igualar",
+    "mix": "Sua mistura",
+    "triAria": "Gráfico triangular: onde sua mistura fica entre os três pigmentos",
+    "pigments": {
+      "cochineal": "Cochonilha",
+      "bone": "Osso",
+      "soot": "Fuligem"
+    },
+    "amount": {
+      "cochineal": "Quantidade de cochonilha",
+      "bone": "Quantidade de osso",
+      "soot": "Quantidade de fuligem"
+    },
+    "match": "Comparar",
+    "tri": {
+      "red": "vermelho",
+      "light": "claro",
+      "dark": "escuro"
+    },
+    "rules": "Deslize os pigmentos até sua mistura combinar com a amostra. Só a proporção conta, e o triângulo mostra onde sua mistura fica.",
+    "matched": "Combinou! {pct}% de semelhança.",
+    "miss": {
+      "tooLight": "{pct}% de semelhança; precisa de {need}%. Claro demais: adicione fuligem ou cochonilha.",
+      "tooDark": "{pct}% de semelhança; precisa de {need}%. Escuro demais: adicione osso.",
+      "tooRed": "{pct}% de semelhança; precisa de {need}%. Vermelho demais: adicione osso ou fuligem.",
+      "notRed": "{pct}% de semelhança; precisa de {need}%. Falta vermelho: adicione cochonilha."
+    },
+    "loseTitle": "O pôr do sol escapou",
+    "loseSummary": "Três erros na amostra {swatch}. Compare as amostras e ajuste um pigmento por vez.",
+    "winTitle": "Todos os pores do sol combinados",
+    "winSummary": "Quatro amostras combinadas, cada uma mais exigente que a anterior."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "how": "Estudia al forajido del cartel: sombrero, ojos, boca, barba y cualquier marca. Cuando retiren el cartel, toca al mismo hombre en la rueda de sospechosos parecidos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Señalar al forajido"
+    },
+    {
+      "keys": [
+        "Listo"
+      ],
+      "action": "Retirar el cartel antes"
+    }
+  ],
+  "hud": {
+    "poster": "Cartel",
+    "caught": "Atrapados",
+    "mistakesLeft": "Fallos restantes"
+  },
+  "game": {
+    "ready": "Ya lo tengo",
+    "wanted": "SE BUSCA",
+    "reward": "Recompensa: ${amount}",
+    "suspect": "Sospechoso {n}",
+    "him": "Es él",
+    "study": "Estudia la cara. El cartel se retira en {sec} s.",
+    "which": "¿Cuál estaba en el cartel?",
+    "right": "Ese es el forajido.",
+    "wrong": "Hombre equivocado. El forajido lleva una estrella.",
+    "winTitle": "Buen ojo, alguacil",
+    "winDetail": {
+      "one": "Señalaste a {right} de {count} forajido en la rueda.",
+      "many": "Señalaste a {right} de {count} forajidos en la rueda.",
+      "other": "Señalaste a {right} de {count} forajidos en la rueda."
+    },
+    "loseTitle": "El forajido escapa",
+    "loseDetail": {
+      "one": "Identificaste a {count} forajido antes del segundo error.",
+      "many": "Identificaste a {count} forajidos antes del segundo error.",
+      "other": "Identificaste a {count} forajidos antes del segundo error."
+    }
+  }
+}

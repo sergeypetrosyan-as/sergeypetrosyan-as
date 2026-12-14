@@ -1,0 +1,36 @@
+{
+  "how": "启动时钟。它只显示两秒，随后隐藏。当你觉得正好过了七秒时，点击“停”。共十次；平均误差须低于 0.4 秒。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "空格"
+      ],
+      "action": "开始 / 停"
+    }
+  ],
+  "hud": {
+    "try": "次数",
+    "avgMiss": "平均误差"
+  },
+  "game": {
+    "watch": "盯紧了……",
+    "hidden": "已隐藏。继续默数。",
+    "stop": "停",
+    "tryPrompt": "第 {n} 次（共 {total} 次）：在第 7 秒停下。",
+    "target": "目标",
+    "avgMiss": "平均误差 {v} 秒",
+    "seconds": "{v} 秒",
+    "start": "启动时钟",
+    "startTry": "开始第 {n} 次",
+    "intro": "时钟会在 2 秒后隐藏。在心里默数。",
+    "perfect": "{time} 秒：完美！",
+    "early": "{time} 秒：早了 {err} 秒",
+    "late": "{time} 秒：晚了 {err} 秒",
+    "winTitle": "天生带着表",
+    "loseTitle": "时间溜走了",
+    "summary": {
+      "other": "{count} 次的平均误差为 {avg} 秒；及格线是 {pass} 秒。"
+    }
+  }
+}

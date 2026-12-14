@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — Uzun Cezrin Defteri",
+    "description": "TIDEWRIT — Uzun Cezrin Defteri. Denizin hem saat, hem harita, hem de para olduğu bir gelgit sahanlığında geçen 3D açık dünya ekonomi draması."
+  },
+  "units": {
+    "metres": "{n} m",
+    "metresPerHour": "{n} m/sa"
+  },
+  "time": {
+    "when": "{day}. gün, {clock}",
+    "notSoon": "yakında değil",
+    "spanHours": "{h} sa {m}",
+    "spanMinutes": "{m} dk"
+  },
+  "goods": {
+    "salt": {
+      "name": "Tuzla tuzu",
+      "unit": "çuval",
+      "blurb": "Cezirde havuzlardan tırmıkla toplanır. Sahanlık'ın en eski ihraç malı.",
+      "amount": {
+        "one": "{count} çuval tuzla tuzu",
+        "other": "{count} çuval tuzla tuzu"
+      },
+      "units": {
+        "one": "{count} çuval",
+        "other": "{count} çuval"
+      }
+    },
+    "kelp": {
+      "name": "Greenline yosunu",
+      "unit": "balya",
+      "blurb": "Alçak yataklarda kesilir. Un, yakıt ve cam külü.",
+      "amount": {
+        "one": "{count} balya yosun",
+        "other": "{count} balya yosun"
+      },
+      "units": {
+        "one": "{count} balya",
+        "other": "{count} balya"
+      }
+    },
+    "fish": {
+      "name": "Sürüklenme balığı",
+      "unit": "kasa",
+      "blurb": "Medde ağla tutulur. Kimsenin iştahını kaçırmaz.",
+      "amount": {
+        "one": "{count} kasa sürüklenme balığı",
+        "other": "{count} kasa sürüklenme balığı"
+      },
+      "units": {
+        "one": "{count} kasa",
+        "other": "{count} kasa"
+      }
+    },
+    "bread": {
+      "name": "Yosun ekmeği",
+      "unit": "somun",
+      "blurb": "Aşağı Sıralar'ın gerçekten yediği şey.",
+      "amount": {
+        "one": "{count} somun yosun ekmeği",
+        "other": "{count} somun yosun ekmeği"
+      },
+      "units": {
+        "one": "{count} somun",
+        "other": "{count} somun"
+      }
+    },
+    "oil": {
+      "name": "Kandil yağı",
+      "unit": "şişe",
+      "blurb": "Avdan eritilir. Suyun üstünde geceler uzundur.",
+      "amount": {
+        "one": "{count} şişe kandil yağı",
+        "other": "{count} şişe kandil yağı"
+      },
+      "units": {
+        "one": "{count} şişe",
+        "other": "{count} şişe"
+      }
+    },
+    "timber": {
+      "name": "Kazık kerestesi",
+      "unit": "kalas",
+      "blurb": "Burada hiçbir şey yetişmez. Her direk gemiyle gelir.",
+      "amount": {
+        "one": "{count} kalas kazık kerestesi",
+        "other": "{count} kalas kazık kerestesi"
+      },
+      "units": {
+        "one": "{count} kalas",
+        "other": "{count} kalas"
+      }
+    },
+    "glass": {
+      "name": "Tuzcamı",
+      "unit": "levha",
+      "blurb": "Tuz ve yosun külü, yeşile dönene kadar fırınlanır. Gemiler bunun için gelir.",
+      "amount": {
+        "one": "{count} levha tuzcamı",
+        "other": "{count} levha tuzcamı"
+      },
+      "units": {
+        "one": "{count} levha",
+        "other": "{count} levha"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Sluicegate Borsası",
+    "cellar": "Borsa Mahzeni",
+    "bank": "Savak Bankası",
+    "reevehall": "Gelgit Kâhyası Konağı",
+    "glassworks": "Emberwell Camhanesi",
+    "emberwellKilns": "Emberwell Fırınları",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "Taşıyıcılar Avlusu",
+    "town1": "Halloran Evi",
+    "town2": "Kiln Row",
+    "town3": "Kâtipler Pansiyonu",
+    "town4": "Kâhya Evi",
+    "deepdock": "Halloran Rıhtımı",
+    "tavern": "The Slack Water",
+    "row1": "Aşağı Sıralar No. 1",
+    "row2": "Aşağı Sıralar No. 2",
+    "row3": "Aşağı Sıralar No. 3",
+    "row4": "Aşağı Sıralar No. 4",
+    "row5": "Aşağı Sıralar No. 5",
+    "row6": "Aşağı Sıralar No. 6",
+    "row7": "Aşağı Sıralar No. 7",
+    "row8": "Aşağı Sıralar No. 8",
+    "emptySuffix": "(boş)",
+    "vask": "Vask Evi",
+    "quay": "Aşağı Sıralar İskelesi",
+    "quayshed": "İskele Barakası",
+    "driftquay": "Sürüklenme İskelesi",
+    "kelpbeds": "Greenline Barakaları",
+    "yard": "Tuzcular Avlusu",
+    "yardshed": "Avlu Tuz Deposu",
+    "cot1": "Doğu Tuzcu Kulübesi",
+    "cot2": "Batı Tuzcu Kulübesi",
+    "saltworks": "Birlik Havuzları",
+    "mottpans": "Mott Havuzları",
+    "manor": "Mott Malikânesi",
+    "light": "Drycrown Feneri",
+    "hulk": "Enkaz"
+  },
+  "firms": {
+    "combine": {
+      "name": "Tuzcular Birliği",
+      "blurb": "Havuzlarına ortaklaşa sahip olan tuzcuların kooperatifi."
+    },
+    "mott": {
+      "name": "Mott Havuzları",
+      "blurb": "Bankanın kendi tuzlası, havuz havuz kiraya verilir."
+    },
+    "kelpers": {
+      "name": "Greenline Kesicileri",
+      "blurb": "Cezirle birlikte yürüyüp su dizlerine gelene kadar keserler."
+    },
+    "drifters": {
+      "name": "Aşağı Sıralar Sürüklenme Filosu",
+      "blurb": "Deniz gelip alana kadar çamurda oturan düz tabanlı tekneler."
+    },
+    "halloran": {
+      "name": "Halloran Derin Su",
+      "blurb": "Omurgalı bir aile teknesi; yani hırslı."
+    },
+    "glass": {
+      "name": "Emberwell Camhanesi",
+      "blurb": "Sahanlık'ın tuzunu dünyanın para vereceği bir şeye çeviren fırınlar."
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "Yosun unundan somunlar, ilk çandan önce fırından çıkar."
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "Kandil yağı, iç yağı ve onlarla gelen koku."
+    },
+    "carriers": {
+      "name": "Set Yolu Taşıyıcıları",
+      "blurb": "Ucuz olduğu yerden alır, pahalı olduğu yere varırlar — gelgit izin verirse."
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "Adını denizin hiçbir şey yapmadığı o çeyrek saatten alır."
+    },
+    "bank": {
+      "name": "Savak Bankası",
+      "blurb": "Bent'in bekçisi, bono basan, Aşağı Sıralar'ın yarısının ev sahibi."
+    },
+    "reeve": {
+      "name": "Gelgit Kâhyası Konağı",
+      "blurb": "Öşür, gelgit cetvelleri ve deniz duvarının bakımı."
+    },
+    "undertow": {
+      "name": "Dip Akıntısı",
+      "blurb": "Öşür yok, soru yok, makbuz yok. Deniz izin verdiğinde ulaşılır."
+    }
+  },
+  "owners": {
+    "player": "Sen",
+    "bank": "Savak Bankası",
+    "reeve": "Gelgit Kâhyası",
+    "public": "Küçük ortaklar"
+  },
+  "roles": {
+    "combineForeman": "Birlik ustabaşısı",
+    "raker": "Tuzcu",
+    "panBoiler": "Havuz kaynatıcısı",
+    "panOverseer": "Havuz nazırı",
+    "kelpMaster": "Yosun ustası",
+    "cutter": "Kesici",
+    "fleetSkipper": "Filo reisi",
+    "netter": "Ağcı",
+    "deckhand": "Tayfa",
+    "boatOwner": "Tekne sahibi",
+    "mate": "İkinci kaptan",
+    "glassmaster": "Cam ustası",
+    "blower": "Cam üfleyici",
+    "kilnHand": "Fırın işçisi",
+    "ashBurner": "Kül yakıcı",
+    "baker": "Fırıncı",
+    "ovenHand": "Fırın çırağı",
+    "deliveryBoy": "Ayak işlerine bakan çocuk",
+    "chandler": "Mumcu",
+    "renderer": "Yağ eritici",
+    "headCarrier": "Taşıyıcıbaşı",
+    "carrier": "Taşıyıcı",
+    "tavernKeeper": "Meyhaneci",
+    "potGirl": "Meyhane kızı",
+    "governor": "Banka Valisi",
+    "ledgerClerk": "Defter kâtibi",
+    "teller": "Veznedar",
+    "tideReeve": "Gelgit Kâhyası",
+    "lightkeeper": "Fenerci",
+    "broker": "Enkaz'ın simsarı",
+    "lookout": "Gözcü"
+  },
+  "goals": {
+    "buyHouse": "evi ev sahibinin elinden satın almak",
+    "keelBoat": "bir gün omurgalı bir tekne",
+    "daughter": "kızını camhaneye çırak vermek",
+    "oweNobody": "bir sonraki uzun aya kadar kimseye borcu kalmamak",
+    "stall": "Borsa'da bir tezgâh",
+    "dryFloor": "çoğu zaman kuru bir zemin",
+    "leave": "dizler gitmeden Sahanlık'tan ayrılmak",
+    "outEarn": "komşulardan çok kazanmak, hem de bunu bilsinler",
+    "quietWinter": "sakin bir kış",
+    "payBoat": "teknenin borcunu kapatmak",
+    "brother": "kardeşini bankanın defterlerinden kurtarmak"
+  },
+  "traits": {
+    "frugal": "tutumlu",
+    "proud": "gururlu",
+    "warm": "sıcakkanlı",
+    "sly": "kurnaz",
+    "anxious": "endişeli"
+  },
+  "memory": {
+    "honouredOldNote": "eski bir senedi ödedi",
+    "honoured": "bir senedi ödedi",
+    "dishonoured": "bir senedi ödemedi",
+    "delivered": "teslimatı yaptı",
+    "letDown": "yüzüstü bıraktı",
+    "lentMoney": "borç para verdi",
+    "repaid": "borcunu ödedi",
+    "gift": "bir hediye",
+    "raisedRent": "kirayı artırdı",
+    "easedRent": "kirayı indirdi",
+    "mendedRoof": "çatıyı onardı",
+    "damp": "rutubet",
+    "raisedWages": "ücretleri artırdı",
+    "cutWages": "ücretleri kesti",
+    "gaveWork": "iş verdi",
+    "heardWell": "senin hakkında iyi şeyler duydu",
+    "boughtDeed": "tapuyu satın aldı"
+  },
+  "results": {
+    "noDeal": "{place} {goodLower} alıp satmıyor.",
+    "satchelFull": "Heyben dolu.",
+    "nothingLeft": "Tezgâhlarda hiçbir şey kalmadı.",
+    "notEnoughCoin": "Yeterli sikke yok.",
+    "bought": "{units} alındı, {cost} mark.",
+    "notEnoughScrip": "Bugünkü kurla yeterli bono yok.",
+    "paperRefused": "Tüccar senin kâğıdından bu kadarını kabul etmez.",
+    "boughtScrip": "{units} alındı, {scrip} bono (değeri {worth}).",
+    "boughtPaper": "{units} alındı, karşılığında {face} marklık bir senet; vadesi üç gün.",
+    "noneToSell": "Satacak hiç yok.",
+    "dealerBroke": "Tüccarın sikkesi kalmadı.",
+    "sold": "{units} satıldı, {revenue} mark.",
+    "harvested": "+{amount}",
+    "notLending": "Vezne önünde kuyruk varken Banka borç vermiyor.",
+    "overLimit": "Banka sana en fazla {limit} avans verir.",
+    "tooSmall": "Mürekkebe değmeyecek kadar küçük.",
+    "borrowed": {
+      "one": "Kâtip sana Savak bonosu olarak {amount} sayıyor; vadesi {count} gün.",
+      "other": "Kâtip sana Savak bonosu olarak {amount} sayıyor; vadesi {count} gün."
+    },
+    "noLoan": "Böyle bir borç yok.",
+    "repayInScrip": "Borçlar bonoyla ödenir. Önce vezneden biraz al.",
+    "loanCleared": "Borç kapandı. Kâtip adını sayfadan siliyor.",
+    "repaid": "{scrip} bono ödendi.",
+    "noScrip": "Hiç bonon yok.",
+    "windowShutToday": "“Vezne bugünlük kapandı.” Bu haber yayılacak.",
+    "scripToCoin": "{scrip} bono → {coin} mark.",
+    "noCoin": "Hiç sikken yok.",
+    "coinToScrip": "{coin} mark → {scrip} bono.",
+    "noCoinDeposit": "Yatıracak sikken yok.",
+    "windowShut": "Vezne kapalı.",
+    "deposited": "{amount} mark yatırıldı.",
+    "nothingDeposited": "Mevduatta hiçbir şey yok.",
+    "cannotPayOut": "Banka bugün sana ödeme yapamıyor.",
+    "withdrew": "{amount} mark çekildi.",
+    "lienAlreadyCleared": "İpotek zaten kaldırıldı.",
+    "lienNeedCoin": "Sikke olarak {amount} mark gerekiyor. Banka bunun için kendi bonosunu kabul etmiyor.",
+    "lienCleared": "İpotek kaldırıldı.",
+    "noHouse": "Böyle bir ev yok.",
+    "nobodySelling": "Kimse bu kadarını satmıyor.",
+    "needMarks": "{amount} mark gerekiyor.",
+    "sharesHeld": "Artık sende: {place}, %{pct} pay.",
+    "notThatMany": "O kadar payın yok.",
+    "noBuyers": "Bugün salonda alıcı yok.",
+    "sharesSold": "%{pct} pay satıldı, {amount} mark.",
+    "needMajority": "Ücreti belirlemek için çoğunluk gerekiyor.",
+    "wageLean": "{place} artık kıt ücret ödüyor.",
+    "wageFair": "{place} artık adil ücret ödüyor.",
+    "wageGenerous": "{place} artık cömert ücret ödüyor.",
+    "stillTrading": "O ticarethane hâlâ işliyor.",
+    "reopenCost": "{place} yeniden açılışı için {amount} mark işletme sermayesi gerekiyor.",
+    "reopened": "Artık sende: {place}, %70 pay.",
+    "notForSale": "Satılık değil.",
+    "neverForSale": "Söyleyebileceğin hiçbir fiyata satılık değil.",
+    "deedCost": "Tapu sikke olarak {amount} mark.",
+    "deedSigned": "Tapu imzalandı: {place}.",
+    "notYourDeed": "O tapu senin değil.",
+    "lienFirst": "Bu evin üzerinde Bankanın ipoteği var. Önce onu kaldır.",
+    "bankNotBuying": "Banka bugün mülk almıyor.",
+    "plotSold": "{place} Bankaya satıldı, {amount} mark.",
+    "alreadySound": "Kurulduğu günkü kadar sağlam.",
+    "waitForWater": "Suyun çekilmesini bekle.",
+    "repairTimber": "Onarım için heybende {amount} gerekiyor.",
+    "repairLabour": "İşçilik {amount} mark tutar.",
+    "repaired": "{place} yine sağlam.",
+    "noCoverWet": "Banka zaten su altındaki bir evi sigortalamaz.",
+    "noCover": "Banka sigorta yapmıyor.",
+    "coverWritten": "Sel sigortası yapıldı: şimdiki ihtimallerle günde {premium} mark.",
+    "coverCancelled": "Sigorta iptal edildi.",
+    "noRentThere": "Orada kira belirleyemezsin.",
+    "rentSet": "{place} kirası artık günde {rent}.",
+    "noStore": "Orada deposun yok.",
+    "loftFull": "Koyacak bir şey yok ya da depo dolu.",
+    "stored": "Depolandı: {amount}.",
+    "nothingToTake": "Alacak bir şey yok ya da heyben dolu.",
+    "took": "Alındı: {amount}.",
+    "noVaskPaper": "Ellerinde hiç Vask kâğıdı yok.",
+    "noteTooDear": "Senet {amount} mark. Sende o kadar yok.",
+    "oldNotePaid": "Senet ödendi. Bir kez katlayıp sana geri veriyorlar.",
+    "noNote": "Böyle bir senet yok.",
+    "noteRedeemed": "Senet vadesinden önce ödendi. Bu göze çarpar.",
+    "notThatMuchCoin": "O kadar sikken yok.",
+    "lent": "Borç verildi: {name}, {amount} mark; üç gün içinde {owed} geri gelecek.",
+    "noneToGive": "Verecek hiç yok.",
+    "gifted": "{name} kabul ediyor: {goodLower}.",
+    "jobGone": "O iş gitti.",
+    "needGoods": "Gereken: {amount}.",
+    "delivered": "Teslim edildi. {name} {amount} mark ödüyor.",
+    "jobTaken": "Alındı: {amount} → {place}.",
+    "noBed": "Burada uzanacak bir yer yok.",
+    "roomCost": "Bir oda {amount} mark.",
+    "wokeMaking": "Uyanıyorsun: {day}. gün, saat {clock}. Deniz {level} seviyesinde ve yükseliyor.",
+    "wokeFalling": "Uyanıyorsun: {day}. gün, saat {clock}. Deniz {level} seviyesinde ve çekiliyor.",
+    "saveUnreadable": "O kayıt okunamadı."
+  },
+  "news": {
+    "weatherBreaking": "Hava açılıyor. Kabarma sudan çekiliyor.",
+    "stormWarning": "Fırtına camı düşüyor. Kâhya, gelgitin üstüne {surge} m kabarma uyarısı yapıyor.",
+    "overSill": "Deniz eşiği aştı: {place}.",
+    "coverPays": "{place} sel sigortası {amount} mark ödüyor.",
+    "bankQueue": "Savak Bankası veznesinde kuyruk var. İnsanlar bonolarına karşılık sikke istiyor.",
+    "queueGone": "Bankadaki kuyruk dağıldı. Bono yeniden geçiyor.",
+    "bankShut": "Savak Bankası veznesini kapattı. Mevduatlar kesildi.",
+    "bankShutLoss": "Savak Bankası veznesini kapattı. Mevduatlar kesildi; {amount} mark kaybediyorsun.",
+    "bankReopens": "Savak Bankası Kâhya'nın mührü altında yeniden açılıyor.",
+    "shipTrades": "Bir ticaret gemisi Bent'i geçiyor: kereste indirildi, {amount} marklık cam ve tuz yüklendi.",
+    "shipTooDear": "Bir ticaret gemisi kereste indiriyor ama Sahanlık fiyatlarını fazla pahalı bulup yarı boş ayrılıyor.",
+    "letGo": "{place}, {name} ile yollarını ayırdı.",
+    "hired": "{name} yeni bir iş buldu: {place}.",
+    "poached": "{name} daha iyi ücret için {from} işini bırakıp {place} tarafına geçti.",
+    "shoal": "Körfeze bir balık sürüsü giriyor. İskele diz boyu balık.",
+    "strike": "Tuzcular Birliği tırmık bıraktı. Yarın geceye kadar ortak havuzlardan tuz yok.",
+    "fair": "Büyük Gelgit Panayırı: her iskele yolunda fenerler, kimse somun saymıyor.",
+    "bankrupt": "{place} iflas etti. Geriye kalan Bankada.",
+    "titheUp": "Kâhya Bankadan borç alıyor ve öşrü %{pct} oranına çıkarıyor.",
+    "titheDown": "Konak'ın kasası dolu. Öşür %{pct} oranına iniyor.",
+    "loanPastDue": "Borçlarından birinin vadesi geçti. Banka cezasını ekliyor ve seni not ediyor.",
+    "noteDishonoured": "Üzerinde adının yazdığı bir senet tahsile sunuldu ve ödenmedi. İnsanlar duyacak.",
+    "partPaid": "{name} sana olan borcunun yalnızca {amount} kadarını ödeyebildi ve iki gün daha istiyor.",
+    "paidBack": "{name} borcunun tamamını ödedi.",
+    "coverLapses": "{place} sel sigortası düştü: prim ödenmedi.",
+    "lienForeclosed": "İpoteğin vadesi ödenmeden doldu. Vask evi artık Bankanın, sen de kiracısısın.",
+    "missedDelivery": "Teslimatı kaçırdın. Alıcı: {name}.",
+    "lienPaid": "Vask evinin ipoteği tamamen ödendi. Tapu senin, tertemiz.",
+    "reopens": "{place} yeni sahibiyle yeniden açılıyor: sen.",
+    "deedHeld": "Tapu artık sende: {place}.",
+    "oldNoteHonoured": "{name} elindeki ölü bir Vask senedini ödedin. Herkes bunu konuşuyor.",
+    "movedIn": "{names}, Aşağı Sıralar No. 8'e taşınıyor. Bir yıldır ilk kez pencerede bir kandil yanıyor.",
+    "drownedSeen": "İskele'de, cezrin dibinde Batık Mahalle'de bir Vask'ın görüldüğü konuşuluyor.",
+    "gatesOpen": "Bent kapakları medde açık. Aşağı Sıralar bu büyük gelgitte boğulmayacak — ve boğulan evlere dayanan kâğıtlar birden neredeyse hiçbir şey etmiyor.",
+    "weirHeld": "Bent'i bir Vask tutuyor. Kapaklar eski düzene göre duruyor, geçiş ücretleri sahibine ödeniyor ve Vask kâğıdı sikke gibi geçiyor.",
+    "gatesSold": "Banka “kapak düzeninde iyileştirmeler” duyuruyor. Bu büyük gelgitte Aşağı Sıralar'da sel sigortası daha pahalı olacak."
+  },
+  "story": {
+    "pageFound": "Defter sayfası bulundu: {title}",
+    "newChapter": "Yeni bölüm: {title}",
+    "favourAsked": "Bir iyilik istendi: {title}",
+    "chapterClosed": "Bölüm kapandı: {title}",
+    "favourDone": "İyilik yapıldı: {title}"
+  },
+  "map": {
+    "deliver": "Teslim et: {amount}",
+    "home": "Ev",
+    "mudskate": "Çamur kızağın",
+    "weir": "Bent",
+    "lowRows": "Aşağı Sıralar",
+    "flats": "Düzlükler",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "eşik {sill}",
+    "legend": {
+      "sea": "Bugün deniz: {level}",
+      "tidal": "Gelgitin aldığı toprak",
+      "mine": "Tapuların",
+      "wet": "Şu an su altında",
+      "mark": "Defter burayı gösteriyor",
+      "north": "Kuzey yukarıda. Kesik çizgili yollar su altında kalır."
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "Kazıklar Üstünde Bir Ev",
+      "summary": "Annen Tamsin Vask öldü. Sana Aşağı Sıralar'da çamurun üstünde bir ev ve onun üzerindeki borcu bıraktı.",
+      "objectives": [
+        "Aşağı Sıralar iskele yolunun doğu ucundaki Vask evini bul",
+        "Geçit tahtasının dibindeki tapu direğinde asılı ilanı oku",
+        "Kasabadaki Savak Bankası'nda defter kâtibiyle konuş (gündüz)"
+      ]
+    },
+    "m2": {
+      "title": "İlk Cezir",
+      "summary": "Burada her şey alçak suda kazanılır. Tuzcular Birliği yabancıların ortak havuzlarda toplama yapmasına izin verir — tabii deniz Set Yolu'nu kapatmadan karşıya geçebilirlerse.",
+      "objectives": [
+        "Set Yolu'nu geç ve Tuzcular Avlusu'nda Harrow Tem ile konuş",
+        "Havuzlar kuruyken 6 çuval tuz topla",
+        "Herhangi bir pazarda tuz sat",
+        "Harrow'a nasıl geçtiğini anlat"
+      ]
+    },
+    "m3": {
+      "title": "Bir Şeye Değen Bir İsim",
+      "summary": "Sahanlık'ta herkes bir banka gibi senet çıkarabilir — kabul eden olursa. Seninkiler kuruşa gidiyor, çünkü anneninkiler ödenmeden kaldı. Bu değişebilir, senet senet.",
+      "objectives": [
+        "Annenin eski senetlerinden birini öde (onu tanıyanlara sor)",
+        "Bir pazarda kendi senedinle bir şey satın al (ödeme: kâğıt)",
+        "Senetlerinden birinin ödendiğini gör — vadesinde ya da Bankada erkenden",
+        "Odalys Brenn ile yeniden konuş"
+      ]
+    },
+    "m4": {
+      "title": "Alçak Suyun Gösterdikleri",
+      "summary": "Eski kasabanın denizin aldığı bir mahallesi var. Sudan yalnızca büyük gelgit cezrinin dibinde çıkar — kısa bir süre, günde iki kez, yedi günün iki üçünde. Annen gerçek defterlerini orada tutardı.",
+      "objectives": [
+        "Büyük gelgit cezrini bekle (Almanak gösterir) ve Batık Mahalle'ye ulaş",
+        "Eski Vask yazıhanesini bul ve çelik kasayı aç"
+      ]
+    },
+    "m5": {
+      "title": "Kapak Defteri",
+      "summary": "Bent'in üçte biri ferman gereği senin. Banka kapaklarla ne yaptıysa yazıya geçirmiştir: bankalar hep yazar. Galeri barajın tam kalbinden geçiyor.",
+      "objectives": [
+        "Barajın batı ucundaki kapıdan Bent galerisine gir",
+        "Kumanda masasının yanındaki kapak defterini oku",
+        "Kime anlatacağına karar ver: Harrow Tem, Kâhya Pell Arrow, Sabe Quill — ya da bizzat Vali Mott"
+      ]
+    },
+    "m6": {
+      "title": "Gelgit Kimin",
+      "summary": "Üç kol, altı kapak ve sana izin veren bir ferman. Kumanda masasında ne yaparsan yap, sabaha kadar bütün Sahanlık bunu fiyatlara yansıtmış olacak.",
+      "objectives": [
+        "Bent galerisindeki kapak kumandasına git ve seçimini yap"
+      ]
+    },
+    "s1": {
+      "title": "Fener İçin Yağ",
+      "summary": "Wren Dask, Drycrown Feneri'ni dört şişe gerekirken haftada üç şişeyle yakıyor. Anneni tanırdı.",
+      "objectives": [
+        "Wren Dask'a 4 şişe kandil yağı götür (feneri akşamdan sabaha o yakar)"
+      ]
+    },
+    "s2": {
+      "title": "Maud'un Unu",
+      "summary": "Yosun Aşağı Sıralar'ın unudur ve fırında yosun kalmadı.",
+      "objectives": [
+        "Maud Kettering'e 8 balya yosun götür"
+      ]
+    },
+    "s3": {
+      "title": "Boş Ev",
+      "summary": "Aşağı Sıralar No. 8, Banka son aileyi çıkardığından beri boş. Tobin Kettering, kuru bir zemin için kira ödeyecek iki kesici tanıyor.",
+      "objectives": [
+        "Aşağı Sıralar No. 8'in tapusunu satın al",
+        "Sağlam olana kadar onar (kereste ve işçilik)"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "Son kayıt",
+      "where": "Vask evinde",
+      "text": "Ione — bunu okuyorsan ev senindir, üzerindeki yük de. Senetlerden utanma. Her biri yazdığım gün sağlamdı. Kendine sor: bozulduklarında kim kazandı? — T.V."
+    },
+    "p2": {
+      "title": "Hesap Taşları",
+      "where": "Yüksek bozkırda",
+      "text": "Dokuz taş; yaşayan birinin gördüğü en yüksek gelgitin her metresi için bir tane. Onları Bent ölçeğine göre ölçtüm. Dokuzuncu taş yeni. Biri denizin daha da yükseleceğinden çok emin, hem de altı yıldır."
+    },
+    "p3": {
+      "title": "Yüksek sarnıç",
+      "where": "Bozkır sarnıcında",
+      "text": "Buradaki eski ölçer gerçek gelgiti okur: bu suyla ay arasında hiç kapak yok. İki yıl boyunca her büyük gelgiti kaydettim. Aşağı Sıralar, bu ölçerin söylediğinden bir karış yükseğe kadar su basıyor. Bir karış, ıslak bir zeminle kaybedilmiş bir ev arasındaki farktır."
+    },
+    "p4": {
+      "title": "Wren'in hatırladıkları",
+      "where": "Fenerciden",
+      "text": "“Bir evi haczedebilirler, Wren. Bir gelgiti haczedemezler.” Bunu ölmeden önceki gece söyledi, sonra da şunu: kızım bir gün gelirse ona söyle, gerçek defterleri Bankanın yürüyemeyeceği yerde sakladım."
+    },
+    "p5": {
+      "title": "Her gelgitte bir somun",
+      "where": "Maud Kettering'den",
+      "text": "Tamsin'in senetlerinden biri, bir yemek kitabında dümdüz saklanmış. Mark değil: “Her gelgitte, her yılda bir somun ekmek eder.” Maud, havuzların iflas ettiği kış Sıralar'ın yarısının bunlarla karnını doyurduğunu söylüyor. Banka buna ruhsatsız ihraç dedi. Maud ise söylediği şeyi gerçekten kastetmiş tek para diyor."
+    },
+    "p6": {
+      "title": "Ferman",
+      "where": "Batık Mahalle'deki çelik kasa",
+      "text": "“İşbu belgeyle herkese bildirilir ki Bent'in, kapaklarının, galerisinin ve geçiş ücretlerinin üçte biri, taş konduğu günden beri olduğu gibi, hamili Vask'a ve Vask'ın varislerine aittir.” Banka Bent'in sahibi değil. Bekçisi. Bunlar farklı kelimeler."
+    },
+    "p7": {
+      "title": "Kapak defteri",
+      "where": "Bent galerisi",
+      "text": "Altı yılın büyük gelgitleri. Her birinde: MEDDE KAPAKLAR KAPALI; oysa daimi emir açık der. Her birinin yanında: Aşağı Sıralar'dan bir ev numarası ve “ipotek tahsil edildi”. El yazısı küçük ve titiz. İlk sabahında annenin borcunu senin için yazan el bu."
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "Bırak Aksın",
+      "text": "Üç kolu da çekiyorsun. Ayaklarının altında kapaklar gıcırdayarak taşın içine kalkıyor ve liman, altı yıldır ilk kez, meddin tamamını içiyor.\n\nAşağı Sıralar'ın zeminleri yine ıslanacak. Ama kaybedilmeyecek. Sabaha Banka veznesindeki kuyruk Borsa'nın merdivenlerine kadar uzanıyor: evler boğulmayı bırakınca, boğulan evlere dayanan kâğıt pek bir şey etmiyor.\n\nBu gece gelgit kimsenin değil. Defter açık kalıyor — Sahanlık yaşaman için senin."
+    },
+    "hold": {
+      "title": "Dümeni Tut",
+      "text": "Kapakları daimi emre göre ayarlıyor, kumanda masasını kilitliyor ve anahtarı, annenin anahtarının durduğu yere, boynuna bir iple asıyorsun.\n\nBent'in üçte biri ferman gereği senin; kollardaki el de fiilen senin. Gemiler geçiş ücretlerini bir Vask'a ödeyecek. Senetlerin İskele'de sikke gibi geçecek, çünkü arkalarında denizin kendisi duruyor.\n\nAurel Mott'un yapacağı şeyin ta kendisi. Her büyük gelgitte farklı olup olmadığına karar vermek zorunda kalacaksın."
+    },
+    "sell": {
+      "title": "Mott'un Fiyatı",
+      "text": "Fermanı Valinin masasına koyuyorsun, o da yanına bin beş yüz mark koyuyor; sikke olarak, iki kez sayılmış.\n\nKapak defteri onun ocağına gidiyor. Kapaklar medde kapalı kalıyor. Bu sabahtan itibaren Sahanlık'ın en zengin insanlarından birisin ve Aşağı Sıralar'daki her evde suyun ne kadar yükseleceğini karışı karışına biliyorsun.\n\nAnnenin senetleri yazdığı gün sağlamdı. Paltonda hâlâ bir tane olduğunu fark ediyorsun."
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount} mark",
+      "plusMarks": "+{amount} mark",
+      "backIn3Days": "3 günde {amount} geri"
+    },
+    "common": {
+      "payNote": "Annemin senetlerinden biri sende. Onu ödemek istiyorum.",
+      "payNoteThanks": "“Tamsin bunu bir kışlık ekmek için yazmıştı. Ödendiğini göreceğimi hiç sanmazdım.”",
+      "haveYour": "{amount} senin, işte burada.",
+      "onTheDay": "“Hem de tam gününde.”",
+      "lend": "Darda görünüyorsun. Sana {amount} mark borç verebilirim.",
+      "lendThanks": "“Bunu unutmam. Üç gün.”",
+      "work": "İşler nasıl?",
+      "news": "Neler duyuyorsun?",
+      "giftBread": "Al — bir somun senin olsun.",
+      "giftFish": "Al — bir kasa senin olsun.",
+      "giftThanks": "“Bunu hatırlayacağım.”",
+      "bye": "Gelgitin iyi olsun.",
+      "stepBack": "Geri çekil.",
+      "leaveIt": "Bırak.",
+      "comeBackLower": "Daha alçak bir cezirde gel.",
+      "closeIt": "Kapat.",
+      "notYet": "Henüz değil.",
+      "leaveItThere": "Orada bırak."
+    },
+    "odalys": {
+      "askHouse": "Ben Ione Vask. Annemin evi için geldim.",
+      "intro": "“Tamsin Vask'ın kızı.” Yazdığı satırı bitirene kadar başını kaldırmıyor. “Anneniz bu Bankaya dört yüz mark borçlu öldü. Kazıklar üstündeki ev bunun teminatı. İpoteğin vadesi sekizinci günün gece yarısı doluyor — sikke olarak. Vali ipotekler için kendi bonosunu kabul etmez.”\n\nDefteri okuyabilmen için sana çeviriyor. El yazısı küçük ve titiz.\n\n“Senetleri hâlâ ortaya çıkıyor, biliyor musunuz? Ölü kâğıt. İnsanlar onları çekmecede saklıyor, insanın bir dişi sakladığı gibi.”",
+      "howFind": "Sekiz günde dört yüz markı nasıl bulacağım?",
+      "howFindReply": "“Burada herkesin her şeyi bulduğu gibi: alçak suda. Tuzcular Avlusu'ndaki Harrow Tem yabancıların ortak havuzlarda toplama yapmasına izin veriyor. Set Yolu'nu kuruyken geçin — ne zaman olduğunu Almanak söyler. Bir de, Bayan Vask: tuz toplandığı yerde ucuz, toplanmadığı yerde pahalıdır. Hangisinin hangisi olduğuna deniz karar verir.”",
+      "ifNot": "Ya bulamazsam?",
+      "ifNotReply": "“O zaman ev Bankanın olur, siz de günde dört marka kiracısı. En kötüsü değil. Aşağı Sıralar'ın yarısı böyle yaşıyor.” Bir duraklama. “Er ya da geç öbür yarısı da böyle yaşayacak.”",
+      "paperAgain": "İnsanlar yine kâğıdımı kabul ediyor.",
+      "countingHouse": "“Fark etmiştim. Bu vezneden geçen her şeyi fark ederim.” Kaleminin kapağını takıyor. “Annenizin senetleri dikkatsiz olduğu için bozulmadı, Bayan Vask. Altı büyük gelgit önce, tek bir haftada bozuldu; sonra da nedenini gösterecek defterler bulunamadı.\n\nOnları burada tutmuyordu. Eski Vask yazıhanesinde tutuyordu — denizin aldığı mahallede. Orası yalnızca büyük gelgit cezrinin dibinde sudan çıkar, başka hiçbir zaman. Ben olsam bir çelik kasa arardım. Ve aradığımı Valiye söylemezdim.”",
+      "why": "Bunu bana neden anlatıyorsunuz?",
+      "whyReply": "“Çünkü ben bir defter kâtibiyim,” diyor, “ve tutmayan bir hesaba tahammül edemem.”",
+      "ledgerInHand": "Kapak defteri elinde, Odalys.",
+      "confession": "Tutulan bir nefes boyunca susuyor.\n\n“Evet. Sahte defteri tuttum, çünkü bunun için bana para ödedi; annenizin gerçek defterini sakladım, çünkü yakmaya elim varmadı. Ve o günden beri her büyük gelgitte, Vask kâğıdı kuruşa giderken onları satın aldım. Bulabildiğim her birini.” Bir çekmecenin kilidini açıyor. Annenin el yazısıyla senetlerle dolu. “İtibari değeri iki yüz mark. Bent sizinse bunlar bu Bankadan daha değerli. Hep sizin için saklamıştım. Hep zengin olmak da istemiştim. Hangisini alacağıma siz karar verin.”",
+      "debt": "O hâlde bunlar sana olan bir borcum, herhangi bir borç gibi.",
+      "debtReply": "“Tam bir ihraççı gibi konuştunuz.” Neredeyse gülümsüyor. “Gücünüz yettiğinde ödersiniz. Ya da ödemezsiniz ve Sıralar'ın iki kez temerrüde düşen bir Vask hakkında ne düşündüğünü görürsünüz.”",
+      "watched": "O evlerin boğulmasını seyrettin.",
+      "watchedReply": "“Onları saydım,” diyor. “Yapmayı bildiğim tek şey bu.”",
+      "whoToTell": "Bunu birine gösterdiğimde ne yapacaksın?",
+      "whoToTellReply": "“Defterler ne gerektiriyorsa. Yasa istiyorsanız Kâhya'dan, adalet istiyorsanız Harrow Tem'den, para istiyorsanız Sabe Quill'den başlardım. Kendi değerinize çoktan karar vermediyseniz Validen başlamazdım.”"
+    },
+    "harrow": {
+      "glean": "Bankadaki kâtip yabancıların toplama yapmasına izin verdiğini söyledi.",
+      "gleanCustom": "“Bankadaki kâtip.” Tahtaların kenarından, özenle tükürüyor. “Öyle. Ortak havuzların âdeti: bir yabancı doğu köşesinden cezir başına on çuval alabilir, bir fazlasını değil. Gözümüz üstünde, hepimiz de ona kadar sayabiliriz.\n\nHavuzların kurumasını bekle — dışarıdaki sırıklar metre metre işaretli; havuzlar kırmızının yarım çentik altında kurur aşağı yukarı. Sonra tırmıkla. Elini işin üstünde tut; tuz çuvala kendi atlamaz. Burada sat ya da Set Yolu bir süredir kapalıysa kasabaya taşı: alamadıkları şeye daha iyi para verirler.”",
+      "understood": "Cezir başına on çuval. Anlaşıldı.",
+      "understoodReply": "“Annenin bir zamanlar bu havuzlarda payı vardı. Eskiden.” Tırmığına dönüyor. “Arkandaki suya dikkat et. Gittiğinden hızlı döner.”",
+      "raked": "Tırmıkladım. Sattım. Çizmelerim tuz dolu.",
+      "rakedReply": "“Kâtip gibi tırmıklıyorsun. Ama tırmıklıyorsun.” Çenesiyle doğuyu gösteriyor. “Tamsin'in eski çamur kızağı altı yıldır evinin altında çürüyor. Bu sabah çocuklara yeni bir pateni taktırdım. Suda da, ıslak çamurda da kayar, başka hiçbir şeyde kaymaz — kuru toprağa çıkarırsan sırtında taşırsın. Geçit tahtanın altındaki kumsalda duruyor.”",
+      "ledger": "Harrow. Şuna bak. Altı yılın büyük gelgitleri.",
+      "ledgerReply": "İki kez okuyor, yavaşça, dudaklarını oynatarak. Sonra patlayabilecek bir şeymiş gibi çok nazikçe kapatıyor. “Yirmi iki ev. Dokuzundan eşyaları ben taşıdım.” Bent'e bakıyor. “O zaman açıyoruz. Hepsini. Bırak liman, içmek için yapıldığı suyu içsin. Birlik o barajın üstünde seninle duracak, kızım. Git, kolları çek.”"
+    },
+    "pell": {
+      "ledger": "Kâhya. Banka kapakları Aşağı Sıralar'ın aleyhine ayarlıyormuş.",
+      "ledgerReply": "Yüzü kül gibi oluyor. “O hacizleri ben imzaladım. Her birine bir gelgit cetveli ekliydi ve cetvel — Tanrım. Doğruydu. Doğruydu, çünkü onu doğru yaptılar.” Paltosunu düzeltiyor. “Bankanın defterlerini öğlene kadar mühürleyebilirim. Ama kapakların daimi emrini Bent sahibi belirler, ben değil. O ferman geçerliyse, bu iş sizin. Kapakları emre göre ayarlayın ve tutun; Konak arkanızda olur.”",
+      "whatDo": "Bir Gelgit Kâhyası aslında ne yapar?",
+      "whatDoReply": "“Öşrü toplar — bu hafta yüzde {tithe} —, deniz duvarına bakar, yardımı dağıtır ve herkesin kirasının, ücretinin, ipoteğinin dayandığı gelgit cetvelini yayımlar. Cetvel yanlışsa her şey yanlıştır. Bu yüzden cetvel asla yanlış olmaz.” Bunu bir dua gibi söylüyor."
+    },
+    "sabe": {
+      "ledger": "Bunun Dip Akıntısı için değeri ne?",
+      "ledgerReply": "Sabe, başkalarının yemek yediği gibi okuyor. “Ah, bu nefis. Bu, temiz bir el yazısıyla Valinin boynu.” Aranızdaki kalasın üstüne bir kese düşüyor. “O, ilk ben okuyayım diye. Şimdi — Bent'in üçte biri. Geçiş ücretini bir bankaya değil de bir Vask'a ödemeyi tercih edecek kaptanlar tanırım; hangilerinin Kâhya'nın hiç görmediği yükler taşıdığını da bilirim. O kumanda masasını tut, Ione. Açarsan bir haftalığına kahramansın. Tutarsan bir ticarethanesin.”",
+      "place": "Burası neresi?",
+      "placeReply": "“Durmuş bir gemi. Öşrün pahalılaştırdığını alırız, Kâhya'nın duymasına gerek olmayanı satarız. Bono yok — başkalarının vaatlerini tutmam — ve kendi kâğıdımızdan başka kâğıt yok. Alçak bir cezirde sığlığın üstünden yürüyerek ya da her saatte tekneyle gelebilirsin. Doğrudan Konak'tan gelirken görünme.”"
+    },
+    "aurel": {
+      "ledger": "Vali. Kapak defterini okudum. Ve Vask'ların üçte biri bende.",
+      "ledgerReply": "Rol yapmamak nezaketini gösteriyor. “O hâlde Aşağı Sıralar'ın ne olduğunu biliyorsunuz, Bayan Vask. Teminat. Hep öyleydi; ben yalnızca havanın bozmasını beklemeyi bıraktım.” Bir rakam yazıp sana doğru çeviriyor. “Ferman ve defter için bin beş yüz mark, sikke olarak. Borsa'yı satın alabilirsiniz. Ya da gidip kollarla oynar, bu kasabanın parasını değersizleştirenlere ne yaptığını öğrenirsiniz. Kim olduğunuza karar verdiğinizde kumanda masasına gelin.”",
+      "daughter": "Ben Tamsin Vask'ın kızıyım.",
+      "daughterReply": "“Kim olduğunuzu biliyorum. Anneniz bir vaadin, onu veren kişi kadar değerli olduğuna inanırdı. Ben ise arkasında ne durduğu kadar değerli olduğuna inanıyorum. İçimizden biri dört yüz mark borçlu öldü.” Bunu kaba bir şekilde söylemiyor. “İpoteği ödeyin, Bayan Vask, bir daha hiç konuşmamız gerekmesin.”"
+    },
+    "wren": {
+      "knew": "Annemi tanıyordun.",
+      "knewReply": "“Tamsin mi? Konak'ın tahsisatı yetmediğinde bana yağ getirirdi. Fener haftada dört şişe yer, bana üçünün parasını verirler.” Fener odasına, öksüren bir çocuğa bakar gibi bakıyor. “Bana dört şişe getir, Ione, ben de ölmeden önceki gece bana ne söylediğini anlatayım. On bir yıldır taşıyorum bunu. Ağır.”",
+      "oil": "Dört şişe kandil yağı, Wren.",
+      "oilReply": "Tek kelime etmeden önce hazneyi dolduruyor. Sonra: “Dedi ki: bir evi haczedebilirler, Wren, bir gelgiti haczedemezler. Ve dedi ki, kızı bir gün gelirse onu suyun kendi defterlerini tuttuğu yere göndereyim — bozkırdaki Hesap Taşları'na ve değirmenlerin ötesindeki yüksek sarnıca. Hiç anlamadım. Sanırım sen anlamak üzeresin.”"
+    },
+    "maud": {
+      "short": "Bir şeyi eksik birine benziyorsun.",
+      "shortReply": "“Yosun. Hep yosun. Borsa'da balyası {price} ve kesiciler yalnızca yataklar kuruyken çalışıyor. Bana sekiz balya getir, tezgâh fiyatının üstünde öderim — hem bende annenden kalma, görmen gereken bir şey var.”",
+      "kelp": "Fırınlar için sekiz balya yosun.",
+      "kelpReply": "“Islak ayaklarına kurban.” Avucuna sikke sayıyor, sonra raftan bir yemek kitabı indirip içinde preslenmiş bir senedin olduğu sayfayı açıyor. “Oku şunu. Banka bize paranın ne olduğunu anlatmadan önce para işte böyle görünürdü.”",
+      "kelpHint": "{amount} → {pay} mark"
+    },
+    "tobin": {
+      "no8": "No. 8'de kim oturuyor?",
+      "no8Reply": "“Kimse. Banka büyük gelgit selinden sonra Arleck'leri çıkardığından beri kimse. Çürüyor ve Banka bugün {price} marka verir — bir sonraki selden sonra daha ucuza, beklemeye yüreğin varsa. Onarırsan, bir odada dört kişi yatan iki kesici tanıyorum; kuru bir zemin için kira öderler.”"
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "Hesap Taşları",
+      "text": "Halka şeklinde dizilmiş dokuz dikili taş; her biri bir öncekinden biraz daha uzun, her birine bir yıl kazınmış. Âdet şudur: yaşayan birinin gördüğü en yüksek gelgitin her metresi için bir taş.\n\nSekizini liken bürümüş. Dokuzuncusu temiz, solgun ve altı yaşında."
+    },
+    "cistern": {
+      "title": "Yüksek sarnıç",
+      "text": "Bankadan eski, doğrudan açık denizden gelen bir menfezle beslenen pirinç bir ölçer: bu suyla ay arasında hiç kapak yok. Bugün ortalamanın iki yanında {range} genlik gösteriyor.\n\nBiri, yanındaki taşa büyük gelgit üstüne büyük gelgit küçük rakamlardan bir sütun kazımış. Son kayıtlar annenin el yazısıyla."
+    },
+    "strongbox": {
+      "title": "Çelik kasa",
+      "empty": "Artık boş ve denize açık. Yaza kadar menteşeleri midyeler alır.",
+      "underWater": "Su altında. Kapağı ayağınla hissedebiliyorsun. Boğulmadan mandalı açamazsın.",
+      "seized": "Çatısız bir odanın döşeme taşlarına cıvatalanmış demir bir kutu. Mandal altı yıllık tuzla kaskatı olmuş. Kırmak için bir sebep olduğunu bilmen gerekirdi.",
+      "open": "Mandal üçüncü darbede teslim oluyor.\n\nİçeride, muşambaya sarılmış ve katlandığı günkü kadar kuru: annenin el yazısıyla bir defter, bugüne dek çıkarılmış her Vask senedi ve arkasında ne durduğu — ve defterin altında, avucun büyüklüğünde mühürlü tek bir yaprak.\n\n“Bent'in, kapaklarının, galerisinin ve geçiş ücretlerinin üçte biri hamili Vask'a.”\n\nArkanda, çok sessizce, gelgit dönüyor.",
+      "take": "Fermanı ve defteri al. Git — su geliyor."
+    },
+    "gateLedger": {
+      "lockedTitle": "Masanın üstünde bir defter",
+      "locked": "Masasına zincirlenmiş, üzerinde SAVAK BANKASI damgalı pirinç bir tokayla kilitlenmiş ağır bir kitap. Ne kaydediyorsa halk için değil.",
+      "title": "Kapak defteri",
+      "known": "Ne yazdığını biliyorsun. Ev numaralarını ezberden sayabilirsin.",
+      "read": "Ferman tokayı açıyor: hak sahibi kapakların defterini inceleyebilir.\n\nAltı yılın büyük gelgitleri. Daimi emir — tam üstünde duvarda çerçeveli — MEDDE AÇ diyor, kabarmayı liman alsın diye. Defter ise küçük, titiz bir el yazısıyla büyük gelgit üstüne büyük gelgit şunu diyor: MEDDE KAPAKLAR KAPALI.\n\nKapaklar kapalıyken dalganın gidecek başka yeri yok; kıyı boyunca ilerleyip Aşağı Sıralar'a giriyor. Her kaydın yanında: bir ev numarası ve iki kelime. “İpotek tahsil edildi.”\n\nBu el yazısını tanıyorsun. İlk sabahında annenin borcunu senin için yazan el bu.",
+      "take": "Defteri al."
+    },
+    "bell": {
+      "title": "Gelgit çanı",
+      "text": "Bronz, ağzı yeşillenmiş, bütün Sahanlık'ın duyabileceği yere asılı. Her yüksek ve her alçak suda çalınır: buradaki her ücretin, kiranın ve borcun dayandığı tek ses.",
+      "nextHigh": "Sonraki yüksek su: {t1} ({l1}); ardından alçak su: {t2}.",
+      "nextLow": "Sonraki alçak su: {t1} ({l1}); ardından yüksek su: {t2}."
+    },
+    "console": {
+      "title": "Kapak kumandası",
+      "after": "Üç pirinç kol, bıraktığın gibi. Kapaklar: {state}.",
+      "setOpen": "medde açık",
+      "setHold": "daimi emre göre, senin anahtarınla",
+      "setSold": "yine Bankanın",
+      "chained": "Kollarından zincirlenmiş üç pirinç kol. Bir levha: YALNIZCA HAK SAHİPLERİNİN FERMANIYLA.",
+      "nobodyTold": "Ferman zinciri açardı. Elin üzerinde.\n\nAma burada ne yaparsan yap, bütün Sahanlık buna uyanacak — ve bulduğunu kimseye anlatmadın. Su değişmeden önce birinin nedenini bilmesi gerek.",
+      "allyHarrow": "Harrow Tem ve kırk tuzcu üstündeki barajda duruyor.",
+      "allyReeve": "Kâhya'nın mührü çoktan Bankanın kapısında.",
+      "allySabe": "Sabe Quill'in tekneleri kapakların açığında, fenerleri örtülü bekliyor.",
+      "allyMott": "Vali Mott galerinin öbür ucunda bir çelik kasa ve iki hamalla bekliyor.",
+      "ready": "Zincir düşüyor. Üç kol; altı kapak; taşın öbür yanına yaslanmış deniz. {who}\n\nDaimi emir duvarda çerçeveli asılı: MEDDE AÇ. Altında sahte defter. Paltonda ferman.",
+      "open": "Üçünü de çek. Her kapağı aç ve bırak aksın.",
+      "openHint": "Daha alçak seller. Bankanın kâğıdı yanar.",
+      "hold": "Kapakları emre göre ayarla — ve anahtarı tut.",
+      "holdHint": "Bent'in sahibi olursun.",
+      "sell": "Mott'un bin beş yüzünü al ve çekip git.",
+      "sellHint": "+{amount} mark. Sıralar boğulmaya devam eder."
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}. {first} demen yeter. Sen de Vask kızısın — çenenden belli.",
+      "warm": "Sen Tamsin Vask'ın kızı olmalısın. Ben {first}. Tahtalara dikkat et, cezirden sonra kaygan olurlar.",
+      "frugal": "{name}. Konu paraysa bende yok; işse gelgite sor.",
+      "sly": "Bak sen. Güpegündüz ortalıkta dolaşan bir Vask. {first}. Bir şey duyulsun istersen, ben bir şeyler duyarım.",
+      "anxious": "Ah — sen osun. Kızı. Ben {first}. İpotek meselesi doğru mu? Yok. Beni ilgilendirmez."
+    },
+    "memory": {
+      "honouredOldNote": [
+        "Annenin o senedini on bir yıl sakladım. Sen itibari değerinden ödedin. Herkese anlattım.",
+        "Tamsin'in kâğıdı, Tamsin'in kızı tarafından ödendi. Bunu görecek kadar yaşayacağımı sanmazdım."
+      ],
+      "honoured": [
+        "Senedinin vadesi geldi ve sikke oradaydı. Sandığından daha nadir bir şey bu."
+      ],
+      "dishonoured": [
+        "Benim senedim. Üstünde senin adın. Ödenmedi. Unutmadım, unutmayacağım da.",
+        "Kâğıdını iyi niyetle aldım. Bir daha almamı isteme."
+      ],
+      "delivered": [
+        "O teslimat tam gerektiği anda geldi. Kimin getirdiğini hatırlıyorum."
+      ],
+      "letDown": [
+        "Getireceğim demiştin. Getirmedin."
+      ],
+      "lentMoney": [
+        "Borcu unutmadım. Vadesini de."
+      ],
+      "repaid": [
+        "Ödeştik, sen ve ben. Ödeşmiş olmayı severim."
+      ],
+      "gift": [
+        "Bunu yapmak zorunda değildin. Yaptığını fark ettim."
+      ],
+      "raisedRent": [
+        "Kira arttı. Tapuda kimin adı olduğunu fark ettik."
+      ],
+      "easedRent": [
+        "Kirayı indirdin. İstersen pencerede senin için bir mum yanıyor."
+      ],
+      "mendedRoof": [
+        "Çatı sağlam, zemin kuru. Üç kıştır ilk kez."
+      ],
+      "damp": [
+        "Son büyük gelgitten beri zemin ıslak. Bütün ev sahipleri aynı ev sahibi."
+      ],
+      "raisedWages": [
+        "Sen ticarethaneyi devralınca ücret arttı. İnsanlar bunun için başka türlü çalışır."
+      ],
+      "cutWages": [
+        "Ücreti kestin. Tutarı yarım markına kadar biliyorum."
+      ],
+      "gaveWork": [
+        "Sen kapıları yeniden açana kadar hiçbir yerde işim yoktu."
+      ],
+      "heardWell": [
+        "Benim insanlarım senden iyi söz ediyor. Sahanlık'ta olan şeylerin çoğu bu zaten."
+      ],
+      "boughtDeed": [
+        "Tapu için adil bir fiyat ödedin. Bir şikâyetim yok."
+      ]
+    },
+    "greet": {
+      "fond1": "Ione. İyi. Biraz otur, deniz daha önce gitmediği bir yere gitmiyor.",
+      "fond2": "İşte geldi. Borcunu ödeyen bir Vask. Yavaş söyle, yoksa herkes bir tane ister.",
+      "cold1": "Sana verecek bir şeyim yok.",
+      "cold2": "Vask. Yürü git.",
+      "thin1": "Beni kıt bir günde buldun. Ne lazımsa söyle.",
+      "thin2": "Daha iyi karnım doyduğu olmuştu. Ne var?",
+      "rising1": "Su yükseliyor. Çabuk söyle ya da yürürken söyle.",
+      "rising2": "Med geliyor. Ne lazım?",
+      "falling1": "Cezir akıyor. Konuşmak için iyi bir saat.",
+      "falling2": "Az sonra alçak su. Senin için ne yapabilirim?"
+    },
+    "work": {
+      "noPlace": "Hiçbir yerde iş yok. Konak günde {dole} veriyor, bir somun {loaf}. Hesabı sen yap.",
+      "strike": "Tırmıklar yerde. Birlik söyleyene kadar kimse ortak havuzlara dokunmaz.",
+      "bareGround": "Toprak kuru, biz de üstündeyiz. Bugün şimdiye kadar {units}.",
+      "boatsOut": {
+        "one": "Su geldi, tekneler açıkta. {count} kasa karaya çıktı.",
+        "other": "Su geldi, tekneler açıkta. {count} kasa karaya çıktı."
+      },
+      "waitEbb": "Su çekilene kadar yapacak bir şey yok",
+      "waitFlood": "Su gelene kadar yapacak bir şey yok",
+      "lowAt": " — alçak su: {time}",
+      "highAt": " — yüksek su: {time}",
+      "idle": "{wait}{when}. Günlükle ödenir, denizle çalıştırılırız.",
+      "idleFor": "{good} olmadığı için boş duruyoruz. Set Yolu'nun hesap vereceği çok şey var.",
+      "turningOut": "{place} bugün {units} çıkarıyor.",
+      "hauling": "Set Yolu kuru, o yüzden taşıyoruz. Avlu'dan al, kasabada sat, su gelmeden dön.",
+      "causewayUnder": "Set Yolu su altında. Tuz Avlu'da kalıyor, kasaba da bu ayrıcalığın bedelini ödüyor.",
+      "bank": "Bono marka {scrip} ediyor, para da haftalık yüzde {rate} tutuyor.",
+      "reeveKept": "Öşür yüzde {tithe}, Konak'ta {chest} mark var. Deniz duvarının bakımı yapılıyor.",
+      "reeveNotKept": "Öşür yüzde {tithe}, Konak'ta {chest} mark var. Deniz duvarına bakılmıyor; ben olsam bu büyük gelgitte alçakta uyumazdım.",
+      "living": "Geçinip gidiyoruz. Çoğu gün.",
+      "wage": "Ücret günde {wage}; bir somun {loaf}.",
+      "red": "Defterler bütün hafta kırmızıda. Birinin işine son verilecek, hepimiz de saymayı biliyoruz.",
+      "doingWell": "Ticarethane iyi gidiyor. Gerçi bize çabuk yansımıyor."
+    },
+    "gossip": {
+      "bankShut": "Banka veznesi kapalı. Kız kardeşimin orada kırk markı vardı. Vardı.",
+      "bankRun": "Bankada kuyruk var ve ben de o kuyrukta olacağım. Sikke sikkedir; bono, Aurel Mott'un bir vaadi.",
+      "scripFalling": "Artık kimse bonoyu başabaş almıyor. Bu sabah Borsa'da marka {rate}, hâlâ düşüyor.",
+      "paperGood": "İskele'de yine Vask kâğıdı alıyorlar. Annen gülerdi.",
+      "paperBad": "Bir tüccarın senin bir senedini aldığını duydum. Umarım hoşuna gider; uzun süre elinde kalacak.",
+      "wetHouse": "{place} yine eşiğin üstüne kadar su aldı. Hep aynı evler, hep de Bankanın.",
+      "storm": "Fırtına camı düşüyor. Büyük gelgitte kabarma, insanların zeminlerini kaybetme şeklidir.",
+      "causewayShut": "Set Yolu kapalı. Tuz kasabada {town}, Avlu'da {yard}; teknesi ve yüreği olana.",
+      "friendJobless": "{name} işten çıkarıldığından beri bir yerde çalışmıyor. Ama gururlu. Benden bir somun bile almıyor.",
+      "friendHungry": "{name} doğru düzgün yemiyor. Ücret eskisi gibi yetmiyor.",
+      "friendLikes": "{name} senden iyi söz ediyor. Ben kendi kararımı veriyorum.",
+      "friendDislikes": "{name} sana güvenilmeyeceğini söylüyor. Ben kendi kararımı veriyorum.",
+      "heard": "Duydun mu? {news}",
+      "deadHouse": "{place} kapalı, anahtarlar Bankada. Sikkesi olan biri yeniden açabilir. Ben değil.",
+      "want": "Ne mi istiyorum? {goal}. Bunun için {amount} mark biriktirdim."
+    }
+  },
+  "loading": {
+    "almanac": "Almanak okunuyor",
+    "sounding": "Düzlüklerin derinliği ölçülüyor",
+    "raising": "Aşağı Sıralar kuruluyor",
+    "seaIn": "Deniz içeri alınıyor",
+    "sowing": "Saz ve yosun ekiliyor",
+    "waking": "Aşağı Sıralar uyanıyor",
+    "lowWater": "Alçak su"
+  },
+  "cine": {
+    "intro1": "Sahanlık'ta deniz günde iki kez çekilir. Herkesin sahip olduğu, geride bıraktığıdır.",
+    "intro2": "Evler kazıklar üstünde durur. Kira, zeminin ne sıklıkla ıslandığına göre belirlenir.",
+    "intro3": "Savak Bankası Bent'i korur, bono basar ve ipotekleri elinde tutar.",
+    "intro4": "Annen dört yüz mark borçla öldü. Sana evi, borcu ve adını bıraktı — burada ad da bir tür paradır."
+  },
+  "districts": {
+    "weir": "Bent",
+    "sluicegate": "Sluicegate",
+    "lowRows": "Aşağı Sıralar",
+    "yard": "Tuzcular Avlusu",
+    "pans": "Tuz Havuzları",
+    "drowned": "Batık Mahalle",
+    "drycrown": "Drycrown",
+    "hulk": "Enkaz",
+    "flats": "Düzlükler",
+    "moor": "Yüksek Bozkır",
+    "strand": "Kumsal"
+  },
+  "toasts": {
+    "highWater": "Yüksek su — {level}. Gelgit döndü.",
+    "lowWater": "Alçak su — {level}. Gelgit döndü.",
+    "flooding": "{place} su basıyor.",
+    "runStarted": "Savak Bankası'na hücum başladı.",
+    "runOver": "Bankaya hücum sona erdi.",
+    "notePaid": "{amount} marklık senedin tahsile sunuldu ve ödendi.",
+    "noteUnpaid": "Senetlerinden biri tahsile sunuldu — ve onu ödeyemedin.",
+    "welcome": "Tab defterini açar. E kullan, F bin. Gelgit ölçerini takip et.",
+    "saveFailed": "Kayıt yazılamadı: tarayıcı depolaması dolu ya da engelli.",
+    "mudskate": "Çamur kızağı artık senin: Vask evinin altındaki kumsalda. F ile bin.",
+    "tideBehind": "Su arkanda yükseliyor. Yüksek yere çık.",
+    "rescued": "Sürüklenme filosu seni İskele açığında sudan çıkardı. Üç saat gitti.",
+    "rescuedLost": {
+      "one": "Sürüklenme filosu seni İskele açığında sudan çıkardı — {count} birim yükün olmadan. Üç saat gitti.",
+      "other": "Sürüklenme filosu seni İskele açığında sudan çıkardı — {count} birim yükün olmadan. Üç saat gitti."
+    },
+    "gleaned": "+{amount} ({load}/{cap})"
+  },
+  "prompts": {
+    "stepOff": "Çamur kızağından in",
+    "board": "Çamur kızağına bin",
+    "talk": "Konuş: {who}",
+    "trade": "Ticaret: {place}",
+    "bank": "Banka veznesi",
+    "deed": "Tapu direği — {place}",
+    "notices": "İlanları oku",
+    "rakeSalt": "Tuz tırmıklamak için basılı tut",
+    "cutKelp": "Yosun kesmek için basılı tut",
+    "priseGlass": "Eski tuzcamını sökmek için basılı tut",
+    "gleanLeft": {
+      "one": "{action} · bu cezirde {count} kaldı",
+      "other": "{action} · bu cezirde {count} kaldı"
+    },
+    "custom": "Birlik âdeti: bu cezirde başka yok",
+    "points": {
+      "vask": "Yatağın",
+      "tavern": "Slack Water'da bir oda tut",
+      "weir": "Kapak kumandası",
+      "gateledger": "Kapak defteri",
+      "bell": "Gelgit çanı",
+      "strongbox": "Yere cıvatalanmış bir çelik kasa",
+      "stones": "Hesap Taşları",
+      "cistern": "Yüksek sarnıç"
+    }
+  },
+  "ui": {
+    "nothingToShow": "Gösterecek bir şey yok.",
+    "unreadable": "Kitabın bu sayfası okunamadı.",
+    "unreadableLedger": "Defterin bu sayfası okunamadı."
+  },
+  "hud": {
+    "groundTitle": "Üstünde durduğun toprak",
+    "sea": "Deniz",
+    "ledger": "Defter",
+    "compass": {
+      "n": "K",
+      "ne": "KD",
+      "e": "D",
+      "se": "GD",
+      "s": "G",
+      "sw": "GB",
+      "w": "B",
+      "nw": "KB"
+    },
+    "markTitle": "Defterin gösterdiği yer",
+    "coin": "Sikke",
+    "scrip": "Bono",
+    "yourName": "Adın",
+    "satchel": "Heybe",
+    "breath": "Nefes",
+    "hintBook": " kitap · ",
+    "hintMap": " harita · ",
+    "hintJournal": " günlük · ",
+    "hintLedger": " defter",
+    "holdToSkip": " geçmek için basılı tut",
+    "slack": "durgun",
+    "flooding": "▲ yükseliyor {rate}",
+    "ebbing": "▼ çekiliyor {rate}",
+    "hw": "YS",
+    "lw": "AS",
+    "afloat": "Kızağın üstünde, suda.",
+    "outOfDepth": "Ayağın yere değmiyor.",
+    "highGround": "Yüksek yer. Deniz buraya gelmez.",
+    "driesIn": "Bu toprak kuruyacak: {span}",
+    "floodsIn": "Bu toprak su altında kalacak: {span}",
+    "underForDays": "Günlerce su altında.",
+    "dryForDays": "Günlerce kuru.",
+    "day": "{day}. Gün",
+    "onTheMark": "marka {rate}",
+    "glean": {
+      "one": "topla {count}",
+      "other": "topla {count}"
+    }
+  },
+  "moon": {
+    "springs": "Büyük gelgit",
+    "neaps": "Küçük gelgit",
+    "making": "Büyüyor",
+    "takingOff": "Küçülüyor"
+  },
+  "weather": {
+    "stormSurge": "Fırtına · kabarma {surge}",
+    "storm": "Fırtına",
+    "rain": "Yağmur",
+    "mist": "Deniz sisi",
+    "blowing": "Rüzgârlı",
+    "fair": "Açık"
+  },
+  "menu": {
+    "subtitle": "Uzun Cezrin Defteri",
+    "tagline": "Deniz hem saat, hem harita, hem de paradır.",
+    "newGame": "Yeni oyun",
+    "load": "Yükle",
+    "howPlayed": "Nasıl oynanır",
+    "autosave": "Otomatik kayıt",
+    "slot": "Yuva {n}",
+    "slotInfo": "{day}. gün, {clock} · servet {worth}",
+    "empty": "Boş",
+    "overwrite": "Üzerine yaz",
+    "saveHere": "Buraya kaydet",
+    "onTheShelf": "Sahanlık'ta",
+    "afterWeir": "Bent'ten sonra",
+    "freeTide": "Serbest gelgit"
+  },
+  "pause": {
+    "title": "Durgun su",
+    "subtitle": "Dünya nefesini tutuyor.",
+    "save": "Kaydet",
+    "quit": "Menüye dön"
+  },
+  "ending": {
+    "closes": "Defter kapanıyor",
+    "goOn": "Sahanlık'ta yaşamaya devam et"
+  },
+  "settings": {
+    "qualityAria": "Grafik kalitesi",
+    "quality_low": "düşük",
+    "quality_medium": "orta",
+    "quality_high": "yüksek",
+    "picture": "Görüntü",
+    "quality": "Kalite",
+    "fov": "Görüş alanı",
+    "sound": "Ses",
+    "master": "Ana ses",
+    "music": "Müzik",
+    "effects": "Efektler",
+    "handPace": "El ve tempo",
+    "sensitivity": "Fare hassasiyeti",
+    "invertY": "Dikey bakışı ters çevir",
+    "timeScale": "Günün hızı",
+    "hints": "Tuş ipuçlarını göster"
+  },
+  "controls": {
+    "mouse": "Fare",
+    "walk": "yürü",
+    "run": "koş",
+    "jump": "zıpla",
+    "look": "bak",
+    "use": "kullan / konuş / tırmıkla",
+    "board": "kızağa bin",
+    "book": "kitap",
+    "panels": "harita · günlük · defter",
+    "pause": "duraklat"
+  },
+  "about": {
+    "intro": "Sen Ione Vask'sın; üzerinde ipotek olan kazıklı bir eve ve tezgâhta kimsenin kabul etmediği bir ada geri döndün. Sahanlık'ta neyin kara, neyin iş, bir vaadin neye değdiğine deniz karar verir. Gelgiti oku. Sözünü tut ya da tutmamanın bedelini kuruşu kuruşuna öğren.",
+    "credits": "Özgün bir oyun. Dünya, simülasyon, ses ve arayüz kodla üretildi — ödünç alınmış hiçbir varlık yok."
+  },
+  "book": {
+    "title": "Ione Vask'ın Kitabı",
+    "stamp": "{day}. gün · {clock} · deniz {sea}",
+    "tabs": {
+      "ledger": "Defter",
+      "almanac": "Almanak",
+      "markets": "Pazarlar",
+      "houses": "Ticarethaneler",
+      "people": "İnsanlar",
+      "map": "Harita",
+      "journal": "Günlük",
+      "satchel": "Heybe"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "Sikke",
+      "scrip": "Savak bonosu",
+      "deposit": "Mevduatta",
+      "goods": "Mallar",
+      "deeds": "Tapular",
+      "shares": "Paylar",
+      "owedToYou": "Sana borçlu olunan",
+      "bankLoans": "Banka borçları (bono)",
+      "notesOut": "Dolaşımdaki senetlerin",
+      "lien": "Vask evi üzerindeki ipotek"
+    },
+    "total": "Toplam",
+    "netWorth": "Net servet",
+    "namePasses": "Adının geçtiği değer",
+    "dealersTake": "Tüccarların alacağı",
+    "more": "{amount} daha",
+    "bankLend": "Bankanın vereceği borç",
+    "standing": "İtibar",
+    "standingLine": "Banka {bank} · Birlik {combine} · Kâhya {reeve} · Dip Akıntısı {undertow}",
+    "have": "Varlıkların",
+    "owe": "Borçların",
+    "netWorthChart": "Net servet, günlere göre",
+    "lienBanner": "Vask evi üzerindeki ipotek: sikke olarak {amount} mark, vadesi {due} ({left}). Bankada öde.",
+    "left": "{span} kaldı",
+    "pastDue": "vadesi geçti",
+    "bankLoans": "Banka borçları",
+    "loanNo": "No. {n}",
+    "none": "Yok.",
+    "notes": "Senin adına senetler",
+    "dishonoured": "protestolu",
+    "redeem": "Öde",
+    "noPaper": "Dolaşımda hiç kâğıdın yok.",
+    "owedToYou": "Sana borçlu olunan",
+    "nobodyOwes": "Kimsenin sana borcu yok.",
+    "shares": "Paylar",
+    "noShares": "Hiç payın yok. Ticarethaneler'e bak.",
+    "deeds": "Tapular",
+    "flooded": " — su basmış",
+    "perDay": "{amount}/gün",
+    "noDeeds": "Hiç tapun yok.",
+    "col": {
+      "loan": "Borç",
+      "owedScrip": "Borç (bono)",
+      "ratePerWeek": "Faiz /hf",
+      "due": "Vade",
+      "heldBy": "Elinde tutan",
+      "face": "İtibari",
+      "by": "Kimden",
+      "lent": "Verilen",
+      "toComeBack": "Geri gelecek",
+      "house": "Ticarethane",
+      "youHold": "Payın",
+      "worth": "Değer",
+      "itsProfit": "Kârı /gün",
+      "yourCut": "Senin payın /gün",
+      "property": "Mülk",
+      "sill": "Eşik",
+      "value": "Değer",
+      "rentPerDay": "Kira /gün",
+      "condition": "Durum",
+      "cover": "Sigorta"
+    }
+  },
+  "almanac": {
+    "now": "şimdi",
+    "beyond": "ötesi",
+    "seaNow": "Deniz şimdi",
+    "longMoon": "Uzun ay",
+    "weather": "Hava",
+    "surge": "Gelgit üstüne kabarma",
+    "wind": "Rüzgâr",
+    "gates": "Bent kapakları",
+    "gatesBank": "Bankanın ayarladığı gibi",
+    "gatesOpened": "açık",
+    "coming": "Önümüzdeki üç gün",
+    "highLow": "Yüksek ve alçak su",
+    "col": {
+      "when": "Ne zaman",
+      "height": "Yükseklik"
+    },
+    "highWater": "Yüksek su",
+    "lowWater": "Alçak su",
+    "causeway": "Avlu'ya giden Set Yolu",
+    "underTwoDays": "Önümüzdeki iki gün su altında.",
+    "overSill": "Sonraki tepede eşiğin üstünde ({peak})",
+    "sillBy": " · eşik {sill} · fark {by}",
+    "allDry": "Hiçbiri. Ertesi güne kadar bütün eşikler kuru kalıyor.",
+    "forecastNote": "Tahmin şimdiki havanın süreceğini varsayar. Düşen bir fırtına camı buradaki her rakama kendi kabarmasını ekler."
+  },
+  "markets": {
+    "costOfLiving": "Geçim maliyeti",
+    "money": "Sahanlık'ta para",
+    "tithe": "Öşür",
+    "chest": "Kâhya'nın kasası",
+    "outOfWork": "İşsiz",
+    "causeway": "Set Yolu",
+    "open": "açık",
+    "underWater": "su altında",
+    "midPrices": "Orta fiyatlar, dört tezgâhın hepsi",
+    "col": {
+      "good": "Mal",
+      "gap": "Fark",
+      "youHold": "Sende"
+    },
+    "legend": "Yeşil en ucuz tezgâh, kırmızı en pahalısı. Enkaz öşür ödemez, soru da sormaz.",
+    "dayByDay": "Sahanlık, gün gün",
+    "scripRate": "Bono kuru",
+    "outOfWorkPct": "İşsiz %",
+    "gini": "Eşitsizlik (Gini)",
+    "bankRate": "Banka faizi % /hf",
+    "yourName": "Adın"
+  },
+  "houses": {
+    "intro": "Sahanlık'taki her ticarethane defter tutar. Günlük kârın yarısı sahiplerine dağıtılır; ücreti çoğunluk belirler.",
+    "makes": {
+      "carriers": "tezgâhlar arası taşıma",
+      "tavern": "içki ve sohbet",
+      "bank": "kredi",
+      "reeve": "bir tür düzen",
+      "undertow": "öşrün kaçırdıkları"
+    },
+    "lean": "kıt",
+    "generous": "cömert",
+    "yours": "senin",
+    "bankrupt": "iflas etmiş",
+    "makesLabel": "Üretir",
+    "hands": "Çalışan",
+    "wage": "Ücret",
+    "profit": "Kâr /gün",
+    "coin": "Sikke",
+    "owesBank": "Bankaya borcu",
+    "worksEbb": "Cezirde çalışır",
+    "worksFlood": "Medde çalışır",
+    "reopen": "Yeniden aç · {amount} mark",
+    "buy": "Al {pct}",
+    "sell": "Sat {pct}",
+    "policyLean": "Kıt",
+    "policyFair": "Adil",
+    "policyGenerous": "Cömert"
+  },
+  "people": {
+    "nobody": "Henüz kimseyle tanışmadın. İskele yollarında dolaş; buradaki insanlar duranlarla konuşur.",
+    "known": "Sahanlık'taki {count} kişiden {met} kişi yüzünü tanıyor. Birinin senin hakkında düşündüğü, yavaş yavaş dostlarına ve akrabalarına sızar.",
+    "oldNoteTitle": "Annenin ölü senetlerinden birini hâlâ elinde tutuyor",
+    "oldNote": "Vask senedi {amount}",
+    "owesYou": "sana {amount} borçlu",
+    "line": "{role} · {house} · {trait} · istediği: {goal}",
+    "outOfWorkLower": "işsiz",
+    "outOfWork": "İşsiz",
+    "thinksOfYou": "Senin hakkında düşüncesi",
+    "opinionOf": "±100 üzerinden {value}",
+    "gettingBy": "Geçinip gidiyor",
+    "dayShort": "g{day}",
+    "remembers": "hatırlıyor: {what}",
+    "noMemory": "Seni hatırlamak için özel bir şeyi yok."
+  },
+  "journal": {
+    "inHand": "Elindeki işler",
+    "theLedger": "defter",
+    "aFavour": "bir iyilik",
+    "state_done": "tamamlandı",
+    "state_failed": "başarısız",
+    "nothing": "Burada henüz bir şey yazılı değil.",
+    "pages": "Vask defterinin sayfaları · {count} sayfadan {found}",
+    "pagesHint": "Annenin defteri sana sayfaları kesilmiş olarak geldi. Sayfalar Sahanlık'ın bir yerlerinde — bazılarına ancak deniz izin verdiğinde ulaşılır."
+  },
+  "satchel": {
+    "carrying": "Taşınan",
+    "worth": "Borsa'daki değeri",
+    "gleanLeft": "Bu cezirde kalan toplama hakkı",
+    "harvested": "Toplanan ve kesilen, toplam",
+    "inSatchel": "Heybede",
+    "col": {
+      "count": "Adet",
+      "exchangePays": "Borsa öder",
+      "worth": "Değer",
+      "loft": "Depo",
+      "holding": "İçerik",
+      "sill": "Eşik",
+      "state": "Durum"
+    },
+    "empty": "Boş. Düzlükler gelgit cetveli okuyabilen herkese açık.",
+    "lofts": "Depolarında",
+    "loftEmpty": "boş",
+    "spoiling": "su basmış — bozuluyor",
+    "dry": "kuru"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "Borsa",
+      "yard": "Avlu",
+      "quay": "İskele",
+      "hulk": "Enkaz"
+    },
+    "tender": {
+      "coin": "Sikke",
+      "coinNote": "{amount} mark",
+      "scrip": "Savak bonosu",
+      "paper": "Kendi senedin",
+      "paperNote": "marka {rate} · en çok {limit}",
+      "coinShort": "sikke",
+      "scripShort": "bono",
+      "paperShort": "kâğıt"
+    },
+    "market": {
+      "tithed": "Her alımda Kâhya'ya öşür {tithe} · tüccar payı {turn}",
+      "untithed": "Öşür yok, makbuz yok · tüccar payı {turn}",
+      "payWith": "Ödeme",
+      "stockTitle": "Tezgâhta {stock}, olağanı {usual}",
+      "buy": "Al",
+      "max": "Azami",
+      "sell": "Sat",
+      "all": "Hepsi",
+      "quote": "{n} adet: {price} {tender}",
+      "satchel": "Heybe",
+      "dealerCoin": "Tüccarın sikkesi",
+      "sea": "Deniz",
+      "cwOpen": "açık · kapanmasına {span}",
+      "cwUnder": "su altında · {span}",
+      "col": {
+        "onBoards": "Tezgâhta",
+        "trend": "Eğilim",
+        "theyPay": "Verdikleri",
+        "theyAsk": "İstedikleri",
+        "elsewhere": "Başka yerde"
+      },
+      "nothing": "Bugün burada hiçbir şey alınıp satılmıyor.",
+      "note": "Fiyatlar alınan ya da satılan her çuvalla oynar. Başka yerde yeşil, orada daha pahalı demek — oraya taşı. Kendi adına bir senedin vadesi üç gün, ödemesi sikkeyle."
+    },
+    "bank": {
+      "sub": "Bent'in bekçisi, bono basan. Borçlar bonoyla verilir ve bonoyla ödenir; ipotekler sikkeyle ödenir.",
+      "failed": "Vezne kapalı. Banka battı; mevduatlar kesildi ve hiçbir ödeme yapılmıyor.",
+      "run": "Vezne önünde kuyruk var. Hamiller bonolarını sikkeye çeviriyor ve Banka borç vermiyor.",
+      "scripPasses": "Bononun geçtiği kur",
+      "reserves": "Rezervler",
+      "confidence": "Güven",
+      "lendingRate": "Borç faizi",
+      "perWeek": "{rate} /hf",
+      "yourCoin": "Sikken",
+      "yourScrip": "Bonon",
+      "onDeposit": "Mevduatta",
+      "lienTitle": "Vask evi üzerindeki ipotek",
+      "owedInCoin": "Sikke olarak borç:",
+      "due": "vade {when}",
+      "payLien": "İpoteği öde",
+      "days": {
+        "one": "{count} gün",
+        "other": "{count} gün"
+      },
+      "toRepay": "≈ ödenecek {amount} bono",
+      "borrow": "Borç al",
+      "advance": "Banka sana tapuların, payların, mevduatın ve itibarın karşılığında, haftalık {rate} faizle bono olarak en fazla {limit} avans verir.",
+      "amount": "Miktar",
+      "takeLoan": "Borcu al",
+      "owe": "Bankaya borcun",
+      "inMarks": "Bugün mark olarak",
+      "repaySome": "Öde: {amount}",
+      "repayAll": "Hepsini öde",
+      "oweNothing": "Bankaya hiç borcun yok.",
+      "window": "Veznede",
+      "deposit": "Sikke yatır",
+      "depositTitle": "Haftada {rate} getirir — Banka ayakta kaldıkça",
+      "withdraw": "Çek",
+      "coinToScrip": "Sikke → bono",
+      "coinToScripTitle": "1 mark {amount} bono alır",
+      "scripToCoin": "Bono → sikke",
+      "scripToCoinTitle": "1 bono {amount} mark öder — Bankanın rezervlerinden",
+      "drainNote": "Bozdurduğun her bono Bankanın rezervlerini eritir. Yeterince insandan, yeterince bu olunca adı hücumdur.",
+      "dishonouredGrowing": "protestolu — büyüyor",
+      "redeemNow": "Şimdi öde",
+      "nameNote": "Adın marka {rate} geçiyor. Ödenen senetler — özellikle erken ödenenler — onu yükseltir. Protestolu bir senet, ödenmiş beşini siler."
+    },
+    "plot": {
+      "post": "Tapu direği",
+      "bare": "Direk boş. Burada kayıtlı tapu yok.",
+      "sub": "{kind} · tapu sahibi: {owner}",
+      "kind": {
+        "home": "Konut",
+        "shop": "Dükkân",
+        "works": "Atölye",
+        "store": "Depo"
+      },
+      "sill": "Eşik yüksekliği",
+      "peak": "24 saatte tepe",
+      "dry": "Kuru, sonraki 3 gün",
+      "waterLeaves": "Su çekilecek",
+      "nextFlood": "Sonraki sel",
+      "notThisMoon": "bu ay değil",
+      "timesFlooded": "Su basma sayısı",
+      "cover": "Sel sigortası",
+      "coverWritten": "yapıldı",
+      "coverNone": "yok",
+      "wetBanner": "Deniz eşiği aştı. Bunun her saati eve pahalıya patlıyor.",
+      "livesHere": "Burada kim oturuyor",
+      "worksHere": "Burada kim çalışıyor",
+      "hands": {
+        "one": "{count} çalışan",
+        "other": "{count} çalışan"
+      },
+      "notMet": "Tanışmadığın biri",
+      "behindRent": ", kirası gecikmiş",
+      "nobody": "Kimse. Tahtalar şişiyor.",
+      "asking": "İstenen",
+      "marksInCoin": "mark, sikke olarak",
+      "buyDeed": "Tapuyu satın al",
+      "sound": "Sağlam",
+      "repair": "Onar · {timber} kereste + {marks} mark",
+      "cancelCover": "Sel sigortasını iptal et",
+      "writeCover": "Sel sigortası yap · {amount} /gün",
+      "coverTitle": "Her gece yarısı ertesi günün ihtimallerine göre fiyatlanır. Su çekilince onarımları öder.",
+      "sellBank": "Bankaya sat · {amount}",
+      "rent": "Kira",
+      "deed": "Tapu",
+      "lienNote": "Bankanın bu ev üzerinde {amount} tutarında ipoteği var, vadesi {due}."
+    },
+    "loft": {
+      "store1": "1 koy",
+      "storeAll": "Hepsini koy",
+      "take1": "1 al",
+      "takeAll": "Hepsini al",
+      "title": "Depo · {used} / {cap}",
+      "inLoft": "Depoda",
+      "empty": "Depo boş, heybe boş.",
+      "note": "Su basmış bir depodaki mallar saat saat bozulur. Tezgâhlar doluyken al, set yolu kapalıyken sat."
+    },
+    "rest": {
+      "title": "Dinlen",
+      "bedCost": "Yatak için {amount} mark",
+      "wake": "Uyanış",
+      "seaThen": "O sırada deniz",
+      "slack": "durgun",
+      "light": "Işık",
+      "day": "gündüz",
+      "dark": "karanlık",
+      "hoursShort": "{h} sa",
+      "intro": "Sen uyurken dünya beklemez. Gelgitler döner, ücretler ödenir, senetlerin vadesi dolar.",
+      "hours": "Saat",
+      "sleep": "Uyu"
+    },
+    "notices": {
+      "title": "İlan Panosu",
+      "sub": "Gelgite göre taşıma işleri. Ve Sahanlık'ın neler konuştuğu.",
+      "for": "alıcı: {who}",
+      "someone": "biri",
+      "handOver": "Teslim et",
+      "need": "Gereken: {n}",
+      "take": "İşi al",
+      "work": "Taşıma işleri",
+      "col": {
+        "wanted": "İstenen",
+        "deliverTo": "Teslim yeri",
+        "by": "Son saat",
+        "pays": "Ücret"
+      },
+      "noWork": "İlan edilmiş iş yok. Gece yarısından sonra gel.",
+      "missed": "Alınıp yapılmayan bir iş, ilanı verenin aklında kalır.",
+      "heard": "Sahanlık'ta duyulanlar",
+      "quiet": "Sessiz. Bir gün bekle."
+    }
+  },
+  "charts": {
+    "firstFigures": "ilk rakamlar gece yarısı",
+    "day": "{day}. gün",
+    "metresShort": "{n} m",
+    "causeway": "set yolu",
+    "lowRowsSills": "Aşağı Sıralar eşikleri",
+    "whereYouStand": "durduğun yer"
+  }
+}

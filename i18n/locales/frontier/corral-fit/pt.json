@@ -1,0 +1,49 @@
+{
+  "how": "Escolha uma peça de cerca, gire-a e toque no curral para colocá-la. Preencha todas as casas de três currais antes que o tempo acabe.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Escolher uma peça e colocá-la"
+    },
+    {
+      "keys": [
+        "Girar",
+        "R"
+      ],
+      "action": "Girar a peça um quarto de volta"
+    },
+    {
+      "keys": [
+        "Toque numa peça colocada"
+      ],
+      "action": "Retirá-la"
+    }
+  ],
+  "hud": {
+    "corral": "Curral",
+    "left": "Restam",
+    "time": "Tempo"
+  },
+  "game": {
+    "corral": "Curral",
+    "rotate": "Girar (R)",
+    "note": "Escolha uma peça, gire-a e toque no curral. Toque numa peça colocada para retirá-la.",
+    "piece": "Peça {letter}",
+    "empty": "Vazio",
+    "winTitle": "Todos os currais fechados",
+    "winDetail": {
+      "one": "Os três currais preenchidos com {count} segundo de sobra.",
+      "many": "Os três currais preenchidos com {count} segundos de sobra.",
+      "other": "Os três currais preenchidos com {count} segundos de sobra."
+    },
+    "loseTitle": "O tempo acabou",
+    "loseDetail": {
+      "one": "Você fechou {sealed} de {count} curral.",
+      "many": "Você fechou {sealed} de {count} currais.",
+      "other": "Você fechou {sealed} de {count} currais."
+    }
+  }
+}

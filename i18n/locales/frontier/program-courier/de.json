@@ -1,0 +1,66 @@
+{
+  "how": "Lege Befehle ins Programm: Vorwärts, Links drehen, Rechts drehen oder Nochmal. Drück auf Start, und der Kurier folgt deinen Befehlen, sammelt jedes Paket ein und endet am Postamt.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klick"
+      ],
+      "action": "Befehl hinzufügen; tippe einen Befehl an, um ihn zu entfernen"
+    },
+    {
+      "keys": [
+        "↑",
+        "←",
+        "→",
+        "A",
+        "Enter"
+      ],
+      "action": "Vorwärts, links, rechts, nochmal, Start"
+    }
+  ],
+  "hud": {
+    "map": "Karte",
+    "cards": "Befehle",
+    "runs": "Versuche übrig"
+  },
+  "game": {
+    "card": {
+      "forward": "Vorwärts",
+      "left": "Links",
+      "right": "Rechts",
+      "again": "Nochmal"
+    },
+    "mapAria": "Landkarte",
+    "run": "Start",
+    "clear": "Leeren",
+    "removeCard": "Befehl {n} entfernen: {card}",
+    "intro": {
+      "one": "Sammle das Paket ★ ein und beende das Programm am Postamt. Gestrichelter Ring: Start.",
+      "other": "Sammle alle {count} Pakete ★ ein und beende das Programm am Postamt. Gestrichelter Ring: Start."
+    },
+    "running": "Läuft…",
+    "delivered": {
+      "one": "Zugestellt mit {count} Befehl.",
+      "other": "Zugestellt mit {count} Befehlen."
+    },
+    "deliveredGold": {
+      "one": "Zugestellt mit {count} Befehl: Goldabzeichen.",
+      "other": "Zugestellt mit {count} Befehlen: Goldabzeichen."
+    },
+    "failOffice": "Das Programm endete fern vom Postamt.",
+    "failParcels": "Das Programm endete, aber Pakete liegen noch auf der Karte.",
+    "failRock": "Der Kurier ist gegen einen Felsen oder den Kartenrand gelaufen.",
+    "runsLeft": {
+      "one": "Noch {count} Versuch. Ändere die Befehle und versuch es erneut.",
+      "other": "Noch {count} Versuche. Ändere die Befehle und versuch es erneut."
+    },
+    "winTitle": "Post zugestellt",
+    "winDetail": {
+      "one": "Alle {maps} Karten geschafft, mit {count} Goldabzeichen.",
+      "other": "Alle {maps} Karten geschafft, mit {count} Goldabzeichen."
+    },
+    "loseTitle": "Die Post verspätet sich",
+    "loseDetail": "Keine Versuche mehr auf Karte {map}."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "how": "Watch the sounder lamp flash a message of short dots and long dashes. Then key it back: tap for a dot, hold for a dash, and pause as long as it did.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Space"
+      ],
+      "action": "Dot"
+    },
+    {
+      "keys": [
+        "Hold",
+        "Space"
+      ],
+      "action": "Dash"
+    }
+  ],
+  "hud": {
+    "message": "Message",
+    "marks": "Marks"
+  },
+  "game": {
+    "sounder": "SOUNDER",
+    "tape": "Paper tape",
+    "key": "KEY",
+    "listen": "Listen to the wire",
+    "listenNote": "Short flash = dot, long flash = dash. Long gaps count too.",
+    "yourTurn": "Your turn",
+    "yourTurnNote": "Tap for a dot, hold for a dash. Pause longer where the gap was long.",
+    "stillTalking": "Wait: the wire is still talking.",
+    "received": "Message received",
+    "receivedNote": "Clean copy. A longer one follows.",
+    "tooSoon": "You keyed too soon: that gap was long.",
+    "tooLate": "You waited too long: that gap was short.",
+    "wantDash": "That mark was a dash: hold the key longer.",
+    "wantDot": "That mark was a dot: tap it short.",
+    "quiet": "You let the line go quiet.",
+    "loseTitle": "The line went dead",
+    "winTitle": "Message delivered",
+    "summary": {
+      "one": "Your {count} message keyed back cleanly.",
+      "other": "All {count} messages keyed back cleanly."
+    }
+  }
+}

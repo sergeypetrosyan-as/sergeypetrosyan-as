@@ -1,0 +1,66 @@
+{
+  "how": "Touchez une case voisine pour la creuser et y entrer. Le minerai vaut plus cher en profondeur, mais chaque coup de pioche et chaque pas en arrière coûte de l’air : remontez avant d’en manquer. Livrez le quota en trois descentes.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Creuser ou avancer sur une case voisine"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Creuser ou avancer"
+    }
+  ],
+  "hud": {
+    "trip": "Descente",
+    "banked": "Livré",
+    "air": "Air"
+  },
+  "game": {
+    "tile": {
+      "surface": "Surface",
+      "dug": "Galerie creusée",
+      "unknown": "Terrain inconnu",
+      "rock": "Roche",
+      "hard": "Roche dure",
+      "ore": "Minerai d’une valeur de {v}",
+      "air": "Poche d’air"
+    },
+    "you": "Vous",
+    "carrying": "Sur vous ◆{n}",
+    "bankedOf": "Livré ◆{n}/{quota}",
+    "climbBack": "Retour : {n}",
+    "climbBackWarn": "Retour : {n} ▲ remontez",
+    "atSurface": "En surface",
+    "intro": "Touchez une case voisine pour creuser. Plus c’est profond, plus le minerai vaut cher.",
+    "struck": "Filon d’une valeur de {v} !",
+    "airPocket": "Poche d’air : +4 d’air.",
+    "bankedMsg": "{n} de minerai livré.",
+    "surfaced": "De retour en surface.",
+    "airTitle": "Plus d’air",
+    "airDetail": {
+      "one": "Plus d’air à {count} niveau de profondeur, avec {ore} de minerai non livré.",
+      "many": "Plus d’air à {count} niveaux de profondeur, avec {ore} de minerai non livré.",
+      "other": "Plus d’air à {count} niveaux de profondeur, avec {ore} de minerai non livré."
+    },
+    "winTitle": "Quota livré",
+    "winDetail": {
+      "one": "{ore} de minerai livré en {count} descente.",
+      "many": "{ore} de minerai livré en {count} descentes.",
+      "other": "{ore} de minerai livré en {count} descentes."
+    },
+    "quotaTitle": "Quota manqué",
+    "quotaDetail": {
+      "one": "Seulement {ore} sur {quota} de minerai livré en {count} descente.",
+      "many": "Seulement {ore} sur {quota} de minerai livré en {count} descentes.",
+      "other": "Seulement {ore} sur {quota} de minerai livré en {count} descentes."
+    }
+  }
+}

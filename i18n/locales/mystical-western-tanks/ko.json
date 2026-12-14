@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE — 3D 아레나 탱크 슈터. 차체를 몰고 독립 포탑으로 조준하며 두 개의 아레나에서 팀 데스매치, 개인전, 거점 점령 모드로 봇 탱크와 싸우세요. 차고에서 빌드를 강화할 수 있습니다."
+  },
+  "a11y": {
+    "gameView": "MYSTICAL WESTERN TANKS 게임 화면",
+    "mainMenu": "메인 메뉴",
+    "graphicsQuality": "그래픽 품질"
+  },
+  "teams": {
+    "riders": "기병대",
+    "outlaws": "무법자"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "나",
+    "leader": "선두",
+    "botTag": "BOT",
+    "fps": "{fps} FPS",
+    "fight": "전투 개시",
+    "hull": "차체",
+    "boost": "부스트",
+    "armor": "장갑 {value}",
+    "fireKey": "좌클릭"
+  },
+  "controlPoint": {
+    "neutral": "중립",
+    "contested": "교전 중",
+    "capturing": "점령 중",
+    "ridersHold": "기병대 점령",
+    "outlawsHold": "무법자 점령"
+  },
+  "weaponState": {
+    "ready": "준비 완료",
+    "reloading": "재장전 중",
+    "overheated": "과열",
+    "venting": "열 배출 중",
+    "heatCritical": "과열 위험",
+    "heat": "열",
+    "charging": "충전 중",
+    "cycling": "장전 대기"
+  },
+  "abilityState": {
+    "active": "발동 중",
+    "ready": "준비 완료",
+    "charging": "충전 중"
+  },
+  "chips": {
+    "overdrive": "오버드라이브 {seconds}초",
+    "nitro": "니트로 {seconds}초",
+    "aegis": "이지스 {seconds}초",
+    "spawnShield": "부활 보호막",
+    "jolted": "감전됨",
+    "turretJammed": "포탑 고장",
+    "selfRepair": "자가 수리"
+  },
+  "streak": {
+    "rampage": "광란",
+    "quadKill": "쿼드라 킬",
+    "tripleKill": "트리플 킬",
+    "doubleKill": "더블 킬",
+    "enemyDestroyed": "적 격파"
+  },
+  "respawn": {
+    "destroyed": "격파당함",
+    "selfDestructed": "자폭",
+    "destroyedBy": "{name}에게 격파당함",
+    "hint": "부활 중 — <kbd>Tab</kbd> 키로 점수판 보기"
+  },
+  "banner": {
+    "controlPoint": "거점",
+    "captured": "점령 완료",
+    "lost": "빼앗김",
+    "neutralised": "중립화",
+    "pickup": "아이템",
+    "hullRepaired": "차체 수리 완료",
+    "overdrive": "오버드라이브 피해 ×1.5",
+    "nitroCharged": "니트로 충전 완료",
+    "overheated": "과열"
+  },
+  "scoreboard": {
+    "tank": "탱크",
+    "kills": "킬",
+    "killsFull": "킬",
+    "deaths": "데스",
+    "deathsFull": "데스",
+    "assists": "어시",
+    "assistsFull": "어시스트",
+    "damage": "피해",
+    "score": "점수",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "개인전 · 선취 {limit}점"
+  },
+  "tutorial": {
+    "skip": "튜토리얼 건너뛰기",
+    "step": "{step} / {total}",
+    "steps": [
+      "<kbd>W</kbd> <kbd>S</kbd>로 전진·후진하고 <kbd>A</kbd> <kbd>D</kbd>로 차체를 회전하세요.",
+      "마우스를 움직여 조준하세요. 포탑은 차체와 별개로 알아서 돌아갑니다.",
+      "<b>좌클릭</b>으로 발사합니다. 작은 원은 지금 포신이 향하는 곳을 보여 줍니다.",
+      "전진하면서 <kbd>Shift</kbd>를 누르고 있으면 부스트가 됩니다.",
+      "원이 가득 차면 <kbd>Space</kbd>를 눌러 <b>{ability}</b>을(를) 발동하세요.",
+      "<kbd>R</kbd>은 재장전 또는 열 배출, <kbd>Tab</kbd>은 점수, <kbd>Esc</kbd>는 일시 정지입니다. 행운을 빕니다!"
+    ]
+  },
+  "menu": {
+    "eyebrow": "3D 탱크 전투",
+    "deploy": "출격",
+    "modesArenas": "모드 & 아레나",
+    "garage": "차고",
+    "controls": "조작법",
+    "deviceNote": "봇(BOT 표시)과 겨루는 오프라인 매치. PC · 키보드와 마우스."
+  },
+  "profile": {
+    "defaultCallsign": "파일럿",
+    "levelShort": "Lv.",
+    "creditsShort": "크레딧",
+    "xp": "{xp} / {need} XP"
+  },
+  "career": {
+    "title": "전적",
+    "matches": "매치",
+    "wins": "승리",
+    "killsDeaths": "킬 / 데스",
+    "bestStreak": "최고 연속 킬",
+    "damageDealt": "가한 피해",
+    "timeInCombat": "전투 시간",
+    "currentBuild": "현재 빌드",
+    "upgrades": "강화 {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "매치 설정",
+    "mode": "모드",
+    "arena": "아레나",
+    "difficulty": "봇 난이도",
+    "scoreLimit": "목표 점수",
+    "timeLimit": "제한 시간",
+    "deploy": "출격 ↗",
+    "teamTag": "4 대 4 · 봇",
+    "ffaTag": "탱크 8대 · 봇",
+    "minutes": {
+      "other": "{count}분"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "차체",
+      "turrets": "포탑",
+      "paint": "도색",
+      "upgrades": "강화"
+    },
+    "equipped": "장착됨",
+    "owned": "보유",
+    "locked": "잠김 · Lv. {level}",
+    "equip": "장착",
+    "buy": "구매 · ◆ {cost}",
+    "needMore": "◆ {amount} 부족",
+    "reachLevel": "레벨 {level} 필요",
+    "abilityLine": "능력: {ability}.",
+    "paintDesc": "차체 도색과 어울리는 발광 트림(팀 모드에서는 팀 색상이 그대로 적용됩니다).",
+    "upgradeLevel": "Lv. {level}/{max}",
+    "upgradeDesc": "레벨당 {effect}. 모든 차체와 포탑에 적용됩니다.",
+    "maxed": "최대",
+    "upgradeButton": "강화 · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "차체",
+    "armor": "장갑",
+    "topSpeed": "최고 속도",
+    "turning": "선회",
+    "damagePerShot": "발당 피해",
+    "fireRate": "연사 속도",
+    "sustained": "지속 화력",
+    "range": "사거리",
+    "turret": "포탑",
+    "abilityRecharge": "{seconds}초 후 재충전(피해를 주면 더 빨라집니다)."
+  },
+  "units": {
+    "kmh": "{value}km/h",
+    "degPerSec": "{value}°/초",
+    "perSec": "{value}/초",
+    "dps": "초당 {value}",
+    "meters": "{value}m",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "설정",
+    "audio": "오디오",
+    "masterVolume": "전체 음량",
+    "effectsVolume": "효과음 음량",
+    "musicVolume": "음악 음량",
+    "muteAll": "모든 소리 끄기 <kbd>M</kbd>",
+    "controlsCamera": "조작 & 카메라",
+    "sensitivity": "마우스 감도",
+    "fov": "시야각",
+    "smoothing": "카메라 보정",
+    "cameraDistance": "기본 카메라 거리",
+    "invertY": "마우스 Y축 반전",
+    "shake": "카메라 흔들림",
+    "graphics": "그래픽",
+    "quality": "품질",
+    "qualityLevels": {
+      "low": "낮음",
+      "medium": "중간",
+      "high": "높음"
+    },
+    "qualityNote": {
+      "low": "낮음: 그림자, 블룸, 동적 조명 없음. 다음 매치부터 적용됩니다.",
+      "medium": "중간: 부드러운 그림자, 블룸, 일부 동적 조명. 다음 매치부터 적용됩니다.",
+      "high": "높음: 선명한 그림자, 아레나 조명 전체, 높은 해상도. 다음 매치부터 적용됩니다."
+    },
+    "showFps": "FPS 표시",
+    "resetProgress": "진행 상황 초기화",
+    "resetConfirm": "레벨, 크레딧, 해금 항목, 강화를 초기화할까요? 되돌릴 수 없습니다."
+  },
+  "controls": {
+    "driveForwardReverse": "전진 / 후진",
+    "turnHull": "차체 회전",
+    "mouse": "마우스",
+    "orbitAim": "카메라 회전 & 포탑 조준",
+    "leftClick": "좌클릭",
+    "fire": "발사",
+    "wheel": "휠",
+    "zoom": "카메라 줌",
+    "boost": "부스트(부스트 게이지 소모)",
+    "ability": "충전 시 차체 능력",
+    "reload": "재장전 / 열 배출",
+    "scoreboard": "점수판(누르고 있기)",
+    "pause": "일시 정지 & 마우스 해제",
+    "mute": "음소거",
+    "tips": [
+      "차체와 포탑은 따로 움직입니다. 한쪽으로 달리면서 다른 쪽을 쏘세요. 작은 원은 포신이 <i>지금</i> 향하는 곳, 조준선은 포신이 돌아가는 목표입니다.",
+      "6초 동안 공격받지 않으면 차체가 천천히 자가 수리됩니다. 장미 별 모양 수리 스테이션은 즉시 수리해 줍니다.",
+      "<b class=\"c-amber\">'노바' 로켓</b>은 포물선을 그립니다. 엄폐물 뒤의 적은 위쪽을 노리세요. <b class=\"c-cyan\">레일건</b>은 발사 전에 잠깐 충전됩니다.",
+      "능력: <b>HORNET</b> 위상 돌진, <b>VANGUARD</b> 이지스 실드, <b>BASTION</b> 충격파."
+    ],
+    "gotIt": "확인"
+  },
+  "pause": {
+    "title": "일시 정지",
+    "restartMatch": "매치 재시작",
+    "quitToMenu": "메뉴로 나가기"
+  },
+  "results": {
+    "victory": "승리",
+    "defeat": "패배",
+    "draw": "무승부",
+    "ridersScore": "기병대 {score}",
+    "outlawsScore": "{score} 무법자",
+    "placed": "{total}명 중 {rank}위",
+    "levelUp": "레벨 업 · Lv. {level}",
+    "nowAvailable": "새로 해금",
+    "rewards": "보상",
+    "kda": "킬 / 데스 / 어시스트",
+    "damageDealt": "가한 피해",
+    "bestStreak": "최고 연속 킬",
+    "experience": "경험치",
+    "credits": "크레딧",
+    "xpGain": "+{xp} XP",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "메인 메뉴"
+  },
+  "lock": {
+    "engage": "클릭하여 전투 시작",
+    "hint": "포탑을 조종하려면 마우스가 필요합니다. <kbd>Esc</kbd>를 누르면 일시 정지되고 마우스가 해제됩니다."
+  },
+  "loading": {
+    "init": "초기화 중…",
+    "deploying": "{arena}(으)로 출격 중…",
+    "contextLost": "그래픽 컨텍스트 손실 — 복구 중…"
+  },
+  "fatal": {
+    "title": "신호 두절",
+    "noWebgl": "브라우저에서 이 게임에 필요한 WebGL을 시작하지 못했습니다.",
+    "noWebgl2": "브라우저에서 MYSTICAL WESTERN TANKS가 아레나를 렌더링하는 데 필요한 WebGL 2를 시작하지 못했습니다.",
+    "startFailed": "이 기기에서 게임을 시작하지 못했습니다. 자세한 내용은 브라우저 콘솔을 확인하세요.",
+    "browserHint": "하드웨어 가속을 켠 최신 Chrome, Edge 또는 Firefox를 사용해 보세요.",
+    "backToArcade": "아케이드로 돌아가기"
+  },
+  "signs": {
+    "containment": "격리 구역",
+    "dock": "{number}번 부두",
+    "lab": "연구실 {number} · VOID"
+  },
+  "modeNames": {
+    "tdm": "팀 데스매치",
+    "ffa": "개인전",
+    "cp": "거점 점령"
+  },
+  "modeBlurbs": {
+    "tdm": "기병대 대 무법자, 양측 탱크 4대씩. 적을 격파할 때마다 팀 점수가 오릅니다.",
+    "ffa": "탱크 8대, 아군은 없습니다. 목표 킬 수에 먼저 도달하거나 종료 시점에 킬이 가장 많은 쪽이 승리합니다.",
+    "cp": "중앙 통신 거점을 점령하고 사수하세요. 거점을 차지한 팀은 매초 1점을 얻습니다."
+  },
+  "arenaSubtitles": {
+    "docks": "컨테이너 항구 · 고가 통로 · 중앙 부두",
+    "void": "연구 시설 · 원자로 코어 · 에너지 장벽"
+  },
+  "difficultyNames": {
+    "rookie": "신병",
+    "veteran": "베테랑",
+    "elite": "엘리트"
+  },
+  "hullRoles": {
+    "hornet": "경량 습격형",
+    "vanguard": "주력 전차",
+    "bastion": "중량 공성형"
+  },
+  "hullBlurbs": {
+    "hornet": "낮고 빠르며 민첩합니다. 측면을 재빨리 파고들지만 집중 사격에는 버티지 못합니다.",
+    "vanguard": "만능형. 균형 잡힌 속도와 장갑에 전술 실드까지 갖췄습니다.",
+    "bastion": "굴러가는 요새. 회전은 느리지만 근거리에서는 충격파로 무자비합니다."
+  },
+  "weaponNames": {
+    "plasma": "플라스마 캐논",
+    "rail": "레일건",
+    "volt": "볼트 방사기",
+    "nova": "'노바' 로켓"
+  },
+  "weaponRoles": {
+    "plasma": "균형형",
+    "rail": "저격형",
+    "volt": "근접전형",
+    "nova": "포병형"
+  },
+  "weaponBlurbs": {
+    "plasma": "뜨거운 플라스마탄 8발 탄창, 약간의 범위 피해. 어떤 거리에서도 믿음직합니다.",
+    "rail": "잠깐 충전한 뒤 장갑의 50%를 관통하는 탄을 쏩니다. 재사용 대기시간이 기니 한 발 한 발 신중하게.",
+    "volt": "근거리 아크 방사. 맞을 때마다 대상이 감전됩니다. 열에 주의하세요 — R로 미리 열을 배출할 수 있습니다.",
+    "nova": "로켓 4발 발사대. 포물선 사격에 반경 6m 폭발로 탱크를 밀어냅니다. 엄폐물 너머로 쏘아 올리세요."
+  },
+  "abilityNames": {
+    "dash": "위상 돌진",
+    "aegis": "이지스 실드",
+    "shockwave": "충격파"
+  },
+  "abilityBlurbs": {
+    "dash": "순간 추진으로 돌진하며, 지속되는 동안 받는 피해가 절반으로 줄어듭니다.",
+    "aegis": "5초 동안 피해의 60%를 막아 내는 하드라이트 돔.",
+    "shockwave": "지면 강타: 12m 안의 적에게 큰 피해와 넉백을 주고 포탑을 고장 냅니다."
+  },
+  "paintNames": {
+    "graphite": "달빛",
+    "arctic": "뼈와 안장",
+    "ultraviolet": "와인 저장고",
+    "ember": "메사의 황혼",
+    "chrome": "회오리 먼지",
+    "midnight": "새겨진 달"
+  },
+  "upgradeNames": {
+    "damage": "피해 코어",
+    "armor": "복합 장갑판",
+    "speed": "구동 코일",
+    "reload": "장전 서보"
+  },
+  "upgradeEffects": {
+    "damage": "무기 피해 +6%",
+    "armor": "장갑 +7",
+    "speed": "최고 속도 +4%",
+    "reload": "재사용 대기·재장전 -6%"
+  }
+}

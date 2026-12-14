@@ -3,8 +3,8 @@
   "title": "Dust Devil",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:37:09.022Z",
-  "base": "built output",
+  "at": "2026-12-13T17:55:13.351Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/dust-devil/"
+      "detail": "http://localhost:5402/games/dust-devil/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1112,\"title\":\"A storm is born\",\"detail\":\"You swallowed 19 objects and grew into a storm.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1112,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":19}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The wind dies\",\"detail\":\"Bigger rocks and wagons tore the whirlwind apart.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.tornTitle\",\"detail\":\"game.tornSummary\"}"
     },
     {
       "name": "mobile first screen fits",

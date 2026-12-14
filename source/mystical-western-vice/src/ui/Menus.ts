@@ -1,8 +1,11 @@
 import type { Records, Settings } from '../game/Storage';
 import type { QualityLevel } from '../game/Types';
+import { bindText, formatClock, formatDate, formatNumber, formatPercent, mountLanguageSwitcher, onLangChange, tn, unbind } from '../../../../i18n/src';
+import { dec1, k, num, playTime, t } from '../i18n';
 import { $, el, money, trapTab } from './dom';
 import { LEGEND, paintBlip } from './MapPainter';
 import { MapView } from './MapView';
+import type { Place } from '../world/WorldMap';
 import type {
   DialogueView, EndStats, JournalEntry, JournalStatus, MapData, MapState, MenuCallbacks, MenusApi, PauseTab, SaveSummary, Screen,
   ShopItem, ShopView, StatRow,
@@ -11,44 +14,49 @@ import type {
 const TABS: readonly PauseTab[] = ['map', 'journal', 'stats', 'settings', 'controls'];
 const TITLE_TABS: readonly PauseTab[] = ['settings', 'controls'];
 
-const TIPS = [
-  'Holster your iron with H. Folk in Vice talk easier to empty hands.',
-  'The freight line does not stop for anyone. Mind the crossing bells.',
-  'Sleep in Room 1 at the Moonglow to save and pass the hours.',
-  'Marshals lose interest if they lose sight of you. Break the line and wait.',
-  'Sand eats grip. A buggy or a pickup will hold the basin better than a sports car.',
-  'Moon shards hide off the roads. Twenty of them, if the preacher counts right.',
-  'Some doors only open after dark. Hollow Rest keeps late hours.',
-  'Press M for the map and click anywhere to set a waypoint.',
-  'Hold Shift to sprint, Left Alt to roll clear of a swing.',
-  'High noon on Main Street, Dustwater. Somebody is always looking for a duel.',
-];
+/** Loading-screen tips: `loading.tips.0` … `loading.tips.9`. */
+const TIP_COUNT = 10;
 
 const QUALITY_HINT: Record<QualityLevel, string> = {
-  low: 'Reduced resolution, no bloom or shadows. For older laptops.',
-  medium: 'Bloom and full weather. The recommended balance.',
-  high: 'Adds shadows, denser traffic and more particles.',
-  ultra: 'Everything on, sharpest image. Needs a dedicated GPU.',
+  low: 'settings.qualityHints.low',
+  medium: 'settings.qualityHints.medium',
+  high: 'settings.qualityHints.high',
+  ultra: 'settings.qualityHints.ultra',
 };
 
 const JOURNAL_GROUPS: Array<{ kind: JournalEntry['kind']; label: string }> = [
-  { kind: 'story', label: 'THE STORY' },
-  { kind: 'side', label: 'SIDE JOBS' },
-  { kind: 'activity', label: 'ACTIVITIES' },
+  { kind: 'story', label: 'journal.groups.story' },
+  { kind: 'side', label: 'journal.groups.side' },
+  { kind: 'activity', label: 'journal.groups.activity' },
 ];
 const STATUS_ORDER: JournalStatus[] = ['active', 'available', 'done', 'locked'];
-const STATUS_LABEL: Record<JournalStatus, string> = { active: 'IN PROGRESS', available: 'AVAILABLE', done: 'DONE', locked: 'LOCKED' };
+const STATUS_LABEL: Record<JournalStatus, string> = { active: 'journal.status.active', available: 'journal.status.available', done: 'journal.status.done', locked: 'journal.status.locked' };
 
 type RangeKey = 'sensitivity' | 'fov' | 'musicVolume' | 'sfxVolume' | 'ambienceVolume';
 type ToggleKey = 'muted' | 'invertY' | 'reducedShake' | 'highContrast' | 'subtitles' | 'showFps';
 
 const RANGES: Array<{ id: string; out: string; key: RangeKey; fmt: (v: number) => string }> = [
-  { id: 'setSens', out: 'outSens', key: 'sensitivity', fmt: (v) => v.toFixed(1) },
-  { id: 'setFov', out: 'outFov', key: 'fov', fmt: (v) => `${Math.round(v)}°` },
-  { id: 'setMusic', out: 'outMusic', key: 'musicVolume', fmt: (v) => String(Math.round(v * 100)) },
-  { id: 'setSfx', out: 'outSfx', key: 'sfxVolume', fmt: (v) => String(Math.round(v * 100)) },
-  { id: 'setAmb', out: 'outAmb', key: 'ambienceVolume', fmt: (v) => String(Math.round(v * 100)) },
+  { id: 'setSens', out: 'outSens', key: 'sensitivity', fmt: (v) => dec1(v) },
+  { id: 'setFov', out: 'outFov', key: 'fov', fmt: (v) => `${num(v)}°` },
+  { id: 'setMusic', out: 'outMusic', key: 'musicVolume', fmt: (v) => num(v * 100) },
+  { id: 'setSfx', out: 'outSfx', key: 'sfxVolume', fmt: (v) => num(v * 100) },
+  { id: 'setAmb', out: 'outAmb', key: 'ambienceVolume', fmt: (v) => num(v * 100) },
 ];
+
+/** Shows a translation key in `node` and keeps it live, or clears it (and its binding) when `key` is empty. */
+function setKey(node: HTMLElement, key: string | null | undefined): void {
+  if (key) bindText(node, key);
+  else {
+    unbind(node);
+    node.textContent = '';
+  }
+}
+
+/** Writes literal text, dropping any live binding the element had. */
+function setText(node: HTMLElement, text: string): void {
+  unbind(node);
+  node.textContent = text;
+}
 const TOGGLES: Array<{ id: string; key: ToggleKey }> = [
   { id: 'setMute', key: 'muted' },
   { id: 'setInvert', key: 'invertY' },
@@ -86,8 +94,14 @@ export class Menus implements MenusApi {
   private typing = 0;
   private fullText = '';
   private tipTimer = 0;
-  private tipIndex = Math.floor(Math.random() * TIPS.length);
+  private tipIndex = Math.floor(Math.random() * TIP_COUNT);
   private confirmResolve: ((ok: boolean) => void) | null = null;
+  /** Last data shown, kept so the screens can be re-rendered when the language changes. */
+  private hovered: { place: Place | null; known: boolean } = { place: null, known: false };
+  private saveSummary: SaveSummary | null = null;
+  private records: Records | null = null;
+  private endStats: EndStats | null = null;
+  private dialogueView: DialogueView | null = null;
   private readonly map: MapView;
   private readonly exitAnimates = canAnimateTopLayerExit();
   private readonly screens = {
@@ -105,12 +119,11 @@ export class Menus implements MenusApi {
         cb.onWaypoint(pos);
       },
       (place, known) => {
-        $('mapPlaceName').textContent = place ? (known ? place.name.toUpperCase() : 'UNCHARTED') : 'THE RED BASIN';
-        $('mapPlaceBlurb').textContent = place
-          ? known ? place.blurb : 'Nobody has told you what is out there. Go and look.'
-          : 'Hover a place to read about it. Click anywhere to set a waypoint; right-click clears it.';
+        this.hovered = { place, known };
+        this.paintPlace();
       },
     );
+    this.paintPlace();
     this.buildLegend();
     this.wireButtons();
     this.wireTabs();
@@ -128,13 +141,37 @@ export class Menus implements MenusApi {
     window.addEventListener('keydown', gesture);
 
     if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches) {
-      $('deviceNote').textContent = 'This is a desktop game. It needs a keyboard and mouse — enjoy the view.';
+      bindText($('deviceNote'), 'title.deviceNoteTouch');
     }
     if (!('switch' in HTMLInputElement.prototype)) {
       document.querySelectorAll('input[type="checkbox"][switch]').forEach((n) => n.setAttribute('role', 'switch'));
     }
+    // Language switchers: one on the title screen, one in the pause / options panel header.
+    mountLanguageSwitcher($('titleMeta'), { variant: 'pill', placement: 'up', align: 'start' });
+    mountLanguageSwitcher($('pauseLang'), { variant: 'compact', placement: 'down', align: 'end' });
     this.syncSettingsUI();
     this.startTips();
+    onLangChange(() => this.relocalize());
+  }
+
+  /** Re-renders everything the menus composed in code (static text re-binds itself). */
+  private relocalize(): void {
+    this.syncSettingsUI();
+    this.paintPlace();
+    this.map.draw();
+    if (this.records) this.setRecords(this.records);
+    this.setSave(this.saveSummary);
+    if (this.endStats) this.paintEnd(this.endStats);
+    if (this.current === 'dialogue' && this.dialogueView) this.updateDialogue(this.dialogueView);
+    if (this.tipTimer) $('loaderTip').textContent = t(`loading.tips.${this.tipIndex}`);
+  }
+
+  private paintPlace(): void {
+    const { place, known } = this.hovered;
+    setText($('mapPlaceName'), place ? (known ? place.name.toUpperCase() : t('map.uncharted')) : 'THE RED BASIN');
+    setText($('mapPlaceBlurb'), place
+      ? known ? t(k('places', place.id, 'blurb')) : t('map.unknownBlurb')
+      : t('map.hoverHint'));
   }
 
   // ------------------------------------------------------------------ wiring
@@ -150,7 +187,7 @@ export class Menus implements MenusApi {
     this.click('btnContinue', () => cb.onContinue());
     this.click('btnNewGame', () => {
       if (!this.hasSave) { cb.onNewGame(); return; }
-      void this.confirm('Start a new game? Your saved progress in this browser will be overwritten.', 'START OVER').then((ok) => { if (ok) cb.onNewGame(); });
+      void this.confirm('confirm.newGame', 'confirm.newGameYes').then((ok) => { if (ok) cb.onNewGame(); });
     });
     this.click('btnSettings', () => this.openPanel('title', 'settings'), 'open');
     this.click('btnHow', () => this.openPanel('title', 'controls'), 'open');
@@ -162,7 +199,7 @@ export class Menus implements MenusApi {
       cb.onSaveGame();
     });
     this.click('btnQuit', () => {
-      void this.confirm('Quit to the title screen? Anything since your last save is lost.', 'QUIT').then((ok) => { if (ok) cb.onQuit(); });
+      void this.confirm('confirm.quit', 'confirm.quitYes').then((ok) => { if (ok) cb.onQuit(); });
     });
     this.click('btnEndContinue', () => cb.onEndContinue());
     this.click('btnLock', () => cb.onLock());
@@ -174,7 +211,7 @@ export class Menus implements MenusApi {
       cb.onSettings({ ...this.settings });
     });
     this.click('btnResetRecords', () => {
-      void this.confirm('Reset your Nightfall Arena best score and records? This cannot be undone.', 'RESET').then((ok) => { if (ok) cb.onResetRecords(); });
+      void this.confirm('confirm.resetRecords', 'confirm.resetRecordsYes').then((ok) => { if (ok) cb.onResetRecords(); });
     });
     $('dialogue').addEventListener('click', (e) => {
       if (this.typing && !(e.target as HTMLElement).closest('.dlg-choice')) this.finishTyping();
@@ -273,6 +310,8 @@ export class Menus implements MenusApi {
   private wireKeys(): void {
     window.addEventListener('keydown', (e) => {
       if (this.confirmDialog.open) return;
+      // Keys typed inside the language switcher belong to it (Esc closes its list, not the menu).
+      if ((e.target as Element | null)?.closest?.('.lsw')) return;
       const root = this.topLayer();
       if (root && trapTab(root, e)) return;
 
@@ -391,7 +430,7 @@ export class Menus implements MenusApi {
 
   private applyPanelMode(): void {
     const title = this.panelMode === 'title';
-    $('pauseTitle').textContent = title ? 'OPTIONS' : 'PAUSED';
+    bindText($('pauseTitle'), title ? 'pause.options' : 'pause.title');
     for (const t of TABS) $(`tab-${t}`).hidden = title && !TITLE_TABS.includes(t);
     $('btnResume').hidden = title;
     $('btnSave').hidden = title;
@@ -412,8 +451,8 @@ export class Menus implements MenusApi {
   private startTips(): void {
     const tip = $('loaderTip');
     const next = () => {
-      this.tipIndex = (this.tipIndex + 1) % TIPS.length;
-      tip.textContent = TIPS[this.tipIndex];
+      this.tipIndex = (this.tipIndex + 1) % TIP_COUNT;
+      tip.textContent = t(`loading.tips.${this.tipIndex}`);
     };
     next();
     this.tipTimer = window.setInterval(() => {
@@ -427,12 +466,12 @@ export class Menus implements MenusApi {
     this.tipTimer = 0;
   }
 
-  setLoading(progress: number, label: string): void {
+  setLoading(progress: number, labelKey: string): void {
     const p = Math.max(0, Math.min(1, progress));
     this.screens.loading.classList.remove('hidden');
     $('loaderFill').style.transform = `scaleX(${p.toFixed(3)})`;
     $('loaderBar').setAttribute('aria-valuenow', String(Math.round(p * 100)));
-    $('loaderLabel').textContent = label;
+    bindText($('loaderLabel'), labelKey);
     if (!this.tipTimer) this.startTips();
   }
 
@@ -443,38 +482,44 @@ export class Menus implements MenusApi {
 
   // -------------------------------------------------------------------- data
   setSave(summary: SaveSummary | null): void {
+    this.saveSummary = summary;
     this.hasSave = summary !== null;
     const btn = $<HTMLButtonElement>('btnContinue');
     btn.hidden = !summary;
     $('btnNewGame').classList.toggle('primary', !summary);
     if (summary) {
-      $('continueSummary').textContent = `${summary.zone} · Day ${summary.day} · ${money(summary.cash)} · Story ${summary.story} · ${summary.playTime}`;
+      $('continueSummary').textContent = t('title.continueSummary', {
+        zone: summary.zone, day: summary.day, cash: money(summary.cash), story: `${num(summary.storyDone)} / ${num(summary.storyTotal)}`, time: playTime(summary.playSeconds),
+      });
       const when = new Date(summary.savedAt);
-      btn.title = Number.isNaN(when.getTime()) ? '' : `Saved ${when.toLocaleString()}`;
+      btn.title = Number.isNaN(when.getTime()) ? '' : t('title.savedAt', { when: formatDate(when, { dateStyle: 'medium', timeStyle: 'short' }) });
     }
   }
 
-  setCanSave(ok: boolean, reason = ''): void {
+  setCanSave(ok: boolean, reasonKey = ''): void {
     this.canSave = ok;
     const btn = $('btnSave');
     btn.setAttribute('aria-disabled', String(!ok));
     btn.classList.toggle('disabled', !ok);
-    $('saveNote').textContent = ok ? '' : reason;
+    setKey($('saveNote'), ok ? null : reasonKey);
   }
 
   setRecords(r: Records): void {
-    $('titleBest').textContent = r.bestScore.toLocaleString('en-US');
-    $('titleWave').textContent = r.highestWave ? `HIGHEST WAVE ${r.highestWave} · ${r.totalKills} TAKEDOWNS` : 'NO RUNS YET';
+    this.records = r;
+    $('titleBest').textContent = formatNumber(r.bestScore);
+    $('titleWave').textContent = r.highestWave
+      ? `${t('records.highestWave', { wave: r.highestWave })} · ${t('records.takedowns', { count: r.totalKills })}`
+      : t('records.noRuns');
     const list = $('recordsList');
     list.textContent = '';
     if (!r.runs.length) {
-      list.appendChild(el('li', 'empty', 'Find the totem on Palmwave Plaza to enter the arena.'));
+      list.appendChild(el('li', 'empty', t('records.empty')));
       return;
     }
     for (const run of r.runs) {
       const li = el('li');
-      const date = new Date(run.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      li.append(el('span', undefined, `W${run.wave}${run.completed ? ' ✓' : ''}`), el('b', undefined, run.score.toLocaleString('en-US')), el('em', undefined, date));
+      const date = formatDate(new Date(run.date), { month: 'short', day: 'numeric' });
+      li.append(el('span', undefined, `${t('records.waveShort', { wave: run.wave })}${run.completed ? ' ✓' : ''}`), el('b', undefined, formatNumber(run.score)), el('em', undefined, date));
       list.appendChild(li);
     }
   }
@@ -495,24 +540,24 @@ export class Menus implements MenusApi {
       const list = entries.filter((x) => x.kind === group.kind).sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status));
       if (!list.length) continue;
       const section = el('section', 'journal-group');
-      section.appendChild(el('h4', undefined, group.label));
+      section.appendChild(el('h4', undefined, t(group.label)));
       for (const entry of list) {
         const card = el('article', `journal-entry ${entry.status}`);
         const head = el('header');
-        head.append(el('h5', undefined, entry.status === 'locked' ? '— — —' : entry.title), el('span', 'status', STATUS_LABEL[entry.status]));
+        head.append(el('h5', undefined, entry.status === 'locked' ? '— — —' : entry.title), el('span', 'status', t(STATUS_LABEL[entry.status])));
         card.appendChild(head);
         if (entry.status !== 'locked') {
           card.appendChild(el('p', 'journal-meta', `${entry.giver} · ${entry.place}`));
           card.appendChild(el('p', 'journal-summary', entry.summary));
-          if (entry.reward) card.appendChild(el('p', 'journal-reward', `Reward: ${entry.reward}`));
+          if (entry.reward) card.appendChild(el('p', 'journal-reward', t('journal.reward', { reward: entry.reward })));
         } else {
-          card.appendChild(el('p', 'journal-summary', entry.summary || 'Keep working the basin. Word travels.'));
+          card.appendChild(el('p', 'journal-summary', entry.summary || t('journal.lockedHint')));
         }
         section.appendChild(card);
       }
       root.appendChild(section);
     }
-    if (!root.children.length) root.appendChild(el('p', 'empty', 'Nothing written down yet.'));
+    if (!root.children.length) root.appendChild(el('p', 'empty', t('journal.empty')));
   }
 
   setStats(rows: readonly StatRow[]): void {
@@ -530,7 +575,9 @@ export class Menus implements MenusApi {
       const g = c.getContext('2d')!;
       g.scale(2, 2);
       paintBlip(g, item.kind, 9, 9, 1);
-      li.append(c, el('span', undefined, item.label));
+      const label = el('span');
+      label.append(tn(item.label));
+      li.append(c, label);
       root.appendChild(li);
     }
   }
@@ -584,11 +631,11 @@ export class Menus implements MenusApi {
     body.append(el('b', undefined, item.name), el('small', undefined, item.desc));
     row.appendChild(body);
     if (item.note) row.appendChild(el('span', 'shop-note', item.note));
-    const action = item.state === 'buy' ? (item.price > 0 ? money(item.price) : 'FREE')
-      : item.state === 'owned' ? (item.swatch !== undefined ? 'EQUIP' : 'OWNED')
-      : item.state === 'equipped' ? 'EQUIPPED'
-      : item.state === 'full' ? 'FULL'
-      : 'LOCKED';
+    const action = item.state === 'buy' ? (item.price > 0 ? money(item.price) : t('shop.actions.free'))
+      : item.state === 'owned' ? (item.swatch !== undefined ? t('shop.actions.equip') : t('shop.actions.owned'))
+      : item.state === 'equipped' ? t('shop.actions.equipped')
+      : item.state === 'full' ? t('shop.actions.full')
+      : t('shop.actions.locked');
     row.appendChild(el('span', 'shop-action', action));
     row.addEventListener('click', () => {
       if (inert) {
@@ -618,22 +665,7 @@ export class Menus implements MenusApi {
   // ---------------------------------------------------------------- dialogue
   openDialogue(d: DialogueView): void {
     this.show('dialogue');
-    $('dlgSpeaker').textContent = d.speaker;
-    $('dlgRole').textContent = d.role ?? '';
-    const box = $('dlgChoices');
-    box.textContent = '';
-    d.choices.forEach((choice, i) => {
-      const btn = el('button', 'dlg-choice');
-      btn.type = 'button';
-      btn.dataset.choice = choice.id;
-      btn.append(el('kbd', undefined, String(i + 1)), el('span', undefined, choice.label));
-      if (choice.hint) btn.appendChild(el('small', undefined, choice.hint));
-      btn.addEventListener('click', () => {
-        this.cb.onUiSound('click');
-        this.cb.onDialogueChoice(choice.id);
-      });
-      box.appendChild(btn);
-    });
+    const box = this.paintDialogue(d);
     this.fullText = d.text;
     const text = $('dlgText');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -651,6 +683,36 @@ export class Menus implements MenusApi {
       }, 18);
     }
     this.focusSoon(box.querySelector<HTMLElement>('.dlg-choice'));
+  }
+
+  updateDialogue(d: DialogueView): void {
+    const focused = (document.activeElement as HTMLElement | null)?.dataset?.choice ?? null;
+    const box = this.paintDialogue(d);
+    this.fullText = d.text;
+    if (!this.typing) $('dlgText').textContent = d.text;
+    if (focused) box.querySelector<HTMLElement>(`[data-choice="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  }
+
+  /** Speaker, role and choice buttons (the line itself is typed out by `openDialogue`). */
+  private paintDialogue(d: DialogueView): HTMLElement {
+    this.dialogueView = d;
+    $('dlgSpeaker').textContent = d.speaker;
+    $('dlgRole').textContent = d.role ?? '';
+    const box = $('dlgChoices');
+    box.textContent = '';
+    d.choices.forEach((choice, i) => {
+      const btn = el('button', 'dlg-choice');
+      btn.type = 'button';
+      btn.dataset.choice = choice.id;
+      btn.append(el('kbd', undefined, String(i + 1)), el('span', undefined, choice.label));
+      if (choice.hint) btn.appendChild(el('small', undefined, choice.hint));
+      btn.addEventListener('click', () => {
+        this.cb.onUiSound('click');
+        this.cb.onDialogueChoice(choice.id);
+      });
+      box.appendChild(btn);
+    });
+    return box;
   }
 
   private stopTyping(): void {
@@ -693,33 +755,37 @@ export class Menus implements MenusApi {
 
   // --------------------------------------------------------------------- end
   showEnd(s: EndStats): void {
-    $('endTitle').textContent = s.won ? 'THE PLAZA HOLDS' : 'FLATLINED';
-    $('end').querySelector('.end-card')!.classList.toggle('win', s.won);
-    $('endKicker').textContent = s.won ? 'NIGHTFALL ARENA · ALL WAVES CLEARED' : 'NIGHTFALL ARENA · OVERRUN';
-    $('endRecord').classList.toggle('hidden', !s.newBest);
-    $('endScore').textContent = s.score.toLocaleString('en-US');
-    $('endKills').textContent = String(s.kills);
-    $('endWaves').textContent = String(s.waves);
-    $('endAccuracy').textContent = `${Math.round(s.accuracy * 100)}%`;
-    $('endHeads').textContent = String(s.headshots);
-    $('endCombo').textContent = `x${s.bestCombo}`;
-    const m = Math.floor(s.time / 60), sec = Math.floor(s.time % 60);
-    $('endTime').textContent = `${m}:${String(sec).padStart(2, '0')}`;
-    $('endCash').textContent = `+${money(s.cash)}`;
+    this.paintEnd(s);
     this.show('end');
   }
 
+  private paintEnd(s: EndStats): void {
+    this.endStats = s;
+    $('endTitle').textContent = s.won ? t('end.wonTitle') : t('end.lostTitle');
+    $('end').querySelector('.end-card')!.classList.toggle('win', s.won);
+    $('endKicker').textContent = s.won ? t('end.wonKicker') : t('end.lostKicker');
+    $('endRecord').classList.toggle('hidden', !s.newBest);
+    $('endScore').textContent = formatNumber(s.score);
+    $('endKills').textContent = num(s.kills);
+    $('endWaves').textContent = num(s.waves);
+    $('endAccuracy').textContent = formatPercent(s.accuracy);
+    $('endHeads').textContent = num(s.headshots);
+    $('endCombo').textContent = `x${num(s.bestCombo)}`;
+    $('endTime').textContent = formatClock(s.time);
+    $('endCash').textContent = `+${money(s.cash)}`;
+  }
+
   // ----------------------------------------------------------------- confirm
-  confirm(text: string, yesLabel: string): Promise<boolean> {
+  confirm(textKey: string, yesKey: string): Promise<boolean> {
     const d = this.confirmDialog;
-    if (typeof d.showModal !== 'function') return Promise.resolve(window.confirm(text));
+    if (typeof d.showModal !== 'function') return Promise.resolve(window.confirm(t(textKey)));
     if (d.open) {
       this.confirmResolve?.(false);
       this.confirmResolve = null;
       d.close('no');
     }
-    $('confirmText').textContent = text;
-    $('confirmYes').textContent = yesLabel;
+    bindText($('confirmText'), textKey);
+    bindText($('confirmYes'), yesKey);
     this.cb.onUiSound('open');
     return new Promise<boolean>((resolve) => {
       this.confirmResolve = resolve;
@@ -742,10 +808,10 @@ export class Menus implements MenusApi {
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    $('qualityHint').textContent = QUALITY_HINT[s.quality];
+    $('qualityHint').textContent = t(QUALITY_HINT[s.quality]);
     const btn = $('btnSound');
     btn.setAttribute('aria-pressed', String(!s.muted));
-    btn.querySelector('span')!.textContent = s.muted ? 'SOUND OFF' : 'SOUND ON';
+    btn.querySelector('span')!.textContent = s.muted ? t('common:sound.off') : t('common:sound.on');
     document.body.classList.toggle('high-contrast', s.highContrast);
   }
 }

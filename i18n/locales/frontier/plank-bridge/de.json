@@ -1,0 +1,47 @@
+{
+  "how": "Tippe unter die Spannweite, um Pfeiler zu setzen oder zu entfernen, und schick dann den Wagen los. Kein Bohlenstück darf länger sein als das Limit für seine Last, und Pfeiler sind knapp. Felsmarken sperren manche Stellen.",
+  "controls": [
+    {
+      "keys": [
+        "Stelle antippen",
+        "← →",
+        "Leertaste"
+      ],
+      "action": "Pfeiler setzen oder entfernen"
+    },
+    {
+      "keys": [
+        "Schaltfläche",
+        "Eingabetaste"
+      ],
+      "action": "Wagen losschicken"
+    }
+  ],
+  "hud": {
+    "span": "Spannweite",
+    "pillars": "Pfeiler",
+    "collapses": "Einstürze"
+  },
+  "game": {
+    "pillar": "Pfeiler",
+    "send": "Wagen losschicken",
+    "gapLimit": "Lückenlimit {max}: Kein Bohlenstück darf länger sein.",
+    "rock": "Dort ist massiver Fels: Kein Pfeiler passt hin.",
+    "noPillars": {
+      "one": "Nur {count} Pfeiler verfügbar. Nimm erst einen weg.",
+      "other": "Nur {count} Pfeiler verfügbar. Nimm erst einen weg."
+    },
+    "rolls": "Der Wagen rollt…",
+    "snap": "Krach! Ein Stück von {run} überschreitet das Limit {max}.",
+    "crossed": "Geschafft! Eine breitere Spannweite mit schwererer Last.",
+    "tons": "{w} t",
+    "wagonLoad": "Wagenlast {w} t",
+    "winTitle": "Jede Spannweite gemeistert",
+    "winSummary": {
+      "one": "Vier Brücken hielten, bei {count} Einsturz.",
+      "other": "Vier Brücken hielten, bei {count} Einstürzen."
+    },
+    "loseTitle": "Die Schlucht gewinnt",
+    "loseSummary": "Drei Einstürze bei Spannweite {span}."
+  }
+}

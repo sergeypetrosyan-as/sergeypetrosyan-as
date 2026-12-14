@@ -1,0 +1,44 @@
+{
+  "how": "Schiebe die Wagen in ihren Spuren, um einen Weg freizumachen. Bring den rosa POST-Wagen durch das Tor rechts hinaus – mit so wenigen Zügen wie möglich.",
+  "controls": [
+    {
+      "keys": [
+        "Ziehen"
+      ],
+      "action": "Einen Wagen in seiner Spur schieben"
+    },
+    {
+      "keys": [
+        "Tab",
+        "←",
+        "→",
+        "↑",
+        "↓"
+      ],
+      "action": "Wagen wählen und verschieben"
+    }
+  ],
+  "hud": {
+    "moves": "Züge",
+    "par": "Par"
+  },
+  "game": {
+    "yard": "Wagenhof",
+    "gate": "TOR",
+    "mail": "POST",
+    "mailWagon": "Postwagen",
+    "wagonUpDown": "Wagen {n}, fährt hoch und runter",
+    "wagonLeftRight": "Wagen {n}, fährt nach links und rechts",
+    "note": "Schiebe einen Wagen in seiner Spur (oder wähle ihn aus und nutze die Pfeiltasten). Bring den POST-Wagen durchs Tor hinaus.",
+    "winTitle": "Die Post kommt durch",
+    "winDetail": {
+      "one": "Das Tor ist nach {count} Zug frei. Par war {par}.",
+      "other": "Das Tor ist nach {count} Zügen frei. Par war {par}."
+    },
+    "loseTitle": "Festgefahren",
+    "loseDetail": {
+      "one": "Dein {count} erlaubter Zug war verbraucht, bevor die Post das Tor erreichte.",
+      "other": "Deine {count} erlaubten Züge waren verbraucht, bevor die Post das Tor erreichte."
+    }
+  }
+}

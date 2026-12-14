@@ -5,7 +5,8 @@ import type { Ctx, Instance, Result } from '../core/types';
 /** Fever Town: twelve houses linked by lanes. Each day send one doctor and close two doors, then the fever spreads. */
 const COLS = 4, ROWS = 3, DAYS = 10, DIE = 3, P = 0.4, LOSE_AT = 5;
 const GLYPH = ['⌂', '✚', '★', '✕'];
-const LABEL = ['Healthy', 'Sick', 'Recovered', 'Lost'];
+/** Translation keys of the four house states, by state id (display only). */
+const LABEL = ['game.healthy', 'game.sick', 'game.recovered', 'game.lost'];
 type Sim = { st: number[]; sd: number[]; cl: boolean[]; day: number };
 
 export default function feverTown(ctx: Ctx): Instance {
@@ -30,12 +31,13 @@ export default function feverTown(ctx: Ctx): Instance {
   const map = h('div', { class: 'ft-map' }, lines);
   const mDoc = h('button', { class: 'mw-btn', type: 'button', 'data-mode': 'doctor' });
   const mDoor = h('button', { class: 'mw-btn', type: 'button', 'data-mode': 'close' });
-  const endBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-end': '' }, 'End the day');
+  const endBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-end': '' }, ctx.text('game.endDay'));
   const note = h('p', { class: 'mw-note ft-msg', role: 'status' });
   ctx.root.append(style, h('div', { class: 'ft' }, map, h('div', { class: 'mw-row' }, mDoc, mDoor), endBtn, note));
   mDoc.addEventListener('click', () => { mode = 'doctor'; render(); });
   mDoor.addEventListener('click', () => { mode = 'close'; render(); });
   endBtn.addEventListener('click', () => endDay());
+  ctx.onLang(() => render()); // house labels and tool buttons are composed in render()
 
   const pos = (i: number) => ({ x: ((i % COLS) + 0.5) * (100 / COLS), y: (Math.floor(i / COLS) + 0.5) * (100 / ROWS) });
   const roll = (a: number, b: number, day: number) => { let x = (seed * 7919 + a * 104729 + b * 1299709 + day * 15485863) >>> 0; x = Math.imul(x ^ (x >>> 15), 2246822519) >>> 0; x = Math.imul(x ^ (x >>> 13), 3266489917) >>> 0; return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
@@ -55,21 +57,21 @@ export default function feverTown(ctx: Ctx): Instance {
     lines.replaceChildren(...edges.map(([a, b]) => h('line', { x1: q(a).x, y1: q(a).y, x2: q(b).x, y2: q(b).y, stroke: s.st[a] === 1 || s.st[b] === 1 ? 'var(--mw-rose)' : 'var(--mw-mesa)', 'stroke-width': 0.9, 'stroke-dasharray': '2 2.4', 'vector-effect': 'non-scaling-stroke' })));
     map.replaceChildren(lines, ...s.st.map((v, i) => h('button', {
       class: `ft-h s${v}` + (s.cl[i] ? ' cl' : ''), type: 'button', 'data-house': i, style: { left: `${q(i).x}%`, top: `${q(i).y}%` },
-      'aria-label': `House ${i + 1}: ${LABEL[v]}${s.cl[i] ? ', door closed' : ''}`, onclick: () => act(i),
-    }, h('i', null, s.cl[i] && v !== 3 ? '▮' : GLYPH[v]), v === 1 ? `day ${s.sd[i] + 1}/${DIE}` : s.cl[i] ? 'closed' : LABEL[v])));
-    mDoc.textContent = `Send doctor (${docs})`; mDoor.textContent = `Close door (${doors})`;
+      'aria-label': ctx.t(s.cl[i] ? 'game.houseClosedAria' : 'game.houseAria', { n: i + 1, state: ctx.t(LABEL[v]) }), onclick: () => act(i),
+    }, h('i', null, s.cl[i] && v !== 3 ? '▮' : GLYPH[v]), v === 1 ? ctx.t('game.sickDay', { day: s.sd[i] + 1, max: DIE }) : s.cl[i] ? ctx.t('game.closed') : ctx.t(LABEL[v]))));
+    mDoc.textContent = ctx.t('game.sendDoctor', { n: docs }); mDoor.textContent = ctx.t('game.closeDoor', { n: doors });
     mDoc.classList.toggle('primary', mode === 'doctor'); mDoor.classList.toggle('primary', mode === 'close');
-    ctx.hud('Day', `${Math.min(s.day, DAYS)}/${DAYS}`); ctx.hud('Sick', s.st.filter((v) => v === 1).length); ctx.hud('Lost', `${gone(s)}/${LOSE_AT}`);
+    ctx.hud('hud.day', `${Math.min(s.day, DAYS)}/${DAYS}`); ctx.hud('hud.sick', s.st.filter((v) => v === 1).length); ctx.hud('hud.lost', `${gone(s)}/${LOSE_AT}`);
   }
   /** Player action: apply the selected tool to a house. */
   function act(i: number, m: 'doctor' | 'close' = mode): void {
     if (ctx.finished || s.st[i] === 3) return;
     if (m === 'doctor') {
-      if (s.st[i] !== 1 || docs < 1) { note.textContent = 'The doctor can only treat a sick house, once a day.'; return; }
-      s.st[i] = 2; docs--; ctx.sfx('good'); note.textContent = `House ${i + 1} treated and recovered.`;
+      if (s.st[i] !== 1 || docs < 1) { ctx.bind(note, 'game.doctorOnlySick'); return; }
+      s.st[i] = 2; docs--; ctx.sfx('good'); ctx.bind(note, 'game.treated', { n: i + 1 });
     } else if (s.cl[i]) { s.cl[i] = false; doors++; }
-    else if (doors > 0) { s.cl[i] = true; doors--; ctx.sfx('tap'); note.textContent = `House ${i + 1} is shut: it cannot catch or pass the fever today.`; }
-    else { note.textContent = 'No doors left today. Tap a closed house to reopen it.'; return; }
+    else if (doors > 0) { s.cl[i] = true; doors--; ctx.sfx('tap'); ctx.bind(note, 'game.shut', { n: i + 1 }); }
+    else { ctx.bind(note, 'game.noDoors'); return; }
     render();
   }
   function endDay(): void {
@@ -77,11 +79,11 @@ export default function feverTown(ctx: Ctx): Instance {
     const before = s.st.filter((v) => v === 1).length;
     s = step(s); docs = 1; doors = 2; ever = Math.max(ever, 0);
     ever += s.st.filter((v, i) => v === 1 && s.sd[i] === 0).length;
-    note.textContent = `Day ${s.day - 1} over. ${before} were sick going in.`; ctx.sfx('tick'); render();
+    ctx.bind(note, 'game.dayOver', { day: s.day - 1, count: before }); ctx.sfx('tick'); render();
     const lost = gone(s), sick = s.st.filter((v) => v === 1).length;
     const score = Math.max(0, (COLS * ROWS - lost) * 80 + (COLS * ROWS - ever) * 40);
-    if (lost >= LOSE_AT) ctx.finish({ result: 'lose', score: 0, title: 'The town empties', detail: `${lost} houses were lost to the fever by day ${s.day - 1}.` });
-    else if (s.day > DAYS || sick === 0) ctx.finish({ result: 'win', score, title: 'The fever breaks', detail: `${COLS * ROWS - lost} houses stand. ${ever} cases in all, ${lost} lost.` });
+    if (lost >= LOSE_AT) ctx.finish({ result: 'lose', score: 0, title: 'game.loseTitle', detail: 'game.loseSummary', params: { count: lost, day: s.day - 1 } });
+    else if (s.day > DAYS || sick === 0) ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: COLS * ROWS - lost, cases: ever, lost } });
   }
 
   function best(a: Sim): { doc: number; c: number[] } {
@@ -127,7 +129,7 @@ export default function feverTown(ctx: Ctx): Instance {
       const st = Array(COLS * ROWS).fill(0);
       let c = 0; while (c < 2) { const i = Math.floor(rand() * st.length); if (st[i] === 0 && adj[i].length) { st[i] = 1; c++; } }
       s = { st, sd: Array(st.length).fill(0), cl: Array(st.length).fill(false), day: 1 };
-      docs = 1; doors = 2; mode = 'doctor'; ever = 2; note.textContent = 'Pick a tool, tap houses, then end the day. Sick houses pass the fever along lanes.'; render();
+      docs = 1; doors = 2; mode = 'doctor'; ever = 2; ctx.bind(note, 'game.intro'); render();
     },
     probe: () => ({ day: s.day, st: s.st.join(''), cl: s.cl.map((b) => +b).join(''), docs, doors }),
     play(kind: Result) {

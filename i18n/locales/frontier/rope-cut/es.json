@@ -1,0 +1,42 @@
+{
+  "how": "Desliza el dedo por una cuerda, o pulsa su número, para cortarla. El farol se balancea con las que quedan. Calcula bien el último corte para que caiga en el cuenco de la lámpara. Tres faroles para tres patios; las estrellas dan puntos extra.",
+  "controls": [
+    {
+      "keys": [
+        "Deslizar",
+        "Tocar cuerda"
+      ],
+      "action": "Cortar una cuerda"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Cortar la cuerda por su número"
+    }
+  ],
+  "hud": {
+    "yard": "Patio",
+    "lanterns": "Faroles"
+  },
+  "game": {
+    "lamp": "LÁMPARA",
+    "lit": "¡Encendida!",
+    "lost": "Uno perdido",
+    "winTitle": "La lámpara está encendida",
+    "winDetail": {
+      "one": "Los {yards} patios superados con {count} farol de sobra.",
+      "many": "Los {yards} patios superados con {count} faroles de sobra.",
+      "other": "Los {yards} patios superados con {count} faroles de sobra."
+    },
+    "loseTitle": "Sin faroles",
+    "loseDetail": "El último farol se perdió en el patio {yard}."
+  },
+  "pad": {
+    "cut1": "Cortar 1",
+    "cut2": "Cortar 2",
+    "cut3": "Cortar 3"
+  }
+}

@@ -3,8 +3,8 @@
   "title": "Trail Events",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:36:50.277Z",
-  "base": "built output",
+  "at": "2026-12-13T18:00:23.791Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/trail-events/"
+      "detail": "http://localhost:5416/games/trail-events/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":420,\"title\":\"Journey’s end\",\"detail\":\"You reached the last stop with 1, 6, 4 in food, water and morale.\"}"
+      "detail": "{\"result\":\"win\",\"score\":420,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"food\":1,\"water\":6,\"morale\":4}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":280,\"title\":\"The wagons stall\",\"detail\":\"Food ran out at stop 7. Mountain: The view from the pass lifts spirits.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":280,\"title\":\"game.loseTitle\",\"detail\":\"out.food\",\"params\":{\"stop\":7,\"log\":\"Mountain: The view from the pass lifts spirits.\"}}"
     },
     {
       "name": "mobile first screen fits",

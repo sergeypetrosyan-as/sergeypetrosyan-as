@@ -1,0 +1,46 @@
+{
+  "how": "Touchez une rigole de pierre pour la tourner d’un quart de tour. L’eau de la source ne coule que dans les rigoles reliées : reliez la source à chaque abreuvoir avant d’être à court de rotations.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Tourner une rigole"
+    },
+    {
+      "keys": [
+        "Flèches",
+        "Entrée"
+      ],
+      "action": "Curseur, rotation"
+    }
+  ],
+  "hud": {
+    "level": "Niveau",
+    "turnsLeft": "Rotations",
+    "troughs": "Abreuvoirs"
+  },
+  "tile": {
+    "spring": "Source, rangée {row}, colonne {col}",
+    "fullTrough": "Abreuvoir plein, rangée {row}, colonne {col}",
+    "emptyTrough": "Abreuvoir vide, rangée {row}, colonne {col}",
+    "channel": "Rigole, rangée {row}, colonne {col}"
+  },
+  "game": {
+    "hint": "Touchez une rigole pour la tourner. Le filet lumineux montre où l’eau coule déjà.",
+    "nextTown": "Abreuvoirs remplis. Prochaine étape : une ville plus grande.",
+    "winTitle": "De l’eau partout",
+    "winDetail": {
+      "one": "Tous les abreuvoirs sont pleins, avec {count} rotation d’avance.",
+      "many": "Tous les abreuvoirs sont pleins, avec {count} rotations d’avance.",
+      "other": "Tous les abreuvoirs sont pleins, avec {count} rotations d’avance."
+    },
+    "loseTitle": "La source est tarie",
+    "loseDetail": {
+      "one": "Plus de rotations au niveau {level}. Abreuvoirs pleins : {full} sur {count}.",
+      "many": "Plus de rotations au niveau {level}. Abreuvoirs pleins : {full} sur {count}.",
+      "other": "Plus de rotations au niveau {level}. Abreuvoirs pleins : {full} sur {count}."
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL — a time-lens game",
+    "description": "UNFALL: the city of Vesper ends tonight. Hold a circle where time runs backward to get Ilo, a small courier, to the lighthouse. Every second you take back costs her lantern."
+  },
+  "a11y": {
+    "view": "UNFALL game view"
+  },
+  "title": {
+    "eyebrow": "A time-lens game",
+    "tagline": "Vesper ends tonight. You can take a few seconds back.",
+    "premise": "Ilo, a small courier, is carrying the last light of the city to the lighthouse. You can’t steer her. You can only hold a circle where time runs backward.",
+    "begin": "Begin the night",
+    "continueTo": "Continue: {district}",
+    "districts": "Districts",
+    "controlsAim": "Aim with the mouse or a finger. Hold to turn time back.",
+    "controlsKeys": "Wheel or <kbd>Q</kbd> <kbd>E</kbd> resize the circle. Keyboard: arrows move it, <kbd>Space</kbd> holds it.",
+    "best": "Best ending so far: {percent} of the light kept."
+  },
+  "districts": {
+    "title": "Districts",
+    "sub": "Replay any district you’ve reached. Your most recent result in each one decides the ending.",
+    "locked": "Not reached yet",
+    "bestBorrowed": "{seconds} s borrowed"
+  },
+  "settings": {
+    "music": "Music",
+    "sfx": "Sound effects",
+    "mute": "Mute everything",
+    "reducedMotion": "Reduce motion (no shake, no drifting ash)"
+  },
+  "intro": {
+    "count": "District {index} of {total}",
+    "quote": "“{line}”",
+    "skip": "Click or press <kbd>Enter</kbd> to start"
+  },
+  "hud": {
+    "lantern": "Lantern",
+    "lanternTip": "The lantern Ilo carries. Every second you borrow dims it.",
+    "spare": "{seconds} s to spare",
+    "noSpare": "No time to spare",
+    "lensSmall": "Small circle",
+    "lensMedium": "Medium circle",
+    "lensLarge": "Large circle"
+  },
+  "messages": {
+    "spark": "A lost second, found: +{seconds} s to spare.",
+    "rewindHer": "Rewind her!",
+    "deathTip": "Ilo is coming apart. Hold the circle over her to undo it.",
+    "budgetEmpty": "No time left to spare. Sparks give some back."
+  },
+  "pause": {
+    "title": "Paused",
+    "restart": "Restart district",
+    "quit": "Quit to title"
+  },
+  "failed": {
+    "title": "Ilo didn’t make it",
+    "retry": "Try again <kbd>R</kbd>",
+    "fell": "She fell, and you let go of her past too soon.",
+    "crushed": "A press came down on her.",
+    "struck": "A falling sign caught her.",
+    "erased": "The Hush reached her.",
+    "unknown": "She came apart."
+  },
+  "complete": {
+    "crossed": "{district}, crossed",
+    "borrowed": "Seconds borrowed",
+    "sparks": "Sparks found",
+    "time": "Time",
+    "seconds": "{seconds} s",
+    "yourBest": "Your best",
+    "best": "Best {seconds} s",
+    "sparksValue": "{found} of {total}",
+    "next": "Next district",
+    "climb": "Climb the lighthouse",
+    "replay": "Replay to borrow less"
+  },
+  "ending": {
+    "again": "Live the night again",
+    "stats": "You borrowed {seconds} seconds tonight. {percent} of the light reached the lighthouse.",
+    "dawn": {
+      "title": "Dawn",
+      "text": "The lantern was nearly full. When the lighthouse took it, the light went out across the bay and found every street, every window, every name. Vesper ended, but nothing of it was forgotten."
+    },
+    "lantern": {
+      "title": "Lantern",
+      "text": "The lighthouse kept what she carried: the streets, the signs, the shape of the harbor. The faces are gone. Someone will still know there was a city here."
+    },
+    "ember": {
+      "title": "Ember",
+      "text": "There was almost nothing left in the lantern. The lighthouse kept one street and one word on one sign. It is enough to start a story, if anyone comes looking."
+    }
+  },
+  "fatal": {
+    "title": "This browser can’t draw UNFALL",
+    "noCanvas": "Canvas 2D is unavailable. Try a recent Chrome, Edge, Firefox or Safari.",
+    "startFailed": "UNFALL failed to start. Details are in the browser console."
+  },
+  "world": {
+    "goalOnward": "ONWARD",
+    "goalFinal": "LIGHTHOUSE"
+  },
+  "levels": {
+    "tram": {
+      "name": "The Last Tram",
+      "line": "The tram isn’t coming. I’ll walk.",
+      "hints": {
+        "walk": "This is Ilo. She walks on her own, and stops when the way ahead is broken.",
+        "hold": "Hold the mouse button over the broken bridge. Inside the circle, time runs backward.",
+        "release": "Let go once she’s across. Whatever you rewound will fall again, in its own time."
+      }
+    },
+    "signs": {
+      "name": "Signs of Leaving",
+      "line": "The signs keep falling. Some of them help.",
+      "hints": {
+        "lift": "Lift the sign back up, but keep the circle above Ilo’s head.",
+        "letFall": "Not everything needs saving. Watch this one land."
+      }
+    },
+    "glass": {
+      "name": "Glass Bridge",
+      "line": "When you turn the clock near me, I forget my last steps. Keep your circle ahead of me.",
+      "hints": {
+        "rebuild": "The glass gives way behind her. Rebuild the missing pane before she gets there.",
+        "touch": "If the circle touches Ilo, she walks backward through her own steps."
+      }
+    },
+    "hush": {
+      "name": "The Hush",
+      "line": "The Hush reached the harbor an hour ago. It doesn’t stop. You can only hold it back.",
+      "hints": {
+        "behind": "Behind you: the Hush. Put the circle on its edge to push it back."
+      }
+    },
+    "market": {
+      "name": "Clockwork Market",
+      "line": "The market clocks are running backward too. Someone is borrowing seconds.",
+      "hints": {
+        "press": "Hold a press up by rewinding it. Small circles cost less.",
+        "lift": "Rewinding the lift sends it the other way."
+      }
+    },
+    "freefall": {
+      "name": "Freefall",
+      "line": "My lantern gets dimmer every time you help me. Did you notice?",
+      "hints": {
+        "catch": "This floor won’t hold if she stops. If she falls, catch her: rewind the fall."
+      }
+    },
+    "reveal": {
+      "name": "The Last Bridge",
+      "line": "It’s the lantern. Every second you take back comes out of it, and that light is all of Vesper that’s left."
+    },
+    "lighthouse": {
+      "name": "The Lighthouse",
+      "line": "The lighthouse keeps whatever light reaches it. Let’s go."
+    }
+  },
+  "billboards": {
+    "lastTram": "LAST TRAM 23:58",
+    "serviceEnds": "SERVICE ENDS TONIGHT",
+    "thankYou": "THANK YOU FOR LIVING HERE",
+    "mindGap": "MIND THE GAP",
+    "harborClosed": "HARBOR LINE CLOSED",
+    "evacuate": "EVACUATE BY SEA",
+    "alreadyQuiet": "IT IS ALREADY QUIET",
+    "openUntilEnd": "OPEN UNTIL THE END",
+    "clocksHalfPrice": "ALL CLOCKS HALF PRICE",
+    "dontLookDown": "DON’T LOOK DOWN",
+    "lightYouSave": "THE LIGHT YOU SAVE IS THE LIGHT YOU KEEP",
+    "everySecond": "EVERY SECOND YOU TAKE BACK",
+    "fromLantern": "COMES FROM HER LANTERN",
+    "spendWell": "SPEND IT WELL",
+    "keepLight": "KEEP THE LIGHT"
+  },
+  "signs": {
+    "stay": "STAY",
+    "leave": "LEAVE",
+    "noWayBack": "NO WAY BACK",
+    "fall": "FALL",
+    "rememberUs": "REMEMBER US"
+  }
+}

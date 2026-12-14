@@ -1,0 +1,30 @@
+{
+  "how": "Turn a ring left or right to line its gap up under the rose marker at the top. Every ring drags one neighbour along, so plan your turns.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Turn a ring one notch"
+    }
+  ],
+  "hud": {
+    "orrery": "Orrery",
+    "turnsLeft": "Turns left"
+  },
+  "game": {
+    "ringsAria": "Nested rings with gaps",
+    "ring": "Ring {n}",
+    "aligned": "aligned",
+    "turnLeftAria": "Turn ring {n} left",
+    "turnRightAria": "Turn ring {n} right",
+    "dragsSame": "Also turns ring {n} the same way.",
+    "dragsOther": "Also turns ring {n} the other way.",
+    "intro": "Line every gap up under the rose marker at the top. Each turn costs one.",
+    "alignedNote": "Aligned! The star shines through.",
+    "winTitle": "The orrery turns true",
+    "winDetail": "All three orreries aligned.",
+    "loseTitle": "Out of turns",
+    "loseDetail": "The gaps stayed crooked on orrery {n}. Check which ring each one drags."
+  }
+}

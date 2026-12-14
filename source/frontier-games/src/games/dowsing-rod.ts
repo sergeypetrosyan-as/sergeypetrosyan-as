@@ -1,10 +1,12 @@
+import { formatNumber } from '../../../../i18n/src';
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
 
 /** Dowsing Rod: a spring is buried in an 8x8 field. Each probe draws a ring whose radius is the exact distance to the spring. Find it in 6 probes. */
 const N = 8, PROBES = 6;
-const warmth = (d: number) => (d <= 1.5 ? 'Scorching' : d <= 3 ? 'Warm' : d <= 5 ? 'Cool' : 'Cold');
+/** Internal warmth id; shown through the key game.warmth.<id>. */
+const warmth = (d: number) => (d <= 1.5 ? 'scorching' : d <= 3 ? 'warm' : d <= 5 ? 'cool' : 'cold');
 const NS = 'http://www.w3.org/2000/svg';
 
 export default function dowsingRod(ctx: Ctx): Instance {
@@ -32,7 +34,8 @@ export default function dowsingRod(ctx: Ctx): Instance {
 
   const btns: HTMLButtonElement[] = [];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const b = h('button', { class: 'dr-c', type: 'button', 'data-cell': `${x},${y}`, 'aria-label': `Probe column ${x + 1}, row ${y + 1}`, onclick: () => probe(x, y) }) as HTMLButtonElement;
+    const b = h('button', { class: 'dr-c', type: 'button', 'data-cell': `${x},${y}`, onclick: () => probe(x, y) }) as HTMLButtonElement;
+    ctx.bindAttr(b, 'aria-label', 'game.probeCell', { col: x + 1, row: y + 1 });
     btns.push(b); cells.append(b);
   }
   const ring = (cx: number, cy: number, r: number, cls: string) => {
@@ -57,17 +60,17 @@ export default function dowsingRod(ctx: Ctx): Instance {
       b.replaceChildren(...(k >= 0 ? [h('b', null, probes[k].d === 0 ? '★' : k + 1)] : []));
       b.classList.toggle('win', k >= 0 && probes[k].d === 0);
     });
-    log.replaceChildren(...probes.map((p, i) => h('span', null, `${i + 1}. `, h('em', null, warmth(p.d)), ` ${p.d.toFixed(1)}`)));
-    ctx.hud('Probes left', PROBES - probes.length);
-    note.textContent = probes.length ? 'The spring lies on every ring. Where do the rings cross?' : 'Tap a square to probe it. A ring shows how far the spring is from that square.';
+    log.replaceChildren(...probes.map((p, i) => h('span', null, `${i + 1}. `, h('em', null, ctx.text(`game.warmth.${warmth(p.d)}`)), ` ${formatNumber(p.d, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`)));
+    ctx.hud('hud.probesLeft', PROBES - probes.length);
+    ctx.bind(note, probes.length ? 'game.noteCross' : 'game.noteStart');
   }
   /** The one player action: probe a square. */
   function probe(x: number, y: number): void {
     if (ctx.finished || probes.some((p) => p.x === x && p.y === y)) return;
     const d = Math.hypot(x - spring.x, y - spring.y);
     probes.push({ x, y, d }); ctx.sfx(d === 0 ? 'win' : 'tap'); render();
-    if (d === 0) ctx.finish({ result: 'win', score: (PROBES - probes.length + 1) * 150, title: 'Water struck', detail: `You found the spring with ${probes.length} ${probes.length === 1 ? 'probe' : 'probes'}.` });
-    else if (probes.length >= PROBES) ctx.finish({ result: 'lose', score: 0, title: 'The well runs dry', detail: `The spring was in column ${spring.x + 1}, row ${spring.y + 1}.` });
+    if (d === 0) ctx.finish({ result: 'win', score: (PROBES - probes.length + 1) * 150, title: 'game.winTitle', detail: 'game.winDetail', params: { count: probes.length } });
+    else if (probes.length >= PROBES) ctx.finish({ result: 'lose', score: 0, title: 'game.loseTitle', detail: 'game.loseDetail', params: { col: spring.x + 1, row: spring.y + 1 } });
   }
 
   return {

@@ -1,0 +1,73 @@
+{
+  "how": "Tocca i lavori nell’ordine in cui vanno costruiti. Un lavoro richiede che i suoi prerequisiti siano già fatti e deve finire entro il giorno di scadenza. Tre fienili, quattro errori concessi.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca un lavoro"
+      ],
+      "action": "Costruiscilo per primo"
+    },
+    {
+      "keys": [
+        "Tocca un lavoro fatto"
+      ],
+      "action": "Riprendilo con i successivi"
+    }
+  ],
+  "hud": {
+    "barn": "Fienile",
+    "built": "Fatti",
+    "mistakes": "Errori"
+  },
+  "job": {
+    "footing": "Fondamenta",
+    "posts": "Pali",
+    "frame": "Telaio",
+    "floor": "Pavimento",
+    "walls": "Pareti",
+    "rafters": "Travi",
+    "roof": "Tetto",
+    "doors": "Porte",
+    "loft": "Soppalco",
+    "paint": "Vernice"
+  },
+  "jobShort": {
+    "footing": "Fond.",
+    "posts": "Pali",
+    "frame": "Tel.",
+    "floor": "Pav.",
+    "walls": "Par.",
+    "rafters": "Travi",
+    "roof": "Tetto",
+    "doors": "Porte",
+    "loft": "Sopp.",
+    "paint": "Vern."
+  },
+  "game": {
+    "intro": "Righello dei giorni: tocca un lavoro qui sotto per costruirlo come prossimo. Tocca un lavoro fatto per riprenderlo con i successivi.",
+    "segAria": "{job}, giorni {from}–{to}. Rimuovi",
+    "day": "Giorno {n}",
+    "dayOf": "Giorno {n} di {total}",
+    "dur": {
+      "one": "{count} giorno",
+      "many": "{count} giorni",
+      "other": "{count} giorni"
+    },
+    "due": "scade giorno {n}",
+    "after": "dopo {jobs}",
+    "noPre": "nessun prerequisito",
+    "start": "Comincia da un lavoro che non richiede nulla prima.",
+    "rejectedNeeds": "Respinto: «{job}» richiede prima «{pre}».",
+    "rejectedLate": "Respinto: «{job}» finirebbe il giorno {day}, oltre la scadenza del giorno {due}.",
+    "built": "«{job}» fatto, giorno {day}.",
+    "next": "Fienile {n} eretto. Il prossimo è più grande.",
+    "loseTitle": "Il fienile è crollato",
+    "loseDetail": "Troppi lavori fuori ordine o oltre la scadenza.",
+    "winTitle": "Il fienile sta in piedi",
+    "winDetail": {
+      "one": "Tutti i {total} fienili eretti con {count} errore.",
+      "many": "Tutti i {total} fienili eretti con {count} errori.",
+      "other": "Tutti i {total} fienili eretti con {count} errori."
+    }
+  }
+}

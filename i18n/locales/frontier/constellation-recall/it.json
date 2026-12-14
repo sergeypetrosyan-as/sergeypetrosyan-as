@@ -1,0 +1,44 @@
+{
+  "how": "Una figura brilla per qualche secondo tra le stelle, con le stelle numerate in ordine. Quando svanisce, tocca le stesse stelle nello stesso ordine. Tre tocchi sbagliati chiudono la notte.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic",
+        "Enter"
+      ],
+      "action": "Scegli una stella"
+    },
+    {
+      "keys": [
+        "Me la ricordo"
+      ],
+      "action": "Chiudi prima l’anteprima"
+    }
+  ],
+  "hud": {
+    "night": "Notte",
+    "lives": "Vite"
+  },
+  "game": {
+    "fieldAria": "Campo stellare",
+    "ready": "Me la ricordo",
+    "memorise": "Memorizza la figura luminosa e l’ordine delle sue stelle.",
+    "recall": {
+      "one": "Tocca la {count} stella nello stesso ordine.",
+      "many": "Tocca le {count} di stelle nello stesso ordine.",
+      "other": "Tocca le {count} stelle nello stesso ordine."
+    },
+    "whole": "La figura è completa.",
+    "wrong": "Questa non è la stella {n} della figura.",
+    "starAria": "Stella {n}",
+    "loseTitle": "La figura svanisce",
+    "loseDetail": "Hai perso la figura nella notte {night}.",
+    "winTitle": "Ogni figura ricordata",
+    "winDetail": {
+      "one": "Tutte le {rounds} costellazioni ridisegnate, con {count} vita rimasta.",
+      "many": "Tutte le {rounds} costellazioni ridisegnate, con {count} di vite rimaste.",
+      "other": "Tutte le {rounds} costellazioni ridisegnate, con {count} vite rimaste."
+    }
+  }
+}

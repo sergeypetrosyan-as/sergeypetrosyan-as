@@ -1,0 +1,63 @@
+{
+  "how": "Kendi kuyularından birine dokun, tohumlarını al ve tahta boyunca sıradaki her kuyuya birer tane bırak. Son tohum hazinene düşerse yeniden oynarsın; kendi boş kuyuna düşerse karşıdaki tohumları alırsın.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Bir kuyuyu ek"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Numarayla kuyu ek"
+    }
+  ],
+  "hud": {
+    "match": "Maç",
+    "you": "Sen",
+    "rival": "Rakip"
+  },
+  "game": {
+    "rivalStore": "Rakibin hazinesi",
+    "yourStore": "Senin hazinen",
+    "rivalWay": "rakip bu yöne eker",
+    "yourWay": "sen bu yöne ekersin",
+    "yourPit": {
+      "one": "Kuyun {n}, {count} tohum",
+      "other": "Kuyun {n}, {count} tohum"
+    },
+    "rivalPit": {
+      "one": "Rakip kuyusu {n}, {count} tohum",
+      "other": "Rakip kuyusu {n}, {count} tohum"
+    },
+    "yourMove": "Sıra sende",
+    "youCapture": "{n} tohum aldın!",
+    "rivalCaptures": "Rakip {n} tohum aldı!",
+    "youAgain": "Yeniden oynuyorsun.",
+    "rivalAgain": "Rakip yeniden oynuyor.",
+    "matchWon": "Maçı {you}-{rival} kazandın. Daha usta bir rakip oturuyor.",
+    "winTitle": "İki rakip de yenildi",
+    "drawTitle": "Beraberlik yetmez",
+    "loseTitle": "Kuyuları rakip aldı"
+  },
+  "rivals": {
+    "apprentice": {
+      "thinking": "Çırak düşünüyor…",
+      "versus": "Rakibin çırak. Ekmek için kendi kuyularından birini seç (alt sıra).",
+      "won": "Çırağı {you}-{rival} yendin.",
+      "lost": "Çırağa karşı {you}-{rival}."
+    },
+    "sharp": {
+      "thinking": "Usta rakip düşünüyor…",
+      "versus": "Rakibin usta. Ekmek için kendi kuyularından birini seç (alt sıra).",
+      "won": "Usta rakibi {you}-{rival} yendin.",
+      "lost": "Usta rakibe karşı {you}-{rival}."
+    }
+  }
+}

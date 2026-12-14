@@ -1,0 +1,41 @@
+{
+  "how": "Wische über ein Seil oder drücke seine Nummer, um es zu kappen. Die Laterne schwingt an den übrigen Seilen. Setze den letzten Schnitt so, dass sie in die Lampenschale fällt. Drei Laternen für drei Höfe; Sterne bringen Bonuspunkte.",
+  "controls": [
+    {
+      "keys": [
+        "Wischen",
+        "Seil antippen"
+      ],
+      "action": "Ein Seil kappen"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Seil über seine Nummer kappen"
+    }
+  ],
+  "hud": {
+    "yard": "Hof",
+    "lanterns": "Laternen"
+  },
+  "game": {
+    "lamp": "LAMPE",
+    "lit": "Brennt!",
+    "lost": "Eine verloren",
+    "winTitle": "Die Lampe brennt",
+    "winDetail": {
+      "one": "Alle {yards} Höfe geschafft, {count} Laterne übrig.",
+      "other": "Alle {yards} Höfe geschafft, {count} Laternen übrig."
+    },
+    "loseTitle": "Keine Laternen mehr",
+    "loseDetail": "Die letzte Laterne ging in Hof {yard} verloren."
+  },
+  "pad": {
+    "cut1": "Kappen 1",
+    "cut2": "Kappen 2",
+    "cut3": "Kappen 3"
+  }
+}

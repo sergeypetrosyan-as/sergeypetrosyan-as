@@ -35,7 +35,7 @@ export default function saltMirage(ctx: Ctx): Instance {
     @media (prefers-reduced-motion:reduce){.sm-c,.sm-c::after{animation:none!important}}
     .sm-key{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font:600 .82rem var(--mw-font-slab);color:var(--mw-ash)}
   `);
-  ctx.root.append(style, h('div', { class: 'sm' }, board, h('div', { class: 'sm-key' }, h('span', null, '✦ sign post'), h('span', null, '◎ shimmering pool'), h('span', null, '● you')), note));
+  ctx.root.append(style, h('div', { class: 'sm' }, board, h('div', { class: 'sm-key' }, h('span', null, '✦ ', ctx.text('game.keySign')), h('span', null, '◎ ', ctx.text('game.keyPool')), h('span', null, '● ', ctx.text('game.keyYou'))), note));
 
   const free = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < S && y < S && !pools.some((p) => p.x === x && p.y === y) && !signs.some((s) => s.x === x && s.y === y) && !(x === Math.floor(S / 2) && y === S - 1);
   const poolAt = (x: number, y: number): Pool | undefined => pools.find((p) => p.x === x && p.y === y);
@@ -58,14 +58,14 @@ export default function saltMirage(ctx: Ctx): Instance {
   }
   const dist = (a: { x: number; y: number }, b: { x: number; y: number }): number => pathTo(a.x, a.y, b.x, b.y)?.length ?? 99;
 
-  function hud(): void { ctx.hud('Flat', `${flat + 1}/${FLATS.length}`); ctx.hud('Canteen', steps); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.flat', `${flat + 1}/${FLATS.length}`); ctx.hud('hud.canteen', steps); ctx.hud('common:score', score); }
   function render(): void {
     const cells: HTMLElement[] = [];
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
       const p = poolAt(x, y), sg = signs.find((s) => s.x === x && s.y === y), me = x === px && y === py;
       const cls = ['sm-c', trail.has(`${x},${y}`) ? 'trail' : '', sg ? `sign${sg.read ? ' read' : ''}` : '', p ? `pool${p.gone ? ' gone' : ''}` : '', me ? 'me' : ''].filter(Boolean).join(' ');
-      const label = me ? 'You' : p ? (p.gone ? 'Dissolved mirage' : 'Shimmering pool') : sg ? (sg.read ? `Sign pointing ${ARROW[sg.d.join(',')]}` : 'Unread sign') : 'Salt';
-      cells.push(h('button', { class: cls, type: 'button', 'data-x': x, 'data-y': y, 'aria-label': `${label}, column ${x + 1} row ${y + 1}`, onclick: () => goTo(x, y) }, me ? '●' : p ? (p.gone ? '✕' : '◎') : sg ? (sg.read ? ARROW[sg.d.join(',')] : '✦') : ''));
+      const label = me ? ctx.t('game.tile.you') : p ? ctx.t(p.gone ? 'game.tile.mirage' : 'game.tile.pool') : sg ? (sg.read ? ctx.t('game.tile.sign', { arrow: ARROW[sg.d.join(',')] }) : ctx.t('game.tile.unread')) : ctx.t('game.tile.salt');
+      cells.push(h('button', { class: cls, type: 'button', 'data-x': x, 'data-y': y, 'aria-label': ctx.t('game.tileAria', { what: label, col: x + 1, row: y + 1 }), onclick: () => goTo(x, y) }, me ? '●' : p ? (p.gone ? '✕' : '◎') : sg ? (sg.read ? ARROW[sg.d.join(',')] : '✦') : ''));
     }
     grid.style.gridTemplateColumns = `repeat(${S},1fr)`; grid.style.gridTemplateRows = `repeat(${S},1fr)`;
     grid.replaceChildren(...cells);
@@ -104,7 +104,7 @@ export default function saltMirage(ctx: Ctx): Instance {
       steps = Math.ceil(best * 1.45) + 5 + flat * 2;
       break;
     }
-    note.textContent = 'Tap a tile (or use arrows) to walk. Step on a ✦ sign to read where it points. Signs that lead to the same pool can be trusted.';
+    ctx.bind(note, 'game.rules');
     render(); hud();
   }
   /** One step onto a neighbouring tile; reads signs and tests pools. */
@@ -114,13 +114,13 @@ export default function saltMirage(ctx: Ctx): Instance {
     if (x < 0 || y < 0 || x >= S || y >= S) return false;
     px = x; py = y; steps--; trail.add(`${x},${y}`); ctx.sfx('tick');
     const p = poolAt(x, y), sg = signs.find((s) => s.x === x && s.y === y);
-    if (sg && !sg.read) { sg.read = true; note.textContent = `The sign points ${ARROW[sg.d.join(',')]}. A dotted line follows it.`; }
+    if (sg && !sg.read) { sg.read = true; ctx.bind(note, 'game.signPoints', { arrow: ARROW[sg.d.join(',')] }); }
     if (p && !p.gone) {
-      if (p.real) { score += 300 + steps * 10; ctx.sfx('good'); note.textContent = 'Real water!'; adv = 0; hud(); render(); return true; }
-      p.gone = true; steps -= MIRAGE_COST; ctx.sfx('bad'); note.textContent = `A mirage! It dissolves and costs ${MIRAGE_COST} steps of water.`;
+      if (p.real) { score += 300 + steps * 10; ctx.sfx('good'); ctx.bind(note, 'game.realWater'); adv = 0; hud(); render(); return true; }
+      p.gone = true; steps -= MIRAGE_COST; ctx.sfx('bad'); ctx.bind(note, 'game.mirage', { count: MIRAGE_COST });
     }
     hud(); render();
-    if (steps <= 0) ctx.finish({ result: 'lose', score, title: 'The canteen ran dry', detail: `You ran out of water on flat ${flat + 1}. Trust the signs that agree.` });
+    if (steps <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { flat: flat + 1 } });
     return true;
   }
   /** Tap action: walk the shortest path (around pools) to a tile, stopping if the run ends. */
@@ -132,10 +132,11 @@ export default function saltMirage(ctx: Ctx): Instance {
   function update(dt: number): void {
     if (adv < 0 || ctx.finished) return;
     adv += dt;
-    if (adv > 1) { flat++; if (flat >= FLATS.length) { flat = FLATS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'Water at last', detail: 'You found the real water on all three flats.' }); } else build(); }
+    if (adv > 1) { flat++; if (flat >= FLATS.length) { flat = FLATS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary' }); } else build(); }
   }
   ctx.keys({ ArrowUp: (d) => d && step(0, -1), ArrowDown: (d) => d && step(0, 1), ArrowLeft: (d) => d && step(-1, 0), ArrowRight: (d) => d && step(1, 0) });
   ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: 'ArrowUp', label: '↑' }, { key: 'ArrowDown', label: '↓' }, { key: 'ArrowRight', label: '→' }]);
+  ctx.onLang(() => { if (pools.length) render(); }); // tile labels are composed at render time
   ctx.loop(update, () => {});
 
   return {

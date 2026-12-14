@@ -42,6 +42,8 @@ import { applyPerks, applySave, buildSave, summarise } from './SaveData';
 import { Social, type OverlayHost } from './Social';
 import { loadGame, loadRecords, loadSettings, recordRun, resetRecords, saveGame, saveSettings, type Records, type Settings } from './Storage';
 import { Wanted } from './Wanted';
+import { bindText, onLangChange } from '../../../../i18n/src';
+import { money, num, t } from '../i18n';
 
 type Phase = 'title' | 'playing' | 'paused' | 'overlay' | 'ended';
 
@@ -113,7 +115,7 @@ export class Game implements OverlayHost {
       onNewGame: () => game?.newGame(),
       onContinue: () => game?.continueGame(),
       onResume: () => game?.resume(),
-      onSaveGame: () => { game?.saveNow('Game saved'); game?.refreshPause(); },
+      onSaveGame: () => { game?.saveNow(t('toasts.gameSaved')); game?.refreshPause(); },
       onQuit: () => game?.toTitle(),
       onSettings: (s) => game?.applySettings(s),
       onResetRecords: () => game?.resetArenaRecords(),
@@ -141,13 +143,13 @@ export class Game implements OverlayHost {
       menus.setLoading(fraction, label);
       await yieldToMain();
     }, preset.poolLights);
-    menus.setLoading(0.8, 'Waking the townsfolk');
+    menus.setLoading(0.8, 'loading.wakingTown');
     await yieldToMain();
     game = new Game(canvas, renderer, scene, world, menus, settings);
-    menus.setLoading(0.95, 'Lighting the lamps');
+    menus.setLoading(0.95, 'loading.lightingLamps');
     await yieldToMain();
     world.environment.bakeEnvironment(renderer);
-    menus.setLoading(1, 'Ready');
+    menus.setLoading(1, 'loading.ready');
     return game;
   }
 
@@ -191,12 +193,12 @@ export class Game implements OverlayHost {
       onLevel: (level, rose) => {
         if (rose) {
           c.audio.heat(level);
-          if (level === 1) c.hud.toast('The marshals are looking for you.', 'warn');
+          if (level === 1) c.hud.toast(t('toasts.marshalsLooking'), 'warn');
         }
       },
       onCleared: () => {
         c.audio.heatClear();
-        c.hud.toast('The heat is off.', 'good');
+        c.hud.toast(t('toasts.heatOff'), 'good');
       },
       onLawSpawn: (x, z) => {
         if (Math.hypot(x - c.player.position.x, z - c.player.position.z) < 60) c.audio.spawnWhoosh();
@@ -215,7 +217,7 @@ export class Game implements OverlayHost {
     this.encounters = new Encounters(c);
     this.rules.init();
     c.hostiles.onCampCleared = (id) => {
-      c.hud.banner({ kicker: 'CAMP CLEARED', title: id === 'gulch' ? 'SCORPION GULCH' : 'BLACKWATER FIELD', sub: '+$200', tone: 'discover' });
+      c.hud.banner({ kicker: t('banners.campCleared'), title: id === 'gulch' ? 'SCORPION GULCH' : 'BLACKWATER FIELD', sub: `+${money(200)}`, tone: 'discover' });
       c.addCash(200);
       c.progress.addHonor(3);
       c.progress.count('campsCleared');
@@ -226,7 +228,7 @@ export class Game implements OverlayHost {
     };
     this.hudSync.onHour = (hour) => {
       if (this.phase === 'playing') this.ambient.hourBell(c.player.position.x, c.player.position.z);
-      if (hour === 12 && this.phase === 'playing' && Math.hypot(c.player.position.x + 315, c.player.position.z) < 90) c.hud.toast('High noon. Someone on Main Street is looking for a duel.', 'info');
+      if (hour === 12 && this.phase === 'playing' && Math.hypot(c.player.position.x + 315, c.player.position.z) < 90) c.hud.toast(t('toasts.highNoon'), 'info');
     };
     c.env.onThunder = (d) => c.audio.thunder(d);
 
@@ -257,7 +259,7 @@ export class Game implements OverlayHost {
       c.progress.cash += Math.round(amount);
       c.progress.count('earned', amount);
       c.audio.cash();
-      if (label) c.hud.toast(`${label}: +$${Math.round(amount)}`, 'cash');
+      if (label) c.hud.toast(`${label}: +${money(amount)}`, 'cash');
     };
     c.noise = (x, z, radius) => {
       c.npcs.alarm(x, z, radius * 0.95);
@@ -288,6 +290,8 @@ export class Game implements OverlayHost {
       c.hud.fade(1, seconds);
     };
     c.refreshLoadout = () => this.hudSync.refreshLoadout();
+    onLangChange(() => this.relocalize());
+    onLangChange(() => this.relocalize());
     c.setDesertTraffic = (on) => {
       const preset = QUALITY_PRESETS[this.settings.quality];
       c.traffic.setCounts(preset.cityTraffic, on ? preset.desertTraffic : 0);
@@ -347,7 +351,7 @@ export class Game implements OverlayHost {
     on(this.canvas, 'webglcontextlost', (e) => {
       e.preventDefault();
       cancelAnimationFrame(this.raf);
-      document.getElementById('fatalText')!.textContent = 'The graphics context was lost. Reload the page to continue.';
+      bindText(document.getElementById('fatalText')!, 'mystical-western-vice:fatal.contextLost');
       document.getElementById('fatal')!.classList.remove('hidden');
     });
   }
@@ -514,12 +518,12 @@ export class Game implements OverlayHost {
     c.cinematic(true);
     c.cam.playShot(shotOf([58, 20, 62], [40, 7, 34], [22, 2, 12], 7, 46), 0);
     c.director.say([
-      you('Vice. Last city before the Red Basin.'),
-      you('Doc said a mechanic named Juno would have a car waiting. Start there.'),
+      you('intro.line1'),
+      you('intro.line2'),
     ], () => {
       c.cinematic(false);
       c.cam.setMode('foot', 1.4);
-      c.hud.banner({ kicker: 'MYSTICAL WESTERN VICE', title: 'NIGHTFALL', sub: 'Day 1 · Palmwave Plaza', tone: 'mission' });
+      c.hud.banner({ kicker: 'MYSTICAL WESTERN VICE', title: t('intro.title'), sub: `${t('hud.day', { day: 1 })} · Palmwave Plaza`, tone: 'mission' });
     });
   }
 
@@ -542,9 +546,10 @@ export class Game implements OverlayHost {
 
   private canSave(): string | null {
     const c = this.c;
-    if (c.missions.active) return 'Not during a mission';
-    if (c.wanted.level > 0) return 'Not while wanted';
-    if (!c.player.alive) return 'Not now';
+    // Translation keys, shown by the pause menu.
+    if (c.missions.active) return 'pause.cantSave.mission';
+    if (c.wanted.level > 0) return 'pause.cantSave.wanted';
+    if (!c.player.alive) return 'pause.cantSave.now';
     return null;
   }
 
@@ -556,6 +561,13 @@ export class Game implements OverlayHost {
     c.hud.toast(reason, 'good');
     c.audio.save();
     return true;
+  }
+
+  /** Language switched: redraw the open pause panels, shop or dialogue and the loadout without touching the simulation. */
+  private relocalize(): void {
+    if (this.phase === 'paused') this.refreshPause();
+    this.social.relocalize();
+    this.hudSync.refreshLoadout();
   }
 
   private refreshPause(): void {
@@ -799,7 +811,7 @@ export class Game implements OverlayHost {
     this.autosave -= dt;
     if (this.autosave <= 0) {
       this.autosave = AUTOSAVE_SECONDS;
-      if (live && !v) this.saveNow('Autosaved');
+      if (live && !v) this.saveNow(t('toasts.autosaved'));
     }
     this.updateDeath(dt);
   }
@@ -816,15 +828,15 @@ export class Game implements OverlayHost {
       if (input.wasPressed('KeyR')) {
         const next = c.audio.station + 1 >= c.audio.stations.length ? -1 : c.audio.station + 1;
         c.audio.setStation(next);
-        c.hud.toast(next < 0 ? 'Radio off' : c.audio.stations[next], 'info');
+        c.hud.toast(next < 0 ? t('toasts.radioOff') : c.audio.stations[next], 'info');
       }
       if (input.wasPressed('KeyH')) {
         c.audio.honk(0);
         c.npcs.honk(v.position.x, v.position.z, Math.sin(v.heading), Math.cos(v.heading));
       }
     } else if (input.wasPressed('KeyF') && p.alive && !p.busy && !p.frozen) {
-      if (c.progress.tonics <= 0) c.hud.toast('No tonic left.', 'warn');
-      else if (p.health >= p.maxHealth) c.hud.toast('You are in one piece.', 'info');
+      if (c.progress.tonics <= 0) c.hud.toast(t('toasts.noTonic'), 'warn');
+      else if (p.health >= p.maxHealth) c.hud.toast(t('toasts.fullHealth'), 'info');
       else {
         c.progress.tonics--;
         p.play('drink', 1.5);
@@ -867,7 +879,7 @@ export class Game implements OverlayHost {
       c.progress.count('deaths');
       c.audio.wasted();
       c.audio.setEngine(false, 0, 0, 0);
-      c.hud.banner({ kicker: 'THE BASIN TAKES ITS DUE', title: 'DOWN IN THE DUST', tone: 'wasted' });
+      c.hud.banner({ kicker: t('banners.deathKicker'), title: t('banners.death'), tone: 'wasted' });
       c.missions.onPlayerDied();
       return;
     }
@@ -901,7 +913,7 @@ export class Game implements OverlayHost {
       const fee = Math.min(150, Math.round(c.progress.cash * 0.1));
       c.progress.cash -= fee;
       c.env.setTime(c.env.hour + 3, c.env.day + (c.env.hour + 3 >= 24 ? 1 : 0));
-      c.hud.toast(fee > 0 ? `${useMotel ? 'Dragged back to the Moonglow' : 'Doc Vane patched you up'}. It cost $${fee}.` : 'You come to, sore but breathing.', 'info');
+      c.hud.toast(fee > 0 ? t(useMotel ? 'toasts.respawnMotel' : 'toasts.respawnDoc', { cash: money(fee) }) : t('toasts.respawnFree'), 'info');
     }
     this.rules.snapTarget();
     this.hudSync.refreshLoadout();
@@ -1003,7 +1015,7 @@ export class Game implements OverlayHost {
     this.fpsAccum += dt;
     this.fpsFrames++;
     if (this.fpsAccum < 0.5) return;
-    this.c.hud.setFps(`${Math.round(this.fpsFrames / this.fpsAccum)} FPS`);
+    this.c.hud.setFps(t('hud.fps', { n: num(this.fpsFrames / this.fpsAccum) }));
     this.fpsAccum = 0;
     this.fpsFrames = 0;
   }

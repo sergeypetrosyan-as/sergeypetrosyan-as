@@ -1,0 +1,46 @@
+{
+  "how": "Altın külçeyi aklında tut, örtmek için dokun, yer değiştirmeler boyunca bardağını izle, sonra onu saklayan bardağa dokun. Altı tur, her biri daha hızlı; iki yanlış seçim ve üçkâğıtçı kazanır.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Boşluk"
+      ],
+      "action": "Külçeyi ört"
+    },
+    {
+      "keys": [
+        "Bardağa dokun",
+        "1–5 tuşları"
+      ],
+      "action": "Bardak seç"
+    }
+  ],
+  "hud": {
+    "round": "Tur",
+    "misses": "Iska"
+  },
+  "game": {
+    "cover": "Külçeyi ört",
+    "memorise": "Külçeyi aklında tut, sonra ört.",
+    "follow": "İzle…",
+    "whichCup": "Külçe hangi bardağın altında?",
+    "found": "Buldun!",
+    "missed": "Boş. Külçe öbür bardağın altındaydı.",
+    "foundTag": "✓ Buldun",
+    "emptyTag": "✕ Boş",
+    "hintCover": "Örtmek için herhangi bir yere dokun ya da Boşluk’a bas",
+    "hintPick": "Bir bardağa dokun ya da numarasına bas",
+    "swapsLeft": "Kalan değişim: {n}",
+    "winTitle": "Şahin gözlü",
+    "winSummary": {
+      "one": "Altı turun hepsi, {count} ıskayla.",
+      "other": "Altı turun hepsi, {count} ıskayla."
+    },
+    "loseTitle": "Üçkâğıtçı kazandı",
+    "loseSummary": {
+      "one": "İki yanlış seçim. {count} turun {n} tanesini geçtin.",
+      "other": "İki yanlış seçim. {count} turun {n} tanesini geçtin."
+    }
+  }
+}

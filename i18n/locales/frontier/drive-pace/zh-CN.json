@@ -1,0 +1,73 @@
+{
+  "how": "每天早上为牛群选择行进速度：慢走、小跑或强行。越快走得越远，但也越耗体力和水，暴风雨和酷暑会让情况更糟。十天内带着至少 70 头牛抵达市场里程碑。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "选择当天的速度"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "慢走 / 小跑 / 强行"
+    }
+  ],
+  "hud": {
+    "day": "天数",
+    "herd": "牛群"
+  },
+  "game": {
+    "day": "第 {day} 天",
+    "gain": {
+      "other": "+{count} 英里"
+    },
+    "cost": "体力 {str}，水 {water}",
+    "intro": "带着 {keep}+ 头牛抵达第 {goal} 英里。下方数字显示今天每种速度的结果。",
+    "log": {
+      "other": "第 {day} 天：{pace}。走了 {count} 英里。"
+    },
+    "winTitle": "日落前抵达市场",
+    "winDetail": {
+      "other": "走了 {miles} 英里，还剩 {count} 头牛。"
+    },
+    "loseTitle": "牛群没能赶到",
+    "tooFew": {
+      "other": "只有 {count} 头牛活了下来，至少需要 {keep} 头。"
+    },
+    "tooSlow": {
+      "other": "只走了 {miles}/{count} 英里，买家已经离开。"
+    }
+  },
+  "pace": {
+    "walk": "慢走",
+    "trot": "小跑",
+    "push": "强行"
+  },
+  "ground": {
+    "river": "河流",
+    "dry": "干旱",
+    "pass": "山口"
+  },
+  "weather": {
+    "fair": "晴朗",
+    "heat": "酷热",
+    "storm": "暴风雨"
+  },
+  "meter": {
+    "miles": "英里 /{goal}",
+    "herd": "牛群",
+    "strength": "体力",
+    "water": "水"
+  },
+  "note": {
+    "stampede": "惊群 -8。",
+    "tired": "牛群疲惫 -3。",
+    "collapse": "累垮 -6。",
+    "thirst": "干渴 -10。"
+  }
+}

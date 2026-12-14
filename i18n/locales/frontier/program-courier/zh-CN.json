@@ -1,0 +1,61 @@
+{
+  "how": "往程序里添加指令卡：前进、左转、右转或重复。按下“运行”，信使会按卡片行动，收齐所有包裹，并停在邮局。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "单击"
+      ],
+      "action": "添加卡片；点击已放的卡片可移除"
+    },
+    {
+      "keys": [
+        "↑",
+        "←",
+        "→",
+        "A",
+        "Enter"
+      ],
+      "action": "前进、左转、右转、重复、运行"
+    }
+  ],
+  "hud": {
+    "map": "地图",
+    "cards": "卡片",
+    "runs": "剩余次数"
+  },
+  "game": {
+    "card": {
+      "forward": "前进",
+      "left": "左转",
+      "right": "右转",
+      "again": "重复"
+    },
+    "mapAria": "地图",
+    "run": "运行",
+    "clear": "清空",
+    "removeCard": "移除第 {n} 张卡：{card}",
+    "intro": {
+      "other": "收齐全部 {count} 个包裹 ★，让程序在邮局结束。虚线圈是起点。"
+    },
+    "running": "运行中……",
+    "delivered": {
+      "other": "已送达，用了 {count} 张卡。"
+    },
+    "deliveredGold": {
+      "other": "已送达，用了 {count} 张卡：金徽章！"
+    },
+    "failOffice": "程序结束时信使不在邮局。",
+    "failParcels": "程序结束了，地图上还有包裹没收。",
+    "failRock": "信使撞上了岩石或地图边缘。",
+    "runsLeft": {
+      "other": "还剩 {count} 次机会。调整卡片再试一次。"
+    },
+    "winTitle": "邮件送达",
+    "winDetail": {
+      "other": "全部 {maps} 张地图通关，获得 {count} 枚金徽章。"
+    },
+    "loseTitle": "邮件误点了",
+    "loseDetail": "在第 {map} 张地图上用完了机会。"
+  }
+}

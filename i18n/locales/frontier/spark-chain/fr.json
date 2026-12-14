@@ -1,0 +1,39 @@
+{
+  "how": "Touchez une fois pour lâcher une seule étincelle sur le champ de barils de poudre qui dérivent. Chaque baril touché explose et propage le feu : choisissez l’endroit d’où une étincelle en atteint le plus.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Lâcher l’étincelle (un anneau en pointillés montre sa portée)"
+    }
+  ],
+  "hud": {
+    "level": "Niveau",
+    "lit": "Allumés"
+  },
+  "game": {
+    "aim": "Touchez une fois pour lâcher l’étincelle",
+    "watch": "Suivez la réaction en chaîne",
+    "fieldLit": "Champ embrasé",
+    "notEnough": "Pas assez de barils",
+    "goal": {
+      "one": "Objectif : {target} sur {count} baril",
+      "many": "Objectif : {target} sur {count} de barils",
+      "other": "Objectif : {target} sur {count} barils"
+    },
+    "loseTitle": "La chaîne a fait long feu",
+    "loseDetail": {
+      "one": "Niveau {level} : {count} baril allumé, il en fallait {target}.",
+      "many": "Niveau {level} : {count} de barils allumés, il en fallait {target}.",
+      "other": "Niveau {level} : {count} barils allumés, il en fallait {target}."
+    },
+    "winTitle": "Tout le champ a sauté",
+    "winDetail": {
+      "one": "{count} champ embrasé.",
+      "many": "Les {count} de champs embrasés.",
+      "other": "Les {count} champs embrasés."
+    }
+  }
+}

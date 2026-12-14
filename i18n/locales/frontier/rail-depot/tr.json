@@ -1,0 +1,63 @@
+{
+  "how": "Sandıklar avluda birikir. Tek yükleyicinin hangi treni dolduracağını seç, sonra dolu trenleri yola çıkar. Avlu taşarsa vardiya kaybedilir. Üç vardiya dayan.",
+  "controls": [
+    {
+      "keys": [
+        "Yükle’ye dokun",
+        "1 2 3"
+      ],
+      "action": "Yükleyiciyi bir trene yönelt"
+    },
+    {
+      "keys": [
+        "Gönder’e dokun",
+        "Q W E"
+      ],
+      "action": "O treni yola çıkar"
+    }
+  ],
+  "hud": {
+    "shift": "Vardiya",
+    "sent": "Gönderilen"
+  },
+  "pad": {
+    "load1": "Yükle 1",
+    "load2": "Yükle 2",
+    "load3": "Yükle 3",
+    "send1": "Gönder 1",
+    "send2": "Gönder 2",
+    "send3": "Gönder 3"
+  },
+  "cargo": {
+    "silver": "Gümüş",
+    "cattle": "Sığır",
+    "grain": "Tahıl",
+    "timber": "Kereste"
+  },
+  "train": {
+    "silver": "{g} Gümüş treni",
+    "cattle": "{g} Sığır treni",
+    "grain": "{g} Tahıl treni",
+    "timber": "{g} Kereste treni"
+  },
+  "game": {
+    "yard": "Avlu",
+    "fullSoon": "DOLMAK ÜZERE",
+    "load": "Yükle",
+    "send": "Gönder",
+    "loadAria": "{n}. perondaki trene yükle",
+    "sendAria": "{n}. perondaki treni gönder",
+    "nextTrain": "Sonraki tren {sec} sn sonra",
+    "intro": "Yükü biriken bir treni yükle, sonra gönder. Boş perona kısa sürede yeni tren gelir.",
+    "loseTitle": "Avlu taştı",
+    "loseSummary": {
+      "one": "{shift}. vardiyada yük ana hatta döküldü. {count} sandık gönderildi.",
+      "other": "{shift}. vardiyada yük ana hatta döküldü. {count} sandık gönderildi."
+    },
+    "winTitle": "Depo hiç durmadı",
+    "winSummary": {
+      "one": "Taşmadan üç vardiya; {count} sandık gönderildi.",
+      "other": "Taşmadan üç vardiya; {count} sandık gönderildi."
+    }
+  }
+}

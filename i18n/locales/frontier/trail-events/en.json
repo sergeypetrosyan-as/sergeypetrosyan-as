@@ -1,0 +1,62 @@
+{
+  "how": "At every fork pick one of three roads. Each shows its sure cost to food, water and morale, plus the dangers it might hide. Reach the ninth stop with none of the three at zero.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Take a road"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Left / middle / right road"
+    }
+  ],
+  "hud": {
+    "stop": "Stop",
+    "supplies": "Supplies"
+  },
+  "game": {
+    "intro": "Pick a road. The sure costs are shown; the trail may add a surprise.",
+    "chance": "Chance of:",
+    "percent": "{n}%",
+    "quiet": "An uneventful stretch.",
+    "loseTitle": "The wagons stall",
+    "winTitle": "Journey’s end",
+    "winDetail": "You reached the last stop with food {food}, water {water} and morale {morale}."
+  },
+  "road": {
+    "plains": "Plains",
+    "river": "River",
+    "mountain": "Mountain",
+    "town": "Town",
+    "camp": "Camp"
+  },
+  "event": {
+    "antelope": "Your hunters bring back antelope.",
+    "dustStorm": "A dust storm scours the wagons.",
+    "fish": "The river runs thick with fish.",
+    "flood": "A flood soaks the flour.",
+    "spring": "A cold spring fills every barrel.",
+    "rockslide": "A rockslide buries a supply wagon.",
+    "view": "The view from the pass lifts spirits.",
+    "thieves": "Thieves work the crowded street.",
+    "feast": "A feast and a fiddle at the saloon.",
+    "bandits": "Bandits raid the camp at night."
+  },
+  "res": {
+    "food": "Food",
+    "water": "Water",
+    "morale": "Morale"
+  },
+  "out": {
+    "food": "Food ran out at stop {stop}. {log}",
+    "water": "Water ran out at stop {stop}. {log}",
+    "morale": "Morale broke at stop {stop}. {log}"
+  }
+}

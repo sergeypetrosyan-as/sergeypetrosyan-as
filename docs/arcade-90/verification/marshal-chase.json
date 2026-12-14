@@ -3,8 +3,8 @@
   "title": "Marshal Chase",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:38:49.334Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:38.878Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/marshal-chase/"
+      "detail": "http://localhost:5406/games/marshal-chase/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":960,\"title\":\"Outlaw cornered\",\"detail\":\"Caught on all 3 maps.\"}"
+      "detail": "{\"result\":\"win\",\"score\":960,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The outlaw got away\",\"detail\":\"Map 1: out of turns after 10.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"map\":1,\"count\":10}}"
     },
     {
       "name": "mobile first screen fits",

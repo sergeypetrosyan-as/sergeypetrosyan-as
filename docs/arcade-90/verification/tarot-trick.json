@@ -3,8 +3,8 @@
   "title": "Tarot Trick",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:38:44.220Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:08.346Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/tarot-trick/"
+      "detail": "http://localhost:5405/games/tarot-trick/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"Fortune favours you\",\"detail\":\"You took 2 of 2 hands (last hand 6 to 3 stars).\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.summary\",\"params\":{\"wins\":2,\"count\":2,\"me\":6,\"foe\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":300,\"title\":\"The rival reads the cards\",\"detail\":\"You took 0 of 2 hands (last hand 1 to 8 stars).\"}"
+      "detail": "{\"result\":\"lose\",\"score\":300,\"title\":\"game.loseTitle\",\"detail\":\"game.summary\",\"params\":{\"wins\":0,\"count\":2,\"me\":1,\"foe\":8}}"
     },
     {
       "name": "mobile first screen fits",

@@ -3,8 +3,8 @@
   "title": "Shell Game",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:37:43.453Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:44.574Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/shell-game/"
+      "detail": "http://localhost:5410/games/shell-game/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":975,\"title\":\"Eyes like a hawk\",\"detail\":\"All six rounds with 0 misses.\"}"
+      "detail": "{\"result\":\"win\",\"score\":975,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out-hustled\",\"detail\":\"Two wrong picks. You got through 1 of 6 rounds.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"n\":1,\"count\":6}}"
     },
     {
       "name": "mobile first screen fits",

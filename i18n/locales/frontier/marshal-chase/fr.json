@@ -1,0 +1,46 @@
+{
+  "how": "Touchez un marshal, puis un carrefour en surbrillance pour l’y avancer ; touchez de nouveau le marshal pour qu’il reste sur place. Quand les deux marshals ont joué, le hors-la-loi s’enfuit. Coincez-le sans aucun carrefour sûr avant d’être à court de tours.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Choisir un marshal, puis le carrefour où il avance"
+    },
+    {
+      "keys": [
+        "Rester"
+      ],
+      "action": "Finir le tour en laissant tous les marshals sur place"
+    }
+  ],
+  "hud": {
+    "map": "Carte",
+    "turn": "Tour"
+  },
+  "game": {
+    "mapAria": "Plan des ruelles",
+    "holdAll": "Tous restent, fin du tour",
+    "intro": "Touchez un marshal, puis un carrefour en surbrillance. Touchez-le de nouveau pour qu’il reste sur place.",
+    "marshalAria": "Marshal {n}",
+    "outlawAria": "Hors-la-loi",
+    "junctionAria": "Carrefour {n}",
+    "winTitle": "Hors-la-loi coincé",
+    "winDetail": {
+      "one": "Pris sur {count} carte.",
+      "many": "Pris sur les {count} de cartes.",
+      "other": "Pris sur les {count} cartes."
+    },
+    "nowhere": "Le hors-la-loi n’a plus nulle part où fuir.",
+    "reached": "Un marshal a rattrapé le hors-la-loi !",
+    "cornered": "Le hors-la-loi est coincé !",
+    "loseTitle": "Le hors-la-loi s’est échappé",
+    "loseDetail": {
+      "one": "Carte {map} : plus de tours après {count}.",
+      "many": "Carte {map} : plus de tours après {count}.",
+      "other": "Carte {map} : plus de tours après {count}."
+    },
+    "ran": "Le hors-la-loi a filé. À vous de jouer."
+  }
+}

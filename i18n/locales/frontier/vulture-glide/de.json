@@ -1,0 +1,38 @@
+{
+  "how": "Tippe, um mit den Flügeln zu schlagen und den Geier anzuheben, dann lass ihn fallen. Fädle dich durch die Lücken zwischen den Felsnadeln der Schlucht. Durchfliege zwölf Lücken, um hindurchzukommen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Leertaste",
+        "↑"
+      ],
+      "action": "Flügelschlag"
+    }
+  ],
+  "hud": {
+    "gaps": "Lücken geschafft"
+  },
+  "game": {
+    "flap": "Flügelschlag",
+    "tapToFlap": "Tippen für Flügelschlag",
+    "crashFloor": {
+      "one": "Der Geier schlug nach {count} Lücke auf dem Schluchtboden auf.",
+      "other": "Der Geier schlug nach {count} Lücken auf dem Schluchtboden auf."
+    },
+    "crashSky": {
+      "one": "Der Geier prallte nach {count} Lücke gegen den Felsvorsprung oben.",
+      "other": "Der Geier prallte nach {count} Lücken gegen den Felsvorsprung oben."
+    },
+    "crashNeedle": {
+      "one": "Der Geier prallte nach {count} Lücke gegen eine Felsnadel.",
+      "other": "Der Geier prallte nach {count} Lücken gegen eine Felsnadel."
+    },
+    "winTitle": "Durch die Schlucht",
+    "winSummary": {
+      "one": "{count} Lücke zwischen den Nadeln geschafft.",
+      "other": "{count} Lücken zwischen den Nadeln geschafft."
+    },
+    "loseTitle": "Bruchlandung"
+  }
+}

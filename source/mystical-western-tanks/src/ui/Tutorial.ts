@@ -1,7 +1,8 @@
-import { ABILITIES } from '../sim/content.ts';
+import { onLangChange } from '../../../../i18n/src';
 import { angleDiff } from '../sim/math.ts';
 import type { Tank } from '../sim/tank.ts';
-import { $ } from './dom.ts';
+import { $, esc } from './dom.ts';
+import { abilityName, num, t } from './i18n.ts';
 
 interface Step {
   text: (t: Tank) => string;
@@ -19,12 +20,12 @@ interface TutorialState {
 }
 
 const STEPS: Step[] = [
-  { text: () => 'Drive with <kbd>W</kbd> <kbd>S</kbd> and turn the hull with <kbd>A</kbd> <kbd>D</kbd>.', done: (_, s) => s.travelled > 18 },
-  { text: () => 'Move the mouse to aim — the turret turns on its own, independent of the hull.', done: (_, s) => s.aimed > 1.2 },
-  { text: () => '<b>Left-click</b> to fire. The small ring shows where your barrel points right now.', done: (_, s) => s.shots >= 3 },
-  { text: () => 'Hold <kbd>Shift</kbd> while driving forward to boost.', done: (_, s) => s.boostTime > 0.8 },
-  { text: (t) => `When the ring fills, press <kbd>Space</kbd> for <b>${ABILITIES[t.hull.ability].name}</b>.`, done: (t, s) => s.ability || t.abilityCharge < 0.05 },
-  { text: () => '<kbd>R</kbd> reloads or vents heat, <kbd>Tab</kbd> shows the score, <kbd>Esc</kbd> pauses. Good hunting!', done: (_, s) => s.timer > 7 || s.kills > 0 },
+  { text: () => t('tutorial.steps.0'), done: (_, s) => s.travelled > 18 },
+  { text: () => t('tutorial.steps.1'), done: (_, s) => s.aimed > 1.2 },
+  { text: () => t('tutorial.steps.2'), done: (_, s) => s.shots >= 3 },
+  { text: () => t('tutorial.steps.3'), done: (_, s) => s.boostTime > 0.8 },
+  { text: (tk) => t('tutorial.steps.4', { ability: esc(abilityName(tk.hull.ability)) }), done: (tk, s) => s.ability || tk.abilityCharge < 0.05 },
+  { text: () => t('tutorial.steps.5'), done: (_, s) => s.timer > 7 || s.kills > 0 },
 ];
 
 /** First-match coaching strip: each step completes when the player actually does the thing. */
@@ -40,9 +41,17 @@ export class Tutorial {
   private readonly text = $('tutText');
   private readonly stepEl = $('tutStep');
   onFinish: (() => void) | null = null;
+  private tank: Tank | null = null;
 
   constructor() {
     $('tutSkip').addEventListener('click', () => this.finish());
+    onLangChange(() => {
+      if (this.active && this.tank) {
+        const done = this.text.classList.contains('done');
+        this.render(this.tank);
+        this.text.classList.toggle('done', done);
+      }
+    });
   }
 
   start(t: Tank): void {
@@ -99,9 +108,10 @@ export class Tutorial {
     }
   }
 
-  private render(t: Tank): void {
+  private render(tk: Tank): void {
+    this.tank = tk;
     this.text.classList.remove('done');
-    this.text.innerHTML = STEPS[this.step].text(t);
-    this.stepEl.textContent = `${this.step + 1} / ${STEPS.length}`;
+    this.text.innerHTML = STEPS[this.step].text(tk);
+    this.stepEl.textContent = t('tutorial.step', { step: num(this.step + 1), total: num(STEPS.length) });
   }
 }

@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL — un juego de lente temporal",
+    "description": "UNFALL: la ciudad de Vesper se acaba esta noche. Mantén un círculo donde el tiempo corre hacia atrás para que Ilo, una pequeña mensajera, llegue al faro. Cada segundo que recuperas le cuesta luz a su farol."
+  },
+  "a11y": {
+    "view": "Vista del juego UNFALL"
+  },
+  "title": {
+    "eyebrow": "Un juego de lente temporal",
+    "tagline": "Vesper se acaba esta noche. Puedes recuperar unos segundos.",
+    "premise": "Ilo, una pequeña mensajera, lleva la última luz de la ciudad al faro. No puedes guiarla. Solo puedes mantener un círculo donde el tiempo corre hacia atrás.",
+    "begin": "Empezar la noche",
+    "continueTo": "Continuar: {district}",
+    "districts": "Barrios",
+    "controlsAim": "Apunta con el ratón o con el dedo. Mantén pulsado para hacer retroceder el tiempo.",
+    "controlsKeys": "La rueda o <kbd>Q</kbd> <kbd>E</kbd> cambian el tamaño del círculo. Teclado: las flechas lo mueven y <kbd>Space</kbd> lo mantiene.",
+    "best": "Mejor final hasta ahora: {percent} de la luz conservada."
+  },
+  "districts": {
+    "title": "Barrios",
+    "sub": "Vuelve a jugar cualquier barrio al que hayas llegado. Tu resultado más reciente en cada uno decide el final.",
+    "locked": "Aún no alcanzado",
+    "bestBorrowed": "{seconds} s prestados"
+  },
+  "settings": {
+    "music": "Música",
+    "sfx": "Efectos de sonido",
+    "mute": "Silenciar todo",
+    "reducedMotion": "Reducir movimiento (sin temblores ni ceniza flotante)"
+  },
+  "intro": {
+    "count": "Barrio {index} de {total}",
+    "quote": "«{line}»",
+    "skip": "Haz clic o pulsa <kbd>Enter</kbd> para empezar"
+  },
+  "hud": {
+    "lantern": "Farol",
+    "lanternTip": "El farol que lleva Ilo. Cada segundo que tomas prestado lo apaga un poco.",
+    "spare": "{seconds} s de reserva",
+    "noSpare": "Sin tiempo de reserva",
+    "lensSmall": "Círculo pequeño",
+    "lensMedium": "Círculo mediano",
+    "lensLarge": "Círculo grande"
+  },
+  "messages": {
+    "spark": "Un segundo perdido, encontrado: +{seconds} s de reserva.",
+    "rewindHer": "¡Rebobínala!",
+    "deathTip": "Ilo se está deshaciendo. Mantén el círculo sobre ella para deshacerlo.",
+    "budgetEmpty": "No queda tiempo de reserva. Las chispas devuelven algo."
+  },
+  "pause": {
+    "title": "En pausa",
+    "restart": "Reiniciar barrio",
+    "quit": "Salir al título"
+  },
+  "failed": {
+    "title": "Ilo no lo logró",
+    "retry": "Reintentar <kbd>R</kbd>",
+    "fell": "Se cayó, y soltaste su pasado demasiado pronto.",
+    "crushed": "Una prensa cayó sobre ella.",
+    "struck": "La alcanzó un letrero al caer.",
+    "erased": "El Silencio la alcanzó.",
+    "unknown": "Se deshizo."
+  },
+  "complete": {
+    "crossed": "{district}, superado",
+    "borrowed": "Segundos prestados",
+    "sparks": "Chispas halladas",
+    "time": "Tiempo",
+    "seconds": "{seconds} s",
+    "yourBest": "Tu récord",
+    "best": "Récord: {seconds} s",
+    "sparksValue": "{found} de {total}",
+    "next": "Siguiente barrio",
+    "climb": "Subir al faro",
+    "replay": "Repetir para pedir menos"
+  },
+  "ending": {
+    "again": "Vivir la noche otra vez",
+    "stats": "Esta noche tomaste prestados {seconds} segundos. El {percent} de la luz llegó al faro.",
+    "dawn": {
+      "title": "Alba",
+      "text": "El farol estaba casi lleno. Cuando el faro lo recibió, la luz se extendió sobre la bahía y encontró cada calle, cada ventana, cada nombre. Vesper se acabó, pero nada de ella quedó en el olvido."
+    },
+    "lantern": {
+      "title": "Farol",
+      "text": "El faro guardó lo que ella llevaba: las calles, los letreros, la forma del puerto. Los rostros se han ido. Alguien sabrá aún que aquí hubo una ciudad."
+    },
+    "ember": {
+      "title": "Rescoldo",
+      "text": "Casi no quedaba nada en el farol. El faro guardó una calle y una palabra en un letrero. Basta para empezar una historia, si alguien viene a buscarla."
+    }
+  },
+  "fatal": {
+    "title": "Este navegador no puede dibujar UNFALL",
+    "noCanvas": "Canvas 2D no está disponible. Prueba una versión reciente de Chrome, Edge, Firefox o Safari.",
+    "startFailed": "UNFALL no pudo iniciarse. Los detalles están en la consola del navegador."
+  },
+  "world": {
+    "goalOnward": "ADELANTE",
+    "goalFinal": "FARO"
+  },
+  "levels": {
+    "tram": {
+      "name": "El último tranvía",
+      "line": "El tranvía no va a venir. Iré andando.",
+      "hints": {
+        "walk": "Esta es Ilo. Camina sola y se detiene cuando el camino está roto.",
+        "hold": "Mantén pulsado el botón del ratón sobre el puente roto. Dentro del círculo, el tiempo corre hacia atrás.",
+        "release": "Suelta cuando haya cruzado. Lo que rebobinaste volverá a caer, a su debido tiempo."
+      }
+    },
+    "signs": {
+      "name": "Señales de partida",
+      "line": "Los letreros no dejan de caer. Algunos ayudan.",
+      "hints": {
+        "lift": "Vuelve a subir el letrero, pero mantén el círculo por encima de la cabeza de Ilo.",
+        "letFall": "No todo hay que salvarlo. Mira dónde cae este."
+      }
+    },
+    "glass": {
+      "name": "Puente de cristal",
+      "line": "Cuando giras el reloj cerca de mí, olvido mis últimos pasos. Mantén el círculo delante de mí.",
+      "hints": {
+        "rebuild": "El cristal cede tras ella. Reconstruye el panel que falta antes de que llegue.",
+        "touch": "Si el círculo toca a Ilo, ella desanda sus propios pasos."
+      }
+    },
+    "hush": {
+      "name": "El Silencio",
+      "line": "El Silencio llegó al puerto hace una hora. No se detiene. Solo puedes contenerlo.",
+      "hints": {
+        "behind": "Detrás de ti: el Silencio. Pon el círculo en su borde para hacerlo retroceder."
+      }
+    },
+    "market": {
+      "name": "Mercado de cuerda",
+      "line": "Los relojes del mercado también van hacia atrás. Alguien está tomando segundos prestados.",
+      "hints": {
+        "press": "Sostén una prensa arriba rebobinándola. Los círculos pequeños cuestan menos.",
+        "lift": "Rebobinar el elevador lo manda en sentido contrario."
+      }
+    },
+    "freefall": {
+      "name": "Caída libre",
+      "line": "Mi farol se apaga un poco cada vez que me ayudas. ¿Te has dado cuenta?",
+      "hints": {
+        "catch": "Este suelo no aguantará si ella se detiene. Si cae, atrápala: rebobina la caída."
+      }
+    },
+    "reveal": {
+      "name": "El último puente",
+      "line": "Es el farol. Cada segundo que recuperas sale de él, y esa luz es todo lo que queda de Vesper."
+    },
+    "lighthouse": {
+      "name": "El faro",
+      "line": "El faro guarda toda la luz que llega hasta él. Vamos."
+    }
+  },
+  "billboards": {
+    "lastTram": "ÚLTIMO TRANVÍA 23:58",
+    "serviceEnds": "SERVICIO HASTA ESTA NOCHE",
+    "thankYou": "GRACIAS POR VIVIR AQUÍ",
+    "mindGap": "CUIDADO CON EL HUECO",
+    "harborClosed": "LÍNEA DEL PUERTO CERRADA",
+    "evacuate": "EVACUACIÓN POR MAR",
+    "alreadyQuiet": "YA REINA EL SILENCIO",
+    "openUntilEnd": "ABIERTO HASTA EL FINAL",
+    "clocksHalfPrice": "RELOJES A MITAD DE PRECIO",
+    "dontLookDown": "NO MIRES ABAJO",
+    "lightYouSave": "LA LUZ QUE AHORRAS ES LA QUE QUEDA",
+    "everySecond": "CADA SEGUNDO QUE RECUPERAS",
+    "fromLantern": "SALE DE SU FAROL",
+    "spendWell": "GÁSTALO BIEN",
+    "keepLight": "GUARDA LA LUZ"
+  },
+  "signs": {
+    "stay": "QUÉDATE",
+    "leave": "VETE",
+    "noWayBack": "SIN VUELTA",
+    "fall": "CAE",
+    "rememberUs": "RECUÉRDANOS"
+  }
+}

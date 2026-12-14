@@ -1,0 +1,62 @@
+{
+  "how": "Cada freguês diz uma só coisa: os honestos sempre dizem a verdade e os mentirosos sempre mentem. Marque cada um como Honesto ou Mentiroso para que todas as falas se encaixem e depois confira suas marcações.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Marcar Honesto ou Mentiroso"
+    },
+    {
+      "keys": [
+        "Conferir"
+      ],
+      "action": "Testar suas marcações"
+    }
+  ],
+  "hud": {
+    "round": "Rodada",
+    "strikes": "Erros"
+  },
+  "game": {
+    "check": "Conferir marcações",
+    "honest": "Honesto",
+    "liar": "Mentiroso",
+    "st": {
+      "isHonest": "“{a} diz a verdade.”",
+      "isLying": "“{a} está mentindo.”",
+      "bothHonest": "“{a} e {b} dizem a verdade.”",
+      "bothLying": "“{a} e {b} estão mentindo.”",
+      "one": "“Entre {a} e {b}, exatamente um mente.”",
+      "same": "“{a} e {b} são farinha do mesmo saco.”",
+      "atLeast": {
+        "one": "“Pelo menos {count} de nós está mentindo.”",
+        "many": "“Pelo menos {count} de nós estão mentindo.”",
+        "other": "“Pelo menos {count} de nós estão mentindo.”"
+      }
+    },
+    "intro": {
+      "one": "{count} freguês. Os honestos sempre dizem a verdade; os mentirosos sempre mentem. Marque todos.",
+      "many": "{count} fregueses. Os honestos sempre dizem a verdade; os mentirosos sempre mentem. Marque todos.",
+      "other": "{count} fregueses. Os honestos sempre dizem a verdade; os mentirosos sempre mentem. Marque todos."
+    },
+    "correct": "Certo. Mais fregueses, mais nós para desatar.",
+    "wrong": {
+      "one": "{right} de {count} marcação está certa. Essas falas não se encaixam.",
+      "many": "{right} de {count} marcações estão certas. Essas falas não se encaixam.",
+      "other": "{right} de {count} marcações estão certas. Essas falas não se encaixam."
+    },
+    "winTitle": "Todos os mentirosos desmascarados",
+    "winDetail": {
+      "one": "Você resolveu as {rounds} rodadas com {count} erro.",
+      "many": "Você resolveu as {rounds} rodadas com {count} erros.",
+      "other": "Você resolveu as {rounds} rodadas com {count} erros."
+    },
+    "loseTitle": "O xerife desiste",
+    "loseDetail": {
+      "one": "Três acusações erradas. Você passou {cleared} de {count} rodada.",
+      "many": "Três acusações erradas. Você passou {cleared} de {count} rodadas.",
+      "other": "Três acusações erradas. Você passou {cleared} de {count} rodadas."
+    }
+  }
+}

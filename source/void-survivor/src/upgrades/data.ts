@@ -33,81 +33,90 @@ export interface UpgradeDef {
   tags: string[];
   icon: string;
   color: string;
-  desc: (level: number) => string;
+  /** The numbers for this card's text at `level`; the wording lives in i18n/locales/void-survivor (`upgrades.<id>.<form>`). */
+  desc: (level: number) => UpgradeText;
 }
+
+/** `form` selects an alternative wording key (default 'desc'); `vars` fill its placeholders (`count` drives plurals). */
+export interface UpgradeText {
+  form?: 'desc' | 'descTwin';
+  vars: Record<string, number>;
+}
+
+const round1 = (n: number): number => Math.round(n * 10) / 10;
 
 export const UPGRADES: UpgradeDef[] = [
   {
     id: 'pulse', name: 'Pulse Amp', kind: 'weapon', maxLevel: 5, weight: 7, tags: ['weapon', 'auto-aim'], icon: 'P', color: '#F1EDE7',
-    desc: (l) => `Pulse Cannon: ${8 + 2.5 * (l - 1)} dmg, ${l >= 5 ? 3 : l >= 3 ? 2 : 1} shot${l >= 3 ? 's' : ''} per volley.`,
+    desc: (l) => ({ vars: { dmg: 8 + 2.5 * (l - 1), count: l >= 5 ? 3 : l >= 3 ? 2 : 1 } }),
   },
   {
     id: 'orbit', name: 'Orbit Blades', kind: 'weapon', maxLevel: 5, weight: 10, tags: ['weapon', 'melee'], icon: 'O', color: '#D3B9B7',
-    desc: (l) => `${l + 1} blades circle you for ${6 + 2.5 * l} dmg per hit.`,
+    desc: (l) => ({ vars: { count: l + 1, dmg: 6 + 2.5 * l } }),
   },
   {
     id: 'homing', name: 'Seeker Swarm', kind: 'weapon', maxLevel: 5, weight: 9, rare: true, tags: ['weapon', 'homing'], icon: 'H', color: '#E96B74',
-    desc: (l) => `Fires ${1 + Math.floor((l - 1) / 2)} homing missile${l >= 3 ? 's' : ''} for ${11 + 3 * l} dmg.`,
+    desc: (l) => ({ vars: { count: 1 + Math.floor((l - 1) / 2), dmg: 11 + 3 * l } }),
   },
   {
     id: 'pierce', name: 'Lance Beam', kind: 'weapon', maxLevel: 5, weight: 9, rare: true, tags: ['weapon', 'piercing'], icon: 'L', color: '#FFFFFF',
-    desc: (l) => `Beam through every enemy in a line: ${16 + 6 * l} dmg${l >= 4 ? ', twin beams' : ''}.`,
+    desc: (l) => ({ form: l >= 4 ? 'descTwin' : 'desc', vars: { dmg: 16 + 6 * l } }),
   },
   {
     id: 'chain', name: 'Chain Arc', kind: 'weapon', maxLevel: 5, weight: 9, rare: true, tags: ['weapon', 'lightning'], icon: 'C', color: '#EEB9B9',
-    desc: (l) => `Lightning jumps ${2 + l} times for ${10 + 3.5 * l} dmg, ignores shields.`,
+    desc: (l) => ({ vars: { count: 2 + l, dmg: 10 + 3.5 * l } }),
   },
   {
     id: 'vitality', name: 'Vitality', kind: 'passive', maxLevel: 5, weight: 8, defensive: true, tags: ['defense'], icon: '+', color: '#E30016',
-    desc: () => '+20 max HP and heal 20.',
+    desc: () => ({ vars: { hp: 20, heal: 20 } }),
   },
   {
     id: 'regen', name: 'Regeneration', kind: 'passive', maxLevel: 5, weight: 7, defensive: true, tags: ['defense'], icon: 'R', color: '#D3B9B7',
-    desc: (l) => `Regenerate ${(0.7 * l).toFixed(1)} HP per second.`,
+    desc: (l) => ({ vars: { hp: round1(0.7 * l) } }),
   },
   {
     id: 'swift', name: 'Swift Thrusters', kind: 'passive', maxLevel: 5, weight: 7, tags: ['mobility'], icon: 'S', color: '#F1EDE7',
-    desc: (l) => `+${7 * l}% move speed.`,
+    desc: (l) => ({ vars: { pct: 7 * l } }),
   },
   {
     id: 'magnet', name: 'Magnet Core', kind: 'passive', maxLevel: 5, weight: 6, tags: ['economy'], icon: 'M', color: '#E96B74',
-    desc: (l) => `+${30 * l}% pickup radius.`,
+    desc: (l) => ({ vars: { pct: 30 * l } }),
   },
   {
     id: 'overclock', name: 'Overclock', kind: 'passive', maxLevel: 5, weight: 8, tags: ['cooldown'], icon: 'X', color: '#E30016',
-    desc: (l) => `Weapons cool down ${Math.round((1 - Math.pow(0.93, l)) * 100)}% faster.`,
+    desc: (l) => ({ vars: { pct: Math.round((1 - Math.pow(0.93, l)) * 100) } }),
   },
   {
     id: 'fortune', name: 'Fortune', kind: 'passive', maxLevel: 5, weight: 5, tags: ['luck'], icon: '$', color: '#E96B74',
-    desc: (l) => `Luck ${(0.1 * l).toFixed(1)}: rarer cards, more chests and shards.`,
+    desc: (l) => ({ vars: { luck: round1(0.1 * l) } }),
   },
   {
     id: 'plating', name: 'Plating', kind: 'passive', maxLevel: 4, weight: 6, defensive: true, tags: ['defense'], icon: 'A', color: '#D3B9B7',
-    desc: (l) => `Take ${Math.round((1 - Math.pow(0.94, l)) * 100)}% less damage.`,
+    desc: (l) => ({ vars: { pct: Math.round((1 - Math.pow(0.94, l)) * 100) } }),
   },
   {
     id: 'siphon', name: 'Siphon', kind: 'signature', maxLevel: 3, weight: 9, rare: true, tags: ['essence', 'signature'], icon: 'V', color: '#D3B9B7',
-    desc: (l) => `Kills fill your Reserve x${[1, 1.5, 2][l - 1]} (cap ${[60, 100, 150][l - 1]}).`,
+    desc: (l) => ({ vars: { mul: [1, 1.5, 2][l - 1], cap: [60, 100, 150][l - 1] } }),
   },
   {
     id: 'bulwark', name: 'Bulwark Field', kind: 'signature', maxLevel: 3, weight: 9, rare: true, requires: { siphon: 1 }, tags: ['essence', 'shield', 'signature'], icon: 'B', color: '#F1EDE7',
-    desc: (l) => `Reserve becomes a shield ring that eats bullets and burns enemies (+${25 * (l - 1)}% burn).`,
+    desc: (l) => ({ vars: { pct: 25 * (l - 1) } }),
   },
   {
     id: 'detonation', name: 'Detonation', kind: 'signature', maxLevel: 3, weight: 9, rare: true, requires: { bulwark: 1 }, tags: ['essence', 'burst', 'signature'], icon: 'D', color: '#E30016',
-    desc: (l) => `Field break or release (E) bursts for Reserve spent (+${30 * (l - 1)}% power).`,
+    desc: (l) => ({ vars: { pct: 30 * (l - 1) } }),
   },
   {
     id: 'overcharge', name: 'Overcharge', kind: 'filler', maxLevel: 999, weight: 1, tags: ['damage'], icon: '^', color: '#E96B74',
-    desc: () => '+4% damage to everything.',
+    desc: () => ({ vars: { pct: 4 } }),
   },
   {
     id: 'repair', name: 'Repair Kit', kind: 'filler', maxLevel: 999, weight: 1, defensive: true, tags: ['heal'], icon: 'K', color: '#E30016',
-    desc: () => 'Heal 35% of max HP now.',
+    desc: () => ({ vars: { pct: 35 } }),
   },
   {
     id: 'cache', name: 'Shard Cache', kind: 'filler', maxLevel: 999, weight: 1, tags: ['shards'], icon: '*', color: '#E96B74',
-    desc: () => 'Gain 8 Shards immediately.',
+    desc: () => ({ vars: { count: 8 } }),
   },
 ];
 

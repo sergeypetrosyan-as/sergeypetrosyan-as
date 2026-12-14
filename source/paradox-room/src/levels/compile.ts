@@ -75,7 +75,7 @@ export function compileLevel(def: LevelDef, index: number): Level {
         }
       });
     });
-    rooms.push({ name: rd.name, w, h, d, solid, free: rd.free });
+    rooms.push({ key: rd.key ?? rd.name, name: rd.name, w, h, d, solid, free: rd.free });
   });
 
   if (!start) throw new Error(`${def.id}: no start cell`);
@@ -109,6 +109,7 @@ export function compileLevel(def: LevelDef, index: number): Level {
     id: def.id,
     chapter: def.chapter,
     index,
+    key: def.key ?? def.id,
     name: def.name,
     objective: def.objective,
     intro: def.intro,

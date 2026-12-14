@@ -1,0 +1,36 @@
+{
+  "how": "Sürüklenen barut fıçılarıyla dolu alana tek bir kıvılcım bırakmak için bir kez dokun. Değdiği her fıçı patlar ve ateşi yayar; o yüzden tek kıvılcımın en çok fıçıya ulaşacağı noktayı seç.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Kıvılcımı bırak (kesikli halka menzilini gösterir)"
+    }
+  ],
+  "hud": {
+    "level": "Seviye",
+    "lit": "Yanan"
+  },
+  "game": {
+    "aim": "Kıvılcımı bırakmak için bir kez dokun",
+    "watch": "Zincirleme tepkiyi izle",
+    "fieldLit": "Alan alev aldı",
+    "notEnough": "Yeterince yanmadı",
+    "goal": {
+      "one": "{count} fıçıdan {target} tanesini ateşle",
+      "other": "{count} fıçıdan {target} tanesini ateşle"
+    },
+    "loseTitle": "Zincir söndü",
+    "loseDetail": {
+      "one": "Seviye {level}: {count} fıçı yandı, {target} gerekiyordu.",
+      "other": "Seviye {level}: {count} fıçı yandı, {target} gerekiyordu."
+    },
+    "winTitle": "Bütün alan havaya uçtu",
+    "winDetail": {
+      "one": "{count} alanın hepsi alev aldı.",
+      "other": "{count} alanın hepsi alev aldı."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "how": "En cada estación elige la recompensa por coyote y pulsa Siguiente estación. Los coyotes comen conejos y los conejos alimentan a los coyotes, así que cazar de más o de menos acaba en colapso. Mantén vivas ambas manadas durante cinco años.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elegir nivel de recompensa"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Intro"
+      ],
+      "action": "Recompensa, siguiente estación"
+    }
+  ],
+  "hud": {
+    "year": "Año",
+    "rabbits": "Conejos",
+    "coyotes": "Coyotes"
+  },
+  "season": {
+    "spring": "Primavera",
+    "summer": "Verano",
+    "autumn": "Otoño",
+    "winter": "Invierno"
+  },
+  "bounty": {
+    "protect": "Proteger",
+    "protectNote": "Alimentar coyotes (+10%)",
+    "none": "Ninguna",
+    "noneNote": "Dejarlos en paz",
+    "low": "Recompensa baja",
+    "lowNote": "Cazar ~15%",
+    "high": "Recompensa alta",
+    "highNote": "Cazar ~35%"
+  },
+  "chart": {
+    "diesOut": "extinción",
+    "overrun": "plaga",
+    "year": "A{n}"
+  },
+  "game": {
+    "chartAria": "Gráfico de población a lo largo de cinco años",
+    "bountyGroup": "Recompensa",
+    "next": "Siguiente estación",
+    "intro": "Los coyotes comen conejos; los conejos alimentan a los coyotes. Elige una recompensa y deja pasar la estación.",
+    "springPassed": "Pasó la primavera.",
+    "summerPassed": "Pasó el verano.",
+    "autumnPassed": "Pasó el otoño.",
+    "winterPassed": "Pasó el invierno.",
+    "rabbitsScarce": "¡Escasean los conejos!",
+    "coyotesScarce": "¡Escasean los coyotes!",
+    "rabbitsSwarm": "¡Los conejos son una plaga!",
+    "coyotesSwarm": "¡Los coyotes son una plaga!",
+    "loseTitle": "Se rompió el equilibrio",
+    "rabbitsDied": {
+      "one": "Los conejos se extinguieron y los coyotes murieron de hambre. Aguantaste {count} estación.",
+      "many": "Los conejos se extinguieron y los coyotes murieron de hambre. Aguantaste {count} estaciones.",
+      "other": "Los conejos se extinguieron y los coyotes murieron de hambre. Aguantaste {count} estaciones."
+    },
+    "coyotesDied": {
+      "one": "Los coyotes fueron exterminados y los conejos arrasaron el pasto. Aguantaste {count} estación.",
+      "many": "Los coyotes fueron exterminados y los conejos arrasaron el pasto. Aguantaste {count} estaciones.",
+      "other": "Los coyotes fueron exterminados y los conejos arrasaron el pasto. Aguantaste {count} estaciones."
+    },
+    "rabbitsOverran": {
+      "one": "Los conejos invadieron la pradera. Aguantaste {count} estación.",
+      "many": "Los conejos invadieron la pradera. Aguantaste {count} estaciones.",
+      "other": "Los conejos invadieron la pradera. Aguantaste {count} estaciones."
+    },
+    "coyotesOverran": {
+      "one": "Los coyotes invadieron la pradera. Aguantaste {count} estación.",
+      "many": "Los coyotes invadieron la pradera. Aguantaste {count} estaciones.",
+      "other": "Los coyotes invadieron la pradera. Aguantaste {count} estaciones."
+    },
+    "winTitle": "Cinco años en equilibrio",
+    "winDetail": "Ambas manadas siguen vivas: {rabbits} conejos y {coyotes} coyotes."
+  }
+}

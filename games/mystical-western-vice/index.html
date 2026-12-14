@@ -13,8 +13,8 @@
       location.replace(location.pathname.replace(/source\/mystical-western-vice\/?.*$/, 'games/mystical-western-vice/'));
     }
   </script>
-  <script type="module" crossorigin src="./assets/index-C0E3ncWR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-g_Tm0lQH.css">
+  <script type="module" crossorigin src="./assets/index-B00o6q38.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKVxLQpm.css">
 </head>
 <body>
   <!-- Icon sprite: one engraved line language for the whole interface. -->
@@ -43,7 +43,7 @@
   </svg>
 
   <div id="app">
-    <canvas id="scene" aria-label="MYSTICAL WESTERN VICE game view"></canvas>
+    <canvas id="scene" aria-label="MYSTICAL WESTERN VICE game view" data-i18n-attr="aria-label:a11y.gameView"></canvas>
     <div class="fx-grain" aria-hidden="true"></div>
     <div class="fx-vignette" aria-hidden="true"></div>
     <div class="fx-damage" id="damageVignette" aria-hidden="true"></div>
@@ -64,13 +64,13 @@
         </section>
         <section class="arena hg off" id="hudArena">
           <div class="arena-row">
-            <span class="cap">WAVE</span><strong id="arenaWave">1</strong>
+            <span class="cap" data-i18n="hud.wave">WAVE</span><strong id="arenaWave">1</strong>
             <div class="wave-pips" id="arenaPips"></div>
-            <span class="cap">HOSTILES</span><strong class="hot" id="arenaHostiles">0</strong>
+            <span class="cap" data-i18n="hud.hostiles">HOSTILES</span><strong class="hot" id="arenaHostiles">0</strong>
           </div>
           <div class="arena-row">
-            <span class="cap">SCORE</span><strong id="arenaScore">0</strong>
-            <span class="cap dim">BEST <span id="arenaBest">0</span></span>
+            <span class="cap" data-i18n="common:score">SCORE</span><strong id="arenaScore">0</strong>
+            <span class="cap dim"><span data-i18n="common:best">BEST</span> <span id="arenaBest">0</span></span>
             <span class="combo" id="arenaCombo"><b id="arenaComboValue">x2</b><i><u id="arenaComboBar"></u></i></span>
           </div>
         </section>
@@ -80,10 +80,10 @@
       <!-- top-right: cash + heat + feed -->
       <div class="hud-tr hg">
         <div class="cash"><span id="hudCash">$0</span><em class="cash-delta" id="hudCashDelta"></em></div>
-        <div class="heat off" id="hudHeat" aria-label="Wanted level">
+        <div class="heat off" id="hudHeat" aria-label="Wanted level" data-i18n-attr="aria-label:hud.wantedLevel">
           <svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg>
         </div>
-        <div class="boost-tag hidden" id="hudBoost">DAMAGE BOOST <span id="hudBoostTime">10</span>s</div>
+        <div class="boost-tag hidden" id="hudBoost"><span data-i18n="hud.damageBoost">DAMAGE BOOST</span> <span id="hudBoostTime">10s</span></div>
         <div class="killfeed" id="killfeed"></div>
       </div>
 
@@ -103,7 +103,7 @@
           <div class="zone" id="hudZone"></div>
           <div class="clock">
             <svg class="ico" id="hudWeather"><use href="#w-clear"/></svg>
-            <span id="hudClock">12:00 AM</span><span class="sep">·</span><span id="hudDay">DAY 1</span>
+            <span id="hudClock">12:00 AM</span><span class="sep">·</span><span id="hudDay"></span>
           </div>
           <div class="vital-nums"><svg class="ico"><use href="#i-heart"/></svg><b id="hudHealthNum">100</b><span class="arm" id="hudArmorNum"></span></div>
         </div>
@@ -116,7 +116,7 @@
             <path d="M20 104 A80 80 0 0 1 180 104" class="speed-track" />
             <path d="M20 104 A80 80 0 0 1 180 104" class="speed-fill" id="speedArc" pathLength="100" />
           </svg>
-          <div class="speed-readout"><strong id="speedValue">0</strong><span>KM/H</span></div>
+          <div class="speed-readout"><strong id="speedValue">0</strong><span data-i18n="hud.kmh">KM/H</span></div>
           <div class="veh-name" id="speedCar"></div>
           <div class="veh-health"><i id="vehHealth"></i></div>
           <div class="veh-radio"><svg class="ico"><use href="#i-radio"/></svg><span id="vehRadio"></span></div>
@@ -124,7 +124,7 @@
         <section class="weapon away" id="hudWeaponPanel">
           <div class="weapon-name" id="hudWeaponName"></div>
           <div class="ammo"><strong id="hudMag">0</strong><span class="slash">/</span><span id="hudReserve">∞</span></div>
-          <div class="reload-bar" id="hudReloadWrap"><i id="hudReload"></i><span>RELOADING</span></div>
+          <div class="reload-bar" id="hudReloadWrap"><i id="hudReload"></i><span data-i18n="hud.reloading">RELOADING</span></div>
         </section>
         <div class="loadout">
           <div class="slots" id="hudSlots"></div>
@@ -160,29 +160,29 @@
     <div id="title" class="screen title-screen">
       <div class="title-grid" aria-hidden="true"></div>
       <div class="title-inner">
-        <p class="eyebrow">SERGEY PETROSYAN <span>/</span> AN OPEN FRONTIER <span>/</span> 3D</p>
+        <p class="eyebrow">SERGEY PETROSYAN <span>/</span> <span data-i18n="title.eyebrow">AN OPEN FRONTIER</span> <span>/</span> 3D</p>
         <h1 class="logo" aria-label="Mystical Western Vice">
           <span class="logo-mystical-western">MYSTICAL WESTERN</span>
           <span class="logo-vice">VICE</span>
         </h1>
-        <p class="tagline">THE BASIN REMEMBERS</p>
-        <p class="sub">VICE CITY · THE RED BASIN · ONE LONG NIGHT</p>
+        <p class="tagline" data-i18n="title.tagline">THE BASIN REMEMBERS</p>
+        <p class="sub" data-i18n="title.sub">VICE CITY · THE RED BASIN · ONE LONG NIGHT</p>
         <div class="menu">
-          <button class="btn primary" id="btnContinue" type="button" hidden>CONTINUE <small id="continueSummary"></small></button>
-          <button class="btn primary" id="btnNewGame" type="button">NEW GAME</button>
-          <button class="btn" id="btnSettings" type="button">SETTINGS</button>
-          <button class="btn" id="btnHow" type="button">CONTROLS</button>
+          <button class="btn primary" id="btnContinue" type="button" hidden><span data-i18n="common:actions.continue">CONTINUE</span> <small id="continueSummary"></small></button>
+          <button class="btn primary" id="btnNewGame" type="button" data-i18n="title.newGame">NEW GAME</button>
+          <button class="btn" id="btnSettings" type="button" data-i18n="common:actions.settings">SETTINGS</button>
+          <button class="btn" id="btnHow" type="button" data-i18n="title.controls">CONTROLS</button>
         </div>
-        <div class="title-meta">
+        <div class="title-meta" id="titleMeta">
           <button class="btn ghost sound" id="btnSound" type="button" aria-pressed="true"><svg class="ico"><use href="#i-radio"/></svg><span>SOUND ON</span></button>
         </div>
-        <p class="device-note" id="deviceNote">Desktop game · keyboard &amp; mouse required</p>
+        <p class="device-note" id="deviceNote" data-i18n="title.deviceNote">Desktop game · keyboard &amp; mouse required</p>
       </div>
       <aside class="records panel" id="recordsPanel">
-        <h3>NIGHTFALL ARENA</h3>
-        <div class="records-best"><span>BEST SCORE</span><strong id="titleBest">0</strong><em id="titleWave">NO RUNS YET</em></div>
+        <h3 data-i18n="records.title">NIGHTFALL ARENA</h3>
+        <div class="records-best"><span data-i18n="records.bestScore">BEST SCORE</span><strong id="titleBest">0</strong><em id="titleWave">NO RUNS YET</em></div>
         <ol id="recordsList"></ol>
-        <p class="records-note">Stored in this browser only.</p>
+        <p class="records-note" data-i18n="records.note">Stored in this browser only.</p>
       </aside>
     </div>
 
@@ -191,12 +191,13 @@
       <div class="pause-card panel" role="group" aria-labelledby="pauseTitle">
         <header class="pause-head">
           <h2 id="pauseTitle">PAUSED</h2>
-          <div class="tabs" role="tablist" aria-label="Pause menu sections" id="pauseTabs">
-            <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="true">MAP</button>
-            <button type="button" role="tab" id="tab-journal" data-tab="journal" aria-selected="false" tabindex="-1">JOURNAL</button>
-            <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-selected="false" tabindex="-1">STATS</button>
-            <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1">SETTINGS</button>
-            <button type="button" role="tab" id="tab-controls" data-tab="controls" aria-selected="false" tabindex="-1">CONTROLS</button>
+          <div class="pause-lang" id="pauseLang"></div>
+          <div class="tabs" role="tablist" aria-label="Pause menu sections" data-i18n-attr="aria-label:pause.tabsAria" id="pauseTabs">
+            <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="true" data-i18n="pause.tabs.map">MAP</button>
+            <button type="button" role="tab" id="tab-journal" data-tab="journal" aria-selected="false" tabindex="-1" data-i18n="pause.tabs.journal">JOURNAL</button>
+            <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-selected="false" tabindex="-1" data-i18n="pause.tabs.stats">STATS</button>
+            <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1" data-i18n="common:actions.settings">SETTINGS</button>
+            <button type="button" role="tab" id="tab-controls" data-tab="controls" aria-selected="false" tabindex="-1" data-i18n="pause.tabs.controls">CONTROLS</button>
           </div>
         </header>
 
@@ -204,12 +205,12 @@
           <div role="tabpanel" id="panel-map" aria-labelledby="tab-map">
             <div class="tab-inner map-tab">
               <div class="map-wrap">
-                <canvas id="mapCanvas" tabindex="0" aria-label="World map. Click to set a waypoint, right-click to clear it."></canvas>
+                <canvas id="mapCanvas" tabindex="0" aria-label="World map. Click to set a waypoint, right-click to clear it." data-i18n-attr="aria-label:map.canvasAria"></canvas>
               </div>
               <aside class="map-side">
-                <div class="map-place"><h4 id="mapPlaceName">THE RED BASIN</h4><p id="mapPlaceBlurb">Hover a place to read about it. Click anywhere to set a waypoint.</p></div>
+                <div class="map-place"><h4 id="mapPlaceName">THE RED BASIN</h4><p id="mapPlaceBlurb">Hover a place to read about it. Click anywhere to set a waypoint; right-click clears it.</p></div>
                 <ul class="legend" id="mapLegend"></ul>
-                <button class="btn ghost small" id="btnClearWaypoint" type="button" disabled>CLEAR WAYPOINT</button>
+                <button class="btn ghost small" id="btnClearWaypoint" type="button" disabled data-i18n="map.clearWaypoint">CLEAR WAYPOINT</button>
               </aside>
             </div>
           </div>
@@ -223,34 +224,34 @@
             <div class="tab-inner">
               <div class="settings-grid">
                 <div class="set-col">
-                  <h4>CONTROLS</h4>
-                  <label class="field"><span>Mouse sensitivity <output id="outSens">1.0</output></span><input type="range" id="setSens" min="0.2" max="3" step="0.1" /></label>
-                  <label class="field"><span>Field of view <output id="outFov">70°</output></span><input type="range" id="setFov" min="55" max="90" step="1" /></label>
-                  <label class="toggle"><input type="checkbox" switch id="setInvert" /><span>Invert mouse Y</span></label>
-                  <label class="toggle"><input type="checkbox" switch id="setShake" /><span>Reduced camera shake</span></label>
-                  <h4>INTERFACE</h4>
-                  <label class="toggle"><input type="checkbox" switch id="setSubtitles" /><span>Subtitles</span></label>
-                  <label class="toggle"><input type="checkbox" switch id="setContrast" /><span>High-contrast HUD</span></label>
-                  <label class="toggle"><input type="checkbox" switch id="setFps" /><span>Show frame rate</span></label>
+                  <h4 data-i18n="settings.controls">CONTROLS</h4>
+                  <label class="field"><span><span data-i18n="settings.sensitivity">Mouse sensitivity</span> <output id="outSens">1.0</output></span><input type="range" id="setSens" min="0.2" max="3" step="0.1" /></label>
+                  <label class="field"><span><span data-i18n="settings.fov">Field of view</span> <output id="outFov">70°</output></span><input type="range" id="setFov" min="55" max="90" step="1" /></label>
+                  <label class="toggle"><input type="checkbox" switch id="setInvert" /><span data-i18n="settings.invertY">Invert mouse Y</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setShake" /><span data-i18n="settings.reducedShake">Reduced camera shake</span></label>
+                  <h4 data-i18n="settings.interface">INTERFACE</h4>
+                  <label class="toggle"><input type="checkbox" switch id="setSubtitles" /><span data-i18n="settings.subtitles">Subtitles</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setContrast" /><span data-i18n="settings.highContrast">High-contrast HUD</span></label>
+                  <label class="toggle"><input type="checkbox" switch id="setFps" /><span data-i18n="settings.showFps">Show frame rate</span></label>
                 </div>
                 <div class="set-col">
-                  <h4>AUDIO</h4>
-                  <label class="field"><span>Music <output id="outMusic">50</output></span><input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
-                  <label class="field"><span>Effects <output id="outSfx">80</output></span><input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
-                  <label class="field"><span>Ambience <output id="outAmb">70</output></span><input type="range" id="setAmb" min="0" max="1" step="0.05" /></label>
-                  <label class="toggle"><input type="checkbox" switch id="setMute" /><span>Mute all audio</span></label>
-                  <h4>GRAPHICS</h4>
+                  <h4 data-i18n="settings.audio">AUDIO</h4>
+                  <label class="field"><span><span data-i18n="settings.music">Music</span> <output id="outMusic">50</output></span><input type="range" id="setMusic" min="0" max="1" step="0.05" /></label>
+                  <label class="field"><span><span data-i18n="settings.effects">Effects</span> <output id="outSfx">80</output></span><input type="range" id="setSfx" min="0" max="1" step="0.05" /></label>
+                  <label class="field"><span><span data-i18n="settings.ambience">Ambience</span> <output id="outAmb">70</output></span><input type="range" id="setAmb" min="0" max="1" step="0.05" /></label>
+                  <label class="toggle"><input type="checkbox" switch id="setMute" /><span data-i18n="settings.mute">Mute all audio</span></label>
+                  <h4 data-i18n="settings.graphics">GRAPHICS</h4>
                   <div class="field">
-                    <span id="qualityLabel">Quality</span>
+                    <span id="qualityLabel" data-i18n="settings.quality">Quality</span>
                     <div class="segmented" role="radiogroup" aria-labelledby="qualityLabel" id="qualityGroup">
-                      <button type="button" role="radio" data-quality="low" aria-checked="false">LOW</button>
-                      <button type="button" role="radio" data-quality="medium" aria-checked="true">MEDIUM</button>
-                      <button type="button" role="radio" data-quality="high" aria-checked="false">HIGH</button>
-                      <button type="button" role="radio" data-quality="ultra" aria-checked="false">ULTRA</button>
+                      <button type="button" role="radio" data-quality="low" aria-checked="false" data-i18n="settings.qualityLevels.low">LOW</button>
+                      <button type="button" role="radio" data-quality="medium" aria-checked="true" data-i18n="settings.qualityLevels.medium">MEDIUM</button>
+                      <button type="button" role="radio" data-quality="high" aria-checked="false" data-i18n="settings.qualityLevels.high">HIGH</button>
+                      <button type="button" role="radio" data-quality="ultra" aria-checked="false" data-i18n="settings.qualityLevels.ultra">ULTRA</button>
                     </div>
                     <small class="hint" id="qualityHint"></small>
                   </div>
-                  <button class="btn ghost danger small" id="btnResetRecords" type="button">RESET ARENA RECORDS</button>
+                  <button class="btn ghost danger small" id="btnResetRecords" type="button" data-i18n="settings.resetRecords">RESET ARENA RECORDS</button>
                 </div>
               </div>
             </div>
@@ -259,44 +260,44 @@
             <div class="tab-inner">
               <div class="controls-grid">
                 <div>
-                  <h4>ON FOOT</h4>
+                  <h4 data-i18n="controls.onFoot">ON FOOT</h4>
                   <dl>
-                    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
-                    <dt><kbd>Shift</kbd></dt><dd>Sprint</dd>
-                    <dt><kbd>Space</kbd></dt><dd>Jump</dd>
-                    <dt><kbd>C</kbd></dt><dd>Crouch</dd>
-                    <dt><kbd>Left Alt</kbd></dt><dd>Dodge roll</dd>
-                    <dt>Mouse</dt><dd>Look</dd>
-                    <dt>Left click</dt><dd>Fire · punch when unarmed</dd>
-                    <dt>Right click</dt><dd>Aim</dd>
-                    <dt><kbd>R</kbd></dt><dd>Reload</dd>
-                    <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Weapons</dd>
-                    <dt><kbd>Q</kbd></dt><dd>Next weapon</dd>
-                    <dt><kbd>H</kbd></dt><dd>Holster</dd>
-                    <dt><kbd>G</kbd></dt><dd>Throw dynamite</dd>
-                    <dt><kbd>F</kbd></dt><dd>Drink tonic</dd>
-                    <dt><kbd>E</kbd></dt><dd>Interact · enter vehicle</dd>
-                    <dt>Wheel</dt><dd>Camera distance</dd>
-                    <dt><kbd>V</kbd></dt><dd>Swap camera shoulder</dd>
+                    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-i18n="controls.move">Move</dd>
+                    <dt><kbd>Shift</kbd></dt><dd data-i18n="controls.sprint">Sprint</dd>
+                    <dt><kbd data-i18n="keys.space">Space</kbd></dt><dd data-i18n="controls.jump">Jump</dd>
+                    <dt><kbd>C</kbd></dt><dd data-i18n="controls.crouch">Crouch</dd>
+                    <dt><kbd data-i18n="keys.leftAlt">Left Alt</kbd></dt><dd data-i18n="controls.dodge">Dodge roll</dd>
+                    <dt data-i18n="keys.mouse">Mouse</dt><dd data-i18n="controls.look">Look</dd>
+                    <dt data-i18n="keys.leftClick">Left click</dt><dd data-i18n="controls.fire">Fire · punch when unarmed</dd>
+                    <dt data-i18n="keys.rightClick">Right click</dt><dd data-i18n="controls.aim">Aim</dd>
+                    <dt><kbd>R</kbd></dt><dd data-i18n="controls.reload">Reload</dd>
+                    <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd data-i18n="controls.weapons">Weapons</dd>
+                    <dt><kbd>Q</kbd></dt><dd data-i18n="controls.nextWeapon">Next weapon</dd>
+                    <dt><kbd>H</kbd></dt><dd data-i18n="controls.holster">Holster</dd>
+                    <dt><kbd>G</kbd></dt><dd data-i18n="controls.throwDynamite">Throw dynamite</dd>
+                    <dt><kbd>F</kbd></dt><dd data-i18n="controls.drinkTonic">Drink tonic</dd>
+                    <dt><kbd>E</kbd></dt><dd data-i18n="controls.interact">Interact · enter vehicle</dd>
+                    <dt data-i18n="keys.wheel">Wheel</dt><dd data-i18n="controls.cameraDistance">Camera distance</dd>
+                    <dt><kbd>V</kbd></dt><dd data-i18n="controls.swapShoulder">Swap camera shoulder</dd>
                   </dl>
                 </div>
                 <div>
-                  <h4>DRIVING</h4>
+                  <h4 data-i18n="controls.driving">DRIVING</h4>
                   <dl>
-                    <dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Throttle · brake and reverse</dd>
-                    <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd>
-                    <dt><kbd>Space</kbd></dt><dd>Handbrake</dd>
-                    <dt>Left click</dt><dd>Drive-by fire</dd>
-                    <dt><kbd>R</kbd></dt><dd>Radio station</dd>
-                    <dt><kbd>H</kbd></dt><dd>Horn</dd>
-                    <dt><kbd>C</kbd></dt><dd>Look back</dd>
-                    <dt><kbd>E</kbd></dt><dd>Exit vehicle</dd>
+                    <dt><kbd>W</kbd><kbd>S</kbd></dt><dd data-i18n="controls.throttle">Throttle · brake and reverse</dd>
+                    <dt><kbd>A</kbd><kbd>D</kbd></dt><dd data-i18n="controls.steer">Steer</dd>
+                    <dt><kbd data-i18n="keys.space">Space</kbd></dt><dd data-i18n="controls.handbrake">Handbrake</dd>
+                    <dt data-i18n="keys.leftClick">Left click</dt><dd data-i18n="controls.driveBy">Drive-by fire</dd>
+                    <dt><kbd>R</kbd></dt><dd data-i18n="controls.radio">Radio station</dd>
+                    <dt><kbd>H</kbd></dt><dd data-i18n="controls.horn">Horn</dd>
+                    <dt><kbd>C</kbd></dt><dd data-i18n="controls.lookBack">Look back</dd>
+                    <dt><kbd>E</kbd></dt><dd data-i18n="controls.exitVehicle">Exit vehicle</dd>
                   </dl>
-                  <h4>GENERAL</h4>
+                  <h4 data-i18n="controls.general">GENERAL</h4>
                   <dl>
-                    <dt><kbd>M</kbd></dt><dd>Map</dd>
-                    <dt><kbd>J</kbd></dt><dd>Journal</dd>
-                    <dt><kbd>Esc</kbd></dt><dd>Pause · release the mouse</dd>
+                    <dt><kbd>M</kbd></dt><dd data-i18n="controls.map">Map</dd>
+                    <dt><kbd>J</kbd></dt><dd data-i18n="controls.journal">Journal</dd>
+                    <dt><kbd>Esc</kbd></dt><dd data-i18n="controls.pause">Pause · release the mouse</dd>
                   </dl>
                 </div>
               </div>
@@ -305,11 +306,11 @@
         </div>
 
         <footer class="pause-foot">
-          <button class="btn primary" id="btnResume" type="button">RESUME</button>
-          <button class="btn" id="btnSave" type="button">SAVE GAME</button>
+          <button class="btn primary" id="btnResume" type="button" data-i18n="common:actions.resume">RESUME</button>
+          <button class="btn" id="btnSave" type="button" data-i18n="pause.save">SAVE GAME</button>
           <span class="save-note" id="saveNote"></span>
-          <button class="btn ghost" id="btnQuit" type="button">QUIT TO TITLE</button>
-          <button class="btn primary" id="btnPanelBack" type="button" hidden>BACK</button>
+          <button class="btn ghost" id="btnQuit" type="button" data-i18n="pause.quit">QUIT TO TITLE</button>
+          <button class="btn primary" id="btnPanelBack" type="button" hidden data-i18n="common:actions.back">BACK</button>
         </footer>
       </div>
     </div>
@@ -322,12 +323,12 @@
             <h2 id="shopTitle"></h2>
             <p class="shop-keeper"><b id="shopKeeper"></b><span id="shopBlurb"></span></p>
           </div>
-          <div class="shop-cash"><span>CASH</span><strong id="shopCash">$0</strong></div>
+          <div class="shop-cash"><span data-i18n="shop.cash">CASH</span><strong id="shopCash">$0</strong></div>
         </header>
         <div class="shop-list" id="shopList"></div>
         <footer class="shop-foot">
-          <span class="hint"><kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>Enter</kbd> buy · <kbd>Esc</kbd> leave</span>
-          <button class="btn" id="btnShopClose" type="button">LEAVE</button>
+          <span class="hint" data-i18n-html="shop.keysHint"><kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>Enter</kbd> buy · <kbd>Esc</kbd> leave</span>
+          <button class="btn" id="btnShopClose" type="button" data-i18n="shop.leave">LEAVE</button>
         </footer>
       </div>
     </div>
@@ -346,39 +347,39 @@
       <div class="modal-card panel end-card" role="group" aria-labelledby="endTitle">
         <p class="eyebrow" id="endKicker">NIGHTFALL ARENA</p>
         <h2 id="endTitle">FLATLINED</h2>
-        <div class="new-record hidden" id="endRecord">NEW PERSONAL BEST</div>
-        <div class="final-score"><span>FINAL SCORE</span><strong id="endScore">0</strong></div>
+        <div class="new-record hidden" id="endRecord" data-i18n="end.newRecord">NEW PERSONAL BEST</div>
+        <div class="final-score"><span data-i18n="end.finalScore">FINAL SCORE</span><strong id="endScore">0</strong></div>
         <div class="stats">
-          <div><span>DEFEATED</span><strong id="endKills">0</strong></div>
-          <div><span>WAVES</span><strong id="endWaves">0</strong></div>
-          <div><span>ACCURACY</span><strong id="endAccuracy">0%</strong></div>
-          <div><span>HEADSHOTS</span><strong id="endHeads">0</strong></div>
-          <div><span>BEST COMBO</span><strong id="endCombo">x1</strong></div>
-          <div><span>TIME</span><strong id="endTime">0:00</strong></div>
-          <div class="wide"><span>PURSE</span><strong id="endCash">$0</strong></div>
+          <div><span data-i18n="end.defeated">DEFEATED</span><strong id="endKills">0</strong></div>
+          <div><span data-i18n="end.waves">WAVES</span><strong id="endWaves">0</strong></div>
+          <div><span data-i18n="end.accuracy">ACCURACY</span><strong id="endAccuracy">0%</strong></div>
+          <div><span data-i18n="end.headshots">HEADSHOTS</span><strong id="endHeads">0</strong></div>
+          <div><span data-i18n="end.bestCombo">BEST COMBO</span><strong id="endCombo">x1</strong></div>
+          <div><span data-i18n="end.time">TIME</span><strong id="endTime">0:00</strong></div>
+          <div class="wide"><span data-i18n="end.purse">PURSE</span><strong id="endCash">$0</strong></div>
         </div>
-        <div class="menu row"><button class="btn primary" id="btnEndContinue" type="button">CONTINUE</button></div>
+        <div class="menu row"><button class="btn primary" id="btnEndContinue" type="button" data-i18n="common:actions.continue">CONTINUE</button></div>
       </div>
     </div>
 
     <!-- Pointer lock re-engage -->
     <div id="lockPrompt" class="screen lock hidden">
-      <button class="btn primary" id="btnLock" type="button">CLICK TO RIDE ON</button>
-      <p>The game captures your mouse to look around. Press <kbd>Esc</kbd> anytime to pause.</p>
+      <button class="btn primary" id="btnLock" type="button" data-i18n="lock.button">CLICK TO RIDE ON</button>
+      <p data-i18n-html="lock.text">The game captures your mouse to look around. Press <kbd>Esc</kbd> anytime to pause.</p>
     </div>
 
     <div id="loading" class="screen loading">
       <div class="loader-logo">MYSTICAL WESTERN VICE</div>
       <div class="loader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderBar"><i id="loaderFill"></i></div>
-      <p class="loader-label" id="loaderLabel">RAISING THE BASIN…</p>
+      <p class="loader-label" id="loaderLabel" data-i18n="loading.start">RAISING THE BASIN…</p>
       <p class="loader-tip" id="loaderTip"></p>
     </div>
 
     <div id="fatal" class="screen fatal hidden" role="alert">
       <div class="modal-card panel">
-        <h2>SIGNAL LOST</h2>
+        <h2 data-i18n="fatal.title">SIGNAL LOST</h2>
         <p id="fatalText">Your browser could not start WebGL, which this game needs.</p>
-        <p class="muted">Try a recent Chrome, Edge or Firefox with hardware acceleration enabled.</p>
+        <p class="muted" data-i18n="fatal.hint">Try a recent Chrome, Edge or Firefox with hardware acceleration enabled.</p>
       </div>
     </div>
   </div>
@@ -387,11 +388,11 @@
     <form method="dialog">
       <p id="confirmText"></p>
       <div class="confirm-actions">
-        <button class="btn" value="no" autofocus>CANCEL</button>
+        <button class="btn" value="no" autofocus data-i18n="confirm.cancel">CANCEL</button>
         <button class="btn primary danger" value="yes" id="confirmYes">CONFIRM</button>
       </div>
     </form>
   </dialog>
-
+
 </body>
 </html>

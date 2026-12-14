@@ -1,0 +1,65 @@
+{
+  "how": "Chaque jour, vous pouvez envoyer un médecin dans une maison malade et fermer deux portes, puis la fièvre se propage par les ruelles. Tenez dix jours en perdant moins de cinq maisons.",
+  "controls": [
+    {
+      "keys": [
+        "Envoyer le médecin",
+        "toucher une maison malade"
+      ],
+      "action": "La guérir aussitôt"
+    },
+    {
+      "keys": [
+        "Fermer une porte",
+        "toucher une maison"
+      ],
+      "action": "La fermer pour aujourd’hui"
+    },
+    {
+      "keys": [
+        "Finir la journée"
+      ],
+      "action": "Laisser la fièvre se propager"
+    }
+  ],
+  "hud": {
+    "day": "Jour",
+    "sick": "Malades",
+    "lost": "Perdues"
+  },
+  "game": {
+    "endDay": "Finir la journée",
+    "sendDoctor": "Envoyer le médecin ({n})",
+    "closeDoor": "Fermer une porte ({n})",
+    "healthy": "Saine",
+    "sick": "Malade",
+    "recovered": "Guérie",
+    "lost": "Perdue",
+    "sickDay": "jour {day}/{max}",
+    "closed": "fermée",
+    "houseAria": "Maison {n} : {state}",
+    "houseClosedAria": "Maison {n} : {state}, porte fermée",
+    "intro": "Choisissez un outil, touchez des maisons, puis finissez la journée. Les maisons malades transmettent la fièvre par les ruelles.",
+    "doctorOnlySick": "Le médecin ne soigne qu’une maison malade, une fois par jour.",
+    "treated": "Maison {n} soignée et guérie.",
+    "shut": "La maison {n} est fermée : aujourd’hui, elle ne peut ni attraper ni transmettre la fièvre.",
+    "noDoors": "Plus de portes aujourd’hui. Touchez une maison fermée pour la rouvrir.",
+    "dayOver": {
+      "one": "Fin du jour {day}. {count} maison était malade au départ.",
+      "many": "Fin du jour {day}. {count} de maisons étaient malades au départ.",
+      "other": "Fin du jour {day}. {count} maisons étaient malades au départ."
+    },
+    "winTitle": "La fièvre tombe",
+    "winSummary": {
+      "one": "{count} maison tient debout. {cases} cas en tout, {lost} perdues.",
+      "many": "{count} de maisons tiennent debout. {cases} cas en tout, {lost} perdues.",
+      "other": "{count} maisons tiennent debout. {cases} cas en tout, {lost} perdues."
+    },
+    "loseTitle": "La ville se vide",
+    "loseSummary": {
+      "one": "La fièvre a emporté {count} maison avant la fin du jour {day}.",
+      "many": "La fièvre a emporté {count} de maisons avant la fin du jour {day}.",
+      "other": "La fièvre a emporté {count} maisons avant la fin du jour {day}."
+    }
+  }
+}

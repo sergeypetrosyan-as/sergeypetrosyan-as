@@ -1,0 +1,38 @@
+{
+  "how": "Toca un pueblo y luego otro para tender cable de telégrafo entre ellos. El cable largo cuesta más, así que une todos los pueblos lo más barato posible antes de quedarte sin fondos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elige un pueblo y luego otro para tender cable"
+    },
+    {
+      "keys": [
+        "Deshacer"
+      ],
+      "action": "Retira el último cable y recupera su coste"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "funds": "Fondos"
+  },
+  "game": {
+    "mapAria": "Mapa de pueblos",
+    "undo": "Deshacer último cable",
+    "townAria": "Pueblo {name}",
+    "intro": "Toca un pueblo y luego otro para tender cable. Las líneas discontinuas muestran el coste de cada enlace.",
+    "tooDear": "El cable de {a} a {b} cuesta {cost} y tienes {funds}.",
+    "wired": "Cable de {a} a {b} tendido por {cost}.",
+    "winTitle": "Todos los pueblos en línea",
+    "winDetail": {
+      "one": "{count} mapa conectado sin pasarse del presupuesto.",
+      "many": "Los {count} mapas conectados sin pasarse del presupuesto.",
+      "other": "Los {count} mapas conectados sin pasarse del presupuesto."
+    },
+    "loseTitle": "Sin cable",
+    "loseDetail": "Mapa {map}: quedan {funds} y hacen falta {need} para unir el resto."
+  }
+}

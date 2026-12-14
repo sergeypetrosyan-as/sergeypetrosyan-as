@@ -1,0 +1,44 @@
+{
+  "how": "Une figure brille quelques secondes parmi les étoiles, ses étoiles numérotées dans l’ordre. Quand elle s’efface, touchez les mêmes étoiles dans le même ordre. Trois erreurs, et la nuit s’achève.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic",
+        "Enter"
+      ],
+      "action": "Choisir une étoile"
+    },
+    {
+      "keys": [
+        "Je m’en souviens"
+      ],
+      "action": "Abréger l’aperçu"
+    }
+  ],
+  "hud": {
+    "night": "Nuit",
+    "lives": "Vies"
+  },
+  "game": {
+    "fieldAria": "Champ d’étoiles",
+    "ready": "Je m’en souviens",
+    "memorise": "Mémorisez la figure lumineuse et l’ordre de ses étoiles.",
+    "recall": {
+      "one": "Touchez {count} étoile dans le même ordre.",
+      "many": "Touchez les {count} d’étoiles dans le même ordre.",
+      "other": "Touchez les {count} étoiles dans le même ordre."
+    },
+    "whole": "La figure est complète.",
+    "wrong": "Ce n’est pas l’étoile n° {n} de la figure.",
+    "starAria": "Étoile {n}",
+    "loseTitle": "La figure s’efface",
+    "loseDetail": "Vous avez perdu la figure lors de la nuit {night}.",
+    "winTitle": "Toutes les figures retrouvées",
+    "winDetail": {
+      "one": "Les {rounds} constellations redessinées, avec {count} vie restante.",
+      "many": "Les {rounds} constellations redessinées, avec {count} de vies restantes.",
+      "other": "Les {rounds} constellations redessinées, avec {count} vies restantes."
+    }
+  }
+}

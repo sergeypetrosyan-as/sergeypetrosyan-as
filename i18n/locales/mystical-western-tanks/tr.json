@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE — 3D arena tank nişancı oyunu. Gövdeyi sürün, bağımsız taretle nişan alın; iki arenada Takım Ölüm Maçı, Herkes Tek ve Kontrol Noktası modlarında bot tanklarla savaşın, ardından garajda donanımınızı geliştirin."
+  },
+  "a11y": {
+    "gameView": "MYSTICAL WESTERN TANKS oyun görünümü",
+    "mainMenu": "Ana menü",
+    "graphicsQuality": "Grafik kalitesi"
+  },
+  "teams": {
+    "riders": "SÜVARİLER",
+    "outlaws": "KANUNSUZLAR"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "SİZ",
+    "leader": "LİDER",
+    "botTag": "BOT",
+    "fps": "{fps} FPS",
+    "fight": "SAVAŞ!",
+    "hull": "GÖVDE",
+    "boost": "HIZLANMA",
+    "armor": "ZRH {value}",
+    "fireKey": "SFT"
+  },
+  "controlPoint": {
+    "neutral": "TARAFSIZ",
+    "contested": "ÇEKİŞMELİ",
+    "capturing": "ELE GEÇİRİLİYOR",
+    "ridersHold": "SÜVARİLERDE",
+    "outlawsHold": "KANUNSUZLARDA"
+  },
+  "weaponState": {
+    "ready": "HAZIR",
+    "reloading": "DOLDURULUYOR",
+    "overheated": "AŞIRI ISINDI",
+    "venting": "SOĞUTULUYOR",
+    "heatCritical": "ISI KRİTİK",
+    "heat": "ISI",
+    "charging": "ŞARJ OLUYOR",
+    "cycling": "KURULUYOR"
+  },
+  "abilityState": {
+    "active": "ETKİN",
+    "ready": "HAZIR",
+    "charging": "DOLUYOR"
+  },
+  "chips": {
+    "overdrive": "AŞIRI GÜÇ {seconds} sn",
+    "nitro": "NİTRO {seconds} sn",
+    "aegis": "EGİS {seconds} sn",
+    "spawnShield": "DOĞUŞ KALKANI",
+    "jolted": "SARSILDI",
+    "turretJammed": "TARET SIKIŞTI",
+    "selfRepair": "KENDİNİ ONARMA"
+  },
+  "streak": {
+    "rampage": "KATLİAM",
+    "quadKill": "DÖRTLÜ İMHA",
+    "tripleKill": "ÜÇLÜ İMHA",
+    "doubleKill": "ÇİFTE İMHA",
+    "enemyDestroyed": "DÜŞMAN İMHA EDİLDİ"
+  },
+  "respawn": {
+    "destroyed": "İMHA EDİLDİNİZ",
+    "selfDestructed": "KENDİNİ İMHA",
+    "destroyedBy": "SİZİ İMHA EDEN: {name}",
+    "hint": "Yeniden doğuluyor — skor tablosu için <kbd>Tab</kbd>"
+  },
+  "banner": {
+    "controlPoint": "KONTROL NOKTASI",
+    "captured": "ELE GEÇİRİLDİ",
+    "lost": "KAYBEDİLDİ",
+    "neutralised": "TARAFSIZLAŞTIRILDI",
+    "pickup": "BONUS",
+    "hullRepaired": "GÖVDE ONARILDI",
+    "overdrive": "AŞIRI GÜÇ: ×1,5 HASAR",
+    "nitroCharged": "NİTRO DOLU",
+    "overheated": "AŞIRI ISINDI"
+  },
+  "scoreboard": {
+    "tank": "TANK",
+    "kills": "İ",
+    "killsFull": "İmhalar",
+    "deaths": "Ö",
+    "deathsFull": "Ölümler",
+    "assists": "A",
+    "assistsFull": "Asistler",
+    "damage": "HASAR",
+    "score": "PUAN",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "HERKES TEK · İLK {limit} KAZANIR"
+  },
+  "tutorial": {
+    "skip": "EĞİTİMİ ATLA",
+    "step": "{step} / {total}",
+    "steps": [
+      "<kbd>W</kbd> <kbd>S</kbd> ile sürün, gövdeyi <kbd>A</kbd> <kbd>D</kbd> ile döndürün.",
+      "Nişan almak için fareyi hareket ettirin — taret gövdeden bağımsız olarak kendi kendine döner.",
+      "Ateş etmek için <b>sol tıklayın</b>. Küçük halka namlunun şu anda nereye baktığını gösterir.",
+      "Hızlanmak için ileri giderken <kbd>Shift</kbd> tuşunu basılı tutun.",
+      "Halka dolunca <b>{ability}</b> için <kbd>Space</kbd> tuşuna basın.",
+      "<kbd>R</kbd> doldurur ya da ısıyı boşaltır, <kbd>Tab</kbd> skoru gösterir, <kbd>Esc</kbd> duraklatır. İyi avlar!"
+    ]
+  },
+  "menu": {
+    "eyebrow": "3D TANK SAVAŞI",
+    "deploy": "SAVAŞA",
+    "modesArenas": "MODLAR VE ARENALAR",
+    "garage": "GARAJ",
+    "controls": "KONTROLLER",
+    "deviceNote": "Botlara karşı çevrimdışı maçlar (BOT etiketli). Masaüstü · klavye ve fare."
+  },
+  "profile": {
+    "defaultCallsign": "PİLOT",
+    "levelShort": "SV",
+    "creditsShort": "KR",
+    "xp": "{xp} / {need} TP"
+  },
+  "career": {
+    "title": "KARİYER",
+    "matches": "Maçlar",
+    "wins": "Galibiyetler",
+    "killsDeaths": "İmha / ölüm",
+    "bestStreak": "En iyi seri",
+    "damageDealt": "Verilen hasar",
+    "timeInCombat": "Savaşta geçen süre",
+    "currentBuild": "MEVCUT DONANIM",
+    "upgrades": "yükseltmeler {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "MAÇ AYARLARI",
+    "mode": "MOD",
+    "arena": "ARENA",
+    "difficulty": "Bot zorluğu",
+    "scoreLimit": "Puan sınırı",
+    "timeLimit": "Süre sınırı",
+    "deploy": "SAVAŞA ↗",
+    "teamTag": "4'E 4 · BOTLAR",
+    "ffaTag": "8 TANK · BOTLAR",
+    "minutes": {
+      "one": "{count} DK",
+      "other": "{count} DK"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "GÖVDELER",
+      "turrets": "TARETLER",
+      "paint": "BOYA",
+      "upgrades": "YÜKSELTME"
+    },
+    "equipped": "TAKILI",
+    "owned": "SAHİPSİNİZ",
+    "locked": "KİLİTLİ · SV {level}",
+    "equip": "TAK",
+    "buy": "SATIN AL · ◆ {cost}",
+    "needMore": "◆ {amount} DAHA GEREKLİ",
+    "reachLevel": "{level}. SEVİYEYE ULAŞIN",
+    "abilityLine": "Yetenek: {ability}.",
+    "paintDesc": "Uyumlu ışıltılı süslemeli gövde boyası (takım modlarında takım renkleri geçerli kalır).",
+    "upgradeLevel": "SV {level}/{max}",
+    "upgradeDesc": "Seviye başına {effect}. Tüm gövde ve taretlere uygulanır.",
+    "maxed": "MAKSİMUM",
+    "upgradeButton": "YÜKSELT · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "GÖVDE",
+    "armor": "ZIRH",
+    "topSpeed": "AZAMİ HIZ",
+    "turning": "DÖNÜŞ",
+    "damagePerShot": "HASAR / ATIŞ",
+    "fireRate": "ATIŞ HIZI",
+    "sustained": "SÜREKLİ HASAR",
+    "range": "MENZİL",
+    "turret": "TARET",
+    "abilityRecharge": "{seconds} sn'de dolar (hasar verirken daha hızlı)."
+  },
+  "units": {
+    "kmh": "{value} km/sa",
+    "degPerSec": "{value}°/sn",
+    "perSec": "{value}/sn",
+    "dps": "{value} hasar/sn",
+    "meters": "{value} m",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "AYARLAR",
+    "audio": "SES",
+    "masterVolume": "Ana ses düzeyi",
+    "effectsVolume": "Efekt sesi",
+    "musicVolume": "Müzik sesi",
+    "muteAll": "Tüm sesleri kapat <kbd>M</kbd>",
+    "controlsCamera": "KONTROLLER VE KAMERA",
+    "sensitivity": "Fare hassasiyeti",
+    "fov": "Görüş alanı",
+    "smoothing": "Kamera yumuşatma",
+    "cameraDistance": "Varsayılan kamera mesafesi",
+    "invertY": "Fare Y eksenini ters çevir",
+    "shake": "Kamera sarsıntısı",
+    "graphics": "GRAFİK",
+    "quality": "Kalite",
+    "qualityLevels": {
+      "low": "DÜŞÜK",
+      "medium": "ORTA",
+      "high": "YÜKSEK"
+    },
+    "qualityNote": {
+      "low": "Düşük: gölge, parlama ve dinamik ışık yok. Bir sonraki maçtan itibaren geçerli.",
+      "medium": "Orta: yumuşak gölgeler, parlama, birkaç dinamik ışık. Bir sonraki maçtan itibaren geçerli.",
+      "high": "Yüksek: daha net gölgeler, tüm arena ışıkları, daha yüksek çözünürlük. Bir sonraki maçtan itibaren geçerli."
+    },
+    "showFps": "FPS sayacını göster",
+    "resetProgress": "İLERLEMEYİ SIFIRLA",
+    "resetConfirm": "Seviye, krediler, açılan öğeler ve yükseltmeler sıfırlansın mı? Bu işlem geri alınamaz."
+  },
+  "controls": {
+    "driveForwardReverse": "İleri / geri sür",
+    "turnHull": "Gövdeyi döndür",
+    "mouse": "Fare",
+    "orbitAim": "Kamerayı çevir ve tareti nişanla",
+    "leftClick": "Sol tık",
+    "fire": "Ateş",
+    "wheel": "Tekerlek",
+    "zoom": "Kamera yakınlaştırma",
+    "boost": "Hızlanma (hızlanma göstergesini harcar)",
+    "ability": "Dolduğunda gövde yeteneği",
+    "reload": "Doldur / ısıyı boşalt",
+    "scoreboard": "Skor tablosu (basılı tut)",
+    "pause": "Duraklat ve fareyi serbest bırak",
+    "mute": "Sessiz",
+    "tips": [
+      "Gövde ve taret bağımsızdır: bir yöne sürün, başka yöne ateş edin. Küçük daire namlunun <i>şu anda</i> nereye baktığını, nişangâh ise nereye döndüğünü gösterir.",
+      "6 saniye ateşten uzak durun, gövdeniz yavaşça kendini onarsın. Pembe yıldızlı onarım istasyonları sizi anında toparlar.",
+      "<b class=\"c-amber\">«NOVA» ROKETLERİ</b> kavis çizer — siper arkasındaki hedeflerin üstüne nişan alın. <b class=\"c-cyan\">RAYLI TOP</b> ateşlemeden önce bir an şarj olur.",
+      "Yetenekler: <b>HORNET</b> faz atılışı, <b>VANGUARD</b> egis kalkanı, <b>BASTION</b> şok dalgası darbesi."
+    ],
+    "gotIt": "ANLADIM"
+  },
+  "pause": {
+    "title": "DURAKLATILDI",
+    "restartMatch": "MAÇI YENİDEN BAŞLAT",
+    "quitToMenu": "MENÜYE DÖN"
+  },
+  "results": {
+    "victory": "ZAFER",
+    "defeat": "YENİLGİ",
+    "draw": "BERABERE",
+    "ridersScore": "SÜVARİLER {score}",
+    "outlawsScore": "{score} KANUNSUZLAR",
+    "placed": "{total} TANK İÇİNDE {rank}. SIRA",
+    "levelUp": "SEVİYE ATLADINIZ · SV {level}",
+    "nowAvailable": "ARTIK KULLANILABİLİR",
+    "rewards": "ÖDÜLLER",
+    "kda": "İmha / ölüm / asist",
+    "damageDealt": "Verilen hasar",
+    "bestStreak": "En iyi seri",
+    "experience": "Tecrübe",
+    "credits": "Krediler",
+    "xpGain": "+{xp} TP",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "ANA MENÜ"
+  },
+  "lock": {
+    "engage": "BAŞLAMAK İÇİN TIKLAYIN",
+    "hint": "Taretin farenize ihtiyacı var. <kbd>Esc</kbd> oyunu duraklatır ve fareyi serbest bırakır."
+  },
+  "loading": {
+    "init": "BAŞLATILIYOR…",
+    "deploying": "{arena} ARENASINA GİDİLİYOR…",
+    "contextLost": "GRAFİK BAĞLAMI KAYBOLDU — GERİ YÜKLENİYOR…"
+  },
+  "fatal": {
+    "title": "SİNYAL KAYBOLDU",
+    "noWebgl": "Tarayıcınız bu oyunun ihtiyaç duyduğu WebGL'i başlatamadı.",
+    "noWebgl2": "Tarayıcınız, MYSTICAL WESTERN TANKS'in arenayı çizmek için ihtiyaç duyduğu WebGL 2'yi başlatamadı.",
+    "startFailed": "Oyun bu cihazda başlatılamadı. Ayrıntılar tarayıcı konsolunda.",
+    "browserHint": "Donanım hızlandırması açık, güncel bir Chrome, Edge veya Firefox deneyin.",
+    "backToArcade": "SALONA DÖN"
+  },
+  "signs": {
+    "containment": "KARANTİNA",
+    "dock": "RIHTIM {number}",
+    "lab": "LAB. {number} · VOID"
+  },
+  "modeNames": {
+    "tdm": "TAKIM ÖLÜM MAÇI",
+    "ffa": "HERKES TEK",
+    "cp": "KONTROL NOKTASI"
+  },
+  "modeBlurbs": {
+    "tdm": "Süvarilere karşı kanunsuzlar, her tarafta dört tank. Her imha edilen düşman takımınıza puan kazandırır.",
+    "ffa": "Sekiz tank, hiç dost yok. İmha sınırına ilk ulaşan — ya da süre bittiğinde en çok imhası olan — kazanır.",
+    "cp": "Merkezdeki bağlantı istasyonunu ele geçirin ve tutun. Sahip takım her saniye bir puan kazanır."
+  },
+  "arenaSubtitles": {
+    "docks": "Konteyner limanı · yükseltilmiş geçitler · merkez iskele",
+    "void": "Araştırma tesisi · reaktör çekirdeği · enerji bariyerleri"
+  },
+  "difficultyNames": {
+    "rookie": "ÇAYLAK",
+    "veteran": "KIDEMLİ",
+    "elite": "ELİT"
+  },
+  "hullRoles": {
+    "hornet": "HAFİF AKINCI",
+    "vanguard": "ANA MUHAREBE",
+    "bastion": "AĞIR KUŞATMA"
+  },
+  "hullBlurbs": {
+    "hornet": "Alçak, hızlı ve çevik. Kanattan hızla dolanır, yoğun ateş altında çöker.",
+    "vanguard": "Her işin adamı. Dengeli hız ve zırh, üstüne taktik kalkan.",
+    "bastion": "Yürüyen bir kale. Yavaş döner ama şok dalgasıyla yakın mesafede acımasızdır."
+  },
+  "weaponNames": {
+    "plasma": "PLAZMA TOPU",
+    "rail": "RAYLI TOP",
+    "volt": "VOLT YAYICI",
+    "nova": "«NOVA» ROKETLERİ"
+  },
+  "weaponRoles": {
+    "plasma": "DENGELİ",
+    "rail": "KESKİN NİŞANCI",
+    "volt": "YAKIN DÖVÜŞ",
+    "nova": "TOPÇU"
+  },
+  "weaponBlurbs": {
+    "plasma": "Küçük alan hasarlı sekiz kızgın plazma mermilik şarjör. Her mesafede güvenilir.",
+    "rail": "Bir an şarj olur, ardından zırhın %50'sini delip geçen bir mermi fırlatır. Bekleme süresi uzun — boşa harcamayın.",
+    "volt": "Kısa menzilli bir ark akımı. Her isabet hedefi sarsar. Isıya dikkat — R erkenden boşaltır.",
+    "nova": "Dört roketlik rampa. Tankları savuran 6 m'lik patlamalı kavisli atışlar. Siperin üstünden aşırtın."
+  },
+  "abilityNames": {
+    "dash": "FAZ ATILIŞI",
+    "aegis": "EGİS KALKANI",
+    "shockwave": "ŞOK DALGASI"
+  },
+  "abilityBlurbs": {
+    "dash": "Sürdüğü sürece gelen hasarı yarıya indiren ani bir itiş.",
+    "aegis": "Hasarın %60'ını 5 saniye boyunca engelleyen katı ışıktan bir kubbe.",
+    "shockwave": "Yere sert bir darbe: 12 m içinde ağır hasar ve geri savurma, taretleri sıkıştırır."
+  },
+  "paintNames": {
+    "graphite": "AY IŞIĞI",
+    "arctic": "KEMİK VE EYER",
+    "ultraviolet": "ŞARAP MAHZENİ",
+    "ember": "MESADA ALACAKARANLIK",
+    "chrome": "TOZ ŞEYTANI",
+    "midnight": "OYMA AY"
+  },
+  "upgradeNames": {
+    "damage": "HASAR ÇEKİRDEĞİ",
+    "armor": "KOMPOZİT ZIRH",
+    "speed": "SÜRÜŞ BOBİNLERİ",
+    "reload": "DOLDURMA SERVOSU"
+  },
+  "upgradeEffects": {
+    "damage": "+%6 silah hasarı",
+    "armor": "+7 zırh",
+    "speed": "+%4 azami hız",
+    "reload": "−%6 bekleme ve doldurma süresi"
+  }
+}

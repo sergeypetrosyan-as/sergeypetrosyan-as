@@ -1,0 +1,37 @@
+{
+  "how": "Guie o redemoinho e engula tudo o que for menor que você para crescer. Desvie das rochas vermelhas com espinhos: são maiores e despedaçam você. Cresça até o tamanho de uma tempestade antes que o vento acabe.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar",
+        "Toque"
+      ],
+      "action": "Guiar o redemoinho"
+    },
+    {
+      "keys": [
+        "Setas",
+        "WASD"
+      ],
+      "action": "Guiar"
+    }
+  ],
+  "hud": {
+    "size": "Tamanho",
+    "windLeft": "Vento restante",
+    "seconds": "{n} s",
+    "eaten": "Engolidos"
+  },
+  "game": {
+    "winTitle": "Nasce uma tempestade",
+    "winSummary": {
+      "one": "Você engoliu {count} objeto e virou uma tempestade.",
+      "many": "Você engoliu {count} objetos e virou uma tempestade.",
+      "other": "Você engoliu {count} objetos e virou uma tempestade."
+    },
+    "tornTitle": "O vento morre",
+    "tornSummary": "Rochas e carroças maiores despedaçaram o redemoinho.",
+    "calmTitle": "O vento cessa",
+    "calmSummary": "A calmaria chegou antes de você atingir o tamanho de tempestade ({size} de {goal})."
+  }
+}

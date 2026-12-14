@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
@@ -14,7 +15,7 @@ export default function pourTheShot(ctx: Ctx): Instance {
   let n = 1, fill = 0, target = 60, rate = 40, spill = 0, t = 0, err = 0, over = false;
   const GX = 150, GW = 180, GT = 250, GB = 560; // glass box: x, width, top, bottom
 
-  function hud(): void { ctx.hud('Glass', `${n}/${GLASSES}`); ctx.hud('Spill', `${Math.round(spill)} / ${LIMIT}`); }
+  function hud(): void { ctx.hud('hud.glass', `${n}/${GLASSES}`); ctx.hud('hud.spill', `${Math.round(spill)} / ${LIMIT}`); }
   function setup(): void {
     phase = 'ready'; fill = 0; t = 0; err = 0; over = false;
     target = Math.round(30 + rand() * 50);
@@ -39,7 +40,7 @@ export default function pourTheShot(ctx: Ctx): Instance {
       if (spill > LIMIT || n >= GLASSES) {
         const result: Result = spill <= LIMIT ? 'win' : 'lose';
         const score = Math.max(0, Math.round(1000 - spill * 12));
-        ctx.finish({ result, score, title: result === 'win' ? 'Steady hand' : 'Too much on the bar', detail: `Total spill ${Math.round(spill)} against a limit of ${LIMIT}.` });
+        ctx.finish({ result, score, title: result === 'win' ? 'game.winTitle' : 'game.loseTitle', detail: 'game.summary', params: { spill: Math.round(spill), limit: LIMIT } });
       } else { n++; hud(); setup(); }
     }
   }
@@ -70,10 +71,11 @@ export default function pourTheShot(ctx: Ctx): Instance {
       g.fillStyle = c.bone; g.beginPath(); g.moveTo(GX - 24, ty); g.lineTo(GX - 44, ty - 10); g.lineTo(GX - 44, ty + 10); g.fill();
       g.globalAlpha = 1;
     }
-    g.fillStyle = c.bone; g.font = '700 22px "Zilla Slab", serif'; g.textAlign = 'center';
-    if (phase === 'ready') g.fillText('Memorise the line, then hold to pour', 240, 30);
-    else if (phase === 'pour') g.fillText('Let go when you reach the line', 240, 30);
-    else g.fillText(over ? `Overflow: ${Math.round(err)} too much` : err >= 0 ? `${Math.round(err)} over the line` : `${Math.round(-err)} short of the line`, 240, 30);
+    g.fillStyle = c.bone; g.font = canvasFont('700 22px "Zilla Slab", serif'); g.textAlign = 'center';
+    // translated each frame, so a language switch shows at once; maxWidth keeps long languages on the canvas
+    const line = phase === 'ready' ? ctx.t('game.ready') : phase === 'pour' ? ctx.t('game.pouring')
+      : over ? ctx.t('game.overflow', { amount: Math.round(err) }) : err >= 0 ? ctx.t('game.overLine', { amount: Math.round(err) }) : ctx.t('game.shortLine', { amount: Math.round(-err) });
+    g.fillText(line, 240, 30, 460);
     // spill puddle on the bar
     g.fillStyle = c.red; g.fillRect(40, 600, Math.min(400, (spill / LIMIT) * 400), 14);
     g.strokeStyle = c.bone; g.lineWidth = 2; g.strokeRect(40, 600, 400, 14);
@@ -83,7 +85,7 @@ export default function pourTheShot(ctx: Ctx): Instance {
   ctx.on(window, 'pointerup', () => pour(false));
   ctx.on(cv.el, 'pointercancel', () => pour(false));
   ctx.keys({ ' ': (d) => pour(d) });
-  ctx.pad([{ key: ' ', label: 'Hold to pour', wide: true }]);
+  ctx.pad([{ key: ' ', label: 'game.holdToPour', wide: true }]);
   ctx.loop(update, draw);
 
   return {

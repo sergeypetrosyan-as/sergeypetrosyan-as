@@ -3,8 +3,8 @@
   "title": "Herding Dog",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:37:20.950Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:01.473Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/herding-dog/"
+      "detail": "http://localhost:5405/games/herding-dog/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"cows\":[[54,266,false],[248,356,false],[260,435,false],[340,385,false],[161,389,false]],\"round\":0,\"penned\":0,\"dog\":[240,530],\"target\":null,\"left\":55} -> {\"cows\":[[54,267,false],[249,357,false],[259,424,false],[340,385,false],[161,390,false]],\"round\":0,\"penned\":0,\"dog\":[240,466],\"target\":{\"x\":240.00000000000003,\"y\":268.93491124260356},\"left\":54}"
+      "detail": "{\"cows\":[[54,267,false],[249,356,false],[260,433,false],[340,385,false],[161,390,false]],\"round\":0,\"penned\":0,\"dog\":[240,530],\"target\":null,\"left\":55} -> {\"cows\":[[54,267,false],[249,357,false],[258,418,false],[341,385,false],[162,391,false]],\"round\":0,\"penned\":0,\"dog\":[240,462],\"target\":{\"x\":240.00000000000003,\"y\":268.93491124260356},\"left\":54}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2380,\"title\":\"Every steer penned\",\"detail\":\"You penned all 3 herds.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2380,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Time ran out\",\"detail\":\"Herd 1: 0 of 5 steers made it into the pen.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"herd\":1,\"penned\":0,\"count\":5}}"
     },
     {
       "name": "mobile first screen fits",

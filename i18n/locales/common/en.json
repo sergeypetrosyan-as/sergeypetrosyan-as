@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Language",
+    "change": "Change language"
+  },
+  "nav": {
+    "arcadeShort": "← Arcade",
+    "backToArcade": "Back to the MYSTICAL WESTERN ARCADE",
+    "catalog": "Catalog",
+    "backToCatalog": "Back to the catalog"
+  },
+  "actions": {
+    "play": "Play",
+    "playAgain": "Play again",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "settings": "Settings",
+    "back": "Back",
+    "close": "Close",
+    "continue": "Continue",
+    "done": "Done",
+    "retry": "Try again",
+    "next": "Next"
+  },
+  "sound": {
+    "label": "Sound",
+    "on": "Sound on",
+    "off": "Sound off"
+  },
+  "status": {
+    "loading": "Loading…"
+  },
+  "score": "Score",
+  "best": "Best"
+}

@@ -1,0 +1,47 @@
+{
+  "how": "En cada baza, el rival juega una carta boca arriba. Responde con una de las tuyas: la más alta gana las estrellas del premio (el 1 vence al 15). Consigue 5 de las 9 estrellas para ganar una mano, y gana dos manos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Jugar una carta de tu mano"
+    }
+  ],
+  "hud": {
+    "hand": "Mano",
+    "stars": "Estrellas",
+    "handsWon": "Manos ganadas"
+  },
+  "game": {
+    "prizesAria": "Premios de las bazas",
+    "beats15": "vence al 15",
+    "world": "Mundo",
+    "rivalLeads": "Sale el rival",
+    "youAnswer": "Tu respuesta",
+    "playCard": "Jugar la carta {card}",
+    "prompt": {
+      "one": "Baza {trick}: el premio es {count} estrella. Supera la carta del rival o gasta una baja y guarda las altas.",
+      "many": "Baza {trick}: el premio es de {count} estrellas. Supera la carta del rival o gasta una baja y guarda las altas.",
+      "other": "Baza {trick}: el premio es de {count} estrellas. Supera la carta del rival o gasta una baja y guarda las altas."
+    },
+    "youTake": {
+      "one": "{mine} vence a {rival}: te llevas {count} estrella.",
+      "many": "{mine} vence a {rival}: te llevas {count} estrellas.",
+      "other": "{mine} vence a {rival}: te llevas {count} estrellas."
+    },
+    "rivalTakes": {
+      "one": "{rival} vence a {mine}: el rival se lleva {count} estrella.",
+      "many": "{rival} vence a {mine}: el rival se lleva {count} estrellas.",
+      "other": "{rival} vence a {mine}: el rival se lleva {count} estrellas."
+    },
+    "winTitle": "La fortuna te sonríe",
+    "loseTitle": "El rival lee las cartas",
+    "summary": {
+      "one": "Ganaste {wins} de {count} mano (última mano: {me} a {foe} estrellas).",
+      "many": "Ganaste {wins} de {count} manos (última mano: {me} a {foe} estrellas).",
+      "other": "Ganaste {wins} de {count} manos (última mano: {me} a {foe} estrellas)."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "how": "Tap or drag to send the dog. Cattle run away from it, so get behind the herd and push the steers up through the gate into the pen before time runs out.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Drag"
+      ],
+      "action": "Send the dog there"
+    }
+  ],
+  "hud": {
+    "herd": "Herd",
+    "penned": "Penned",
+    "time": "Time"
+  },
+  "game": {
+    "pen": "PEN",
+    "hint": "Tap or drag: the dog runs there",
+    "winTitle": "Every steer penned",
+    "winSummary": {
+      "one": "You penned {count} herd.",
+      "other": "You penned all {count} herds."
+    },
+    "loseTitle": "Time ran out",
+    "loseSummary": {
+      "one": "Herd {herd}: {penned} of {count} steer made it into the pen.",
+      "other": "Herd {herd}: {penned} of {count} steers made it into the pen."
+    }
+  }
+}

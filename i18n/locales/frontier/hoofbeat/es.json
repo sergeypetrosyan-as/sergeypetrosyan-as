@@ -1,0 +1,51 @@
+{
+  "how": "Toca al compás de los cascos. A mitad de cada compás el golpe enmudece: sigue tocando al mismo ritmo. Tu error medio en los golpes mudos debe quedar por debajo del límite para ganar el siguiente caballo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espacio"
+      ],
+      "action": "Golpe de casco"
+    }
+  ],
+  "hud": {
+    "horse": "Caballo",
+    "limit": "Límite",
+    "avgError": "Error medio"
+  },
+  "game": {
+    "ms": "{ms} ms",
+    "beat": "golpe",
+    "silent": "mudo",
+    "tap": "Golpear",
+    "miss": "fallo",
+    "trotsOut": {
+      "dusty": "Polvo sale al trote",
+      "copper": "Cobre sale al trote",
+      "ember": "Brasa sale al trote",
+      "midnight": "Medianoche sale al trote"
+    },
+    "introNote": "Toca para empezar. Marca cada golpe; cuando enmudezca, mantén el ritmo. Error medio máximo: {limit} ms.",
+    "listen": "Escucha y sigue el compás",
+    "listenNote": "Primero suenan los golpes. Luego llega el silencio: sigue.",
+    "silentNow": "Silencio: mantén el compás",
+    "silentNote": "Tus toques siguen contando.",
+    "steady": "Trote firme",
+    "wandered": "El trote se desbocó",
+    "roundNote": "Error medio {avg} ms (límite {limit} ms).",
+    "loseTitle": "Perdiste el compás",
+    "outpaced": {
+      "dusty": "Polvo dejó atrás tu ritmo: {avg} ms de error medio en los golpes mudos.",
+      "copper": "Cobre dejó atrás tu ritmo: {avg} ms de error medio en los golpes mudos.",
+      "ember": "Brasa dejó atrás tu ritmo: {avg} ms de error medio en los golpes mudos.",
+      "midnight": "Medianoche dejó atrás tu ritmo: {avg} ms de error medio en los golpes mudos."
+    },
+    "winTitle": "Jinete firme",
+    "winDetail": {
+      "one": "Mantuviste el ritmo con {count} caballo.",
+      "many": "Mantuviste el ritmo con los {count} caballos.",
+      "other": "Mantuviste el ritmo con los {count} caballos."
+    }
+  }
+}

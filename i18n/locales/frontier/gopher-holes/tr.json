@@ -1,0 +1,43 @@
+{
+  "how": "Dokuz delikten köstebekler ve şerif şapkaları fırlar. Her köstebeğe saklanmadan önce vur (+10), ama şapkaya dokunma: üç şapka vuruşu günü bitirir. Gün batmadan 180 puan topla.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Köstebeğe vur"
+    },
+    {
+      "keys": [
+        "1",
+        "9"
+      ],
+      "action": "Delikler sayı tuş takımı gibi dizili"
+    }
+  ],
+  "hud": {
+    "lives": "Can"
+  },
+  "game": {
+    "gopher": "KÖSTEBEK",
+    "hat": "ŞAPKA",
+    "hole": "Delik {n}",
+    "holeGopher": "Delik {n}: köstebek",
+    "holeHat": "Delik {n}: şerif şapkası, dokunma",
+    "legend": "Kahverengi KÖSTEBEK: vur. Kırmızı ★ ŞAPKA: dokunma.",
+    "hatTaps": "Kalan şapka hakkı: {count}",
+    "hatTitle": "Şerifin şapkası vuruldu",
+    "hatSummary": {
+      "one": "{count} köstebekten sonra üç şerif şapkasına vurdun.",
+      "other": "{count} köstebekten sonra üç şerif şapkasına vurdun."
+    },
+    "winTitle": "Gün batımı, tarla temiz",
+    "winSummary": {
+      "one": "{score} puan, {count} şapka hakkı kaldı.",
+      "other": "{score} puan, {count} şapka hakkı kaldı."
+    },
+    "loseTitle": "Gün köstebeklerin oldu",
+    "loseSummary": "Gün batmadan {goal} puanın {score} kadarı."
+  }
+}

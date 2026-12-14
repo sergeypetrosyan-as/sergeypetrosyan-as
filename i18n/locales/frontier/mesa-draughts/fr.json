@@ -1,0 +1,56 @@
+{
+  "how": "Touchez un de vos pions d’os ▲, puis une case en surbrillance pour l’avancer en diagonale. Prendre un pion adverse ✕ est obligatoire. Battez trois adversaires, chacun plus rusé que le précédent.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Choisir un pion, puis sa destination"
+    }
+  ],
+  "hud": {
+    "rival": "Adversaire",
+    "you": "Vous",
+    "rivalPieces": "Pions adverses"
+  },
+  "game": {
+    "board": "Damier",
+    "foes": {
+      "tinSheriff": "Shérif de Fer-Blanc",
+      "dustyGambler": "Joueur Poussiéreux",
+      "blackHat": "Chapeau Noir"
+    },
+    "kingMark": "D",
+    "cell": {
+      "myMan": "Votre pion, rangée {row}, colonne {col}",
+      "myKing": "Votre dame, rangée {row}, colonne {col}",
+      "rivalMan": "Pion adverse, rangée {row}, colonne {col}",
+      "rivalKing": "Dame adverse, rangée {row}, colonne {col}",
+      "empty": "Case vide, rangée {row}, colonne {col}",
+      "canMove": ", peut bouger",
+      "moveHere": ", aller ici"
+    },
+    "yourMove": "À vous : touchez un pion ▲, puis une case en surbrillance.",
+    "keepJumping": "Continuez à prendre avec le même pion.",
+    "mustCapture": "Vous devez prendre.",
+    "captureAvailable": "Une prise est possible : vous devez la jouer.",
+    "cannotMove": "Ce pion ne peut pas bouger.",
+    "thinking": "L’adversaire réfléchit…",
+    "next": "{beaten} tombe. Au suivant : {next}.",
+    "winTitle": "Champion de la mesa",
+    "winNoMoves": "Les trois adversaires battus. L’adversaire n’a plus de coups.",
+    "winAhead": "Les trois adversaires battus. Vous meniez aux pions quand la partie s’est enlisée.",
+    "loseTitle": "L’adversaire garde la mesa",
+    "lostNoMoves": {
+      "tinSheriff": "Le Shérif de Fer-Blanc l’emporte. Vous n’avez plus de coups.",
+      "dustyGambler": "Le Joueur Poussiéreux l’emporte. Vous n’avez plus de coups.",
+      "blackHat": "Chapeau Noir l’emporte. Vous n’avez plus de coups."
+    },
+    "lostStalled": {
+      "tinSheriff": "Le Shérif de Fer-Blanc l’emporte. La partie s’est enlisée sans que vous meniez.",
+      "dustyGambler": "Le Joueur Poussiéreux l’emporte. La partie s’est enlisée sans que vous meniez.",
+      "blackHat": "Chapeau Noir l’emporte. La partie s’est enlisée sans que vous meniez."
+    }
+  }
+}

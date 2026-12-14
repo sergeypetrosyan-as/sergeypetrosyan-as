@@ -3,8 +3,8 @@
   "title": "Land Grab",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:38:35.011Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:56.301Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/land-grab/"
+      "detail": "http://localhost:5403/games/land-grab/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":660,\"title\":\"Biggest spread in the county\",\"detail\":\"You won the last board 11 to 9.\"}"
+      "detail": "{\"result\":\"win\",\"score\":660,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"you\":11,\"rival\":9}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The rival fenced you out\",\"detail\":\"Board 1 ended 0 to 25.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"board\":1,\"you\":0,\"rival\":25}}"
     },
     {
       "name": "mobile first screen fits",

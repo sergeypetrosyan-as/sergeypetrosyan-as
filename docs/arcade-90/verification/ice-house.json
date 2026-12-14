@@ -3,8 +3,8 @@
   "title": "Ice House",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:36:15.056Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:38.750Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/ice-house/"
+      "detail": "http://localhost:5408/games/ice-house/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"day\":0,\"hour\":0,\"vent\":false,\"shade\":false,\"chill\":60,\"ice\":100} -> {\"day\":0,\"hour\":1,\"vent\":true,\"shade\":false,\"chill\":61,\"ice\":100}"
+      "detail": "{\"day\":0,\"hour\":0,\"vent\":false,\"shade\":false,\"chill\":60,\"ice\":100} -> {\"day\":0,\"hour\":2,\"vent\":true,\"shade\":false,\"chill\":65,\"ice\":100}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":540,\"title\":\"Ice through the summer\",\"detail\":\"54% of the ice is left after five days.\"}"
+      "detail": "{\"result\":\"win\",\"score\":540,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"pct\":54}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":300,\"title\":\"The ice is gone\",\"detail\":\"The ice melted on day 4. Vent only in cold air and shade the hot hours.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":300,\"title\":\"game.goneTitle\",\"detail\":\"game.goneDetail\",\"params\":{\"day\":4}}"
     },
     {
       "name": "mobile first screen fits",

@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL — un gioco di lente temporale",
+    "description": "UNFALL: la città di Vesper finisce stanotte. Tieni un cerchio dove il tempo scorre all’indietro per portare Ilo, una piccola corriera, fino al faro. Ogni secondo che riprendi costa luce alla sua lanterna."
+  },
+  "a11y": {
+    "view": "Schermata di gioco di UNFALL"
+  },
+  "title": {
+    "eyebrow": "Un gioco di lente temporale",
+    "tagline": "Vesper finisce stanotte. Puoi riprenderti qualche secondo.",
+    "premise": "Ilo, una piccola corriera, porta l’ultima luce della città fino al faro. Non puoi guidarla. Puoi solo tenere un cerchio dove il tempo scorre all’indietro.",
+    "begin": "Inizia la notte",
+    "continueTo": "Continua: {district}",
+    "districts": "Quartieri",
+    "controlsAim": "Mira con il mouse o con un dito. Tieni premuto per riavvolgere il tempo.",
+    "controlsKeys": "La rotella o <kbd>Q</kbd> <kbd>E</kbd> ridimensionano il cerchio. Tastiera: le frecce lo spostano, <kbd>Space</kbd> lo tiene.",
+    "best": "Miglior finale finora: {percent} della luce conservata."
+  },
+  "districts": {
+    "title": "Quartieri",
+    "sub": "Rigioca qualsiasi quartiere raggiunto. Il tuo risultato più recente in ognuno decide il finale.",
+    "locked": "Non ancora raggiunto",
+    "bestBorrowed": "{seconds} s in prestito"
+  },
+  "settings": {
+    "music": "Musica",
+    "sfx": "Effetti sonori",
+    "mute": "Silenzia tutto",
+    "reducedMotion": "Riduci il movimento (niente scosse né cenere che fluttua)"
+  },
+  "intro": {
+    "count": "Quartiere {index} di {total}",
+    "quote": "«{line}»",
+    "skip": "Fai clic o premi <kbd>Enter</kbd> per iniziare"
+  },
+  "hud": {
+    "lantern": "Lanterna",
+    "lanternTip": "La lanterna che porta Ilo. Ogni secondo preso in prestito la affievolisce.",
+    "spare": "{seconds} s di scorta",
+    "noSpare": "Niente tempo di scorta",
+    "lensSmall": "Cerchio piccolo",
+    "lensMedium": "Cerchio medio",
+    "lensLarge": "Cerchio grande"
+  },
+  "messages": {
+    "spark": "Un secondo perduto, ritrovato: +{seconds} s di scorta.",
+    "rewindHer": "Riavvolgila!",
+    "deathTip": "Ilo si sta sgretolando. Tieni il cerchio su di lei per annullarlo.",
+    "budgetEmpty": "Niente più tempo di scorta. Le scintille ne ridanno un po’."
+  },
+  "pause": {
+    "title": "In pausa",
+    "restart": "Ricomincia il quartiere",
+    "quit": "Torna al titolo"
+  },
+  "failed": {
+    "title": "Ilo non ce l’ha fatta",
+    "retry": "Riprova <kbd>R</kbd>",
+    "fell": "È caduta, e hai lasciato andare il suo passato troppo presto.",
+    "crushed": "Una pressa le è piombata addosso.",
+    "struck": "Un’insegna in caduta l’ha colpita.",
+    "erased": "Il Silenzio l’ha raggiunta.",
+    "unknown": "Si è sgretolata."
+  },
+  "complete": {
+    "crossed": "{district}, attraversato",
+    "borrowed": "Secondi in prestito",
+    "sparks": "Scintille trovate",
+    "time": "Tempo",
+    "seconds": "{seconds} s",
+    "yourBest": "Il tuo record",
+    "best": "Record: {seconds} s",
+    "sparksValue": "{found} su {total}",
+    "next": "Quartiere successivo",
+    "climb": "Sali sul faro",
+    "replay": "Rigioca per prendere meno"
+  },
+  "ending": {
+    "again": "Rivivi la notte",
+    "stats": "Stanotte hai preso in prestito {seconds} secondi. Il {percent} della luce ha raggiunto il faro.",
+    "dawn": {
+      "title": "Alba",
+      "text": "La lanterna era quasi piena. Quando il faro l’ha accolta, la luce si è sparsa sulla baia e ha trovato ogni strada, ogni finestra, ogni nome. Vesper è finita, ma nulla di lei è stato dimenticato."
+    },
+    "lantern": {
+      "title": "Lanterna",
+      "text": "Il faro ha custodito ciò che lei portava: le strade, le insegne, la forma del porto. I volti sono svaniti. Qualcuno saprà ancora che qui c’era una città."
+    },
+    "ember": {
+      "title": "Brace",
+      "text": "Nella lanterna non restava quasi nulla. Il faro ha custodito una strada e una parola su un’insegna. Basta per cominciare una storia, se qualcuno verrà a cercarla."
+    }
+  },
+  "fatal": {
+    "title": "Questo browser non riesce a disegnare UNFALL",
+    "noCanvas": "Canvas 2D non è disponibile. Prova una versione recente di Chrome, Edge, Firefox o Safari.",
+    "startFailed": "UNFALL non è riuscito ad avviarsi. I dettagli sono nella console del browser."
+  },
+  "world": {
+    "goalOnward": "AVANTI",
+    "goalFinal": "FARO"
+  },
+  "levels": {
+    "tram": {
+      "name": "L’ultimo tram",
+      "line": "Il tram non arriva. Vado a piedi.",
+      "hints": {
+        "walk": "Questa è Ilo. Cammina da sola e si ferma quando la strada davanti è interrotta.",
+        "hold": "Tieni premuto il tasto del mouse sul ponte rotto. Dentro il cerchio, il tempo scorre all’indietro.",
+        "release": "Lascia andare quando è passata. Ciò che hai riavvolto cadrà di nuovo, a suo tempo."
+      }
+    },
+    "signs": {
+      "name": "Segni di partenza",
+      "line": "Le insegne continuano a cadere. Alcune aiutano.",
+      "hints": {
+        "lift": "Rialza l’insegna, ma tieni il cerchio sopra la testa di Ilo.",
+        "letFall": "Non tutto va salvato. Guarda dove atterra questa."
+      }
+    },
+    "glass": {
+      "name": "Ponte di vetro",
+      "line": "Quando giri l’orologio vicino a me, dimentico i miei ultimi passi. Tieni il cerchio davanti a me.",
+      "hints": {
+        "rebuild": "Il vetro cede dietro di lei. Ricostruisci la lastra mancante prima che ci arrivi.",
+        "touch": "Se il cerchio tocca Ilo, lei ripercorre all’indietro i propri passi."
+      }
+    },
+    "hush": {
+      "name": "Il Silenzio",
+      "line": "Il Silenzio ha raggiunto il porto un’ora fa. Non si ferma. Puoi solo trattenerlo.",
+      "hints": {
+        "behind": "Dietro di te: il Silenzio. Metti il cerchio sul suo bordo per respingerlo."
+      }
+    },
+    "market": {
+      "name": "Mercato a orologeria",
+      "line": "Anche gli orologi del mercato vanno all’indietro. Qualcuno sta prendendo secondi in prestito.",
+      "hints": {
+        "press": "Tieni su una pressa riavvolgendola. I cerchi piccoli costano meno.",
+        "lift": "Riavvolgere l’elevatore lo manda nella direzione opposta."
+      }
+    },
+    "freefall": {
+      "name": "Caduta libera",
+      "line": "La mia lanterna si affievolisce ogni volta che mi aiuti. L’hai notato?",
+      "hints": {
+        "catch": "Questo pavimento non regge se lei si ferma. Se cade, prendila: riavvolgi la caduta."
+      }
+    },
+    "reveal": {
+      "name": "L’ultimo ponte",
+      "line": "È la lanterna. Ogni secondo che riprendi esce da lì, e quella luce è tutto ciò che resta di Vesper."
+    },
+    "lighthouse": {
+      "name": "Il faro",
+      "line": "Il faro custodisce tutta la luce che lo raggiunge. Andiamo."
+    }
+  },
+  "billboards": {
+    "lastTram": "ULTIMO TRAM 23:58",
+    "serviceEnds": "SERVIZIO FINO A STANOTTE",
+    "thankYou": "GRAZIE DI AVER VISSUTO QUI",
+    "mindGap": "ATTENZIONE AL VUOTO",
+    "harborClosed": "LINEA DEL PORTO CHIUSA",
+    "evacuate": "EVACUAZIONE VIA MARE",
+    "alreadyQuiet": "È GIÀ TUTTO SILENZIO",
+    "openUntilEnd": "APERTO FINO ALLA FINE",
+    "clocksHalfPrice": "OROLOGI A METÀ PREZZO",
+    "dontLookDown": "NON GUARDARE GIÙ",
+    "lightYouSave": "LA LUCE CHE RISPARMI RESTA",
+    "everySecond": "OGNI SECONDO CHE RIPRENDI",
+    "fromLantern": "ESCE DALLA SUA LANTERNA",
+    "spendWell": "SPENDILO BENE",
+    "keepLight": "CUSTODISCI LA LUCE"
+  },
+  "signs": {
+    "stay": "RESTA",
+    "leave": "VAI",
+    "noWayBack": "NON SI TORNA",
+    "fall": "CADI",
+    "rememberUs": "RICORDACI"
+  }
+}

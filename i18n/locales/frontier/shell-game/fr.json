@@ -1,0 +1,48 @@
+{
+  "how": "Mémorisez la pépite d’or, touchez pour la couvrir, suivez son gobelet pendant les échanges, puis touchez le gobelet qui la cache. Six manches, de plus en plus rapides ; deux erreurs et l’arnaqueur gagne.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Espace"
+      ],
+      "action": "Couvrir la pépite"
+    },
+    {
+      "keys": [
+        "Toucher un gobelet",
+        "De 1 à 5"
+      ],
+      "action": "Choisir un gobelet"
+    }
+  ],
+  "hud": {
+    "round": "Manche",
+    "misses": "Erreurs"
+  },
+  "game": {
+    "cover": "Couvrir la pépite",
+    "memorise": "Mémorisez la pépite, puis couvrez-la.",
+    "follow": "Suivez-la…",
+    "whichCup": "Quel gobelet cache la pépite ?",
+    "found": "Trouvée !",
+    "missed": "Vide. La pépite était sous l’autre gobelet.",
+    "foundTag": "✓ Trouvée",
+    "emptyTag": "✕ Vide",
+    "hintCover": "Touchez n’importe où ou appuyez sur Espace pour la couvrir",
+    "hintPick": "Touchez un gobelet ou appuyez sur son numéro",
+    "swapsLeft": "Échanges restants : {n}",
+    "winTitle": "Un œil de faucon",
+    "winSummary": {
+      "one": "Les six manches avec {count} erreur.",
+      "many": "Les six manches avec {count} d’erreurs.",
+      "other": "Les six manches avec {count} erreurs."
+    },
+    "loseTitle": "Roulé par l’arnaqueur",
+    "loseSummary": {
+      "one": "Deux erreurs. Vous avez passé {n} manche sur {count}.",
+      "many": "Deux erreurs. Vous avez passé {n} manches sur {count}.",
+      "other": "Deux erreurs. Vous avez passé {n} manches sur {count}."
+    }
+  }
+}

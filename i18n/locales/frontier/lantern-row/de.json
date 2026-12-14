@@ -1,0 +1,35 @@
+{
+  "how": "Tippe auf eine Laterne, um sie und ihre vier Nachbarn zwischen dunkel und hell umzuschalten. Entzünde alle Laternen, bevor deine Klicks ausgehen. Rückgängig machen ist kostenlos.",
+  "controls": [
+    {
+      "keys": [
+        "Laterne antippen"
+      ],
+      "action": "Sie und ihre Nachbarn umschalten"
+    },
+    {
+      "keys": [
+        "Rückgängig"
+      ],
+      "action": "Letzten Klick zurücknehmen"
+    }
+  ],
+  "hud": {
+    "level": "Stufe",
+    "clicksLeft": "Klicks übrig",
+    "lit": "Leuchtend"
+  },
+  "game": {
+    "undo": "Letzten Klick zurücknehmen",
+    "note": "Ein Klick schaltet diese Laterne und die darüber, darunter und daneben um. Ziel: alle leuchten ✦.",
+    "lanternLit": "Laterne {col},{row}, leuchtet",
+    "lanternDark": "Laterne {col},{row}, dunkel",
+    "winTitle": "Alle Laternen leuchten",
+    "winSummary": {
+      "one": "Reihe geschafft – {count} Klick übrig auf dem letzten Brett.",
+      "other": "Reihe geschafft – {count} Klicks übrig auf dem letzten Brett."
+    },
+    "loseTitle": "Keine Klicks mehr",
+    "loseSummary": "Die Laternen blieben dunkel. Nimm Klicks zurück und versuch eine andere Kombination."
+  }
+}

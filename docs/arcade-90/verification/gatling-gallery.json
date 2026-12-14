@@ -3,8 +3,8 @@
   "title": "Gatling Gallery",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:37:12.918Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:46.084Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/gatling-gallery/"
+      "detail": "http://localhost:5403/games/gatling-gallery/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"ammo\":6,\"reserve\":24,\"shots\":0,\"hits\":0,\"bounty\":0,\"strikes\":0,\"t\":44.7} -> {\"ammo\":5,\"reserve\":24,\"shots\":1,\"hits\":0,\"bounty\":0,\"strikes\":0,\"t\":44.4}"
+      "detail": "{\"ammo\":6,\"reserve\":24,\"shots\":0,\"hits\":0,\"bounty\":0,\"strikes\":0,\"t\":44.7} -> {\"ammo\":5,\"reserve\":24,\"shots\":1,\"hits\":0,\"bounty\":0,\"strikes\":0,\"t\":44.2}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1340,\"title\":\"Gallery cleared\",\"detail\":\"You collected $1000 with 10 hits from 10 shots.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1340,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"bounty\":1000,\"hits\":10,\"count\":10}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Townsfolk down\",\"detail\":\"Three townsfolk were hit. The sheriff closes the gallery.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.strikesTitle\",\"detail\":\"game.strikesDetail\"}"
     },
     {
       "name": "mobile first screen fits",

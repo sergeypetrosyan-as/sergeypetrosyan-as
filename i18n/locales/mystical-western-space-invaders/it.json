@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Un minigioco Space Invaders in stile osservatorio di frontiera, di Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "Sistema attivo",
+    "soundToggle": "Attiva o disattiva l’audio"
+  },
+  "intro": {
+    "miniGame": "Minigioco {number}",
+    "subtitle": "Difendi la linea. Insegui il record. Tieni vivo il segnale."
+  },
+  "layout": {
+    "gameArea": "Area di gioco e classifica"
+  },
+  "hud": {
+    "wave": "Ondata",
+    "lives": "Vite"
+  },
+  "canvas": {
+    "label": "Gioco Space Invaders. Muoviti con le frecce sinistra e destra e spara con la barra spaziatrice."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Trasmissione in arrivo",
+      "title": "Pronto, pilota?",
+      "text": "Muovi la tua nave, schiva gli invasori e resisti il più a lungo possibile.",
+      "button": "Inizia la missione"
+    },
+    "won": {
+      "eyebrow": "Missione compiuta",
+      "title": "Ondata respinta!",
+      "text": "Ondata {wave} respinta. La flotta si ritira — pronto per un’altra partita?"
+    },
+    "lost": {
+      "eyebrow": "Missione fallita",
+      "title": "Segnale perso",
+      "text": "Punteggio finale: {score}. La linea ha bisogno di te, pilota."
+    },
+    "keyHint": "Muovi <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> · Fuoco <kbd>Spazio</kbd>"
+  },
+  "legend": {
+    "ship": "La tua nave",
+    "invaders": "Invasori",
+    "note": "Non farli arrivare alla linea"
+  },
+  "controls": {
+    "label": "Comandi touch",
+    "left": "Vai a sinistra",
+    "right": "Vai a destra",
+    "fire": "Fuoco"
+  },
+  "brief": {
+    "title": "Briefing di missione",
+    "text": "Una flotta sconosciuta si avvicina. Prendi il comando dell’intercettore e respingi ogni ondata prima che gli invasori sfondino la linea.",
+    "objective": "Obiettivo",
+    "objectiveValue": "Respingi ondate",
+    "threat": "Livello minaccia",
+    "threatValue": "Critico",
+    "controls": "Comandi",
+    "controlsValue": "Tastiera / touch"
+  },
+  "leaderboard": {
+    "title": "Classifica locale",
+    "note": "Le tue migliori partite su questo dispositivo.",
+    "empty": "Ancora nessuna partita. Entra nella storia.",
+    "pilot": "Pilota",
+    "clear": "Cancella punteggi locali",
+    "confirmClear": "Cancellare la classifica locale su questo dispositivo?"
+  },
+  "tip": {
+    "title": "Consiglio da pilota",
+    "text": "Continua a muoverti. Un bersaglio fermo è un bersaglio facile."
+  },
+  "footer": {
+    "tagline": "Creato per amore del codice pulito."
+  }
+}

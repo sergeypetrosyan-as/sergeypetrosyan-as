@@ -1,0 +1,38 @@
+{
+  "how": "Wisch oder drück links und rechts, um die Spur zu wechseln und den Steppenläufern auszuweichen. Tippe oder drück ↑, um über flache Felsen zu springen. Erreiche die Stadt in 2.400 m Entfernung mit mindestens einem Herz.",
+  "controls": [
+    {
+      "keys": [
+        "Wischen",
+        "← →",
+        "A D"
+      ],
+      "action": "Spur wechseln"
+    },
+    {
+      "keys": [
+        "Tippen",
+        "↑",
+        "Leertaste"
+      ],
+      "action": "Über einen Felsen springen"
+    }
+  ],
+  "hud": {
+    "distance": "Strecke",
+    "hearts": "Herzen"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "STADT",
+    "hopMark": "SPRUNG",
+    "hop": "Springen",
+    "loseTitle": "Von Steppenläufern überrollt",
+    "loseDetail": "Du hast {dist} m von {goal} m geschafft.",
+    "winTitle": "Die Stadt in Sicht",
+    "winDetail": {
+      "one": "{goal} m gelaufen, {count} Herz übrig. Sterne: {stars}.",
+      "other": "{goal} m gelaufen, {count} Herzen übrig. Sterne: {stars}."
+    }
+  }
+}

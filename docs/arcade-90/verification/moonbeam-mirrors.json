@@ -3,8 +3,8 @@
   "title": "Moonbeam Mirrors",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:34:26.210Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:03.097Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/moonbeam-mirrors/"
+      "detail": "http://localhost:5402/games/moonbeam-mirrors/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1480,\"title\":\"Every lantern burns\",\"detail\":\"The moonbeam reached all the lanterns on three nights.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1480,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The moon sets\",\"detail\":\"Out of turns on night 1 with 2 lantern(s) dark.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"night\":1,\"count\":2}}"
     },
     {
       "name": "mobile first screen fits",

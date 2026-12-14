@@ -244,6 +244,9 @@ const GLYPHS: Record<string, string> = {
 const FONT: Record<string, boolean[]> = {};
 for (const [ch, g] of Object.entries(GLYPHS)) FONT[ch] = g.replace(/\|/g, '').split('').map((c) => c === '#');
 
+/** True when every character exists in the 3×5 pixel font (Latin capitals, digits, a few marks). */
+export const pixelFontCovers = (text: string): boolean => [...text.toUpperCase()].every((ch) => ch in FONT);
+
 export function textWidth(text: string, scale = 1): number {
   return text.length ? (text.length * 4 - 1) * scale : 0;
 }

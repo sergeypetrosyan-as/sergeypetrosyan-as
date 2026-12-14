@@ -1,0 +1,34 @@
+{
+  "how": "밸브를 탭하면 물 한 칸이 더 빈 갑실로 흘러갑니다. 바지선은 수위가 같은 옆 갑실로만 이동할 수 있습니다. 마지막 갑실까지 옮기세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "밸브 열기 또는 바지선 이동"
+    }
+  ],
+  "hud": {
+    "canal": "운하",
+    "movesLeft": "남은 수"
+  },
+  "game": {
+    "chamber": "갑실 {n}, 수위 {water}/{cap}",
+    "chamberBarge": "갑실 {n}, 수위 {water}/{cap}, 바지선 있음",
+    "chamberSail": "갑실 {n}, 수위 {water}/{cap}, 탭하면 이리로 이동",
+    "goal": "목표",
+    "barge": "바지선",
+    "sail": "이동",
+    "valveEqual": "밸브 {n}: 수위 같음",
+    "valveRight": "밸브 {n}: 오른쪽으로 물 흘리기",
+    "valveLeft": "밸브 {n}: 왼쪽으로 물 흘리기",
+    "hint": "밸브는 물 한 칸을 더 빈 갑실로 보냅니다. 바지선은 수위가 같은 갑실 사이에서만 움직입니다.",
+    "winTitle": "바지선 통과",
+    "winDetail": {
+      "other": "운하 {count}곳을 모두 통과했습니다."
+    },
+    "loseTitle": "바지선이 갇혔다",
+    "loseDetail": "운하 {canal}: 수를 모두 썼습니다."
+  }
+}

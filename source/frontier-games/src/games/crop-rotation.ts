@@ -3,9 +3,9 @@ import { makeRng, rint } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
 /** Crop Rotation: plant each plot for four seasons. Wheat and corn drain soil, beans and rest restore it; meet each season's market order. */
-const NAME = ['Rest', 'Wheat', 'Beans', 'Corn'], CSS = ['rest', 'wheat', 'beans', 'corn'];
+const CSS = ['rest', 'wheat', 'beans', 'corn'];  // crop ids: CSS classes and translation keys (game.crops.<id>)
 const NEED = [0, 1, 0, 2];            // soil a crop needs to grow
-const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
+const SEASONS = ['spring', 'summer', 'autumn', 'winter']; // season ids: translation keys (game.seasons.<id>)
 const ROUNDS = [3, 4, 5], TRIES = 4;
 
 interface Sim { yields: number[][]; ok: boolean[][]; soil: number[][] }
@@ -17,7 +17,7 @@ export default function cropRotation(ctx: Ctx): Instance {
 
   const board = h('div', { class: 'cr-board' });
   const note = h('p', { class: 'mw-note', role: 'status' });
-  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-market': '', style: { width: '100%', minHeight: '48px' }, onclick: () => submit() }, 'Take the harvest to market');
+  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-market': '', style: { width: '100%', minHeight: '48px' }, onclick: () => submit() }, ctx.text('game.market'));
   const style = h('style', null, `
     .cr{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .cr-board{width:100%;display:grid;grid-template-columns:62px repeat(4,minmax(0,1fr));gap:4px;align-items:stretch}
@@ -50,22 +50,24 @@ export default function cropRotation(ctx: Ctx): Instance {
     });
     return { yields, ok, soil };
   }
+  const crop = (c: number): string => ctx.t(`game.crops.${CSS[c]}`);
+  const season = (s: number): string => ctx.t(`game.seasons.${SEASONS[s]}`);
   const met = (y: number[][]): boolean[] => demand.map((d, s) => d.every((v, c) => y[s][c] >= v));
-  const pips = (n: number): HTMLElement => h('span', { class: 'cr-pips', 'aria-label': `soil ${n} of 3` }, ...[0, 1, 2].map((k) => h('span', { class: k < n ? 'on' : '' })));
+  const pips = (n: number): HTMLElement => h('span', { class: 'cr-pips', 'aria-label': ctx.t('game.soilAria', { n }) }, ...[0, 1, 2].map((k) => h('span', { class: k < n ? 'on' : '' })));
 
   function render(): void {
     const sim = simulate(plan), m = met(sim.yields);
-    const kids: HTMLElement[] = [h('div', { class: 'cr-h' }, 'Plot soil')];
-    SEASONS.forEach((s, i) => kids.push(h('div', { class: 'cr-h' }, s, h('small', null, demand[i].map((v, c) => (v ? `${NAME[c]} ${v}` : '')).filter(Boolean).join(', ') || 'No order'))));
+    const kids: HTMLElement[] = [h('div', { class: 'cr-h' }, ctx.t('game.plotSoil'))];
+    SEASONS.forEach((_, i) => kids.push(h('div', { class: 'cr-h' }, season(i), h('small', null, demand[i].map((v, c) => (v ? `${crop(c)} ${v}` : '')).filter(Boolean).join(ctx.t('game.sep')) || ctx.t('game.noOrder')))));
     plan.forEach((row, i) => {
-      kids.push(h('div', { class: 'cr-p' }, `Plot ${i + 1}`, pips(soil0[i])));
-      row.forEach((c, s) => kids.push(h('button', { class: `cr-c ${CSS[c]}${sim.ok[i][s] ? '' : ' bad'}`, type: 'button', 'data-plot': i, 'data-season': s, 'aria-label': `Plot ${i + 1}, ${SEASONS[s]}: ${NAME[c]}${sim.ok[i][s] ? '' : ', starved'}. Tap to change crop.`, onclick: () => cycle(i, s) }, h('span', null, NAME[c]), pips(sim.soil[i][s]))));
+      kids.push(h('div', { class: 'cr-p' }, ctx.t('game.plot', { n: i + 1 }), pips(soil0[i])));
+      row.forEach((c, s) => kids.push(h('button', { class: `cr-c ${CSS[c]}${sim.ok[i][s] ? '' : ' bad'}`, type: 'button', 'data-plot': i, 'data-season': s, 'aria-label': ctx.t(sim.ok[i][s] ? 'game.cellAria' : 'game.cellAriaStarved', { plot: i + 1, season: season(s), crop: crop(c) }), onclick: () => cycle(i, s) }, h('span', null, crop(c)), pips(sim.soil[i][s]))));
     });
-    kids.push(h('div', { class: 'cr-f' }, 'Delivered'));
-    SEASONS.forEach((_, s) => kids.push(h('div', { class: 'cr-f' + (m[s] ? ' ok' : '') }, (m[s] ? '✓ ' : '') + ([1, 2, 3].map((c) => (demand[s][c] || sim.yields[s][c] ? `${NAME[c][0]} ${sim.yields[s][c]}/${demand[s][c]}` : '')).filter(Boolean).join('  ') || '-'))));
+    kids.push(h('div', { class: 'cr-f' }, ctx.t('game.delivered')));
+    SEASONS.forEach((_, s) => kids.push(h('div', { class: 'cr-f' + (m[s] ? ' ok' : '') }, (m[s] ? '✓ ' : '') + ([1, 2, 3].map((c) => (demand[s][c] || sim.yields[s][c] ? `${ctx.t(`game.cropShort.${CSS[c]}`)} ${sim.yields[s][c]}/${demand[s][c]}` : '')).filter(Boolean).join('  ') || '-'))));
     board.replaceChildren(...kids);
   }
-  function hud(): void { ctx.hud('Year', `${round + 1}/${ROUNDS.length}`); ctx.hud('Markets left', tries); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.year', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.markets', tries); ctx.hud('common:score', score); }
   function build(): void {
     plots = ROUNDS[round]; adv = -1;
     for (let attempt = 0; attempt < 300; attempt++) {
@@ -77,7 +79,7 @@ export default function cropRotation(ctx: Ctx): Instance {
       if (total >= plots * 3 && y.every((r) => r.some(Boolean)) && uniform) break;
     }
     plan = soil0.map(() => SEASONS.map(() => 0));
-    note.textContent = 'Tap a square to cycle Rest, Wheat, Beans, Corn. Wheat needs 1 soil, corn needs 2, beans add 1, rest adds 2. Starved crops are struck out.';
+    ctx.bind(note, 'game.rules');
     render(); hud();
   }
   /** Player action: change the crop planted in a plot for a season. */
@@ -89,17 +91,18 @@ export default function cropRotation(ctx: Ctx): Instance {
   function submit(): void {
     if (ctx.finished || adv >= 0) return;
     const m = met(simulate(plan).yields);
-    if (m.every(Boolean)) { score += 400 + tries * 100; ctx.sfx('good'); adv = 0; note.textContent = 'Every order filled!'; hud(); return; }
+    if (m.every(Boolean)) { score += 400 + tries * 100; ctx.sfx('good'); adv = 0; ctx.bind(note, 'game.allFilled'); hud(); return; }
     tries--; ctx.sfx('bad'); hud();
     const s = m.findIndex((v) => !v);
-    note.textContent = `The ${SEASONS[s]} order went unfilled. Markets left: ${tries}.`;
-    if (tries <= 0) ctx.finish({ result: 'lose', score, title: 'The market turned you away', detail: `${SEASONS[s]} orders were never met in year ${round + 1}. Plan the soil before you plant.` });
+    ctx.bind(note, `game.unfilled.${SEASONS[s]}`, { count: tries });
+    if (tries <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: `game.loseSummary.${SEASONS[s]}`, params: { year: round + 1 } });
   }
   function update(dt: number): void {
     if (adv < 0 || ctx.finished) return;
     adv += dt;
-    if (adv > 0.9) { round++; if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'Fields and market fed', detail: 'Three years of orders filled.' }); } else build(); }
+    if (adv > 0.9) { round++; if (round >= ROUNDS.length) { round = ROUNDS.length - 1; adv = -1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary' }); } else build(); }
   }
+  ctx.onLang(() => { if (plan.length) render(); }); // crop and season names are composed at render time
   ctx.loop(update, () => {});
 
   return {

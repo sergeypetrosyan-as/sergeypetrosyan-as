@@ -1,0 +1,54 @@
+{
+  "how": "Abre el respiradero mientras el aire de fuera esté por debajo de la línea fría para recargar el frío de las paredes, y ciérralo con calor. Extiende el toldo en las horas de sol para conservar el hielo cinco días.",
+  "controls": [
+    {
+      "keys": [
+        "Respiradero"
+      ],
+      "action": "Abrir o cerrar"
+    },
+    {
+      "keys": [
+        "Toldo"
+      ],
+      "action": "Extender o recoger"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "Lo mismo, con el teclado"
+    }
+  ],
+  "hud": {
+    "day": "Día",
+    "hour": "Hora",
+    "ice": "Hielo"
+  },
+  "game": {
+    "intro": "Respiradero abierto: el aire frío de la noche recarga las paredes y el aire caliente del día las vacía. El toldo corta el sol.",
+    "wallCold": "Frío muros",
+    "vent": "Respiradero",
+    "ventOpen": "ABIERTO",
+    "ventShut": "cerrado",
+    "shade": "Toldo",
+    "shadeUp": "EXTENDIDO · quedan {hours} h de tela",
+    "shadeDown": "recogido · quedan {hours} h de tela",
+    "sunHours": "HORAS DE SOL",
+    "coldLine": "{deg}° línea fría: abre por debajo",
+    "now": "Ahora {time}, {deg}° fuera",
+    "ventOpenTag": "RESPIRADERO ABIERTO",
+    "ventShutTag": "respiradero cerrado",
+    "shadeUpTag": "TOLDO EXTENDIDO",
+    "shadeDownTag": "toldo recogido",
+    "warming": "paredes calentándose",
+    "chilling": "paredes enfriándose",
+    "goneTitle": "Se acabó el hielo",
+    "goneDetail": "El hielo se derritió el día {day}. Abre solo con aire frío y cubre las horas de calor.",
+    "winTitle": "Hielo todo el verano",
+    "winDetail": "Queda un {pct}% del hielo tras cinco días.",
+    "shortTitle": "Queda muy poco",
+    "shortDetail": "Solo sobrevivió el {pct}% del hielo; hacía falta el {need}%."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "how": "Arrastra sobre el mapa para trazar unas cuantas repisas y luego pulsa Soltar arena. La arena se desliza por tus pendientes: guía suficientes granos a cada cuenco para llenar su medidor. Tres niveles.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar"
+      ],
+      "action": "Trazar una repisa"
+    },
+    {
+      "keys": [
+        "Espacio"
+      ],
+      "action": "Soltar la arena"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Deshacer la última repisa"
+    }
+  ],
+  "hud": {
+    "level": "Nivel",
+    "ledgesLeft": "Repisas restantes",
+    "perCup": "Por cuenco"
+  },
+  "pad": {
+    "undo": "Quitar repisa",
+    "release": "Soltar arena"
+  },
+  "game": {
+    "drawHint": "Arrastra sobre el mapa para trazar repisas y suelta la arena.",
+    "running": "La arena cae…",
+    "nextLevel": "Cuencos llenos. Siguiente nivel…",
+    "winTitle": "Todos los cuencos llenos",
+    "winDetail": {
+      "one": "Los {levels} niveles completos con {count} repisa de sobra.",
+      "many": "Los {levels} niveles completos con {count} repisas de sobra.",
+      "other": "Los {levels} niveles completos con {count} repisas de sobra."
+    },
+    "loseTitle": "La arena se escurrió",
+    "loseDetail": "Nivel {level}: los cuencos tenían {counts} de {quota} granos cada uno."
+  }
+}

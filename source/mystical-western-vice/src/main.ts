@@ -8,6 +8,8 @@ import '@fontsource/public-sans/400.css';
 import '@fontsource/public-sans/600.css';
 import './styles/main.css';
 import { Game } from './game/Game';
+import { bindMeta, bindText, bindTitle } from '../../../i18n/src';
+import { initI18n } from './i18n';
 
 function webglAvailable(): boolean {
   try {
@@ -18,17 +20,26 @@ function webglAvailable(): boolean {
   }
 }
 
-function fail(message: string): void {
+/** Shows the fatal screen with a translated (and live) message. */
+function fail(key: string): void {
   document.getElementById('loading')?.classList.add('hidden');
   document.getElementById('title')?.classList.add('hidden');
   const fatal = document.getElementById('fatal')!;
-  document.getElementById('fatalText')!.textContent = message;
+  bindText(document.getElementById('fatalText')!, key);
   fatal.classList.remove('hidden');
 }
 
 async function boot(): Promise<void> {
+  try {
+    await initI18n();
+  } catch (err) {
+    // A failed language load must never block the game: English text stays in the page.
+    console.error(err);
+  }
+  bindTitle('meta.title');
+  bindMeta('description', 'meta.description');
   if (!webglAvailable()) {
-    fail('Your browser could not start WebGL 2, which MYSTICAL WESTERN VICE needs to render the world.');
+    fail('fatal.noWebgl');
     return;
   }
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -37,7 +48,7 @@ async function boot(): Promise<void> {
     game = await Game.create(canvas);
   } catch (err) {
     console.error(err);
-    fail('The game failed to start on this device. Details are in the browser console.');
+    fail('fatal.startFailed');
     return;
   }
   game.start();

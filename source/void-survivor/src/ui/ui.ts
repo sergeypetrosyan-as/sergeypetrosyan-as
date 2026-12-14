@@ -1,12 +1,16 @@
 // DOM screens: launch console (menu), Vault, settings, how-to, pause, the salvage rig (upgrade choice) and the salvage report.
 import { UPGRADE_BY_ID, type Levels, type UpgradeDef } from '../upgrades/data.ts';
-import { describeSynergyHint } from '../upgrades/rules.ts';
+import { synergyHintId } from '../upgrades/rules.ts';
 import { ENEMY_DEFS } from '../sim/enemies.ts';
+import { RUN_LENGTH } from '../sim/entities.ts';
 import type { RunSummary } from '../sim/world.ts';
 import type { ArenaId, World } from '../sim/types.ts';
 import type { Quality, Save } from '../storage/save.ts';
 import { VAULT, arenaUnlocked, canBuy, nextCost, tierOf } from '../meta/unlocks.ts';
 import { drawScenery } from './scenery.ts';
+import { bindHtml, mountLanguageSwitcher, onLangChange, unbind } from '../../../../i18n/src';
+import type { Level } from '../render/quality.ts';
+import { clock, num, t } from '../i18n.ts';
 
 export type ScreenId = 'menu' | 'vault' | 'settings' | 'howto' | 'pause' | 'levelup' | 'summary';
 const SCREENS: ScreenId[] = ['menu', 'vault', 'settings', 'howto', 'pause', 'levelup', 'summary'];
@@ -37,17 +41,21 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return n;
 }
 
+/** mm:ss in the active language's digits. */
 export function fmtTime(sec: number): string {
-  const s = Math.floor(sec);
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  return clock(sec);
 }
 
-const CASING: Record<UpgradeDef['kind'], string> = {
-  signature: 'Signature core',
-  weapon: 'Weapon',
-  passive: 'Passive',
-  filler: 'One-time fix',
-};
+/** Translated card name and text for an upgrade at `level` (numbers come from the upgrade data). */
+export function upgradeName(id: string): string {
+  return t(`upgrades.${id}.${'name'}`);
+}
+export function upgradeDesc(d: UpgradeDef, level: number): string {
+  const x = d.desc(level);
+  return t(`upgrades.${d.id}.${x.form ?? 'desc'}`, x.vars);
+}
+
+const ARENAS: ArenaId[] = ['hollow', 'foundry'];
 
 const NUMERAL = ['I', 'II', 'III'];
 
@@ -57,10 +65,14 @@ export class Ui {
   private getSave: () => Save;
   private opener: HTMLElement | null = null;
   settingsReturn: ScreenId = 'menu';
+  private lastChoice: World | null = null;
+  private lastSummary: { sum: RunSummary; bests: string[]; arena: ArenaId } | null = null;
+  private qualityLevel: Level | null = null;
 
   constructor(h: UiHandlers, getSave: () => Save) {
     this.h = h;
     this.getSave = getSave;
+    onLangChange(() => this.relocalize());
     const on = (id: string, fn: () => void) => {
       $(id).addEventListener('click', () => {
         this.h.click();
@@ -163,30 +175,47 @@ export class Ui {
     (document.activeElement as HTMLElement | null)?.blur?.();
   }
 
+  /** Call once the language files are loaded: the how-to line (run length from the sim) and the language switchers. */
+  mountI18n(): void {
+    bindHtml($('howWin'), 'howto.win', { minutes: RUN_LENGTH / 60 });
+    mountLanguageSwitcher($('menuLang'), { placement: 'up', align: 'start' });
+    mountLanguageSwitcher($('settingsLang'), { placement: 'down' });
+    mountLanguageSwitcher($('pauseLang'), { placement: 'up', align: 'start' });
+  }
+
   announce(text: string): void {
     $('live').textContent = text;
   }
 
-  setQualityNote(text: string): void {
-    $('qualityNote').textContent = text;
+  /** Shows "Auto is using <level>" under the quality select, or nothing when a level is chosen by hand. */
+  setQualityNote(level: Level | null): void {
+    this.qualityLevel = level;
+    $('qualityNote').textContent = level ? t('settings.autoUsing', { level: t(`quality.${level}`) }) : '';
+  }
+
+  /** Re-renders whatever was composed in code after the language changes (static text is bound live). */
+  private relocalize(): void {
+    this.setQualityNote(this.qualityLevel);
+    if (this.current === 'menu') this.renderMenu();
+    else if (this.current === 'vault') this.renderVault();
+    else if (this.current === 'levelup' && this.lastChoice) this.renderChoice(this.lastChoice, false);
+    else if (this.current === 'summary' && this.lastSummary) this.renderSummary(this.lastSummary.sum, this.lastSummary.bests, this.lastSummary.arena);
   }
 
   renderMenu(): void {
     const save = this.getSave();
-    $('menuShards').textContent = String(save.shards);
+    $('menuShards').textContent = num(save.shards);
+    $('menuShardsLabel').textContent = t('menu.shardsInLocker', { count: save.shards });
     const b = save.best;
     const runs = save.stats.runs;
     $('menuBest').textContent =
       b.time > 0
-        ? `Longest run ${fmtTime(b.time)}, with ${b.kills} kills on wave ${b.wave}. ${runs} ${runs === 1 ? 'run' : 'runs'} logged.`
-        : 'No runs logged yet. Your best run will show here.';
+        ? `${t('menu.bestRun', { time: fmtTime(b.time), count: b.kills, wave: b.wave })} ${t('menu.runsLogged', { count: runs })}`
+        : t('menu.noRuns');
     const box = $('arenaPick');
     box.querySelectorAll('label').forEach((n) => n.remove());
-    const arenas: { id: ArenaId; name: string }[] = [
-      { id: 'hollow', name: 'The Hollow' },
-      { id: 'foundry', name: 'Ring Foundry' },
-    ];
-    for (const a of arenas) {
+    for (const id of ARENAS) {
+      const a = { id, name: t(`arenas.${id}`) };
       const ok = arenaUnlocked(save.owned, a.id);
       const label = el('label', 'chip');
       const input = el('input');
@@ -197,15 +226,17 @@ export class Ui {
       input.disabled = !ok;
       input.addEventListener('change', () => this.h.arena(a.id));
       const span = el('span', undefined, a.name);
-      if (!ok) span.append(el('small', undefined, 'Unlock in the Vault'));
+      if (!ok) span.append(el('small', undefined, t('menu.arenaLocked')));
       label.append(input, span);
       box.append(label);
     }
   }
 
   renderVault(): void {
+    const tr = t; // inside the loop below `t` is the owned tier
     const save = this.getSave();
-    $('vaultShards').textContent = String(save.shards);
+    $('vaultShards').textContent = num(save.shards);
+    $('vaultShardsLabel').textContent = tr('vault.shards', { count: save.shards });
     const list = $('vaultList');
     list.textContent = '';
     for (const item of VAULT) {
@@ -213,20 +244,20 @@ export class Ui {
       const cost = nextCost(save.owned, item);
       const li = el('li', 'locker-row' + (t > 0 ? ' owned' : ''));
       const text = el('div', 'locker-text');
-      text.append(el('h3', undefined, item.name), el('p', undefined, item.desc));
+      text.append(el('h3', undefined, tr(`vault.items.${item.id}.${'name'}`)), el('p', undefined, tr(`vault.items.${item.id}.${'desc'}`, item.vars)));
       const ticks = el('span', 'ticks');
       ticks.setAttribute('role', 'img');
-      ticks.setAttribute('aria-label', `${t} of ${item.cost.length} owned`);
+      ticks.setAttribute('aria-label', tr('vault.tiersOwned', { owned: t, total: item.cost.length }));
       for (let i = 0; i < item.cost.length; i++) ticks.append(el('i', i < t ? 'on' : undefined));
       const btn = el('button', 'btn btn-buy');
       btn.type = 'button';
       if (cost === null) {
-        btn.textContent = item.cost.length > 1 ? 'Maxed' : 'Owned';
+        btn.textContent = item.cost.length > 1 ? tr('vault.maxed') : tr('vault.owned');
         btn.disabled = true;
       } else {
-        btn.textContent = `Buy for ${cost} Shards`;
+        btn.textContent = tr('vault.buy', { count: cost });
         btn.disabled = !canBuy(save.owned, save.shards, item);
-        if (btn.disabled) btn.title = `You need ${cost - save.shards} more Shards`;
+        if (btn.disabled) btn.title = tr('vault.needMore', { count: cost - save.shards });
         btn.addEventListener('click', () => {
           this.h.click();
           this.h.buy(item.id);
@@ -249,18 +280,21 @@ export class Ui {
     ($('setQuality') as HTMLSelectElement).value = s.quality;
   }
 
-  renderChoice(w: World): void {
+  renderChoice(w: World, announce = true): void {
     const ch = w.choice;
     if (!ch) return;
-    $('luTitle').textContent = ch.chest ? 'Chest salvage' : `Level ${w.player.level}`;
-    $('luSub').textContent = ch.chest ? 'A sealed cache, heavy with rare parts. Slot one module.' : 'Wick has Essence to spare. Slot one module.';
+    this.lastChoice = w;
+    unbind($('luTitle'));
+    $('luTitle').textContent = ch.chest ? t('levelup.chestTitle') : t('levelup.title', { level: w.player.level });
+    $('luSub').textContent = ch.chest ? t('levelup.chestSub') : t('levelup.sub');
     const box = $('cards');
     box.textContent = '';
     ch.ids.forEach((id, i) => box.append(this.module(UPGRADE_BY_ID[id], w.levels, i)));
     const rr = $('btnReroll') as HTMLButtonElement;
-    rr.textContent = w.rerolls > 0 ? `Reroll the rig (4), ${w.rerolls} left` : 'No rerolls left';
+    unbind(rr);
+    rr.textContent = w.rerolls > 0 ? t('levelup.reroll', { count: w.rerolls }) : t('levelup.noRerolls');
     rr.disabled = w.rerolls <= 0;
-    this.announce(`${ch.chest ? 'Chest salvage' : 'Level up'}. Choose one of three modules.`);
+    if (announce) this.announce(t('levelup.announce', { title: ch.chest ? t('levelup.chestTitle') : t('levelup.announceLevel') }));
   }
 
   /** One card in the rig: a small tarot card with a numeral, a seal, the module name and what it does. */
@@ -271,9 +305,10 @@ export class Ui {
     b.type = 'button';
     b.style.setProperty('--accent', d.color);
     const next = Math.min(d.maxLevel, lv + 1);
-    const desc = d.desc(next);
-    const state = filler ? 'single use' : lv === 0 ? `new, level 1 of ${d.maxLevel}` : `level ${next} of ${d.maxLevel}`;
-    b.setAttribute('aria-label', `Install ${d.name}, ${state}. ${desc} Key ${i + 1}.`);
+    const desc = upgradeDesc(d, next);
+    const name = upgradeName(d.id);
+    const state = filler ? t('card.stateSingle') : lv === 0 ? t('card.stateNew', { max: d.maxLevel }) : t('card.stateLevel', { level: next, max: d.maxLevel });
+    b.setAttribute('aria-label', t('card.aria', { name, state, desc, key: i + 1 }));
 
     const slot = el('span', 'mod-slot', NUMERAL[i] ?? String(i + 1));
     slot.setAttribute('aria-hidden', 'true');
@@ -281,15 +316,15 @@ export class Ui {
     key.setAttribute('aria-hidden', 'true');
     const seal = el('span', 'mod-seal', d.icon);
     seal.setAttribute('aria-hidden', 'true');
-    b.append(slot, key, seal, el('span', 'mod-kind', CASING[d.kind]), el('span', 'mod-name', d.name));
+    b.append(slot, key, seal, el('span', 'mod-kind', t(`cardKind.${d.kind}`)), el('span', 'mod-name', name));
     if (!filler) {
       const ticks = el('span', 'ticks');
       for (let k = 0; k < d.maxLevel; k++) ticks.append(el('i', k < lv ? 'on' : k === lv ? 'new' : undefined));
-      b.append(ticks, el('span', 'mod-level', lv === 0 ? 'New module' : `Upgrade to level ${next}`));
+      b.append(ticks, el('span', 'mod-level', lv === 0 ? t('card.newModule') : t('card.upgradeTo', { level: next })));
     }
     b.append(el('span', 'mod-desc', desc));
-    const hint = describeSynergyHint(d.id, levels);
-    if (hint) b.append(el('span', 'mod-tape', 'Completes ' + hint.replace(/^Synergy:\s*/, '')));
+    const hint = synergyHintId(d.id, levels);
+    if (hint) b.append(el('span', 'mod-tape', t('card.completes', { synergy: t(`synergies.${hint}`) })));
     b.addEventListener('click', () => {
       this.h.click();
       this.h.pick(i);
@@ -297,33 +332,36 @@ export class Ui {
     return b;
   }
 
-  renderSummary(sum: RunSummary, bests: string[], arena: string): void {
-    $('sumTitle').textContent = sum.won ? 'Wick recovered' : 'Signal lost';
+  renderSummary(sum: RunSummary, bests: string[], arenaId: ArenaId): void {
+    this.lastSummary = { sum, bests, arena: arenaId };
+    const arena = t(`arenas.${arenaId}`);
+    unbind($('sumTitle'));
+    $('sumTitle').textContent = sum.won ? t('summary.titleWon') : t('summary.titleLost');
     $('sumLine').textContent = sum.won
-      ? `The salvage drone came home from ${arena} after ${fmtTime(sum.time)} with ${sum.kills} kills.`
-      : `Wick went dark in ${arena} at ${fmtTime(sum.time)}, on wave ${sum.wave}.`;
+      ? t('summary.lineWon', { arena, time: fmtTime(sum.time), count: sum.kills })
+      : t('summary.lineLost', { arena, time: fmtTime(sum.time), wave: sum.wave });
     const rating = $('sumRating');
     rating.textContent = sum.rating;
-    rating.setAttribute('aria-label', `Rating ${sum.rating}`);
+    rating.setAttribute('aria-label', t('summary.ratingAria', { rating: sum.rating }));
     rating.dataset.rating = sum.rating;
     const grid = $('sumGrid');
     grid.textContent = '';
     const best = new Set(bests);
     const rows: [string, string, string?][] = [
-      ['Time', fmtTime(sum.time), 'time'],
-      ['Wave', String(sum.wave), 'wave'],
-      ['Kills', String(sum.kills), 'kills'],
-      ['Damage dealt', sum.damage.toLocaleString('en')],
-      ['Level', String(sum.level)],
-      ['Wardens down', String(sum.bosses)],
-      ['Best chain', `×${sum.maxChain}`],
-      ['Detonations', String(sum.detonations)],
-      ['Score', sum.score.toLocaleString('en'), 'score'],
+      [t('summary.time'), fmtTime(sum.time), 'time'],
+      [t('summary.wave'), num(sum.wave), 'wave'],
+      [t('summary.kills'), num(sum.kills), 'kills'],
+      [t('summary.damage'), num(sum.damage)],
+      [t('summary.level'), num(sum.level)],
+      [t('summary.wardens'), num(sum.bosses)],
+      [t('summary.bestChain'), `×${num(sum.maxChain)}`],
+      [t('summary.detonations'), num(sum.detonations)],
+      [t('common:score'), num(sum.score), 'score'],
     ];
     for (const [k, v, key] of rows) {
       const div = el('div');
       const dd = el('dd', undefined, v);
-      if (key && best.has(key)) dd.append(el('span', 'best-tag', 'New best'));
+      if (key && best.has(key)) dd.append(el('span', 'best-tag', t('summary.newBest')));
       div.append(el('dt', undefined, k), dd);
       grid.append(div);
     }
@@ -331,7 +369,7 @@ export class Ui {
     const kills = $('sumKills');
     kills.textContent = '';
     const kinds = Object.keys(sum.killsBy).sort((a, b) => sum.killsBy[b] - sum.killsBy[a]);
-    if (kinds.length === 0) kills.append(el('li', 'empty', 'Nothing this time.'));
+    if (kinds.length === 0) kills.append(el('li', 'empty', t('summary.noKills')));
     const top = kinds.length ? sum.killsBy[kinds[0]] : 1;
     for (const k of kinds) {
       const d = ENEMY_DEFS[k as keyof typeof ENEMY_DEFS];
@@ -340,20 +378,20 @@ export class Ui {
       bar.style.setProperty('--w', String(Math.max(0.04, sum.killsBy[k] / top)));
       bar.style.setProperty('--c', d?.color ?? 'var(--mw-bone)');
       bar.setAttribute('aria-hidden', 'true');
-      li.append(el('span', undefined, d?.name ?? k), bar, el('span', 'num', String(sum.killsBy[k])));
+      li.append(el('span', undefined, d ? t(`enemies.${k}`) : k), bar, el('span', 'num', num(sum.killsBy[k])));
       kills.append(li);
     }
 
     const picks = $('sumPicks');
     picks.textContent = '';
-    if (sum.picks.length === 0) picks.append(el('li', 'empty', 'No modules taken.'));
+    if (sum.picks.length === 0) picks.append(el('li', 'empty', t('summary.noPicks')));
     // collapse consecutive repeats so the order still reads
     let i = 0;
     while (i < sum.picks.length) {
       const id = sum.picks[i];
       let n = 1;
       while (sum.picks[i + n] === id) n++;
-      const li = el('li', undefined, UPGRADE_BY_ID[id].name + (n > 1 ? ` ×${n}` : ''));
+      const li = el('li', undefined, upgradeName(id) + (n > 1 ? ` ×${num(n)}` : ''));
       li.style.setProperty('--c', UPGRADE_BY_ID[id].color);
       picks.append(li);
       i += n;
@@ -362,19 +400,19 @@ export class Ui {
     const sh = $('sumShards');
     sh.textContent = '';
     const srows: [string, number][] = [
-      ['Crystals collected', sum.shardsCollected],
-      ['Time survived', sum.shardsTime],
-      ['Kills', sum.shardsKills],
-      ['Wardens', sum.shardsBosses],
-      ['Victory bonus', sum.shardsWin],
+      [t('summary.shardsCollected'), sum.shardsCollected],
+      [t('summary.shardsTime'), sum.shardsTime],
+      [t('summary.shardsKills'), sum.shardsKills],
+      [t('summary.shardsWardens'), sum.shardsBosses],
+      [t('summary.shardsWin'), sum.shardsWin],
     ];
     for (const [k, v] of srows) {
       const row = el('li');
-      row.append(el('span', undefined, k), el('span', 'num', `+${v}`));
+      row.append(el('span', undefined, k), el('span', 'num', `+${num(v)}`));
       sh.append(row);
     }
     const tot = el('li', 'total');
-    tot.append(el('span', undefined, 'Total'), el('span', 'num', String(sum.shardsTotal)));
+    tot.append(el('span', undefined, t('summary.total')), el('span', 'num', num(sum.shardsTotal)));
     sh.append(tot);
   }
 }

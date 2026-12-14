@@ -1,0 +1,41 @@
+{
+  "how": "Präge dir das kleine Städtchen ein, sieh es blinzeln und tippe dann die Stelle an, an der sich etwas verändert hat. Erst sind die Änderungen deutlich, dann immer feiner. Drei Fehler beenden die Runde.",
+  "controls": [
+    {
+      "keys": [
+        "Stelle antippen"
+      ],
+      "action": "Die Änderung benennen"
+    },
+    {
+      "keys": [
+        "Bereit: blinzeln"
+      ],
+      "action": "Die Lernzeit überspringen"
+    }
+  ],
+  "hud": {
+    "round": "Runde",
+    "strikes": "Fehler"
+  },
+  "game": {
+    "sceneAria": "Ansicht des Städtchens",
+    "ready": "Bereit: blinzeln",
+    "blink": "blinzeln",
+    "spotAria": "Stelle {row}, {col}",
+    "study": "Präge dir das Städtchen ein. Gleich blinzelt es und verändert sich.",
+    "pick": "Was hat sich verändert? Tippe die Stelle an (eine leere zählt, wenn dort etwas aufgetaucht ist).",
+    "right": "Ja, genau das hat sich verändert.",
+    "wrong": "Nein: Die markierte Stelle hat sich verändert.",
+    "loseTitle": "Zu langsame Augen",
+    "loseDetail": {
+      "one": "Vor dem dritten Fehler {right} von {count} Änderung entdeckt.",
+      "other": "Vor dem dritten Fehler {right} von {count} Änderungen entdeckt."
+    },
+    "winTitle": "Adlerauge",
+    "winDetail": {
+      "one": "{right} von {count} Änderung entdeckt.",
+      "other": "{right} von {count} Änderungen entdeckt."
+    }
+  }
+}

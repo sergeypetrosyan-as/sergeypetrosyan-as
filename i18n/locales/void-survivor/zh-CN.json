@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "title": "VOID SURVIVOR",
+    "description": "VOID SURVIVOR：一款 3D 肉鸽生存动作游戏。用精华喂养虚空，撑起壁垒力场，再在虫群中央将其引爆。可在浏览器中离线游玩。"
+  },
+  "a11y": {
+    "gameView": "VOID SURVIVOR 游戏画面"
+  },
+  "touch": {
+    "hold": "保持",
+    "release": "释放"
+  },
+  "menu": {
+    "tagline": "喂饱虚空，击溃虫群。",
+    "shardsInLocker": { "other": "枚碎片存于储物柜" },
+    "bestRun": {
+      "other": "最长一局 {time}，第 {wave} 波，击杀 {count}。"
+    },
+    "runsLogged": { "other": "已记录 {count} 局。" },
+    "noRuns": "尚无记录。你的最佳一局将显示在这里。",
+    "arena": "竞技场",
+    "arenaLocked": "在宝库中解锁",
+    "start": "开始一局",
+    "openVault": "打开宝库",
+    "howToPlay": "玩法说明",
+    "hint": "用 WASD 或方向键移动。Wick 会自动开火。E 释放储能，Q 保持储能，P 暂停。"
+  },
+  "arenas": {
+    "hollow": "凹谷",
+    "foundry": "环形熔炉"
+  },
+  "vault": {
+    "title": "宝库",
+    "sub": "拾荒者公会的储物柜。在这里购买的东西会伴你度过每一局。",
+    "shards": { "other": "枚碎片" },
+    "tiersOwned": "已拥有 {owned}/{total}",
+    "maxed": "已满级",
+    "owned": "已拥有",
+    "buy": { "other": "花费 {count} 碎片购买" },
+    "needMore": { "other": "还差 {count} 碎片" },
+    "items": {
+      "w_homing": { "name": "追猎蜂群", "desc": "将追踪导弹加入升级池。与“穿刺光矛”和“引爆”搭配。" },
+      "w_pierce": { "name": "穿刺光矛", "desc": "解锁穿透光束。与“追猎蜂群”搭配。" },
+      "w_chain": { "name": "连锁电弧", "desc": "解锁在敌人间跳跃的闪电。与“虹吸”搭配。" },
+      "b_hp": { "name": "船体装甲", "desc": "每阶使每局开始时最大生命值 +{hp}。" },
+      "b_speed": { "name": "推进器调校", "desc": "每阶使每局开始时移动速度 +{pct}%。" },
+      "b_luck": { "name": "幸运护符", "desc": "每阶使每局开始时幸运 +{luck}。" },
+      "b_reroll": { "name": "备用电路", "desc": "每局多一次重抽升级卡的机会。" },
+      "s_siphon": { "name": "预装虹吸", "desc": "每局开始时已装好 {level} 级虹吸。" },
+      "a_foundry": { "name": "竞技场：环形熔炉", "desc": "一座圆形竞技场，会周期性劈下闪电带。" }
+    }
+  },
+  "settings": {
+    "quality": "画质",
+    "autoUsing": "自动模式在此设备上使用“{level}”。",
+    "volume": "音量",
+    "mute": "静音（M）",
+    "shake": "屏幕震动",
+    "reducedFlash": "减少闪光",
+    "outline": "敌方弹幕描边",
+    "damageNumbers": "伤害数字",
+    "aim": "瞄准",
+    "aimNearest": "最近的敌人",
+    "aimMouse": "鼠标光标",
+    "aimMove": "移动方向"
+  },
+  "quality": {
+    "auto": "自动",
+    "low": "低",
+    "medium": "中",
+    "high": "高"
+  },
+  "howto": {
+    "move": "用 WASD 或方向键<b>移动</b>（触屏：在左侧拖动）。Wick 会自动开火。",
+    "essence": "<b>收集精华</b>即可升级，然后从三个模块中装上一个（按键 1–3，4 重抽）。",
+    "siphon": "<b>虹吸</b>把击杀转化为储能。<b>壁垒力场</b>将储能化为穹顶，吞噬弹幕并灼烧敌人。",
+    "detonation": "力场破碎或按下 E 或 Space 时触发<b>引爆</b>。按 Q 保持储能，蓄出更大的爆炸。",
+    "floor": "看清地面：红线是射击，淡色箭头是冲锋，条纹带和红圈是危险区。绕到沙色护盾板的侧面进攻。",
+    "win": "坚持 {minutes} 分钟，或击倒终极守卫。赚到的碎片可在宝库中购买永久战利品。"
+  },
+  "pause": {
+    "title": "已暂停",
+    "restart": "重新开始（R）",
+    "quit": "退出到菜单"
+  },
+  "levelup": {
+    "title": "等级 {level}",
+    "chestTitle": "宝箱战利品",
+    "sub": "Wick 的精华绰绰有余。装上一个模块吧。",
+    "chestSub": "一只密封的储藏箱，满是稀有零件。装上一个模块吧。",
+    "reroll": { "other": "重抽配置（4），剩余 {count} 次" },
+    "noRerolls": "没有重抽次数了",
+    "announceLevel": "升级",
+    "announce": "{title}。从三个模块中选择一个。"
+  },
+  "card": {
+    "aria": "安装“{name}”，{state}。{desc} 按键 {key}。",
+    "stateSingle": "一次性",
+    "stateNew": "新模块，等级 1/{max}",
+    "stateLevel": "等级 {level}/{max}",
+    "newModule": "新模块",
+    "upgradeTo": "升至 {level} 级",
+    "completes": "完成“{synergy}”"
+  },
+  "cardKind": {
+    "weapon": "武器",
+    "signature": "特殊核心",
+    "passive": "被动",
+    "filler": "一次性补给"
+  },
+  "upgrades": {
+    "pulse": {
+      "name": "脉冲增幅器",
+      "desc": { "other": "脉冲炮：{dmg} 伤害，每轮齐射 {count} 发。" }
+    },
+    "orbit": {
+      "name": "环绕刃",
+      "desc": { "other": "{count} 把刀刃环绕你旋转，每次命中 {dmg} 伤害。" }
+    },
+    "homing": {
+      "name": "追猎蜂群",
+      "desc": { "other": "发射 {count} 枚追踪导弹，造成 {dmg} 伤害。" }
+    },
+    "pierce": {
+      "name": "穿刺光矛",
+      "desc": "光束贯穿直线上的所有敌人：{dmg} 伤害。",
+      "descTwin": "光束贯穿直线上的所有敌人：{dmg} 伤害，双光束。"
+    },
+    "chain": {
+      "name": "连锁电弧",
+      "desc": { "other": "闪电跳跃 {count} 次，造成 {dmg} 伤害，无视护盾。" }
+    },
+    "vitality": { "name": "活力", "desc": "最大生命值 +{hp}，并恢复 {heal}。" },
+    "regen": { "name": "再生", "desc": "每秒恢复 {hp} 生命值。" },
+    "swift": { "name": "迅捷推进器", "desc": "移动速度 +{pct}%。" },
+    "magnet": { "name": "磁力核心", "desc": "拾取范围 +{pct}%。" },
+    "overclock": { "name": "超频", "desc": "武器冷却加快 {pct}%。" },
+    "fortune": { "name": "鸿运", "desc": "幸运 {luck}：卡牌更稀有，宝箱和碎片更多。" },
+    "plating": { "name": "装甲板", "desc": "受到的伤害降低 {pct}%。" },
+    "siphon": { "name": "虹吸", "desc": "击杀为储能充能 ×{mul}（上限 {cap}）。" },
+    "bulwark": { "name": "壁垒力场", "desc": "储能化为护盾环，吞噬子弹并灼烧敌人（灼烧 +{pct}%）。" },
+    "detonation": { "name": "引爆", "desc": "力场破碎或释放（E）时，按消耗的储能爆炸（威力 +{pct}%）。" },
+    "overcharge": { "name": "过载", "desc": "对一切造成的伤害 +{pct}%。" },
+    "repair": { "name": "维修包", "desc": "立即恢复最大生命值的 {pct}%。" },
+    "cache": {
+      "name": "碎片储藏",
+      "desc": { "other": "立即获得 {count} 碎片。" }
+    }
+  },
+  "synergies": {
+    "seekerLance": "追猎光矛",
+    "leechArc": "汲取电弧",
+    "bladedField": "刃之力场",
+    "clusterBurst": "集束爆发",
+    "voidReactor": "虚空反应堆"
+  },
+  "enemies": {
+    "swarm": "漂流者",
+    "spitter": "喷吐者",
+    "rammer": "冲撞者",
+    "cleaver": "劈斩者",
+    "splitlet": "分裂体",
+    "aegis": "神盾",
+    "caster": "虚空术士",
+    "warden": "核心守卫"
+  },
+  "hud": {
+    "hull": "船体",
+    "essence": "精华",
+    "level": "{level} 级",
+    "reserve": "储能",
+    "fieldUp": "力场开启",
+    "holding": "保持中",
+    "charging": "蓄力中",
+    "release": "释放",
+    "releaseCooling": "释放冷却中",
+    "hold": "保持",
+    "stopHolding": "停止保持",
+    "wave": "第 {wave} 波",
+    "finalWarden": "终极守卫",
+    "coreWarden": "核心守卫 · {tier} 阶",
+    "armourOpen": "装甲破绽",
+    "kills": { "other": "击杀" },
+    "chain": { "other": "连杀 ×{count}" }
+  },
+  "fx": {
+    "shard": { "other": "+{count} 碎片" },
+    "chestOpened": "宝箱已开启",
+    "coreWardenWarn": "警告：核心守卫来袭",
+    "finalWardenWarn": "警告：终极守卫",
+    "wardenOpens": "守卫露出破绽",
+    "wardenDown": "守卫被击倒",
+    "victory": "胜利"
+  },
+  "summary": {
+    "titleWon": "Wick 已回收",
+    "titleLost": "信号丢失",
+    "lineWon": {
+      "other": "拾荒无人机在“{arena}”坚持 {time} 后返航，击杀 {count}。"
+    },
+    "lineLost": "Wick 在“{arena}”第 {wave} 波、{time} 时失去信号。",
+    "ratingAria": "评级 {rating}",
+    "time": "时间",
+    "wave": "波次",
+    "kills": "击杀",
+    "damage": "造成伤害",
+    "level": "等级",
+    "wardens": "击倒守卫",
+    "bestChain": "最高连杀",
+    "detonations": "引爆次数",
+    "newBest": "新纪录",
+    "killsByType": "按类型统计击杀",
+    "picks": "模块（按获取顺序）",
+    "shardsEarned": "获得碎片",
+    "noKills": "这次一无所获。",
+    "noPicks": "未选择模块。",
+    "shardsCollected": "收集晶体",
+    "shardsTime": "存活时间",
+    "shardsKills": "击杀",
+    "shardsWardens": "守卫",
+    "shardsWin": "胜利奖励",
+    "total": "合计",
+    "again": "再玩一局（R）",
+    "menu": "返回菜单"
+  },
+  "announce": {
+    "runStarted": "本局开始。活下去。",
+    "runEnd": {
+      "other": "{outcome}。评级 {rating}。{time} 内击杀 {count}。"
+    },
+    "victory": "胜利",
+    "runOver": "本局结束",
+    "purchased": "已购买。",
+    "bossWarn": "警告：核心守卫正在逼近。",
+    "viewRestored": "3D 画面已恢复。",
+    "qualityLowered": "画质已降至“{level}”，以保持游戏流畅。"
+  },
+  "notices": {
+    "contextLost": "显卡已重置，3D 画面丢失。本局已暂停，画面稍后会自动恢复。",
+    "no3d": "由于此浏览器中的 WebGL 不可用或被禁用，3D 画面无法启动，你正在使用平面 2D 画面游玩。通常开启硬件加速即可解决。",
+    "dismiss": "关闭"
+  },
+  "errors": {
+    "noCanvas": "此浏览器无法绘制游戏：WebGL 和 Canvas 2D 均不可用。",
+    "crashed": "出现问题，游戏已停止。请刷新页面以继续。"
+  }
+}

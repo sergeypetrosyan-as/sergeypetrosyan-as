@@ -1,0 +1,49 @@
+{
+  "how": "Scegli un pezzo di staccionata, ruotalo e tocca il recinto per posarlo. Riempi ogni casella di tre recinti prima che scada il tempo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli un pezzo, poi posalo"
+    },
+    {
+      "keys": [
+        "Ruota",
+        "R"
+      ],
+      "action": "Ruota il pezzo di un quarto di giro"
+    },
+    {
+      "keys": [
+        "Tocco su un pezzo posato"
+      ],
+      "action": "Riprendilo"
+    }
+  ],
+  "hud": {
+    "corral": "Recinto",
+    "left": "Rimasti",
+    "time": "Tempo"
+  },
+  "game": {
+    "corral": "Recinto",
+    "rotate": "Ruota (R)",
+    "note": "Scegli un pezzo, ruotalo e tocca il recinto. Tocca un pezzo posato per riprenderlo.",
+    "piece": "Pezzo {letter}",
+    "empty": "Vuoto",
+    "winTitle": "Tutti i recinti chiusi",
+    "winDetail": {
+      "one": "Tutti e tre i recinti riempiti con {count} secondo d’anticipo.",
+      "many": "Tutti e tre i recinti riempiti con {count} secondi d’anticipo.",
+      "other": "Tutti e tre i recinti riempiti con {count} secondi d’anticipo."
+    },
+    "loseTitle": "Tempo scaduto",
+    "loseDetail": {
+      "one": "Recinti chiusi: {sealed} su {count}.",
+      "many": "Recinti chiusi: {sealed} su {count}.",
+      "other": "Recinti chiusi: {sealed} su {count}."
+    }
+  }
+}

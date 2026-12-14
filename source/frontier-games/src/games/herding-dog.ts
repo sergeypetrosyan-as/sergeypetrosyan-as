@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
 
@@ -16,7 +17,7 @@ export default function herdingDog(ctx: Ctx): Instance {
   const cv = ctx.canvas(W, H);
   const g = cv.g, c = ctx.c;
   const penned = () => cows.filter((k) => k.in).length;
-  function hud(): void { ctx.hud('Herd', `${round + 1}/${ROUNDS.length}`); ctx.hud('Penned', `${penned()}/${cows.length}`); ctx.hud('Time', Math.ceil(left)); }
+  function hud(): void { ctx.hud('hud.herd', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.penned', `${penned()}/${cows.length}`); ctx.hud('hud.time', Math.ceil(left)); }
   function startRound(): void {
     const R = ROUNDS[round]; left = R.t; dog = { x: W / 2, y: H - 70 }; target = null; cows = [];
     while (cows.length < R.n) {
@@ -63,9 +64,9 @@ export default function herdingDog(ctx: Ctx): Instance {
     hud();
     if (penned() === cows.length) {
       score += cows.length * 100 + Math.round(left) * 10; ctx.sfx('win');
-      if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score, title: 'Every steer penned', detail: `You penned all ${ROUNDS.length} herds.` });
+      if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: ROUNDS.length } });
       else { round++; startRound(); }
-    } else if (left <= 0) ctx.finish({ result: 'lose', score, title: 'Time ran out', detail: `Herd ${round + 1}: ${penned()} of ${cows.length} steers made it into the pen.` });
+    } else if (left <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { herd: round + 1, penned: penned(), count: cows.length } });
   }
 
   function draw(): void {
@@ -76,7 +77,7 @@ export default function herdingDog(ctx: Ctx): Instance {
     g.strokeStyle = c.tan; g.lineWidth = 6; g.lineCap = 'round';
     g.beginPath(); g.moveTo(PEN.x0, PEN.y); g.lineTo(PEN.x0, 4); g.lineTo(PEN.x1, 4); g.lineTo(PEN.x1, PEN.y); g.stroke();
     g.fillStyle = c.bone; g.fillRect(PEN.x0 - 5, PEN.y - 4, 10, 14); g.fillRect(PEN.x1 - 5, PEN.y - 4, 10, 14);
-    g.fillStyle = c.bone; g.font = '700 13px sans-serif'; g.textAlign = 'center'; g.fillText('PEN', W / 2, 24);
+    g.fillStyle = c.bone; g.font = canvasFont('700 13px sans-serif'); g.textAlign = 'center'; g.fillText(ctx.t('game.pen'), W / 2, 24, PEN.x1 - PEN.x0 - 16);
     g.strokeStyle = c.rose; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(PEN.x0 + 8, PEN.y + 4); g.lineTo(PEN.x1 - 8, PEN.y + 4); g.stroke(); g.setLineDash([]);
     g.font = '700 22px serif'; g.fillStyle = c.rose; g.fillText('▲', W / 2, PEN.y + 34);
     // flee radius ring: the motif that shows where the herd reacts
@@ -92,7 +93,7 @@ export default function herdingDog(ctx: Ctx): Instance {
     g.beginPath(); g.arc(dog.x, dog.y, 12, 0, 7); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(dog.x - 11, dog.y - 6); g.lineTo(dog.x - 15, dog.y - 17); g.lineTo(dog.x - 4, dog.y - 10); g.moveTo(dog.x + 11, dog.y - 6); g.lineTo(dog.x + 15, dog.y - 17); g.lineTo(dog.x + 4, dog.y - 10); g.fill(); g.stroke();
     g.fillStyle = c.ink; g.beginPath(); g.arc(dog.x - 4, dog.y - 2, 2, 0, 7); g.arc(dog.x + 4, dog.y - 2, 2, 0, 7); g.fill();
-    if (!target) { g.fillStyle = c.bone; g.font = '600 15px sans-serif'; g.fillText('Tap or drag: the dog runs there', W / 2, H - 20); }
+    if (!target) { g.fillStyle = c.bone; g.font = canvasFont('600 15px sans-serif'); g.fillText(ctx.t('game.hint'), W / 2, H - 20, W - 24); }
   }
 
   const aim = (e: PointerEvent) => { const p = cv.pt(e); send(p.x, p.y); };

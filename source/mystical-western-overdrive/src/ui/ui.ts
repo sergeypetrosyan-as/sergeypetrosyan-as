@@ -1,9 +1,11 @@
-import { fmtTime, type ResultRow } from '../game/race';
+import { formatList, formatPercent, mountLanguageSwitcher, onLangChange, raw } from '../../../../i18n/src';
+import type { ResultRow } from '../game/race';
 import { trackFacts } from '../render3d/path';
 import { DIFFICULTIES, T } from '../state/tuning';
 import type { Quality, Settings, Track } from '../state/types';
 import type { Store } from '../storage/storage';
 import { TRACKS } from '../track/tracks';
+import { fmtFixed, fmtInt, fmtRaceTime, t } from './format';
 
 export type ScreenName = 'title' | 'setup' | 'guide' | 'settings' | 'records' | 'pause' | 'results' | 'tutorial' | 'fatal';
 
@@ -14,22 +16,29 @@ const $ = <E extends HTMLElement = HTMLElement>(id: string): E => {
 };
 
 const titleCase = (s: string): string => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-const ORD = ['', 'first', 'second', 'third', 'fourth'];
+const NS = 'mystical-western-overdrive';
+/** "first" ... "fourth" in the active language (index = place - 1). */
+const ordinal = (place: number | null): string => (place ? raw<string[]>(`${NS}:ordinals`)?.[place - 1] : undefined) ?? '-';
 
-export interface TowerRow { code: string; gap: string; me: boolean }
+/** gap: seconds behind the leader, or null for the leader. */
+export interface TowerRow { code: string; gap: number | null; me: boolean }
+
+/** The split line under the race clock: a checkpoint split (with delta to the best) or a completed lap. */
+export interface SplitInfo { kind: 'split' | 'lap'; n: number; time: number; delta: number | null }
 
 export interface HudData {
   pos: number;
   lap: number;
-  time: string;
-  split: string;
+  time: number;
+  split: SplitInfo | null;
   splitClass: '' | 'up' | 'down';
   speed: number;
   reserve: number;
   threshold: number;
   boosting: boolean;
   spine: 'open' | 'sealed' | 'in';
-  spineDist: string;
+  /** Metres to the next Spine gate, or null when it is far or the player is inside the Spine. */
+  spineDist: number | null;
   dots: { p: number; me: boolean }[];
   tower: TowerRow[];
 }
@@ -46,9 +55,12 @@ export interface Callbacks {
   track(i: number): Track;
 }
 
-const QUALITIES: { id: Quality; name: string }[] = [
-  { id: 'auto', name: 'Auto' }, { id: 'low', name: 'Low' }, { id: 'medium', name: 'Medium' }, { id: 'high', name: 'High' },
-];
+const QUALITIES: Quality[] = ['auto', 'low', 'medium', 'high'];
+
+type ResultsInfo = {
+  trackIdx: number; rows: ResultRow[]; place: number; laps: number[]; total: number;
+  newBest: { total: boolean; lap: boolean; pos: boolean }; hasNext: boolean;
+};
 
 /** SVG path of a track's elevation over one lap, in a w x h box. */
 function profilePath(track: Track, w: number, h: number, pad = 6): { line: string; area: string; zones: [number, number][] } {
@@ -85,6 +97,9 @@ export class Ui {
   private towerEls: { li: HTMLElement; n: HTMLElement; code: HTMLElement; gap: HTMLElement }[] = [];
   private builtTrack = '';
   private gfx: { kind: '3d' | '2d'; level: string | null } = { kind: '3d', level: null };
+  private lastHud: HudData | null = null;
+  private lastResults: ResultsInfo | null = null;
+  private noticeText: (() => string) | null = null;
 
   constructor(private store: Store, private cb: Callbacks) {
     this.buildSetup();
@@ -92,12 +107,36 @@ export class Ui {
     this.buildTower();
     this.bind();
     this.syncSettings();
+    // the language switcher lives on the title screen, the pause menu and the settings sheet
+    mountLanguageSwitcher($('langTitle'), { placement: 'up', align: 'start' });
+    mountLanguageSwitcher($('langPause'), { placement: 'up', align: 'start' });
+    mountLanguageSwitcher($('langSettings'), { placement: 'up', align: 'start' });
+    onLangChange(() => this.relocalize());
+  }
+
+  /** Re-renders every piece of text built in code after a language change. Game state is untouched. */
+  private relocalize(): void {
+    this.last = {};
+    this.buildSetup();
+    this.refreshSetup();
+    this.buildQuality();
+    this.syncSettings();
+    this.renderRecords();
+    if (this.lastResults) this.renderResults(this.lastResults);
+    if (this.noticeText) $('noticeText').textContent = this.noticeText();
+    if (this.lastHud) this.hud(this.lastHud);
   }
 
   private set(id: string, text: string): void {
     if (this.last[id] === text) return;
     this.last[id] = text;
     $(id).textContent = text;
+  }
+
+  private setHtml(id: string, html: string): void {
+    if (this.last[id] === html) return;
+    this.last[id] = html;
+    $(id).innerHTML = html;
   }
 
   // ---------- screens ----------
@@ -117,7 +156,7 @@ export class Ui {
   private buildSetup(): void {
     const list = $('trackList');
     list.innerHTML = '';
-    TRACKS.forEach((t, i) => {
+    TRACKS.forEach((def, i) => {
       const track = this.cb.track(i);
       const f = trackFacts(track);
       const pr = profilePath(track, 200, 26, 3);
@@ -125,7 +164,8 @@ export class Ui {
       b.className = 'track-row';
       b.type = 'button';
       b.setAttribute('role', 'radio');
-      b.innerHTML = `<span class="num">${i + 1}</span><span class="name">${titleCase(t.name)}</span><span class="meta">${f.lengthKm.toFixed(1)} km, ${t.tagline.toLowerCase()}</span><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${pr.line}"/></svg>`;
+      const meta = t('setup.trackMeta', { km: fmtFixed(f.lengthKm, 1), tagline: t(`tracks.tagline.${def.id}`) });
+      b.innerHTML = `<span class="num">${fmtInt(i + 1)}</span><span class="name">${titleCase(def.name)}</span><span class="meta">${meta}</span><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${pr.line}"/></svg>`;
       b.addEventListener('click', () => {
         this.selTrack = i;
         this.cb.onSound('move');
@@ -139,7 +179,7 @@ export class Ui {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'radio');
-      b.textContent = titleCase(d.name);
+      b.textContent = t(`difficulty.name.${d.id}`);
       b.addEventListener('click', () => {
         this.selDiff = i;
         this.cb.onSound('move');
@@ -156,36 +196,40 @@ export class Ui {
     const track = this.cb.track(this.selTrack);
     const f = trackFacts(track);
     $('tdName').textContent = titleCase(def.name);
-    $('tdBlurb').textContent = def.blurb;
+    $('tdBlurb').textContent = t(`tracks.blurb.${def.id}`);
     const pr = profilePath(track, 600, 120);
     $('tdProfile').innerHTML = `<defs><linearGradient id="profFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E96B74" stop-opacity="0.24"/><stop offset="1" stop-color="#E96B74" stop-opacity="0"/></linearGradient></defs>${pr.zones
       .map(([x, w]) => `<rect class="zone" x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="120"/><line class="zone-edge" x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="120"/>`)
       .join('')}<path class="area" d="${pr.area}"/><path class="line" d="${pr.line}"/>`;
-    const bend = f.sharpest >= 5 ? 'Hairpin' : f.sharpest >= 4 ? 'Tight' : f.sharpest >= 3 ? 'Medium' : 'Open';
+    const bend = f.sharpest >= 5 ? t('setup.bend.hairpin') : f.sharpest >= 4 ? t('setup.bend.tight') : f.sharpest >= 3 ? t('setup.bend.medium') : t('setup.bend.open');
     $('tdFacts').innerHTML = [
-      ['Lap length', `${f.lengthKm.toFixed(2)}<small>km</small>`],
-      ['Climb per lap', `${Math.round(f.climbM)}<small>m</small>`],
-      ['Spine gates', `${track.spineStarts.length}`],
-      ['Sharpest bend', bend],
+      [t('setup.facts.lapLength'), `${fmtFixed(f.lengthKm, 2)}<small>${t('units.km')}</small>`],
+      [t('setup.facts.climb'), `${fmtInt(Math.round(f.climbM))}<small>${t('units.m')}</small>`],
+      [t('setup.facts.gates'), fmtInt(track.spineStarts.length)],
+      [t('setup.facts.sharpest'), bend],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const d = DIFFICULTIES[this.selDiff];
-    $('diffBlurb').textContent = `${d.blurb} Spine gates open at ${d.threshold} % reserve.`;
+    $('diffBlurb').textContent = `${t(`difficulty.blurb.${d.id}`)} ${t('setup.gateThreshold', { pct: formatPercent(d.threshold / 100) })}`;
     const r = this.store.record(this.selTrack, this.selDiff);
     $('bestLine').textContent = r.bestTotal === null
-      ? 'No personal best on this track and difficulty yet.'
-      : `Your best: ${fmtTime(r.bestTotal)} race, ${fmtTime(r.bestLap)} lap, best finish ${ORD[r.bestPos ?? 0] ?? '-'}.`;
-    $('startBtn').textContent = `Start race on ${titleCase(def.name)}`;
+      ? t('setup.noBest')
+      : t('setup.best', { race: fmtRaceTime(r.bestTotal), lap: fmtRaceTime(r.bestLap), place: ordinal(r.bestPos) });
+    $('startBtn').textContent = t('setup.startOn', { track: titleCase(def.name) });
   }
 
   private buildRecords(): void {
-    const rows = TRACKS.flatMap((t, ti) =>
+    this.renderRecords();
+    $('recConfirm').hidden = true;
+  }
+
+  private renderRecords(): void {
+    const rows = TRACKS.flatMap((def, ti) =>
       DIFFICULTIES.map((d, di) => {
         const r = this.store.record(ti, di);
-        return `<tr><td>${titleCase(t.name)}</td><td>${titleCase(d.name)}</td><td class="num">${fmtTime(r.bestTotal)}</td><td class="num">${fmtTime(r.bestLap)}</td><td class="num">${r.bestPos ?? '-'}</td><td class="num">${r.races}</td></tr>`;
+        return `<tr><td>${titleCase(def.name)}</td><td>${t(`difficulty.name.${d.id}`)}</td><td class="num">${fmtRaceTime(r.bestTotal)}</td><td class="num">${fmtRaceTime(r.bestLap)}</td><td class="num">${r.bestPos ? fmtInt(r.bestPos) : '-'}</td><td class="num">${fmtInt(r.races)}</td></tr>`;
       }),
     ).join('');
-    $('recTable').innerHTML = `<thead><tr><th scope="col">Track</th><th scope="col">Difficulty</th><th scope="col" class="num">Best race</th><th scope="col" class="num">Best lap</th><th scope="col" class="num">Best place</th><th scope="col" class="num">Races</th></tr></thead><tbody>${rows}</tbody>`;
-    $('recConfirm').hidden = true;
+    $('recTable').innerHTML = `<thead><tr><th scope="col">${t('records.table.track')}</th><th scope="col">${t('records.table.difficulty')}</th><th scope="col" class="num">${t('records.table.bestRace')}</th><th scope="col" class="num">${t('records.table.bestLap')}</th><th scope="col" class="num">${t('records.table.bestPlace')}</th><th scope="col" class="num">${t('records.table.races')}</th></tr></thead><tbody>${rows}</tbody>`;
   }
 
   private buildQuality(): void {
@@ -195,10 +239,10 @@ export class Ui {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'radio');
-      b.textContent = q.name;
-      b.dataset.q = q.id;
+      b.textContent = t(`quality.name.${q}`);
+      b.dataset.q = q;
       b.addEventListener('click', () => {
-        this.store.settings.quality = q.id;
+        this.store.settings.quality = q;
         this.store.save();
         this.cb.onSound('move');
         this.cb.onSettings();
@@ -281,7 +325,7 @@ export class Ui {
     bindCheck('optHc', 'highContrast');
     $<HTMLInputElement>('optVol').addEventListener('input', (e) => {
       s.volume = Number((e.target as HTMLInputElement).value) / 100;
-      $('volOut').textContent = `${Math.round(s.volume * 100)} %`;
+      $('volOut').textContent = formatPercent(Math.round(s.volume * 100) / 100);
       this.store.save();
       this.cb.onSettings();
     });
@@ -305,7 +349,7 @@ export class Ui {
   syncSettings(): void {
     const s = this.store.settings;
     $<HTMLInputElement>('optVol').value = String(Math.round(s.volume * 100));
-    $('volOut').textContent = `${Math.round(s.volume * 100)} %`;
+    $('volOut').textContent = formatPercent(Math.round(s.volume * 100) / 100);
     $<HTMLInputElement>('optMute').checked = s.muted;
     $<HTMLInputElement>('optMusic').checked = s.music;
     $<HTMLInputElement>('optShake').checked = s.shake;
@@ -318,22 +362,20 @@ export class Ui {
       b.setAttribute('aria-checked', String(b.dataset.q === s.quality));
       b.disabled = this.gfx.kind === '2d';
     });
-    const lvl = this.gfx.level ? titleCase(this.gfx.level) : '';
+    const lvl = this.gfx.level; // 'low' | 'medium' | 'high': an id, translated for display
     $('gfxStatus').textContent = this.gfx.kind === '2d'
-      ? 'Running the simplified 2D view because WebGL is not available. Quality options need the 3D view.'
+      ? t('quality.fallback2d')
       : s.quality === 'auto'
-        ? `Auto chose ${lvl} for this device. It steps down if frames run slow.`
-        : ({
-          Low: 'Low: no bloom or shadows and a thinner city. For older or battery-saving laptops.',
-          Medium: 'Medium: bloom, car shadows and most of the city. The target for most laptops.',
-          High: 'High: sharper image, soft shadows, the full city and more street lights.',
-        } as Record<string, string>)[lvl] ?? '';
+        ? t('quality.autoChose', { level: lvl ? t(`quality.name.${lvl}`) : '' })
+        : lvl ? t(`quality.status.${lvl}`) : '';
   }
 
   // ---------- notices ----------
-  notice(text: string, ok: boolean): void {
+  /** `text` is called again after a language change while the notice is up. */
+  notice(text: () => string, ok: boolean): void {
     const el = $('notice');
-    $('noticeText').textContent = text;
+    this.noticeText = text;
+    $('noticeText').textContent = text();
     el.classList.toggle('ok', ok);
     el.hidden = false;
     window.clearTimeout(this.noticeTimer);
@@ -394,16 +436,24 @@ export class Ui {
   }
 
   hud(h: HudData): void {
-    this.set('hPos', String(h.pos));
-    this.set('hLap', String(h.lap));
-    this.set('hTime', h.time);
-    this.set('hSplit', h.split);
+    this.lastHud = h;
+    this.set('hPos', fmtInt(h.pos));
+    this.set('hPosOf', `/${fmtInt(4)}`);
+    this.setHtml('hLapLine', t('hud.lapOf', { lap: `<b>${fmtInt(h.lap)}</b>`, total: fmtInt(T.LAPS) }));
+    this.set('hTime', fmtRaceTime(h.time));
+    const sp = h.split;
+    let split = '';
+    if (sp?.kind === 'split') {
+      const delta = sp.delta === null ? '' : `  ${sp.delta >= 0 ? '+' : '−'}${fmtFixed(Math.abs(sp.delta), 2)}`;
+      split = `${t('hud.split', { n: sp.n })}  ${fmtRaceTime(sp.time)}${delta}`;
+    } else if (sp?.kind === 'lap') split = `${t('hud.lapTime', { n: sp.n })}  ${fmtRaceTime(sp.time)}`;
+    this.set('hSplit', split);
     if (this.last.splitClass !== h.splitClass) {
       this.last.splitClass = h.splitClass;
       $('hSplit').className = `split ${h.splitClass}`;
     }
-    this.set('hSpeed', String(h.speed));
-    this.set('hRes', String(Math.round(h.reserve)));
+    this.set('hSpeed', fmtInt(h.speed));
+    this.set('hRes', formatPercent(Math.round(h.reserve) / 100));
     const bar = $('hResBar');
     const w = `${h.reserve.toFixed(1)}%`;
     if (this.last.resW !== w) {
@@ -425,9 +475,9 @@ export class Ui {
       this.last.bt = bt;
       $('hBoost').classList.toggle('on', h.boosting);
     }
-    const label = h.spine === 'in' ? 'In the Spine' : h.spine === 'open' ? 'Spine open' : `Spine sealed below ${h.threshold} %`;
+    const label = h.spine === 'in' ? t('hud.spineIn') : h.spine === 'open' ? t('hud.spineOpen') : t('hud.spineSealedBelow', { pct: formatPercent(h.threshold / 100) });
     this.set('hSpineText', label);
-    this.set('hSpineDist', h.spineDist ? `next gate ${h.spineDist}` : '');
+    this.set('hSpineDist', h.spineDist !== null ? t('hud.nextGate', { dist: fmtInt(h.spineDist) }) : '');
     if (this.last.spine !== h.spine) {
       this.last.spine = h.spine;
       $('hSpine').className = `spine ${h.spine}`;
@@ -444,11 +494,13 @@ export class Ui {
     h.tower.forEach((r, i) => {
       const el = this.towerEls[i];
       if (!el) return;
-      const key = `${r.code}|${r.gap}|${r.me}`;
+      const gap = r.gap === null ? t('hud.leader') : `+${fmtFixed(r.gap, 2)}`;
+      const key = `${r.code}|${gap}|${r.me}`;
       if (this.last['tw' + i] === key) return;
       this.last['tw' + i] = key;
+      el.n.textContent = fmtInt(i + 1);
       el.code.textContent = r.code;
-      el.gap.textContent = r.gap;
+      el.gap.textContent = gap;
       el.li.classList.toggle('me', r.me);
     });
   }
@@ -482,30 +534,32 @@ export class Ui {
   }
 
   // ---------- classification ----------
-  showResults(info: {
-    trackIdx: number; rows: ResultRow[]; place: number; laps: number[]; total: number;
-    newBest: { total: boolean; lap: boolean; pos: boolean }; hasNext: boolean;
-  }): void {
+  showResults(info: ResultsInfo): void {
+    this.lastResults = info;
+    this.renderResults(info);
+    this.show('results');
+  }
+
+  private renderResults(info: ResultsInfo): void {
     const def = TRACKS[info.trackIdx];
-    $('resTrack').textContent = `${titleCase(def.name)} on ${titleCase(DIFFICULTIES[this.selDiff].name)}, total ${fmtTime(info.total)}`;
-    $('resPlace').textContent = `P${info.place}`;
-    $('resH').textContent = `You finished ${ORD[info.place] ?? info.place}`;
+    $('resTrack').textContent = t('results.trackLine', { track: titleCase(def.name), difficulty: t(`difficulty.name.${DIFFICULTIES[this.selDiff].id}`), total: fmtRaceTime(info.total) });
+    $('resPlace').textContent = t('results.placeBadge', { place: info.place });
+    $('resH').textContent = raw<string[]>(`${NS}:results.finished`)?.[info.place - 1] ?? t('results.placeBadge', { place: info.place });
     const win = info.rows[0]?.time ?? 0;
-    $('resTable').innerHTML = `<thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col" class="num">Time</th><th scope="col" class="num">Gap</th></tr></thead><tbody>${info.rows
-      .map((r) => `<tr class="${r.player ? 'me' : ''}"><td>${r.place}</td><td>${r.player ? 'Juno Vael (you)' : titleCase(r.name)}</td><td class="num">${fmtTime(r.time)}</td><td class="num">${r.place === 1 ? 'Winner' : Number.isFinite(r.time) ? `+${(r.time - win).toFixed(2)}` : '-'}</td></tr>`)
+    $('resTable').innerHTML = `<thead><tr><th scope="col">${t('results.table.pos')}</th><th scope="col">${t('results.table.driver')}</th><th scope="col" class="num">${t('results.table.time')}</th><th scope="col" class="num">${t('results.table.gap')}</th></tr></thead><tbody>${info.rows
+      .map((r) => `<tr class="${r.player ? 'me' : ''}"><td>${fmtInt(r.place)}</td><td>${r.player ? t('results.you', { name: 'Juno Vael' }) : titleCase(r.name)}</td><td class="num">${fmtRaceTime(r.time)}</td><td class="num">${r.place === 1 ? t('results.winner') : Number.isFinite(r.time) ? `+${fmtFixed(r.time - win, 2)}` : '-'}</td></tr>`)
       .join('')}</tbody>`;
     const best = Math.min(...info.laps);
     const worst = Math.max(...info.laps);
     const lo = best * 0.92;
     $('resLaps').innerHTML = info.laps
-      .map((l, i) => `<li class="${l === best ? 'fastest' : ''}"><span>Lap ${i + 1}</span><span class="bar"><i style="width:${(((l - lo) / Math.max(0.001, worst - lo)) * 100).toFixed(1)}%"></i></span><span class="t">${fmtTime(l)}</span></li>`)
+      .map((l, i) => `<li class="${l === best ? 'fastest' : ''}"><span>${t('results.lap', { n: i + 1 })}</span><span class="bar"><i style="width:${(((l - lo) / Math.max(0.001, worst - lo)) * 100).toFixed(1)}%"></i></span><span class="t">${fmtRaceTime(l)}</span></li>`)
       .join('');
-    const tags = [info.newBest.total ? 'race time' : '', info.newBest.lap ? 'lap time' : '', info.newBest.pos ? 'finishing place' : ''].filter(Boolean);
-    $('resBest').textContent = tags.length ? `New personal best ${tags.join(', ')}. Your fastest lap is highlighted.` : 'No new personal best this time. Your fastest lap is highlighted.';
+    const tags = [info.newBest.total ? t('results.bestTags.race') : '', info.newBest.lap ? t('results.bestTags.lap') : '', info.newBest.pos ? t('results.bestTags.place') : ''].filter(Boolean);
+    $('resBest').textContent = tags.length ? t('results.newBest', { list: formatList(tags) }) : t('results.noNewBest');
     $('rNext').hidden = !info.hasNext;
-    if (info.hasNext) $('rNext').textContent = `Next track: ${titleCase(TRACKS[info.trackIdx + 1].name)}`;
-    $('rAgain').textContent = `Race ${titleCase(def.name)} again`;
-    this.show('results');
+    if (info.hasNext) $('rNext').textContent = t('results.nextTrack', { track: titleCase(TRACKS[info.trackIdx + 1].name) });
+    $('rAgain').textContent = t('results.raceAgain', { track: titleCase(def.name) });
   }
 
   setTouch(on: boolean): void {

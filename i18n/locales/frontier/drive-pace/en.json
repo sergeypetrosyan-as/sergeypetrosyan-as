@@ -1,0 +1,78 @@
+{
+  "how": "Each morning pick a pace for the herd: Walk, Trot or Push. Faster covers more miles but burns strength and water, and storms and heat make it worse. Reach the market mile mark in ten days with 70 or more head.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Choose the day’s pace"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Walk / Trot / Push"
+    }
+  ],
+  "hud": {
+    "day": "Day",
+    "herd": "Herd"
+  },
+  "game": {
+    "day": "Day {day}",
+    "gain": {
+      "one": "+{count} mi",
+      "other": "+{count} mi"
+    },
+    "cost": "str {str}, water {water}",
+    "intro": "Reach mile {goal} with {keep}+ head. Numbers below show today’s result for each pace.",
+    "log": {
+      "one": "Day {day}: {pace}. {count} mile.",
+      "other": "Day {day}: {pace}. {count} miles."
+    },
+    "winTitle": "Market by sundown",
+    "winDetail": {
+      "one": "{miles} miles with {count} head.",
+      "other": "{miles} miles with {count} head."
+    },
+    "loseTitle": "The herd fell short",
+    "tooFew": {
+      "one": "Only {count} head survived; {keep} were needed.",
+      "other": "Only {count} head survived; {keep} were needed."
+    },
+    "tooSlow": {
+      "one": "{miles} of {count} miles; the buyers left.",
+      "other": "{miles} of {count} miles; the buyers left."
+    }
+  },
+  "pace": {
+    "walk": "Walk",
+    "trot": "Trot",
+    "push": "Push"
+  },
+  "ground": {
+    "river": "River",
+    "dry": "Dry",
+    "pass": "Pass"
+  },
+  "weather": {
+    "fair": "Fair",
+    "heat": "Heat",
+    "storm": "Storm"
+  },
+  "meter": {
+    "miles": "Miles /{goal}",
+    "herd": "Herd",
+    "strength": "Strength",
+    "water": "Water"
+  },
+  "note": {
+    "stampede": "Stampede -8.",
+    "tired": "Tired herd -3.",
+    "collapse": "Collapse -6.",
+    "thirst": "Thirst -10."
+  }
+}

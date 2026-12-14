@@ -1,0 +1,46 @@
+{
+  "how": "Arraste as carroças pelas faixas para abrir caminho. Leve a carroça rosa do CORREIO para fora pelo portão da direita, com o mínimo de movimentos possível.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar"
+      ],
+      "action": "Deslizar uma carroça pela faixa"
+    },
+    {
+      "keys": [
+        "Tab",
+        "←",
+        "→",
+        "↑",
+        "↓"
+      ],
+      "action": "Escolher uma carroça e empurrá-la"
+    }
+  ],
+  "hud": {
+    "moves": "Movimentos",
+    "par": "Par"
+  },
+  "game": {
+    "yard": "Pátio das carroças",
+    "gate": "PORTÃO",
+    "mail": "CORREIO",
+    "mailWagon": "Carroça do correio",
+    "wagonUpDown": "Carroça {n}, desliza para cima e para baixo",
+    "wagonLeftRight": "Carroça {n}, desliza para a esquerda e para a direita",
+    "note": "Arraste uma carroça pela faixa (ou selecione-a e use as setas). Leve a carroça do CORREIO para fora pelo portão.",
+    "winTitle": "O correio passou",
+    "winDetail": {
+      "one": "Portão livre em {count} movimento. O par era {par}.",
+      "many": "Portão livre em {count} movimentos. O par era {par}.",
+      "other": "Portão livre em {count} movimentos. O par era {par}."
+    },
+    "loseTitle": "Engarrafado",
+    "loseDetail": {
+      "one": "O {count} movimento permitido acabou antes de o correio chegar ao portão.",
+      "many": "Os {count} movimentos permitidos acabaram antes de o correio chegar ao portão.",
+      "other": "Os {count} movimentos permitidos acabaram antes de o correio chegar ao portão."
+    }
+  }
+}

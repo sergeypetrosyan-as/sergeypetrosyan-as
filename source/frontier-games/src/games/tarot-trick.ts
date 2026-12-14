@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, shuffle } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Tarot Trick: best of three hands. Each hand has five tricks with known prizes; the rival leads a face-up card, you answer with one of yours. Higher wins (the 1 slays the 15). Take 5 of the 9 prize stars to win a hand. */
 const TRICKS = 5, NEED = 5, HANDS = 3;
@@ -13,9 +13,10 @@ export default function tarotTrick(ctx: Ctx): Instance {
   type Phase = 'play' | 'show' | 'done';
   let rand = makeRng(1);
   let hand = 0, trick = 0, phase: Phase = 'play', t = 0, mine: number[] = [], used: boolean[] = [], rival: number[] = [], prizes: number[] = [];
-  let me = 0, foe = 0, wins = 0, losses = 0, score = 0, log: { a: number; b: number; w: boolean }[] = [], msg = '', plan: number[] = [];
+  /** msg is display only: a translation key plus its params (null shows the trick prompt). */
+  let me = 0, foe = 0, wins = 0, losses = 0, score = 0, log: { a: number; b: number; w: boolean }[] = [], msg: { key: string; params: I18nParams } | null = null, plan: number[] = [];
 
-  const prizeRow = h('div', { class: 'tt-prizes', 'aria-label': 'Trick prizes' });
+  const prizeRow = ctx.bindAttr(h('div', { class: 'tt-prizes' }), 'aria-label', 'game.prizesAria');
   const table = h('div', { class: 'tt-table', 'aria-live': 'polite' });
   const handEl = h('div', { class: 'tt-hand' });
   const say = h('p', { class: 'mw-note' });
@@ -43,16 +44,16 @@ export default function tarotTrick(ctx: Ctx): Instance {
   ctx.root.append(style, h('div', { class: 'tt' }, prizeRow, table, handEl, say));
 
   const cardEl = (v: number, cls = '', tag: 'div' | 'button' = 'div', extra: Record<string, unknown> = {}) =>
-    h(tag, { class: 'tt-card ' + cls, ...extra }, h('small', null, SUIT[v % 4]), v, v === 1 ? h('em', null, 'beats 15') : v === 15 ? h('em', null, 'World') : null);
-  function hud(): void { ctx.hud('Hand', `${hand + 1}/${HANDS}`); ctx.hud('Stars', `${me} - ${foe}`); ctx.hud('Hands won', `${wins} - ${losses}`); }
+    h(tag, { class: 'tt-card ' + cls, ...extra }, h('small', null, SUIT[v % 4]), v, v === 1 ? h('em', null, ctx.text('game.beats15')) : v === 15 ? h('em', null, ctx.text('game.world')) : null);
+  function hud(): void { ctx.hud('hud.hand', `${hand + 1}/${HANDS}`); ctx.hud('hud.stars', `${me} - ${foe}`); ctx.hud('hud.handsWon', `${wins} - ${losses}`); }
   function render(): void {
     prizeRow.replaceChildren(...prizes.map((p, i) => h('div', { class: 'tt-p' + (i === trick && phase !== 'done' ? ' now' : '') + (log[i] ? (log[i].w ? ' w' : ' l') : '') }, '★'.repeat(p), log[i] ? (log[i].w ? ' ✓' : ' ✕') : '')));
     const cur = phase === 'show' ? log[trick] : null;
     table.replaceChildren(
-      h('div', { class: 'tt-slot' }, 'Rival leads', cardEl(rival[Math.min(trick, TRICKS - 1)], cur ? (cur.w ? 'lose' : 'win') : '')),
-      h('div', { class: 'tt-slot' }, 'You answer', cur ? cardEl(cur.a, cur.w ? 'win' : 'lose') : h('div', { class: 'tt-card back', 'aria-hidden': 'true' }, '?')));
-    handEl.replaceChildren(...mine.map((v, i) => cardEl(v, '', 'button', { type: 'button', 'data-card': i, disabled: used[i] || phase !== 'play', 'aria-label': `Play card ${v}`, onclick: () => play(i) })).map((b, i) => { if (used[i]) b.style.visibility = 'hidden'; return b; }));
-    say.textContent = msg || `Trick ${trick + 1}: the prize is ${prizes[trick]} ${prizes[trick] === 1 ? 'star' : 'stars'}. Beat the rival card, or spend a low one and save your high cards.`;
+      h('div', { class: 'tt-slot' }, ctx.text('game.rivalLeads'), cardEl(rival[Math.min(trick, TRICKS - 1)], cur ? (cur.w ? 'lose' : 'win') : '')),
+      h('div', { class: 'tt-slot' }, ctx.text('game.youAnswer'), cur ? cardEl(cur.a, cur.w ? 'win' : 'lose') : h('div', { class: 'tt-card back', 'aria-hidden': 'true' }, '?')));
+    handEl.replaceChildren(...mine.map((v, i) => cardEl(v, '', 'button', { type: 'button', 'data-card': i, disabled: used[i] || phase !== 'play', onclick: () => play(i) })).map((b, i) => { ctx.bindAttr(b, 'aria-label', 'game.playCard', { card: mine[i] }); if (used[i]) b.style.visibility = 'hidden'; return b; }));
+    if (msg) ctx.bind(say, msg.key, msg.params); else ctx.bind(say, 'game.prompt', { trick: trick + 1, count: prizes[trick] });
     hud();
   }
   function setPlan(): void {
@@ -75,7 +76,7 @@ export default function tarotTrick(ctx: Ctx): Instance {
       if (tries < 299 && (best < NEED || sc(hi, m, rv, pz) >= NEED || sc(lo, m, rv, pz) >= NEED)) continue;
       mine = m; rival = rv; prizes = pz; break;
     }
-    used = mine.map(() => false); trick = 0; me = 0; foe = 0; log = []; phase = 'play'; msg = ''; setPlan();
+    used = mine.map(() => false); trick = 0; me = 0; foe = 0; log = []; phase = 'play'; msg = null; setPlan();
     render();
   }
   /** The one scoring action: answer the rival's card with one of yours. */
@@ -85,19 +86,19 @@ export default function tarotTrick(ctx: Ctx): Instance {
     const w = beats(mine[i], rival[trick]);
     log[trick] = { a: mine[i], b: rival[trick], w };
     if (w) me += prizes[trick]; else foe += prizes[trick];
-    msg = w ? `${mine[i]} beats ${rival[trick]}: you take ${prizes[trick]} ${prizes[trick] === 1 ? 'star' : 'stars'}.` : `${rival[trick]} beats ${mine[i]}: the rival takes ${prizes[trick]}.`;
+    msg = { key: w ? 'game.youTake' : 'game.rivalTakes', params: { mine: mine[i], rival: rival[trick], count: prizes[trick] } };
     ctx.sfx(w ? 'good' : 'bad'); phase = 'show'; t = 0; render();
   }
   function update(dt: number): void {
     if (ctx.finished || phase !== 'show') return;
     t += dt; if (t < 1) return;
-    msg = '';
+    msg = null;
     if (trick < TRICKS - 1) { trick++; phase = 'play'; render(); return; }
     const won = me >= NEED; score += me * 100; if (won) wins++; else losses++;
     ctx.sfx(won ? 'win' : 'lose');
     if (wins >= 2 || losses >= 2 || hand >= HANDS - 1) {
       hud();
-      ctx.finish({ result: wins > losses ? 'win' : 'lose', score, title: wins > losses ? 'Fortune favours you' : 'The rival reads the cards', detail: `You took ${wins} of ${hand + 1} hands (last hand ${me} to ${foe} stars).` });
+      ctx.finish({ result: wins > losses ? 'win' : 'lose', score, title: wins > losses ? 'game.winTitle' : 'game.loseTitle', detail: 'game.summary', params: { wins, count: hand + 1, me, foe } });
     } else { hand++; deal(); }
   }
   ctx.loop(update, () => {});

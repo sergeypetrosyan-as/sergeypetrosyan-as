@@ -1,6 +1,8 @@
+import { bindText } from '../../../../i18n/src';
 import { AudioEngine, type Sfx } from '../audio/Audio';
+import { t, terminalText } from '../lang';
 import { Renderer } from '../render/Renderer';
-import { Ui, fmtTime, type ScreenId } from '../ui/Ui';
+import { Ui, type ScreenId } from '../ui/Ui';
 import { LEVELS } from '../world/levels';
 import { World, type WorldEvent } from '../world/World';
 import { START_LIVES, STEP, VOLTS_PER_LIFE } from './Config';
@@ -36,7 +38,6 @@ export class Game {
   private raf = 0;
   private now = 0;
   private menuReturn: State = 'title';
-  private dialogText = '';
   private busy = false;
   private readonly cleanup: Array<() => void> = [];
 
@@ -256,10 +257,7 @@ export class Game {
     this.transition(() => {
       const shards = this.save.levels.reduce((n, l) => n + ((l.shards & 1) + ((l.shards >> 1) & 1) + ((l.shards >> 2) & 1)), 0);
       const total = this.save.levels.reduce((t, l) => t + (l.bestTime ?? 0), 0);
-      this.ui.ending(
-        `SHARDS ${shards}/18 · TOKENS ${this.tokens}/6 · BEST TIMES TOTAL ${fmtTime(total)}`,
-        this.tokens >= 6 ? 'All six arcade tokens found: Retro Vee is unlocked in Settings.' : `Find all six arcade tokens to unlock Retro Vee (${this.tokens}/6). Each level hides one in a secret room.`,
-      );
+      this.ui.ending({ shards, shardsTotal: 18, tokens: this.tokens, tokensTotal: 6, total });
       this.world = this.attractWorld();
       this.screen('ending', 'ending');
       this.audio.music('title');
@@ -300,15 +298,15 @@ export class Game {
       const b = ui.el<HTMLButtonElement>('btnReset');
       if (b.dataset.armed !== '1') {
         b.dataset.armed = '1';
-        b.textContent = 'CLICK AGAIN TO ERASE';
+        bindText(b, 'settings.resetConfirm');
         window.setTimeout(() => {
           b.dataset.armed = '';
-          b.textContent = 'RESET PROGRESS';
+          bindText(b, 'settings.reset');
         }, 3000);
         return;
       }
       b.dataset.armed = '';
-      b.textContent = 'PROGRESS ERASED';
+      bindText(b, 'settings.resetDone');
       const settings = this.save.settings;
       clearSave();
       this.save = emptySave(LEVELS.length);
@@ -362,7 +360,7 @@ export class Game {
 
   private advanceDialog(): void {
     if (this.state !== 'dialog') return;
-    if (this.ui.advanceDialog(this.dialogText)) {
+    if (this.ui.advanceDialog()) {
       this.input.releaseAll();
       this.screen(null, 'play');
       this.audio.duck(false);
@@ -432,7 +430,7 @@ export class Game {
             this.bank -= VOLTS_PER_LIFE;
             this.lives = Math.min(99, this.lives + 1);
             this.audio.play('life');
-            this.ui.toast('1-UP');
+            this.ui.toast(t('toast.oneUp'));
           }
           break;
         case 'hop':
@@ -455,20 +453,24 @@ export class Game {
           }
           break;
         case 'terminal':
-          this.dialogText = ev.text ?? '';
+        {
+          const def = w.level.def;
+          const index = ev.value;
+          const english = ev.text ?? '';
           this.audio.play('terminal');
           this.audio.duck(true);
           this.input.releaseAll();
           this.screen(null, 'dialog');
-          this.ui.openDialog(this.dialogText, this.save.settings.reducedMotion);
+          this.ui.openDialog(() => terminalText(def, index, english), this.save.settings.reducedMotion);
           break;
+        }
         case 'goal':
           this.audio.jingle('clear');
           break;
         case 'boss-intro':
           this.audio.play('boss-intro');
           this.audio.music('boss');
-          this.ui.toast('THE STATIC SOVEREIGN');
+          this.ui.toast(t('hud.bossName'));
           break;
         case 'boss-defeat':
           this.audio.play('boss-defeat');

@@ -1,0 +1,36 @@
+{
+  "how": "Steer the whirlwind and swallow every object smaller than you to grow. Dodge the red spiked rocks: they are bigger and tear you down. Grow to storm size before the wind drops.",
+  "controls": [
+    {
+      "keys": [
+        "Drag",
+        "Tap"
+      ],
+      "action": "Steer the whirlwind"
+    },
+    {
+      "keys": [
+        "Arrows",
+        "WASD"
+      ],
+      "action": "Steer"
+    }
+  ],
+  "hud": {
+    "size": "Size",
+    "windLeft": "Wind left",
+    "seconds": "{n} s",
+    "eaten": "Eaten"
+  },
+  "game": {
+    "winTitle": "A storm is born",
+    "winSummary": {
+      "one": "You swallowed {count} object and grew into a storm.",
+      "other": "You swallowed {count} objects and grew into a storm."
+    },
+    "tornTitle": "The wind dies",
+    "tornSummary": "Bigger rocks and wagons tore the whirlwind apart.",
+    "calmTitle": "The wind drops",
+    "calmSummary": "Calm came before you reached storm size ({size} of {goal})."
+  }
+}

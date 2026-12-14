@@ -1,0 +1,53 @@
+{
+  "how": "Wähle vier verschiedene Symbole und drücke „Schloss probieren“. Es zeigt, wie viele exakt sitzen (richtiger Platz) und wie viele falsch platziert sind. Öffne den Tresor in höchstens sieben Versuchen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "1 bis 6"
+      ],
+      "action": "Symbol setzen"
+    },
+    {
+      "keys": [
+        "Feld antippen",
+        "Rücktaste"
+      ],
+      "action": "Symbol entfernen"
+    },
+    {
+      "keys": [
+        "Schaltfläche",
+        "Eingabetaste"
+      ],
+      "action": "Schloss probieren"
+    }
+  ],
+  "hud": {
+    "triesLeft": "Versuche übrig"
+  },
+  "game": {
+    "tryLock": "Schloss probieren",
+    "note": "Volles ● = richtiges Symbol am richtigen Platz. ○ = richtiges Symbol am falschen Platz. Symbole wiederholen sich nie.",
+    "exact": "{n} exakt",
+    "misplaced": "{n} falsch platziert",
+    "place": "{sym} setzen",
+    "clear": "{sym} entfernen",
+    "emptySlot": "Leeres Feld",
+    "winTitle": "Tresor offen",
+    "winSummary": {
+      "one": "In {count} Versuch geknackt.",
+      "other": "In {count} Versuchen geknackt."
+    },
+    "loseTitle": "Der Tresor bleibt zu",
+    "loseSummary": "Der Code war {code}."
+  },
+  "sym": {
+    "star": "Stern",
+    "moon": "Mond",
+    "sun": "Sonne",
+    "cross": "Kreuz",
+    "diamond": "Raute",
+    "triangle": "Dreieck"
+  }
+}

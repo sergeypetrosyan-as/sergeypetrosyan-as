@@ -1,3 +1,13 @@
+<!-- lang-selector:start -->
+<p align="center">
+<sub>
+<a href="./README.hy.md" title="Armenian"><img src="./assets/flags/hy.svg" width="21" height="14" alt="" />&nbsp;Հայերեն</a> &nbsp;·&nbsp; <a href="./README.ru.md" title="Russian"><img src="./assets/flags/ru.svg" width="21" height="14" alt="" />&nbsp;Русский</a> &nbsp;·&nbsp; <img src="./assets/flags/en.svg" width="21" height="14" alt="" />&nbsp;<b>English</b> &nbsp;·&nbsp; <a href="./README.es.md" title="Spanish"><img src="./assets/flags/es.svg" width="21" height="14" alt="" />&nbsp;Español</a> &nbsp;·&nbsp; <a href="./README.fr.md" title="French"><img src="./assets/flags/fr.svg" width="21" height="14" alt="" />&nbsp;Français</a><br />
+<a href="./README.de.md" title="German"><img src="./assets/flags/de.svg" width="21" height="14" alt="" />&nbsp;Deutsch</a> &nbsp;·&nbsp; <a href="./README.pt.md" title="Portuguese"><img src="./assets/flags/pt.svg" width="21" height="14" alt="" />&nbsp;Português</a> &nbsp;·&nbsp; <a href="./README.it.md" title="Italian"><img src="./assets/flags/it.svg" width="21" height="14" alt="" />&nbsp;Italiano</a> &nbsp;·&nbsp; <a href="./README.tr.md" title="Turkish"><img src="./assets/flags/tr.svg" width="21" height="14" alt="" />&nbsp;Türkçe</a> &nbsp;·&nbsp; <a href="./README.zh-CN.md" title="Chinese (Simplified)"><img src="./assets/flags/zh-CN.svg" width="21" height="14" alt="" />&nbsp;简体中文</a><br />
+<a href="./README.ja.md" title="Japanese"><img src="./assets/flags/ja.svg" width="21" height="14" alt="" />&nbsp;日本語</a> &nbsp;·&nbsp; <a href="./README.ko.md" title="Korean"><img src="./assets/flags/ko.svg" width="21" height="14" alt="" />&nbsp;한국어</a> &nbsp;·&nbsp; <a href="./README.ar.md" title="Arabic"><img src="./assets/flags/ar.svg" width="21" height="14" alt="" />&nbsp;العربية</a> &nbsp;·&nbsp; <a href="./README.hi.md" title="Hindi"><img src="./assets/flags/hi.svg" width="21" height="14" alt="" />&nbsp;हिन्दी</a> &nbsp;·&nbsp; <a href="./README.uk.md" title="Ukrainian"><img src="./assets/flags/uk.svg" width="21" height="14" alt="" />&nbsp;Українська</a>
+</sub>
+</p>
+<!-- lang-selector:end -->
+
 <div align="center">
 
 <picture>

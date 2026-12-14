@@ -1,0 +1,37 @@
+{
+  "how": "Elmas fenerini ayın atışları (üzerinde X olan kırmızı diskler) arasından geçir ve her halkadaki boşluklardan süzül. Şafağa kadar kırk beş saniye dayan; üç isabet feneri söndürür.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Yönlendir (veya WASD)"
+    },
+    {
+      "keys": [
+        "Sürükle"
+      ],
+      "action": "Feneri parmakla ya da fareyle kaydır"
+    }
+  ],
+  "hud": {
+    "lantern": "Fener",
+    "dawnIn": "Şafağa",
+    "seconds": "{n} sn"
+  },
+  "game": {
+    "winTitle": "Şafak söktü",
+    "winDetail": {
+      "one": "Fener bütün gece dayandı; {count} candan {hp} tanesi kaldı.",
+      "other": "Fener bütün gece dayandı; {count} candan {hp} tanesi kaldı."
+    },
+    "loseTitle": "Bu gece ay kazandı",
+    "loseDetail": {
+      "one": "Fener {count} saniyenin {secs}. saniyesinde söndü.",
+      "other": "Fener {count} saniyenin {secs}. saniyesinde söndü."
+    }
+  }
+}

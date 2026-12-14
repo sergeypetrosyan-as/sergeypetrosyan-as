@@ -3,8 +3,8 @@
   "title": "Star Sweep",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:33:44.189Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:09.975Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/star-sweep/"
+      "detail": "http://localhost:5411/games/star-sweep/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1800,\"title\":\"The sky is clear\",\"detail\":\"All 3 skies swept without a burn.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1800,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"A star burned you\",\"detail\":\"You touched a hidden star on sky 1. Clue numbers tell where they are not.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"sky\":1}}"
     },
     {
       "name": "mobile first screen fits",

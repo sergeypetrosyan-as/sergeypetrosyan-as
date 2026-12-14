@@ -1,0 +1,57 @@
+{
+  "how": "Set the angle and the powder charge, check which way the windsock points, then fire. A miss shows where the ball landed, so correct and try again. Hit every target within three shots each.",
+  "controls": [
+    {
+      "keys": [
+        "Sliders"
+      ],
+      "action": "Angle and charge"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "↑",
+        "↓",
+        "Space"
+      ],
+      "action": "Angle, charge, fire"
+    }
+  ],
+  "hud": {
+    "target": "Target",
+    "shots": "Shots left",
+    "wind": "Wind"
+  },
+  "game": {
+    "sceneAria": "Cannon, target and windsock",
+    "angle": "Angle",
+    "charge": "Charge",
+    "fire": "Fire",
+    "windsock": "{arrow} Wind {n}",
+    "calm": "Calm",
+    "intro": "Set the angle and charge, then Fire. A cross marks where each shot lands.",
+    "readWind": "Target {n}: read the windsock before you fire.",
+    "inFlight": "Cannonball in flight…",
+    "hit": {
+      "one": "Direct hit! {count} shot to spare scores {points}.",
+      "other": "Direct hit! {count} shots to spare scores {points}."
+    },
+    "missWall": "The ball smacked into the wall. Lob it higher.",
+    "missFar": "Way too long.",
+    "missShort": "Landed {d} short of the target.",
+    "missLong": "Landed {d} long of the target.",
+    "windPush": "The wind is pushing it.",
+    "shotsLeft": {
+      "one": "{count} shot left. Adjust and fire again.",
+      "other": "{count} shots left. Adjust and fire again."
+    },
+    "winTitle": "Every target down",
+    "winDetail": {
+      "one": "You hit all {count} target.",
+      "other": "You hit all {count} targets."
+    },
+    "loseTitle": "Out of powder",
+    "loseDetail": "Three misses on target {n}."
+  }
+}

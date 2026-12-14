@@ -20,14 +20,14 @@ export default function dominoFall(ctx: Ctx): Instance {
   let th: number[] = [], om: number[] = [], fall: boolean[] = [], broke = -1, belled = false, ring = 0;
   const L = (): (typeof LEVELS)[number] => LEVELS[lvl];
 
-  const tip = h('button', { class: 'mw-btn primary', type: 'button', 'data-tip': '' }, 'Tip the first domino');
-  const clear = h('button', { class: 'mw-btn', type: 'button', 'data-clear': '' }, 'Clear');
+  const tip = h('button', { class: 'mw-btn primary', type: 'button', 'data-tip': '' }, ctx.text('game.tip'));
+  const clear = h('button', { class: 'mw-btn', type: 'button', 'data-clear': '' }, ctx.text('game.clear'));
   const note = h('p', { class: 'mw-note', role: 'status' });
   ctx.root.append(h('div', { class: 'mw-row' }, tip, clear), note);
 
   const solid = (x: number): boolean => x - DW / 2 >= 22 && x + DW / 2 <= W - 22 && !L().chasms.some(([a, b]) => x + DW / 2 > a && x - DW / 2 < b);
   const all = (): number[] => [START, ...xs].sort((a, b) => a - b);
-  function hud(): void { ctx.hud('Level', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Dominoes left', L().n - xs.length); ctx.hud('Tries', tries); }
+  function hud(): void { ctx.hud('hud.level', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.dominoesLeft', L().n - xs.length); ctx.hud('hud.tries', tries); }
 
   /** Action 1: tap the ledge to stand a domino there (tap one again to lift it). */
   function place(x: number): void {
@@ -42,7 +42,7 @@ export default function dominoFall(ctx: Ctx): Instance {
   function tipFirst(): void {
     if (ctx.finished || phase !== 'build') return;
     const d = all(); th = d.map(() => 0); om = d.map(() => 0); fall = d.map(() => false);
-    fall[0] = true; om[0] = 0.5; phase = 'run'; t = 0; broke = -1; belled = false; ctx.sfx('tick'); note.textContent = 'Down it goes…';
+    fall[0] = true; om[0] = 0.5; phase = 'run'; t = 0; broke = -1; belled = false; ctx.sfx('tick'); ctx.bind(note, 'game.falling');
   }
   function update(dt: number): void {
     if (ctx.finished) return;
@@ -68,20 +68,20 @@ export default function dominoFall(ctx: Ctx): Instance {
     phase = 'done'; t = 0;
     if (ok) {
       score += 300 + (L().n - xs.length) * 30 + (tries - 1) * 50 + 0; ctx.sfx('good'); hud();
-      note.textContent = 'The bell rings. The whole chain fell.';
+      ctx.bind(note, 'game.rang');
       afterT = 1.1;
       after = () => {
-        if (lvl + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'The bell rang', detail: `All three chains fell, with ${tries} tries to spare.` }); }
+        if (lvl + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: tries } }); }
         else { lvl++; newLevel(); }
       };
     } else {
       tries--; ctx.sfx('bad'); hud();
-      if (tries <= 0) { ctx.finish({ result: 'lose', score, title: 'The chain broke', detail: `A gap was too wide on level ${lvl + 1}; each domino must stand within one tip-length of the next.` }); return; }
-      note.textContent = 'The chain broke at the red mark. Move dominoes closer there and tip again.';
+      if (tries <= 0) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { level: lvl + 1 } }); return; }
+      ctx.bind(note, 'game.broke');
       afterT = 1.3; after = () => { phase = 'build'; };
     }
   }
-  function newLevel(): void { xs = []; phase = 'build'; tries = TRIES; broke = -1; belled = false; note.textContent = 'Tap the ledge to stand a domino. Keep each one within a tip-length of the next, and bridge the gaps.'; hud(); }
+  function newLevel(): void { xs = []; phase = 'build'; tries = TRIES; broke = -1; belled = false; ctx.bind(note, 'game.intro'); hud(); }
 
   function draw(): void {
     g.fillStyle = C.night; g.fillRect(0, 0, W, H);

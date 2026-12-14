@@ -1,0 +1,71 @@
+{
+  "how": "Tocca una pietra per segnarla insieme a tutte quelle alla sua destra in quel mucchio, poi premi Prendi le pietre. Tu e il rivale giocate a turno; chi prende l’ultima pietra perde. Vinci due partite su tre.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Segna le pietre di un mucchio"
+    },
+    {
+      "keys": [
+        "Prendi le pietre"
+      ],
+      "action": "Togli le pietre segnate"
+    },
+    {
+      "keys": [
+        "Suggerimento"
+      ],
+      "action": "Mostra una mossa sicura (due in tutto)"
+    }
+  ],
+  "hud": {
+    "game": "Partita",
+    "you": "Le tue vittorie",
+    "rival": "Vittorie del rivale",
+    "hints": "Suggerimenti"
+  },
+  "game": {
+    "take": "Prendi le pietre",
+    "hint": "Suggerimento",
+    "takeFrom": {
+      "one": "Prendi {count} pietra dal mucchio {pile}",
+      "many": "Prendi {count} pietre dal mucchio {pile}",
+      "other": "Prendi {count} pietre dal mucchio {pile}"
+    },
+    "pileAria": {
+      "one": "Mucchio {pile}, {count} pietra",
+      "many": "Mucchio {pile}, {count} pietre",
+      "other": "Mucchio {pile}, {count} pietre"
+    },
+    "stoneAria": {
+      "one": "Mucchio {pile}: prendi {count} pietra",
+      "many": "Mucchio {pile}: prendi {count} pietre",
+      "other": "Mucchio {pile}: prendi {count} pietre"
+    },
+    "intro": "Tocca una pietra per segnarla insieme a tutte quelle alla sua destra, poi premi Prendi le pietre. Chi prende l’ultima pietra perde.",
+    "pondering": "Il rivale riflette…",
+    "rivalTook": {
+      "one": "Il rivale ha preso {count} pietra dal mucchio {pile}. Tocca a te.",
+      "many": "Il rivale ha preso {count} pietre dal mucchio {pile}. Tocca a te.",
+      "other": "Il rivale ha preso {count} pietre dal mucchio {pile}. Tocca a te."
+    },
+    "rivalLast": "Il rivale ha preso l’ultima pietra. Partita a te.",
+    "youLast": "Hai preso l’ultima pietra. Partita al rivale.",
+    "hintSay": {
+      "one": "Suggerimento: prendi {count} pietra dal mucchio {pile}.",
+      "many": "Suggerimento: prendi {count} pietre dal mucchio {pile}.",
+      "other": "Suggerimento: prendi {count} pietre dal mucchio {pile}."
+    },
+    "winTitle": "Il rivale è battuto",
+    "winSummary": {
+      "one": "Partite vinte: {wins} su {count}, senza mai prendere l’ultima pietra.",
+      "many": "Partite vinte: {wins} su {count}, senza mai prendere l’ultima pietra.",
+      "other": "Partite vinte: {wins} su {count}, senza mai prendere l’ultima pietra."
+    },
+    "loseTitle": "Battuto in astuzia",
+    "loseSummary": "Quando restano solo pietre singole, lascia al rivale un numero dispari di pietre."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "how": "Start the clock. It shows itself for two seconds, then hides. Tap Stop when you think exactly seven seconds have passed. Ten tries; keep your average miss under 0.4 seconds.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Space"
+      ],
+      "action": "Start / Stop"
+    }
+  ],
+  "hud": {
+    "try": "Try",
+    "avgMiss": "Avg miss"
+  },
+  "game": {
+    "watch": "Watch it go…",
+    "hidden": "Hidden. Keep counting.",
+    "stop": "Stop",
+    "tryPrompt": "Try {n} of {total}: stop at 7 seconds.",
+    "target": "Target",
+    "avgMiss": "Average miss {v} s",
+    "seconds": "{v} s",
+    "start": "Start the clock",
+    "startTry": "Start try {n}",
+    "intro": "The clock hides after 2 seconds. Count in your head.",
+    "perfect": "{time} s: perfect!",
+    "early": "{time} s: early by {err} s",
+    "late": "{time} s: late by {err} s",
+    "winTitle": "Born with a watch",
+    "loseTitle": "Time slipped by",
+    "summary": {
+      "one": "Average miss {avg} s over {count} try; the pass mark is {pass} s.",
+      "other": "Average miss {avg} s over {count} tries; the pass mark is {pass} s."
+    }
+  }
+}

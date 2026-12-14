@@ -1,0 +1,1433 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — Il Libro della Lunga Bassa",
+    "description": "TIDEWRIT — Il Libro della Lunga Bassa. Un dramma economico 3D a mondo aperto su una piattaforma di marea, dove il mare è l'orologio, la mappa e il denaro."
+  },
+  "units": {
+    "metres": "{n} m",
+    "metresPerHour": "{n} m/h"
+  },
+  "time": {
+    "when": "giorno {day}, {clock}",
+    "notSoon": "non a breve",
+    "spanHours": "{h} h {m}",
+    "spanMinutes": "{m} min"
+  },
+  "goods": {
+    "salt": {
+      "name": "Sale di salamoia",
+      "unit": "sacco",
+      "blurb": "Rastrellato dalle saline col riflusso. La più antica esportazione della Piattaforma.",
+      "amount": {
+        "one": "{count} sacco di sale di salamoia",
+        "many": "{count} sacchi di sale di salamoia",
+        "other": "{count} sacchi di sale di salamoia"
+      },
+      "units": {
+        "one": "{count} sacco",
+        "many": "{count} sacchi",
+        "other": "{count} sacchi"
+      }
+    },
+    "kelp": {
+      "name": "Alga di Greenline",
+      "unit": "balla",
+      "blurb": "Tagliata sui letti bassi. Farina, combustibile e cenere da vetro.",
+      "amount": {
+        "one": "{count} balla d'alga",
+        "many": "{count} balle d'alga",
+        "other": "{count} balle d'alga"
+      },
+      "units": {
+        "one": "{count} balla",
+        "many": "{count} balle",
+        "other": "{count} balle"
+      }
+    },
+    "fish": {
+      "name": "Pesce di deriva",
+      "unit": "cassa",
+      "blurb": "Preso a rete col flusso. Non guasta l'appetito a nessuno.",
+      "amount": {
+        "one": "{count} cassa di pesce di deriva",
+        "many": "{count} casse di pesce di deriva",
+        "other": "{count} casse di pesce di deriva"
+      },
+      "units": {
+        "one": "{count} cassa",
+        "many": "{count} casse",
+        "other": "{count} casse"
+      }
+    },
+    "bread": {
+      "name": "Pagnotta d'alga",
+      "unit": "pagnotta",
+      "blurb": "Quello che le File Basse mangiano davvero.",
+      "amount": {
+        "one": "{count} pagnotta d'alga",
+        "many": "{count} pagnotte d'alga",
+        "other": "{count} pagnotte d'alga"
+      },
+      "units": {
+        "one": "{count} pagnotta",
+        "many": "{count} pagnotte",
+        "other": "{count} pagnotte"
+      }
+    },
+    "oil": {
+      "name": "Olio da lampada",
+      "unit": "fiasca",
+      "blurb": "Ricavato dal pescato. Le notti sono lunghe sull'acqua.",
+      "amount": {
+        "one": "{count} fiasca d'olio da lampada",
+        "many": "{count} fiasche d'olio da lampada",
+        "other": "{count} fiasche d'olio da lampada"
+      },
+      "units": {
+        "one": "{count} fiasca",
+        "many": "{count} fiasche",
+        "other": "{count} fiasche"
+      }
+    },
+    "timber": {
+      "name": "Legname da palafitta",
+      "unit": "trave",
+      "blurb": "Qui non cresce niente. Ogni palo arriva per nave.",
+      "amount": {
+        "one": "{count} trave di legname da palafitta",
+        "many": "{count} travi di legname da palafitta",
+        "other": "{count} travi di legname da palafitta"
+      },
+      "units": {
+        "one": "{count} trave",
+        "many": "{count} travi",
+        "other": "{count} travi"
+      }
+    },
+    "glass": {
+      "name": "Vetrosale",
+      "unit": "lastra",
+      "blurb": "Sale e cenere d'alga, cotti fino al verde. Le navi vengono apposta.",
+      "amount": {
+        "one": "{count} lastra di vetrosale",
+        "many": "{count} lastre di vetrosale",
+        "other": "{count} lastre di vetrosale"
+      },
+      "units": {
+        "one": "{count} lastra",
+        "many": "{count} lastre",
+        "other": "{count} lastre"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Borsa di Sluicegate",
+    "cellar": "Cantina della Borsa",
+    "bank": "La Banca della Chiusa",
+    "reevehall": "Palazzo del Sovrintendente",
+    "glassworks": "Vetreria di Emberwell",
+    "emberwellKilns": "Fornaci di Emberwell",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "Cortile dei Carrettieri",
+    "town1": "Casa Halloran",
+    "town2": "Kiln Row",
+    "town3": "Alloggio degli Scrivani",
+    "town4": "Casa del Sovrintendente",
+    "deepdock": "Darsena Halloran",
+    "tavern": "The Slack Water",
+    "row1": "File Basse n. 1",
+    "row2": "File Basse n. 2",
+    "row3": "File Basse n. 3",
+    "row4": "File Basse n. 4",
+    "row5": "File Basse n. 5",
+    "row6": "File Basse n. 6",
+    "row7": "File Basse n. 7",
+    "row8": "File Basse n. 8",
+    "emptySuffix": "(vuota)",
+    "vask": "Casa Vask",
+    "quay": "Molo delle File Basse",
+    "quayshed": "Capannone del Molo",
+    "driftquay": "Molo della Deriva",
+    "kelpbeds": "Capanni di Greenline",
+    "yard": "Aia dei Salinari",
+    "yardshed": "Deposito del sale dell'Aia",
+    "cot1": "Casupola dei Salinari Est",
+    "cot2": "Casupola dei Salinari Ovest",
+    "saltworks": "Saline della Cooperativa",
+    "mottpans": "Saline Mott",
+    "manor": "Villa Mott",
+    "light": "Il Faro di Drycrown",
+    "hulk": "Lo Scafo"
+  },
+  "firms": {
+    "combine": {
+      "name": "Cooperativa dei Salinari",
+      "blurb": "Una cooperativa di salinari che possiedono le saline in comune."
+    },
+    "mott": {
+      "name": "Saline Mott",
+      "blurb": "La salina della banca stessa, affittata vasca per vasca."
+    },
+    "kelpers": {
+      "name": "Tagliatori di Greenline",
+      "blurb": "Escono col riflusso e tagliano finché l'acqua non arriva alle ginocchia."
+    },
+    "drifters": {
+      "name": "Flotta di Deriva delle File Basse",
+      "blurb": "Barche piatte che restano sul fango finché il mare non viene a prenderle."
+    },
+    "halloran": {
+      "name": "Halloran Acque Profonde",
+      "blurb": "Una barca di famiglia con la chiglia, vale a dire: ambizioni."
+    },
+    "glass": {
+      "name": "Vetreria di Emberwell",
+      "blurb": "Le fornaci che trasformano il sale della Piattaforma in qualcosa che il mondo paga."
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "Pagnotte di farina d'alga, fuori dal forno prima della prima campana."
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "Olio da lampada, sego e l'odore che li accompagna."
+    },
+    "carriers": {
+      "name": "Carrettieri del Terrapieno",
+      "blurb": "Comprano dove costa poco e arrivano dove costa caro — marea permettendo."
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "Prende il nome da quel quarto d'ora in cui il mare non fa assolutamente nulla."
+    },
+    "bank": {
+      "name": "La Banca della Chiusa",
+      "blurb": "Custode della Diga, emittente dei buoni, padrona di casa di mezze File Basse."
+    },
+    "reeve": {
+      "name": "Il Palazzo del Sovrintendente",
+      "blurb": "Decime, tavole di marea e la cura della diga foranea."
+    },
+    "undertow": {
+      "name": "La Risacca",
+      "blurb": "Niente decima, niente domande, niente ricevute. Raggiungibile quando il mare lo permette."
+    }
+  },
+  "owners": {
+    "player": "Tu",
+    "bank": "La Banca della Chiusa",
+    "reeve": "Il Sovrintendente delle Maree",
+    "public": "Piccoli soci"
+  },
+  "roles": {
+    "combineForeman": "Caposquadra della Cooperativa",
+    "raker": "Salinaro",
+    "panBoiler": "Bollitore di salina",
+    "panOverseer": "Sorvegliante delle saline",
+    "kelpMaster": "Mastro d'alga",
+    "cutter": "Tagliatore",
+    "fleetSkipper": "Padrone della flotta",
+    "netter": "Retaiolo",
+    "deckhand": "Marinaio",
+    "boatOwner": "Armatore",
+    "mate": "Secondo",
+    "glassmaster": "Mastro vetraio",
+    "blower": "Soffiatore",
+    "kilnHand": "Fornaciaio",
+    "ashBurner": "Bruciatore di cenere",
+    "baker": "Fornaio",
+    "ovenHand": "Garzone di forno",
+    "deliveryBoy": "Fattorino",
+    "chandler": "Candelaio",
+    "renderer": "Struttore",
+    "headCarrier": "Capo carrettiere",
+    "carrier": "Carrettiere",
+    "tavernKeeper": "Oste",
+    "potGirl": "Ragazza della taverna",
+    "governor": "Governatore della Banca",
+    "ledgerClerk": "Contabile",
+    "teller": "Cassiere",
+    "tideReeve": "Sovrintendente delle Maree",
+    "lightkeeper": "Guardiano del faro",
+    "broker": "Mediatore dello Scafo",
+    "lookout": "Vedetta"
+  },
+  "goals": {
+    "buyHouse": "comprare la casa da sotto il naso del padrone",
+    "keelBoat": "una barca con la chiglia, un giorno",
+    "daughter": "vedere la figlia apprendista alla vetreria",
+    "oweNobody": "non dovere niente a nessuno entro la prossima luna lunga",
+    "stall": "un banco alla Borsa",
+    "dryFloor": "un pavimento asciutto, quasi sempre",
+    "leave": "lasciare la Piattaforma prima che cedano le ginocchia",
+    "outEarn": "guadagnare più dei vicini, e che lo sappiano",
+    "quietWinter": "un inverno tranquillo",
+    "payBoat": "finire di pagare la barca",
+    "brother": "tirare fuori il fratello dai libri della banca"
+  },
+  "traits": {
+    "frugal": "parsimonioso",
+    "proud": "orgoglioso",
+    "warm": "cordiale",
+    "sly": "furbo",
+    "anxious": "ansioso"
+  },
+  "memory": {
+    "honouredOldNote": "ha onorato una vecchia cambiale",
+    "honoured": "ha onorato una cambiale",
+    "dishonoured": "ha lasciato una cambiale insoluta",
+    "delivered": "ha fatto la consegna",
+    "letDown": "ha deluso",
+    "lentMoney": "ha prestato denaro",
+    "repaid": "ha restituito il debito",
+    "gift": "un regalo",
+    "raisedRent": "ha alzato l'affitto",
+    "easedRent": "ha abbassato l'affitto",
+    "mendedRoof": "ha riparato il tetto",
+    "damp": "l'umidità",
+    "raisedWages": "ha alzato le paghe",
+    "cutWages": "ha tagliato le paghe",
+    "gaveWork": "ha dato lavoro",
+    "heardWell": "ha sentito parlare bene di te",
+    "boughtDeed": "ha comprato l'atto"
+  },
+  "results": {
+    "noDeal": "{place} non tratta {goodLower}.",
+    "satchelFull": "La tua bisaccia è piena.",
+    "nothingLeft": "Non è rimasto niente sui banchi.",
+    "notEnoughCoin": "Moneta insufficiente.",
+    "bought": "Comprato {units} per {cost} marchi.",
+    "notEnoughScrip": "Buoni insufficienti al cambio di oggi.",
+    "paperRefused": "Il mercante non accetta così tanta carta tua.",
+    "boughtScrip": "Comprato {units} per {scrip} in buoni (valgono {worth}).",
+    "boughtPaper": "Comprato {units} contro una cambiale da {face} marchi, in scadenza fra tre giorni.",
+    "noneToSell": "Non ne hai da vendere.",
+    "dealerBroke": "Il mercante è senza moneta.",
+    "sold": "Venduto {units} per {revenue} marchi.",
+    "harvested": "+{amount}",
+    "notLending": "La Banca non presta finché c'è la coda allo sportello.",
+    "overLimit": "La Banca ti anticipa al massimo {limit}.",
+    "tooSmall": "Troppo poco per valere l'inchiostro.",
+    "borrowed": {
+      "one": "Il contabile ti conta {amount} in buoni della Chiusa, in scadenza fra {count} giorno.",
+      "many": "Il contabile ti conta {amount} in buoni della Chiusa, in scadenza fra {count} giorni.",
+      "other": "Il contabile ti conta {amount} in buoni della Chiusa, in scadenza fra {count} giorni."
+    },
+    "noLoan": "Prestito inesistente.",
+    "repayInScrip": "I prestiti si rimborsano in buoni. Comprane prima allo sportello.",
+    "loanCleared": "Prestito estinto. Il contabile cancella il tuo nome dalla pagina.",
+    "repaid": "Rimborsati {scrip} in buoni.",
+    "noScrip": "Non hai buoni.",
+    "windowShutToday": "«Lo sportello è chiuso per oggi.» La voce girerà.",
+    "scripToCoin": "{scrip} in buoni → {coin} marchi.",
+    "noCoin": "Non hai moneta.",
+    "coinToScrip": "{coin} marchi → {scrip} in buoni.",
+    "noCoinDeposit": "Non hai moneta da depositare.",
+    "windowShut": "Lo sportello è chiuso.",
+    "deposited": "Depositati {amount} marchi.",
+    "nothingDeposited": "Niente in deposito.",
+    "cannotPayOut": "Oggi la Banca non può pagarti.",
+    "withdrew": "Prelevati {amount} marchi.",
+    "lienAlreadyCleared": "L'ipoteca è già estinta.",
+    "lienNeedCoin": "Ti servono {amount} marchi in moneta. Per questo la Banca non accetta i propri buoni.",
+    "lienCleared": "L'ipoteca è estinta.",
+    "noHouse": "Casa inesistente.",
+    "nobodySelling": "Nessuno ne vende così tanti.",
+    "needMarks": "Ti servono {amount} marchi.",
+    "sharesHeld": "Ora possiedi il {pct}% di {place}.",
+    "notThatMany": "Non ne possiedi così tanti.",
+    "noBuyers": "Nessun compratore in sala oggi.",
+    "sharesSold": "Venduto il {pct}% per {amount} marchi.",
+    "needMajority": "Ti serve la maggioranza per fissare la paga.",
+    "wageLean": "{place} ora paga salari magri.",
+    "wageFair": "{place} ora paga salari giusti.",
+    "wageGenerous": "{place} ora paga salari generosi.",
+    "stillTrading": "Quella casa è ancora in attività.",
+    "reopenCost": "Riaprire {place} richiede {amount} marchi di capitale circolante.",
+    "reopened": "Possiedi il 70% di {place}.",
+    "notForSale": "Non è in vendita.",
+    "neverForSale": "Non è in vendita a nessun prezzo che tu possa nominare.",
+    "deedCost": "L'atto costa {amount} marchi in moneta.",
+    "deedSigned": "Atto firmato: {place}.",
+    "notYourDeed": "Quell'atto non è tuo.",
+    "lienFirst": "La Banca ha un'ipoteca su questa casa. Estinguila prima.",
+    "bankNotBuying": "Oggi la Banca non compra immobili.",
+    "plotSold": "Venduto {place} alla Banca per {amount} marchi.",
+    "alreadySound": "Solida come il giorno in cui fu eretta.",
+    "waitForWater": "Aspetta che l'acqua se ne vada.",
+    "repairTimber": "Per riparare servono {amount} nella bisaccia.",
+    "repairLabour": "La manodopera costa {amount} marchi.",
+    "repaired": "{place} è di nuovo solida.",
+    "noCoverWet": "La Banca non assicura una casa che è già sott'acqua.",
+    "noCover": "La Banca non sta emettendo polizze.",
+    "coverWritten": "Polizza contro l'allagamento emessa: {premium} marchi al giorno con le probabilità attuali.",
+    "coverCancelled": "Polizza annullata.",
+    "noRentThere": "Lì non puoi fissare l'affitto.",
+    "rentSet": "L'affitto a {place} è ora {rent} al giorno.",
+    "noStore": "Lì non hai un deposito.",
+    "loftFull": "Niente da riporre, o il deposito è pieno.",
+    "stored": "Riposto: {amount}.",
+    "nothingToTake": "Niente da prendere, o la bisaccia è piena.",
+    "took": "Preso: {amount}.",
+    "noVaskPaper": "Non hanno carta Vask.",
+    "noteTooDear": "La cambiale è di {amount} marchi. Non li hai.",
+    "oldNotePaid": "La cambiale è pagata. La piegano una volta e te la restituiscono.",
+    "noNote": "Cambiale inesistente.",
+    "noteRedeemed": "Cambiale riscattata in anticipo. Queste cose si notano.",
+    "notThatMuchCoin": "Non hai tutta quella moneta.",
+    "lent": "Prestati {amount} marchi a {name}; {owed} da restituire fra tre giorni.",
+    "noneToGive": "Non ne hai da dare.",
+    "gifted": "{name} accetta: {goodLower}.",
+    "jobGone": "Quel lavoro non c'è più.",
+    "needGoods": "Ti serve: {amount}.",
+    "delivered": "Consegnato. {name} paga {amount} marchi.",
+    "jobTaken": "Accettato: {amount} a {place}.",
+    "noBed": "Qui non c'è dove sdraiarsi.",
+    "roomCost": "Una stanza costa {amount} marchi.",
+    "wokeMaking": "Ti svegli alle {clock} del giorno {day}. Il mare è a {level} e sta montando.",
+    "wokeFalling": "Ti svegli alle {clock} del giorno {day}. Il mare è a {level} e sta calando.",
+    "saveUnreadable": "Impossibile leggere quel salvataggio."
+  },
+  "news": {
+    "weatherBreaking": "Il tempo si rompe. La mareggiata sta uscendo dall'acqua.",
+    "stormWarning": "Il barometro scende. Il Sovrintendente avverte di una mareggiata di {surge} m sopra la marea.",
+    "overSill": "Il mare ha superato la soglia a {place}.",
+    "coverPays": "La polizza contro l'allagamento di {place} paga {amount} marchi.",
+    "bankQueue": "C'è la coda allo sportello della Banca della Chiusa. La gente vuole moneta in cambio dei buoni.",
+    "queueGone": "La coda alla Banca è tornata a casa. I buoni circolano di nuovo.",
+    "bankShut": "La Banca della Chiusa ha chiuso lo sportello. I depositi sono tagliati.",
+    "bankShutLoss": "La Banca della Chiusa ha chiuso lo sportello. I depositi sono tagliati; perdi {amount} marchi.",
+    "bankReopens": "La Banca della Chiusa riapre sotto il sigillo del Sovrintendente.",
+    "shipTrades": "Una nave mercantile supera la Diga: sbarca legname e imbarca {amount} marchi di vetro e sale.",
+    "shipTooDear": "Una nave mercantile sbarca legname ma trova i prezzi della Piattaforma troppo cari e riparte mezza vuota.",
+    "letGo": "{place} licenzia {name}.",
+    "hired": "{name} trova posto a {place}.",
+    "poached": "{name} lascia {from} per una paga migliore a {place}.",
+    "shoal": "Un banco di pesci entra nella baia. Al Molo il pesce arriva alle ginocchia.",
+    "strike": "La Cooperativa dei Salinari posa i rastrelli. Niente sale dalle saline comuni fino a domani sera.",
+    "fair": "Fiera della Marea Viva: lanterne su ogni passerella, e nessuno conta le pagnotte.",
+    "bankrupt": "{place} è fallita. La Banca si tiene quel che resta.",
+    "titheUp": "Il Sovrintendente prende in prestito dalla Banca e alza la decima al {pct}%.",
+    "titheDown": "Il Palazzo ha le casse piene. La decima scende al {pct}%.",
+    "loanPastDue": "Un tuo prestito è scaduto. La Banca aggiunge la penale e prende nota di te.",
+    "noteDishonoured": "Una cambiale col tuo nome è stata presentata e non pagata. La gente lo verrà a sapere.",
+    "partPaid": "{name} ha potuto pagare solo {amount} di quanto ti deve, e chiede altri due giorni.",
+    "paidBack": "{name} ti ha restituito tutto.",
+    "coverLapses": "La polizza contro l'allagamento di {place} è decaduta: il premio non è stato pagato.",
+    "lienForeclosed": "L'ipoteca è scaduta senza essere pagata. Casa Vask ora è della Banca, e tu ne sei l'inquilina.",
+    "missedDelivery": "Hai mancato la consegna per {name}.",
+    "lienPaid": "L'ipoteca su Casa Vask è pagata per intero. L'atto è tuo, pulito.",
+    "reopens": "{place} riapre con un nuovo proprietario: tu.",
+    "deedHeld": "Possiedi l'atto di {place}.",
+    "oldNoteHonoured": "Hai onorato una cambiale morta dei Vask che aveva {name}. La gente ne parla.",
+    "movedIn": "{names} si trasferiscono al n. 8 delle File Basse. C'è una lanterna alla finestra per la prima volta in un anno.",
+    "drownedSeen": "Al Molo gira voce che una Vask sia stata vista nel Quartiere Sommerso, in fondo al riflusso.",
+    "gatesOpen": "Le paratie della Diga sono aperte al flusso. Le File Basse non affogheranno in questa marea viva — e la carta garantita da case affogate all'improvviso vale pochissimo.",
+    "weirHeld": "Una Vask tiene la Diga. Le paratie seguono l'antico ordine, i pedaggi si pagano alla titolare e la carta Vask passa come moneta.",
+    "gatesSold": "La Banca annuncia «migliorie al regime delle paratie». Le polizze contro l'allagamento nelle File Basse costeranno di più in questa marea viva."
+  },
+  "story": {
+    "pageFound": "Pagina del libro mastro trovata: {title}",
+    "newChapter": "Nuovo capitolo: {title}",
+    "favourAsked": "Un favore chiesto: {title}",
+    "chapterClosed": "Capitolo chiuso: {title}",
+    "favourDone": "Favore fatto: {title}"
+  },
+  "map": {
+    "deliver": "Consegna {amount}",
+    "home": "Casa",
+    "mudskate": "La tua slitta da fango",
+    "weir": "La Diga",
+    "lowRows": "Le File Basse",
+    "flats": "Le Secche",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "soglia {sill}",
+    "legend": {
+      "sea": "Mare oggi a {level}",
+      "tidal": "Terreno che la marea copre",
+      "mine": "I tuoi atti",
+      "wet": "Allagato ora",
+      "mark": "Il libro mastro indica qui",
+      "north": "Il nord è in alto. Le strade tratteggiate finiscono sott'acqua."
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "Una Casa su Palafitte",
+      "summary": "Tua madre, Tamsin Vask, è morta. Ti ha lasciato una casa sopra il fango nelle File Basse, e il debito che grava su di essa.",
+      "objectives": [
+        "Trova Casa Vask all'estremità est della passerella delle File Basse",
+        "Leggi l'avviso sul palo dell'atto, ai piedi della passerella d'accesso",
+        "Parla con la contabile della Banca della Chiusa, in città (di giorno)"
+      ]
+    },
+    "m2": {
+      "title": "Primo Riflusso",
+      "summary": "Qui tutto si guadagna con la bassa marea. La Cooperativa dei Salinari lascia spigolare gli stranieri nelle saline comuni — se riescono ad attraversare il Terrapieno prima che il mare lo chiuda.",
+      "objectives": [
+        "Attraversa il Terrapieno e parla con Harrow Tem all'Aia dei Salinari",
+        "Rastrella 6 sacchi di sale dalle saline mentre sono all'asciutto",
+        "Vendi il sale in un mercato qualsiasi",
+        "Racconta a Harrow com'è andata"
+      ]
+    },
+    "m3": {
+      "title": "Un Nome che Valga Qualcosa",
+      "summary": "Sulla Piattaforma chiunque può emettere cambiali come una banca — se qualcuno le accetta. Le tue valgono spiccioli, perché quelle di tua madre sono rimaste insolute. Si può cambiare, una cambiale alla volta.",
+      "objectives": [
+        "Onora una delle vecchie cambiali di tua madre (chiedi a chi la conosceva)",
+        "Compra qualcosa in un mercato con una cambiale tua (pagamento: carta)",
+        "Fai pagare una tua cambiale — alla scadenza, o in anticipo in Banca",
+        "Parla di nuovo con Odalys Brenn"
+      ]
+    },
+    "m4": {
+      "title": "Ciò che la Bassa Marea Mostra",
+      "summary": "C'è un quartiere della città vecchia che il mare si è preso. Emerge dall'acqua solo in fondo a un riflusso di marea viva — per poco, due volte al giorno, due o tre giorni su sette. Tua madre teneva lì i suoi veri libri.",
+      "objectives": [
+        "Aspetta un riflusso di marea viva (l'Almanacco li mostra) e raggiungi il Quartiere Sommerso",
+        "Trova la vecchia casa di conto dei Vask e apri il forziere"
+      ]
+    },
+    "m5": {
+      "title": "Il Registro delle Paratie",
+      "summary": "Un terzo della Diga è tuo per diritto scritto. Qualunque cosa la Banca abbia fatto con le paratie, l'ha messa per iscritto: le banche lo fanno sempre. La galleria attraversa il cuore dello sbarramento.",
+      "objectives": [
+        "Entra nella galleria della Diga dalla porta all'estremità ovest dello sbarramento",
+        "Leggi il registro delle paratie accanto alla console",
+        "Decidi a chi dirlo: Harrow Tem, il Sovrintendente Pell Arrow, Sabe Quill — o il Governatore Mott in persona"
+      ]
+    },
+    "m6": {
+      "title": "Di Chi È la Marea",
+      "summary": "Tre leve, sei paratie e un titolo che dice che puoi. Qualunque cosa tu faccia alla console, entro il mattino tutta la Piattaforma l'avrà già messa nei prezzi.",
+      "objectives": [
+        "Vai alla console delle paratie nella galleria della Diga e scegli"
+      ]
+    },
+    "s1": {
+      "title": "Olio per il Faro",
+      "summary": "Wren Dask tiene acceso il Faro di Drycrown con tre fiasche a settimana quando ne servono quattro. Conosceva tua madre.",
+      "objectives": [
+        "Porta a Wren Dask 4 fiasche d'olio da lampada (lui tiene il faro dal tramonto al mattino)"
+      ]
+    },
+    "s2": {
+      "title": "La Farina di Maud",
+      "summary": "L'alga è la farina delle File Basse, e il forno ne è a corto.",
+      "objectives": [
+        "Porta a Maud Kettering 8 balle d'alga"
+      ]
+    },
+    "s3": {
+      "title": "La Casa Vuota",
+      "summary": "Il n. 8 delle File Basse è vuoto da quando la Banca ha sfrattato l'ultima famiglia. Tobin Kettering conosce due tagliatori che pagherebbero l'affitto per un pavimento asciutto.",
+      "objectives": [
+        "Compra l'atto del n. 8 delle File Basse",
+        "Riparalo (legname e manodopera) finché non è solido"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "Ultima annotazione",
+      "where": "In Casa Vask",
+      "text": "Ione — se stai leggendo questo, la casa è tua, e lo è anche ciò che grava su di essa. Non vergognarti delle cambiali. Ognuna era buona quando l'ho scritta. Chiediti chi ci ha guadagnato quando sono andate a male. — T.V."
+    },
+    "p2": {
+      "title": "Le Pietre del Conto",
+      "where": "Sulla brughiera alta",
+      "text": "Nove pietre, una per ogni metro della marea più alta che qualcuno ancora in vita abbia visto. Le ho misurate contro la scala della Diga. La nona pietra è nuova. Qualcuno è molto sicuro che il mare salirà ancora, e ne è sicuro da sei anni."
+    },
+    "p3": {
+      "title": "La cisterna alta",
+      "where": "Alla cisterna della brughiera",
+      "text": "Il vecchio misuratore qui legge la marea vera: niente paratie fra quest'acqua e la luna. L'ho annotato a ogni marea viva per due anni. Le File Basse si allagano un palmo più in alto di quanto dovrebbero secondo questo misuratore. Un palmo è la differenza fra un pavimento bagnato e una casa perduta."
+    },
+    "p4": {
+      "title": "Ciò che Wren ricorda",
+      "where": "Dal guardiano del faro",
+      "text": "«Possono pignorare una casa, Wren. Non possono pignorare una marea.» Lo disse la sera prima di morire, e poi disse: se mia figlia verrà mai, dille che ho tenuto i libri veri dove la Banca non può camminare."
+    },
+    "p5": {
+      "title": "Una pagnotta a ogni marea",
+      "where": "Da Maud Kettering",
+      "text": "Una delle cambiali di Tamsin, conservata piatta in un ricettario. Non in marchi: «Vale una pagnotta a ogni marea, in ogni anno.» Maud dice che mezze File ci mangiarono l'inverno in cui le saline fallirono. La Banca la chiamò emissione abusiva. Maud la chiama l'unico denaro che abbia mai voluto dire quel che diceva."
+    },
+    "p6": {
+      "title": "Il titolo",
+      "where": "Il forziere nel Quartiere Sommerso",
+      "text": "«Sia noto a tutti per le presenti che la terza parte della Diga, delle sue paratie, della sua galleria e dei suoi pedaggi spetta al portatore Vask e agli eredi di Vask, come spetta da quando fu posata la pietra.» La Banca non possiede la Diga. La custodisce. Sono parole diverse."
+    },
+    "p7": {
+      "title": "Il registro delle paratie",
+      "where": "La galleria della Diga",
+      "text": "Sei anni di maree vive. Per ognuna: PARATIE CHIUSE AL FLUSSO, dove l'ordine permanente dice aperte. Accanto a ognuna: un numero civico delle File Basse, e «ipoteca escussa». La grafia è piccola ed esatta. È la grafia che ti ha scritto il debito di tua madre il tuo primo mattino."
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "Lascia Correre",
+      "text": "Abbassi tutte e tre le leve. Sotto i tuoi piedi le paratie salgono stridendo dentro la pietra e il porto, per la prima volta in sei anni, beve tutto il flusso.\n\nLe File Basse avranno ancora i pavimenti bagnati. Non li perderanno. Al mattino c'è una coda allo sportello della Banca che arriva fino ai gradini della Borsa: la carta garantita da case affogate non vale molto quando le case smettono di affogare.\n\nStanotte nessuno possiede la marea. Il libro mastro resta aperto — la Piattaforma è tua, da viverci."
+    },
+    "hold": {
+      "title": "Tieni il Timone",
+      "text": "Regoli le paratie secondo l'ordine permanente, chiudi la console a chiave e appendi la chiave a un cordino al collo, dove stava quella di tua madre.\n\nUn terzo della Diga è tuo per titolo, e la mano sulle leve è tua di fatto. Le navi pagheranno i pedaggi a una Vask. Le tue cambiali passeranno al Molo come moneta, perché dietro di esse c'è il mare stesso.\n\nÈ esattamente ciò che avrebbe fatto Aurel Mott. Dovrai decidere, a ogni marea viva, se sei diversa."
+    },
+    "sell": {
+      "title": "Il Prezzo di Mott",
+      "text": "Posi il titolo sulla scrivania del Governatore e lui ci mette accanto millecinquecento marchi, in moneta, contati due volte.\n\nIl registro delle paratie finisce nel suo camino. Le paratie restano chiuse al flusso. Da stamattina sei una delle persone più ricche della Piattaforma, e sai, palmo per palmo, fin dove salirà l'acqua in ogni casa delle File Basse.\n\nLe cambiali di tua madre erano buone quando lei le scrisse. Scopri di averne ancora una, nel cappotto."
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount} marchi",
+      "plusMarks": "+{amount} marchi",
+      "backIn3Days": "{amount} di ritorno fra 3 giorni"
+    },
+    "common": {
+      "payNote": "Hai una delle cambiali di mia madre. Voglio pagarla.",
+      "payNoteThanks": "«Tamsin la scrisse per il pane di un inverno. Non pensavo di vederla onorata.»",
+      "haveYour": "Ho i tuoi {amount}.",
+      "onTheDay": "«E proprio il giorno giusto.»",
+      "lend": "Mi sembri a corto. Potrei prestarti {amount} marchi.",
+      "lendThanks": "«Non lo dimenticherò. Tre giorni.»",
+      "work": "Come va il lavoro?",
+      "news": "Che si dice in giro?",
+      "giftBread": "Tieni — prendi una pagnotta.",
+      "giftFish": "Tieni — prendi una cassa.",
+      "giftThanks": "«Me ne ricorderò.»",
+      "bye": "Buona marea a te.",
+      "stepBack": "Fai un passo indietro.",
+      "leaveIt": "Lascia stare.",
+      "comeBackLower": "Torna con un riflusso più basso.",
+      "closeIt": "Chiudilo.",
+      "notYet": "Non ancora.",
+      "leaveItThere": "Lascialo lì."
+    },
+    "odalys": {
+      "askHouse": "Sono Ione Vask. Vengo per la casa di mia madre.",
+      "intro": "«La figlia di Tamsin Vask.» Non alza gli occhi finché non ha finito la riga che sta scrivendo. «Sua madre è morta dovendo a questa Banca quattrocento marchi. La casa su palafitte ne è la garanzia. L'ipoteca scade a mezzanotte dell'ottavo giorno — in moneta. Il Governatore non accetta i propri buoni per le ipoteche.»\n\nGira il registro perché tu possa leggerlo. La grafia è piccola ed esatta.\n\n«Le sue cambiali saltano ancora fuori, sa. Carta morta. La gente le tiene nei cassetti, come si tiene un dente.»",
+      "howFind": "Come trovo quattrocento marchi in otto giorni?",
+      "howFindReply": "«Come chiunque qui trova qualunque cosa: con la bassa marea. Harrow Tem, all'Aia dei Salinari, lascia spigolare gli stranieri nelle saline comuni. Attraversi il Terrapieno finché è asciutto — l'Almanacco le dirà quando. E, signorina Vask: il sale costa poco dove si rastrella e caro dove non si rastrella. È il mare a decidere quale è quale.»",
+      "ifNot": "E se non ci riesco?",
+      "ifNotReply": "«Allora la casa è della Banca e lei ne è l'inquilina, a quattro marchi al giorno. Non è la cosa peggiore. Metà delle File Basse vive così.» Una pausa. «Ed è così che vivrà anche l'altra metà, prima o poi.»",
+      "paperAgain": "La gente accetta di nuovo la mia carta.",
+      "countingHouse": "«L'avevo notato. Noto tutto ciò che passa da questo sportello.» Rimette il cappuccio alla penna. «Le cambiali di sua madre non sono andate a male perché lei era sbadata, signorina Vask. Sono andate a male in una sola settimana, sei maree vive fa, e dopo i libri che avrebbero mostrato il perché non si sono più trovati.\n\nNon li teneva qui. Li teneva nella vecchia casa di conto dei Vask — nel quartiere che il mare si è preso. Emerge in fondo a un riflusso di marea viva, e mai in altri momenti. Io cercherei un forziere. E non direi al Governatore di averlo cercato.»",
+      "why": "Perché mi sta dicendo questo?",
+      "whyReply": "«Perché sono una contabile», dice, «e non sopporto dei conti che non tornano.»",
+      "ledgerInHand": "Il registro delle paratie è nelle tue mani, Odalys.",
+      "confession": "Resta in silenzio per la durata di un respiro trattenuto.\n\n«Sì. Ho tenuto il libro falso perché lui mi pagava per farlo, e ho nascosto quello vero di sua madre perché non riuscivo a bruciarlo. E a ogni marea viva da allora, quando la carta Vask andava per spiccioli, l'ho comprata. Tutta quella che trovavo.» Apre un cassetto. È pieno di cambiali con la grafia di tua madre. «Duecento marchi di valore nominale. Se la Diga è sua, queste valgono più di questa Banca. Le ho sempre tenute per lei. Ho anche sempre voluto diventare ricca. Decida lei quale delle due cose ottengo.»",
+      "debt": "Allora sono un debito che ho con te, come qualsiasi altro.",
+      "debtReply": "«Parla da emittente.» Quasi sorride. «Mi paghi quando può. Oppure no, e veda che cosa pensano le File di una Vask che fa default due volte.»",
+      "watched": "Hai guardato quelle case affogare.",
+      "watchedReply": "«Le ho contate», dice. «È l'unica cosa che so fare.»",
+      "whoToTell": "Che cosa farai quando lo mostrerò a qualcuno?",
+      "whoToTellReply": "«Quello che i libri richiedono. Io comincerei dal Sovrintendente se vuole la legge, da Harrow Tem se vuole giustizia e da Sabe Quill se vuole denaro. Non comincerei dal Governatore, a meno che lei non abbia già deciso quanto vale.»"
+    },
+    "harrow": {
+      "glean": "La contabile della Banca ha detto che lasci spigolare gli stranieri.",
+      "gleanCustom": "«La contabile della Banca.» Sputa, con precisione, oltre il bordo delle assi. «Già. Usanza delle saline comuni: uno straniero può prendere dieci sacchi a riflusso dall'angolo est, e non uno di più. Noi guardiamo, e sappiamo tutti contare fino a dieci.\n\nAspetta che le saline siano all'asciutto — le aste là fuori sono segnate a ogni metro; le saline si asciugano più o meno a mezza tacca sotto la rossa. Poi rastrella. Tieni la mano ferma; il sale non salta da solo nel sacco. Vendi qui, o portalo in città se il Terrapieno è rimasto chiuso per un po': pagano meglio quello che non hanno potuto avere.»",
+      "understood": "Dieci sacchi a riflusso. Capito.",
+      "understoodReply": "«Tua madre aveva una quota di queste saline, una volta. Prima.» Torna al suo rastrello. «Occhio all'acqua dietro di te. Torna più in fretta di come se n'è andata.»",
+      "raked": "Ho rastrellato. Ho venduto. Ho il sale negli stivali.",
+      "rakedReply": "«Rastrelli come una contabile. Ma rastrelli.» Indica l'est col mento. «La vecchia slitta da fango di Tamsin marcisce sotto casa tua da sei anni. Stamattina ho fatto mettere ai ragazzi un pattino nuovo. Plana sull'acqua e sul fango bagnato e su nient'altro — mettila sull'asciutto e te la porterai in spalla. È sulla spiaggia, sotto la tua passerella.»",
+      "ledger": "Harrow. Guarda qui. Sei anni di maree vive.",
+      "ledgerReply": "Lo legge due volte, lentamente, muovendo le labbra. Poi lo chiude con molta delicatezza, come qualcosa che potrebbe esplodere. «Ventidue case. Da nove ho portato fuori i mobili io.» Guarda la Diga. «Allora le apriamo. Tutte. Che il porto beva quello per cui è stato costruito. La Cooperativa starà su quella diga con te, ragazza. Va' ad abbassare le leve.»"
+    },
+    "pell": {
+      "ledger": "Sovrintendente. La Banca ha regolato le paratie contro le File Basse.",
+      "ledgerReply": "Diventa grigio. «Ho firmato io quei pignoramenti. Ognuno arrivava con una tavola di marea allegata, e la tavola era — Dio. Era giusta. Era giusta perché l'hanno resa giusta loro.» Si raddrizza il cappotto. «Posso sigillare i libri della Banca entro mezzogiorno. Ma l'ordine permanente delle paratie spetta al titolare della Diga, non a me. Se quel titolo è valido, è suo. Regoli le paratie secondo l'ordine e le tenga, e il Palazzo la sosterrà.»",
+      "whatDo": "Che cosa fa davvero un Sovrintendente delle Maree?",
+      "whatDoReply": "«Riscuote la decima — {tithe} su cento questa settimana —, cura la diga foranea, paga il sussidio e pubblica la tavola di marea su cui si scrivono tutti gli affitti, le paghe e le ipoteche. Se la tavola è sbagliata, è sbagliato tutto. Perciò la tavola non è mai sbagliata.» Lo dice come una preghiera."
+    },
+    "sabe": {
+      "ledger": "Quanto vale questo per la Risacca?",
+      "ledgerReply": "Sabe legge come gli altri mangiano. «Oh, che meraviglia. È il collo del Governatore in bella grafia.» Una borsa cade sull'asse fra voi. «Quella è per avermelo fatto leggere per prima. Ora — un terzo della Diga. Conosco capitani che pagherebbero i pedaggi più volentieri a una Vask che a una banca, e so quali di loro portano carichi che il Sovrintendente non vede mai. Tieni quella console, Ione. Aprila e sei un'eroina per una settimana. Tienila e sei una casa.»",
+      "place": "Che posto è questo?",
+      "placeReply": "«Una nave che si è fermata. Compriamo quello che la decima rende caro e vendiamo quello che il Sovrintendente non ha bisogno di sapere. Niente buoni — non tengo le promesse altrui — e nessuna carta tranne la nostra. Puoi venire a piedi sulla secca con un riflusso basso, o in barca a qualsiasi ora. Non farti vedere arrivare dritta dal Palazzo.»"
+    },
+    "aurel": {
+      "ledger": "Governatore. Ho letto il registro delle paratie. E possiedo il terzo dei Vask.",
+      "ledgerReply": "Ti fa la cortesia di non fingere. «Allora sa che cosa sono le File Basse, signorina Vask. Sono una garanzia. Lo sono sempre state; io ho solo smesso di aspettare il maltempo.» Scrive una cifra e la gira verso di te. «Millecinquecento marchi, in moneta, per il titolo e il libro. Potrebbe comprarsi la Borsa. Oppure può andare a giocare con le leve e scoprire che cosa fa questa città a chi rende il suo denaro carta straccia. Venga alla console quando avrà deciso chi è.»",
+      "daughter": "Sono la figlia di Tamsin Vask.",
+      "daughterReply": "«So chi è. Sua madre credeva che una promessa valesse quanto la persona che la fa. Io credo che valga quanto ciò che c'è dietro. Uno di noi è morto dovendo quattrocento marchi.» Non lo dice con cattiveria. «Paghi l'ipoteca, signorina Vask, e non avremo mai più bisogno di parlarci.»"
+    },
+    "wren": {
+      "knew": "Conoscevi mia madre.",
+      "knewReply": "«Tamsin? Mi portava l'olio quando la razione del Palazzo non bastava. Il faro si mangia quattro fiasche a settimana e me ne pagano tre.» Guarda la stanza della lanterna come si guarda un bambino con la tosse. «Portami quattro fiasche, Ione, e ti dirò cosa mi disse la sera prima di morire. Me lo porto dentro da undici anni. Pesa.»",
+      "oil": "Quattro fiasche d'olio da lampada, Wren.",
+      "oilReply": "Riempie il serbatoio prima di dire una parola. Poi: «Disse: possono pignorare una casa, Wren, non possono pignorare una marea. E disse che, se sua figlia fosse mai venuta, di mandarla dove l'acqua tiene i propri libri — le Pietre del Conto sulla brughiera e la cisterna alta oltre i mulini. Non l'ho mai capito. Credo che tu stia per capirlo.»"
+    },
+    "maud": {
+      "short": "Hai l'aria di chi è a corto di qualcosa.",
+      "shortReply": "«Alga. Sempre alga. Alla Borsa sta a {price} la balla, e i tagliatori lavorano solo quando i letti sono all'asciutto. Portami otto balle e pago più del prezzo di banco — e ho una cosa di tua madre che dovresti vedere.»",
+      "kelp": "Otto balle d'alga per i forni.",
+      "kelpReply": "«Benedetti i tuoi piedi bagnati.» Ti conta delle monete in mano, poi tira giù un ricettario e lo apre su una cambiale schiacciata fra le pagine. «Leggi. Ecco com'era il denaro prima che la Banca ci spiegasse che cos'è il denaro.»",
+      "kelpHint": "{amount} → {pay} marchi"
+    },
+    "tobin": {
+      "no8": "Chi abita al n. 8?",
+      "no8Reply": "«Nessuno. Non da quando la Banca ha sfrattato gli Arleck dopo l'allagamento della marea viva. Sta marcendo, e la Banca oggi lo vende a {price} marchi — meno dopo il prossimo allagamento, se hai il fegato di aspettare. Riparalo, e conosco due tagliatori che dormono in quattro in una stanza e pagherebbero l'affitto per un pavimento asciutto.»"
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "Le Pietre del Conto",
+      "text": "Nove pietre erette in cerchio, ognuna un po' più alta della precedente, ognuna incisa con un anno. L'usanza vuole una pietra per ogni metro della marea più alta che qualcuno ancora in vita abbia visto.\n\nOtto sono coperte di licheni. La nona è pulita, chiara, e ha sei anni."
+    },
+    "cistern": {
+      "title": "La cisterna alta",
+      "text": "Un misuratore d'ottone, più vecchio della Banca, alimentato da un condotto che viene dritto dal mare aperto: niente paratie fra quest'acqua e la luna. Oggi segna un'escursione di {range} sopra e sotto la media.\n\nQualcuno ha graffiato una colonna di piccole cifre nella pietra accanto, marea viva dopo marea viva. Le ultime annotazioni sono nella grafia di tua madre."
+    },
+    "strongbox": {
+      "title": "Il forziere",
+      "empty": "Vuoto ora, e aperto al mare. Entro l'estate i cirripedi si prenderanno i cardini.",
+      "underWater": "È sott'acqua. Senti il coperchio col piede. Non puoi forzare il chiavistello senza affogare.",
+      "seized": "Una cassa di ferro, imbullonata alle lastre di una stanza senza tetto. Il chiavistello è bloccato da sei anni di sale. Dovresti sapere che c'è un motivo per spaccarlo.",
+      "open": "Il chiavistello cede al terzo colpo.\n\nDentro, avvolto in tela cerata e asciutto come il giorno in cui fu piegato: un libro mastro nella grafia di tua madre, ogni cambiale Vask mai emessa e ciò che c'era dietro — e sotto il libro, un unico foglio con un sigillo grande come il tuo palmo.\n\n«La terza parte della Diga, delle sue paratie, della sua galleria e dei suoi pedaggi, al portatore Vask.»\n\nAlle tue spalle, piano piano, la marea gira.",
+      "take": "Prendi il titolo e il libro mastro. Vai — l'acqua sta arrivando."
+    },
+    "gateLedger": {
+      "lockedTitle": "Un registro su una scrivania",
+      "locked": "Un libro pesante, incatenato alla scrivania e chiuso con un fermaglio d'ottone con la scritta BANCA DELLA CHIUSA. Qualunque cosa registri, non è per il pubblico.",
+      "title": "Il registro delle paratie",
+      "known": "Sai cosa dice. Potresti recitare i numeri civici.",
+      "read": "Il titolo apre il fermaglio: un titolare può ispezionare il libro delle paratie.\n\nSei anni di maree vive. L'ordine permanente — incorniciato sul muro sopra di te — dice APRIRE AL FLUSSO, così che il porto accolga la mareggiata. Il registro dice, in una grafia piccola ed esatta, marea viva dopo marea viva: PARATIE CHIUSE AL FLUSSO.\n\nCon le paratie chiuse l'onda non ha dove andare se non lungo la riva e dentro le File Basse. Accanto a ogni voce: un numero civico e due parole. «Ipoteca escussa.»\n\nConosci quella grafia. Ti ha scritto il debito di tua madre il tuo primo mattino.",
+      "take": "Prendi il registro."
+    },
+    "bell": {
+      "title": "La campana della marea",
+      "text": "Bronzo, verde sul bordo, appesa dove tutta la Piattaforma può sentirla. Suona a ogni alta e a ogni bassa marea: l'unico suono, qui, su cui si scrivono ogni paga, affitto e prestito.",
+      "nextHigh": "Prossima alta marea alle {t1} ({l1}); poi bassa alle {t2}.",
+      "nextLow": "Prossima bassa marea alle {t1} ({l1}); poi alta alle {t2}."
+    },
+    "console": {
+      "title": "La console delle paratie",
+      "after": "Tre leve d'ottone, come le hai lasciate. Le paratie sono {state}.",
+      "setOpen": "aperte al flusso",
+      "setHold": "secondo l'ordine permanente, sotto la tua chiave",
+      "setSold": "di nuovo della Banca",
+      "chained": "Tre leve d'ottone, incatenate per le impugnature. Una targa: SOLO PER TITOLO DEI DETENTORI.",
+      "nobodyTold": "Il titolo aprirebbe la catena. Ci hai la mano sopra.\n\nMa qualunque cosa tu faccia qui, tutta la Piattaforma si sveglierà con questo — e non hai detto a nessuno ciò che hai trovato. Qualcuno dovrebbe sapere il perché, prima che l'acqua cambi.",
+      "allyHarrow": "Harrow Tem e quaranta salinari sono sulla diga sopra di te.",
+      "allyReeve": "Il sigillo del Sovrintendente è già sulla porta della Banca.",
+      "allySabe": "Le barche di Sabe Quill stanno al largo delle paratie, lanterne schermate.",
+      "allyMott": "Il Governatore Mott aspetta in fondo alla galleria con un forziere e due facchini.",
+      "ready": "La catena cade. Tre leve; sei paratie; il mare appoggiato dall'altra parte della pietra. {who}\n\nL'ordine permanente è incorniciato sul muro: APRIRE AL FLUSSO. Sotto, il libro falso. Nel tuo cappotto, il titolo.",
+      "open": "Abbassale tutte e tre. Apri ogni paratia e lascia correre.",
+      "openHint": "Allagamenti più bassi. La carta della Banca brucia.",
+      "hold": "Regola le paratie secondo l'ordine — e tieni la chiave.",
+      "holdHint": "Diventi la titolare della Diga.",
+      "sell": "Prendi i millecinquecento di Mott e vattene.",
+      "sellHint": "+{amount} marchi. Le File continuano ad affogare."
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}. Chiamami {first}. E tu sei la ragazza Vask — si vede dalla mascella.",
+      "warm": "Tu devi essere la figlia di Tamsin Vask. Io sono {first}. Attenta alle assi, scivolano dopo il riflusso.",
+      "frugal": "{name}. Se è per soldi, non ne ho; se è per lavoro, chiedi alla marea.",
+      "sly": "Bene. Una Vask che va in giro alla luce del giorno. {first}. Sento cose, se mai ti servisse che qualcosa venga sentito.",
+      "anxious": "Oh — sei tu. La figlia. Io sono {first}. È vero dell'ipoteca? No. Non sono affari miei."
+    },
+    "memory": {
+      "honouredOldNote": [
+        "Ho tenuto quella cambiale di tua madre per undici anni. L'hai pagata al valore nominale. L'ho detto a tutti.",
+        "La carta di Tamsin, pagata dalla figlia di Tamsin. Non pensavo di vivere abbastanza per vederlo."
+      ],
+      "honoured": [
+        "La tua cambiale è scaduta e la moneta c'era. È più raro di quanto pensi."
+      ],
+      "dishonoured": [
+        "La mia cambiale. Il tuo nome sopra. Non pagata. Non l'ho dimenticato e non lo dimenticherò.",
+        "Ho preso la tua carta in buona fede. Non chiedermi di prenderla di nuovo."
+      ],
+      "delivered": [
+        "Quella consegna è arrivata quando serviva. Mi ricordo chi l'ha portata."
+      ],
+      "letDown": [
+        "Hai detto che l'avresti portato. Non l'hai portato."
+      ],
+      "lentMoney": [
+        "Non ho dimenticato il prestito. Né quando scade."
+      ],
+      "repaid": [
+        "Siamo pari, tu e io. Mi piace essere pari."
+      ],
+      "gift": [
+        "Non eri obbligata a farlo. Ho notato che l'hai fatto."
+      ],
+      "raisedRent": [
+        "L'affitto è salito. Abbiamo notato di chi è il nome sull'atto."
+      ],
+      "easedRent": [
+        "Hai abbassato l'affitto. C'è una candela alla finestra per te, se la vuoi."
+      ],
+      "mendedRoof": [
+        "Il tetto è solido e il pavimento è asciutto. Prima volta in tre inverni."
+      ],
+      "damp": [
+        "Il pavimento è bagnato dall'ultima marea viva. I padroni di casa sono tutti un solo padrone."
+      ],
+      "raisedWages": [
+        "La paga è salita quando hai preso in mano la casa. La gente lavora diversamente, per questo."
+      ],
+      "cutWages": [
+        "Hai tagliato la paga. So la somma fino al mezzo marco."
+      ],
+      "gaveWork": [
+        "Non avevo posto da nessuna parte finché non hai riaperto le porte."
+      ],
+      "heardWell": [
+        "La mia gente parla bene di te. Sulla Piattaforma è quasi tutto quel che c'è."
+      ],
+      "boughtDeed": [
+        "Hai pagato un prezzo giusto per l'atto. Non ho da lamentarmi."
+      ]
+    },
+    "greet": {
+      "fond1": "Ione. Bene. Siediti un momento, il mare non va da nessuna parte dove non sia già stato.",
+      "fond2": "Eccola. Una Vask che paga. Dillo piano o tutti ne vorranno una.",
+      "cold1": "Non ho niente per te.",
+      "cold2": "Vask. Tira dritto.",
+      "thin1": "Mi trovi in un giorno magro. Di' cosa ti serve.",
+      "thin2": "Ho mangiato meglio. Che c'è?",
+      "rising1": "L'acqua monta. Dillo in fretta o dillo camminando.",
+      "rising2": "Il flusso sta arrivando. Cosa ti serve?",
+      "falling1": "Il riflusso corre. Buona ora per parlare.",
+      "falling2": "Fra poco bassa marea. Cosa posso fare per te?"
+    },
+    "work": {
+      "noPlace": "Nessun posto da nessuna parte. Il Palazzo dà {dole} al giorno e una pagnotta costa {loaf}. Fatti il conto.",
+      "strike": "Rastrelli a terra. Nessuno tocca le saline comuni finché la Cooperativa non lo dice.",
+      "bareGround": "Il terreno è all'asciutto e noi ci siamo sopra. {units} finora oggi.",
+      "boatsOut": {
+        "one": "L'acqua è dentro e le barche sono fuori. {count} cassa sbarcata.",
+        "many": "L'acqua è dentro e le barche sono fuori. {count} casse sbarcate.",
+        "other": "L'acqua è dentro e le barche sono fuori. {count} casse sbarcate."
+      },
+      "waitEbb": "Niente da fare finché l'acqua non se ne va",
+      "waitFlood": "Niente da fare finché l'acqua non arriva",
+      "lowAt": " — la bassa è alle {time}",
+      "highAt": " — l'alta è alle {time}",
+      "idle": "{wait}{when}. Pagati a giornata e comandati dal mare.",
+      "idleFor": "Siamo fermi per mancanza di {good}. Il Terrapieno ha molto di cui rispondere.",
+      "turningOut": "{place} oggi produce {units}.",
+      "hauling": "Il Terrapieno è asciutto, quindi trasportiamo. Compra all'Aia, vendi in città, torna prima dell'acqua.",
+      "causewayUnder": "Il Terrapieno è sott'acqua. Il sale resta all'Aia e la città paga per il privilegio.",
+      "bank": "Il buono sta a {scrip} per marco e il denaro costa {rate} su cento a settimana.",
+      "reeveKept": "La decima è {tithe} su cento e il Palazzo ha {chest} marchi. La diga foranea è curata.",
+      "reeveNotKept": "La decima è {tithe} su cento e il Palazzo ha {chest} marchi. La diga foranea non viene curata, e io non dormirei in basso in questa marea viva.",
+      "living": "Si campa. Quasi tutti i giorni.",
+      "wage": "La paga è {wage} al giorno; una pagnotta {loaf}.",
+      "red": "I conti sono in rosso da tutta la settimana. Qualcuno verrà licenziato, e sappiamo tutti contare.",
+      "doingWell": "La casa va bene. Non che arrivi a noi in fretta."
+    },
+    "gossip": {
+      "bankShut": "Lo sportello della Banca è chiuso. Mia sorella ci aveva quaranta marchi. Aveva.",
+      "bankRun": "C'è la coda alla Banca e io intendo starci. La moneta è moneta; il buono è una promessa di Aurel Mott.",
+      "scripFalling": "Nessuno prende più i buoni alla pari. {rate} per marco alla Borsa stamattina, e in calo.",
+      "paperGood": "Al Molo accettano di nuovo la carta Vask. Tua madre ne avrebbe riso.",
+      "paperBad": "Ho sentito che un mercante ha preso una tua cambiale. Spero gli piaccia; se la terrà a lungo.",
+      "wetHouse": "{place} ha avuto di nuovo il mare oltre la soglia. Sono sempre le stesse case, e sempre della Banca.",
+      "storm": "Il barometro scende. La mareggiata su una marea viva è il modo in cui la gente perde i pavimenti.",
+      "causewayShut": "Il Terrapieno è chiuso. Il sale sta a {town} in città e a {yard} all'Aia, per chi ha una barca e fegato.",
+      "friendJobless": "{name} non ha posto da quando l'hanno licenziato. Orgoglioso, però. Non accetta una pagnotta da me.",
+      "friendHungry": "{name} non mangia come si deve. La paga non basta più come prima.",
+      "friendLikes": "{name} parla bene di te. Io mi sto facendo un'idea mia.",
+      "friendDislikes": "{name} dice che non ci si può fidare di te. Io mi sto facendo un'idea mia.",
+      "heard": "Hai sentito? {news}",
+      "deadHouse": "{place} è chiusa e la Banca ha le chiavi. Qualcuno con la moneta potrebbe riaprirla. Non io.",
+      "want": "Cosa voglio? {goal}. Ho messo da parte {amount} marchi per questo."
+    }
+  },
+  "loading": {
+    "almanac": "Si legge l'almanacco",
+    "sounding": "Si scandagliano le secche",
+    "raising": "Si alzano le File Basse",
+    "seaIn": "Si fa entrare il mare",
+    "sowing": "Si seminano canne e alghe",
+    "waking": "Si svegliano le File Basse",
+    "lowWater": "Bassa marea"
+  },
+  "cine": {
+    "intro1": "Sulla Piattaforma il mare se ne va due volte al giorno. Tutto ciò che si ha è ciò che lascia.",
+    "intro2": "Le case stanno su palafitte. L'affitto dipende da quanto spesso si bagna il pavimento.",
+    "intro3": "La Banca della Chiusa custodisce la Diga, emette i buoni e detiene le ipoteche.",
+    "intro4": "Tua madre è morta con quattrocento marchi di debito. Ti ha lasciato casa, debito e nome — che qui è una specie di denaro."
+  },
+  "districts": {
+    "weir": "La Diga",
+    "sluicegate": "Sluicegate",
+    "lowRows": "Le File Basse",
+    "yard": "Aia dei Salinari",
+    "pans": "Le Saline",
+    "drowned": "Quartiere Sommerso",
+    "drycrown": "Drycrown",
+    "hulk": "Lo Scafo",
+    "flats": "Le Secche",
+    "moor": "La Brughiera Alta",
+    "strand": "La Spiaggia"
+  },
+  "toasts": {
+    "highWater": "Alta marea — {level}. La marea è girata.",
+    "lowWater": "Bassa marea — {level}. La marea è girata.",
+    "flooding": "{place} si sta allagando.",
+    "runStarted": "È cominciata una corsa agli sportelli della Banca della Chiusa.",
+    "runOver": "La corsa agli sportelli della Banca è finita.",
+    "notePaid": "La tua cambiale da {amount} marchi è stata presentata e pagata.",
+    "noteUnpaid": "Una tua cambiale è stata presentata — e non hai potuto pagarla.",
+    "welcome": "Tab apre il tuo libro mastro. E per usare, F per salire. Tieni d'occhio il mareometro.",
+    "saveFailed": "Impossibile salvare: la memoria del browser è piena o bloccata.",
+    "mudskate": "La slitta da fango è tua: sulla spiaggia sotto Casa Vask. F per salire.",
+    "tideBehind": "L'acqua monta alle tue spalle. Raggiungi un'altura.",
+    "rescued": "La flotta di deriva ti ha ripescato al largo del Molo. Tre ore perse.",
+    "rescuedLost": {
+      "one": "La flotta di deriva ti ha ripescato al largo del Molo — senza la tua {count} unità di carico. Tre ore perse.",
+      "many": "La flotta di deriva ti ha ripescato al largo del Molo — senza le tue {count} unità di carico. Tre ore perse.",
+      "other": "La flotta di deriva ti ha ripescato al largo del Molo — senza le tue {count} unità di carico. Tre ore perse."
+    },
+    "gleaned": "+{amount} ({load}/{cap})"
+  },
+  "prompts": {
+    "stepOff": "Scendi dalla slitta da fango",
+    "board": "Sali sulla slitta da fango",
+    "talk": "Parla con {who}",
+    "trade": "Commercia a {place}",
+    "bank": "Lo sportello della Banca",
+    "deed": "Palo dell'atto — {place}",
+    "notices": "Leggi gli avvisi",
+    "rakeSalt": "Tieni premuto per rastrellare il sale",
+    "cutKelp": "Tieni premuto per tagliare l'alga",
+    "priseGlass": "Tieni premuto per staccare vecchio vetrosale",
+    "gleanLeft": {
+      "one": "{action} · ne resta {count} in questo riflusso",
+      "many": "{action} · ne restano {count} in questo riflusso",
+      "other": "{action} · ne restano {count} in questo riflusso"
+    },
+    "custom": "Usanza della Cooperativa: basta per questo riflusso",
+    "points": {
+      "vask": "Il tuo letto",
+      "tavern": "Prendi una stanza allo Slack Water",
+      "weir": "La console delle paratie",
+      "gateledger": "Il registro delle paratie",
+      "bell": "La campana della marea",
+      "strongbox": "Un forziere, imbullonato al pavimento",
+      "stones": "Le Pietre del Conto",
+      "cistern": "La cisterna alta"
+    }
+  },
+  "ui": {
+    "nothingToShow": "Niente da mostrare.",
+    "unreadable": "Impossibile leggere questa pagina del libro.",
+    "unreadableLedger": "Impossibile leggere questa pagina del libro mastro."
+  },
+  "hud": {
+    "groundTitle": "Il terreno su cui stai",
+    "sea": "Il Mare",
+    "ledger": "Mastro",
+    "compass": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SO",
+      "w": "O",
+      "nw": "NO"
+    },
+    "markTitle": "Dove indica il libro mastro",
+    "coin": "Moneta",
+    "scrip": "Buoni",
+    "yourName": "Il tuo nome",
+    "satchel": "Bisaccia",
+    "breath": "Fiato",
+    "hintBook": " libro · ",
+    "hintMap": " mappa · ",
+    "hintJournal": " diario · ",
+    "hintLedger": " libro mastro",
+    "holdToSkip": " tieni premuto per saltare",
+    "slack": "stanca",
+    "flooding": "▲ in crescita {rate}",
+    "ebbing": "▼ in calo {rate}",
+    "hw": "AM",
+    "lw": "BM",
+    "afloat": "A galla sulla slitta.",
+    "outOfDepth": "Non tocchi più il fondo.",
+    "highGround": "Terreno alto. Il mare qui non arriva.",
+    "driesIn": "Questo terreno si asciuga fra {span}",
+    "floodsIn": "Questo terreno si allaga fra {span}",
+    "underForDays": "Sott'acqua per giorni.",
+    "dryForDays": "Asciutto per giorni.",
+    "day": "Giorno {day}",
+    "onTheMark": "{rate} per marco",
+    "glean": {
+      "one": "spigola {count}",
+      "many": "spigola {count}",
+      "other": "spigola {count}"
+    }
+  },
+  "moon": {
+    "springs": "Maree vive",
+    "neaps": "Maree morte",
+    "making": "In crescita",
+    "takingOff": "In calo"
+  },
+  "weather": {
+    "stormSurge": "Tempesta · mareggiata {surge}",
+    "storm": "Tempesta",
+    "rain": "Pioggia",
+    "mist": "Nebbia marina",
+    "blowing": "Vento forte",
+    "fair": "Sereno"
+  },
+  "menu": {
+    "subtitle": "Il Libro della Lunga Bassa",
+    "tagline": "Il mare è l'orologio, la mappa e il denaro.",
+    "newGame": "Nuova partita",
+    "load": "Carica",
+    "howPlayed": "Come si gioca",
+    "autosave": "Salvataggio automatico",
+    "slot": "Salvataggio {n}",
+    "slotInfo": "giorno {day}, {clock} · patrimonio {worth}",
+    "empty": "Vuoto",
+    "overwrite": "Sovrascrivi",
+    "saveHere": "Salva qui",
+    "onTheShelf": "Sulla Piattaforma",
+    "afterWeir": "Dopo la Diga",
+    "freeTide": "Marea libera"
+  },
+  "pause": {
+    "title": "Stanca di marea",
+    "subtitle": "Il mondo trattiene il respiro.",
+    "save": "Salva",
+    "quit": "Esci al menu"
+  },
+  "ending": {
+    "closes": "Il libro mastro si chiude",
+    "goOn": "Continua a vivere sulla Piattaforma"
+  },
+  "settings": {
+    "qualityAria": "Qualità grafica",
+    "quality_low": "bassa",
+    "quality_medium": "media",
+    "quality_high": "alta",
+    "picture": "Immagine",
+    "quality": "Qualità",
+    "fov": "Campo visivo",
+    "sound": "Audio",
+    "master": "Generale",
+    "music": "Musica",
+    "effects": "Effetti",
+    "handPace": "Mano e ritmo",
+    "sensitivity": "Sensibilità del mouse",
+    "invertY": "Inverti sguardo verticale",
+    "timeScale": "Velocità del giorno",
+    "hints": "Mostra suggerimenti tasti"
+  },
+  "controls": {
+    "mouse": "Mouse",
+    "walk": "cammina",
+    "run": "corri",
+    "jump": "salta",
+    "look": "guarda",
+    "use": "usa / parla / rastrella",
+    "board": "sali sulla slitta",
+    "book": "il libro",
+    "panels": "mappa · diario · libro mastro",
+    "pause": "pausa"
+  },
+  "about": {
+    "intro": "Sei Ione Vask, tornata a casa in una casa su palafitte con un'ipoteca sopra e un nome che nessuno accetta al banco. Sulla Piattaforma è il mare a decidere che cos'è terra, che cos'è lavoro e quanto vale una promessa. Leggi la marea. Mantieni la parola, o impara esattamente quanto costa non farlo.",
+    "credits": "Un gioco originale. Mondo, simulazione, audio e interfaccia generati dal codice — nessuna risorsa presa in prestito."
+  },
+  "book": {
+    "title": "Il Libro di Ione Vask",
+    "stamp": "giorno {day} · {clock} · mare {sea}",
+    "tabs": {
+      "ledger": "Mastro",
+      "almanac": "Almanacco",
+      "markets": "Mercati",
+      "houses": "Case",
+      "people": "Persone",
+      "map": "Mappa",
+      "journal": "Diario",
+      "satchel": "Bisaccia"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "Moneta",
+      "scrip": "Buoni della Chiusa",
+      "deposit": "In deposito",
+      "goods": "Merci",
+      "deeds": "Atti",
+      "shares": "Quote",
+      "owedToYou": "Ti devono",
+      "bankLoans": "Prestiti della Banca (buoni)",
+      "notesOut": "Le tue cambiali in circolazione",
+      "lien": "Ipoteca su Casa Vask"
+    },
+    "total": "Totale",
+    "netWorth": "Patrimonio netto",
+    "namePasses": "Il tuo nome vale",
+    "dealersTake": "I mercanti accettano",
+    "more": "altri {amount}",
+    "bankLend": "La Banca presterebbe",
+    "standing": "Reputazione",
+    "standingLine": "Banca {bank} · Cooperativa {combine} · Sovrintendente {reeve} · Risacca {undertow}",
+    "have": "Ciò che hai",
+    "owe": "Ciò che devi",
+    "netWorthChart": "Patrimonio netto, giorno per giorno",
+    "lienBanner": "Ipoteca su Casa Vask: {amount} marchi in moneta, scadenza {due} ({left}). Pagala in Banca.",
+    "left": "mancano {span}",
+    "pastDue": "scaduta",
+    "bankLoans": "Prestiti della Banca",
+    "loanNo": "N. {n}",
+    "none": "Nessuno.",
+    "notes": "Cambiali a tuo nome",
+    "dishonoured": "protestata",
+    "redeem": "Riscatta",
+    "noPaper": "Nessuna tua carta in circolazione.",
+    "owedToYou": "Ti devono",
+    "nobodyOwes": "Nessuno ti deve niente.",
+    "shares": "Quote",
+    "noShares": "Non hai quote. Vedi Case.",
+    "deeds": "Atti",
+    "flooded": " — allagata",
+    "perDay": "{amount}/g",
+    "noDeeds": "Non possiedi atti.",
+    "col": {
+      "loan": "Prestito",
+      "owedScrip": "Dovuto (buoni)",
+      "ratePerWeek": "Tasso /sett.",
+      "due": "Scadenza",
+      "heldBy": "In mano a",
+      "face": "Nominale",
+      "by": "Da",
+      "lent": "Prestato",
+      "toComeBack": "Da ricevere",
+      "house": "Casa",
+      "youHold": "Tua quota",
+      "worth": "Valore",
+      "itsProfit": "Suo utile /g",
+      "yourCut": "Tua parte /g",
+      "property": "Proprietà",
+      "sill": "Soglia",
+      "value": "Valore",
+      "rentPerDay": "Affitto /g",
+      "condition": "Stato",
+      "cover": "Polizza"
+    }
+  },
+  "almanac": {
+    "now": "ora",
+    "beyond": "oltre",
+    "seaNow": "Mare ora",
+    "longMoon": "Luna lunga",
+    "weather": "Tempo",
+    "surge": "Mareggiata sulla marea",
+    "wind": "Vento",
+    "gates": "Paratie della Diga",
+    "gatesBank": "come le regola la Banca",
+    "gatesOpened": "aperte",
+    "coming": "I prossimi tre giorni",
+    "highLow": "Alta e bassa marea",
+    "col": {
+      "when": "Quando",
+      "height": "Altezza"
+    },
+    "highWater": "Alta marea",
+    "lowWater": "Bassa marea",
+    "causeway": "Terrapieno per l'Aia",
+    "underTwoDays": "Sott'acqua per i prossimi due giorni.",
+    "overSill": "Oltre la soglia al prossimo picco ({peak})",
+    "sillBy": " · soglia {sill} · di {by}",
+    "allDry": "Niente. Ogni soglia resta asciutta per tutto il giorno a venire.",
+    "forecastNote": "La previsione presume che il tempo attuale tenga. Un barometro in calo aggiunge la sua mareggiata a ogni cifra qui."
+  },
+  "markets": {
+    "costOfLiving": "Costo della vita",
+    "money": "Il denaro sulla Piattaforma",
+    "tithe": "Decima",
+    "chest": "Cassa del Sovrintendente",
+    "outOfWork": "Senza lavoro",
+    "causeway": "Terrapieno",
+    "open": "aperto",
+    "underWater": "sott'acqua",
+    "midPrices": "Prezzi medi, tutti e quattro i banchi",
+    "col": {
+      "good": "Merce",
+      "gap": "Scarto",
+      "youHold": "Possiedi"
+    },
+    "legend": "Il verde è il banco più economico, il rosso il più caro. Lo Scafo non paga decima e non fa domande.",
+    "dayByDay": "La Piattaforma, giorno per giorno",
+    "scripRate": "Cambio dei buoni",
+    "outOfWorkPct": "Senza lavoro %",
+    "gini": "Disuguaglianza (Gini)",
+    "bankRate": "Tasso della Banca % /sett.",
+    "yourName": "Il tuo nome"
+  },
+  "houses": {
+    "intro": "Ogni casa della Piattaforma tiene i suoi libri. Metà dell'utile del giorno va ai proprietari; la maggioranza fissa la paga.",
+    "makes": {
+      "carriers": "trasporto fra i banchi",
+      "tavern": "bere e chiacchiere",
+      "bank": "credito",
+      "reeve": "ordine, di un certo tipo",
+      "undertow": "ciò che sfugge alla decima"
+    },
+    "lean": "magra",
+    "generous": "generosa",
+    "yours": "tua",
+    "bankrupt": "fallita",
+    "makesLabel": "Produce",
+    "hands": "Braccia",
+    "wage": "Paga",
+    "profit": "Utile /g",
+    "coin": "Moneta",
+    "owesBank": "Deve alla Banca",
+    "worksEbb": "Lavora col riflusso",
+    "worksFlood": "Lavora col flusso",
+    "reopen": "Riaprila · {amount} marchi",
+    "buy": "Compra {pct}",
+    "sell": "Vendi {pct}",
+    "policyLean": "Magra",
+    "policyFair": "Giusta",
+    "policyGenerous": "Generosa"
+  },
+  "people": {
+    "nobody": "Non hai ancora conosciuto nessuno. Percorri le passerelle; qui la gente parla a chi si ferma.",
+    "known": "{met} persone su {count} della Piattaforma conoscono la tua faccia. Ciò che una pensa di te trapela, lentamente, ad amici e parenti.",
+    "oldNoteTitle": "Ha ancora una delle cambiali morte di tua madre",
+    "oldNote": "Cambiale Vask {amount}",
+    "owesYou": "ti deve {amount}",
+    "line": "{role} · {house} · {trait} · vuole {goal}",
+    "outOfWorkLower": "senza lavoro",
+    "outOfWork": "Senza lavoro",
+    "thinksOfYou": "Cosa pensa di te",
+    "opinionOf": "{value} su ±100",
+    "gettingBy": "Si arrangia",
+    "dayShort": "g{day}",
+    "remembers": "ricorda: {what}",
+    "noMemory": "Non ha niente di particolare per cui ricordarti."
+  },
+  "journal": {
+    "inHand": "Cosa c'è in corso",
+    "theLedger": "il libro mastro",
+    "aFavour": "un favore",
+    "state_done": "fatto",
+    "state_failed": "fallito",
+    "nothing": "Ancora niente di scritto qui.",
+    "pages": "Pagine del libro mastro dei Vask · {found} di {count}",
+    "pagesHint": "Il libro mastro di tua madre ti è arrivato con delle pagine strappate. Sono da qualche parte sulla Piattaforma — alcune solo quando il mare lo permette."
+  },
+  "satchel": {
+    "carrying": "Trasporti",
+    "worth": "Valore alla Borsa",
+    "gleanLeft": "Spigolatura rimasta in questo riflusso",
+    "harvested": "Rastrellato e tagliato, in tutto",
+    "inSatchel": "Nella bisaccia",
+    "col": {
+      "count": "Qtà",
+      "exchangePays": "La Borsa paga",
+      "worth": "Valore",
+      "loft": "Deposito",
+      "holding": "Contenuto",
+      "sill": "Soglia",
+      "state": "Stato"
+    },
+    "empty": "Vuota. Le secche sono di chiunque sappia leggere una tavola di marea.",
+    "lofts": "Nei tuoi depositi",
+    "loftEmpty": "vuoto",
+    "spoiling": "allagato — merce che marcisce",
+    "dry": "asciutto"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "Borsa",
+      "yard": "Aia",
+      "quay": "Molo",
+      "hulk": "Scafo"
+    },
+    "tender": {
+      "coin": "Moneta",
+      "coinNote": "{amount} marchi",
+      "scrip": "Buoni della Chiusa",
+      "paper": "Una tua cambiale",
+      "paperNote": "{rate} per marco · fino a {limit}",
+      "coinShort": "moneta",
+      "scripShort": "buoni",
+      "paperShort": "carta"
+    },
+    "market": {
+      "tithed": "Decima del {tithe} al Sovrintendente su ogni acquisto · margine del mercante {turn}",
+      "untithed": "Niente decima, niente ricevute · margine del mercante {turn}",
+      "payWith": "Paga con",
+      "stockTitle": "{stock} sui banchi, di solito {usual}",
+      "buy": "Compra",
+      "max": "Mass.",
+      "sell": "Vendi",
+      "all": "Tutto",
+      "quote": "{n} per {price} {tender}",
+      "satchel": "Bisaccia",
+      "dealerCoin": "Moneta del mercante",
+      "sea": "Mare",
+      "cwOpen": "aperto · chiude fra {span}",
+      "cwUnder": "sott'acqua · {span}",
+      "col": {
+        "onBoards": "Sui banchi",
+        "trend": "Tendenza",
+        "theyPay": "Pagano",
+        "theyAsk": "Chiedono",
+        "elsewhere": "Altrove"
+      },
+      "nothing": "Oggi qui non si commercia niente.",
+      "note": "I prezzi si muovono a ogni sacco comprato o venduto. Verde altrove vuol dire più caro là — portacelo. Una cambiale a tuo nome scade in tre giorni, in moneta."
+    },
+    "bank": {
+      "sub": "Custode della Diga, emittente dei buoni. I prestiti si fanno e si rimborsano in buoni; le ipoteche si pagano in moneta.",
+      "failed": "Lo sportello è chiuso. La Banca è fallita; i depositi sono tagliati e non si paga niente.",
+      "run": "C'è la coda allo sportello. I portatori cambiano buoni in moneta e la Banca non presta.",
+      "scripPasses": "Il buono passa a",
+      "reserves": "Riserve",
+      "confidence": "Fiducia",
+      "lendingRate": "Tasso sui prestiti",
+      "perWeek": "{rate} /sett.",
+      "yourCoin": "La tua moneta",
+      "yourScrip": "I tuoi buoni",
+      "onDeposit": "In deposito",
+      "lienTitle": "L'ipoteca su Casa Vask",
+      "owedInCoin": "Dovuto in moneta:",
+      "due": "scadenza {when}",
+      "payLien": "Paga l'ipoteca",
+      "days": {
+        "one": "{count} giorno",
+        "many": "{count} giorni",
+        "other": "{count} giorni"
+      },
+      "toRepay": "≈ {amount} in buoni da rimborsare",
+      "borrow": "Prendi in prestito",
+      "advance": "La Banca ti anticipa fino a {limit} in buoni al {rate} a settimana, a garanzia dei tuoi atti, quote, deposito e reputazione.",
+      "amount": "Importo",
+      "takeLoan": "Prendi il prestito",
+      "owe": "Ciò che devi alla Banca",
+      "inMarks": "In marchi oggi",
+      "repaySome": "Rimborsa {amount}",
+      "repayAll": "Rimborsa tutto",
+      "oweNothing": "Non devi niente alla Banca.",
+      "window": "Allo sportello",
+      "deposit": "Deposita moneta",
+      "depositTitle": "Rende il {rate} a settimana — finché la Banca regge",
+      "withdraw": "Preleva",
+      "coinToScrip": "Moneta → buoni",
+      "coinToScripTitle": "1 marco compra {amount} in buoni",
+      "scripToCoin": "Buoni → moneta",
+      "scripToCoinTitle": "1 buono paga {amount} marchi — dalle riserve della Banca",
+      "drainNote": "Ogni buono che cambi prosciuga le riserve della Banca. Abbastanza di questo, da abbastanza persone, è una corsa agli sportelli.",
+      "dishonouredGrowing": "protestata — in aumento",
+      "redeemNow": "Riscatta ora",
+      "nameNote": "Il tuo nome vale {rate} per marco. Le cambiali onorate — soprattutto in anticipo — lo alzano. Una protestata ne disfa cinque pagate."
+    },
+    "plot": {
+      "post": "Palo dell'atto",
+      "bare": "Il palo è spoglio. Qui non è registrato nessun atto.",
+      "sub": "{kind} · atto in mano a {owner}",
+      "kind": {
+        "home": "Abitazione",
+        "shop": "Bottega",
+        "works": "Laboratorio",
+        "store": "Deposito"
+      },
+      "sill": "La soglia è a",
+      "peak": "Picco in 24 h",
+      "dry": "Asciutto, prossimi 3 giorni",
+      "waterLeaves": "L'acqua se ne va fra",
+      "nextFlood": "Prossimo allagamento",
+      "notThisMoon": "non in questa luna",
+      "timesFlooded": "Volte allagata",
+      "cover": "Polizza contro l'allagamento",
+      "coverWritten": "emessa",
+      "coverNone": "nessuna",
+      "wetBanner": "Il mare è oltre la soglia. Ogni ora così costa alla casa.",
+      "livesHere": "Chi abita qui",
+      "worksHere": "Chi lavora qui",
+      "hands": {
+        "one": "{count} lavorante",
+        "many": "{count} lavoranti",
+        "other": "{count} lavoranti"
+      },
+      "notMet": "Qualcuno che non conosci",
+      "behindRent": ", in arretrato con l'affitto",
+      "nobody": "Nessuno. Le assi si gonfiano.",
+      "asking": "Prezzo richiesto",
+      "marksInCoin": "marchi in moneta",
+      "buyDeed": "Compra l'atto",
+      "sound": "Solida",
+      "repair": "Ripara · {timber} legname + {marks} marchi",
+      "cancelCover": "Annulla la polizza",
+      "writeCover": "Stipula polizza contro l'allagamento · {amount} /g",
+      "coverTitle": "Prezzata ogni mezzanotte sulle probabilità del giorno dopo. Paga le riparazioni quando l'acqua se ne va.",
+      "sellBank": "Vendi alla Banca · {amount}",
+      "rent": "Affitto",
+      "deed": "L'atto",
+      "lienNote": "La Banca ha un'ipoteca di {amount} su questa casa, scadenza {due}."
+    },
+    "loft": {
+      "store1": "Riponi 1",
+      "storeAll": "Riponi tutto",
+      "take1": "Prendi 1",
+      "takeAll": "Prendi tutto",
+      "title": "Il deposito · {used} / {cap}",
+      "inLoft": "Nel deposito",
+      "empty": "Deposito vuoto, bisaccia vuota.",
+      "note": "Le merci in un deposito allagato si guastano di ora in ora. Compra quando i banchi sono pieni, vendi quando il terrapieno è chiuso."
+    },
+    "rest": {
+      "title": "Riposo",
+      "bedCost": "{amount} marchi per il letto",
+      "wake": "Ti svegli",
+      "seaThen": "Il mare allora",
+      "slack": "stanca",
+      "light": "Luce",
+      "day": "giorno",
+      "dark": "buio",
+      "hoursShort": "{h} h",
+      "intro": "Il mondo non aspetta mentre dormi. Le maree girano, le paghe si pagano, le cambiali scadono.",
+      "hours": "Ore",
+      "sleep": "Dormi"
+    },
+    "notices": {
+      "title": "La Bacheca",
+      "sub": "Lavori di trasporto, secondo la marea. E ciò che dice la Piattaforma.",
+      "for": "per {who}",
+      "someone": "qualcuno",
+      "handOver": "Consegna",
+      "need": "Servono {n}",
+      "take": "Accetta il lavoro",
+      "work": "Lavori di trasporto",
+      "col": {
+        "wanted": "Richiesto",
+        "deliverTo": "Consegna a",
+        "by": "Entro",
+        "pays": "Paga"
+      },
+      "noWork": "Nessun lavoro affisso. Torna dopo mezzanotte.",
+      "missed": "Un lavoro preso e mancato resta nella memoria di chi l'ha affisso.",
+      "heard": "Sentito sulla Piattaforma",
+      "quiet": "Tutto tranquillo. Dagli un giorno."
+    }
+  },
+  "charts": {
+    "firstFigures": "prime cifre a mezzanotte",
+    "day": "giorno {day}",
+    "metresShort": "{n} m",
+    "causeway": "terrapieno",
+    "lowRowsSills": "soglie delle File Basse",
+    "whereYouStand": "dove ti trovi"
+  }
+}

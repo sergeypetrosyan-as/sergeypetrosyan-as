@@ -1,0 +1,54 @@
+{
+  "how": "Dışarıdaki hava soğuk çizginin altındayken menfezi aç ki duvarlar yeniden soğusun; sıcakta kapalı tut. Buzu beş gün korumak için güneşli saatlerde tenteyi çek.",
+  "controls": [
+    {
+      "keys": [
+        "Menfez"
+      ],
+      "action": "Aç ya da kapat"
+    },
+    {
+      "keys": [
+        "Tente"
+      ],
+      "action": "Çek ya da topla"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "Aynısı, klavyeden"
+    }
+  ],
+  "hud": {
+    "day": "Gün",
+    "hour": "Saat",
+    "ice": "Buz"
+  },
+  "game": {
+    "intro": "Menfez açık: gecenin soğuk havası duvarları doldurur, gündüzün sıcak havası boşaltır. Tente güneşi keser.",
+    "wallCold": "Duvar soğuğu",
+    "vent": "Menfez",
+    "ventOpen": "AÇIK",
+    "ventShut": "kapalı",
+    "shade": "Tente",
+    "shadeUp": "ÇEKİLİ · {hours} sa bez kaldı",
+    "shadeDown": "toplu · {hours} sa bez kaldı",
+    "sunHours": "GÜNEŞLİ SAATLER",
+    "coldLine": "{deg}° soğuk çizgi: altındayken aç",
+    "now": "Şimdi {time}, dışarısı {deg}°",
+    "ventOpenTag": "MENFEZ AÇIK",
+    "ventShutTag": "menfez kapalı",
+    "shadeUpTag": "TENTE ÇEKİLİ",
+    "shadeDownTag": "tente toplu",
+    "warming": "duvarlar ısınıyor",
+    "chilling": "duvarlar soğuyor",
+    "goneTitle": "Buz eridi",
+    "goneDetail": "Buz {day}. günde eridi. Menfezi yalnızca soğuk havada aç, sıcak saatleri gölgele.",
+    "winTitle": "Yaz boyu buz",
+    "winDetail": "Beş günün sonunda buzun %{pct} kadarı kaldı.",
+    "shortTitle": "Çok az kaldı",
+    "shortDetail": "Buzun yalnızca %{pct} kadarı dayandı; %{need} gerekiyordu."
+  }
+}

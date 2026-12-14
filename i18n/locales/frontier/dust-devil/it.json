@@ -1,0 +1,37 @@
+{
+  "how": "Guida il mulinello e inghiotti tutto ciò che è più piccolo di te per crescere. Schiva le rocce rosse appuntite: sono più grandi e ti fanno a pezzi. Diventa grande quanto una tempesta prima che il vento cali.",
+  "controls": [
+    {
+      "keys": [
+        "Trascina",
+        "Tocco"
+      ],
+      "action": "Guida il mulinello"
+    },
+    {
+      "keys": [
+        "Frecce",
+        "WASD"
+      ],
+      "action": "Guida"
+    }
+  ],
+  "hud": {
+    "size": "Dimensione",
+    "windLeft": "Vento rimasto",
+    "seconds": "{n} s",
+    "eaten": "Inghiottiti"
+  },
+  "game": {
+    "winTitle": "È nata una tempesta",
+    "winSummary": {
+      "one": "Hai inghiottito {count} oggetto e sei diventato una tempesta.",
+      "many": "Hai inghiottito {count} oggetti e sei diventato una tempesta.",
+      "other": "Hai inghiottito {count} oggetti e sei diventato una tempesta."
+    },
+    "tornTitle": "Il vento muore",
+    "tornSummary": "Rocce e carri più grandi hanno fatto a pezzi il mulinello.",
+    "calmTitle": "Il vento cala",
+    "calmSummary": "È arrivata la bonaccia prima che raggiungessi la taglia di una tempesta ({size} su {goal})."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "how": "바깥 공기가 냉기선보다 낮을 때 통풍구를 열어 벽에 냉기를 다시 채우고, 더울 때는 닫아 두세요. 해 드는 시간에는 차양을 쳐서 닷새 동안 얼음을 지키세요.",
+  "controls": [
+    {
+      "keys": [
+        "통풍구"
+      ],
+      "action": "열기 또는 닫기"
+    },
+    {
+      "keys": [
+        "차양"
+      ],
+      "action": "치기 또는 걷기"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "키보드로도 같음"
+    }
+  ],
+  "hud": {
+    "day": "일차",
+    "hour": "시각",
+    "ice": "얼음"
+  },
+  "game": {
+    "intro": "통풍구가 열리면 밤의 찬 공기가 벽을 식히고, 낮의 더운 공기는 냉기를 빼앗습니다. 차양은 햇빛을 막습니다.",
+    "wallCold": "벽 냉기",
+    "vent": "통풍구",
+    "ventOpen": "열림",
+    "ventShut": "닫힘",
+    "shade": "차양",
+    "shadeUp": "침 · 천 {hours}시간 남음",
+    "shadeDown": "걷힘 · 천 {hours}시간 남음",
+    "sunHours": "햇볕 시간",
+    "coldLine": "{deg}° 냉기선: 이보다 낮으면 환기",
+    "now": "지금 {time}, 바깥 {deg}°",
+    "ventOpenTag": "통풍구 열림",
+    "ventShutTag": "통풍구 닫힘",
+    "shadeUpTag": "차양 침",
+    "shadeDownTag": "차양 걷힘",
+    "warming": "벽이 데워지는 중",
+    "chilling": "벽이 식는 중",
+    "goneTitle": "얼음이 다 녹았습니다",
+    "goneDetail": "{day}일째에 얼음이 녹아 버렸습니다. 찬 공기일 때만 환기하고 더운 시간엔 차양을 치세요.",
+    "winTitle": "여름을 버틴 얼음",
+    "winDetail": "닷새 뒤 얼음이 {pct}% 남았습니다.",
+    "shortTitle": "너무 적게 남았습니다",
+    "shortDetail": "얼음이 {pct}%만 남았습니다. {need}%가 필요했습니다."
+  }
+}

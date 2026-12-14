@@ -1,0 +1,204 @@
+{
+  "$comment": "Every page/game namespace: entry must call setupI18n; sources are searched for key usage; scan is checked for hardcoded strings; dynamic lists key prefixes built at runtime.",
+  "namespaces": {
+    "common": {
+      "sources": [
+        "i18n/src",
+        "site/src",
+        "source"
+      ],
+      "dynamic": []
+    },
+    "hub": {
+      "entry": "site/src/main.ts",
+      "sources": [
+        "site/src",
+        "site/index.html"
+      ],
+      "scan": [
+        "site/src"
+      ],
+      "dynamic": [
+        "games.",
+        "categories.",
+        "principles."
+      ]
+    },
+    "frontier": {
+      "entry": "source/frontier-games/src/boot.ts",
+      "sources": [
+        "source/frontier-games/src/core",
+        "source/frontier-games/src/boot.ts",
+        "source/frontier-games/src/catalog.ts",
+        "source/frontier-games/frontier/index.html"
+      ],
+      "scan": [
+        "source/frontier-games/src"
+      ],
+      "dynamic": [
+        "concepts.",
+        "categories."
+      ]
+    },
+    "unfall": {
+      "entry": "source/unfall/src",
+      "sources": [
+        "source/unfall/src",
+        "source/unfall/index.html"
+      ],
+      "scan": [
+        "source/unfall/src"
+      ],
+      "dynamic": []
+    },
+    "mystical-western-tanks": {
+      "entry": "source/mystical-western-tanks/src",
+      "sources": [
+        "source/mystical-western-tanks/src",
+        "source/mystical-western-tanks/index.html"
+      ],
+      "scan": [
+        "source/mystical-western-tanks/src"
+      ],
+      "dynamic": []
+    },
+    "mystical-western-vice": {
+      "entry": "source/mystical-western-vice/src",
+      "sources": [
+        "source/mystical-western-vice/src",
+        "source/mystical-western-vice/index.html"
+      ],
+      "scan": [
+        "source/mystical-western-vice/src"
+      ],
+      "dynamic": []
+    },
+    "mystical-western-overdrive": {
+      "entry": "source/mystical-western-overdrive/src",
+      "sources": [
+        "source/mystical-western-overdrive/src",
+        "source/mystical-western-overdrive/index.html"
+      ],
+      "scan": [
+        "source/mystical-western-overdrive/src"
+      ],
+      "dynamic": []
+    },
+    "paradox-room": {
+      "entry": "source/paradox-room/src",
+      "sources": [
+        "source/paradox-room/src",
+        "source/paradox-room/index.html"
+      ],
+      "scan": [
+        "source/paradox-room/src"
+      ],
+      "dynamic": []
+    },
+    "ghost-signal": {
+      "entry": "source/ghost-signal/src",
+      "sources": [
+        "source/ghost-signal/src",
+        "source/ghost-signal/index.html"
+      ],
+      "scan": [
+        "source/ghost-signal/src"
+      ],
+      "dynamic": []
+    },
+    "blackout-protocol": {
+      "entry": "source/blackout-protocol/src",
+      "sources": [
+        "source/blackout-protocol/src",
+        "source/blackout-protocol/index.html"
+      ],
+      "scan": [
+        "source/blackout-protocol/src"
+      ],
+      "dynamic": []
+    },
+    "void-survivor": {
+      "entry": "source/void-survivor/src",
+      "sources": [
+        "source/void-survivor/src",
+        "source/void-survivor/index.html"
+      ],
+      "scan": [
+        "source/void-survivor/src"
+      ],
+      "dynamic": []
+    },
+    "mystical-western-jump": {
+      "entry": "source/mystical-western-jump/src",
+      "sources": [
+        "source/mystical-western-jump/src",
+        "source/mystical-western-jump/index.html"
+      ],
+      "scan": [
+        "source/mystical-western-jump/src"
+      ],
+      "dynamic": []
+    },
+    "tidewrit": {
+      "entry": "source/tidewrit/src",
+      "sources": [
+        "source/tidewrit/src",
+        "source/tidewrit/index.html"
+      ],
+      "scan": [
+        "source/tidewrit/src"
+      ],
+      "dynamic": [
+        "goods.",
+        "firms.",
+        "missions.",
+        "pages.",
+        "settings.quality_",
+        "journal.state_",
+        "ctx.tender.",
+        "news.",
+        "places."
+      ]
+    },
+    "mystical-western-space-invaders": {
+      "entry": "source/mystical-western-space-invaders/src",
+      "sources": [
+        "source/mystical-western-space-invaders"
+      ],
+      "scan": [
+        "source/mystical-western-space-invaders/src"
+      ],
+      "dynamic": []
+    },
+    "skyhinge": {
+      "entry": "source/skyhinge/src",
+      "sources": [
+        "source/skyhinge/src",
+        "source/skyhinge/index.html"
+      ],
+      "scan": [
+        "source/skyhinge/src"
+      ],
+      "dynamic": [
+        "cards.",
+        "choirs.",
+        "omens.",
+        "nights.",
+        "ranks.",
+        "finishes.",
+        "achievements.",
+        "levels.",
+        "decks.",
+        "keywords.",
+        "kindLabel.",
+        "rarity.",
+        "coach.",
+        "open.notes.",
+        "settings.speeds.",
+        "curtain.",
+        "log.",
+        "match.plays."
+      ]
+    }
+  }
+}

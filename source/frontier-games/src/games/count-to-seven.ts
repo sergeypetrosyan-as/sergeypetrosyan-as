@@ -1,12 +1,16 @@
 import { h } from '../core/dom';
 import type { Ctx, Instance } from '../core/types';
+import { formatNumber, unbind } from '../../../../i18n/src';
 
 /** Count to Seven: stop a clock that hides after two seconds as close to 7.000 s as you can, ten times. */
 const TRIES = 10, TARGET = 7, SHOW = 2, PASS = 0.4;
 
+/** Seconds with two decimals in the active language's digits and separator. */
+const sec = (x: number, digits = 2): string => formatNumber(x, { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false });
+
 export default function countToSeven(ctx: Ctx): Instance {
   type Phase = 'idle' | 'run' | 'done';
-  let phase: Phase = 'idle', t = 0, errs: number[] = [], last = '';
+  let phase: Phase = 'idle', t = 0, errs: number[] = [], lastT = 0, hidShown = false;
 
   const style = h('style', null, `
     .c7{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -30,22 +34,31 @@ export default function countToSeven(ctx: Ctx): Instance {
   ctx.root.append(style, h('div', { class: 'c7' }, stars, dial, say, go));
 
   const sum = () => errs.reduce((a, b) => a + b, 0);
+  /** The line under the dial after a stop: how far off the last try was. */
+  function resultLine(): void {
+    const err = Math.abs(lastT - TARGET);
+    const key = err < 0.005 ? 'game.perfect' : lastT < TARGET ? 'game.early' : 'game.late';
+    ctx.bind(say, key, { time: sec(lastT), err: sec(err) });
+  }
   function render(): void {
     stars.replaceChildren(...Array.from({ length: TRIES }, (_, i) => h('span', { class: 'c7-st' + (i < errs.length ? (errs[i] <= PASS ? ' ok' : ' bad') : '') }, i < errs.length ? '★' : i + 1)));
     dial.dataset.p = phase;
     if (phase === 'run') {
       const vis = t < SHOW;
-      num.textContent = vis ? t.toFixed(2) : '. . .'; num.className = 'c7-num' + (vis ? '' : ' hid');
-      sub.textContent = vis ? 'Watch it go...' : 'Hidden. Keep counting.';
-      go.textContent = 'Stop'; say.textContent = `Try ${errs.length + 1} of ${TRIES}: stop at 7 seconds.`;
+      hidShown = !vis;
+      num.textContent = vis ? sec(t) : '. . .'; num.className = 'c7-num' + (vis ? '' : ' hid');
+      ctx.bind(sub, vis ? 'game.watch' : 'game.hidden');
+      ctx.bind(go, 'game.stop'); ctx.bind(say, 'game.tryPrompt', { n: errs.length + 1, total: TRIES });
     } else {
-      num.textContent = phase === 'idle' && errs.length === 0 ? '7.00' : last; num.className = 'c7-num';
-      sub.textContent = phase === 'idle' && errs.length === 0 ? 'Target' : errs.length ? `Average miss ${(sum() / errs.length).toFixed(2)} s` : '';
-      go.textContent = errs.length === 0 ? 'Start the clock' : `Start try ${errs.length + 1}`;
-      say.textContent = errs.length === 0 ? 'The clock hides after 2 seconds. Count in your head.' : `Pass mark: average miss under ${PASS.toFixed(1)} s.`;
+      num.textContent = phase === 'idle' && errs.length === 0 ? sec(TARGET) : errs.length ? ctx.t('game.seconds', { v: sec(lastT) }) : ''; num.className = 'c7-num';
+      if (phase === 'idle' && errs.length === 0) ctx.bind(sub, 'game.target');
+      else if (errs.length) ctx.bind(sub, 'game.avgMiss', { v: sec(sum() / errs.length) });
+      else { unbind(sub); sub.textContent = ''; }
+      if (errs.length === 0) ctx.bind(go, 'game.start'); else ctx.bind(go, 'game.startTry', { n: errs.length + 1 });
+      if (errs.length === 0) ctx.bind(say, 'game.intro'); else resultLine();
     }
-    ctx.hud('Try', `${Math.min(errs.length + (phase === 'run' ? 1 : 0), TRIES)}/${TRIES}`);
-    ctx.hud('Avg miss', errs.length ? `${(sum() / errs.length).toFixed(2)} s` : '-');
+    ctx.hud('hud.try', `${Math.min(errs.length + (phase === 'run' ? 1 : 0), TRIES)}/${TRIES}`);
+    ctx.hud('hud.avgMiss', errs.length ? ctx.t('game.seconds', { v: sec(sum() / errs.length) }) : '-');
   }
 
   /** The one player action: start the clock, then stop it. */
@@ -54,32 +67,32 @@ export default function countToSeven(ctx: Ctx): Instance {
     if (phase === 'run') {
       const err = Math.abs(t - TARGET);
       errs.push(err); phase = 'idle';
-      last = `${t.toFixed(2)} s`;
+      lastT = t;
       ctx.sfx(err <= PASS ? 'good' : 'bad');
-      say.textContent = `${t.toFixed(2)} s: ${err < 0.005 ? 'perfect!' : (t < TARGET ? 'early' : 'late') + ' by ' + err.toFixed(2) + ' s'}`;
       if (errs.length >= TRIES) {
         const avg = sum() / TRIES, win = avg <= PASS;
         const score = Math.round(errs.reduce((a, e) => a + Math.max(0, 100 - e * 150), 0));
-        ctx.finish({ result: win ? 'win' : 'lose', score, title: win ? 'Born with a watch' : 'Time slipped by', detail: `Average miss ${avg.toFixed(2)} s over ${TRIES} tries; the pass mark is ${PASS.toFixed(1)} s.` });
+        ctx.finish({ result: win ? 'win' : 'lose', score, title: win ? 'game.winTitle' : 'game.loseTitle', detail: 'game.summary', params: { avg: sec(avg), count: TRIES, pass: sec(PASS, 1) } });
       }
-      const keep = say.textContent; render(); say.textContent = keep;
+      render();
     } else { phase = 'run'; t = 0; ctx.sfx('tap'); render(); }
   }
   function update(dt: number): void {
     if (phase !== 'run') return;
     t += dt;
     const vis = t < SHOW;
-    num.textContent = vis ? t.toFixed(2) : '. . .'; num.className = 'c7-num' + (vis ? '' : ' hid');
-    if (!vis && sub.textContent !== 'Hidden. Keep counting.') render();
+    num.textContent = vis ? sec(t) : '. . .'; num.className = 'c7-num' + (vis ? '' : ' hid');
+    if (!vis && !hidShown) render();
   }
   ctx.on(go, 'pointerdown', (e) => { e.preventDefault(); press(); });
   ctx.on(go, 'click', (e) => { if (e.detail === 0) press(); });
   ctx.keys({ ' ': (d) => d && press(), Enter: (d) => d && press() });
+  ctx.onLang(render);
   ctx.loop(update, () => {});
 
   return {
     destroy() {},
-    reset() { phase = 'idle'; t = 0; errs = []; last = ''; render(); },
+    reset() { phase = 'idle'; t = 0; errs = []; lastT = 0; hidShown = false; render(); },
     probe: () => ({ phase, tries: errs.length, t: Math.round(t * 100) / 100 }),
     play(kind) {
       for (let n = 0; n < TRIES && !ctx.finished; n++) {

@@ -1,0 +1,53 @@
+{
+  "how": "Dört farklı sembol seç ve Kilidi dene düğmesine bas. Kilit kaçının tam isabet (doğru yerde), kaçının yanlış yerde olduğunu söyler. Kasayı en fazla yedi denemede aç.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "1–6 tuşları"
+      ],
+      "action": "Sembol yerleştir"
+    },
+    {
+      "keys": [
+        "Yuvaya dokun",
+        "Geri tuşu"
+      ],
+      "action": "Sembolü kaldır"
+    },
+    {
+      "keys": [
+        "Düğme",
+        "Enter"
+      ],
+      "action": "Kilidi dene"
+    }
+  ],
+  "hud": {
+    "triesLeft": "Kalan deneme"
+  },
+  "game": {
+    "tryLock": "Kilidi dene",
+    "note": "Dolu ● = doğru sembol, doğru yer. ○ = doğru sembol, yanlış yer. Semboller asla tekrarlanmaz.",
+    "exact": "{n} tam isabet",
+    "misplaced": "{n} yanlış yerde",
+    "place": "Yerleştir: {sym}",
+    "clear": "Kaldır: {sym}",
+    "emptySlot": "Boş yuva",
+    "winTitle": "Kasa açıldı",
+    "winSummary": {
+      "one": "Şifre {count} denemede kırıldı.",
+      "other": "Şifre {count} denemede kırıldı."
+    },
+    "loseTitle": "Kasa kapalı kaldı",
+    "loseSummary": "Şifre şuydu: {code}."
+  },
+  "sym": {
+    "star": "yıldız",
+    "moon": "ay",
+    "sun": "güneş",
+    "cross": "haç",
+    "diamond": "elmas",
+    "triangle": "üçgen"
+  }
+}

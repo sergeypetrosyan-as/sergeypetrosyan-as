@@ -1,0 +1,37 @@
+{
+  "how": "Steer the diamond lantern through the moon's shots (red discs marked with an X) and slip through the gaps in each ring. Survive forty-five seconds until dawn; three hits put the lantern out.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Steer (or WASD)"
+    },
+    {
+      "keys": [
+        "Drag"
+      ],
+      "action": "Slide the lantern with a finger or mouse"
+    }
+  ],
+  "hud": {
+    "lantern": "Lantern",
+    "dawnIn": "Dawn in",
+    "seconds": "{n}s"
+  },
+  "game": {
+    "winTitle": "Dawn breaks",
+    "winDetail": {
+      "one": "The lantern lasted the whole night with {hp} of {count} life left.",
+      "other": "The lantern lasted the whole night with {hp} of {count} lives left."
+    },
+    "loseTitle": "The moon wins this night",
+    "loseDetail": {
+      "one": "The lantern went out after {secs} of {count} second.",
+      "other": "The lantern went out after {secs} of {count} seconds."
+    }
+  }
+}

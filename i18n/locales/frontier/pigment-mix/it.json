@@ -1,0 +1,57 @@
+{
+  "how": "Fai scorrere cocciniglia, osso e fuliggine per ottenere un colore uguale al campione del tramonto. Conta solo la proporzione dei tre, e hai tre tentativi per campione.",
+  "controls": [
+    {
+      "keys": [
+        "Trascina",
+        "←",
+        "→"
+      ],
+      "action": "Dosa un pigmento"
+    },
+    {
+      "keys": [
+        "Confronta"
+      ],
+      "action": "Valuta la miscela"
+    }
+  ],
+  "hud": {
+    "swatch": "Campione",
+    "tries": "Tentativi"
+  },
+  "game": {
+    "swatch": "Campione del tramonto",
+    "swatchAria": "Campione del tramonto da riprodurre",
+    "mix": "La tua miscela",
+    "triAria": "Grafico triangolare: dove si trova la tua miscela tra i tre pigmenti",
+    "pigments": {
+      "cochineal": "Cocciniglia",
+      "bone": "Osso",
+      "soot": "Fuliggine"
+    },
+    "amount": {
+      "cochineal": "Quantità di cocciniglia",
+      "bone": "Quantità di osso",
+      "soot": "Quantità di fuliggine"
+    },
+    "match": "Confronta",
+    "tri": {
+      "red": "rosso",
+      "light": "chiaro",
+      "dark": "scuro"
+    },
+    "rules": "Fai scorrere i pigmenti finché la miscela non corrisponde al campione. Conta solo la proporzione, e il triangolo mostra dove si trova la tua miscela.",
+    "matched": "Centrato! Somiglianza {pct}%.",
+    "miss": {
+      "tooLight": "Somiglianza {pct}%, serve almeno {need}%. Troppo chiaro: aggiungi fuliggine o cocciniglia.",
+      "tooDark": "Somiglianza {pct}%, serve almeno {need}%. Troppo scuro: aggiungi osso.",
+      "tooRed": "Somiglianza {pct}%, serve almeno {need}%. Troppo rosso: aggiungi osso o fuliggine.",
+      "notRed": "Somiglianza {pct}%, serve almeno {need}%. Poco rosso: aggiungi cocciniglia."
+    },
+    "loseTitle": "Il tramonto è sfuggito",
+    "loseSummary": "Tre errori sul campione {swatch}. Confronta i campioni e regola un pigmento alla volta.",
+    "winTitle": "Ogni tramonto riprodotto",
+    "winSummary": "Quattro campioni riprodotti, ognuno più severo del precedente."
+  }
+}

@@ -56,20 +56,25 @@ export default function powderPush(ctx: Ctx): Instance {
   function load(): void {
     build(); start = { pl, kegs: kegs.slice() }; hist = [];
     budget += Math.ceil(sol.length * 0.9) + 25; // budget carries over, so spare moves are rewarded
-    note.textContent = `Yard ${yard + 1} of ${YARDS.length}: push ${kegs.length} kegs onto the stars.`;
+    status();
     hud(); draw();
   }
-  function hud(): void { ctx.hud('Yard', `${yard + 1}/${YARDS.length}`); ctx.hud('Moves left', budget - moves); }
+  function hud(): void { ctx.hud('hud.yard', `${yard + 1}/${YARDS.length}`); ctx.hud('hud.movesLeft', budget - moves); }
+  /** The note under the yard: progress, or a warning when a keg is stuck in a corner. */
+  function status(stuck = false): void {
+    if (stuck) ctx.bind(note, 'game.wedged');
+    else ctx.bind(note, 'game.yardGoal', { yard: yard + 1, total: YARDS.length, count: kegs.length });
+  }
   const dead = () => kegs.some((k) => !goals.includes(k) && [0, 2].some((a) => [1, 3].some((b) => !free(nb(k, a)) && !free(nb(k, b)))));
   function after(): void {
     moves++; hud(); draw();
     if (goals.every((g) => kegs.includes(g))) {
       score += 100 + (budget - moves); ctx.sfx('good');
-      if (yard + 1 >= YARDS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'Yard cleared', detail: `All ${YARDS.length} yards cleared with ${budget - moves} moves to spare.` }); return; }
+      if (yard + 1 >= YARDS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { total: YARDS.length, count: budget - moves } }); return; }
       yard++; load(); return;
     }
-    if (moves >= budget) { ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'Fuse burned out', detail: `Out of moves in yard ${yard + 1} with ${goals.filter((g) => kegs.includes(g)).length} of ${goals.length} kegs placed.` }); return; }
-    note.textContent = dead() ? 'A keg is wedged in a corner. Undo it (costs a move).' : `Yard ${yard + 1} of ${YARDS.length}: push ${kegs.length} kegs onto the stars.`;
+    if (moves >= budget) { ctx.sfx('lose'); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { yard: yard + 1, placed: goals.filter((g) => kegs.includes(g)).length, count: goals.length } }); return; }
+    status(dead());
   }
   /** The one player action: step, pushing a keg if one is in the way. */
   function move(d: number): boolean {
@@ -120,7 +125,7 @@ export default function powderPush(ctx: Ctx): Instance {
     ...Object.fromEntries(Object.entries(KEY).map(([k, d]) => [k, (down: boolean) => { if (down) move(d); }])),
     z: (down) => { if (down) undo(); }, r: (down) => { if (down) restart(); },
   });
-  ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: 'ArrowUp', label: '↑' }, { key: 'ArrowDown', label: '↓' }, { key: 'ArrowRight', label: '→' }, { key: 'z', label: 'Undo', wide: true }, { key: 'r', label: 'Restart (+9)', wide: true }]);
+  ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: 'ArrowUp', label: '↑' }, { key: 'ArrowDown', label: '↓' }, { key: 'ArrowRight', label: '→' }, { key: 'z', label: 'pad.undo', wide: true }, { key: 'r', label: 'pad.restart', wide: true }]);
   ctx.on(cv.el, 'pointerdown', (e) => {
     const p = cv.pt(e), ox = (cv.w - W * CELL) / 2, oy = (cv.h - H * CELL) / 2;
     const dx = p.x - ox - (pl % W) * CELL - 25, dy = p.y - oy - Math.floor(pl / W) * CELL - 25;

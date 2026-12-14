@@ -1,0 +1,69 @@
+{
+  "how": "Escolha uma engrenagem na bandeja e toque num pino para colocá-la entre o motor e a engrenagem-alvo. Engrenagens acopladas invertem o sentido e mudam a velocidade conforme os dentes; ponha o trem para rodar para testar.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Escolha uma engrenagem e depois um pino para colocá-la"
+    },
+    {
+      "keys": [
+        "Rodar"
+      ],
+      "action": "Testar o trem (três testes por máquina)"
+    }
+  ],
+  "hud": {
+    "machine": "Máquina",
+    "runsLeft": "Testes"
+  },
+  "game": {
+    "trayAria": "Bandeja de engrenagens",
+    "run": "Rodar o trem",
+    "goal": {
+      "one": "A engrenagem-alvo ({count} dente) deve girar {rate} em relação ao motor",
+      "many": "A engrenagem-alvo ({count} dentes) deve girar {rate} em relação ao motor",
+      "other": "A engrenagem-alvo ({count} dentes) deve girar {rate} em relação ao motor"
+    },
+    "motorAria": {
+      "one": "Motor, {count} dente",
+      "many": "Motor, {count} dentes",
+      "other": "Motor, {count} dentes"
+    },
+    "goalAria": {
+      "one": "Engrenagem-alvo, {count} dente",
+      "many": "Engrenagem-alvo, {count} dentes",
+      "other": "Engrenagem-alvo, {count} dentes"
+    },
+    "pegGear": {
+      "one": "Engrenagem de {count} dente; toque para remover",
+      "many": "Engrenagem de {count} dentes; toque para remover",
+      "other": "Engrenagem de {count} dentes; toque para remover"
+    },
+    "pegCompound": "Engrenagem de entrada {a} e saída {b}; toque para remover",
+    "emptyPeg": "Pino vazio",
+    "motorTag": "MOTOR",
+    "goalTag": "ALVO",
+    "trayGear": {
+      "one": "Engrenagem de {count} dente",
+      "many": "Engrenagem de {count} dentes",
+      "other": "Engrenagem de {count} dentes"
+    },
+    "trayCompound": "Engrenagem composta: {a} dentes de entrada, {b} de saída",
+    "intro": "Escolha uma engrenagem na bandeja e depois um pino. Toque numa engrenagem colocada para recolhê-la.",
+    "runsTrue": "O alvo gira {rate}. A máquina {level} funciona direito.",
+    "jam": "As engrenagens travam: uma toca duas motrizes. Dê a cada engrenagem uma só entrada.",
+    "wrongRate": "O alvo gira {rate}, mas precisa de {target}.",
+    "noReach": "O motor nunca chega à engrenagem-alvo.",
+    "winTitle": "O trem roda redondo",
+    "winDetail": {
+      "one": "A máquina entregou a velocidade e o sentido certos.",
+      "many": "As {count} máquinas entregaram a velocidade e o sentido certos.",
+      "other": "As {count} máquinas entregaram a velocidade e o sentido certos."
+    },
+    "loseTitle": "O trem emperrou",
+    "loseDetail": "Máquina {level}: acabaram os testes antes de o alvo girar {rate}."
+  }
+}

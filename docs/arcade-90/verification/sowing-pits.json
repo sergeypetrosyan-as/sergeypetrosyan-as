@@ -3,8 +3,8 @@
   "title": "Sowing Pits",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:38:59.270Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:54.941Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/sowing-pits/"
+      "detail": "http://localhost:5408/games/sowing-pits/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1920,\"title\":\"Both rivals beaten\",\"detail\":\"You won 25 to 5 against the Sharp rival.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1920,\"title\":\"game.winTitle\",\"detail\":\"rivals.sharp.won\",\"params\":{\"you\":25,\"rival\":5}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The rival took the pits\",\"detail\":\"6 to 24 against the Apprentice.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"rivals.apprentice.lost\",\"params\":{\"you\":6,\"rival\":24}}"
     },
     {
       "name": "mobile first screen fits",

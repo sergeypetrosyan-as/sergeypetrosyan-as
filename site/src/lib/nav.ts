@@ -1,3 +1,5 @@
+import { bindText } from '../../../i18n/src';
+
 /** Sticky-nav state, mobile menu and the active-section indicator. */
 export function initNav(): void {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
@@ -7,7 +9,7 @@ export function initNav(): void {
 
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('.sr-only')!.textContent = open ? 'Close menu' : 'Menu';
+    bindText(toggle.querySelector('.sr-only')!, open ? 'nav.closeMenu' : 'nav.menu');
     menu.classList.toggle('is-open', open);
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));

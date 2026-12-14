@@ -1,10 +1,12 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng, shuffle } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
 /** Compass Maze: the maze is dark. You feel the walls of cells you stand in, and a compass points at the exit. */
 const SIZES = [7, 9, 11];
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0]; // N E S W, bit = 1 << dir
-const NAMES = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+/** Bearing ids, clockwise from north; shown through the keys dir.<id>. */
+const NAMES = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 
 export default function compassMaze(ctx: Ctx): Instance {
   const cv = ctx.canvas(480, 560);
@@ -37,7 +39,7 @@ export default function compassMaze(ctx: Ctx): Instance {
     path = solve(); shortest = path.length - 1; budget = Math.ceil(shortest * 2.4) + 6; bump = 0;
     hud();
   }
-  function hud(): void { ctx.hud('Maze', `${lv + 1}/${SIZES.length}`); ctx.hud('Steps left', budget - steps); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.maze', `${lv + 1}/${SIZES.length}`); ctx.hud('hud.stepsLeft', budget - steps); ctx.hud('common:score', score); }
   /** The one player action: step in direction d (0 N, 1 E, 2 S, 3 W). */
   function move(d: number): void {
     if (ctx.finished) return;
@@ -45,11 +47,11 @@ export default function compassMaze(ctx: Ctx): Instance {
     px += DX[d]; py += DY[d]; steps++; seen[py * n + px] = true; ctx.sfx('tap');
     if (px === n - 1 && py === n - 1) {
       score += 300 + (budget - steps) * 10; hud(); ctx.sfx('good');
-      if (lv + 1 >= SIZES.length) { ctx.finish({ result: 'win', score, title: 'Out of the dark', detail: `All ${SIZES.length} mazes escaped. The last one took ${steps} steps.` }); return; }
+      if (lv + 1 >= SIZES.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { total: SIZES.length, count: steps } }); return; }
       lv++; build(); return;
     }
     hud();
-    if (steps >= budget) ctx.finish({ result: 'lose', score, title: 'Lost in the dark', detail: `You ran out of steps in maze ${lv + 1}.` });
+    if (steps >= budget) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { n: lv + 1 } });
   }
   function draw(): void {
     if (bump > 0) bump--;
@@ -68,7 +70,7 @@ export default function compassMaze(ctx: Ctx): Instance {
     }
     g.strokeStyle = c.ember; g.lineWidth = 2; g.strokeRect(ox, oy, 440, 440);
     // exit door marker at the bottom-right edge
-    g.fillStyle = c.rose; g.font = '700 16px "Zilla Slab", serif'; g.textAlign = 'right'; g.fillText('EXIT ▶', ox + 440, oy + 440 + 20);
+    g.fillStyle = c.rose; g.font = canvasFont('700 16px "Zilla Slab", serif'); g.textAlign = 'right'; g.fillText(ctx.t('game.exit'), ox + 440, oy + 440 + 20, 440);
     // player
     const pcx = ox + (px + 0.5) * cs, pcy = oy + (py + 0.5) * cs;
     g.fillStyle = c.bone; g.strokeStyle = c.ink; g.lineWidth = 2; g.beginPath(); g.arc(pcx + (bump % 4 < 2 && bump ? 3 : 0), pcy, cs * 0.28, 0, 7); g.fill(); g.stroke();
@@ -78,8 +80,8 @@ export default function compassMaze(ctx: Ctx): Instance {
     g.fillStyle = c.red; g.beginPath(); g.moveTo(cx + Math.cos(ang) * 30, cy + Math.sin(ang) * 30); g.lineTo(cx + Math.cos(ang + 2.5) * 12, cy + Math.sin(ang + 2.5) * 12); g.lineTo(cx + Math.cos(ang - 2.5) * 12, cy + Math.sin(ang - 2.5) * 12); g.fill();
     const deg = (Math.atan2(n - 1 - px, -(n - 1 - py)) * 180) / Math.PI; // 0 = north
     const dir = NAMES[Math.round(((deg + 360) % 360) / 45) % 8];
-    g.fillStyle = c.bone; g.textAlign = 'left'; g.font = '700 22px "Zilla Slab", serif'; g.fillText(`Exit lies ${dir}`, 112, 44);
-    g.fillStyle = c.ash; g.font = '600 15px "Public Sans", sans-serif'; g.fillText(`Steps ${steps} / ${budget}. Walls show once you have stood there.`, 112, 70);
+    g.fillStyle = c.bone; g.textAlign = 'left'; g.font = canvasFont('700 22px "Zilla Slab", serif'); g.fillText(ctx.t('game.exitLies', { dir: ctx.t(`dir.${dir}`) }), 112, 44, 360);
+    g.fillStyle = c.ash; g.font = canvasFont('600 15px "Public Sans", sans-serif'); g.fillText(ctx.t('game.steps', { steps, budget }), 112, 70, 360);
   }
   ctx.keys({
     ArrowUp: (d) => d && move(0), ArrowRight: (d) => d && move(1), ArrowDown: (d) => d && move(2), ArrowLeft: (d) => d && move(3),

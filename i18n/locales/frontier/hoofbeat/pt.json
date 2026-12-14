@@ -1,0 +1,51 @@
+{
+  "how": "Toque no ritmo dos cascos. No meio de cada compasso a batida se cala: continue tocando no mesmo ritmo. Seu erro médio nas batidas mudas precisa ficar abaixo do limite para ganhar o próximo cavalo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espaço"
+      ],
+      "action": "Batida de casco"
+    }
+  ],
+  "hud": {
+    "horse": "Cavalo",
+    "limit": "Limite",
+    "avgError": "Erro médio"
+  },
+  "game": {
+    "ms": "{ms} ms",
+    "beat": "batida",
+    "silent": "muda",
+    "tap": "Bater",
+    "miss": "errou",
+    "trotsOut": {
+      "dusty": "Poeira sai a trote",
+      "copper": "Cobre sai a trote",
+      "ember": "Brasa sai a trote",
+      "midnight": "Meia-Noite sai a trote"
+    },
+    "introNote": "Toque para começar. Marque cada batida; quando ficar mudo, mantenha o ritmo. Erro médio máximo: {limit} ms.",
+    "listen": "Ouça e acompanhe o ritmo",
+    "listenNote": "Primeiro as batidas soam. Depois vem o silêncio: continue.",
+    "silentNow": "Silêncio: mantenha o ritmo",
+    "silentNote": "Seus toques ainda contam.",
+    "steady": "Trote firme",
+    "wandered": "O trote desandou",
+    "roundNote": "Erro médio {avg} ms (limite {limit} ms).",
+    "loseTitle": "Perdeu o ritmo",
+    "outpaced": {
+      "dusty": "Poeira deixou seu ritmo para trás: {avg} ms de erro médio nas batidas mudas.",
+      "copper": "Cobre deixou seu ritmo para trás: {avg} ms de erro médio nas batidas mudas.",
+      "ember": "Brasa deixou seu ritmo para trás: {avg} ms de erro médio nas batidas mudas.",
+      "midnight": "Meia-Noite deixou seu ritmo para trás: {avg} ms de erro médio nas batidas mudas."
+    },
+    "winTitle": "Cavaleiro firme",
+    "winDetail": {
+      "one": "Você manteve o ritmo com {count} cavalo.",
+      "many": "Você manteve o ritmo com os {count} cavalos.",
+      "other": "Você manteve o ritmo com os {count} cavalos."
+    }
+  }
+}

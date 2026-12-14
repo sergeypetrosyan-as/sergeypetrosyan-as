@@ -1,0 +1,45 @@
+{
+  "how": "Glissez sur la carte pour tracer quelques rebords, puis touchez « Lâcher le sable ». Le sable dévale vos pentes : guidez assez de grains dans chaque godet pour remplir sa jauge. Trois niveaux.",
+  "controls": [
+    {
+      "keys": [
+        "Glisser"
+      ],
+      "action": "Tracer un rebord"
+    },
+    {
+      "keys": [
+        "Espace"
+      ],
+      "action": "Lâcher le sable"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Annuler le dernier rebord"
+    }
+  ],
+  "hud": {
+    "level": "Niveau",
+    "ledgesLeft": "Rebords restants",
+    "perCup": "Par godet"
+  },
+  "pad": {
+    "undo": "Retirer le rebord",
+    "release": "Lâcher le sable"
+  },
+  "game": {
+    "drawHint": "Glissez sur la carte pour tracer des rebords, puis lâchez le sable.",
+    "running": "Le sable s’écoule…",
+    "nextLevel": "Godets pleins. Niveau suivant…",
+    "winTitle": "Tous les godets sont pleins",
+    "winDetail": {
+      "one": "Les {levels} niveaux remplis avec {count} rebord de reste.",
+      "many": "Les {levels} niveaux remplis avec {count} rebords de reste.",
+      "other": "Les {levels} niveaux remplis avec {count} rebords de reste."
+    },
+    "loseTitle": "Le sable a filé",
+    "loseDetail": "Niveau {level} : les godets contenaient {counts} grains sur {quota} chacun."
+  }
+}

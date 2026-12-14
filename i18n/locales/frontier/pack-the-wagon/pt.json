@@ -1,0 +1,73 @@
+{
+  "how": "Toque nas mercadorias para carregar ou descarregar. Fique abaixo do limite do eixo, cubra o que a trilha exige, leve no máximo duas caixas frágeis e atinja o valor-alvo; depois toque em Partir.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "De 1 a 9"
+      ],
+      "action": "Carregar ou descarregar mercadoria"
+    },
+    {
+      "keys": [
+        "Botão",
+        "Enter"
+      ],
+      "action": "Partir"
+    }
+  ],
+  "hud": {
+    "trail": "Trilha",
+    "strikes": "Falhas"
+  },
+  "game": {
+    "setOff": "Partir",
+    "axleAria": "Carga do eixo",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "CRAC! {w}/{mx} kg",
+    "status": "Precisa de: {needs}. Frágil (!) máx. {max}: você tem {have}. Valor {value}/{target}.",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! Frágil",
+    "loaded": "CARREGADO",
+    "trailIntro": "Trilha {n}: leve pelo menos {target} de valor sem quebrar o eixo.",
+    "crossed": "Trilha vencida.",
+    "whySnapped": "O eixo quebrou com {w} kg (limite {limit}).",
+    "whyFragile": "Caixas frágeis demais: tudo se espatifou.",
+    "without": {
+      "water": "Você partiu sem água para a trilha.",
+      "food": "Você partiu sem comida para a trilha.",
+      "tool": "Você partiu sem ferramentas para a trilha."
+    },
+    "whyValue": "Só {value} de valor; a trilha exigia {target}.",
+    "strike": "Falha.",
+    "winTitle": "Carroça em casa, inteira",
+    "winSummary": {
+      "one": "Três trilhas vencidas com {count} falha.",
+      "many": "Três trilhas vencidas com {count} de falhas.",
+      "other": "Três trilhas vencidas com {count} falhas."
+    },
+    "loseTitle": "Encalhado na trilha"
+  },
+  "kind": {
+    "water": "Água",
+    "food": "Comida",
+    "tool": "Ferramenta",
+    "trade": "Comércio"
+  },
+  "goods": {
+    "waterBarrel": "Barril de água",
+    "canteens": "Cantis",
+    "flourSack": "Saco de farinha",
+    "saltPork": "Carne salgada",
+    "jamJars": "Potes de geleia",
+    "plough": "Arado",
+    "ropeCoil": "Rolo de corda",
+    "lantern": "Lampião",
+    "rifle": "Carabina",
+    "mirror": "Espelho",
+    "blankets": "Cobertores",
+    "coffee": "Café",
+    "saddle": "Sela",
+    "medicine": "Remédios"
+  }
+}

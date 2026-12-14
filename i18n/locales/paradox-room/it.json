@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "title": "PARADOX ROOM",
+    "description": "PARADOX ROOM: un'avventura enigmistica negli spazi impossibili. Ribalta piccole stanze di un quarto di giro alla volta, così che le pareti diventino pavimenti, e trova la strada nella Casa disegnata per contenere una domanda."
+  },
+  "a11y": {
+    "view": "Vista di gioco di PARADOX ROOM. La riga di stato sotto l'obiettivo descrive cosa sta accadendo.",
+    "objective": "Obiettivo",
+    "roomRecord": "Registro della stanza",
+    "pad": "Comandi di movimento",
+    "walkAway": "Cammina allontanandoti",
+    "walkLeft": "Cammina a sinistra",
+    "walkToward": "Cammina verso di te",
+    "walkRight": "Cammina a destra"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Ricarica la pagina per continuare.",
+    "fatal": "PARADOX ROOM non può avviarsi in questo browser: serve WebGL 2 o un canvas 2D, e nessuno dei due è disponibile. Prova un altro browser o riattiva l'accelerazione hardware."
+  },
+  "notes": {
+    "noWebgl": "WebGL 2 non è disponibile in questo browser, quindi la Casa è disegnata nella più semplice vista piana.",
+    "viewLost": "La vista 3D è andata persa, quindi la Casa ora è disegnata nella più semplice vista piana.",
+    "cannotSave": "In questo browser non è possibile salvare i progressi.",
+    "noSave": "Il salvataggio non è disponibile in questo browser: i progressi durano finché non chiudi la scheda."
+  },
+  "title": {
+    "tagline": "Il pavimento è questione di punti di vista.",
+    "premise": "Ilse Varga disegnò una casa che non riuscì mai a finire di misurare. Ogni stanza ti dà ragione, poi gira di un quarto e ti dà torto. Porta la lanterna, ribalta le stanze e lascia che una parete diventi il pavimento che ti serve.",
+    "continue": "Continua: {id} {name}",
+    "start": "Entra nella prima stanza",
+    "readEnding": "Rileggi il finale"
+  },
+  "menu": {
+    "openPlans": "Apri le piante dei capitoli",
+    "howTo": "Come funzionano i ribaltamenti",
+    "backToTitle": "Torna al frontespizio"
+  },
+  "controls": {
+    "caption": "Comandi",
+    "walk": "Cammina (anche con le frecce)",
+    "roll": "Ribalta la stanza a sinistra o a destra",
+    "pitch": "Porta giù la parete vicina o lontana",
+    "use": "Usa una leva o un interruttore",
+    "undo": "Annulla una mossa",
+    "restart": "Ricomincia la stanza",
+    "hint": "Chiedi un suggerimento a Ilse",
+    "view": "Ruota un po' la visuale",
+    "pause": "Pausa",
+    "mute": "Disattiva l'audio"
+  },
+  "select": {
+    "heading": "Piante della Casa del Paradosso",
+    "locked": "Non ancora rilevata",
+    "ready": "Pronta per il rilievo",
+    "solved": {
+      "one": "Risolta in {count} mossa",
+      "many": "Risolta in {count} mosse",
+      "other": "Risolta in {count} mosse"
+    },
+    "solvedNoCount": "Risolta",
+    "noteFound": "Nota trovata",
+    "noteHiddenTitle": "In questa stanza è nascosta una nota a margine",
+    "noteHiddenMark": "qui c'è una nota nascosta?",
+    "levelAria": "{id} {name}. {status}.",
+    "ariaNoteFound": "Nota a margine trovata.",
+    "ariaNoteHidden": "Qui è nascosta una nota a margine.",
+    "sheet": "Tavola",
+    "sheetValue": "Casa del Paradosso, tutti i piani",
+    "roomsSolved": "Stanze risolte",
+    "marginNotes": "Note a margine",
+    "ofTotal": "{n} su {total}"
+  },
+  "chapters": {
+    "foldedHall": {
+      "name": "La sala ribaltata",
+      "blurb": "La gravità gira sul piano."
+    },
+    "stairwell": {
+      "name": "La tromba delle scale che non c'è",
+      "blurb": "Gira anche la profondità. Le leve prendono il comando."
+    },
+    "mirrorHouse": {
+      "name": "La casa degli specchi",
+      "blurb": "Le stanze ricordano il proprio orientamento."
+    }
+  },
+  "levels": {
+    "firstFold": {
+      "name": "Primo ribaltamento",
+      "objective": "Raggiungi il cancello. Un pilastro sbarra la strada.",
+      "intro": "La Casa comincia come una semplice sala. Premi Q o F per ruotare la stanza di un quarto di giro.",
+      "hints": [
+        "Il pilastro occupa il pavimento, ma ogni parete può diventare pavimento.",
+        "Continua a girare nello stesso verso. Ogni ribaltamento ti fa cadere sul nuovo pavimento."
+      ]
+    },
+    "twoAxioms": {
+      "name": "Due assiomi",
+      "objective": "Raccogli entrambi gli assiomi, poi raggiungi il cancello.",
+      "intro": "Gli assiomi sono i fatti su cui è costruita la Casa. Il cancello resta sigillato finché non li possiedi tutti.",
+      "hints": [
+        "Un assioma è in un angolo del soffitto: una parete può portarti fin lì.",
+        "La piastra a pressione apre la porta nel divisorio. Basta salirci sopra."
+      ]
+    },
+    "quietCorners": {
+      "name": "Angoli quieti",
+      "objective": "Raccogli l'assioma, poi raggiungi il cancello.",
+      "intro": "Quando un ribaltamento ti lascia senza pavimento sotto i piedi, cadi su quello nuovo. Sfruttalo.",
+      "hints": [
+        "Certi angoli si raggiungono solo cadendo da una parte all'altra della stanza.",
+        "Ribalta la stanza così che la parete accanto all'assioma diventi il pavimento, poi raggiungilo a piedi."
+      ]
+    },
+    "theBox": {
+      "name": "La scatola",
+      "objective": "Raccogli l'assioma, poi raggiungi il cancello.",
+      "intro": "Le stanze hanno anche una parete vicina e una lontana. X e V inclinano la stanza verso di te o lontano.",
+      "hints": [
+        "Ora anche la parete lontana e quella vicina possono fare da pavimento.",
+        "Inclina la stanza, poi guarda cosa ti permette di raggiungere il nuovo pavimento."
+      ]
+    },
+    "leverRoom": {
+      "name": "La stanza delle leve",
+      "objective": "Raccogli entrambi gli assiomi, poi raggiungi il cancello. I ribaltamenti liberi sono bloccati: usa le leve.",
+      "intro": "Certe stanze non si lasciano girare a mano. Le leve lo fanno per te: mettiti accanto a una e premi E o Spazio.",
+      "hints": [
+        "Ogni leva esegue sempre lo stesso ribaltamento. Leggi la barra sulla base prima di tirarla.",
+        "Tirare una leva può farti cadere su un'altra parete. Da lì cerca la leva successiva."
+      ]
+    },
+    "seam": {
+      "name": "Cucitura",
+      "objective": "Raccogli l'assioma, poi raggiungi il cancello. Una porta sbarra la strada.",
+      "intro": "Gli interruttori sono reversibili. Azionane uno e la porta che controlla si apre o si chiude.",
+      "hints": [
+        "L'interruttore è un quadrato chiaro. Mettiti sopra o accanto e premi E.",
+        "Una porta aperta è spazio vuoto; una porta chiusa è parete solida. Ribalta di conseguenza."
+      ]
+    },
+    "twoRooms": {
+      "name": "Due stanze",
+      "objective": "Raccogli l'assioma, poi raggiungi il cancello.",
+      "intro": "Gli anelli impressi sono portali. Ogni stanza ricorda il proprio orientamento mentre sei altrove.",
+      "hints": [
+        "Sotto un anello può non esserci pavimento finché la sua stanza non viene ribaltata.",
+        "Ribalta la stanza lontana mentre ci sei dentro, poi torna indietro attraverso l'anello."
+      ]
+    },
+    "throughMargin": {
+      "name": "Attraverso il margine",
+      "objective": "Raccogli entrambi gli assiomi, poi raggiungi il cancello.",
+      "intro": "Qui le stanze si ribaltano in ogni direzione, e un anello porta ancora dove portava.",
+      "hints": [
+        "Ribalta ogni stanza mentre ci sei dentro: l'altra conserva il proprio orientamento.",
+        "L'assioma della prima stanza si raggiunge cadendo, non camminando."
+      ]
+    },
+    "lastQuestion": {
+      "name": "L'ultima domanda",
+      "objective": "Raccogli tutti gli assiomi, poi raggiungi il cancello. Da che parte è giù?",
+      "intro": "Tutto ciò che hai imparato, in due stanze.",
+      "hints": [
+        "Una piastra, una volta calpestata, resta premuta. Scopri cosa apre.",
+        "Attraverserai l'anello due volte. Ogni stanza conserva l'orientamento in cui la lasci."
+      ]
+    }
+  },
+  "rooms": {
+    "hall": "La sala",
+    "dividedHall": "La sala divisa",
+    "margin": "Un margine",
+    "quietHall": "La sala quieta",
+    "box": "La scatola",
+    "leverRoom": "La stanza delle leve",
+    "seam": "La cucitura",
+    "nearRoom": "Stanza vicina",
+    "farRoom": "Stanza lontana",
+    "firstRoom": "Prima stanza",
+    "secondRoom": "Seconda stanza",
+    "study": "Lo studio",
+    "question": "La domanda"
+  },
+  "hud": {
+    "turns": "Mosse",
+    "shortestKnown": "Minimo noto",
+    "yourBest": "Il tuo record",
+    "marginNote": "Nota a margine",
+    "room": "Stanza",
+    "noteFound": "Trovata",
+    "noteHidden": "Nascosta qui",
+    "progress": {
+      "one": "{held} assioma su {count} in mano",
+      "many": "{held} assiomi su {count} in mano",
+      "other": "{held} assiomi su {count} in mano"
+    },
+    "noAxioms": "Nessun assioma in questa stanza. Il cancello è aperto.",
+    "allHeld": "Hai tutti gli assiomi. Raggiungi il cancello.",
+    "hintNo": "Suggerimento {stage} di {total}",
+    "hintAnnounce": "Suggerimento {stage} di {total}: {text}"
+  },
+  "rail": {
+    "fold": {
+      "rollL": {
+        "label": "Verso sinistra",
+        "title": "Ribalta la stanza: la parete sinistra diventa il pavimento"
+      },
+      "rollR": {
+        "label": "Verso destra",
+        "title": "Ribalta la stanza: la parete destra diventa il pavimento"
+      },
+      "pitchA": {
+        "label": "Vicina giù",
+        "title": "Inclina la stanza: la parete vicina diventa il pavimento"
+      },
+      "pitchB": {
+        "label": "Lontana giù",
+        "title": "Inclina la stanza: la parete lontana diventa il pavimento"
+      }
+    },
+    "foldsGroup": "Ribaltamenti",
+    "actionsGroup": "Azioni",
+    "lockedNote": "Qui non si ribalta a mano. Usa le leve.",
+    "use": "Usa",
+    "useTitle": "Usa la leva o l'interruttore evidenziato",
+    "undo": "Annulla",
+    "undoTitle": "Annulla l'ultima mossa",
+    "restartTitle": "Ricomincia questa stanza",
+    "hint": "Aiuto",
+    "hintsLeft": {
+      "one": "Aiuto, ne resta {count}",
+      "many": "Aiuto, ne restano {count}",
+      "other": "Aiuto, ne restano {count}"
+    },
+    "hintIn": {
+      "one": "Aiuto tra {count} s",
+      "many": "Aiuto tra {count} s",
+      "other": "Aiuto tra {count} s"
+    },
+    "noHintsLeft": "Aiuti esauriti",
+    "menu": "Menu",
+    "menuTitle": "Menu di pausa"
+  },
+  "prompt": {
+    "pullLever": "Tira la leva",
+    "lever": {
+      "rollL": "ribalta la stanza a sinistra",
+      "rollR": "ribalta la stanza a destra",
+      "pitchA": "porta giù la parete vicina",
+      "pitchB": "porta giù la parete lontana"
+    },
+    "switchOn": "Accendi l'interruttore",
+    "switchOff": "Spegni l'interruttore",
+    "doorWillOpen": "si aprirà una porta",
+    "doorWillClose": "la porta si chiuderà"
+  },
+  "reasons": {
+    "wall": "Una parete sbarra la strada.",
+    "void": "Lì non c'è pavimento.",
+    "edge": "La stanza finisce lì.",
+    "nofloor": "Il ribaltamento non trova un pavimento.",
+    "farside": "Dall'altra parte non c'è pavimento. Prima ribalta quella stanza.",
+    "doorway": "C'è qualcosa sulla soglia.",
+    "locked": "Questa stanza non si ribalta a mano. Trova una leva.",
+    "fallback": "Così non funziona."
+  },
+  "msg": {
+    "fold": "La stanza gira.",
+    "foldFall": "La stanza gira e tu cadi sul nuovo pavimento.",
+    "noteFound": "Una nota a margine, in una grafia accurata. Salvata.",
+    "axiomHeld": "Assioma {held} di {total} in mano.",
+    "axiomLast": "Assioma {total} di {total}. Il cancello è aperto.",
+    "plate": "La piastra scatta. Qualcosa si apre.",
+    "switchOn": "Interruttore acceso. Una porta si apre.",
+    "switchOff": "Interruttore spento. Una porta si chiude.",
+    "portal": "Attraverso l'anello.",
+    "sealed": {
+      "one": "Il cancello è sigillato. Manca {count} assioma.",
+      "many": "Il cancello è sigillato. Mancano {count} assiomi.",
+      "other": "Il cancello è sigillato. Mancano {count} assiomi."
+    },
+    "restarted": "Stanza ricominciata.",
+    "undone": "Annullato.",
+    "nothingToUndo": "Niente da annullare.",
+    "nothingToUse": "Qui non c'è niente da usare.",
+    "soundMuted": "Audio disattivato.",
+    "soundOn": "Audio attivato.",
+    "gateOpens": "Il cancello si apre.",
+    "noHintsLeft": "Non restano suggerimenti per questa stanza. Ricominciala dalle piante dei capitoli per averne di nuovi.",
+    "hintCooldown": {
+      "one": "Il prossimo suggerimento sarà pronto tra {count} secondo.",
+      "many": "Il prossimo suggerimento sarà pronto tra {count} secondi.",
+      "other": "Il prossimo suggerimento sarà pronto tra {count} secondi."
+    },
+    "searchTooLarge": "Da qui la ricerca è troppo vasta. Prova ad annullare qualche mossa.",
+    "unsolvable": "Questa disposizione non si può più risolvere. Annulla (Z) o ricomincia (R).",
+    "noWayForward": "Da qui non si va avanti. Annulla (Z) o ricomincia (R).",
+    "contextLost": "La scheda grafica ha smesso di disegnare. In attesa che riprenda.",
+    "contextRestored": "La vista è tornata.",
+    "viewLost": "La vista 3D è andata persa. Si continua nella vista piana."
+  },
+  "hints": {
+    "generic": "Guarda cosa diventerebbe raggiungibile con un ribaltamento.",
+    "shortest": {
+      "one": "Da qui la via più breve è ancora {count} mossa; la prossima: {kind}.",
+      "many": "Da qui la via più breve è di altre {count} mosse; la prossima: {kind}.",
+      "other": "Da qui la via più breve è di altre {count} mosse; la prossima: {kind}."
+    },
+    "kindWalk": "camminare",
+    "kindFold": "ribaltare la stanza",
+    "kindUse": "usare una leva o un interruttore",
+    "next": {
+      "one": "{action} ({key}). Poi ancora {count} mossa.",
+      "many": "{action} ({key}). Poi altre {count} mosse.",
+      "other": "{action} ({key}). Poi altre {count} mosse."
+    }
+  },
+  "describe": {
+    "stepRight": "Fai un passo a destra",
+    "stepLeft": "Fai un passo a sinistra",
+    "stepAway": "Fai un passo allontanandoti",
+    "stepToward": "Fai un passo verso di te",
+    "keysRight": "D / Destra",
+    "keysLeft": "A / Sinistra",
+    "keysAway": "W / Su",
+    "keysToward": "S / Giù",
+    "keysUse": "E / Spazio",
+    "fold": "Ribalta: {what}",
+    "foldName": {
+      "rollL": "gira la stanza perché la parete sinistra diventi il pavimento",
+      "rollR": "gira la stanza perché la parete destra diventi il pavimento",
+      "pitchA": "inclina la stanza perché la parete vicina diventi il pavimento",
+      "pitchB": "inclina la stanza perché la parete lontana diventi il pavimento"
+    },
+    "pullLever": "Tira la leva di ribaltamento",
+    "flipSwitch": "Aziona l'interruttore"
+  },
+  "pause": {
+    "title": "In pausa",
+    "sub": "La Casa aspetta. Nulla si muove mentre pensi.",
+    "restartRoom": "Ricomincia questa stanza",
+    "leave": "Esci al frontespizio"
+  },
+  "settings": {
+    "volume": "Volume",
+    "volumeAria": "Volume generale",
+    "mute": "Disattiva l'audio",
+    "effects": "Effetti di camera (animazione del ribaltamento, ondeggiamento, scossoni)",
+    "contrast": "Contorni ad alto contrasto",
+    "quality": "Qualità grafica",
+    "qualityOptions": {
+      "auto": "Automatica",
+      "low": "Bassa",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "qualityFlat": "La vista piana non ha opzioni grafiche.",
+    "qualityAuto": "Scelta automatica per questo dispositivo: {name}.",
+    "qualityInUse": "In uso: {name}.",
+    "textSize": "Dimensione del testo",
+    "textSizes": {
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Grande"
+    },
+    "progress": "Progressi",
+    "erase": "Cancella stanze risolte e note",
+    "eraseConfirm": "Clicca di nuovo per cancellare",
+    "eraseNote": "Cancella le stanze risolte e le note a margine. Le impostazioni restano.",
+    "erased": "Progressi cancellati.",
+    "close": "Chiudi le impostazioni"
+  },
+  "howTo": {
+    "title": "Come funzionano i ribaltamenti",
+    "rules": {
+      "floor": "<b>Stai su un pavimento.</b> Il basso è la parete su cui la stanza è adagiata. Ci cammini in quattro direzioni; non ti arrampichi e non salti mai.",
+      "nothing": "<b>Non puoi mettere piede sul nulla.</b> Un quadrato illuminato segna ogni passo possibile. Una croce chiara segna una via chiusa.",
+      "fold": "<b>Un ribaltamento gira la stanza di un quarto di giro.</b> Una parete diventa il pavimento. Se poi sotto di te non c'è nulla, cadi verso il nuovo basso finché non atterri.",
+      "refused": "<b>Nessun pavimento? Il ribaltamento non avviene.</b> Non si perde nulla.",
+      "objects": "<b>Gli assiomi</b> (cristalli rosa) aprono il cancello. <b>Le leve</b> ribaltano una stanza per te. <b>Gli interruttori</b> aprono e chiudono le porte; <b>le piastre</b> restano premute.",
+      "portals": "<b>I portali</b> (anelli scintillanti con una lettera) collegano due stanze. Ogni stanza ricorda com'era girata quando l'hai lasciata.",
+      "stuck": "<b>Bloccato?</b> Annulla con <kbd>Z</kbd>, ricomincia con <kbd>R</kbd> o chiedi un suggerimento a Ilse con <kbd>H</kbd>."
+    },
+    "back": "Torna alla Casa"
+  },
+  "complete": {
+    "dialog": "Stanza risolta",
+    "headline": "{name}: risolta",
+    "sub": "Si apre il cancello, e con lui la stanza successiva.",
+    "newBest": "È il tuo miglior conteggio per questa stanza.",
+    "sheet": "Tavola",
+    "folds": "Ribaltamenti",
+    "hintsUsed": "Suggerimenti usati",
+    "result": "Risultato",
+    "matched": "Pari al minimo",
+    "over": {
+      "one": "{count} in più",
+      "many": "{count} in più",
+      "other": "{count} in più"
+    },
+    "next": "Vai alla stanza successiva",
+    "finish": "Completa la Casa",
+    "replay": "Rigioca questa stanza"
+  },
+  "ending": {
+    "lastGate": "L'ultimo cancello si apre. Dietro non c'è altro che la pianta su cui la Casa fu disegnata.",
+    "foldsFlat": "Ogni stanza si ripiega e si fa piana. Ogni parete si distende accanto al pavimento su cui era sempre stata in piedi.",
+    "ilseLine": "Sul margine dell'ultima pagina Ilse Varga ha lasciato una riga: «La stanza che non ho saputo finire non è mai stata un luogo. Era una domanda. Da che parte è il basso, per te?»",
+    "allNotes": "E nel margine più stretto, tre note di suo pugno: «Il basso è dove scegli di stare. Scegli con gentilezza.»",
+    "someNotes": "Note a margine trovate: {found} su {total}. Le altre sono ancora ripiegate da qualche parte nella Casa.",
+    "foldAgain": "Ripiegala ancora, quando vuoi.",
+    "page": "Pagina {page} di {total}",
+    "turnPage": "Volta pagina",
+    "skip": "Vai al frontespizio"
+  }
+}

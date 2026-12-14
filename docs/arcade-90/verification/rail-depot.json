@@ -3,8 +3,8 @@
   "title": "Rail Depot",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:36:10.569Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:21.837Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/rail-depot/"
+      "detail": "http://localhost:5407/games/rail-depot/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"Depot kept moving\",\"detail\":\"Three shifts without an overflow; 128 crates sent.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":128}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Yard overflowing\",\"detail\":\"Cargo spilled onto the main line in shift 1. 0 crates were sent.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"shift\":1,\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

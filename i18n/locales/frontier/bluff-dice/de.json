@@ -1,0 +1,66 @@
+{
+  "how": "Du und ein Gegner haltet je drei verdeckte Würfel. Biete, wie viele Würfel einer Augenzahl auf dem ganzen Tisch liegen, dann erhöhe oder deck einen Bluff auf. Wer falschliegt, verliert einen Würfel; wer zuerst alle drei verliert, verliert das Spiel.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "Augenzahl"
+      ],
+      "action": "Gebot wählen"
+    },
+    {
+      "keys": [
+        "Bieten"
+      ],
+      "action": "Gebot abgeben"
+    },
+    {
+      "keys": [
+        "Bluff aufdecken"
+      ],
+      "action": "Das letzte Gebot anfechten"
+    }
+  ],
+  "hud": {
+    "yourDice": "Deine Würfel",
+    "rivalDice": "Gegnerwürfel",
+    "rounds": "Runden"
+  },
+  "game": {
+    "rival": "Gegner",
+    "yourDiceNote": "Deine Würfel (nur du siehst sie)",
+    "rivalDiceAria": "Würfel des Gegners",
+    "yourDiceAria": "Deine Würfel",
+    "fewer": "Weniger",
+    "more": "Mehr",
+    "callBluff": "Bluff aufdecken",
+    "nextRound": "Nächste Runde",
+    "hiddenDie": "Verdeckter Würfel",
+    "dieAria": "Würfel zeigt {face}",
+    "faceAria": "Augenzahl {face}",
+    "bidButton": "Biete {n} × {face}",
+    "youOpen": "Du eröffnest das Bieten.",
+    "youBidStatus": "Dein Gebot: {n} × {face}",
+    "rivalBids": "Gegner bietet: {n} × {face}. Erhöhe oder deck auf.",
+    "rivalThinks": "Du bietest {n} × {face}. Der Gegner überlegt…",
+    "hint": {
+      "one": "Auf dem Tisch liegt {count} Würfel. Du hast {mine} mit Augenzahl {face}; erwarte etwa {expect} auf dem Tisch.",
+      "other": "Auf dem Tisch liegen {count} Würfel. Du hast {mine} mit Augenzahl {face}; erwarte etwa {expect} auf dem Tisch."
+    },
+    "youCallStands": "Du deckst auf. Auf dem Tisch: {real} × {face}, Gebot war {bid} – das Gebot hält. Du verlierst einen Würfel.",
+    "youCallBluff": "Du deckst auf. Auf dem Tisch: {real} × {face}, Gebot war {bid} – ein Bluff. Der Gegner verliert einen Würfel.",
+    "rivalCallStands": "Der Gegner deckt auf. Auf dem Tisch: {real} × {face}, Gebot war {bid} – das Gebot hält. Der Gegner verliert einen Würfel.",
+    "rivalCallBluff": "Der Gegner deckt auf. Auf dem Tisch: {real} × {face}, Gebot war {bid} – ein Bluff. Du verlierst einen Würfel.",
+    "winTitle": "Nerven aus Stahl",
+    "winSummary": {
+      "one": "Der Gegner hat keine Würfel mehr. Dir bleibt {count} Würfel.",
+      "other": "Der Gegner hat keine Würfel mehr. Dir bleiben {count} Würfel."
+    },
+    "loseTitle": "Durchschaut",
+    "loseSummary": {
+      "one": "Du hast nach {count} Runde alle Würfel verloren.",
+      "other": "Du hast nach {count} Runden alle Würfel verloren."
+    }
+  }
+}

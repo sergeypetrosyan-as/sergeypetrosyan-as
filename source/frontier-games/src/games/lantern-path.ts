@@ -28,28 +28,28 @@ export default function lanternPath(ctx: Ctx): Instance {
     .lp-lives{display:flex;gap:6px;align-items:center;font:600 .9rem var(--mw-font-slab);color:var(--mw-ash)}
     .lp-lives b{font-size:1.1rem;color:var(--mw-rose)}.lp-lives b.off{color:var(--mw-umber)}
   `);
-  const lives_ = h('div', { class: 'lp-lives', 'aria-label': 'Lanterns left' });
+  const lives_ = ctx.bindAttr(h('div', { class: 'lp-lives' }), 'aria-label', 'game.lanternsLeft');
   ctx.root.append(style, h('div', { class: 'lp' }, h('div', { class: 'lp-board' }, grid, rays), lives_, btn, say));
 
   const xy = (i: number): [number, number] => [i % N, Math.floor(i / N)];
-  function hud(): void { ctx.hud('Route', `${round + 1}/${LENS.length}`); ctx.hud('Lanterns', lives); ctx.hud('Score', score);
-    lives_.replaceChildren('Lanterns:', ...Array.from({ length: LIVES }, (_, i) => h('b', { class: i < lives ? '' : 'off' }, i < lives ? '✦' : '✧'))); }
+  function hud(): void { ctx.hud('hud.route', `${round + 1}/${LENS.length}`); ctx.hud('hud.lanterns', lives); ctx.hud('common:score', score);
+    lives_.replaceChildren(ctx.t('game.lanternsLabel'), ...Array.from({ length: LIVES }, (_, i) => h('b', { class: i < lives ? '' : 'off' }, i < lives ? '✦' : '✧'))); }
   function render(): void {
     const shown = phase === 'show' ? Math.floor((t - LEAD) / BEAT) : -1; // index of the tile lit right now
     const litNow = phase === 'show' && t >= LEAD && (t - LEAD) % BEAT < BEAT * 0.8 ? path[shown] : -1;
     grid.replaceChildren(...Array.from({ length: N * N }, (_, i) => {
       const walked = phase !== 'show' && path.indexOf(i) >= 0 && path.indexOf(i) < pos;
       const cls = ['lp-c', i === litNow ? 'lit' : '', walked ? 'walked' : '', i === bad ? 'bad' : '', phase === 'input' && i === path[0] && pos === 0 ? 'start' : ''].filter(Boolean).join(' ');
-      return h('button', { class: cls, type: 'button', 'data-i': i, 'aria-label': `Tile ${(i % N) + 1}, ${Math.floor(i / N) + 1}`, onclick: () => step(i) }, i === litNow ? '✦' : walked ? '✦' : i === bad ? '✕' : cls.includes('start') ? '★' : '');
+      return h('button', { class: cls, type: 'button', 'data-i': i, 'aria-label': ctx.t('game.tileAria', { x: (i % N) + 1, y: Math.floor(i / N) + 1 }), onclick: () => step(i) }, i === litNow ? '✦' : walked ? '✦' : i === bad ? '✕' : cls.includes('start') ? '★' : '');
     }));
     const upto = phase === 'show' ? Math.min(path.length - 1, shown) : pos - 1;
     const pts = path.slice(0, Math.max(0, upto + 1)).map((i) => { const [x, y] = xy(i); return `${x + 0.5},${y + 0.5}`; }).join(' ');
     rays.replaceChildren(h('polyline', { points: pts, fill: 'none', stroke: 'var(--mw-rose)', 'stroke-width': 0.07, 'stroke-dasharray': '0.14 0.18', 'stroke-linecap': 'round' }));
-    btn.textContent = phase === 'show' ? 'Skip preview' : 'Show the route again (-1 lantern)';
+    btn.textContent = ctx.t(phase === 'show' ? 'game.skip' : 'game.showAgain');
   }
   function begin(): void {
     phase = 'show'; t = 0; pos = 0; bad = -1;
-    say.textContent = 'Watch the lanterns: they light the route one tile at a time.'; render();
+    ctx.bind(say, 'game.watch'); render();
   }
   function makePath(len: number): number[] {
     for (let tries = 0; tries < 500; tries++) {
@@ -69,11 +69,11 @@ export default function lanternPath(ctx: Ctx): Instance {
     if (ctx.finished || phase !== 'input') return;
     if (i === path[pos]) {
       pos++; ctx.sfx('tap');
-      if (pos >= path.length) { score += path.length * 100 + lives * 50; phase = 'done'; doneKind = 'ok'; doneT = 0; ctx.sfx('good'); say.textContent = 'Route walked!'; hud(); }
+      if (pos >= path.length) { score += path.length * 100 + lives * 50; phase = 'done'; doneKind = 'ok'; doneT = 0; ctx.sfx('good'); ctx.bind(say, 'game.walked'); hud(); }
     } else {
       lives--; bad = i; ctx.sfx('bad'); hud();
-      if (lives <= 0) { render(); ctx.finish({ result: 'lose', score, title: 'The lanterns went out', detail: `You lost the route on path ${round + 1} of ${LENS.length}.` }); return; }
-      say.textContent = 'Wrong tile. The route lights again.'; phase = 'done'; doneKind = 'bad'; doneT = 0;
+      if (lives <= 0) { render(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { route: round + 1, total: LENS.length } }); return; }
+      ctx.bind(say, 'game.wrongTile'); phase = 'done'; doneKind = 'bad'; doneT = 0;
     }
     render();
   }
@@ -83,7 +83,7 @@ export default function lanternPath(ctx: Ctx): Instance {
     if (phase === 'show') { t = LEAD + BEAT * path.length + TAIL; return; }
     if (phase !== 'input') return;
     lives--; hud(); ctx.sfx('bad');
-    if (lives <= 0) { ctx.finish({ result: 'lose', score, title: 'The lanterns went out', detail: 'You spent your last lantern on a second look.' }); return; }
+    if (lives <= 0) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseLook' }); return; }
     begin();
   }
   function update(dt: number): void {
@@ -92,18 +92,19 @@ export default function lanternPath(ctx: Ctx): Instance {
       const before = Math.floor((t - LEAD) / BEAT), was = t >= LEAD && (t - LEAD) % BEAT < BEAT * 0.8;
       t += dt;
       const now = Math.floor((t - LEAD) / BEAT), is = t >= LEAD && (t - LEAD) % BEAT < BEAT * 0.8;
-      if (t >= LEAD + BEAT * path.length + TAIL) { phase = 'input'; pos = 0; say.textContent = 'Now walk the route from the start tile (★).'; render(); return; }
+      if (t >= LEAD + BEAT * path.length + TAIL) { phase = 'input'; pos = 0; ctx.bind(say, 'game.walkNow'); render(); return; }
       if (before !== now || was !== is) { if (is) ctx.sfx('tick'); render(); }
     } else if (phase === 'done') {
       doneT += dt;
       if (doneKind === 'bad' && doneT > 0.7) begin();
       else if (doneKind === 'ok' && doneT > FLASH) {
         round++;
-        if (round >= LENS.length) { round = LENS.length - 1; ctx.finish({ result: 'win', score, title: 'Every route remembered', detail: `You walked all ${LENS.length} routes with ${lives} lanterns to spare.` }); return; }
+        if (round >= LENS.length) { round = LENS.length - 1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { total: LENS.length, count: lives } }); return; }
         path = makePath(LENS[round]); hud(); begin();
       }
     }
   }
+  ctx.onLang(() => { if (path.length) { hud(); render(); } }); // the lantern row, tile labels and button are composed at render time
   ctx.loop(update, () => {});
 
   return {

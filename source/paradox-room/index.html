@@ -28,11 +28,11 @@
       </symbol>
     </defs>
   </svg>
-  <canvas id="view" role="img" aria-label="PARADOX ROOM game view. The status line below the objective describes what is happening."></canvas>
+  <canvas id="view" role="img" data-i18n-attr="aria-label:a11y.view" aria-label="PARADOX ROOM game view. The status line below the objective describes what is happening."></canvas>
 
   <div id="hud" class="hud hidden">
     <header class="hud-top" id="hudTop">
-      <section class="sheet slip" aria-label="Objective">
+      <section class="sheet slip" data-i18n-attr="aria-label:a11y.objective" aria-label="Objective">
         <span class="clip" aria-hidden="true"></span>
         <h1 class="slip-title"><span class="sheet-no" id="hudLevel"></span><span id="hudName"></span></h1>
         <p id="hudChapter" class="slip-chapter"></p>
@@ -40,12 +40,12 @@
         <p class="progress"><span id="hudGlyphs" class="gems" aria-hidden="true"></span><span id="hudProgress"></span></p>
         <p id="hudHint" class="pencil hidden"></p>
       </section>
-      <table class="sheet titleblock hud-block" aria-label="Room record">
+      <table class="sheet titleblock hud-block" data-i18n-attr="aria-label:a11y.roomRecord" aria-label="Room record">
         <tbody>
-          <tr><th scope="row">Turns</th><td id="hudTurns">0</td></tr>
+          <tr><th scope="row" data-i18n="hud.turns">Turns</th><td id="hudTurns">0</td></tr>
           <tr><th scope="row" id="hudRefLabel">Shortest known</th><td id="hudRef"></td></tr>
-          <tr id="hudNoteRow"><th scope="row">Margin note</th><td id="hudNote"></td></tr>
-          <tr><th scope="row">Room</th><td id="hudRoom" class="tb-room"></td></tr>
+          <tr id="hudNoteRow"><th scope="row" data-i18n="hud.marginNote">Margin note</th><td id="hudNote"></td></tr>
+          <tr><th scope="row" data-i18n="hud.room">Room</th><td id="hudRoom" class="tb-room"></td></tr>
         </tbody>
       </table>
     </header>
@@ -54,11 +54,11 @@
       <div id="prompt" class="prompt hidden"></div>
     </div>
     <footer class="hud-bottom" id="hudBottom">
-      <div class="pad" id="pad" role="group" aria-label="Movement pad">
-        <button type="button" class="pad-btn up" data-move="away" aria-label="Walk away from you">&#9650;</button>
-        <button type="button" class="pad-btn left" data-move="left" aria-label="Walk left">&#9664;</button>
-        <button type="button" class="pad-btn down" data-move="toward" aria-label="Walk toward you">&#9660;</button>
-        <button type="button" class="pad-btn right" data-move="right" aria-label="Walk right">&#9654;</button>
+      <div class="pad" id="pad" role="group" data-i18n-attr="aria-label:a11y.pad" aria-label="Movement pad">
+        <button type="button" class="pad-btn up" data-move="away" data-i18n-attr="aria-label:a11y.walkAway" aria-label="Walk away from you">&#9650;</button>
+        <button type="button" class="pad-btn left" data-move="left" data-i18n-attr="aria-label:a11y.walkLeft" aria-label="Walk left">&#9664;</button>
+        <button type="button" class="pad-btn down" data-move="toward" data-i18n-attr="aria-label:a11y.walkToward" aria-label="Walk toward you">&#9660;</button>
+        <button type="button" class="pad-btn right" data-move="right" data-i18n-attr="aria-label:a11y.walkRight" aria-label="Walk right">&#9654;</button>
       </div>
       <div class="rail" id="actions"></div>
     </footer>
@@ -70,7 +70,7 @@
   <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
   <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
   <style>
-    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
+    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
     #arcade-back:hover,#arcade-back:focus-visible{opacity:1;background:rgba(114,21,29,.92);border-color:#E96B74}
     #arcade-back:focus-visible{outline:2px solid #E96B74;outline-offset:2px}
   </style>

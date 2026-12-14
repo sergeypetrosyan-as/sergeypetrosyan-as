@@ -20,6 +20,8 @@ export interface GObj {
 }
 
 export interface Room {
+  /** Translation key (rooms.<key>); `name` stays the English source. */
+  key: string;
   name: string;
   w: number;
   h: number;
@@ -32,6 +34,8 @@ export interface Level {
   id: string;
   chapter: number;
   index: number; // 0-based global index
+  /** Translation key (levels.<key>.*); the English text below stays the source. */
+  key: string;
   name: string;
   objective: string;
   intro: string;
@@ -73,6 +77,7 @@ export type ActionResult = { ok: true; state: GState; events: GEvent[] } | { ok:
 
 export interface LevelDef {
   id: string;
+  key?: string;
   chapter: number;
   name: string;
   objective: string;
@@ -80,5 +85,5 @@ export interface LevelDef {
   hints: string[];
   links?: Record<string, string>;
   secret?: string[]; // portal letters that are secret portals
-  rooms: { name: string; free: FoldKind[]; layers: string[][] }[];
+  rooms: { key?: string; name: string; free: FoldKind[]; layers: string[][] }[];
 }

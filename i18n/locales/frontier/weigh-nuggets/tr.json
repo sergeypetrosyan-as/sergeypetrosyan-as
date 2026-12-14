@@ -1,0 +1,51 @@
+{
+  "how": "Külçelerden biri daha ağır bir sahtedir. Külçelere dokunarak onları sol ya da sağ kefeye koy, tart ve hangi tarafın indiğine bak. Tartı hakların bitmeden sahteyi göster.",
+  "controls": [
+    {
+      "keys": [
+        "Külçeye dokun"
+      ],
+      "action": "Sırayla: dışarıda, sol kefe, sağ kefe"
+    },
+    {
+      "keys": [
+        "Tart"
+      ],
+      "action": "Kefeleri karşılaştır"
+    },
+    {
+      "keys": [
+        "Sahteyi göster"
+      ],
+      "action": "Bir külçeyi suçla"
+    }
+  ],
+  "hud": {
+    "round": "Tur",
+    "weighingsLeft": "Kalan tartı"
+  },
+  "game": {
+    "weigh": "Tart",
+    "accuse": "Sahteyi göster",
+    "cancel": "Suçlamayı geri al",
+    "noteAccuse": "Daha ağır sandığın külçeye dokun. Yanlış tahmin oyunu bitirir.",
+    "notePlace": "Sahte olan daha ağır. Bir külçeye dokunarak onu sola, sağa ya da geri gönder. Kefelerde eşit sayıda külçe olmalı.",
+    "markLeft": "Sol ◀",
+    "markRight": "▶ Sağ",
+    "nuggetOff": "Külçe {n}, terazi dışında",
+    "nuggetLeft": "Külçe {n}, sol kefe",
+    "nuggetRight": "Külçe {n}, sağ kefe",
+    "left": "Sol: {n}",
+    "right": "Sağ: {n}",
+    "logLevel": "{i}. {left} – {right}: denge, sahte terazide değil",
+    "logLeft": "{i}. {left} – {right}: sol iniyor ◀",
+    "logRight": "{i}. {left} – {right}: sağ iniyor ▶",
+    "loseTitle": "Sahte altın",
+    "loseDetail": "{n} numaralı külçe gerçekti. Sahtesi {fake} numaraydı.",
+    "winTitle": "Yılın ayarcısı",
+    "winDetail": {
+      "one": "Sahte, {total} külçe arasından {count} tartıda bulundu.",
+      "other": "Sahte, {total} külçe arasından {count} tartıda bulundu."
+    }
+  }
+}

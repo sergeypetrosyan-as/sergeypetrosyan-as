@@ -1,0 +1,44 @@
+{
+  "how": "Drag the lever (or press Up and Down) to set the pump rate so the tank stays inside the safe band while the town's demand rises and falls. Watch the forecast and survive three days.",
+  "controls": [
+    {
+      "keys": [
+        "Drag lever",
+        "↑ ↓"
+      ],
+      "action": "Faster or slower pump"
+    }
+  ],
+  "hud": {
+    "day": "Day",
+    "tank": "Tank"
+  },
+  "game": {
+    "full": "FULL",
+    "safe": "SAFE",
+    "empty": "EMPTY",
+    "pressure": "PRESSURE",
+    "forecast": "TOWN DEMAND (next {secs} s)",
+    "now": "now",
+    "demand": "demand",
+    "yourPump": "your pump",
+    "rate": "Pump rate {rate}",
+    "leverHint": "Drag the lever, or press ↑ ↓",
+    "dayN": "Day {day}",
+    "slower": "Slower",
+    "faster": "Faster",
+    "dryTitle": "Tank ran dry",
+    "overflowTitle": "Tank overflowed",
+    "burstTitle": "Pressure burst a pipe",
+    "thirsty": {
+      "one": "The town went thirsty on day {day} at {count} second.",
+      "other": "The town went thirsty on day {day} at {count} seconds."
+    },
+    "flooded": {
+      "one": "Water flooded the yard on day {day} at {count} second.",
+      "other": "Water flooded the yard on day {day} at {count} seconds."
+    },
+    "winTitle": "Three days held",
+    "winDetail": "The tank stayed in the band through every swing."
+  }
+}

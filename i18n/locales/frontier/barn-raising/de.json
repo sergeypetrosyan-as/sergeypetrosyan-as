@@ -1,0 +1,71 @@
+{
+  "how": "Tippe die Arbeiten in der Reihenfolge an, in der sie gebaut werden sollen. Eine Arbeit braucht ihre Voraussetzungen zuerst und muss bis zu ihrem Stichtag fertig sein. Drei Scheunen, vier Fehler erlaubt.",
+  "controls": [
+    {
+      "keys": [
+        "Arbeit antippen"
+      ],
+      "action": "Als Nächstes bauen"
+    },
+    {
+      "keys": [
+        "Gebaute Arbeit antippen"
+      ],
+      "action": "Sie und alle späteren zurücknehmen"
+    }
+  ],
+  "hud": {
+    "barn": "Scheune",
+    "built": "Gebaut",
+    "mistakes": "Fehler"
+  },
+  "job": {
+    "footing": "Fundament",
+    "posts": "Pfosten",
+    "frame": "Gerüst",
+    "floor": "Boden",
+    "walls": "Wände",
+    "rafters": "Sparren",
+    "roof": "Dach",
+    "doors": "Tore",
+    "loft": "Heuboden",
+    "paint": "Anstrich"
+  },
+  "jobShort": {
+    "footing": "Fund.",
+    "posts": "Pfost.",
+    "frame": "Gerüst",
+    "floor": "Boden",
+    "walls": "Wände",
+    "rafters": "Sparr.",
+    "roof": "Dach",
+    "doors": "Tore",
+    "loft": "Heub.",
+    "paint": "Anstr."
+  },
+  "game": {
+    "intro": "Tageslineal: Tippe unten eine Arbeit an, um sie als Nächstes zu bauen. Tippe eine gebaute an, um sie und alle späteren zurückzunehmen.",
+    "segAria": "{job}, Tag {from} bis {to}. Entfernen",
+    "day": "Tag {n}",
+    "dayOf": "Tag {n} von {total}",
+    "dur": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    },
+    "due": "fällig Tag {n}",
+    "after": "nach {jobs}",
+    "noPre": "keine Voraussetzung",
+    "start": "Beginne mit einer Arbeit, die nichts vorher braucht.",
+    "rejectedNeeds": "Abgelehnt: „{job}“ braucht zuerst „{pre}“.",
+    "rejectedLate": "Abgelehnt: „{job}“ wäre an Tag {day} fertig, nach dem Stichtag {due}.",
+    "built": "„{job}“ gebaut, Tag {day}.",
+    "next": "Scheune {n} steht. Die nächste ist größer.",
+    "loseTitle": "Die Scheune ist eingestürzt",
+    "loseDetail": "Zu viele Arbeiten in falscher Reihenfolge oder nach dem Stichtag gebaut.",
+    "winTitle": "Die Scheune steht",
+    "winDetail": {
+      "one": "Alle {total} Scheunen stehen, mit {count} Fehler.",
+      "other": "Alle {total} Scheunen stehen, mit {count} Fehlern."
+    }
+  }
+}

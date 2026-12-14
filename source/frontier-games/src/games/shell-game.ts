@@ -1,4 +1,5 @@
 import { makeRng, rint } from '../core/rng';
+import { canvasFont } from '../../../../i18n/src';
 import type { Ctx, Instance, Result } from '../core/types';
 
 /** Shell Game: watch the nugget cup through a shuffle that speeds up, then pick it. Six rounds, two misses allowed. */
@@ -13,37 +14,37 @@ export default function shellGame(ctx: Ctx): Instance {
   let round = 0, misses = 0, score = 0, phase: Phase = 'show', t = 0, n = 3, nugget = 0, chosen = -1, won = false;
   let order: number[] = [];                                  // order[slot] = cup id
   let queue: [number, number][] = [], cur: [number, number] | null = null;
-  let msg = '';
+  let msg = ''; // a translation key of this game, translated at draw time
 
   const slotX = (s: number) => 240 + (s - (n - 1) / 2) * Math.min(130, 400 / n);
   const slotOf = (id: number) => order.indexOf(id);
-  function hud(): void { ctx.hud('Round', `${Math.min(round + 1, ROUNDS)}/${ROUNDS}`); ctx.hud('Misses', `${misses}/${MISSES}`); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.round', `${Math.min(round + 1, ROUNDS)}/${ROUNDS}`); ctx.hud('hud.misses', `${misses}/${MISSES}`); ctx.hud('common:score', score); }
   function begin(): void {
     n = CUPS[round]; order = Array.from({ length: n }, (_, i) => i); nugget = rint(rand, 0, n - 1); chosen = -1;
     queue = []; let last = -1;
     for (let k = 0; k < SWAPS[round]; k++) { let a = rint(rand, 0, n - 1), b = rint(rand, 0, n - 1); while (b === a || (a * 10 + b === last)) { a = rint(rand, 0, n - 1); b = rint(rand, 0, n - 1); } queue.push([a, b]); last = a * 10 + b; }
-    phase = 'show'; t = 0; cur = null; msg = 'Memorise the nugget, then cover it.'; hud();
+    phase = 'show'; t = 0; cur = null; msg = 'game.memorise'; hud();
   }
   /** The one player action: choose the cup in slot s. */
   function pick(s: number): void {
     if (ctx.finished || phase !== 'pick' || s < 0 || s >= n) return;
     chosen = s; won = order[s] === nugget; phase = 'reveal'; t = 0;
-    if (won) { score += 100 + round * 25; ctx.sfx('good'); msg = 'Found it!'; } else { misses++; ctx.sfx('bad'); msg = 'Empty. The nugget was under the other cup.'; }
+    if (won) { score += 100 + round * 25; ctx.sfx('good'); msg = 'game.found'; } else { misses++; ctx.sfx('bad'); msg = 'game.missed'; }
     hud();
   }
   /** Cover the nugget and start the shuffle. */
-  function start(): void { if (ctx.finished || phase !== 'show') return; phase = 'shuffle'; t = 0; cur = queue.shift() ?? null; msg = 'Follow it...'; ctx.sfx('tap'); }
+  function start(): void { if (ctx.finished || phase !== 'show') return; phase = 'shuffle'; t = 0; cur = queue.shift() ?? null; msg = 'game.follow'; ctx.sfx('tap'); }
   const prog = () => (cur ? Math.min(1, t / DUR[round]) : 0);
   function update(dt: number): void {
     if (ctx.finished) return;
     t += dt;
     if (phase === 'shuffle') {
       if (cur && t >= DUR[round]) { const [a, b] = cur; [order[a], order[b]] = [order[b], order[a]]; cur = queue.shift() ?? null; t = 0; ctx.sfx('tick'); }
-      if (!cur) { phase = 'pick'; t = 0; msg = 'Which cup hides the nugget?'; }
+      if (!cur) { phase = 'pick'; t = 0; msg = 'game.whichCup'; }
     } else if (phase === 'reveal' && t > 1.5) {
-      if (misses >= MISSES) { ctx.finish({ result: 'lose', score, title: 'Out-hustled', detail: `Two wrong picks. You got through ${round + (won ? 1 : 0)} of ${ROUNDS} rounds.` }); return; }
+      if (misses >= MISSES) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { n: round + (won ? 1 : 0), count: ROUNDS } }); return; }
       round++;
-      if (round >= ROUNDS) { ctx.finish({ result: 'win', score, title: 'Eyes like a hawk', detail: `All six rounds with ${misses} miss${misses === 1 ? '' : 'es'}.` }); return; }
+      if (round >= ROUNDS) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: misses } }); return; }
       begin();
     }
   }
@@ -76,10 +77,10 @@ export default function shellGame(ctx: Ctx): Instance {
       if (showNug && ((phase === 'show' && isN) || (phase === 'reveal' && (isN || s === chosen)))) lift = phase === 'show' ? Math.min(1, t * 4) * 56 : 56;
       if (showNug && isN) { g.fillStyle = C.collectible; g.strokeStyle = C.ink; g.lineWidth = 3; g.beginPath(); g.arc(x, yy - 14, 17, 0, 6.3); g.fill(); g.stroke(); g.fillStyle = C.ink; g.font = '700 16px "Zilla Slab", serif'; g.textAlign = 'center'; g.fillText('★', x, yy - 8); }
       cup(x, yy, s + 1, lift, phase === 'reveal' && s === chosen);
-      if (phase === 'reveal' && s === chosen) { g.fillStyle = won ? C.bone : C.red; g.font = '700 18px "Zilla Slab", serif'; g.textAlign = 'center'; g.fillText(won ? '✓ Found' : '✕ Empty', x, y + 40); }
+      if (phase === 'reveal' && s === chosen) { g.fillStyle = won ? C.bone : C.red; g.font = canvasFont('700 18px "Zilla Slab", serif'); g.textAlign = 'center'; g.fillText(ctx.t(won ? 'game.foundTag' : 'game.emptyTag'), x, y + 40, 120); }
     }
-    g.fillStyle = C.bone; g.font = '700 20px "Zilla Slab", serif'; g.textAlign = 'center'; g.fillText(msg, 240, 336);
-    g.fillStyle = C.ash; g.font = '600 14px "Public Sans", sans-serif'; g.fillText(phase === 'show' ? 'Tap anywhere or press Space to cover it' : phase === 'pick' ? 'Tap a cup, or press its number' : phase === 'shuffle' ? `Swaps left: ${queue.length + (cur ? 1 : 0)}` : '', 240, 366);
+    g.fillStyle = C.bone; g.font = canvasFont('700 20px "Zilla Slab", serif'); g.textAlign = 'center'; g.fillText(msg ? ctx.t(msg) : '', 240, 336, 460);
+    g.fillStyle = C.ash; g.font = canvasFont('600 14px "Public Sans", sans-serif'); g.fillText(phase === 'show' ? ctx.t('game.hintCover') : phase === 'pick' ? ctx.t('game.hintPick') : phase === 'shuffle' ? ctx.t('game.swapsLeft', { n: queue.length + (cur ? 1 : 0) }) : '', 240, 366, 460);
   }
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => {
     if (phase === 'show') { start(); return; }
@@ -87,7 +88,7 @@ export default function shellGame(ctx: Ctx): Instance {
     let best = -1, bd = 1e9; for (let s = 0; s < n; s++) { const d = Math.abs(p.x - slotX(s)); if (d < bd) { bd = d; best = s; } }
     if (bd < 60) pick(best);
   });
-  ctx.pad([{ key: ' ', label: 'Cover the nugget', wide: true }]);
+  ctx.pad([{ key: ' ', label: 'game.cover', wide: true }]);
   ctx.keys({ ' ': (d) => d && start(), ...Object.fromEntries([1, 2, 3, 4, 5].map((k) => [String(k), (d: boolean) => d && pick(k - 1)])) });
   ctx.loop(update, draw);
 

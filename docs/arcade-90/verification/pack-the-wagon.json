@@ -3,8 +3,8 @@
   "title": "Pack the Wagon",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:35:02.110Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:31.313Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/pack-the-wagon/"
+      "detail": "http://localhost:5410/games/pack-the-wagon/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"Wagon home safe\",\"detail\":\"Three trails crossed with 0 strikes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Stranded on the trail\",\"detail\":\"The axle snapped at 21 kg (limit 11).\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.whySnapped\",\"params\":{\"w\":21,\"limit\":11}}"
     },
     {
       "name": "mobile first screen fits",

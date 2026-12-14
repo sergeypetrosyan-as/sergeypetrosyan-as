@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN JUMP: CYBERWORLD",
+    "description": "MYSTICAL WESTERN JUMP: CYBERWORLD — un jeu de plateformes à défilement horizontal façon western mystique. Courez, sautez et écrasez vos ennemis à travers six niveaux dans trois mondes buggés pour reconstruire le Noyau Mystical Western."
+  },
+  "title": {
+    "story": "Une tempête numérique a fissuré le <b>Noyau Mystical Western</b> et l’a dispersé dans toute la ville. Vous êtes <b>Vee</b>, coursière à la visière lumineuse et aux bottes ultra-rapides. Ramenez les fragments à la maison.",
+    "menuAria": "Menu principal",
+    "start": "COMMENCER L’AVENTURE",
+    "continue": "CONTINUER",
+    "levelSelect": "CHOIX DU NIVEAU",
+    "howToPlay": "COMMENT JOUER",
+    "settings": "PARAMÈTRES",
+    "keys": "<kbd>←</kbd><kbd>→</kbd> courir · <kbd>Space</kbd> sauter · <kbd>Shift</kbd> sprinter · <kbd>E</kbd> interagir · <kbd>Esc</kbd> pause",
+    "progress": "TERMINÉS {cleared}/{levels} · ÉCLATS {shards}/{shardsTotal} · JETONS {tokens}/{tokensTotal}",
+    "progressBeaten": " · NOYAU RESTAURÉ"
+  },
+  "hud": {
+    "charge": "Charge",
+    "livesTitle": "Vies",
+    "voltsTitle": "Volts — 100 pour une vie supplémentaire",
+    "shardsTitle": "Éclats Mystical Western et jeton d’arcade",
+    "bossName": "LE SOUVERAIN DES PARASITES",
+    "shield": "BOUCLIER À IMPULSION",
+    "overdrive": "SURRÉGIME"
+  },
+  "touch": {
+    "run": "COURIR",
+    "jump": "SAUTER"
+  },
+  "toast": {
+    "oneUp": "+1 VIE"
+  },
+  "float": {
+    "checkpoint": "POINT DE CONTRÔLE",
+    "secret": "SECRET !",
+    "shard": "ÉCLAT {n}/{total}",
+    "token": "JETON D’ARCADE",
+    "shield": "BOUCLIER",
+    "overdrive": "SURRÉGIME"
+  },
+  "worlds": {
+    "downtown": "Centre-ville Mystical Western",
+    "factory": "Cyber-usine",
+    "glitch": "Dimension Bug"
+  },
+  "levels": {
+    "rooftopRun": {
+      "name": "Course sur les toits",
+      "intro": "Le premier fragment du Noyau est tombé quelque part au-delà des toits. Allez le chercher.",
+      "terminal": "OHM // Vee ! La Tempête de Parasites a fissuré le Noyau Mystical Western et l’a éparpillé dans la ville. Chaque quartier cache un fragment à sa porte de sortie. Cours vers la droite, saute sur tout ce qui bugue et attention à la chute."
+    },
+    "billboardHeights": {
+      "name": "Hauteurs des panneaux",
+      "intro": "Prenez les ascenseurs au-dessus du boulevard. Le deuxième fragment brille sur le toit le plus haut.",
+      "terminal": "OHM // Les panneaux cachent plus que des pubs. Les ascenseurs tournent en boucle, alors attends-les. Les sauteurs bondissent quand tu approches : retombe sur eux le premier."
+    },
+    "assemblyLine": {
+      "name": "Chaîne de montage",
+      "intro": "Les Parasites ont pris l’usine. Ne vous arrêtez pas et suivez les tapis.",
+      "terminal": "OHM // L’usine tourne aux Parasites maintenant. Les lasers clignotent avant de tirer. Les plaques fragiles s’effondrent si tu restes dessus, alors continue de courir. Les piquants, c’est que des pointes : saute par-dessus, jamais dessus."
+    },
+    "reactorCore": {
+      "name": "Cœur du réacteur",
+      "intro": "Le réacteur pulse par vagues. Lisez le rythme, passez entre les impulsions.",
+      "terminal": "OHM // Le sol du réacteur crache des arcs par vagues. Guette le grésillement d’alerte et passe entre les impulsions. Maintiens Shift pour sprinter si tu as besoin de vitesse."
+    },
+    "phaseShift": {
+      "name": "Déphasage",
+      "intro": "Passé l’usine, la ville n’a plus aucun sens. Fiez-vous au rythme, pas au sol.",
+      "terminal": "OHM // C’est ici que la Tempête a commencé. Les fantômes ne blessent que lorsqu’ils sont solides, et c’est seulement là que tu peux les écraser. Les blocs bug t’oublient au bout d’un instant. Ne t’arrête pas."
+    },
+    "staticThrone": {
+      "name": "Le Trône des Parasites",
+      "intro": "Le Souverain des Parasites détient le dernier fragment. Survivez à ses attaques et frappez son noyau.",
+      "terminal": "OHM // Le Souverain des Parasites détient le dernier fragment. Il frappe le sol, il arrose, il appelle des drones. Après une frappe, son noyau est exposé : saute dessus. Trois coups par phase. Tu peux le faire, Vee."
+    }
+  },
+  "levelSelect": {
+    "title": "CHOIX DU NIVEAU",
+    "back": "RETOUR",
+    "worldLabel": "MONDE {n} · {name}",
+    "gemsAria": "Éclats et jeton",
+    "notCleared": "Non terminé",
+    "locked": "Verrouillé"
+  },
+  "howto": {
+    "title": "COMMENT JOUER",
+    "controls": "Commandes",
+    "run": "Courir",
+    "jump": "Sauter. Maintenir pour sauter plus haut",
+    "sprint": "Sprinter",
+    "drop": "Descendre à travers une rambarde",
+    "read": "Lire un terminal",
+    "pauseCheckpoint": "Pause · Retour au point de contrôle",
+    "devices": "Les manettes fonctionnent aussi. Sur téléphone, passez en mode paysage et utilisez les boutons à l’écran.",
+    "rules": "Les règles",
+    "volts": "<b>Volts</b> : 100 rapportent une vie supplémentaire.",
+    "shards": "<b>Éclats Mystical Western</b> : trois par niveau, souvent hors du chemin principal. Ils comptent pour votre rang.",
+    "tokens": "<b>Jetons d’arcade</b> : un par niveau, caché dans une salle secrète. Trouvez les six pour débloquer Vee Rétro.",
+    "shield": "<b>Bouclier à impulsion</b> : bloque le prochain coup.",
+    "overdrive": "<b>Noyau de surrégime</b> : course plus rapide et double saut pendant 12 secondes.",
+    "prize": "<b>Blocs ?</b> : frappez-les par en dessous.",
+    "stomp": "Sautez sur les ennemis arrondis.",
+    "spiky": "Ne sautez jamais sur les rouges à piquants.",
+    "secrets": "Certains murs sont creux. Si une brèche paraît suspecte, entrez dedans.",
+    "gotIt": "COMPRIS"
+  },
+  "settings": {
+    "title": "PARAMÈTRES",
+    "music": "Musique",
+    "sfx": "Effets sonores",
+    "mute": "Couper tout le son",
+    "reducedMotion": "Réduire les animations (ni secousses ni clignotements)",
+    "timer": "Afficher le chrono de speedrun",
+    "touch": "Commandes tactiles",
+    "touchAuto": "Automatique",
+    "touchOn": "Toujours afficher",
+    "touchOff": "Masquer",
+    "skin": "Apparence de Vee",
+    "skinClassic": "Classique",
+    "skinRetro": "Rétro",
+    "skinRetroLocked": "Rétro (trouvez les 6 jetons : {tokens}/{total})",
+    "saveOk": "La progression est sauvegardée automatiquement dans ce navigateur.",
+    "saveBlocked": "Ce navigateur bloque le stockage : la progression ne durera que jusqu’à la fermeture de l’onglet.",
+    "done": "TERMINÉ",
+    "reset": "RÉINITIALISER",
+    "resetConfirm": "CLIQUEZ ENCORE POUR EFFACER",
+    "resetDone": "PROGRESSION EFFACÉE"
+  },
+  "intro": {
+    "world": "MONDE {id} · {name}",
+    "skip": "Appuyez sur <kbd>Space</kbd> ou touchez l’écran pour commencer"
+  },
+  "dialog": {
+    "aria": "Message du terminal",
+    "next": "Appuyez sur <kbd>E</kbd> / <kbd>Space</kbd> pour continuer"
+  },
+  "pause": {
+    "title": "PAUSE",
+    "resume": "REPRENDRE",
+    "checkpoint": "AU POINT DE CONTRÔLE",
+    "restart": "RECOMMENCER LE NIVEAU",
+    "settings": "PARAMÈTRES",
+    "mainMenu": "MENU PRINCIPAL",
+    "keys": "<kbd>←</kbd><kbd>→</kbd> courir · <kbd>Space</kbd> sauter · <kbd>Shift</kbd> sprinter · <kbd>E</kbd> interagir"
+  },
+  "complete": {
+    "title": "NIVEAU TERMINÉ",
+    "titleFinal": "NOYAU RESTAURÉ",
+    "volts": "Volts",
+    "shards": "Éclats",
+    "secrets": "Secrets",
+    "time": "Temps",
+    "bestTime": "Record",
+    "newBest": "Nouveau record personnel, enregistré dans ce navigateur.",
+    "parNote": "Temps de référence : {par}. Récupérez tous les éclats et battez ce temps pour obtenir le rang S.",
+    "next": "NIVEAU SUIVANT",
+    "theEnd": "FIN",
+    "replay": "REJOUER",
+    "mainMenu": "MENU PRINCIPAL"
+  },
+  "gameover": {
+    "title": "SIGNAL PERDU",
+    "body": "Vee n’a plus de vies. Les volts, les éclats et la progression des niveaux terminés sont conservés.",
+    "retry": "RÉESSAYER",
+    "levelSelect": "CHOIX DU NIVEAU",
+    "mainMenu": "MENU PRINCIPAL"
+  },
+  "ending": {
+    "title": "LE NOYAU EST ENTIER",
+    "story1": "Le Souverain des Parasites se désagrège en une neige inoffensive. Six fragments reprennent leur place dans le Noyau Mystical Western, et la ville se rallume, rue après rue.",
+    "story2": "Ohm dit qu’il prend sa retraite pour de bon cette fois. Vee reprend ses livraisons, en passant par le chemin le plus long, sur les toits.",
+    "stats": "ÉCLATS {shards}/{shardsTotal} · JETONS {tokens}/{tokensTotal} · TOTAL DES RECORDS {time}",
+    "unlocked": "Les six jetons d’arcade sont trouvés : Vee Rétro est débloquée dans les Paramètres.",
+    "locked": "Trouvez les six jetons d’arcade pour débloquer Vee Rétro ({tokens}/{total}). Chaque niveau en cache un dans une salle secrète.",
+    "levelSelect": "CHOIX DU NIVEAU",
+    "mainMenu": "MENU PRINCIPAL"
+  },
+  "rotate": "Tournez votre téléphone en mode paysage pour jouer.",
+  "fatal": {
+    "title": "DÉMARRAGE IMPOSSIBLE",
+    "noCanvas": "Canvas 2D n’est pas disponible. Essayez une version récente de Chrome, Edge, Firefox ou Safari.",
+    "crashed": "MYSTICAL WESTERN JUMP n’a pas pu démarrer. Les détails sont dans la console du navigateur."
+  }
+}

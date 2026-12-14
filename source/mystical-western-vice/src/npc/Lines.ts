@@ -1,6 +1,10 @@
 import type { WeatherKind } from '../game/Types';
+import { k, t } from '../i18n';
 
-/** Short lines townsfolk say. Kept in one place so tone stays consistent. */
+/**
+ * Short lines townsfolk say. Kept in one place so tone stays consistent. The English
+ * here is the source; players read `npc.<kind>.<index>` in their language.
+ */
 export const LINES = {
   greet: ['Evening, drifter.', 'Howdy.', 'Mind the tide.', 'Nice hat.', "You're new in Vice.", 'Stay out of the gulch.', 'Dust is coming, I can smell it.', 'Keep your powder dry.'],
   greetGood: ['There goes the one who helped us.', 'Drinks are on me next time, friend.', 'Vice sleeps better for you.', "Marshal speaks well of you."],
@@ -39,7 +43,7 @@ export type LineKind = keyof typeof LINES;
 
 export function line(kind: LineKind): string {
   const pool = LINES[kind];
-  return pool[Math.floor(Math.random() * pool.length)];
+  return t(k('npc', kind, Math.floor(Math.random() * pool.length)));
 }
 
 /** A greeting coloured by the player's standing, the hour and the sky. */

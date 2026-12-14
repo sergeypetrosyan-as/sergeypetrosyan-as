@@ -1,0 +1,33 @@
+{
+  "how": "Mantén pulsado para servir en el vaso y suelta en la línea discontinua. La línea se desvanece mientras el vaso se llena, así que calcula el chorro. Mantén el derrame total por debajo del límite en los cinco vasos.",
+  "controls": [
+    {
+      "keys": [
+        "Mantener",
+        "Espacio"
+      ],
+      "action": "Servir"
+    },
+    {
+      "keys": [
+        "Soltar"
+      ],
+      "action": "Parar"
+    }
+  ],
+  "hud": {
+    "glass": "Vaso",
+    "spill": "Derrame"
+  },
+  "game": {
+    "holdToPour": "Mantén para servir",
+    "ready": "Memoriza la línea y mantén para servir",
+    "pouring": "Suelta al llegar a la línea",
+    "overflow": "Rebosó: {amount} de más",
+    "overLine": "{amount} por encima de la línea",
+    "shortLine": "{amount} por debajo de la línea",
+    "winTitle": "Pulso firme",
+    "loseTitle": "La barra, empapada",
+    "summary": "Derrame total: {spill}, con un límite de {limit}."
+  }
+}

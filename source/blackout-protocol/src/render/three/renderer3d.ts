@@ -22,6 +22,8 @@ import { ConeDecal } from './cones.ts';
 import type { ConeStyle } from './cones.ts';
 import { flatPlane, ringMaterial, ringMesh } from './ring.ts';
 import { canvas } from './textures.ts';
+import { bindAttr, canvasFont } from '../../../../../i18n/src';
+import { fmt1, t } from '../../l10n.ts';
 
 const BASE_GAIN = 12;
 const LANTERN = new THREE.Color(1, 0.9, 0.84);
@@ -79,7 +81,7 @@ class Label {
     g.clearRect(0, 0, 256, 64);
     if (!text) { this.tex.needsUpdate = true; this.sprite.visible = false; return; }
     this.sprite.visible = true;
-    g.font = '700 30px "Zilla Slab", Georgia, serif';
+    g.font = canvasFont('700 30px "Zilla Slab", Georgia, serif');
     const tw = g.measureText(text).width;
     g.fillStyle = 'rgba(10, 4, 4,0.86)';
     g.fillRect(128 - tw / 2 - 12, 10, tw + 24, 44);
@@ -119,7 +121,7 @@ function iconTexture(state: GuardState, col: THREE.Color): THREE.CanvasTexture {
 
 export interface Renderer3DHooks {
   /** Called with a short message when the GPU context is lost or restored (null clears it). */
-  onStatus?: (msg: string | null) => void;
+  onStatus?: (msg: (() => string) | null) => void;
   /** The context could not be restored: the game should switch to the 2D fallback. */
   onFatal?: () => void;
 }
@@ -176,7 +178,7 @@ export class Renderer3D implements GameRenderer {
     this.hooks = hooks;
     const cv = document.createElement('canvas');
     cv.id = 'view3d';
-    cv.setAttribute('aria-label', 'BLACKOUT PROTOCOL 3D game view');
+    bindAttr(cv, 'aria-label', 'blackout-protocol:a11y.view3d');
     cv.setAttribute('role', 'img');
     this.canvas = cv;
     const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', stencil: false });
@@ -228,7 +230,7 @@ export class Renderer3D implements GameRenderer {
     cv.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       this.lost = true;
-      this.hooks.onStatus?.('Graphics context lost. Trying to restore the 3D view.');
+      this.hooks.onStatus?.(() => t('notices.contextLost'));
       this.lostTimer = window.setTimeout(() => this.hooks.onFatal?.(), 5000);
     });
     cv.addEventListener('webglcontextrestored', () => {
@@ -491,7 +493,7 @@ export class Renderer3D implements GameRenderer {
         v.bar.mat.uniforms.uColor.value.copy(c.sus >= 100 ? pal.alert : c.sus >= K.SUS_THRESHOLD ? pal.suspicious : pal.patrol);
       }
       v.label.sprite.position.set(c.x, 1.62, c.y);
-      v.label.set(o.menu ? '' : dead ? 'Offline' : looped && c.loopT < 9000 ? `Looped ${c.loopT.toFixed(1)} s` : looped ? 'Offline' : '');
+      v.label.set(o.menu ? '' : dead ? t('world.offlineLabel') : looped && c.loopT < 9000 ? t('world.looped', { secs: fmt1(c.loopT) }) : looped ? t('world.offlineLabel') : '');
     });
 
     this.updateEffects(w, pal, time, reduce, o);

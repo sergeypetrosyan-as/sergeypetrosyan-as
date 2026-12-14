@@ -177,10 +177,11 @@ export interface SaveSummary {
   zone: string;
   day: number;
   cash: number;
-  /** e.g. "3 / 7". */
-  story: string;
-  /** e.g. "1h 12m". */
-  playTime: string;
+  /** Story missions finished, out of `storyTotal`. */
+  storyDone: number;
+  storyTotal: number;
+  /** Total play time in seconds (formatted by the menu in the active language). */
+  playSeconds: number;
   savedAt: string;
 }
 
@@ -293,11 +294,12 @@ export interface MenusApi {
   /** True while a sub-dialog (confirm, settings from title…) is on top. */
   readonly modalOpen: boolean;
   show(screen: Screen): void;
-  setLoading(progress: number, label: string): void;
+  /** `labelKey` is a translation key (the label stays live if the language changes). */
+  setLoading(progress: number, labelKey: string): void;
   hideLoading(): void;
   setSave(summary: SaveSummary | null): void;
   /** Whether "Save game" in the pause menu is enabled, with the reason shown when it is not. */
-  setCanSave(ok: boolean, reason?: string): void;
+  setCanSave(ok: boolean, reasonKey?: string): void;
   setRecords(r: Records): void;
   setMapData(map: MapData): void;
   setJournal(entries: readonly JournalEntry[]): void;
@@ -307,6 +309,9 @@ export interface MenusApi {
   openShop(shop: ShopView): void;
   updateShop(shop: ShopView): void;
   openDialogue(d: DialogueView): void;
+  /** Re-renders the open dialogue in place (after a language change), without retyping. */
+  updateDialogue(d: DialogueView): void;
   showEnd(stats: EndStats): void;
-  confirm(text: string, yesLabel: string): Promise<boolean>;
+  /** Both arguments are translation keys. */
+  confirm(textKey: string, yesKey: string): Promise<boolean>;
 }

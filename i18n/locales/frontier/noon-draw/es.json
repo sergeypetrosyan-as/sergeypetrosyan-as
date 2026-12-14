@@ -1,0 +1,36 @@
+{
+  "how": "Espera la campana y pulsa Desenfundar lo más rápido que puedas. Si pulsas antes de la campana, pierdes el duelo. Gana tres de cinco.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espacio"
+      ],
+      "action": "Desenfundar"
+    }
+  ],
+  "hud": {
+    "duel": "Duelo",
+    "won": "Ganados"
+  },
+  "game": {
+    "bell": "CAMPANA",
+    "draw": "Desenfundar",
+    "wait": "Espera la campana…",
+    "waitNote": "Si te adelantas, pierdes el duelo.",
+    "duelWon": "Ganas el duelo",
+    "duelLost": "Pierdes el duelo",
+    "falseStart": "Desenfundaste antes de la campana. Salida en falso: pierdes.",
+    "times": "Tú: {you} ms. Pistolero: {rival} ms.",
+    "now": "¡YA!",
+    "drawNow": "¡Desenfunda!",
+    "tooSlow": "Demasiado lento. El pistolero fue más rápido.",
+    "winTitle": "El más rápido del pueblo",
+    "loseTitle": "Hacen falta manos más rápidas",
+    "summary": {
+      "one": "Ganaste {wins} de {count} duelo.",
+      "many": "Ganaste {wins} de {count} duelos.",
+      "other": "Ganaste {wins} de {count} duelos."
+    }
+  }
+}

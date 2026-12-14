@@ -3,6 +3,7 @@
 import { h } from './dom.ts';
 import { LOCATIONS } from '../story/data.ts';
 import { SceneRenderer } from '../render/scene.ts';
+import { locFloor, locName } from '../i18n.ts';
 import type { Quality, SceneKey } from '../render/scene.ts';
 
 const KEYS: SceneKey[] = ['lobby', 'office', 'vault', 'annex', 'dock', 'bar', 'street'];
@@ -21,7 +22,8 @@ export function startPoster(key: SceneKey): void {
   document.documentElement.classList.add('poster-mode');
   const app = document.getElementById('app') as HTMLElement;
   const canvas = h('canvas', { class: 'poster-canvas', 'aria-hidden': 'true' });
-  const loc = key === 'street' ? { name: 'Undertow Street', floor: 'Kestrel Bay' } : LOCATIONS[key];
+  // Undertow Street and Kestrel Bay are proper names; building rooms are translated.
+  const loc = key === 'street' ? { name: 'Undertow Street', floor: 'Kestrel Bay' } : { name: locName(LOCATIONS[key].id), floor: locFloor(LOCATIONS[key].id) };
   app.append(h('main', { class: 'poster' }, canvas,
     h('div', { class: 'plate' }, h('strong', null, loc.name), h('span', null, loc.floor)),
     h('p', { class: 'poster-mark' }, 'Ghost Signal')));

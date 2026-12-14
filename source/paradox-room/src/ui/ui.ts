@@ -4,6 +4,8 @@ import type { Dir, FoldKind, Level } from '../core/types.ts';
 import { CHAPTERS, LEVELS } from '../levels/levels.ts';
 import type { Store } from '../storage/save.ts';
 import { planSvg, PLAN_DEFS } from './plans.ts';
+import { formatNumber, mountLanguageSwitcher } from '../../../../i18n/src';
+import { chapterBlurb, chapterName, levelName, t } from '../i18n.ts';
 
 export interface UICallbacks {
   play(index: number): void;
@@ -40,6 +42,10 @@ export interface HudStats {
   room: string;
 }
 
+/** Text for the message band: a plain string, or a function so it can be re-read in a new language. */
+export type Txt = string | (() => string);
+const run = (x: Txt): string => (typeof x === 'function' ? x() : x);
+
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 export const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
@@ -51,21 +57,35 @@ export function sentence(s: string): string {
 }
 
 const cap = (k: string): string => `<span class="cap" aria-hidden="true">${k}</span>`;
+const num = (n: number): string => formatNumber(n, { useGrouping: false });
 
-const FOLD_BTN: Record<FoldKind, { key: string; label: string; title: string }> = {
-  rollL: { key: 'Q', label: 'Roll left', title: 'Roll the room: the left wall becomes the floor' },
-  rollR: { key: 'F', label: 'Roll right', title: 'Roll the room: the right wall becomes the floor' },
-  pitchA: { key: 'X', label: 'Near wall down', title: 'Pitch the room: the near wall becomes the floor' },
-  pitchB: { key: 'V', label: 'Far wall down', title: 'Pitch the room: the far wall becomes the floor' },
-};
+/** Fold keys are physical (event.code); labels and tooltips come from rail.fold.<kind>.label|title. */
+const FOLD_KEY: Record<FoldKind, string> = { rollL: 'Q', rollR: 'F', pitchA: 'X', pitchB: 'V' };
+
+type Hint = { stage: number; of: number; text: Txt };
+
+interface ModalEntry {
+  el: HTMLElement;
+  prev: Element | null;
+  onClose?: () => void;
+  /** Re-renders the modal body (language change). */
+  render: () => void;
+  dispose?: () => void;
+}
 
 export class UI {
   private overlay = $('overlay');
   private hud = $('hud');
-  private stack: { el: HTMLElement; prev: Element | null; onClose?: () => void }[] = [];
+  private stack: ModalEntry[] = [];
   private screenEl: HTMLElement | null = null;
+  private screenRender: (() => void) | null = null;
   private msgTimer = 0;
   private rendererNote = '';
+  private msgSrc: Txt = '';
+  private hintNow: Hint | null = null;
+  private hinted: FoldKind | 'use' | null = null;
+  /** One language switcher for the title and plan screens, moved into whichever is showing. */
+  private screenSwitch: HTMLElement;
 
   constructor(
     private store: Store,
@@ -74,6 +94,9 @@ export class UI {
     document.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((b) => b.addEventListener('click', () => this.cb.move(b.dataset.move as Dir)));
     this.overlay.addEventListener('keydown', (e) => this.trap(e));
     if (!document.getElementById('plan-defs')) document.body.insertAdjacentHTML('beforeend', PLAN_DEFS);
+    this.screenSwitch = document.createElement('div');
+    this.screenSwitch.className = 'lang-host';
+    mountLanguageSwitcher(this.screenSwitch, { variant: 'compact', align: 'end', className: 'pr-lsw' });
   }
 
   // ---------------------------------------------------------------- generic helpers
@@ -85,8 +108,20 @@ export class UI {
     return this.screenEl !== null;
   }
 
-  setRendererNote(text: string): void {
-    this.rendererNote = text;
+  /** `key` of a notes.* line shown on the title sheet (renderer fallbacks). */
+  setRendererNote(key: string): void {
+    this.rendererNote = key;
+  }
+
+  /** Re-render every visible piece of text in the active language without touching game state. */
+  relocalize(): void {
+    const active = document.activeElement as HTMLElement | null;
+    this.screenRender?.();
+    for (const m of this.stack) m.render();
+    const m = $('hudMsg');
+    if (m.textContent) m.textContent = run(this.msgSrc);
+    if (this.hintNow) this.paintHint(this.hintNow);
+    if (active && active !== document.body && active.isConnected && document.activeElement !== active) active.focus();
   }
 
   private trap(e: KeyboardEvent): void {
@@ -106,20 +141,43 @@ export class UI {
     }
   }
 
-  private openModal(html: string, label: string, onClose?: () => void, cls = ''): HTMLElement {
+  /**
+   * Opens a dialog. `fill` writes the body (and is called again on a language change) and returns
+   * the dialog's accessible label. `withLang` adds a language switcher in the dialog's corner.
+   */
+  private openModal(fill: (body: HTMLElement) => string, onClose?: () => void, cls = '', withLang = false): HTMLElement {
     const back = document.createElement('div');
     back.className = 'backdrop';
-    back.innerHTML = `<div class="sheet modal ${cls}" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`;
+    const box = document.createElement('div');
+    box.className = `sheet modal ${cls}${withLang ? ' has-lang' : ''}`;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    let dispose: (() => void) | undefined;
+    if (withLang) {
+      const slot = document.createElement('div');
+      slot.className = 'lang-slot';
+      box.appendChild(slot);
+      dispose = mountLanguageSwitcher(slot, { variant: 'compact', align: 'end', className: 'pr-lsw' });
+    }
+    const body = document.createElement('div');
+    body.className = 'modal-body';
+    box.appendChild(body);
+    back.appendChild(box);
+    const render = (): void => {
+      box.setAttribute('aria-label', fill(body));
+    };
+    render();
     this.overlay.appendChild(back);
-    this.stack.push({ el: back, prev: document.activeElement, onClose });
-    const first = back.querySelector<HTMLElement>('[data-first], button, input');
+    this.stack.push({ el: back, prev: document.activeElement, onClose, render, dispose });
+    const first = body.querySelector<HTMLElement>('[data-first], button, input');
     first?.focus();
-    return back;
+    return body;
   }
 
   closeTop(): boolean {
     const m = this.stack.pop();
     if (!m) return false;
+    m.dispose?.();
     m.el.remove();
     (m.prev as HTMLElement | null)?.focus?.();
     m.onClose?.();
@@ -129,24 +187,28 @@ export class UI {
   closeAllModals(): void {
     while (this.stack.length) {
       const m = this.stack.pop();
+      m?.dispose?.();
       m?.el.remove();
     }
   }
 
-  private showScreen(html: string, cls: string): HTMLElement {
+  private showScreen(html: string, cls: string, render: (() => void) | null, focus = true): HTMLElement {
     this.clearScreen();
     const el = document.createElement('section');
     el.className = 'screen ' + cls;
     el.innerHTML = html;
     this.overlay.appendChild(el);
     this.screenEl = el;
-    (el.querySelector('[data-first], button') as HTMLElement | null)?.focus();
+    this.screenRender = render;
+    if (focus) (el.querySelector('[data-first], button') as HTMLElement | null)?.focus();
+    el.querySelector('[data-lang-slot]')?.appendChild(this.screenSwitch);
     return el;
   }
 
   clearScreen(): void {
     this.screenEl?.remove();
     this.screenEl = null;
+    this.screenRender = null;
   }
 
   private on(root: HTMLElement, sel: string, fn: (el: HTMLElement) => void): void {
@@ -172,24 +234,25 @@ export class UI {
   }
 
   private controlsKey(): string {
+    // Key caps are physical keys (event.code) and stay as printed; only the descriptions translate.
     const rows: [string, string][] = [
-      ['W A S D', 'Walk (arrow keys too)'],
-      ['Q F', 'Roll the room left or right'],
-      ['X V', 'Bring the near or far wall down'],
-      ['E', 'Use a lever or switch'],
-      ['Z', 'Undo a turn'],
-      ['R', 'Restart the room'],
-      ['H', 'Ask Ilse for a hint'],
-      ['[ ]', 'Turn the view a little'],
-      ['Esc', 'Pause'],
-      ['M', 'Mute'],
+      ['W A S D', 'controls.walk'],
+      ['Q F', 'controls.roll'],
+      ['X V', 'controls.pitch'],
+      ['E', 'controls.use'],
+      ['Z', 'controls.undo'],
+      ['R', 'controls.restart'],
+      ['H', 'controls.hint'],
+      ['[ ]', 'controls.view'],
+      ['Esc', 'controls.pause'],
+      ['M', 'controls.mute'],
     ];
-    return `<table class="keys"><caption>Controls</caption><tbody>${rows
-      .map(([k, d]) => `<tr><th scope="row">${k.split(' ').map((x) => `<kbd>${x}</kbd>`).join('')}</th><td>${d}</td></tr>`)
+    return `<table class="keys"><caption>${esc(t('controls.caption'))}</caption><tbody>${rows
+      .map(([k, d]) => `<tr><th scope="row">${k.split(' ').map((x) => `<kbd>${x}</kbd>`).join('')}</th><td>${esc(t(d))}</td></tr>`)
       .join('')}</tbody></table>`;
   }
 
-  showTitle(): void {
+  showTitle(focus = true): void {
     this.hud.classList.add('hidden');
     const d = this.store.data;
     const started = d.completed.length > 0 || d.last !== '1-1';
@@ -199,22 +262,25 @@ export class UI {
     const resume = LEVELS[i];
     const el = this.showScreen(
       `<div class="sheet title-sheet">
-        <h1 class="wordmark">Paradox Room</h1>
+        <div class="lang-row" data-lang-slot></div>
+        <h1 class="wordmark" translate="no">Paradox Room</h1>
         <div class="moonrule" aria-hidden="true"><svg viewBox="0 0 120 14"><use href="#moonrow"/></svg></div>
-        <p class="tagline">The floor is a matter of opinion.</p>
-        <p class="premise">Ilse Varga drew a house she could never finish measuring. Every room agrees with you, then turns a quarter and disagrees. Carry the lantern, fold the rooms, and let a wall become the floor you need.</p>
+        <p class="tagline">${esc(t('title.tagline'))}</p>
+        <p class="premise">${esc(t('title.premise'))}</p>
         <div class="title-actions">
-          <button class="btn primary" data-a="play" data-first>${started ? `Continue: ${esc(resume.id)} ${esc(sentence(resume.name))}` : 'Start the first room'}</button>
-          <button class="btn" data-a="select">Open the chapter plans</button>
-          <button class="btn" data-a="how">How folds work</button>
-          <button class="btn" data-a="settings">Settings</button>
-          ${all ? '<button class="btn" data-a="ending">Read the ending again</button>' : ''}
+          <button class="btn primary" data-a="play" data-first>${esc(started ? t('title.continue', { id: resume.id, name: levelName(resume) }) : t('title.start'))}</button>
+          <button class="btn" data-a="select">${esc(t('menu.openPlans'))}</button>
+          <button class="btn" data-a="how">${esc(t('menu.howTo'))}</button>
+          <button class="btn" data-a="settings">${esc(t('common:actions.settings'))}</button>
+          ${all ? `<button class="btn" data-a="ending">${esc(t('title.readEnding'))}</button>` : ''}
         </div>
         ${this.controlsKey()}
-        ${this.store.ok ? '' : '<p class="note">Progress cannot be saved in this browser.</p>'}
-        ${this.rendererNote ? `<p class="note">${esc(this.rendererNote)}</p>` : ''}
+        ${this.store.ok ? '' : `<p class="note">${esc(t('notes.cannotSave'))}</p>`}
+        ${this.rendererNote ? `<p class="note">${esc(t(this.rendererNote))}</p>` : ''}
       </div>`,
       'title',
+      () => this.showTitle(false),
+      focus,
     );
     this.on(el, '[data-a="play"]', () => this.cb.continueGame());
     this.on(el, '[data-a="select"]', () => this.cb.openSelect());
@@ -223,40 +289,46 @@ export class UI {
     this.on(el, '[data-a="ending"]', () => this.cb.replayEnding());
   }
 
-  showSelect(): void {
+  showSelect(focus = true): void {
     this.hud.classList.add('hidden');
     const d = this.store.data;
     const totalNotes = LEVELS.filter((l) => l.nShards).length;
     let html = `<div class="plan-sheet sheet">
       <header class="plan-head">
-        <h2>Plans of the Paradox House</h2>
-        <div class="plan-tools"><button class="btn" data-a="settings">Settings</button><button class="btn" data-a="back" data-first>Back to the title</button></div>
+        <h2>${esc(t('select.heading'))}</h2>
+        <div class="plan-tools"><span class="lang-row" data-lang-slot></span><button class="btn" data-a="settings">${esc(t('common:actions.settings'))}</button><button class="btn" data-a="back" data-first>${esc(t('menu.backToTitle'))}</button></div>
       </header>
       <div class="panels">`;
-    CHAPTERS.forEach((ch, ci) => {
-      html += `<section class="panel" aria-labelledby="ch${ci}"><h3 id="ch${ci}"><span class="ch-no">${ci + 1}</span>${esc(sentence(ch.name))}</h3><p class="blurb">${esc(ch.blurb)}</p><ol class="levels">`;
+    CHAPTERS.forEach((_ch, ci) => {
+      html += `<section class="panel" aria-labelledby="ch${ci}"><h3 id="ch${ci}"><span class="ch-no">${num(ci + 1)}</span>${esc(chapterName(ci))}</h3><p class="blurb">${esc(chapterBlurb(ci))}</p><ol class="levels">`;
       LEVELS.filter((l) => l.chapter === ci).forEach((l) => {
         const unlocked = this.isUnlocked(l.index);
         const done = d.completed.includes(l.id);
         const best = d.best[l.id];
-        const status = !unlocked ? 'Not yet surveyed' : done ? `Solved in ${best ?? '?'} turns` : 'Ready to survey';
+        const status = !unlocked ? t('select.locked') : done ? (best === undefined ? t('select.solvedNoCount') : t('select.solved', { count: best })) : t('select.ready');
         const noteFound = d.shards.includes(l.id);
-        const note = l.nShards > 0 && unlocked ? (noteFound ? '<span class="note-mark found"><span class="paper" aria-hidden="true"></span>Note found</span>' : '<span class="note-mark pencil" title="A margin note is hidden in this room">a note is hidden here?</span>') : '';
-        html += `<li><button class="level ${done ? 'done' : ''} ${unlocked ? '' : 'locked'}" data-i="${l.index}" ${unlocked ? '' : 'disabled'} aria-label="${esc(`${l.id} ${sentence(l.name)}. ${status}.${l.nShards > 0 && unlocked ? (noteFound ? ' Margin note found.' : ' A margin note is hidden here.') : ''}`)}">
+        const note =
+          l.nShards > 0 && unlocked
+            ? noteFound
+              ? `<span class="note-mark found"><span class="paper" aria-hidden="true"></span>${esc(t('select.noteFound'))}</span>`
+              : `<span class="note-mark pencil" title="${esc(t('select.noteHiddenTitle'))}">${esc(t('select.noteHiddenMark'))}</span>`
+            : '';
+        const aria = t('select.levelAria', { id: l.id, name: levelName(l), status }) + (l.nShards > 0 && unlocked ? ' ' + t(noteFound ? 'select.ariaNoteFound' : 'select.ariaNoteHidden') : '');
+        html += `<li><button class="level ${done ? 'done' : ''} ${unlocked ? '' : 'locked'}" data-i="${l.index}" ${unlocked ? '' : 'disabled'} aria-label="${esc(aria)}">
           <span class="mini" aria-hidden="true">${planSvg(l, !unlocked)}</span>
-          <span class="ltext"><span class="lid">${l.id}</span><span class="lname">${esc(sentence(l.name))}</span><span class="lstatus">${status}</span>${note}</span>
+          <span class="ltext"><span class="lid">${l.id}</span><span class="lname">${esc(levelName(l))}</span><span class="lstatus">${esc(status)}</span>${note}</span>
         </button></li>`;
       });
       html += '</ol></section>';
     });
     html += `</div>
       <table class="titleblock foot-block"><tbody><tr>
-        <th scope="row">Sheet</th><td>Paradox House, all floors</td>
-        <th scope="row">Rooms solved</th><td>${d.completed.length} of ${LEVELS.length}</td>
-        <th scope="row">Margin notes</th><td>${d.shards.length} of ${totalNotes}</td>
+        <th scope="row">${esc(t('select.sheet'))}</th><td>${esc(t('select.sheetValue'))}</td>
+        <th scope="row">${esc(t('select.roomsSolved'))}</th><td>${esc(t('select.ofTotal', { n: d.completed.length, total: LEVELS.length }))}</td>
+        <th scope="row">${esc(t('select.marginNotes'))}</th><td>${esc(t('select.ofTotal', { n: d.shards.length, total: totalNotes }))}</td>
       </tr></tbody></table>
     </div>`;
-    const el = this.showScreen(html, 'select');
+    const el = this.showScreen(html, 'select', () => this.showSelect(false), focus);
     this.on(el, '[data-a="back"]', () => this.cb.toTitle());
     this.on(el, '[data-a="settings"]', () => this.cb.openSettings());
     this.on(el, '.level', (b) => this.cb.play(Number(b.dataset.i)));
@@ -266,39 +338,43 @@ export class UI {
   showHud(level: Level, foldKinds: FoldKind[]): void {
     this.clearScreen();
     this.hud.classList.remove('hidden');
-    $('hudChapter').textContent = sentence(CHAPTERS[level.chapter].name);
-    $('hudLevel').textContent = level.id;
-    $('hudName').textContent = sentence(level.name);
-    $('hudObjective').textContent = level.objective;
+    this.labelHud(level);
     this.setFolds(foldKinds);
+  }
+
+  /** Chapter, sheet number and level name on the objective slip. */
+  labelHud(level: Level): void {
+    $('hudChapter').textContent = chapterName(level.chapter);
+    $('hudLevel').textContent = level.id;
+    $('hudName').textContent = levelName(level);
   }
 
   setFolds(kinds: FoldKind[]): void {
     const a = $('actions');
     let folds = '';
     for (const k of kinds) {
-      const b = FOLD_BTN[k];
-      folds += `<button type="button" class="key fold" data-fold="${k}" title="${esc(b.title)}">${cap(b.key)}<span class="lbl">${b.label}</span></button>`;
+      folds += `<button type="button" class="key fold" data-fold="${k}" title="${esc(t(`rail.fold.${k}.${'title'}`))}">${cap(FOLD_KEY[k])}<span class="lbl">${esc(t(`rail.fold.${k}.${'label'}`))}</span></button>`;
     }
     const foldGroup = kinds.length
-      ? `<div class="rail-group folds" role="group" aria-label="Folds">${folds}</div>`
-      : '<div class="rail-group folds locked-note"><span class="lbl">Folding by hand is locked here. Use the levers.</span></div>';
-    a.innerHTML = `${foldGroup}<div class="rail-group" role="group" aria-label="Actions">
-      <button type="button" class="key use" data-act="use" title="Use the highlighted lever or switch">${cap('E')}<span class="lbl">Use</span></button>
-      <button type="button" class="key" data-act="undo" title="Undo the last turn">${cap('Z')}<span class="lbl">Undo</span></button>
-      <button type="button" class="key" data-act="restart" title="Restart this room">${cap('R')}<span class="lbl">Restart</span></button>
-      <button type="button" class="key" data-act="hint" id="hintBtn">${cap('H')}<span class="lbl" id="hintLabel">Hint</span></button>
-      <button type="button" class="key" data-act="menu" title="Pause menu">${cap('Esc')}<span class="lbl">Menu</span></button></div>`;
+      ? `<div class="rail-group folds" role="group" aria-label="${esc(t('rail.foldsGroup'))}">${folds}</div>`
+      : `<div class="rail-group folds locked-note"><span class="lbl">${esc(t('rail.lockedNote'))}</span></div>`;
+    a.innerHTML = `${foldGroup}<div class="rail-group" role="group" aria-label="${esc(t('rail.actionsGroup'))}">
+      <button type="button" class="key use" data-act="use" title="${esc(t('rail.useTitle'))}">${cap('E')}<span class="lbl">${esc(t('rail.use'))}</span></button>
+      <button type="button" class="key" data-act="undo" title="${esc(t('rail.undoTitle'))}">${cap('Z')}<span class="lbl">${esc(t('rail.undo'))}</span></button>
+      <button type="button" class="key" data-act="restart" title="${esc(t('rail.restartTitle'))}">${cap('R')}<span class="lbl">${esc(t('common:actions.restart'))}</span></button>
+      <button type="button" class="key" data-act="hint" id="hintBtn">${cap('H')}<span class="lbl" id="hintLabel">${esc(t('rail.hint'))}</span></button>
+      <button type="button" class="key" data-act="menu" title="${esc(t('rail.menuTitle'))}">${cap('Esc')}<span class="lbl">${esc(t('rail.menu'))}</span></button></div>`;
     a.querySelectorAll<HTMLElement>('[data-fold]').forEach((b) => b.addEventListener('click', () => this.cb.fold(b.dataset.fold as FoldKind)));
     a.querySelector('[data-act="use"]')?.addEventListener('click', () => this.cb.interact());
     a.querySelector('[data-act="undo"]')?.addEventListener('click', () => this.cb.undo());
     a.querySelector('[data-act="restart"]')?.addEventListener('click', () => this.cb.restart());
     a.querySelector('[data-act="hint"]')?.addEventListener('click', () => this.cb.hint());
     a.querySelector('[data-act="menu"]')?.addEventListener('click', () => this.cb.openPause());
+    this.hintFocus(this.hinted);
   }
 
   setStats(s: HudStats): void {
-    $('hudTurns').textContent = String(s.turns);
+    $('hudTurns').textContent = num(s.turns);
     $('hudRefLabel').textContent = s.refLabel;
     $('hudRef').textContent = s.refValue;
     $('hudProgress').textContent = s.progress;
@@ -319,7 +395,7 @@ export class UI {
     const l = document.getElementById('hintLabel');
     const b = document.getElementById('hintBtn') as HTMLButtonElement | null;
     if (!l || !b) return;
-    l.textContent = left <= 0 ? 'No hints left' : cooldownS > 0 ? `Hint in ${cooldownS}s` : `Hint, ${left} left`;
+    l.textContent = left <= 0 ? t('rail.noHintsLeft') : cooldownS > 0 ? t('rail.hintIn', { count: cooldownS }) : t('rail.hintsLeft', { count: left });
     b.disabled = left <= 0;
   }
 
@@ -329,6 +405,7 @@ export class UI {
   }
 
   hintFocus(kind: FoldKind | 'use' | null): void {
+    this.hinted = kind;
     document.querySelectorAll('.hinted').forEach((e) => e.classList.remove('hinted'));
     if (!kind) return;
     const sel = kind === 'use' ? '[data-act="use"]' : `[data-fold="${kind}"]`;
@@ -336,21 +413,27 @@ export class UI {
   }
 
   /** Ilse's pencil note on the objective slip. Also mirrored to the live region. */
-  hint(h: { stage: number; of: number; text: string } | null): void {
+  hint(h: Hint | null): void {
     const el = $('hudHint');
+    this.hintNow = h;
     if (!h) {
       el.classList.add('hidden');
       el.textContent = '';
       return;
     }
     el.classList.remove('hidden');
-    el.innerHTML = `<span class="hint-no">Hint ${h.stage} of ${h.of}</span> ${esc(h.text)}`;
+    this.paintHint(h);
     // announce through the live region, but keep the band quiet: the slip already shows it
     const m = $('hudMsg');
     window.clearTimeout(this.msgTimer);
     m.classList.remove('show');
     m.classList.add('quiet');
-    m.textContent = `Hint ${h.stage} of ${h.of}: ${h.text}`;
+    this.msgSrc = () => t('hud.hintAnnounce', { stage: h.stage, total: h.of, text: run(h.text) });
+    m.textContent = run(this.msgSrc);
+  }
+
+  private paintHint(h: Hint): void {
+    $('hudHint').innerHTML = `<span class="hint-no">${esc(t('hud.hintNo', { stage: h.stage, total: h.of }))}</span> ${esc(run(h.text))}`;
   }
 
   setPrompt(action: string | null, detail?: string): void {
@@ -363,13 +446,15 @@ export class UI {
     p.innerHTML = `${cap('E')}<span class="pa">${esc(action)}</span>${detail ? `<span class="pd">${esc(detail)}</span>` : ''}`;
   }
 
-  message(text: string, ms = 3600): void {
+  message(text: Txt, ms = 3600): void {
     const m = $('hudMsg');
+    const s = run(text);
+    this.msgSrc = text;
     m.classList.remove('quiet');
-    m.textContent = text;
-    m.classList.toggle('show', text.length > 0);
+    m.textContent = s;
+    m.classList.toggle('show', s.length > 0);
     window.clearTimeout(this.msgTimer);
-    if (text && ms > 0) this.msgTimer = window.setTimeout(() => m.classList.remove('show'), ms);
+    if (s && ms > 0) this.msgTimer = window.setTimeout(() => m.classList.remove('show'), ms);
   }
 
   insets(): { top: number; bottom: number } {
@@ -386,64 +471,79 @@ export class UI {
 
   // ---------------------------------------------------------------- modals
   showPause(): void {
-    const el = this.openModal(
-      `<h2>Paused</h2><p class="sub">The House waits. Nothing moves while you think.</p>
-       <div class="stack"><button class="btn primary" data-a="resume" data-first>Resume</button>
-       <button class="btn" data-a="restart">Restart this room</button>
-       <button class="btn" data-a="how">How folds work</button>
-       <button class="btn" data-a="settings">Settings</button>
-       <button class="btn" data-a="select">Open the chapter plans</button>
-       <button class="btn" data-a="title">Leave to the title</button></div>`,
-      'Paused',
+    this.openModal(
+      (el) => {
+        el.innerHTML = `<h2>${esc(t('pause.title'))}</h2><p class="sub">${esc(t('pause.sub'))}</p>
+       <div class="stack"><button class="btn primary" data-a="resume" data-first>${esc(t('common:actions.resume'))}</button>
+       <button class="btn" data-a="restart">${esc(t('pause.restartRoom'))}</button>
+       <button class="btn" data-a="how">${esc(t('menu.howTo'))}</button>
+       <button class="btn" data-a="settings">${esc(t('common:actions.settings'))}</button>
+       <button class="btn" data-a="select">${esc(t('menu.openPlans'))}</button>
+       <button class="btn" data-a="title">${esc(t('pause.leave'))}</button></div>`;
+        this.on(el, '[data-a="resume"]', () => this.cb.resume());
+        this.on(el, '[data-a="restart"]', () => {
+          this.closeTop();
+          this.cb.restart();
+        });
+        this.on(el, '[data-a="how"]', () => this.cb.openHowTo());
+        this.on(el, '[data-a="settings"]', () => this.cb.openSettings());
+        this.on(el, '[data-a="select"]', () => this.cb.openSelect());
+        this.on(el, '[data-a="title"]', () => this.cb.toTitle());
+        return t('pause.title');
+      },
+      undefined,
+      '',
+      true,
     );
-    this.on(el, '[data-a="resume"]', () => this.cb.resume());
-    this.on(el, '[data-a="restart"]', () => {
-      this.closeTop();
-      this.cb.restart();
-    });
-    this.on(el, '[data-a="how"]', () => this.cb.openHowTo());
-    this.on(el, '[data-a="settings"]', () => this.cb.openSettings());
-    this.on(el, '[data-a="select"]', () => this.cb.openSelect());
-    this.on(el, '[data-a="title"]', () => this.cb.toTitle());
   }
 
   private qualityNote(): string {
     const s = this.store.data.settings;
     const a = this.cb.activeQuality();
-    if (!a) return 'The flat view has no graphics options.';
-    const name = a.charAt(0).toUpperCase() + a.slice(1);
-    return s.quality === 'auto' ? `Auto picked ${name} for this device.` : `${name} is in use.`;
+    if (!a) return t('settings.qualityFlat');
+    const name = t(`settings.qualityOptions.${a}`);
+    return s.quality === 'auto' ? t('settings.qualityAuto', { name }) : t('settings.qualityInUse', { name });
   }
 
   showSettings(): void {
     const s = this.store.data.settings;
     const qs: [string, string][] = [
-      ['auto', 'Auto'],
-      ['low', 'Low'],
-      ['medium', 'Medium'],
-      ['high', 'High'],
+      ['auto', 'settings.qualityOptions.auto'],
+      ['low', 'settings.qualityOptions.low'],
+      ['medium', 'settings.qualityOptions.medium'],
+      ['high', 'settings.qualityOptions.high'],
     ];
-    const el = this.openModal(
-      `<h2>Settings</h2>
-       <label class="field"><span>Volume <output id="volOut">${Math.round(s.volume * 100)}</output></span><input id="setVol" type="range" min="0" max="100" value="${Math.round(s.volume * 100)}" aria-label="Master volume" /></label>
-       <label class="check"><input id="setMute" type="checkbox" ${s.muted ? 'checked' : ''} /> Mute sound</label>
-       <label class="check"><input id="setFx" type="checkbox" ${this.effectsOn() ? 'checked' : ''} /> Camera effects (fold animation, bobbing, shake)</label>
-       <label class="check"><input id="setCon" type="checkbox" ${s.contrast ? 'checked' : ''} /> High-contrast outlines</label>
-       <div class="field"><span id="qLab">Graphics quality</span><div class="seg" role="group" aria-labelledby="qLab">
-         ${qs.map(([v, n]) => `<button type="button" class="btn small ${s.quality === v ? 'on' : ''}" data-q="${v}" aria-pressed="${s.quality === v}">${n}</button>`).join('')}</div>
+    const sizes = ['settings.textSizes.small', 'settings.textSizes.medium', 'settings.textSizes.large'];
+    this.openModal(
+      (el) => {
+        el.innerHTML = `<h2>${esc(t('common:actions.settings'))}</h2>
+       <label class="field"><span>${esc(t('settings.volume'))} <output id="volOut">${num(Math.round(s.volume * 100))}</output></span><input id="setVol" type="range" min="0" max="100" value="${Math.round(s.volume * 100)}" aria-label="${esc(t('settings.volumeAria'))}" /></label>
+       <label class="check"><input id="setMute" type="checkbox" ${s.muted ? 'checked' : ''} /> ${esc(t('settings.mute'))}</label>
+       <label class="check"><input id="setFx" type="checkbox" ${this.effectsOn() ? 'checked' : ''} /> ${esc(t('settings.effects'))}</label>
+       <label class="check"><input id="setCon" type="checkbox" ${s.contrast ? 'checked' : ''} /> ${esc(t('settings.contrast'))}</label>
+       <div class="field"><span id="qLab">${esc(t('settings.quality'))}</span><div class="seg" role="group" aria-labelledby="qLab">
+         ${qs.map(([v, k]) => `<button type="button" class="btn small ${s.quality === v ? 'on' : ''}" data-q="${v}" aria-pressed="${s.quality === v}">${esc(t(k))}</button>`).join('')}</div>
          <span class="hint-line" id="qNote">${esc(this.qualityNote())}</span></div>
-       <div class="field"><span id="tsLab">Text size</span><div class="seg" role="group" aria-labelledby="tsLab">
-         ${['Small', 'Medium', 'Large'].map((n, i) => `<button type="button" class="btn small ${s.textSize === i ? 'on' : ''}" data-ts="${i}" aria-pressed="${s.textSize === i}">${n}</button>`).join('')}</div></div>
-       <div class="field"><span>Progress</span><button class="btn small" id="setReset" type="button">Erase solved rooms and notes</button><span class="hint-line" id="resetNote"></span></div>
-       ${this.store.ok ? '' : '<p class="note">Saving is unavailable in this browser; progress lasts until you close the tab.</p>'}
-       <div class="stack"><button class="btn primary" data-a="close" data-first>Close settings</button></div>`,
-      'Settings',
+       <div class="field"><span id="tsLab">${esc(t('settings.textSize'))}</span><div class="seg" role="group" aria-labelledby="tsLab">
+         ${sizes.map((k, i) => `<button type="button" class="btn small ${s.textSize === i ? 'on' : ''}" data-ts="${i}" aria-pressed="${s.textSize === i}">${esc(t(k))}</button>`).join('')}</div></div>
+       <div class="field"><span>${esc(t('settings.progress'))}</span><button class="btn small" id="setReset" type="button">${esc(t('settings.erase'))}</button><span class="hint-line" id="resetNote"></span></div>
+       ${this.store.ok ? '' : `<p class="note">${esc(t('notes.noSave'))}</p>`}
+       <div class="stack"><button class="btn primary" data-a="close" data-first>${esc(t('settings.close'))}</button></div>`;
+        this.bindSettings(el);
+        return t('common:actions.settings');
+      },
       () => this.cb.settingsChanged(),
+      '',
+      true,
     );
+  }
+
+  private bindSettings(el: HTMLElement): void {
+    const s = this.store.data.settings;
     const vol = el.querySelector<HTMLInputElement>('#setVol') as HTMLInputElement;
     vol.addEventListener('input', () => {
       s.volume = Number(vol.value) / 100;
-      (el.querySelector('#volOut') as HTMLElement).textContent = vol.value;
+      (el.querySelector('#volOut') as HTMLElement).textContent = num(Number(vol.value));
       this.store.save();
       this.cb.settingsChanged();
     });
@@ -476,14 +576,14 @@ export class UI {
     rb.addEventListener('click', () => {
       if (!armed) {
         armed = true;
-        rb.textContent = 'Click again to erase';
-        (el.querySelector('#resetNote') as HTMLElement).textContent = 'This clears solved rooms and margin notes. Settings stay.';
+        rb.textContent = t('settings.eraseConfirm');
+        (el.querySelector('#resetNote') as HTMLElement).textContent = t('settings.eraseNote');
         return;
       }
       this.cb.resetProgress();
       armed = false;
-      rb.textContent = 'Erase solved rooms and notes';
-      (el.querySelector('#resetNote') as HTMLElement).textContent = 'Progress erased.';
+      rb.textContent = t('settings.erase');
+      (el.querySelector('#resetNote') as HTMLElement).textContent = t('settings.erased');
     });
     this.on(el, '[data-a="close"]', () => this.closeTop());
   }
@@ -494,73 +594,73 @@ export class UI {
   }
 
   showHowTo(): void {
-    const el = this.openModal(
-      `<h2>How folds work</h2>
-       <ol class="rules">
-         <li><b>You stand on a floor.</b> Down is whichever wall the room is lying on. You walk on it in four directions; you never climb or jump.</li>
-         <li><b>You cannot step onto nothing.</b> A lit square marks every step that works. A pale cross marks a way that is closed.</li>
-         <li><b>A fold turns the room a quarter-turn.</b> A wall becomes the floor. If nothing is under you afterwards, you fall along the new down until you land.</li>
-         <li><b>No floor at all? The fold is refused.</b> Nothing is lost.</li>
-         <li><b>Axioms</b> (rose crystals) open the gate. <b>Levers</b> fold a room for you. <b>Switches</b> toggle doors; <b>plates</b> stay pressed.</li>
-         <li><b>Portals</b> (shimmering rings with a letter) join two rooms. Each room remembers how it was turned when you left.</li>
-         <li><b>Stuck?</b> Undo with <kbd>Z</kbd>, restart with <kbd>R</kbd>, or ask Ilse for a hint with <kbd>H</kbd>.</li>
-       </ol>
-       <div class="stack"><button class="btn primary" data-a="close" data-first>Back to the House</button></div>`,
-      'How folds work',
-    );
-    this.on(el, '[data-a="close"]', () => this.closeTop());
+    // rules: trusted markup from our own resource files (<b>, <kbd> only)
+    const rules = ['howTo.rules.floor', 'howTo.rules.nothing', 'howTo.rules.fold', 'howTo.rules.refused', 'howTo.rules.objects', 'howTo.rules.portals', 'howTo.rules.stuck'];
+    this.openModal((el) => {
+      el.innerHTML = `<h2>${esc(t('howTo.title'))}</h2>
+       <ol class="rules">${rules.map((k) => `<li>${t(k)}</li>`).join('')}</ol>
+       <div class="stack"><button class="btn primary" data-a="close" data-first>${esc(t('howTo.back'))}</button></div>`;
+      this.on(el, '[data-a="close"]', () => this.closeTop());
+      return t('howTo.title');
+    });
   }
 
   showComplete(level: Level, turns: number, par: number, folds: number, hints: number, hasNext: boolean, newBest: boolean): void {
-    const el = this.openModal(
-      `<h2 class="headline">${esc(sentence(level.name))} is solved</h2>
+    this.openModal((el) => {
+      el.innerHTML = `<h2 class="headline">${esc(t('complete.headline', { name: levelName(level) }))}</h2>
        <div class="moonrule" aria-hidden="true"><svg viewBox="0 0 120 14"><use href="#moonrow"/></svg></div>
-       <p class="sub">The gate opens, and so does the next room.${newBest ? ' That is your best count for this room.' : ''}</p>
+       <p class="sub">${esc(t('complete.sub'))}${newBest ? ' ' + esc(t('complete.newBest')) : ''}</p>
        <table class="titleblock sum"><tbody>
-         <tr><th scope="row">Sheet</th><td>${esc(level.id)}</td><th scope="row">Turns</th><td>${turns}</td></tr>
-         <tr><th scope="row">Shortest known</th><td>${par}</td><th scope="row">Folds</th><td>${folds}</td></tr>
-         <tr><th scope="row">Hints used</th><td>${hints}</td><th scope="row">Result</th><td>${turns <= par ? 'Matched the shortest' : `${turns - par} over`}</td></tr>
+         <tr><th scope="row">${esc(t('complete.sheet'))}</th><td>${esc(level.id)}</td><th scope="row">${esc(t('hud.turns'))}</th><td>${num(turns)}</td></tr>
+         <tr><th scope="row">${esc(t('hud.shortestKnown'))}</th><td>${num(par)}</td><th scope="row">${esc(t('complete.folds'))}</th><td>${num(folds)}</td></tr>
+         <tr><th scope="row">${esc(t('complete.hintsUsed'))}</th><td>${num(hints)}</td><th scope="row">${esc(t('complete.result'))}</th><td>${esc(turns <= par ? t('complete.matched') : t('complete.over', { count: turns - par }))}</td></tr>
        </tbody></table>
-       <div class="stack"><button class="btn primary" data-a="next" data-first>${hasNext ? 'Go to the next room' : 'Finish the House'}</button>
-       <button class="btn" data-a="replay">Replay this room</button><button class="btn" data-a="select">Open the chapter plans</button></div>`,
-      'Room solved',
-    );
-    this.on(el, '[data-a="next"]', () => this.cb.nextLevel());
-    this.on(el, '[data-a="replay"]', () => this.cb.replay());
-    this.on(el, '[data-a="select"]', () => this.cb.openSelect());
+       <div class="stack"><button class="btn primary" data-a="next" data-first>${esc(t(hasNext ? 'complete.next' : 'complete.finish'))}</button>
+       <button class="btn" data-a="replay">${esc(t('complete.replay'))}</button><button class="btn" data-a="select">${esc(t('menu.openPlans'))}</button></div>`;
+      this.on(el, '[data-a="next"]', () => this.cb.nextLevel());
+      this.on(el, '[data-a="replay"]', () => this.cb.replay());
+      this.on(el, '[data-a="select"]', () => this.cb.openSelect());
+      return t('complete.dialog');
+    });
   }
 
   showEnding(shards: number, total: number): void {
     this.hud.classList.add('hidden');
-    const cards: string[] = [
-      'The last gate opens. Behind it there is nothing but the plan the House was drawn on.',
-      'Every room folds flat. Every wall lies down beside the floor it was always standing on.',
-      'Ilse Varga left a line in the margin of the final page: “The room I could not finish was never a place. It was a question. Which way is down for you?”',
-      shards >= total
-        ? 'And in the smallest margin, three notes in her hand: “Down is wherever you decide to stand. Decide gently.”'
-        : `Margin notes found: ${shards} of ${total}. The rest are still folded away somewhere in the House.`,
-      'Fold it again whenever you like.',
+    const cards = (): string[] => [
+      t('ending.lastGate'),
+      t('ending.foldsFlat'),
+      t('ending.ilseLine'),
+      shards >= total ? t('ending.allNotes') : t('ending.someNotes', { found: shards, total }),
+      t('ending.foldAgain'),
     ];
     let i = 0;
     const el = this.showScreen(
       `<div class="sheet ending"><p class="card-no" id="endNo"></p><p class="card-text" id="endText" aria-live="polite"></p>
-       <div class="row"><button class="btn primary" data-a="next" data-first id="endNext">Turn the page</button><button class="btn" data-a="skip">Skip to the title</button></div></div>`,
+       <div class="row"><button class="btn primary" data-a="next" data-first id="endNext"></button><button class="btn" data-a="skip"></button></div></div>`,
       'ending-screen',
+      null,
     );
     const text = el.querySelector<HTMLElement>('#endText') as HTMLElement;
     const no = el.querySelector<HTMLElement>('#endNo') as HTMLElement;
     const next = el.querySelector<HTMLButtonElement>('#endNext') as HTMLButtonElement;
+    const skip = el.querySelector<HTMLButtonElement>('[data-a="skip"]') as HTMLButtonElement;
+    const paint = (): void => {
+      const c = cards();
+      text.textContent = c[i];
+      no.textContent = t('ending.page', { page: i + 1, total: c.length });
+      next.textContent = t(i === c.length - 1 ? 'menu.backToTitle' : 'ending.turnPage');
+      skip.textContent = t('ending.skip');
+    };
     const show = (): void => {
       text.classList.remove('in');
-      text.textContent = cards[i];
-      no.textContent = `Page ${i + 1} of ${cards.length}`;
+      paint();
       void text.offsetWidth;
       text.classList.add('in');
-      next.textContent = i === cards.length - 1 ? 'Back to the title' : 'Turn the page';
     };
     show();
+    this.screenRender = paint;
     next.addEventListener('click', () => {
-      if (i >= cards.length - 1) this.cb.endingDone();
+      if (i >= cards().length - 1) this.cb.endingDone();
       else {
         i++;
         show();

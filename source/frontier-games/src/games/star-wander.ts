@@ -4,14 +4,16 @@ import type { Ctx, Instance, Result } from '../core/types';
 
 /** Star Wander: hop along the star lanes. Trace the shape on a star chart exactly to reveal the constellation. */
 const COLS = 5, ROWS = 5, SP = 80, W = 400, HOPS = 40;
-const NAMES = ['the Lasso', 'the Rattler', 'the Spur', 'the Canteen', 'the Saddle'];
+/** Constellation ids; shown as `figName.<id>`, with `figTraced.<id>` for the found line. */
+const NAMES = ['lasso', 'rattler', 'spur', 'canteen', 'saddle'];
 interface Fig { path: number[]; name: string; done: boolean }
 
 export default function starWander(ctx: Ctx): Instance {
   let rand = makeRng(1);
   let px: number[] = [], py: number[] = [], adj: number[][] = [], figs: Fig[] = [], pos = 0, trail: number[] = [], hops = 0, score = 0;
 
-  const svg = h('svg', { class: 'sw-svg', viewBox: `0 0 ${W} ${W}`, role: 'group', 'aria-label': 'Night sky of stars' });
+  const svg = ctx.bindAttr(h('svg', { class: 'sw-svg', viewBox: `0 0 ${W} ${W}`, role: 'group' }), 'aria-label', 'game.skyAria');
+  const figName = (f: Fig): string => ctx.t(`figName.${f.name}`);
   const charts = h('div', { class: 'sw-charts' });
   const note = h('p', { class: 'mw-note sw-note', role: 'status' });
   const style = h('style', null, `
@@ -69,13 +71,13 @@ export default function starWander(ctx: Ctx): Instance {
     for (const f of figs) if (f.done) svg.append(h('polyline', { points: f.path.map((p) => `${px[p]},${py[p]}`).join(' '), fill: 'none', stroke: 'var(--mw-rose)', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     const tr = trail.slice(-7);
     if (tr.length > 1) svg.append(h('polyline', { points: tr.map((p) => `${px[p]},${py[p]}`).join(' '), fill: 'none', stroke: 'var(--mw-bone)', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.85 }));
-    for (const f of figs) if (f.done) { const p = f.path[0]; svg.append(h('text', { class: 'sw-name', x: Math.min(Math.max(px[p], 50), W - 50), y: py[p] - 16, 'text-anchor': 'middle' }, f.name[0].toUpperCase() + f.name.slice(1))); }
+    for (const f of figs) if (f.done) { const p = f.path[0]; svg.append(h('text', { class: 'sw-name', x: Math.min(Math.max(px[p], 50), W - 50), y: py[p] - 16, 'text-anchor': 'middle' }, figName(f))); }
     for (let i = 0; i < px.length; i++) {
       const reach = adj[pos].includes(i), here = i === pos;
       svg.append(h('circle', { cx: px[i], cy: py[i], r: here ? 9 : done.has(i) ? 8 : 6, fill: done.has(i) ? 'var(--mw-rose)' : 'var(--mw-bone)', stroke: here ? 'var(--mw-rose)' : 'none', 'stroke-width': 3, opacity: here || reach || done.has(i) ? 1 : 0.8 }));
       if (reach) svg.append(h('circle', { cx: px[i], cy: py[i], r: 14, fill: 'none', stroke: 'var(--mw-bone)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
       if (here) svg.append(h('circle', { cx: px[i], cy: py[i], r: 17, fill: 'none', stroke: 'var(--mw-bone)', 'stroke-width': 2 }));
-      const hit = h('circle', { class: 'sw-star', cx: px[i], cy: py[i], r: 24, tabindex: reach ? 0 : -1, role: 'button', 'aria-label': `Star ${i + 1}${here ? ', you are here' : reach ? ', hop here' : ''}`, 'data-star': i, 'data-reach': reach ? '1' : '0' });
+      const hit = h('circle', { class: 'sw-star', cx: px[i], cy: py[i], r: 24, tabindex: reach ? 0 : -1, role: 'button', 'aria-label': ctx.t(here ? 'game.star.here' : reach ? 'game.star.reach' : 'game.star.plain', { n: i + 1 }), 'data-star': i, 'data-reach': reach ? '1' : '0' });
       hit.addEventListener('pointerdown', (e) => { e.preventDefault(); hop(i); });
       hit.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hop(i); } });
       svg.append(hit);
@@ -84,12 +86,14 @@ export default function starWander(ctx: Ctx): Instance {
       const xs = f.path.map((p) => px[p]), ys = f.path.map((p) => py[p]);
       const x0 = Math.min(...xs), y0 = Math.min(...ys), sc = Math.min(120 / Math.max(1, Math.max(...xs) - x0), 40 / Math.max(1, Math.max(...ys) - y0), 1.4);
       const pts = f.path.map((p) => `${(px[p] - x0) * sc + 8},${(py[p] - y0) * sc + 4}`).join(' ');
-      return h('div', { class: 'sw-card' + (f.done ? ' done' : ''), 'aria-label': `Chart: ${f.done ? f.name + ', found' : 'unknown shape'}` },
+      return h('div', { class: 'sw-card' + (f.done ? ' done' : ''), 'aria-label': f.done ? ctx.t('game.chart.found', { name: figName(f) }) : ctx.t('game.chart.unknown') },
         h('svg', { viewBox: '0 0 140 50', 'aria-hidden': 'true' }, h('polyline', { points: pts, fill: 'none', stroke: f.done ? 'var(--mw-rose)' : 'var(--mw-bone)', 'stroke-width': 2.4, 'stroke-dasharray': f.done ? '' : '4 3', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })),
-        f.done ? `★ ${f.name}` : 'Find this shape');
+        f.done ? `★ ${figName(f)}` : ctx.t('game.chart.find'));
     }));
-    ctx.hud('Hops left', HOPS - hops); ctx.hud('Charts', `${figs.filter((f) => f.done).length}/3`); ctx.hud('Score', score);
+    ctx.hud('hud.hopsLeft', HOPS - hops); ctx.hud('hud.charts', `${figs.filter((f) => f.done).length}/3`); ctx.hud('common:score', score);
   }
+  /** Sky labels and chart cards are drawn from translated strings: redraw them on a language change. */
+  ctx.onLang(() => { if (figs.length) draw(); });
 
   /** The one player action: hop to a neighbouring star. */
   function hop(i: number): void {
@@ -98,12 +102,12 @@ export default function starWander(ctx: Ctx): Instance {
     for (const f of figs) {
       if (f.done) continue;
       if (trail.length >= f.path.length && same(trail.slice(-f.path.length), f.path)) {
-        f.done = true; score += 300 + (HOPS - hops) * 5; ctx.sfx('good'); note.textContent = `You traced ${f.name}. Chart collected.`;
+        f.done = true; score += 300 + (HOPS - hops) * 5; ctx.sfx('good'); ctx.bind(note, `figTraced.${f.name}`);
       }
     }
     draw();
-    if (figs.every((f) => f.done)) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'The sky is charted', detail: `All three constellations traced with ${HOPS - hops} hops to spare.` }); }
-    else if (hops >= HOPS) ctx.finish({ result: 'lose', score, title: 'Dawn breaks', detail: `Out of hops with ${figs.filter((f) => !f.done).length} constellation(s) still hidden.` });
+    if (figs.every((f) => f.done)) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: HOPS - hops } }); }
+    else if (hops >= HOPS) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: figs.filter((f) => !f.done).length } });
   }
   const route = (from: number, to: number): number[] => {
     const prev = new Map<number, number>([[from, -1]]), q = [from];
@@ -116,7 +120,7 @@ export default function starWander(ctx: Ctx): Instance {
     destroy() { /* released by the shell */ },
     reset(seed) {
       rand = makeRng(seed); make(); score = 0; hops = 0; pos = Math.floor(rand() * px.length); trail = [pos];
-      note.textContent = 'Hop along the dotted lanes. Trace one of the chart shapes exactly, start to end, to reveal it in the sky.'; draw();
+      ctx.bind(note, 'game.intro'); draw();
     },
     probe: () => ({ pos, hops, found: figs.filter((f) => f.done).length, score }),
     play(kind: Result) {

@@ -1,0 +1,46 @@
+{
+  "how": "走向火药桶即可把它推动一格。只能推，不能拉。在步数限制内让每个星标上都压着一只桶；撤销也要花一步。",
+  "controls": [
+    {
+      "keys": [
+        "方向键",
+        "WASD"
+      ],
+      "action": "走 / 推"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "撤销（花一步）"
+    },
+    {
+      "keys": [
+        "点击场地"
+      ],
+      "action": "朝点击方向走一步"
+    }
+  ],
+  "hud": {
+    "yard": "场地",
+    "movesLeft": "剩余步数"
+  },
+  "pad": {
+    "undo": "撤销",
+    "restart": "重来（+9）"
+  },
+  "game": {
+    "yardGoal": {
+      "other": "场地 {yard}/{total}：把 {count} 只火药桶推到星标上。"
+    },
+    "wedged": "有只桶卡在角落了。撤销这一步吧（也要花一步）。",
+    "winTitle": "场地清空",
+    "winSummary": {
+      "other": "{total} 个场地全部完成，还剩 {count} 步。"
+    },
+    "loseTitle": "引信烧尽",
+    "loseSummary": {
+      "other": "在场地 {yard} 步数用完，{count} 只桶中有 {placed} 只就位。"
+    }
+  }
+}

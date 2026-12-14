@@ -1,0 +1,41 @@
+{
+  "how": "Mira cómo los faroles iluminan una ruta casilla a casilla. Cuando se apaguen, toca las mismas casillas en el mismo orden, empezando por la estrella.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Caminar a la siguiente casilla"
+    },
+    {
+      "keys": [
+        "Mostrar otra vez"
+      ],
+      "action": "Repetir la ruta (cuesta un farol)"
+    }
+  ],
+  "hud": {
+    "route": "Ruta",
+    "lanterns": "Faroles"
+  },
+  "game": {
+    "lanternsLeft": "Faroles restantes",
+    "lanternsLabel": "Faroles:",
+    "tileAria": "Casilla {x}, {y}",
+    "skip": "Saltar la vista previa",
+    "showAgain": "Mostrar la ruta otra vez (−1 farol)",
+    "watch": "Mira los faroles: iluminan la ruta casilla a casilla.",
+    "walked": "¡Ruta recorrida!",
+    "wrongTile": "Casilla equivocada. La ruta se ilumina de nuevo.",
+    "walkNow": "Ahora recorre la ruta desde la casilla de salida (★).",
+    "loseTitle": "Los faroles se apagaron",
+    "loseSummary": "Perdiste la ruta en el camino {route} de {total}.",
+    "loseLook": "Gastaste tu último farol en echar otro vistazo.",
+    "winTitle": "Todas las rutas recordadas",
+    "winSummary": {
+      "one": "Recorriste las {total} rutas y te sobró {count} farol.",
+      "many": "Recorriste las {total} rutas y te sobraron {count} de faroles.",
+      "other": "Recorriste las {total} rutas y te sobraron {count} faroles."
+    }
+  }
+}

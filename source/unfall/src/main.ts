@@ -5,21 +5,29 @@ import '@fontsource/zilla-slab/700.css';
 import '@fontsource/public-sans/400.css';
 import '@fontsource/public-sans/600.css';
 import './styles.css';
+import { bindMeta, bindTitle, bindText, setupI18n } from '../../../i18n/src';
 import { Game } from './game/Game';
 
-function fail(text: string): void {
+/** `key` is an i18n key; the message stays translated if the language changes. */
+function fail(key: string): void {
   document.getElementById('title')?.classList.add('hidden');
-  document.getElementById('fatalText')!.textContent = text;
+  bindText(document.getElementById('fatalText')!, key);
   document.getElementById('fatal')!.classList.remove('hidden');
 }
 
 async function boot(): Promise<void> {
+  // Language first: every screen below is built from translated text. The switcher is mounted by
+  // the UI into the title, pause and settings screens so it never sits on top of the play HUD.
+  await setupI18n({ ns: 'unfall', files: import.meta.glob('../../../i18n/locales/unfall/*.json'), switcher: 'none' });
+  bindTitle('meta.title');
+  bindMeta('description', 'meta.description');
   const canvas = document.getElementById('view') as HTMLCanvasElement;
   if (!canvas.getContext('2d')) {
-    fail('Canvas 2D is unavailable. Try a recent Chrome, Edge, Firefox or Safari.');
+    fail('fatal.noCanvas');
     return;
   }
-  // Signs and billboards bake their painted lettering once, so wait briefly for the faces.
+  // Signs and billboards bake their painted lettering per district (and again on a language
+  // change), so wait briefly for the faces before the first bake.
   try {
     await Promise.race([
       Promise.all([document.fonts.load('700 40px "Zilla Slab"'), document.fonts.load('400 40px Rye')]),
@@ -33,7 +41,7 @@ async function boot(): Promise<void> {
     game = new Game(canvas);
   } catch (err) {
     console.error(err);
-    fail('UNFALL failed to start. Details are in the browser console.');
+    fail('fatal.startFailed');
     return;
   }
   game.start();

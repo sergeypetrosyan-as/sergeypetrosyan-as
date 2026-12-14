@@ -5,6 +5,8 @@ import type { Ctx, Instance } from '../core/types';
 /** Marshal Chase: two marshals and one outlaw on a map of back alleys. Each turn every marshal steps or holds, then the outlaw runs. Corner him before turns run out. */
 const MAPS = [{ w: 4, h: 4, extra: 4 }, { w: 5, h: 4, extra: 3 }, { w: 5, h: 5, extra: 2 }];
 const V = 320;
+/** Escapes a translated string for use inside an SVG attribute built as markup. */
+const attr = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export default function marshalChase(ctx: Ctx): Instance {
   let rand = makeRng(1);
@@ -27,9 +29,9 @@ export default function marshalChase(ctx: Ctx): Instance {
     .mc-row{display:flex;gap:8px;width:100%}
     .mc-row .mw-btn{flex:1;min-height:48px}
   `);
-  const svg = h('svg', { class: 'mc-map', viewBox: `0 0 ${V} ${V}`, role: 'group', 'aria-label': 'Alley map' });
+  const svg = ctx.bindAttr(h('svg', { class: 'mc-map', viewBox: `0 0 ${V} ${V}`, role: 'group' }), 'aria-label', 'game.mapAria');
   const note = h('p', { class: 'mw-note', role: 'status' });
-  ctx.root.append(style, h('div', { class: 'mc' }, svg, note, h('div', { class: 'mc-row' }, h('button', { class: 'mw-btn', type: 'button', 'data-end': '', onclick: () => endTurn() }, 'Hold all and end turn'))));
+  ctx.root.append(style, h('div', { class: 'mc' }, svg, note, h('div', { class: 'mc-row' }, h('button', { class: 'mw-btn', type: 'button', 'data-end': '', onclick: () => endTurn() }, ctx.text('game.holdAll')))));
 
   const closed = (a: number): number[] => [a, ...adj[a]];
   const idx = (a: number, b: number, r: number): number => (a * n + b) * n + r;
@@ -69,7 +71,7 @@ export default function marshalChase(ctx: Ctx): Instance {
     }
     const mx = 40, sx = (V - 2 * mx) / (cfg.w - 1), sy = (V - 2 * mx) / (cfg.h - 1);
     pos = Array.from({ length: n }, (_, i) => ({ x: mx + (i % cfg.w) * sx, y: mx + Math.floor(i / cfg.w) * sy }));
-    turn = 1; sel = -1; moved = [false, false]; msg = 'Tap a marshal, then a highlighted junction. Tap the marshal again to hold.';
+    turn = 1; sel = -1; moved = [false, false]; msg = 'game.intro';
     render();
   }
   function render(): void {
@@ -77,24 +79,24 @@ export default function marshalChase(ctx: Ctx): Instance {
     adj.forEach((l, a) => l.forEach((b) => { if (a < b) s += `<line class="alley" x1="${pos[a].x}" y1="${pos[a].y}" x2="${pos[b].x}" y2="${pos[b].y}"/>`; }));
     pos.forEach((p, i) => {
       const copIdx = cops.indexOf(i), legal = sel >= 0 && adj[cops[sel]].includes(i) && !cops.includes(i);
-      s += `<g data-node="${i}" role="button" aria-label="${copIdx >= 0 ? `Marshal ${copIdx + 1}` : i === outlaw ? 'Outlaw' : `Junction ${i + 1}`}"><circle cx="${p.x}" cy="${p.y}" r="26" fill="transparent"/><circle class="node" cx="${p.x}" cy="${p.y}" r="7"/>`;
+      s += `<g data-node="${i}" role="button" aria-label="${attr(copIdx >= 0 ? ctx.t('game.marshalAria', { n: copIdx + 1 }) : i === outlaw ? ctx.t('game.outlawAria') : ctx.t('game.junctionAria', { n: i + 1 }))}"><circle cx="${p.x}" cy="${p.y}" r="26" fill="transparent"/><circle class="node" cx="${p.x}" cy="${p.y}" r="7"/>`;
       if (legal) s += `<circle class="go" cx="${p.x}" cy="${p.y}" r="17"/>`;
       if (i === outlaw) s += `<circle class="bad" cx="${p.x}" cy="${p.y}" r="17"/><text x="${p.x}" y="${p.y}" fill="var(--mw-white)">✖</text>`;
       if (copIdx >= 0) s += `<circle class="cop${moved[copIdx] ? ' done' : ''}" cx="${p.x}" cy="${p.y}" r="17"/>${sel === copIdx ? `<circle class="ring" cx="${p.x}" cy="${p.y}" r="22"/>` : ''}<text x="${p.x}" y="${p.y}" fill="var(--mw-ink)">★${copIdx + 1}</text>`;
       s += '</g>';
     });
-    svg.innerHTML = s; note.textContent = msg;
-    ctx.hud('Map', `${level}/${MAPS.length}`); ctx.hud('Turn', `${turn}/${limit}`); ctx.hud('Score', score);
+    svg.innerHTML = s; if (msg) ctx.bind(note, msg);
+    ctx.hud('hud.map', `${level}/${MAPS.length}`); ctx.hud('hud.turn', `${turn}/${limit}`); ctx.hud('common:score', score);
   }
   function caught(): void {
     score += 200 + (limit - turn) * 40; ctx.sfx('good'); render();
-    if (level >= MAPS.length) { ctx.finish({ result: 'win', score, title: 'Outlaw cornered', detail: `Caught on all ${MAPS.length} maps.` }); return; }
+    if (level >= MAPS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: MAPS.length } }); return; }
     level++; build();
   }
   /** Outlaw reply: stay out of marshals' reach, keep distance, keep room to run. */
   function runAway(): void {
     const opts = closed(outlaw).filter((x) => !cops.includes(x));
-    if (!opts.length) { msg = 'The outlaw has nowhere left to run.'; caught(); return; }
+    if (!opts.length) { msg = 'game.nowhere'; caught(); return; }
     const score2 = (x: number): number => (Math.min(...cops.map((c) => dist[c][x])) > 1 ? 100 : 0) + Math.min(...cops.map((c) => dist[c][x])) * 10 + adj[x].filter((y) => !cops.includes(y)).length + rand() * 0.5;
     outlaw = opts.reduce((a, b) => (score2(b) > score2(a) ? b : a));
   }
@@ -103,11 +105,11 @@ export default function marshalChase(ctx: Ctx): Instance {
     moved = [true, true]; resolve();
   }
   function resolve(): void {
-    if (cops.includes(outlaw)) { msg = 'A marshal reached the outlaw!'; caught(); return; }
+    if (cops.includes(outlaw)) { msg = 'game.reached'; caught(); return; }
     runAway();
-    if (cops.includes(outlaw)) { msg = 'The outlaw was cornered!'; caught(); return; }
-    if (turn >= limit) { render(); ctx.finish({ result: 'lose', score, title: 'The outlaw got away', detail: `Map ${level}: out of turns after ${limit}.` }); return; }
-    turn++; moved = [false, false]; sel = -1; msg = 'The outlaw ran. Your move.'; ctx.sfx('tap'); render();
+    if (cops.includes(outlaw)) { msg = 'game.cornered'; caught(); return; }
+    if (turn >= limit) { render(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { map: level, count: limit } }); return; }
+    turn++; moved = [false, false]; sel = -1; msg = 'game.ran'; ctx.sfx('tap'); render();
   }
   /** The one player action: move marshal `i` to a neighbouring junction (or hold by naming its own). */
   function moveMarshal(i: number, to: number): void {
@@ -123,6 +125,7 @@ export default function marshalChase(ctx: Ctx): Instance {
     if (sel >= 0 && ci < 0) { moveMarshal(sel, i); return; }
     if (ci >= 0 && !moved[ci]) { sel = ci; render(); }
   }
+  ctx.onLang(render); // the map markup carries translated aria-labels
   ctx.on(svg, 'click', (e: Event) => { const g = (e.target as Element).closest('[data-node]'); if (g) tapNode(Number(g.getAttribute('data-node'))); });
 
   function best(): [number, number] {

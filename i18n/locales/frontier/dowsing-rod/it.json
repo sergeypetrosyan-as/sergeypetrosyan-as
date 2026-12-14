@@ -1,0 +1,34 @@
+{
+  "how": "Da qualche parte nel campo è sepolta una sorgente. Tocca una casella per sondarla: un anello mostra quanto dista la sorgente da quella casella. Incrocia due o tre anelli per individuarla.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Sonda una casella"
+    }
+  ],
+  "hud": {
+    "probesLeft": "Sondaggi"
+  },
+  "game": {
+    "probeCell": "Sonda colonna {col}, riga {row}",
+    "warmth": {
+      "scorching": "Bollente",
+      "warm": "Caldo",
+      "cool": "Fresco",
+      "cold": "Freddo"
+    },
+    "noteStart": "Tocca una casella per sondarla. Un anello mostra quanto dista la sorgente da quella casella.",
+    "noteCross": "La sorgente sta su ogni anello. Dove si incrociano gli anelli?",
+    "winTitle": "Acqua!",
+    "winDetail": {
+      "one": "Hai trovato la sorgente con {count} sondaggio.",
+      "many": "Hai trovato la sorgente con {count} sondaggi.",
+      "other": "Hai trovato la sorgente con {count} sondaggi."
+    },
+    "loseTitle": "Il pozzo resta a secco",
+    "loseDetail": "La sorgente era nella colonna {col}, riga {row}."
+  }
+}

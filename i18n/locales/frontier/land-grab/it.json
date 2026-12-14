@@ -1,0 +1,40 @@
+{
+  "how": "Pianta picchetti a turno; ne hai più del rivale. Quando finiscono, la terra libera che tocca solo il tuo recinto conta per te, quella che tocca entrambi non conta per nessuno. Chiudi almeno in parità con il rivale (il pareggio è tuo).",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Pianta un picchetto"
+    }
+  ],
+  "hud": {
+    "board": "Campo",
+    "stakesLeft": "Picchetti",
+    "yourLand": "Tua terra",
+    "rivalLand": "Terra rivale"
+  },
+  "cell": {
+    "yourStake": "Riga {row}, colonna {col}: tuo picchetto",
+    "rivalStake": "Riga {row}, colonna {col}: picchetto rivale",
+    "yourLand": "Riga {row}, colonna {col}: tua terra",
+    "rivalLand": "Riga {row}, colonna {col}: terra rivale",
+    "open": "Riga {row}, colonna {col}: libera"
+  },
+  "game": {
+    "pass": "Passa (perdi un picchetto)",
+    "intro": {
+      "one": "Campo {board}: hai {count} picchetto, il rivale {rival}. Recinta la terra libera in modo che tocchi solo i tuoi picchetti. Il pareggio è tuo.",
+      "many": "Campo {board}: hai {count} picchetti, il rivale {rival}. Recinta la terra libera in modo che tocchi solo i tuoi picchetti. Il pareggio è tuo.",
+      "other": "Campo {board}: hai {count} picchetti, il rivale {rival}. Recinta la terra libera in modo che tocchi solo i tuoi picchetti. Il pareggio è tuo."
+    },
+    "thinking": "Il rivale sta pensando…",
+    "yourTurn": "Tocca a te.",
+    "boardWon": "Campo vinto {you} a {rival}. Ora più terra e un rivale più astuto.",
+    "winTitle": "Il ranch più grande della contea",
+    "winDetail": "Hai vinto l’ultimo campo {you} a {rival}.",
+    "loseTitle": "Il rivale ti ha chiuso fuori",
+    "loseDetail": "Il campo {board} è finito {you} a {rival}."
+  }
+}

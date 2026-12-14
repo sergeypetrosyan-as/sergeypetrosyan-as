@@ -1,0 +1,58 @@
+{
+  "how": "Plusieurs mèches brûlent vers le baril de poudre à des vitesses différentes. Touchez une mèche pour l’éteindre : plus vous attendez, plus elle rapporte, mais une mèche consumée fait sauter le baril.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Éteindre une mèche"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Éteindre les mèches A à D"
+    }
+  ],
+  "hud": {
+    "round": "Manche"
+  },
+  "game": {
+    "hint": "Touchez une mèche pour l’éteindre. Plus c’est tard, plus ça rapporte.",
+    "goal": {
+      "one": "Objectif : {count} point",
+      "many": "Objectif : {count} de points",
+      "other": "Objectif : {count} points"
+    },
+    "keg": "BARIL",
+    "kegAria": "Baril de poudre",
+    "snuffAria": "Éteindre la mèche {fuse}",
+    "snuffed": {
+      "one": "Mèche {fuse} éteinte : {count} point.",
+      "many": "Mèche {fuse} éteinte : {count} de points.",
+      "other": "Mèche {fuse} éteinte : {count} points."
+    },
+    "winTitle": "Baril sauvé",
+    "loseTitle": "Trop timoré",
+    "blewTitle": "Le baril a sauté",
+    "winDetail": {
+      "one": "Vous avez éteint toutes les mèches pour {count} point.",
+      "many": "Vous avez éteint toutes les mèches pour {count} de points.",
+      "other": "Vous avez éteint toutes les mèches pour {count} points."
+    },
+    "loseDetail": {
+      "one": "Seulement {count} point sur les {goal} requis. Coupez plus tard la prochaine fois.",
+      "many": "Seulement {count} de points sur les {goal} requis. Coupez plus tard la prochaine fois.",
+      "other": "Seulement {count} points sur les {goal} requis. Coupez plus tard la prochaine fois."
+    },
+    "blewDetail": {
+      "one": "Une mèche s’est consumée à la manche {round}. Vous aviez déjà {count} point.",
+      "many": "Une mèche s’est consumée à la manche {round}. Vous aviez déjà {count} de points.",
+      "other": "Une mèche s’est consumée à la manche {round}. Vous aviez déjà {count} points."
+    }
+  }
+}

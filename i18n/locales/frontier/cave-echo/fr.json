@@ -1,0 +1,52 @@
+{
+  "how": "La grotte est plongée dans le noir. Appuyez sur « Écho » pour entendre jusqu’où s’étend chaque direction avant qu’un mur ne renvoie le son, puis rejoignez la sortie marquée d’une étoile. Pas, chocs et échos consomment de l’air.",
+  "controls": [
+    {
+      "keys": [
+        "← ↑ ↓ →",
+        "WASD"
+      ],
+      "action": "Avancer d’une case"
+    },
+    {
+      "keys": [
+        "Espace",
+        "Bouton Écho"
+      ],
+      "action": "Écho dans les quatre directions (2 d’air)"
+    }
+  ],
+  "hud": {
+    "cave": "Grotte",
+    "air": "Air"
+  },
+  "game": {
+    "ping": "Écho",
+    "hint": "Flèches : avancer. Espace : écho ({cost} d’air).",
+    "caveIntro": "Grotte {n} : trouvez la sortie à l’étoile dans le noir.",
+    "noAir": "Pas assez d’air pour un écho.",
+    "echoes": "Échos : {list}",
+    "echoDir": "{d} {n}",
+    "listSep": ", ",
+    "winTitle": "Dehors, sous les étoiles",
+    "winSummary": "Les trois grottes traversées, avec {air} d’air en réserve.",
+    "loseTitle": "Plus d’air",
+    "loseSummary": {
+      "one": "Vous étiez à {count} pas de la sortie, dans la grotte {cave}.",
+      "many": "Vous étiez à {count} de pas de la sortie, dans la grotte {cave}.",
+      "other": "Vous étiez à {count} pas de la sortie, dans la grotte {cave}."
+    }
+  },
+  "dir": {
+    "up": "haut",
+    "right": "droite",
+    "down": "bas",
+    "left": "gauche"
+  },
+  "thud": {
+    "up": "Bam ! Un mur au-dessus.",
+    "right": "Bam ! Un mur à droite.",
+    "down": "Bam ! Un mur en dessous.",
+    "left": "Bam ! Un mur à gauche."
+  }
+}

@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Cattle Drive Pace: ten days, three paces. Reach the market mile mark with at least 70 head. */
 type Ground = 'river' | 'dry' | 'pass';
@@ -8,26 +8,29 @@ type Wx = 'fair' | 'heat' | 'storm';
 interface Leg { g: Ground; w: Wx }
 interface S { miles: number; head: number; str: number; water: number }
 const DAYS = 10, KEEP = 70, SEE = 3;
-const PACE = ['Walk', 'Trot', 'Push'];
+const PACE = ['walk', 'trot', 'push']; // keys of pace.*
 const MI = [8, 12, 16], STR = [10, -6, -18], WAT = [6, 10, 15];
-const GL: Record<Ground, string> = { river: '≈ River', dry: '▒ Dry', pass: '▲ Pass' };
-const WL: Record<Wx, string> = { fair: '☼ Fair', heat: '☀ Heat', storm: 'ϟ Storm' };
+const GL: Record<Ground, string> = { river: '≈', dry: '▒', pass: '▲' }; // glyph; the word is ground.<id>
+const WL: Record<Wx, string> = { fair: '☼', heat: '☀', storm: 'ϟ' }; // glyph; the word is weather.<id>
+/** Day events, by key of note.*: what a pace would cost on top of the plain numbers. */
+type Note = 'stampede' | 'tired' | 'collapse' | 'thirst';
 
 /** One day's rules. Pure, so the preview, the bot and the generator agree. */
-function step(s: S, l: Leg, p: number): S & { note: string } {
-  let mi = MI[p], st = STR[p], wu = WAT[p], head = s.head, note = '';
+function step(s: S, l: Leg, p: number): S & { notes: Note[] } {
+  let mi = MI[p], st = STR[p], wu = WAT[p], head = s.head;
+  const notes: Note[] = [];
   if (l.g === 'pass') mi *= 0.6;
   if (l.g === 'dry') wu *= 1.4;
   if (l.w === 'storm') mi *= 0.75;
   if (l.w === 'heat') { wu *= 1.5; st -= 4; }
-  if (l.w === 'storm' && p === 2) { head -= 8; note += 'Stampede -8. '; }
+  if (l.w === 'storm' && p === 2) { head -= 8; notes.push('stampede'); }
   let str = Math.max(0, Math.min(100, s.str + st + (l.g === 'river' ? 5 : 0)));
-  if (str < 25) { mi *= 0.7; head -= 3; note += 'Tired herd -3. '; }
-  if (str === 0) { head -= 6; note += 'Collapse -6. '; }
+  if (str < 25) { mi *= 0.7; head -= 3; notes.push('tired'); }
+  if (str === 0) { head -= 6; notes.push('collapse'); }
   let water = s.water - Math.round(wu);
   if (l.g === 'river') water = Math.min(100, water + 40);
-  if (water < 0) { water = 0; head -= 10; note += 'Thirst -10. '; }
-  return { miles: s.miles + Math.round(mi), head: Math.max(0, head), str, water, note };
+  if (water < 0) { water = 0; head -= 10; notes.push('thirst'); }
+  return { miles: s.miles + Math.round(mi), head: Math.max(0, head), str, water, notes };
 }
 const START: S = { miles: 0, head: 100, str: 80, water: 70 };
 function sim(legs: Leg[], seq: number[]): S { let s = START; seq.forEach((p, i) => { s = step(s, legs[i], p); }); return s; }
@@ -42,7 +45,9 @@ function best(legs: Leg[]): { miles: number; seq: number[] } {
 }
 
 export default function drivePace(ctx: Ctx): Instance {
-  let rand = makeRng(1), legs: Leg[] = [], goal = 100, day = 0, s: S = START, plan: number[] = [], log = '';
+  let rand = makeRng(1), legs: Leg[] = [], goal = 100, day = 0, s: S = START, plan: number[] = [];
+  /** Yesterday's report (null before the first day): shown in the status line. */
+  let log: { day: number; pace: number; miles: number; notes: Note[] } | null = null;
   const style = h('style', null, `
     .dp{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
     .dp-trail{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
@@ -62,26 +67,32 @@ export default function drivePace(ctx: Ctx): Instance {
   const trail = h('div', { class: 'dp-trail' }), meters = h('div', { class: 'mw-col', style: { width: '100%', alignItems: 'stretch' } }), pace = h('div', { class: 'dp-p' }), say = h('p', { class: 'mw-note', role: 'status' });
   ctx.root.append(style, h('div', { class: 'dp' }, trail, meters, say, pace));
 
-  const meter = (name: string, v: number, mx: number, flag = false) => h('div', { class: 'dp-m' }, name, h('div', { class: 'mw-meter' + (flag ? ' dp-goal' : '') }, h('i', { style: { width: `${Math.min(100, (v / mx) * 100)}%` } }), flag ? h('i', { class: 'flag' }) : null), h('span', null, Math.round(v)));
+  const sg = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+  /** Translated event notes, each a live text node, separated by spaces. */
+  const noteNodes = (notes: Note[]) => notes.flatMap((n, i) => (i ? [' ', ctx.text(`note.${n}`)] : [ctx.text(`note.${n}`)]));
+  const meter = (name: Node, v: number, mx: number, flag = false) => h('div', { class: 'dp-m' }, name, h('div', { class: 'mw-meter' + (flag ? ' dp-goal' : '') }, h('i', { style: { width: `${Math.min(100, (v / mx) * 100)}%` } }), flag ? h('i', { class: 'flag' }) : null), h('span', null, Math.round(v)));
   function render(): void {
-    trail.replaceChildren(...legs.map((l, i) => h('div', { class: 'dp-d' + (i === day ? ' now' : i < day ? ' past' : i > day + SEE ? ' unk' : '') }, h('b', null, `Day ${i + 1}`), i > day + SEE ? '?' : [GL[l.g], h('br'), WL[l.w]])));
-    meters.replaceChildren(meter(`Miles /${goal}`, s.miles, goal, true), meter('Herd', s.head, 100), meter('Strength', s.str, 100), meter('Water', s.water, 100));
+    trail.replaceChildren(...legs.map((l, i) => h('div', { class: 'dp-d' + (i === day ? ' now' : i < day ? ' past' : i > day + SEE ? ' unk' : '') }, h('b', null, ctx.text('game.day', { day: i + 1 })), i > day + SEE ? '?' : [GL[l.g], ' ', ctx.text(`ground.${l.g}`), h('br'), WL[l.w], ' ', ctx.text(`weather.${l.w}`)])));
+    meters.replaceChildren(meter(ctx.text('meter.miles', { goal }), s.miles, goal, true), meter(ctx.text('meter.herd'), s.head, 100), meter(ctx.text('meter.strength'), s.str, 100), meter(ctx.text('meter.water'), s.water, 100));
     pace.replaceChildren(...PACE.map((n, p) => {
       if (day >= DAYS) return h('span');
       const r = step(s, legs[day], p);
-      return h('button', { class: 'mw-btn dp-btn', type: 'button', 'data-pace': p, onclick: () => go(p) }, n, h('small', null, `+${r.miles - s.miles} mi`, h('br'), `str ${r.str - s.str >= 0 ? '+' : ''}${r.str - s.str}, water ${r.water - s.water >= 0 ? '+' : ''}${r.water - s.water}`, r.note ? h('br') : null, r.note ? h('em', null, r.note) : null));
+      return h('button', { class: 'mw-btn dp-btn', type: 'button', 'data-pace': p, onclick: () => go(p) }, ctx.text(`pace.${n}`), h('small', null, ctx.text('game.gain', { count: r.miles - s.miles }), h('br'), ctx.text('game.cost', { str: sg(r.str - s.str), water: sg(r.water - s.water) }), r.notes.length ? h('br') : null, r.notes.length ? h('em', null, ...noteNodes(r.notes)) : null));
     }));
-    ctx.hud('Day', `${Math.min(day + 1, DAYS)}/${DAYS}`); ctx.hud('Herd', s.head);
-    say.textContent = log || `Reach mile ${goal} with ${KEEP}+ head. Numbers below show today’s result for each pace.`;
+    ctx.hud('hud.day', `${Math.min(day + 1, DAYS)}/${DAYS}`); ctx.hud('hud.herd', s.head);
+    if (!log) { ctx.bind(say, 'game.intro', { goal, keep: KEEP }); return; }
+    const pc = PACE[log.pace], params: I18nParams = { day: log.day, count: log.miles };
+    Object.defineProperty(params, 'pace', { get: () => ctx.t(`pace.${pc}`), enumerable: true }); // translated at paint time
+    say.replaceChildren(ctx.text('game.log', params), ...(log.notes.length ? [' ', ...noteNodes(log.notes)] : []));
   }
   /** The one player action: set today's pace. */
   function go(p: number): void {
     if (ctx.finished || day >= DAYS) return;
-    const r = step(s, legs[day], p); log = `Day ${day + 1}: ${PACE[p]}. ${r.miles - s.miles} miles. ${r.note}`;
-    s = r; day++; ctx.sfx(r.note ? 'bad' : 'tap'); render();
+    const r = step(s, legs[day], p); log = { day: day + 1, pace: p, miles: r.miles - s.miles, notes: r.notes };
+    s = r; day++; ctx.sfx(r.notes.length ? 'bad' : 'tap'); render();
     if (day >= DAYS) {
       const win = s.miles >= goal && s.head >= KEEP, score = s.miles * 5 + s.head;
-      ctx.finish({ result: win ? 'win' : 'lose', score: win ? score : Math.round(score / 2), title: win ? 'Market by sundown' : 'The herd fell short', detail: s.head < KEEP ? `Only ${s.head} head survived; ${KEEP} were needed.` : win ? `${s.miles} miles with ${s.head} head.` : `${s.miles} of ${goal} miles; the buyers left.` });
+      ctx.finish({ result: win ? 'win' : 'lose', score: win ? score : Math.round(score / 2), title: win ? 'game.winTitle' : 'game.loseTitle', detail: s.head < KEEP ? 'game.tooFew' : win ? 'game.winDetail' : 'game.tooSlow', params: s.head < KEEP ? { count: s.head, keep: KEEP } : win ? { miles: s.miles, count: s.head } : { miles: s.miles, count: goal } });
     }
   }
   ctx.keys({ '1': (d) => d && go(0), '2': (d) => d && go(1), '3': (d) => d && go(2) });
@@ -89,7 +100,7 @@ export default function drivePace(ctx: Ctx): Instance {
   return {
     destroy() {},
     reset(seed) {
-      rand = makeRng(seed); day = 0; s = START; log = '';
+      rand = makeRng(seed); day = 0; s = START; log = null;
       for (let t = 0; t < 400; t++) {
         legs = Array.from({ length: DAYS }, () => { const a = rand(), b = rand(); return { g: a < 0.25 ? 'river' : a < 0.65 ? 'dry' : 'pass', w: b < 0.5 ? 'fair' : b < 0.75 ? 'heat' : 'storm' } as Leg; });
         const b = best(legs); goal = Math.floor(b.miles * 0.95); plan = b.seq;

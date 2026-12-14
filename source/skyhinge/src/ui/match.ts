@@ -5,18 +5,21 @@
  * after that event, so what you see is always exactly what the rules did.
  */
 import { ai } from '../ai/client.ts';
-import { LEVEL_NAMES, type Level } from '../ai/ai.ts';
+import type { Level } from '../ai/ai.ts';
 import { audio } from '../audio/audio.ts';
-import { CARDS, card } from '../engine/cards.ts';
+import { card } from '../engine/cards.ts';
 import {
   applyAction, canPlayStroke, createMatch, effectiveTone, effectiveWeight, legalHours, legalTargets, validate,
 } from '../engine/engine.ts';
-import { OMENS } from '../engine/omens.ts';
 import type { Action, Bell, CardDef, Frame, GameEvent, GameState, MatchConfig, PlayerId } from '../engine/types.ts';
 import { HOURS, MIDNIGHT, ROMAN, ahead } from '../engine/types.ts';
 import type { Mode, Rewards } from '../meta/progression.ts';
 import { settleMatch } from '../meta/progression.ts';
 import { store } from '../meta/store.ts';
+import {
+  type Txt, achName, achText, bindAttr, bindText, cardName, levelName, messageText, mountLanguageSwitcher, num, omenName, omenText,
+  onLangChange, rankByName, signed, t, txt,
+} from '../i18n.ts';
 import { CHOIR_COLOR, glyph } from './art.ts';
 import { cardEl, inspect, tilt } from './cardview.ts';
 import { append, clear, confirmBox, h, modal, svg, toast, wait } from './dom.ts';
@@ -34,12 +37,14 @@ export interface MatchSetup {
   seats: [Seat, Seat];
   /** The rival's level, for rewards and records. */
   level: Level;
-  title: string;
-  rivalName: string;
+  /** Evaluated when shown, so the header follows a language switch. */
+  title: Txt;
+  rivalName: Txt;
   night?: number;
   dailyKey?: string;
   /** Adjusts the opening state (tutorial: a stacked hand). */
   prepare?: (s: GameState) => void;
+  /** Returns the locale key of a tip (trusted markup), or null. */
   coach?: (trigger: CoachTrigger, s: GameState) => string | null;
   onMenu: () => void;
   onAgain?: () => void;
@@ -52,6 +57,9 @@ const DELAY: Partial<Record<GameEvent['t'], number>> = {
   recall: 380, midnight: 1500, omen: 1700, end: 300,
 };
 const SPEED: Record<string, number> = { calm: 1.4, brisk: 1, swift: 0.5 };
+
+/** Upper-cases the first letter of a composed sentence ("your bell…" → "Your bell…"). */
+const cap = (s: string): string => (s ? s[0].toLocaleUpperCase() + s.slice(1) : s);
 
 const pos = (hour: number, r = 39): { x: number; y: number } => {
   const a = ((hour + 1) * 30 * Math.PI) / 180;
@@ -87,8 +95,17 @@ export class MatchView {
   private passBtn!: HTMLButtonElement;
   private recastBtn!: HTMLButtonElement;
   private coachEl!: HTMLElement;
+  private titleEl!: HTMLElement;
+  private subEl!: HTMLElement;
   private seen = new Set<CoachTrigger>();
+  /** Queued tip keys, and the one on screen. */
   private tips: string[] = [];
+  private tip: string | null = null;
+  /** Bell log lines, re-translated on a language switch. */
+  private lines: { li: HTMLElement; text: () => string }[] = [];
+  /** Open dialogs that rebuild themselves on a language switch. */
+  private relocalizers = new Set<() => void>();
+  private offLang: () => void = () => {};
   private keyHandler = (e: KeyboardEvent): void => this.onKey(e);
   private alive = true;
 
@@ -100,6 +117,7 @@ export class MatchView {
     this.log = h('ol', { class: 'log', 'aria-live': 'polite' });
     this.root = this.build();
     document.addEventListener('keydown', this.keyHandler);
+    this.offLang = onLangChange(() => this.relocalize());
     this.render();
     this.sky.set(0, true);
     requestAnimationFrame(() => this.begin());
@@ -108,6 +126,23 @@ export class MatchView {
   destroy(): void {
     this.alive = false;
     document.removeEventListener('keydown', this.keyHandler);
+    this.offLang();
+  }
+
+  /** A language switch: redraw every text in place. The match itself is untouched. */
+  private relocalize(): void {
+    if (!this.alive) return;
+    this.titleEl.textContent = txt(this.setup.title);
+    this.subEl.textContent = this.subtitle();
+    for (const l of this.lines) l.li.textContent = l.text();
+    if (this.tip) this.showTip();
+    for (const fn of this.relocalizers) fn();
+    this.render();
+    if (this.peek.classList.contains('show')) this.peek.classList.remove('show');
+  }
+
+  private subtitle(): string {
+    return this.hotseat ? t('match.twoRingers') : t('match.subtitle', { rival: txt(this.setup.rivalName), level: levelName(this.setup.level) });
   }
 
   /* ------------------------------------------------------------- seats */
@@ -121,17 +156,18 @@ export class MatchView {
     return this.setup.seats[0] === 'human' ? 0 : 1;
   }
   private name(p: PlayerId): string {
-    if (this.hotseat) return p === 0 ? 'Dawn' : 'Dusk';
-    return p === this.viewer ? 'You' : this.setup.rivalName;
+    if (this.hotseat) return p === 0 ? t('match.dawn') : t('match.dusk');
+    return p === this.viewer ? t('match.you') : txt(this.setup.rivalName);
   }
-  private poss(p: PlayerId): string {
-    if (this.hotseat) return p === 0 ? 'Dawn’s' : 'Dusk’s';
-    return p === this.viewer ? 'Your' : `${this.setup.rivalName}’s`;
+  /** Whose bell, as the locale phrases it ("your", "Odile Varr’s", "Dawn’s"). */
+  private owner(p: PlayerId): string {
+    if (this.hotseat) return p === 0 ? t('owner.dawn') : t('owner.dusk');
+    return p === this.viewer ? t('owner.mine') : t('owner.named', { name: txt(this.setup.rivalName) });
   }
-  /** The possessive mid-sentence: "your" is lowercased, names are not. */
-  private possIn(p: PlayerId): string {
-    const w = this.poss(p);
-    return w === 'Your' ? 'your' : w;
+  /** A sentence about what a seat does: `<key>.you` for the player, `<key>.other` with {name} otherwise. */
+  private act(p: PlayerId, key: string, params: Record<string, string | number> = {}): string {
+    if (!this.hotseat && p === this.viewer) return t(`${key}.you`, params);
+    return t(`${key}.other`, { name: this.name(p), ...params });
   }
   private humanTurn(): boolean {
     return !this.over && !this.busy && !this.curtain && this.setup.seats[this.s.active] === 'human';
@@ -159,7 +195,7 @@ export class MatchView {
       ring.append(t);
     }
     this.handPtr = h('div', { class: 'hand-ptr', 'aria-hidden': 'true' }, h('i'));
-    this.hub = h('button', { class: 'hub', type: 'button', 'aria-label': 'Ring the selected stroke' });
+    this.hub = bindAttr(h('button', { class: 'hub', type: 'button' }), 'aria-label', 'match.hubAria');
     this.hub.addEventListener('click', () => this.onHub());
     this.fx = h('div', { class: 'fx-layer', 'aria-hidden': 'true' });
     this.sockets = Array.from({ length: HOURS }, (_, hr) => {
@@ -173,7 +209,7 @@ export class MatchView {
       b.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         const bell = this.view.dial[hr];
-        if (bell && this.visible(bell)) inspect(bell.card, this.bellLine(bell, hr));
+        if (bell && this.visible(bell)) inspect(bell.card, cap(this.bellLine(bell, hr)));
       });
       return b;
     });
@@ -184,23 +220,25 @@ export class MatchView {
     this.rivalEl = h('div', { class: 'rival' });
     this.status = h('p', { class: 'status', 'aria-live': 'polite' });
     this.peek = h('div', { class: 'peek', 'aria-hidden': 'true' });
-    this.handEl = h('div', { class: 'hand', role: 'list', 'aria-label': 'Your hand' });
-    this.passBtn = h('button', { class: 'btn primary pass', type: 'button', title: 'End your turn without playing (Space)' }, h('span', { html: glyph('pendulum') }), 'Let the Hand move');
+    this.handEl = bindAttr(h('div', { class: 'hand', role: 'list' }), 'aria-label', 'match.handAria');
+    this.passBtn = bindAttr(h('button', { class: 'btn primary pass', type: 'button' }, h('span', { html: glyph('pendulum') }), bindText(h('span'), 'match.pass')), 'title', 'match.passTitle');
     this.passBtn.addEventListener('click', () => this.onPass());
-    this.recastBtn = h('button', { class: 'btn ghost', type: 'button', title: 'Swap up to 3 cards for new ones, as your turn (R)' }, 'Recast');
+    this.recastBtn = bindAttr(h('button', { class: 'btn ghost', type: 'button' }, t('match.recast')), 'title', 'match.recastTitle');
     this.recastBtn.addEventListener('click', () => this.toggleRecast());
     this.coachEl = h('div', { class: 'coach hidden', role: 'note' });
 
-    const pause = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Pause', title: 'Pause (Esc)' }, '❙❙');
+    const pause = bindAttr(bindAttr(h('button', { class: 'icon-btn', type: 'button' }, '❙❙'), 'aria-label', 'common:actions.pause'), 'title', 'match.pauseTitle');
     pause.addEventListener('click', () => this.pauseMenu());
-    const logToggle = h('button', { class: 'icon-btn log-toggle', type: 'button', 'aria-label': 'Show the bell log' }, '☰');
-    const side = h('aside', { class: 'm-side' }, h('h3', {}, 'Bell log'), this.log);
+    const logToggle = bindAttr(h('button', { class: 'icon-btn log-toggle', type: 'button' }, '☰'), 'aria-label', 'match.logShow');
+    const side = h('aside', { class: 'm-side' }, bindText(h('h3'), 'match.log'), this.log);
+    this.titleEl = h('b', {}, txt(this.setup.title));
+    this.subEl = h('span', {}, this.subtitle());
     logToggle.addEventListener('click', () => side.classList.toggle('open'));
 
     const root = h(
       'div',
       { class: 'match' },
-      h('header', { class: 'm-top' }, pause, h('div', { class: 'm-title' }, h('b', {}, this.setup.title), h('span', {}, this.hotseat ? 'Two ringers' : `${this.setup.rivalName} · ${LEVEL_NAMES[this.setup.level]}`)), logToggle),
+      h('header', { class: 'm-top' }, pause, h('div', { class: 'm-title' }, this.titleEl, this.subEl), logToggle),
       this.horizon,
       h('div', { class: 'm-left' }, this.rivalEl, this.omenEl),
       h('div', { class: 'dial-wrap' }, this.dial, this.peek),
@@ -228,7 +266,8 @@ export class MatchView {
 
   private bellLine(b: Bell, hr: number): string {
     const turns = ahead(this.view.hand, hr) || HOURS;
-    return `${this.poss(b.owner)} bell at ${ROMAN[hr]}. Temper ${b.temper}, Tone now ${effectiveTone(this.view, hr)}. The Hand reaches it in ${turns} hour${turns === 1 ? '' : 's'}.${b.muffled ? ' Muffled: its next strike is silent.' : ''}`;
+    const line = t('bell.line', { owner: this.owner(b.owner), hour: ROMAN[hr], temper: b.temper, tone: effectiveTone(this.view, hr), count: turns });
+    return b.muffled ? `${line} ${t('bell.muffledNote')}` : line;
   }
 
   private render(): void {
@@ -267,7 +306,7 @@ export class MatchView {
       if (hr === s.hand) cls.push('under');
       clear(el);
       if (b) {
-        const def = CARDS[b.card];
+        const def = card(b.card);
         const shown = this.visible(b);
         cls.push('filled', `owner-${b.owner}`, b.owner === this.viewer ? 'mine' : 'theirs');
         if (shown) cls.push(`choir-${def.choir}`);
@@ -283,13 +322,14 @@ export class MatchView {
           b.muffled ? h('span', { class: 'flag', html: glyph('cloth') }) : null,
           shown && def.keywords?.includes('fixed') ? h('span', { class: 'flag fixed', html: glyph('anchor') }) : null,
         ]);
-        el.setAttribute('aria-label', shown ? `${def.name}. ${this.bellLine(b, hr)}` : `A veiled bell at ${ROMAN[hr]}, ${this.possIn(b.owner)}.`);
+        el.setAttribute('aria-label', shown ? `${cardName(def.id)}. ${cap(this.bellLine(b, hr))}` : cap(t('bell.veiledAria', { hour: ROMAN[hr], owner: this.owner(b.owner) })));
       } else {
         el.style.removeProperty('--c');
         el.style.removeProperty('--cd');
         const turns = ahead(s.hand, hr) || HOURS;
-        el.append(h('span', { class: 'eta' }, legal.has(hr) ? `${turns}` : ''));
-        el.setAttribute('aria-label', `Hour ${ROMAN[hr]}, empty. The Hand reaches it in ${turns}.${legal.has(hr) ? ' You can hang here.' : ''}`);
+        el.append(h('span', { class: 'eta' }, legal.has(hr) ? num(turns) : ''));
+        const empty = t('bell.emptyAria', { hour: ROMAN[hr], count: turns });
+        el.setAttribute('aria-label', legal.has(hr) ? `${empty} ${t('bell.canHang')}` : empty);
       }
       el.className = cls.join(' ');
       el.disabled = false;
@@ -299,11 +339,11 @@ export class MatchView {
     clear(this.hub);
     this.hub.append(
       noTarget
-        ? h('span', { class: 'hub-ring' }, 'Ring')
-        : h('span', { class: 'hub-rev' }, h('b', {}, `${Math.min(s.revolution + 1, s.revolutions)}`), h('small', {}, `of ${s.revolutions}`)),
+        ? h('span', { class: 'hub-ring' }, t('match.hubRing'))
+        : h('span', { class: 'hub-rev' }, h('b', {}, num(Math.min(s.revolution + 1, s.revolutions))), h('small', {}, t('match.hubOf', { n: s.revolutions }))),
     );
     this.hub.tabIndex = noTarget ? 0 : -1;
-    this.hub.setAttribute('aria-label', noTarget ? `Ring ${sel!.name}` : `Revolution ${s.revolution + 1} of ${s.revolutions}`);
+    bindAttr(this.hub, 'aria-label', noTarget ? 'match.hubRingAria' : 'match.hubRevAria', noTarget ? { card: cardName(sel!.id) } : { n: s.revolution + 1, total: s.revolutions });
   }
 
   private renderHorizon(): void {
@@ -313,15 +353,15 @@ export class MatchView {
     const pct = ((s.sky + lim) / (2 * lim)) * 100;
     const ticks = Array.from({ length: lim * 2 + 1 }, (_, i) => h('i', { class: i === lim ? 'zero' : '' }));
     this.horizon.append(
-      h('span', { class: 'pole dusk' }, h('b', {}, this.hotseat ? 'Dusk' : this.name(1)), h('small', {}, 'Nightfall')),
+      h('span', { class: 'pole dusk' }, h('b', {}, this.hotseat ? t('match.dusk') : this.name(1)), h('small', {}, t('match.nightfall'))),
       h(
         'div',
-        { class: 'track', role: 'meter', 'aria-valuemin': -lim, 'aria-valuemax': lim, 'aria-valuenow': s.sky, 'aria-label': `The Sky stands at ${s.sky > 0 ? `${s.sky} toward Dawn` : s.sky < 0 ? `${-s.sky} toward Dusk` : 'level'}` },
+        { class: 'track', role: 'meter', 'aria-valuemin': -lim, 'aria-valuemax': lim, 'aria-valuenow': s.sky, 'aria-label': s.sky > 0 ? t('match.skyAria.dawn', { n: s.sky }) : s.sky < 0 ? t('match.skyAria.dusk', { n: -s.sky }) : t('match.skyAria.level') },
         h('div', { class: 'fill', style: `left:${Math.min(50, pct)}%;right:${100 - Math.max(50, pct)}%` }),
         h('div', { class: 'ticks' }, ...ticks),
-        h('div', { class: `marker${s.sky > 0 ? ' dawnward' : s.sky < 0 ? ' duskward' : ''}`, style: `left:${pct}%` }, h('b', {}, s.sky > 0 ? `+${s.sky}` : String(s.sky))),
+        h('div', { class: `marker${s.sky > 0 ? ' dawnward' : s.sky < 0 ? ' duskward' : ''}`, style: `left:${pct}%` }, h('b', {}, signed(s.sky))),
       ),
-      h('span', { class: 'pole dawn' }, h('b', {}, this.hotseat ? 'Dawn' : 'You'), h('small', {}, 'Daybreak')),
+      h('span', { class: 'pole dawn' }, h('b', {}, this.hotseat ? t('match.dawn') : t('match.you')), h('small', {}, t('match.daybreak'))),
     );
     this.sky.set(s.sky / lim);
     audio.setMood(s.sky / lim);
@@ -338,13 +378,13 @@ export class MatchView {
         h(
           'div',
           { class: `seat seat-${p}${s.active === p && !this.over ? ' active' : ''}${thinking ? ' thinking' : ''}` },
-          h('div', { class: 'seat-name' }, h('b', {}, this.name(p)), h('small', {}, p === 0 ? 'rings for Dawn' : 'rings for Dusk')),
+          h('div', { class: 'seat-name' }, h('b', {}, this.name(p)), h('small', {}, p === 0 ? t('match.ringsDawn') : t('match.ringsDusk'))),
           h(
             'div',
             { class: 'seat-cards' },
-            h('span', { class: 'backs', title: `${pl.hand.length} cards in hand` }, ...pl.hand.map(() => h('i')), h('em', {}, String(pl.hand.length))),
-            h('span', { title: 'Deck' }, `Deck ${pl.deck.length}`),
-            h('span', { title: 'Discard' }, `Discard ${pl.discard.length}`),
+            h('span', { class: 'backs', title: t('match.handCount', { count: pl.hand.length }) }, ...pl.hand.map(() => h('i')), h('em', {}, num(pl.hand.length))),
+            h('span', { title: t('match.deckTitle') }, t('match.deck', { n: pl.deck.length })),
+            h('span', { title: t('match.discardTitle') }, t('match.discard', { n: pl.discard.length })),
           ),
           thinking ? h('div', { class: 'thinking-dots' }, h('i'), h('i'), h('i')) : null,
         ),
@@ -352,19 +392,18 @@ export class MatchView {
     }
     if (!this.hotseat) {
       const me = s.players[this.viewer];
-      this.rivalEl.append(h('div', { class: 'seat mine-counts' }, h('small', {}, `Your deck ${me.deck.length} · discard ${me.discard.length}`)));
+      this.rivalEl.append(h('div', { class: 'seat mine-counts' }, h('small', {}, t('match.mineCounts', { deck: me.deck.length, discard: me.discard.length }))));
     }
   }
 
   private renderOmen(): void {
     const s = this.view;
-    const o = OMENS[s.omen];
     clear(this.omenEl);
     this.omenEl.append(
-      h('p', { class: 'eyebrow' }, `Omen · revolution ${Math.min(s.revolution + 1, s.revolutions)}`),
-      h('h4', {}, o.name),
-      h('p', {}, o.text),
-      s.omens[0] ? h('p', { class: 'next-omen' }, `Next Midnight: `, h('b', {}, OMENS[s.omens[0]].name)) : h('p', { class: 'next-omen' }, 'The next Midnight is the Reckoning.'),
+      h('p', { class: 'eyebrow' }, t('match.omenEyebrow', { n: Math.min(s.revolution + 1, s.revolutions) })),
+      h('h4', {}, omenName(s.omen)),
+      h('p', {}, omenText(s.omen)),
+      s.omens[0] ? h('p', { class: 'next-omen' }, t('match.nextOmen'), ' ', h('b', {}, omenName(s.omens[0]))) : h('p', { class: 'next-omen' }, t('match.reckoningNext')),
     );
   }
 
@@ -382,6 +421,7 @@ export class MatchView {
       el.classList.add('in-hand');
       if (this.selected === i) el.classList.add('selected');
       if (this.recasting?.includes(i)) el.classList.add('marked');
+      el.dataset.recastLabel = t('match.recastMark');
       if (mine && !playable && !this.recasting) el.classList.add('unplayable');
       if (!mine) el.classList.add('waiting');
       el.style.setProperty('--i', String(i - (s.players[me].hand.length - 1) / 2));
@@ -396,31 +436,33 @@ export class MatchView {
   private renderStatus(): void {
     this.passBtn.disabled = !this.humanTurn() || !!this.recasting;
     this.recastBtn.disabled = !this.humanTurn();
-    this.recastBtn.textContent = this.recasting ? (this.recasting.length ? `Recast ${this.recasting.length}` : 'Cancel recast') : 'Recast';
+    this.recastBtn.textContent = this.recasting ? (this.recasting.length ? t('match.recastN', { n: this.recasting.length }) : t('match.recastCancel')) : t('match.recast');
     this.recastBtn.classList.toggle('on', !!this.recasting);
     this.status.textContent = this.statusText();
   }
 
   private statusText(): string {
     const s = this.view;
-    if (this.over) return 'The night is over.';
-    if (this.busy) return this.setup.seats[s.active] === 'human' ? 'The Hand moves…' : `${this.name(s.active)} ${this.hotseat ? 'is' : 'is'} ringing…`;
-    if (this.recasting) return 'Choose up to 3 cards to swap for new ones, then press Recast.';
+    if (this.over) return t('status.over');
+    if (this.busy) return this.setup.seats[s.active] === 'human' ? t('status.handMoves') : t('status.ringing', { name: this.name(s.active) });
+    if (this.recasting) return t('status.recasting');
     const sel = this.selectedDef();
     if (sel) {
-      if (sel.kind === 'bell') return `Hang ${sel.name} on a lit hour, at least ${effectiveWeight(this.s, this.s.active, sel)} ahead of the Hand.`;
-      if (!sel.target || sel.target === 'none') return `Press Ring in the centre of the Dial to play ${sel.name}.`;
-      return `Choose a lit bell for ${sel.name}.`;
+      if (sel.kind === 'bell') return t('status.hangBell', { card: cardName(sel.id), count: effectiveWeight(this.s, this.s.active, sel) });
+      if (!sel.target || sel.target === 'none') return t('status.pressRing', { card: cardName(sel.id) });
+      return t('status.chooseTarget', { card: cardName(sel.id) });
     }
     const next = (s.hand + 1) % HOURS;
     const b = s.dial[next];
     const nextLine = b
       ? this.visible(b)
-        ? `Next, ${ROMAN[next]}: ${this.possIn(b.owner)} ${CARDS[b.card].name}${b.muffled ? ' (muffled)' : `, pulls ${effectiveTone(s, next)}`}.`
-        : `Next, ${ROMAN[next]}: a veiled bell.`
-      : `Next, ${ROMAN[next]}: empty.`;
-    if (s.stall) return `The Hand is held this turn. ${nextLine}`;
-    return store.get().settings.hints ? `Play a card, or let the Hand move. ${nextLine}` : nextLine;
+        ? b.muffled
+          ? t('status.nextMuffled', { hour: ROMAN[next], owner: this.owner(b.owner), card: cardName(b.card) })
+          : t('status.nextBell', { hour: ROMAN[next], owner: this.owner(b.owner), card: cardName(b.card), n: effectiveTone(s, next) })
+        : t('status.nextVeiled', { hour: ROMAN[next] })
+      : t('status.nextEmpty', { hour: ROMAN[next] });
+    if (s.stall) return `${t('status.held')} ${nextLine}`;
+    return store.get().settings.hints ? `${t('status.hint')} ${nextLine}` : nextLine;
   }
 
   /* ------------------------------------------------------- interaction */
@@ -524,7 +566,7 @@ export class MatchView {
       const at = this.recasting.indexOf(i);
       if (at >= 0) this.recasting.splice(at, 1);
       else if (this.recasting.length < 3) this.recasting.push(i);
-      else toast('You can recast at most 3 cards.', 'warn');
+      else toast(t('toast.recastMax', { count: 3 }), 'warn');
       audio.pick();
       this.render();
       return;
@@ -537,7 +579,7 @@ export class MatchView {
     if (!this.playable(i)) {
       audio.deny();
       const def = card(this.s.players[this.s.active].hand[i]);
-      toast(def.kind === 'bell' ? `No hour is far enough ahead for ${def.name} right now.` : `${def.name} has nothing it can be played on yet.`, 'warn');
+      toast(def.kind === 'bell' ? t('toast.noHour', { card: cardName(def.id) }) : t('toast.noTargetYet', { card: cardName(def.id) }), 'warn');
       return;
     }
     this.select(i);
@@ -562,22 +604,24 @@ export class MatchView {
         const probe = structuredClone(this.s);
         probe.dial[hr] = { uid: -1, card: sel.id, owner: probe.active, origin: probe.active, temper: sel.temper, toneMod: 0, veiled: false, muffled: false };
         const turns = ahead(this.s.hand, hr) || HOURS;
-        this.status.textContent = `Hang ${sel.name} at ${ROMAN[hr]}: it strikes in ${turns} hour${turns === 1 ? '' : 's'} and pulls ${effectiveTone(probe, hr)}.`;
+        this.status.textContent = t('status.hangPreview', { card: cardName(sel.id), hour: ROMAN[hr], count: turns, n: effectiveTone(probe, hr) });
         return;
       }
       if (el.classList.contains('target') && b) {
-        this.status.textContent = `${sel.name} on ${this.visible(b) ? `${this.possIn(b.owner)} ${CARDS[b.card].name}` : 'the veiled bell'} at ${ROMAN[hr]}.`;
+        this.status.textContent = this.visible(b)
+          ? t('status.targetPreview', { card: cardName(sel.id), owner: this.owner(b.owner), target: cardName(b.card), hour: ROMAN[hr] })
+          : t('status.targetVeiled', { card: cardName(sel.id), hour: ROMAN[hr] });
         return;
       }
-      this.status.textContent = sel.kind === 'bell' ? `${sel.name} cannot hang at ${ROMAN[hr]}.` : `${sel.name} cannot be played there.`;
+      this.status.textContent = sel.kind === 'bell' ? t('status.cannotHang', { card: cardName(sel.id), hour: ROMAN[hr] }) : t('status.cannotPlay', { card: cardName(sel.id) });
       return;
     }
     if (b) {
       if (this.visible(b)) {
-        const def = CARDS[b.card];
-        append(this.peek, [cardEl(b.card, { size: 'md', temper: b.temper, tone: effectiveTone(this.view, hr) }), h('p', {}, this.bellLine(b, hr)), def.kind === 'bell' ? h('small', {}, 'Right-click or long-press to inspect') : null]);
+        const def = card(b.card);
+        append(this.peek, [cardEl(b.card, { size: 'md', temper: b.temper, tone: effectiveTone(this.view, hr) }), h('p', {}, cap(this.bellLine(b, hr))), def.kind === 'bell' ? h('small', {}, t('match.inspectHint')) : null]);
       } else {
-        this.peek.append(h('div', { class: 'veil-card', html: glyph('veil') }), h('p', {}, `A veiled bell. It shows itself when it strikes or is cracked.`));
+        this.peek.append(h('div', { class: 'veil-card', html: glyph('veil') }), h('p', {}, t('match.veiledPeek')));
       }
       const p = pos(hr);
       this.peek.classList.toggle('left', p.x > 50);
@@ -609,7 +653,7 @@ export class MatchView {
       audio.deny();
       this.sockets[hr].classList.add('refuse');
       setTimeout(() => this.sockets[hr].classList.remove('refuse'), 400);
-      toast(problem, 'warn');
+      toast(messageText(problem), 'warn');
       return;
     }
     void this.play(a);
@@ -622,7 +666,7 @@ export class MatchView {
     const a: Action = { type: 'stroke', card: this.selected!, target: null };
     const problem = validate(this.s, a);
     if (problem) {
-      toast(problem, 'warn');
+      toast(messageText(problem), 'warn');
       return;
     }
     void this.play(a);
@@ -679,7 +723,8 @@ export class MatchView {
   /* --------------------------------------------------------- game flow */
 
   private async begin(): Promise<void> {
-    this.say(`The night begins. ${this.name(this.s.active)} ring${this.name(this.s.active) === 'You' ? '' : 's'} first.`);
+    const first = this.s.active;
+    this.say(() => this.act(first, 'log.begin'));
     this.coach('start');
     await this.afterTurn();
   }
@@ -688,7 +733,7 @@ export class MatchView {
     if (this.busy || this.over) return;
     const problem = validate(this.s, a);
     if (problem) {
-      toast(problem, 'warn');
+      toast(messageText(problem), 'warn');
       return;
     }
     this.selected = null;
@@ -736,9 +781,9 @@ export class MatchView {
     this.curtain = true;
     this.render();
     return new Promise((resolve) => {
-      const who = this.s.active === 0 ? 'Dawn' : 'Dusk';
-      const btn = h('button', { class: 'btn primary', type: 'button' }, `I am the ${who} ringer`);
-      const el = h('div', { class: 'curtain' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Pass the device'), h('h2', {}, `${who}’s turn`), h('p', {}, 'Your rival looks away. Your hand is shown when you are ready.'), btn));
+      const who = this.s.active === 0 ? 'dawn' : 'dusk';
+      const btn = bindText(h('button', { class: 'btn primary', type: 'button' }), `curtain.${who}.ready`);
+      const el = h('div', { class: 'curtain' }, h('div', {}, bindText(h('p', { class: 'eyebrow' }), 'curtain.pass'), bindText(h('h2'), `curtain.${who}.turn`), bindText(h('p'), 'curtain.text'), btn));
       btn.addEventListener('click', () => {
         el.remove();
         this.curtain = false;
@@ -805,7 +850,7 @@ export class MatchView {
         audio.stroke();
         const el = cardEl(e.card, { size: 'md' });
         el.classList.add('played');
-        const wrap = h('div', { class: `played-wrap${e.player === this.viewer ? ' mine' : ''}` }, el, h('p', {}, `${this.name(e.player)} play${this.name(e.player) === 'You' ? '' : 's'}`));
+        const wrap = h('div', { class: `played-wrap${e.player === this.viewer ? ' mine' : ''}` }, el, h('p', {}, this.act(e.player, 'match.plays')));
         this.dial.parentElement!.append(wrap);
         setTimeout(() => wrap.remove(), this.delay('stroke') + 200);
         if (e.target !== null) this.pulse(e.target, 'aimed');
@@ -817,25 +862,25 @@ export class MatchView {
       case 'hand':
         if (e.mode === 'recoil') audio.recoil();
         else audio.tick();
-        if (e.mode !== 'tick') this.float(e.to, e.mode === 'recoil' ? 'Recoil' : e.mode === 'skip' ? 'Skip' : 'Sweep', 'note');
+        if (e.mode !== 'tick') this.float(e.to, e.mode === 'recoil' ? t('float.recoil') : e.mode === 'skip' ? t('float.skip') : t('float.sweep'), 'note');
         break;
       case 'stall':
-        this.banner('The Hand holds', 'Stalled for one turn');
+        this.banner(t('banner.holds'), t('banner.stalled'));
         break;
       case 'strike': {
-        const def = CARDS[e.card];
+        const def = card(e.card);
         audio.strike(def.choir, e.tone, e.owner === 1);
         this.pulse(e.hour, 'ring');
-        this.float(e.hour, `${e.owner === 0 ? '+' : '−'}${e.tone}`, e.owner === 0 ? 'dawn' : 'dusk');
+        this.float(e.hour, `${e.owner === 0 ? '+' : '−'}${num(e.tone)}`, e.owner === 0 ? 'dawn' : 'dusk');
         const c = this.socketCenter(e.hour);
         this.sky.ripple(c.x, c.y, e.owner === 0 ? 'rgba(255,214,150,ALPHA)' : 'rgba(170,150,255,ALPHA)');
-        if (e.echo) this.float(e.hour, 'Echo', 'note');
+        if (e.echo) this.float(e.hour, t('float.echo'), 'note');
         if (!this.hotseat) this.coach(e.owner === this.viewer ? 'strike-own' : 'strike-rival');
         break;
       }
       case 'muffled':
         audio.muffle();
-        this.float(e.hour, 'muffled', 'note');
+        this.float(e.hour, t('float.muffled'), 'note');
         break;
       case 'reveal':
         this.pulse(e.hour, 'flip');
@@ -843,12 +888,12 @@ export class MatchView {
       case 'crack':
         audio.crack();
         this.pulse(e.hour, 'shake');
-        this.float(e.hour, `−${e.n} Temper`, 'crack');
+        this.float(e.hour, t('float.crack', { n: e.n }), 'crack');
         this.coach('crack');
         break;
       case 'mend':
         audio.mend();
-        this.float(e.hour, `+${e.n} Temper`, 'mend');
+        this.float(e.hour, t('float.mend', { n: e.n }), 'mend');
         break;
       case 'muffle':
         audio.muffle();
@@ -875,11 +920,11 @@ export class MatchView {
         break;
       case 'midnight':
         audio.toll();
-        this.banner('Midnight', s.revolution >= s.revolutions ? 'The Reckoning' : `Revolution ${s.revolution + 1} of ${s.revolutions} begins`, 'midnight');
+        this.banner(t('banner.midnight'), s.revolution >= s.revolutions ? t('banner.reckoning') : t('banner.revolution', { n: s.revolution + 1, total: s.revolutions }), 'midnight');
         this.coach('midnight');
         break;
       case 'omen':
-        setTimeout(() => this.banner(OMENS[e.omen].name, OMENS[e.omen].text, 'omen-b'), 650 * SPEED[store.get().settings.speed]);
+        setTimeout(() => this.banner(omenName(e.omen), omenText(e.omen), 'omen-b'), 650 * SPEED[store.get().settings.speed]);
         break;
       default:
         break;
@@ -887,130 +932,179 @@ export class MatchView {
     void actor;
   }
 
-  private narrate(e: GameEvent, s: GameState): string | null {
-    const bellName = (hr: number): string => {
+  /**
+   * The bell-log line for an event. What was visible is decided now; the words are
+   * produced when the line is shown, so the log follows a language switch.
+   */
+  private narrate(e: GameEvent, s: GameState): (() => string) | null {
+    const bellAt = (hr: number): (() => string) => {
       const b = s.dial[hr];
-      if (!b) return 'a bell';
-      return this.visible(b) ? `${this.possIn(b.owner)} ${CARDS[b.card].name}` : 'a veiled bell';
+      if (!b) return () => t('log.aBell');
+      if (!this.visible(b)) return () => t('log.aVeiledBell');
+      const { owner, card: id } = b;
+      return () => t('log.ownedBell', { owner: this.owner(owner), card: cardName(id) });
     };
+    const side = (p: PlayerId): string => (p === 0 ? t('match.dawn') : t('match.dusk'));
     switch (e.t) {
       case 'hang': {
         const b = s.dial[e.hour];
-        const veiled = b && !this.visible(b);
-        return `${this.name(e.player)} hang${this.name(e.player) === 'You' ? '' : 's'} ${veiled ? 'a veiled bell' : CARDS[e.card].name} at ${ROMAN[e.hour]}.`;
+        const veiled = !!b && !this.visible(b);
+        return () => (veiled
+          ? this.act(e.player, 'log.hangVeiled', { hour: ROMAN[e.hour] })
+          : this.act(e.player, 'log.hang', { card: cardName(e.card), hour: ROMAN[e.hour] }));
       }
       case 'stroke':
-        return `${this.name(e.player)} play${this.name(e.player) === 'You' ? '' : 's'} ${CARDS[e.card].name}${e.target !== null ? ` on ${ROMAN[e.target]}` : ''}.`;
+        return () => (e.target !== null
+          ? this.act(e.player, 'log.strokeOn', { card: cardName(e.card), hour: ROMAN[e.target] })
+          : this.act(e.player, 'log.stroke', { card: cardName(e.card) }));
       case 'recast':
-        return `${this.name(e.player)} recast${this.name(e.player) === 'You' ? '' : 's'} ${e.n} card${e.n === 1 ? '' : 's'}.`;
+        return () => this.act(e.player, 'log.recast', { count: e.n });
       case 'pass':
-        return `${this.name(e.player)} let${this.name(e.player) === 'You' ? '' : 's'} the Hand move.`;
+        return () => this.act(e.player, 'log.pass');
       case 'strike':
-        return `${ROMAN[e.hour]}: ${this.possIn(e.owner)} ${CARDS[e.card].name} ${e.echo ? 'echoes' : 'strikes'}, ${e.tone} toward ${e.owner === 0 ? 'Dawn' : 'Dusk'}.`;
+        return () => cap(t(e.echo ? 'log.echoes' : 'log.strikes', { hour: ROMAN[e.hour], owner: this.owner(e.owner), card: cardName(e.card), n: e.tone, side: side(e.owner) }));
       case 'muffled':
-        return `${ROMAN[e.hour]}: the muffled bell makes no sound.`;
-      case 'crack':
-        return `${bellName(e.hour)} at ${ROMAN[e.hour]} cracks (${e.n}).`;
+        return () => t('log.muffledSilent', { hour: ROMAN[e.hour] });
+      case 'crack': {
+        const bell = bellAt(e.hour);
+        return () => cap(t('log.crack', { bell: bell(), hour: ROMAN[e.hour], n: e.n }));
+      }
       case 'silence':
-        return `${this.poss(e.owner)} ${CARDS[e.card].name} falls silent.`;
-      case 'muffle':
-        return `${bellName(e.hour)} at ${ROMAN[e.hour]} is muffled.`;
-      case 'mend':
-        return `${bellName(e.hour)} is mended (+${e.n}).`;
+        return () => cap(t('log.silence', { owner: this.owner(e.owner), card: cardName(e.card) }));
+      case 'muffle': {
+        const bell = bellAt(e.hour);
+        return () => cap(t('log.muffle', { bell: bell(), hour: ROMAN[e.hour] }));
+      }
+      case 'mend': {
+        const bell = bellAt(e.hour);
+        return () => cap(t('log.mend', { bell: bell(), n: e.n }));
+      }
       case 'move':
-        return `A bell moves from ${ROMAN[e.from]} to ${ROMAN[e.to]}.`;
+        return () => t('log.move', { from: ROMAN[e.from], to: ROMAN[e.to] });
       case 'swap':
-        return `The bells at ${ROMAN[e.a]} and ${ROMAN[e.b]} trade places.`;
+        return () => t('log.swap', { a: ROMAN[e.a], b: ROMAN[e.b] });
       case 'convert':
-        return `The bell at ${ROMAN[e.hour]} now rings for ${e.owner === 0 ? 'Dawn' : 'Dusk'}.`;
+        return () => t('log.convert', { hour: ROMAN[e.hour], side: side(e.owner) });
       case 'recall':
-        return `The bell at ${ROMAN[e.hour]} returns to ${this.possIn(e.owner)} hand.`;
+        return () => t('log.recall', { hour: ROMAN[e.hour], owner: this.owner(e.owner) });
       case 'stall':
-        return 'The Hand holds still.';
-      case 'midnight':
-        return `Midnight tolls (${e.revolution} of ${s.revolutions}).`;
+        return () => t('log.stall');
+      case 'midnight': {
+        const total = s.revolutions;
+        return () => t('log.midnight', { n: e.revolution, total });
+      }
       case 'omen':
-        return `New omen: ${OMENS[e.omen].name}. ${OMENS[e.omen].text}`;
+        return () => t('log.omen', { name: omenName(e.omen), text: omenText(e.omen) });
       case 'hand':
-        return e.mode === 'recoil' ? `The Hand recoils to ${ROMAN[e.to]}.` : e.mode === 'skip' ? `The Hand skips to ${ROMAN[e.to]}.` : null;
+        if (e.mode === 'recoil') return () => t('log.recoil', { hour: ROMAN[e.to] });
+        if (e.mode === 'skip') return () => t('log.skip', { hour: ROMAN[e.to] });
+        return null;
       default:
         return null;
     }
   }
 
-  private say(text: string): void {
-    this.log.prepend(h('li', {}, text));
+  private say(text: () => string): void {
+    const li = h('li', {}, text());
+    this.log.prepend(li);
+    this.lines.unshift({ li, text });
     while (this.log.children.length > 60) this.log.lastElementChild!.remove();
+    if (this.lines.length > 60) this.lines.length = 60;
   }
 
-  private coach(t: CoachTrigger): void {
-    if (!this.setup.coach || this.seen.has(t)) return;
-    const text = this.setup.coach(t, this.view);
-    if (!text) return;
-    this.seen.add(t);
-    this.tips.push(text);
+  private coach(trigger: CoachTrigger): void {
+    if (!this.setup.coach || this.seen.has(trigger)) return;
+    const key = this.setup.coach(trigger, this.view);
+    if (!key) return;
+    this.seen.add(trigger);
+    this.tips.push(key);
     if (this.coachEl.classList.contains('hidden')) this.nextTip();
-    else this.coachEl.querySelector('.more')!.textContent = `${this.tips.length} more`;
+    else this.coachEl.querySelector('.more')!.textContent = t('coach.more', { count: this.tips.length });
   }
 
   /** Tips queue up so none is lost when several fire in one turn. */
   private nextTip(): void {
-    const text = this.tips.shift();
-    if (!text) {
+    this.tip = this.tips.shift() ?? null;
+    if (!this.tip) {
       this.coachEl.classList.add('hidden');
       return;
     }
-    clear(this.coachEl);
-    const ok = h('button', { class: 'btn small', type: 'button' }, this.tips.length ? 'Next tip' : 'Got it');
-    ok.addEventListener('click', () => this.nextTip());
-    this.coachEl.append(h('p', { class: 'eyebrow' }, 'Bellmaster Ione'), h('p', { html: text }), h('div', { class: 'row spread' }, h('small', { class: 'more' }, this.tips.length ? `${this.tips.length} more` : ''), ok));
+    this.showTip();
     this.coachEl.classList.remove('hidden');
+  }
+
+  private showTip(): void {
+    if (!this.tip) return;
+    clear(this.coachEl);
+    const ok = h('button', { class: 'btn small', type: 'button' }, this.tips.length ? t('coach.next') : t('coach.gotIt'));
+    ok.addEventListener('click', () => this.nextTip());
+    this.coachEl.append(h('p', { class: 'eyebrow' }, t('coach.name')), h('p', { html: t(this.tip) }), h('div', { class: 'row spread' }, h('small', { class: 'more' }, this.tips.length ? t('coach.more', { count: this.tips.length }) : ''), ok));
   }
 
   /* ------------------------------------------------------------- end */
 
+  /** Keeps a dialog's text in step with the language while it is open. Returns the disposer. */
+  private live(fill: () => void): () => void {
+    this.relocalizers.add(fill);
+    return () => this.relocalizers.delete(fill);
+  }
+
   private pauseMenu(): void {
     if (this.over) return;
     let close = (): void => {};
+    const quits = this.setup.mode === 'tutorial' || this.hotseat;
     const leave = (): void => {
       close();
-      if (this.setup.mode === 'tutorial' || this.hotseat) {
+      if (quits) {
         this.setup.onMenu();
         return;
       }
-      confirmBox('Concede the night?', 'Leaving now counts as a loss and pays nothing.', 'Concede', () => {
+      confirmBox(t('pause.concedeTitle'), t('pause.concedeText'), t('pause.concede'), () => {
         this.over = true;
         this.settle('conceded');
         this.setup.onMenu();
       });
     };
+    const speedBtn = h('button', { class: 'btn', type: 'button', onclick: () => this.cycleSpeed(speedBtn) }, this.speedLabel());
+    const subtitle = h('p', {}, txt(this.setup.title));
+    const lang = h('div', { class: 'pause-lang' });
     const body = h(
       'div',
       { class: 'pause' },
-      h('h2', {}, 'Paused'),
-      h('p', {}, this.setup.title),
+      bindText(h('h2'), 'pause.title'),
+      subtitle,
       h(
         'div',
         { class: 'stack' },
-        h('button', { class: 'btn primary', type: 'button', onclick: () => close() }, 'Resume'),
-        h('button', { class: 'btn', type: 'button', onclick: () => showRules() }, 'How to ring'),
-        h('button', { class: 'btn', type: 'button', onclick: () => this.cycleSpeed() }, `Speed: ${store.get().settings.speed}`),
-        h('button', { class: 'btn danger', type: 'button', onclick: leave }, this.setup.mode === 'tutorial' || this.hotseat ? 'Leave to menu' : 'Concede and leave'),
+        bindText(h('button', { class: 'btn primary', type: 'button', onclick: () => close() }), 'common:actions.resume'),
+        bindText(h('button', { class: 'btn', type: 'button', onclick: () => showRules() }), 'menu.howTo'),
+        speedBtn,
+        bindText(h('button', { class: 'btn danger', type: 'button', onclick: leave }), quits ? 'pause.leave' : 'pause.concedeLeave'),
       ),
+      lang,
     );
-    close = modal(body, { label: 'Paused' });
+    const offSwitcher = mountLanguageSwitcher(lang, { placement: 'up', align: 'start' });
+    const offLive = this.live(() => {
+      subtitle.textContent = txt(this.setup.title);
+      speedBtn.textContent = this.speedLabel();
+      box?.setAttribute('aria-label', t('pause.title'));
+    });
+    close = modal(body, { label: t('pause.title'), onClose: () => { offSwitcher(); offLive(); } });
+    const box = body.closest('.modal-box');
   }
 
-  private cycleSpeed(): void {
+  private speedLabel(): string {
+    return t('pause.speed', { speed: t(`settings.speeds.${store.get().settings.speed}`) });
+  }
+
+  private cycleSpeed(btn: HTMLElement): void {
     const order = ['calm', 'brisk', 'swift'] as const;
     store.update((s) => {
       s.settings.speed = order[(order.indexOf(s.settings.speed) + 1) % 3];
       return s;
     });
-    toast(`Speed: ${store.get().settings.speed}`);
-    document.querySelectorAll('.pause .btn').forEach((b) => {
-      if (b.textContent?.startsWith('Speed')) b.textContent = `Speed: ${store.get().settings.speed}`;
-    });
+    toast(this.speedLabel());
+    btn.textContent = this.speedLabel();
   }
 
   private settle(outcome: 'win' | 'loss' | 'draw' | 'conceded'): Rewards {
@@ -1046,51 +1140,56 @@ export class MatchView {
     else if (outcome === 'win') audio.win();
     else audio.lose();
 
-    const reasonText = s.reason === 'daybreak' ? 'Daybreak: the Sky was pulled all the way to Dawn.'
-      : s.reason === 'nightfall' ? 'Nightfall: the Sky was pulled all the way to Dusk.'
-      : s.winner === 'draw' ? 'The Reckoning: the Sky stood level and the metal was even.'
-      : s.sky === 0 ? 'The Reckoning: the Sky stood level, and the heavier dial took the night.'
-      : `The Reckoning: the Sky stood ${Math.abs(s.sky)} toward ${s.sky > 0 ? 'Dawn' : 'Dusk'} at the third Midnight.`;
-    const title = this.hotseat
-      ? s.winner === 'draw' ? 'A level sky' : `${s.winner === 0 ? 'Dawn' : 'Dusk'} takes the night`
-      : outcome === 'win' ? (s.reason === 'daybreak' ? 'Daybreak' : 'The night is yours') : outcome === 'draw' ? 'A level sky' : 'The dusk holds';
+    const reasonText = (): string => (s.reason === 'daybreak' ? t('result.reason.daybreak')
+      : s.reason === 'nightfall' ? t('result.reason.nightfall')
+      : s.winner === 'draw' ? t('result.reason.drawEven')
+      : s.sky === 0 ? t('result.reason.levelHeavier')
+      : t(s.sky > 0 ? 'result.reason.leanDawn' : 'result.reason.leanDusk', { n: Math.abs(s.sky) }));
+    const title = (): string => (this.hotseat
+      ? s.winner === 'draw' ? t('result.title.level') : t(s.winner === 0 ? 'result.title.dawnTakes' : 'result.title.duskTakes')
+      : outcome === 'win' ? (s.reason === 'daybreak' ? t('result.title.daybreak') : t('result.title.yours')) : outcome === 'draw' ? t('result.title.level') : t('result.title.duskHolds'));
     const st = s.stats[me];
-    const buttons: HTMLElement[] = [];
     let close = (): void => {};
     const go = (fn?: () => void): void => {
       close();
       (fn ?? this.setup.onMenu)();
     };
-    if (this.setup.onNext && outcome === 'win') buttons.push(h('button', { class: 'btn primary', type: 'button', onclick: () => go(this.setup.onNext) }, 'Next night'));
-    if (this.setup.onAgain) buttons.push(h('button', { class: `btn${buttons.length ? '' : ' primary'}`, type: 'button', onclick: () => go(this.setup.onAgain) }, outcome === 'win' ? 'Ring again' : 'Try again'));
-    buttons.push(h('button', { class: 'btn ghost', type: 'button', onclick: () => go() }, 'Menu'));
-    const body = h(
-      'div',
-      { class: `result ${outcome}${this.hotseat ? ' hot' : ''}` },
-      h('p', { class: 'eyebrow' }, this.setup.title),
-      h('h2', {}, title),
-      h('p', { class: 'reason' }, reasonText),
-      h(
-        'dl',
-        { class: 'result-stats' },
-        h('dt', {}, 'Pulled'), h('dd', {}, String(st.pulled)),
-        h('dt', {}, 'Strikes'), h('dd', {}, String(st.strikes)),
-        h('dt', {}, 'Loudest'), h('dd', {}, String(st.bestStrike)),
-        h('dt', {}, 'Silenced'), h('dd', {}, String(st.silenced)),
-      ),
-      rewards.filings || rewards.card || rewards.achievements.length || rewards.rankUp
-        ? h(
-          'div',
-          { class: 'rewards' },
-          rewards.filings ? h('p', { class: 'filings' }, `+${rewards.filings} filings`) : null,
-          ...rewards.notes.map((n) => h('p', { class: 'note' }, n)),
-          rewards.rankUp ? h('p', { class: 'rank-up' }, `New rank: ${rewards.rankUp}`) : null,
-          rewards.card ? h('div', { class: 'won-card' }, h('p', {}, 'Cast for you:'), cardEl(rewards.card, { size: 'sm' })) : null,
-          ...rewards.achievements.map((a) => h('p', { class: 'ach' }, h('b', {}, a.name), ` — ${a.text}`)),
-        )
-        : null,
-      h('div', { class: 'row' }, ...buttons),
-    );
-    close = modal(body, { label: title, onClose: () => void 0 });
+    const body = h('div', { class: `result ${outcome}${this.hotseat ? ' hot' : ''}` });
+    const fill = (): void => {
+      const buttons: HTMLElement[] = [];
+      if (this.setup.onNext && outcome === 'win') buttons.push(h('button', { class: 'btn primary', type: 'button', onclick: () => go(this.setup.onNext) }, t('result.nextNight')));
+      if (this.setup.onAgain) buttons.push(h('button', { class: `btn${buttons.length ? '' : ' primary'}`, type: 'button', onclick: () => go(this.setup.onAgain) }, outcome === 'win' ? t('result.ringAgain') : t('common:actions.retry')));
+      buttons.push(h('button', { class: 'btn ghost', type: 'button', onclick: () => go() }, t('result.menu')));
+      clear(body);
+      append(body, [
+        h('p', { class: 'eyebrow' }, txt(this.setup.title)),
+        h('h2', {}, title()),
+        h('p', { class: 'reason' }, reasonText()),
+        h(
+          'dl',
+          { class: 'result-stats' },
+          h('dt', {}, t('result.pulled')), h('dd', {}, num(st.pulled)),
+          h('dt', {}, t('result.strikes')), h('dd', {}, num(st.strikes)),
+          h('dt', {}, t('result.loudest')), h('dd', {}, num(st.bestStrike)),
+          h('dt', {}, t('result.silenced')), h('dd', {}, num(st.silenced)),
+        ),
+        rewards.filings || rewards.card || rewards.achievements.length || rewards.rankUp
+          ? h(
+            'div',
+            { class: 'rewards' },
+            rewards.filings ? h('p', { class: 'filings' }, t('result.filings', { count: rewards.filings })) : null,
+            ...rewards.notes.map((n) => h('p', { class: 'note' }, messageText(n))),
+            rewards.rankUp ? h('p', { class: 'rank-up' }, t('result.rankUp', { rank: rankByName(rewards.rankUp) })) : null,
+            rewards.card ? h('div', { class: 'won-card' }, h('p', {}, t('result.castForYou')), cardEl(rewards.card, { size: 'sm' })) : null,
+            ...rewards.achievements.map((a) => h('p', { class: 'ach' }, h('b', {}, achName(a.id)), ` — ${achText(a.id)}`)),
+          )
+          : null,
+        h('div', { class: 'row' }, ...buttons),
+      ]);
+      body.closest('.modal-box')?.setAttribute('aria-label', title());
+    };
+    fill();
+    const offLive = this.live(fill);
+    close = modal(body, { label: title(), onClose: offLive });
   }
 }

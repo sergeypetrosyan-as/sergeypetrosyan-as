@@ -3,8 +3,8 @@
   "title": "Cave Echo",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:36:23.358Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:38.649Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/cave-echo/"
+      "detail": "http://localhost:5410/games/cave-echo/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1020,\"title\":\"Out into the starlight\",\"detail\":\"All three caves crossed with 27 air left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1020,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"air\":27}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The air ran out\",\"detail\":\"You were 12 steps from the exit in cave 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"count\":12,\"cave\":1}}"
     },
     {
       "name": "mobile first screen fits",

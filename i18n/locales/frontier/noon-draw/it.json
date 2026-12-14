@@ -1,0 +1,36 @@
+{
+  "how": "Aspetta la campana, poi tocca Estrai il più in fretta possibile. Se tocchi prima della campana perdi il duello. Vinci tre duelli su cinque.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Spazio"
+      ],
+      "action": "Estrai"
+    }
+  ],
+  "hud": {
+    "duel": "Duello",
+    "won": "Vinti"
+  },
+  "game": {
+    "bell": "CAMPANA",
+    "draw": "Estrai",
+    "wait": "Aspetta la campana…",
+    "waitNote": "Se anticipi, il duello è perso.",
+    "duelWon": "Duello vinto",
+    "duelLost": "Duello perso",
+    "falseStart": "Hai estratto prima della campana. Una falsa partenza fa perdere.",
+    "times": "Tu: {you} ms. Pistolero: {rival} ms.",
+    "now": "ORA!",
+    "drawNow": "Estrai!",
+    "tooSlow": "Troppo lento. Il pistolero ha sparato per primo.",
+    "winTitle": "La mano più veloce della città",
+    "loseTitle": "Servono mani più svelte",
+    "summary": {
+      "one": "Hai vinto {wins} duello su {count}.",
+      "many": "Hai vinto {wins} duelli su {count}.",
+      "other": "Hai vinto {wins} duelli su {count}."
+    }
+  }
+}

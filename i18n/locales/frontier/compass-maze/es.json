@@ -1,0 +1,47 @@
+{
+  "how": "El laberinto está a oscuras. Camina con las flechas o tocando junto a tu ficha; las paredes aparecen cuando ya has pisado una casilla. La aguja de la brújula señala la salida. Escapa de tres laberintos antes de quedarte sin pasos.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Avanzar un paso"
+    },
+    {
+      "keys": [
+        "Tocar a tu lado"
+      ],
+      "action": "Dar un paso hacia allí"
+    }
+  ],
+  "hud": {
+    "maze": "Laberinto",
+    "stepsLeft": "Pasos restantes"
+  },
+  "dir": {
+    "n": "norte",
+    "ne": "noreste",
+    "e": "este",
+    "se": "sureste",
+    "s": "sur",
+    "sw": "suroeste",
+    "w": "oeste",
+    "nw": "noroeste"
+  },
+  "game": {
+    "exit": "SALIDA ▶",
+    "exitLies": "La salida está al {dir}",
+    "steps": "Pasos {steps} / {budget}. Las paredes se ven donde ya has estado.",
+    "winTitle": "Fuera de la oscuridad",
+    "winDetail": {
+      "one": "Escapaste de los {total} laberintos. El último te llevó {count} paso.",
+      "many": "Escapaste de los {total} laberintos. El último te llevó {count} pasos.",
+      "other": "Escapaste de los {total} laberintos. El último te llevó {count} pasos."
+    },
+    "loseTitle": "Perdido en la oscuridad",
+    "loseDetail": "Te quedaste sin pasos en el laberinto {n}."
+  }
+}

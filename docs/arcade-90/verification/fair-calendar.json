@@ -3,8 +3,8 @@
   "title": "Fair Calendar",
   "batch": 6,
   "ok": true,
-  "at": "2026-11-19T18:35:21.140Z",
-  "base": "built output",
+  "at": "2026-12-13T17:53:41.135Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/fair-calendar/"
+      "detail": "http://localhost:5414/games/fair-calendar/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":402,\"title\":\"The fair runs smoothly\",\"detail\":\"You met every quota with 3 bad locks to spare.\"}"
+      "detail": "{\"result\":\"win\",\"score\":402,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The fair falls flat\",\"detail\":\"Fair 1: the best schedule was worth 86; you reached 0.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"fair\":1,\"best\":86,\"value\":0}}"
     },
     {
       "name": "mobile first screen fits",

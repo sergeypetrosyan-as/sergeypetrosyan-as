@@ -1,0 +1,46 @@
+{
+  "how": "Das Labyrinth ist dunkel. Geh mit den Pfeiltasten oder tippe neben deine Figur; Wände erscheinen, sobald du in einem Feld gestanden hast. Die Kompassnadel zeigt zum Ausgang. Entkomme drei Labyrinthen, bevor dir die Schritte ausgehen.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Schritt"
+    },
+    {
+      "keys": [
+        "Neben dich tippen"
+      ],
+      "action": "Schritt in diese Richtung"
+    }
+  ],
+  "hud": {
+    "maze": "Labyrinth",
+    "stepsLeft": "Schritte übrig"
+  },
+  "dir": {
+    "n": "Norden",
+    "ne": "Nordosten",
+    "e": "Osten",
+    "se": "Südosten",
+    "s": "Süden",
+    "sw": "Südwesten",
+    "w": "Westen",
+    "nw": "Nordwesten"
+  },
+  "game": {
+    "exit": "AUSGANG ▶",
+    "exitLies": "Der Ausgang liegt im {dir}",
+    "steps": "Schritte {steps} / {budget}. Wände zeigen sich, wo du schon gestanden hast.",
+    "winTitle": "Raus aus der Finsternis",
+    "winDetail": {
+      "one": "Allen {total} Labyrinthen entkommen. Das letzte brauchte {count} Schritt.",
+      "other": "Allen {total} Labyrinthen entkommen. Das letzte brauchte {count} Schritte."
+    },
+    "loseTitle": "Verirrt im Dunkeln",
+    "loseDetail": "In Labyrinth {n} sind dir die Schritte ausgegangen."
+  }
+}

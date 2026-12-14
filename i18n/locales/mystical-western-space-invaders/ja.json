@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Sergey Petrosyanによる、辺境天文台スタイルのSpace Invadersミニゲーム。"
+  },
+  "topbar": {
+    "status": "システム稼働中",
+    "soundToggle": "サウンドのオン/オフ"
+  },
+  "intro": {
+    "miniGame": "ミニゲーム {number}",
+    "subtitle": "防衛線を守れ。ハイスコアを狙え。信号を絶やすな。"
+  },
+  "layout": {
+    "gameArea": "ゲームエリアとランキング"
+  },
+  "hud": {
+    "wave": "ウェーブ",
+    "lives": "ライフ"
+  },
+  "canvas": {
+    "label": "Space Invadersゲーム。左右の矢印キーで移動、スペースキーで射撃。"
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "通信受信中",
+      "title": "準備はいいか、パイロット？",
+      "text": "機体を動かし、インベーダーをかわして、できるだけ長く生き延びろ。",
+      "button": "ミッション開始"
+    },
+    "won": {
+      "eyebrow": "ミッション完了",
+      "title": "ウェーブ撃退！",
+      "text": "ウェーブ{wave}を撃退。艦隊は撤退中だ——もう一度出撃するか？"
+    },
+    "lost": {
+      "eyebrow": "ミッション失敗",
+      "title": "信号途絶",
+      "text": "最終スコア：{score}。防衛線には君が必要だ、パイロット。"
+    },
+    "keyHint": "移動 <kbd>←</kbd> <kbd>→</kbd> または <kbd>A</kbd> <kbd>D</kbd> · 射撃 <kbd>スペース</kbd>"
+  },
+  "legend": {
+    "ship": "自機",
+    "invaders": "インベーダー",
+    "note": "防衛線に近づけるな"
+  },
+  "controls": {
+    "label": "タッチ操作",
+    "left": "左へ移動",
+    "right": "右へ移動",
+    "fire": "射撃"
+  },
+  "brief": {
+    "title": "ミッション概要",
+    "text": "未知の艦隊が接近中。迎撃機を操縦し、インベーダーが突破する前にすべてのウェーブを撃退せよ。",
+    "objective": "目標",
+    "objectiveValue": "ウェーブを撃退",
+    "threat": "脅威レベル",
+    "threatValue": "危機的",
+    "controls": "操作",
+    "controlsValue": "キーボード / タッチ"
+  },
+  "leaderboard": {
+    "title": "ローカルランキング",
+    "note": "この端末でのベスト記録。",
+    "empty": "まだ記録はない。歴史を刻め。",
+    "pilot": "パイロット",
+    "clear": "ローカル記録を消去",
+    "confirmClear": "この端末のローカルランキングを消去しますか？"
+  },
+  "tip": {
+    "title": "パイロットへの助言",
+    "text": "動き続けろ。止まった的はいい的だ。"
+  },
+  "footer": {
+    "tagline": "クリーンなコードへの愛から生まれました。"
+  }
+}

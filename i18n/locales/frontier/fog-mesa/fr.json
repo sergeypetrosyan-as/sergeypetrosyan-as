@@ -1,0 +1,38 @@
+{
+  "how": "Avancez vers le drapeau en haut. Votre lanterne n’éclaire que deux cases autour de vous et chaque pas coûte de l’eau : les broussailles coûtent double, la roche bloque et une source remplit la gourde une fois.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Avancer d’une case"
+    },
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Touchez une case voisine pour y aller"
+    }
+  ],
+  "hud": {
+    "water": "Eau",
+    "steps": "Pas"
+  },
+  "game": {
+    "winTitle": "Vous avez atteint le drapeau",
+    "winDetail": {
+      "one": "Mesa traversée en {count} pas, avec {water} d’eau en réserve.",
+      "many": "Mesa traversée en {count} pas, avec {water} d’eau en réserve.",
+      "other": "Mesa traversée en {count} pas, avec {water} d’eau en réserve."
+    },
+    "loseTitle": "La gourde est à sec",
+    "loseDetail": {
+      "one": "Vous avez franchi {count} rangée avant de manquer d’eau.",
+      "many": "Vous avez franchi {count} rangées avant de manquer d’eau.",
+      "other": "Vous avez franchi {count} rangées avant de manquer d’eau."
+    }
+  }
+}

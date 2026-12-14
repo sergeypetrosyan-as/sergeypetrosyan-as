@@ -1,0 +1,43 @@
+{
+  "how": "I numeri di ogni riga e colonna indicano la lunghezza dei tratti di ferro. Deduci quali caselle vanno riempite, marchiale a fuoco e segna quelle sicuramente vuote.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Marchia o segna una casella"
+    },
+    {
+      "keys": [
+        "Marchia",
+        "Segna"
+      ],
+      "action": "Cambia strumento"
+    }
+  ],
+  "hud": {
+    "brand": "Marchio",
+    "mistakes": "Errori",
+    "time": "Tempo",
+    "seconds": "{s} s"
+  },
+  "game": {
+    "toolBrand": "Marchia",
+    "toolMark": "Segna vuota",
+    "cellOpen": "Riga {row}, colonna {col}: libera",
+    "cellBranded": "Riga {row}, colonna {col}: marchiata",
+    "cellEmpty": "Riga {row}, colonna {col}: segnata vuota",
+    "rules": "I numeri sono le lunghezze dei tratti pieni di ogni riga e colonna. I numeri barrati sono completati.",
+    "wasIron": "Quella casella era di ferro: rivelata.",
+    "wasEmpty": "Quella casella era vuota: segnata.",
+    "branded": "Marchiato!",
+    "loseTitle": "Il ferro si è raffreddato",
+    "loseSummary": "Tre caselle sbagliate sul marchio {brand}. Deduci dai tratti, non tirare a indovinare.",
+    "winTitle": "Tutti i marchi impressi",
+    "winSummary": {
+      "one": "Tre marchi in {seconds} s con {count} errore.",
+      "many": "Tre marchi in {seconds} s con {count} di errori.",
+      "other": "Tre marchi in {seconds} s con {count} errori."
+    }
+  }
+}

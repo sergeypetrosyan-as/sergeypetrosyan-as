@@ -1,10 +1,12 @@
 import * as THREE from 'three';
-import { ABILITIES, MODES, WEAPONS } from '../sim/content.ts';
+import { MODES, WEAPONS } from '../sim/content.ts';
 import type { SimEvent } from '../sim/events.ts';
 import type { Tank } from '../sim/tank.ts';
 import type { WeaponId } from '../sim/types.ts';
 import type { World } from '../sim/world.ts';
-import { $, esc, fmtTime } from './dom.ts';
+import { formatPercent, onLangChange } from '../../../../i18n/src';
+import { $, esc } from './dom.ts';
+import { abilityName, callsign, clock, modeName, num, t, weaponName } from './i18n.ts';
 
 const _v = new THREE.Vector3();
 
@@ -52,6 +54,9 @@ export class Hud {
   private mapBase: HTMLCanvasElement | null = null;
   private readonly mapCtx = ($('minimap') as HTMLCanvasElement).getContext('2d')!;
   private damageFlash = 0;
+  /** What the respawn card and banner say, kept as data so a language switch can re-render them. */
+  private deathBy: { self: boolean; name: string } | null = null;
+  private bannerText: { kicker: () => string; title: () => string } | null = null;
   private readonly el = {
     hpFill: $('hpFill'), hpGhost: $('hpGhost'), hpNum: $('hpNum'), boostFill: $('boostFill'), armorNum: $('armorNum'), chips: $('chips'),
     wName: $('wName'), ammo: $('ammo'), wBar: $('wBar'), wState: $('wState'),
@@ -80,6 +85,31 @@ export class Hud {
       this.el.dmgDir.appendChild(el);
       this.arcs.push({ el, t: 0, fromX: 0, fromZ: 0 });
     }
+    onLangChange(() => this.relabel());
+  }
+
+  /** Text set once per match (labels, plates, respawn card); re-run when the language changes. */
+  private relabel(): void {
+    const w = this.world;
+    if (!w) return;
+    const m = MODES[w.mode];
+    this.el.mode.textContent = t('hud.modeTag', { mode: modeName(w.mode), limit: w.config.scoreLimit });
+    this.el.sBlueLbl.textContent = m.teams ? t('teams.riders') : t('hud.you');
+    this.el.sMagLbl.textContent = m.teams ? t('teams.outlaws') : t('hud.leader');
+    if (this.player) {
+      this.el.wName.textContent = weaponName(this.player.weapon.id);
+      this.el.abName.textContent = abilityName(this.player.hull.ability);
+    }
+    w.tanks.forEach((tk, i) => {
+      const pl = this.plates[i];
+      if (pl) pl.name.innerHTML = `${esc(callsign(tk.name))}${tk.isBot ? `<small>${esc(t('hud.botTag'))}</small>` : ''}`;
+    });
+    if (this.deathBy) this.el.respawnBy.textContent = this.deathBy.self ? t('respawn.selfDestructed') : t('respawn.destroyedBy', { name: this.deathBy.name });
+    if (this.bannerText && this.bannerT > 0) {
+      this.el.bannerKicker.textContent = this.bannerText.kicker();
+      this.el.bannerTitle.textContent = this.bannerText.title();
+    }
+    if (!this.el.scoreboard.classList.contains('hidden')) this.el.scoreboard.innerHTML = scoreboardHtml(w);
   }
 
   show(on: boolean): void {
@@ -88,7 +118,7 @@ export class Hud {
 
   setFps(visible: boolean, fps: number): void {
     this.el.fps.classList.toggle('hidden', !visible);
-    if (visible) this.el.fps.textContent = `${fps.toFixed(0)} FPS`;
+    if (visible) this.el.fps.textContent = t('hud.fps', { fps: Math.round(fps) });
   }
 
   /** Configure for a new match. */
@@ -101,7 +131,6 @@ export class Hud {
       el.className = `plate ${t.team === 'none' ? 'ffa' : t.team}`;
       const name = document.createElement('div');
       name.className = 'name';
-      name.innerHTML = `${esc(t.name)}${t.isBot ? '<small>BOT</small>' : ''}`;
       const hpw = document.createElement('div');
       hpw.className = 'hp';
       const hp = document.createElement('b');
@@ -119,17 +148,10 @@ export class Hud {
     this.lastAmmoKey = '';
     this.lastChips = '';
     this.hpGhost = 1;
-    const m = MODES[world.mode];
-    this.el.mode.textContent = `${m.name} · ${world.config.scoreLimit}`;
+    this.deathBy = null;
+    this.bannerText = null;
     this.el.cpMeter.classList.toggle('hidden', world.mode !== 'cp');
-    const teams = m.teams;
-    this.el.sBlueLbl.textContent = teams ? 'RIDERS' : 'YOU';
-    this.el.sMagLbl.textContent = teams ? 'OUTLAWS' : 'LEADER';
-    if (this.player) {
-      const w = this.player.weapon;
-      this.el.wName.textContent = w.name;
-      this.el.abName.textContent = ABILITIES[this.player.hull.ability].name;
-    }
+    this.relabel();
     this.buildMinimap();
   }
 
@@ -163,23 +185,26 @@ export class Hud {
           this.hitT = 0.4;
           this.el.hitmarker.classList.add('kill');
           const streak = e.value;
-          const title = streak >= 5 ? 'RAMPAGE' : streak === 4 ? 'QUAD KILL' : streak === 3 ? 'TRIPLE KILL' : streak === 2 ? 'DOUBLE KILL' : 'ENEMY DESTROYED';
-          this.banner(victim.name, title, streak >= 2 ? 'amber' : '');
+          const title = streak >= 5 ? 'streak.rampage' : streak === 4 ? 'streak.quadKill' : streak === 3 ? 'streak.tripleKill' : streak === 2 ? 'streak.doubleKill' : 'streak.enemyDestroyed';
+          this.bannerLive(() => callsign(victim.name), () => t(title), streak >= 2 ? 'amber' : '');
         }
-        if (p && victim === p) this.el.respawnBy.textContent = killer === p ? 'SELF-DESTRUCTED' : `DESTROYED BY ${killer.name}`;
+        if (p && victim === p) {
+          this.deathBy = { self: killer === p, name: callsign(killer.name) };
+          this.el.respawnBy.textContent = killer === p ? t('respawn.selfDestructed') : t('respawn.destroyedBy', { name: callsign(killer.name) });
+        }
         break;
       }
       case 'capture':
-        if (p) this.banner('CONTROL POINT', e.kind === p.team ? 'CAPTURED' : 'LOST', e.kind === p.team ? '' : 'red');
+        if (p) this.bannerLive(() => t('banner.controlPoint'), () => t(e.kind === p.team ? 'banner.captured' : 'banner.lost'), e.kind === p.team ? '' : 'red');
         break;
       case 'neutral':
-        if (p) this.banner('CONTROL POINT', 'NEUTRALISED', 'amber');
+        if (p) this.bannerLive(() => t('banner.controlPoint'), () => t('banner.neutralised'), 'amber');
         break;
       case 'pickup':
-        if (p && e.a === p.id) this.banner('PICKUP', e.kind === 'repair' ? 'HULL REPAIRED' : e.kind === 'overdrive' ? 'OVERDRIVE ×1.5 DMG' : 'NITRO CHARGED', e.kind === 'overdrive' ? 'amber' : '');
+        if (p && e.a === p.id) this.bannerLive(() => t('banner.pickup'), () => t(e.kind === 'repair' ? 'banner.hullRepaired' : e.kind === 'overdrive' ? 'banner.overdrive' : 'banner.nitroCharged'), e.kind === 'overdrive' ? 'amber' : '');
         break;
       case 'overheat':
-        if (p && e.a === p.id) this.banner('VOLT EMITTER', 'OVERHEATED', 'red');
+        if (p && e.a === p.id) this.bannerLive(() => weaponName('volt'), () => t('banner.overheated'), 'red');
         break;
       case 'countdown':
         this.countdown(e.value);
@@ -192,25 +217,31 @@ export class Hud {
   private feed(killer: Tank, victim: Tank, weapon: string): void {
     const p = this.player;
     const cls = (t: Tank) => (p && t === p ? 'self' : t.team === 'none' ? 'ffa' : t.team);
-    const wname = weapon === 'shockwave' ? 'SHOCKWAVE' : WEAPONS[weapon as WeaponId]?.name ?? '';
+    const wname = weapon === 'shockwave' ? abilityName('shockwave') : WEAPONS[weapon as WeaponId] ? weaponName(weapon as WeaponId) : '';
     const div = document.createElement('div');
     div.className = `kf${p && (killer === p || victim === p) ? ' me' : ''}`;
-    div.innerHTML = `<span class="${cls(killer)}">${esc(killer.name)}</span><span class="w">${esc(wname)}</span><span class="${cls(victim)}">${esc(victim.name)}</span>`;
+    div.innerHTML = `<span class="${cls(killer)}">${esc(callsign(killer.name))}</span><span class="w">${esc(wname)}</span><span class="${cls(victim)}">${esc(callsign(victim.name))}</span>`;
     this.el.killfeed.prepend(div);
     while (this.el.killfeed.children.length > 5) this.el.killfeed.lastElementChild?.remove();
     window.setTimeout(() => div.remove(), 6000);
   }
 
   banner(kicker: string, title: string, tone: '' | 'amber' | 'red' = ''): void {
-    this.el.bannerKicker.textContent = kicker;
-    this.el.bannerTitle.textContent = title;
+    this.bannerLive(() => kicker, () => title, tone);
+  }
+
+  /** A banner whose text is re-evaluated if the language changes while it is on screen. */
+  bannerLive(kicker: () => string, title: () => string, tone: '' | 'amber' | 'red' = ''): void {
+    this.bannerText = { kicker, title };
+    this.el.bannerKicker.textContent = kicker();
+    this.el.bannerTitle.textContent = title();
     this.el.banner.className = `banner show ${tone}`;
     this.bannerT = 2.2;
   }
 
   private countdown(n: number): void {
     const c = this.el.countdown;
-    c.textContent = n > 0 ? String(n) : 'FIGHT';
+    c.textContent = n > 0 ? num(n) : t('hud.fight');
     c.classList.remove('pop');
     void c.offsetWidth;
     c.classList.add('pop');
@@ -220,7 +251,7 @@ export class Hud {
     const d = this.dnums[this.dnIdx];
     this.dnIdx = (this.dnIdx + 1) % this.dnums.length;
     d.x = x; d.y = y; d.z = z; d.t = 0.9; d.drift = (Math.random() - 0.5) * 30;
-    d.el.textContent = String(Math.round(value));
+    d.el.textContent = num(Math.round(value));
     d.el.className = `dnum ${cls}`;
   }
 
@@ -245,17 +276,18 @@ export class Hud {
     this.el.hpFill.style.width = `${hp * 100}%`;
     this.el.hpFill.className = hp < 0.3 ? 'low' : hp < 0.6 ? 'mid' : '';
     this.el.hpGhost.style.width = `${this.hpGhost * 100}%`;
-    this.el.hpNum.textContent = String(Math.ceil(p.health));
+    this.el.hpNum.textContent = num(Math.ceil(p.health));
     this.el.boostFill.style.width = `${p.boost * 100}%`;
-    this.el.armorNum.textContent = `ARM ${p.armor}`;
+    this.el.armorNum.textContent = t('hud.armor', { value: p.armor });
     const chips: string[] = [];
-    if (p.overdrive > 0) chips.push(`<span class="chip amber">OVERDRIVE ${Math.ceil(p.overdrive)}s</span>`);
-    if (p.nitro > 0) chips.push(`<span class="chip cyan">NITRO ${Math.ceil(p.nitro)}s</span>`);
-    if (p.shieldTimer > 0) chips.push(`<span class="chip cyan">AEGIS ${Math.ceil(p.shieldTimer)}s</span>`);
-    if (p.spawnProtect > 0) chips.push('<span class="chip green">SPAWN SHIELD</span>');
-    if (p.jolt > 0) chips.push('<span class="chip red">JOLTED</span>');
-    if (p.stun > 0) chips.push('<span class="chip red">TURRET JAMMED</span>');
-    if (w.time - p.lastDamageTime > 6 && p.health < p.maxHealth && p.alive) chips.push('<span class="chip green">SELF-REPAIR</span>');
+    const chip = (tone: string, text: string) => chips.push(`<span class="chip ${tone}">${esc(text)}</span>`);
+    if (p.overdrive > 0) chip('amber', t('chips.overdrive', { seconds: Math.ceil(p.overdrive) }));
+    if (p.nitro > 0) chip('cyan', t('chips.nitro', { seconds: Math.ceil(p.nitro) }));
+    if (p.shieldTimer > 0) chip('cyan', t('chips.aegis', { seconds: Math.ceil(p.shieldTimer) }));
+    if (p.spawnProtect > 0) chip('green', t('chips.spawnShield'));
+    if (p.jolt > 0) chip('red', t('chips.jolted'));
+    if (p.stun > 0) chip('red', t('chips.turretJammed'));
+    if (w.time - p.lastDamageTime > 6 && p.health < p.maxHealth && p.alive) chip('green', t('chips.selfRepair'));
     const ck = chips.join('');
     if (ck !== this.lastChips) { this.el.chips.innerHTML = ck; this.lastChips = ck; }
 
@@ -269,38 +301,38 @@ export class Hud {
       if (wp.magazine > 0) for (let i = 0; i < wp.magazine; i++) html += `<i class="${i < p.ammo ? '' : 'spent'}"></i>`;
       this.el.ammo.innerHTML = html;
     }
-    let bar = 1, state = 'READY', hot = false;
-    if (p.reloadTimer > 0) { bar = p.reloadProgress; state = 'RELOADING'; }
+    let bar = 1, state = 'weaponState.ready', hot = false;
+    if (p.reloadTimer > 0) { bar = p.reloadProgress; state = 'weaponState.reloading'; }
     else if (wp.heatPerShot > 0) {
       bar = p.heat; hot = true;
-      state = p.overheated > 0 ? 'OVERHEATED' : p.venting ? 'VENTING' : p.heat > 0.75 ? 'HEAT CRITICAL' : 'HEAT';
-    } else if (p.charging >= 0) { bar = 1 - p.charging / wp.charge; state = 'CHARGING'; }
-    else if (p.cooldown > 0 && wp.cooldown > 0.4) { bar = 1 - p.cooldown / (wp.cooldown * p.mods.reload); state = 'CYCLING'; }
+      state = p.overheated > 0 ? 'weaponState.overheated' : p.venting ? 'weaponState.venting' : p.heat > 0.75 ? 'weaponState.heatCritical' : 'weaponState.heat';
+    } else if (p.charging >= 0) { bar = 1 - p.charging / wp.charge; state = 'weaponState.charging'; }
+    else if (p.cooldown > 0 && wp.cooldown > 0.4) { bar = 1 - p.cooldown / (wp.cooldown * p.mods.reload); state = 'weaponState.cycling'; }
     this.el.wBar.style.width = `${Math.max(0, Math.min(1, bar)) * 100}%`;
     this.el.wBar.className = hot ? 'hot' : '';
-    this.el.wState.textContent = state;
+    this.el.wState.textContent = t(state);
 
     // Ability.
     const charge = p.abilityCharge;
     (this.el.abFill as unknown as SVGCircleElement).style.strokeDashoffset = String(125.66 * (1 - charge));
     const ready = charge >= 1;
     this.el.abPanel.classList.toggle('ready', ready);
-    this.el.abState.textContent = p.abilityTimer > 0 ? 'ACTIVE' : ready ? 'READY' : `${Math.floor(charge * 100)}%`;
+    this.el.abState.textContent = p.abilityTimer > 0 ? t('abilityState.active') : ready ? t('abilityState.ready') : formatPercent(Math.floor(charge * 100) / 100);
 
     // Score and timer.
-    this.el.timer.textContent = fmtTime(w.timeLeft);
+    this.el.timer.textContent = clock(w.timeLeft);
     this.el.timer.classList.toggle('low', w.timeLeft < 30);
     const limit = w.config.scoreLimit;
     if (MODES[w.mode].teams) {
-      this.el.sBlueVal.textContent = String(w.score.blue);
-      this.el.sMagVal.textContent = String(w.score.magenta);
+      this.el.sBlueVal.textContent = num(w.score.blue);
+      this.el.sMagVal.textContent = num(w.score.magenta);
       this.el.sBlueBar.style.width = `${Math.min(1, w.score.blue / limit) * 100}%`;
       this.el.sMagBar.style.width = `${Math.min(1, w.score.magenta / limit) * 100}%`;
     } else {
       let leader = 0;
       for (const t of w.tanks) if (t !== p) leader = Math.max(leader, t.stats.kills);
-      this.el.sBlueVal.textContent = String(p.stats.kills);
-      this.el.sMagVal.textContent = String(leader);
+      this.el.sBlueVal.textContent = num(p.stats.kills);
+      this.el.sMagVal.textContent = num(leader);
       this.el.sBlueBar.style.width = `${Math.min(1, p.stats.kills / limit) * 100}%`;
       this.el.sMagBar.style.width = `${Math.min(1, leader / limit) * 100}%`;
     }
@@ -311,12 +343,12 @@ export class Hud {
       f.style.width = `${pct}%`;
       f.style.left = cp.progress >= 0 ? '50%' : `${50 - pct}%`;
       f.style.background = cp.progress >= 0 ? 'var(--blue)' : 'var(--magenta)';
-      this.el.cpLabel.textContent = cp.contested ? 'CONTESTED' : cp.owner === 'none' ? (cp.blueIn || cp.magentaIn ? 'CAPTURING' : 'NEUTRAL') : `${cp.owner.toUpperCase()} HOLDS`;
+      this.el.cpLabel.textContent = t(cp.contested ? 'controlPoint.contested' : cp.owner === 'none' ? (cp.blueIn || cp.magentaIn ? 'controlPoint.capturing' : 'controlPoint.neutral') : cp.owner === 'blue' ? 'controlPoint.ridersHold' : 'controlPoint.outlawsHold');
     }
 
     // Respawn overlay.
     this.el.respawn.classList.toggle('hidden', p.alive || w.status !== 'playing');
-    if (!p.alive) this.el.respawnTime.textContent = String(Math.max(1, Math.ceil(p.respawnTimer)));
+    if (!p.alive) this.el.respawnTime.textContent = num(Math.max(1, Math.ceil(p.respawnTimer)));
 
     // Hit marker, banner, damage vignette.
     this.hitT = Math.max(0, this.hitT - dt);
@@ -530,13 +562,14 @@ export class Hud {
 /** Scoreboard markup shared by the Tab overlay and the end screen. */
 export function scoreboardHtml(w: World): string {
   const p = w.player;
-  const row = (t: Tank) => `<tr class="${t === p ? 'me' : ''}${t.alive ? '' : ' dead'}"><td>${esc(t.name)}${t.isBot ? '<span class="bot">BOT</span>' : ''}</td><td>${t.stats.kills}</td><td>${t.stats.deaths}</td><td>${t.stats.assists}</td><td>${Math.round(t.stats.damage)}</td><td>${t.stats.score}</td></tr>`;
-  const head = '<tr><th>TANK</th><th>K</th><th>D</th><th>A</th><th>DMG</th><th>SCORE</th></tr>';
+  const row = (tk: Tank) => `<tr class="${tk === p ? 'me' : ''}${tk.alive ? '' : ' dead'}"><td>${esc(callsign(tk.name))}${tk.isBot ? `<span class="bot">${esc(t('hud.botTag'))}</span>` : ''}</td><td>${num(tk.stats.kills)}</td><td>${num(tk.stats.deaths)}</td><td>${num(tk.stats.assists)}</td><td>${num(Math.round(tk.stats.damage))}</td><td>${num(tk.stats.score)}</td></tr>`;
+  const th = (key: string, full?: string) => `<th${full ? ` title="${esc(t(full))}"` : ''}>${esc(t(key))}</th>`;
+  const head = `<tr>${th('scoreboard.tank')}${th('scoreboard.kills', 'scoreboard.killsFull')}${th('scoreboard.deaths', 'scoreboard.deathsFull')}${th('scoreboard.assists', 'scoreboard.assistsFull')}${th('scoreboard.damage')}${th('scoreboard.score')}</tr>`;
   const ranked = w.ranking();
   if (MODES[w.mode].teams) {
     const blue = ranked.filter((t) => t.team === 'blue');
     const mag = ranked.filter((t) => t.team === 'magenta');
-    return `<div class="sb-cols"><div><div class="sb-title blue">RIDERS · ${w.score.blue}</div><table class="sb">${head}${blue.map(row).join('')}</table></div><div><div class="sb-title magenta">OUTLAWS · ${w.score.magenta}</div><table class="sb">${head}${mag.map(row).join('')}</table></div></div>`;
+    return `<div class="sb-cols"><div><div class="sb-title blue">${esc(t('scoreboard.teamTitle', { team: t('teams.riders'), score: w.score.blue }))}</div><table class="sb">${head}${blue.map(row).join('')}</table></div><div><div class="sb-title magenta">${esc(t('scoreboard.teamTitle', { team: t('teams.outlaws'), score: w.score.magenta }))}</div><table class="sb">${head}${mag.map(row).join('')}</table></div></div>`;
   }
-  return `<div class="sb-cols one"><div><div class="sb-title">FREE-FOR-ALL · FIRST TO ${w.config.scoreLimit}</div><table class="sb">${head}${ranked.map(row).join('')}</table></div></div>`;
+  return `<div class="sb-cols one"><div><div class="sb-title">${esc(t('scoreboard.ffaTitle', { limit: w.config.scoreLimit }))}</div><table class="sb">${head}${ranked.map(row).join('')}</table></div></div>`;
 }

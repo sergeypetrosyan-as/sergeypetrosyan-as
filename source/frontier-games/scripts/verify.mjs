@@ -77,7 +77,10 @@ async function verifyOne(id) {
     const item = await page.$(`li[data-id="${id}"] a`);
     if (!item) { fail('catalog lists game', 'no card'); throw new Error('not in catalog'); }
     await item.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    await sleep(250);
+    // The cover is lazy-loaded: wait for it to finish (up to 5 s) instead of a fixed pause, so a
+    // busy machine does not report a cover that is merely slow.
+    await page.waitForFunction((sel) => { const img = document.querySelector(sel); return !!img && img.complete && img.naturalWidth > 0; },
+      { timeout: 5000 }, `li[data-id="${id}"] img`).catch(() => {});
     const cover = await page.$eval(`li[data-id="${id}"] img`, (img) => ({ ok: img.complete && img.naturalWidth > 0, src: img.getAttribute('src') }));
     cover.ok ? pass('catalog cover loads') : fail('catalog cover loads', cover.src);
     const route = await page.$eval(`li[data-id="${id}"] a`, (a) => a.getAttribute('href'));

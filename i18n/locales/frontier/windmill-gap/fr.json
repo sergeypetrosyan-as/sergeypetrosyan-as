@@ -1,0 +1,39 @@
+{
+  "how": "Faites glisser le viseur sur les ailes et relâchez pour lancer un caillou. Il n’arrive que 0,9 s plus tard : visez là où une trouée sera, pas là où elle est. Deux lancers nets franchissent une vitesse d’ailes ; franchissez les cinq.",
+  "controls": [
+    {
+      "keys": [
+        "Glisser",
+        "← ↑ ↓ →"
+      ],
+      "action": "Viser"
+    },
+    {
+      "keys": [
+        "Relâcher",
+        "Espace"
+      ],
+      "action": "Lancer le caillou"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Vitesse des ailes",
+    "passes": "Lancers nets",
+    "pebbles": "Cailloux"
+  },
+  "game": {
+    "throw": "Lancer",
+    "hint": "Glissez pour viser, relâchez pour lancer. Arrivée en 0,9 s.",
+    "struck": "Aile touchée",
+    "through": "Dans la trouée",
+    "speedUp": "Les ailes accélèrent",
+    "winTitle": "Le moulin est à vous",
+    "winDetail": {
+      "one": "Toutes les vitesses franchies, avec {count} caillou en réserve.",
+      "many": "Toutes les vitesses franchies, avec {count} cailloux en réserve.",
+      "other": "Toutes les vitesses franchies, avec {count} cailloux en réserve."
+    },
+    "loseTitle": "Plus de cailloux",
+    "loseDetail": "Vous avez atteint la vitesse {level} sur {total}."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "how": "每一墩由对手先亮出一张明牌。你用手里的一张牌应对：点数大者赢得奖励星（1 能克 15）。一局中拿到 9 颗星里的 5 颗即可赢下这局，赢两局获胜。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标点击"
+      ],
+      "action": "从手牌中打出一张"
+    }
+  ],
+  "hud": {
+    "hand": "局",
+    "stars": "星星",
+    "handsWon": "赢得局数"
+  },
+  "game": {
+    "prizesAria": "各墩奖励",
+    "beats15": "克15",
+    "world": "世界",
+    "rivalLeads": "对手出牌",
+    "youAnswer": "你的应对",
+    "playCard": "打出 {card}",
+    "prompt": {
+      "other": "第 {trick} 墩：奖励 {count} 颗星。压过对手的牌，或垫一张小牌、留住大牌。"
+    },
+    "youTake": {
+      "other": "{mine} 压过 {rival}：你拿下 {count} 颗星。"
+    },
+    "rivalTakes": {
+      "other": "{rival} 压过 {mine}：对手拿下 {count} 颗星。"
+    },
+    "winTitle": "好运站在你这边",
+    "loseTitle": "对手看穿了牌局",
+    "summary": {
+      "other": "你赢了 {count} 局中的 {wins} 局（最后一局星数 {me} 比 {foe}）。"
+    }
+  }
+}

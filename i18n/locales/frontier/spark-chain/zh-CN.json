@@ -1,0 +1,33 @@
+{
+  "how": "点击一次，在漂移的火药桶场地上投下唯一的火星。被它碰到的每个桶都会炸开并把火传下去，所以要选一个能让火星波及最多桶的位置。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "投下火星（虚线圈预示其范围）"
+    }
+  ],
+  "hud": {
+    "level": "关卡",
+    "lit": "已点燃"
+  },
+  "game": {
+    "aim": "点击一次投下火星",
+    "watch": "观看连锁反应",
+    "fieldLit": "全场引爆",
+    "notEnough": "点燃的不够",
+    "goal": {
+      "other": "点燃 {count} 个火药桶中的 {target} 个"
+    },
+    "loseTitle": "连锁熄火了",
+    "loseDetail": {
+      "other": "第 {level} 关：点燃了 {count} 个，需要 {target} 个。"
+    },
+    "winTitle": "整片场地都炸翻了",
+    "winDetail": {
+      "other": "全部 {count} 片场地均已引爆。"
+    }
+  }
+}

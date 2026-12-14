@@ -3,7 +3,8 @@ import type { Ctx, Instance } from '../core/types';
 
 /** Canyon Connect: drop stones into seven columns, first to four in a line wins. The rival gets smarter with every replay. */
 const C = 7, R = 6, S = 60, TOP = 66;
-const NAMES = ['Greenhorn', 'Drifter', 'Gunslinger', 'Marshal'];
+/** Rival ids, weakest first; shown through the rivals.<id> keys. */
+const NAMES = ['greenhorn', 'drifter', 'gunslinger', 'marshal'];
 type Board = number[][]; // [row][col], row 0 at the top; 0 empty, 1 you, 2 rival
 
 export default function canyonConnect(ctx: Ctx): Instance {
@@ -56,16 +57,17 @@ export default function canyonConnect(ctx: Ctx): Instance {
     return pick;
   }
 
-  function hud(): void { ctx.hud('Rival', NAMES[level - 1]); ctx.hud('Stones', moves); }
+  const rivalName = (lv: number): string => ctx.t(`rivals.${NAMES[lv - 1]}`);
+  function hud(): void { ctx.hud('hud.rival', rivalName(level)); ctx.hud('hud.stones', moves); }
   function place(x: number, who: number): boolean {
     const r = drops(b, x); if (r < 0) return false;
     b[r][x] = who; last = [r, x]; moves++; ctx.sfx(who === 1 ? 'tap' : 'tick');
     const w = winLine(b, who);
     if (w) {
       line = w; turn = 'over'; hud();
-      if (who === 1) { level = Math.min(NAMES.length, level + 1); ctx.sfx('win'); ctx.finish({ result: 'win', score: 400 + (level - 1) * 150 + b.flat().filter((v) => !v).length * 15, title: 'Four in a line', detail: `You beat the ${NAMES[level - 2]} in ${Math.ceil(moves / 2)} drops.` }); }
-      else ctx.finish({ result: 'lose', score: Math.round(moves * 5), title: 'The rival lines up four', detail: `The ${NAMES[level - 1]} won. Watch for three in a row.` });
-    } else if (b[0].every((v) => v)) { turn = 'over'; ctx.finish({ result: 'lose', score: 200, title: 'Canyon full: a draw', detail: 'Nobody lined up four, so the rival holds the pass.' }); }
+      if (who === 1) { level = Math.min(NAMES.length, level + 1); ctx.sfx('win'); ctx.finish({ result: 'win', score: 400 + (level - 1) * 150 + b.flat().filter((v) => !v).length * 15, title: 'game.winTitle', detail: 'game.winDetail', params: { rival: rivalName(level - 1), count: Math.ceil(moves / 2) } }); }
+      else ctx.finish({ result: 'lose', score: Math.round(moves * 5), title: 'game.loseTitle', detail: 'game.loseDetail', params: { rival: rivalName(level) } });
+    } else if (b[0].every((v) => v)) { turn = 'over'; ctx.finish({ result: 'lose', score: 200, title: 'game.drawTitle', detail: 'game.drawDetail' }); }
     hud(); return true;
   }
   /** The one player action: drop a stone into column `x`. */
@@ -102,8 +104,9 @@ export default function canyonConnect(ctx: Ctx): Instance {
   ctx.on(cv.el, 'pointermove', (e: PointerEvent) => { col = colAt(e); });
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => { col = colAt(e); drop(col); });
   ctx.keys({ ArrowLeft: (d) => { if (d) col = Math.max(0, col - 1); }, ArrowRight: (d) => { if (d) col = Math.min(C - 1, col + 1); }, ArrowDown: (d) => d && drop(col), ' ': (d) => d && drop(col), Enter: (d) => d && drop(col) });
-  ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: ' ', label: 'Drop', wide: true }, { key: 'ArrowRight', label: '→' }]);
+  ctx.pad([{ key: 'ArrowLeft', label: '←' }, { key: ' ', label: 'game.drop', wide: true }, { key: 'ArrowRight', label: '→' }]);
   ctx.loop(() => {}, draw);
+  ctx.onLang(hud);
 
   return {
     destroy() { /* released by the shell */ },

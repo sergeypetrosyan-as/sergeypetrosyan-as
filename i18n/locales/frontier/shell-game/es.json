@@ -1,0 +1,48 @@
+{
+  "how": "Memoriza la pepita de oro, toca para taparla, sigue su vaso durante los cambios y luego toca el vaso que la esconde. Seis rondas, cada vez más rápidas; dos fallos y gana el trilero.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espacio"
+      ],
+      "action": "Tapar la pepita"
+    },
+    {
+      "keys": [
+        "Tocar vaso",
+        "Del 1 al 5"
+      ],
+      "action": "Elegir un vaso"
+    }
+  ],
+  "hud": {
+    "round": "Ronda",
+    "misses": "Fallos"
+  },
+  "game": {
+    "cover": "Tapar la pepita",
+    "memorise": "Memoriza la pepita y luego tápala.",
+    "follow": "Síguela…",
+    "whichCup": "¿Qué vaso esconde la pepita?",
+    "found": "¡La encontraste!",
+    "missed": "Vacío. La pepita estaba bajo el otro vaso.",
+    "foundTag": "✓ Encontrada",
+    "emptyTag": "✕ Vacío",
+    "hintCover": "Toca donde sea o pulsa Espacio para taparla",
+    "hintPick": "Toca un vaso o pulsa su número",
+    "swapsLeft": "Cambios restantes: {n}",
+    "winTitle": "Ojo de halcón",
+    "winSummary": {
+      "one": "Las seis rondas con {count} fallo.",
+      "many": "Las seis rondas con {count} de fallos.",
+      "other": "Las seis rondas con {count} fallos."
+    },
+    "loseTitle": "Te la jugó el trilero",
+    "loseSummary": {
+      "one": "Dos fallos. Superaste {n} de {count} ronda.",
+      "many": "Dos fallos. Superaste {n} de {count} de rondas.",
+      "other": "Dos fallos. Superaste {n} de {count} rondas."
+    }
+  }
+}

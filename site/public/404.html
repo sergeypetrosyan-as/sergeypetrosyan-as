@@ -31,8 +31,51 @@
   <main>
     <div class="moon" aria-hidden="true"></div>
     <h1>404</h1>
-    <p>This trail runs off the map.</p>
-    <a href="/sergeypetrosyan-as/">Back to the arcade</a>
+    <p id="msg">This trail runs off the map.</p>
+    <a id="back" href="/sergeypetrosyan-as/">Back to the arcade</a>
   </main>
+  <script>
+    // A static page outside the bundled apps: its three strings ship inline, in the same 15
+    // languages, chosen the same way as everywhere else (?lang=, saved choice, browser language).
+    (function () {
+      var T = {
+        hy: ['Այս արահետը դուրս է գալիս քարտեզից։', 'Վերադառնալ արկադ', 'Քարտեզից դուրս'],
+        ru: ['Эта тропа уходит за край карты.', 'Вернуться в аркаду', 'За краем карты'],
+        en: ['This trail runs off the map.', 'Back to the arcade', 'Off the map'],
+        es: ['Este sendero se sale del mapa.', 'Volver al arcade', 'Fuera del mapa'],
+        fr: ['Cette piste sort de la carte.', 'Retour à l’arcade', 'Hors de la carte'],
+        de: ['Dieser Pfad führt über den Kartenrand hinaus.', 'Zurück zur Arcade', 'Abseits der Karte'],
+        pt: ['Esta trilha sai do mapa.', 'Voltar ao arcade', 'Fora do mapa'],
+        it: ['Questo sentiero esce dalla mappa.', 'Torna all’arcade', 'Fuori dalla mappa'],
+        tr: ['Bu patika haritanın dışına çıkıyor.', 'Oyun salonuna dön', 'Haritanın dışında'],
+        'zh-CN': ['这条小路已经走出了地图。', '返回游戏厅', '地图之外'],
+        ja: ['この道は地図の外へ続いている。', 'アーケードに戻る', '地図の外'],
+        ko: ['이 길은 지도 밖으로 이어집니다.', '아케이드로 돌아가기', '지도 밖'],
+        ar: ['هذا الدرب يخرج عن حدود الخريطة.', 'العودة إلى الصالة', 'خارج الخريطة'],
+        hi: ['यह रास्ता नक्शे से बाहर निकल जाता है।', 'आर्केड पर वापस जाएँ', 'नक्शे से बाहर'],
+        uk: ['Ця стежка виходить за край мапи.', 'Повернутися до аркади', 'За краєм мапи']
+      };
+      var codes = Object.keys(T);
+      function match(tag) {
+        if (!tag) return null;
+        tag = String(tag).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === tag) return codes[i];
+        var base = tag.split(/[-_]/)[0];
+        if (base === 'zh') return /tw|hk|mo|hant/.test(tag) ? null : 'zh-CN';
+        return T[base] ? base : null;
+      }
+      var lang = null;
+      try { lang = match(new URLSearchParams(location.search).get('lang')) || match(localStorage.getItem('mw:lang')); } catch (e) {}
+      var prefs = navigator.languages || [navigator.language];
+      for (var j = 0; !lang && j < prefs.length; j++) lang = match(prefs[j]);
+      lang = lang || 'en';
+      var s = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('msg').textContent = s[0];
+      document.getElementById('back').textContent = s[1];
+      document.title = '404 — ' + s[2] + ' | MYSTICAL WESTERN ARCADE';
+    })();
+  </script>
 </body>
 </html>

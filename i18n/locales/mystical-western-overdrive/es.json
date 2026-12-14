@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive: carreras arcade nocturnas en 3D. Derrapa para cargar la reserva, usa el turbo para adelantar a tres rivales y atraviesa el Espinazo, una ruta interior más rápida cuyas puertas solo se abren para un coche cargado."
+  },
+  "a11y": {
+    "view": "Vista de carrera de Mystical Western Overdrive",
+    "mainMenu": "Menú principal",
+    "pauseMenu": "Menú de pausa",
+    "trackList": "Circuito",
+    "profile": "Perfil de altitud de una vuelta"
+  },
+  "title": {
+    "tagline": "Quema la reserva. Atraviesa el Espinazo.",
+    "hint": "Conduce con W A S D o las flechas. Mantén Shift para derrapar y B para el turbo."
+  },
+  "menu": {
+    "start": "Empezar carrera",
+    "guide": "Cómo conducir",
+    "records": "Récords personales"
+  },
+  "nav": {
+    "backToMenu": "Volver al menú"
+  },
+  "hud": {
+    "lapOf": "Vuelta {lap} de {total}",
+    "unitKmh": "km/h",
+    "reserve": "Reserva",
+    "boost": "Turbo",
+    "spineIn": "En el Espinazo",
+    "spineOpen": "Espinazo abierto",
+    "spineSealedBelow": "Espinazo cerrado bajo {pct}",
+    "nextGate": "puerta a {dist} m",
+    "leader": "Líder",
+    "split": "Parcial {n}",
+    "lapTime": "Vuelta {n}",
+    "go": "¡Ya!"
+  },
+  "messages": {
+    "spineHint": "El canal iluminado del centro es el Espinazo. Sus puertas se abren con un {pct} de reserva.",
+    "checkpoint": "Punto de control {n}",
+    "lap": "Vuelta {n}",
+    "finalLap": "Última vuelta",
+    "finish": "Meta",
+    "spineSealed": "Espinazo cerrado. Carga antes la reserva."
+  },
+  "announce": {
+    "start": {
+      "one": "{track}. {count} vuelta. Prepárate.",
+      "many": "{track}. {count} vueltas. Prepárate.",
+      "other": "{track}. {count} vueltas. Prepárate."
+    },
+    "checkpoint": {
+      "one": "Punto de control {n}, {seconds} segundo",
+      "many": "Punto de control {n}, {seconds} segundos",
+      "other": "Punto de control {n}, {seconds} segundos"
+    },
+    "lap": {
+      "one": "Vuelta {done} completada, {seconds} segundo. Vuelta {next}.",
+      "many": "Vuelta {done} completada, {seconds} segundos. Vuelta {next}.",
+      "other": "Vuelta {done} completada, {seconds} segundos. Vuelta {next}."
+    },
+    "finish": "Has llegado en la posición {pos}.",
+    "position": "Posición {pos} de {total}",
+    "gateOpen": "Puerta del Espinazo abierta.",
+    "gateSealed": "Puerta del Espinazo cerrada. Reserva insuficiente.",
+    "results": "Resultados. Posición {pos}. Tiempo total {time}."
+  },
+  "notice": {
+    "dismiss": "Cerrar",
+    "glLost": "El navegador ha interrumpido los gráficos. Esperando a que los restablezca. Si no pasa nada, recarga la página.",
+    "glRestored": "Gráficos restablecidos.",
+    "no3d": "La vista 3D no ha podido iniciarse en este dispositivo.",
+    "noWebgl": "WebGL no está disponible en este navegador.",
+    "fallback2d": "{reason} Estás viendo la vista 2D simplificada. Para los gráficos 3D completos, activa la aceleración por hardware en los ajustes del navegador, actualízalo y recarga la página."
+  },
+  "touch": {
+    "steerLeft": "Girar a la izquierda",
+    "steerRight": "Girar a la derecha",
+    "drift": "Derrape",
+    "boost": "Turbo",
+    "brake": "Freno",
+    "gas": "Gas"
+  },
+  "setup": {
+    "heading": "Elige un circuito",
+    "trackMeta": "{km} km, {tagline}",
+    "profileCaption": "Altitud a lo largo de una vuelta. Las franjas sombreadas son las zonas del Espinazo.",
+    "facts": {
+      "lapLength": "Longitud de vuelta",
+      "climb": "Subida por vuelta",
+      "gates": "Puertas del Espinazo",
+      "sharpest": "Curva más cerrada"
+    },
+    "bend": {
+      "hairpin": "Horquilla",
+      "tight": "Cerrada",
+      "medium": "Media",
+      "open": "Abierta"
+    },
+    "difficulty": "Dificultad",
+    "gateThreshold": "Las puertas del Espinazo se abren con un {pct} de reserva.",
+    "noBest": "Aún no tienes récord personal en este circuito y dificultad.",
+    "best": "Tu récord: carrera {race}, vuelta {lap}, mejor resultado: {place}.",
+    "startOn": "Correr en {track}"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["primer puesto", "segundo puesto", "tercer puesto", "cuarto puesto"],
+  "tracks": {
+    "tagline": {
+      "halogen": "calentamiento junto al puerto",
+      "violet": "bajada por las colinas",
+      "meridian": "sprint por el cañón financiero"
+    },
+    "blurb": {
+      "halogen": "Avenidas anchas, curvas suaves y un largo muelle luminoso. El Espinazo corre bajo las luces del puerto.",
+      "violet": "La carretera sube sobre las viejas terrazas y se desploma. Las cimas ocultan la siguiente puerta, así que vigila tu reserva.",
+      "meridian": "Largas rectas a fondo entre acantilados de cristal y luego eses violentas. El Espinazo es el único atajo honrado."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "Crucero",
+      "velocity": "Velocidad",
+      "redline": "Línea roja"
+    },
+    "blurb": {
+      "cruise": "Agarre indulgente, reserva rápida, rivales tranquilos.",
+      "velocity": "La carrera tal como se pensó. Los rivales aprietan.",
+      "redline": "Agarre resbaladizo, reserva lenta, rivales a tope."
+    }
+  },
+  "guide": {
+    "controls": "Controles",
+    "keys": {
+      "accelerate": "Acelerar",
+      "brake": "Frenar y marcha atrás",
+      "steer": "Girar",
+      "drift": "Derrapar",
+      "boost": "Turbo",
+      "sound": "Activar o desactivar el sonido"
+    },
+    "tips": {
+      "charge": "<b>Derrapa para cargar.</b> Mantén Shift mientras giras a velocidad. Derrapar y conducir limpio llenan el indicador de reserva bajo el velocímetro.",
+      "boost": "<b>El turbo la gasta.</b> Mantén B en las rectas y para adelantar. El indicador se vacía rápido.",
+      "spine": "<b>Atraviesa el Espinazo.</b> El canal iluminado del centro es más corto y rápido. Su puerta solo se abre si, al llegar, tu reserva supera la muesca del indicador; una puerta cerrada te echa fuera y te quita casi toda la velocidad.",
+      "barriers": "<b>Evita las barreras.</b> El arcén te frena y los muros castigan. Tres vueltas, cuatro puntos de control por vuelta."
+    }
+  },
+  "settings": {
+    "volume": "Volumen general",
+    "mute": "Silenciar todo (M)",
+    "music": "Música",
+    "comfort": "Comodidad",
+    "shake": "Vibración de cámara en los choques",
+    "streaks": "Estelas de velocidad",
+    "reduceFlash": "Reducir destellos",
+    "highContrast": "Carretera y HUD de alto contraste",
+    "graphics": "Calidad gráfica"
+  },
+  "quality": {
+    "name": {
+      "auto": "Auto",
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "status": {
+      "low": "Baja: sin resplandor ni sombras y una ciudad más escasa. Para portátiles antiguos o en ahorro de batería.",
+      "medium": "Media: resplandor, sombras de los coches y casi toda la ciudad. Pensada para la mayoría de portátiles.",
+      "high": "Alta: imagen más nítida, sombras suaves, la ciudad completa y más farolas."
+    },
+    "autoChose": "Auto ha elegido {level} para este dispositivo. Baja de nivel si los fotogramas van lentos.",
+    "fallback2d": "Se usa la vista 2D simplificada porque WebGL no está disponible. Las opciones de calidad requieren la vista 3D."
+  },
+  "records": {
+    "erase": "Borrar récords personales",
+    "confirm": "¿Borrar todos los récords personales de este dispositivo? No se puede deshacer.",
+    "confirmYes": "Borrar",
+    "confirmNo": "Conservarlos",
+    "table": {
+      "track": "Circuito",
+      "difficulty": "Dificultad",
+      "bestRace": "Mejor carrera",
+      "bestLap": "Mejor vuelta",
+      "bestPlace": "Mejor puesto",
+      "races": "Carreras"
+    }
+  },
+  "pause": {
+    "heading": "En pausa",
+    "restart": "Reiniciar carrera",
+    "quit": "Salir al menú"
+  },
+  "results": {
+    "placeBadge": "{place}.º",
+    "finished": ["Primer puesto para ti", "Segundo puesto para ti", "Tercer puesto para ti", "Cuarto puesto para ti"],
+    "trackLine": "{track} en {difficulty}, total {total}",
+    "table": {
+      "pos": "Pos.",
+      "driver": "Piloto",
+      "time": "Tiempo",
+      "gap": "Dif."
+    },
+    "you": "{name} (tú)",
+    "winner": "Ganador",
+    "yourLaps": "Tus vueltas",
+    "lap": "Vuelta {n}",
+    "bestTags": {
+      "race": "tiempo de carrera",
+      "lap": "tiempo de vuelta",
+      "place": "puesto final"
+    },
+    "newBest": "Nuevo récord personal: {list}. Tu vuelta más rápida está resaltada.",
+    "noNewBest": "Esta vez no hay récord personal nuevo. Tu vuelta más rápida está resaltada.",
+    "raceAgain": "Repetir {track}",
+    "nextTrack": "Siguiente circuito: {track}"
+  },
+  "tutorial": {
+    "heading": "Tu primera noche, Juno",
+    "steps": {
+      "drive": "<kbd>W</kbd> o <kbd>↑</kbd> para acelerar, <kbd>S</kbd> o <kbd>↓</kbd> para frenar, <kbd>A</kbd> <kbd>D</kbd> o las flechas para girar.",
+      "drift": "Mantén <kbd>Shift</kbd> al girar para derrapar. El derrape llena el indicador de reserva.",
+      "boost": "Mantén <kbd>B</kbd> para el turbo. Gasta la reserva.",
+      "spine": "El canal iluminado del centro es el <b>Espinazo</b>. Su puerta solo se abre cuando tu reserva supera la muesca del indicador."
+    },
+    "ok": "Ir al menú"
+  },
+  "fatal": {
+    "heading": "El juego no puede iniciarse",
+    "noView": "Falta la vista del juego en la página. Recarga para intentarlo de nuevo.",
+    "noCanvas": "Este navegador no puede dibujar el juego: no hay WebGL ni Canvas 2D. Prueba una versión reciente de Chrome, Edge, Firefox o Safari.",
+    "failed": "Mystical Western Overdrive no ha podido iniciarse. Recarga la página; si vuelve a pasar, los detalles están en la consola del navegador."
+  },
+  "world": {
+    "spineOpen": "Espinazo abierto",
+    "spineExit": "Salida del Espinazo",
+    "sealedBelow": "Espinazo cerrado bajo {pct}",
+    "gateSealed": "Cerrado, necesitas {pct}",
+    "checkpoint": "Control {n}",
+    "transitLine": "Línea de tránsito {name}",
+    "signWords": {
+      "motel": "MOTEL",
+      "diner": "FONDA",
+      "depot": "ESTACIÓN",
+      "oasis": "OASIS",
+      "assay": "ENSAYOS",
+      "livery": "ESTABLO",
+      "saloon": "CANTINA",
+      "star": "ESTRELLA",
+      "comet": "COMETA",
+      "orbit": "ÓRBITA",
+      "mesa": "MESETA",
+      "fuel": "GASOLINA",
+      "inn": "POSADA"
+    },
+    "signLines": ["Abierto toda la noche", "Cuartos a la luz de la luna", "Agua y gasolina", "Última parada al oeste", "Línea Mesa"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "how": "Toque numa coluna para soltar sua pedra de osso com estrela. Alinhe quatro, na horizontal, vertical ou diagonal, antes das pedras vermelhas com X do rival. Cada revanche traz um rival mais esperto.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Soltar uma pedra nessa coluna"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Espaço"
+      ],
+      "action": "Mirar e soltar"
+    }
+  ],
+  "hud": {
+    "rival": "Adversário",
+    "stones": "Pedras"
+  },
+  "game": {
+    "drop": "Soltar",
+    "winTitle": "Quatro em linha",
+    "winDetail": {
+      "one": "Você venceu o {rival} em {count} jogada.",
+      "many": "Você venceu o {rival} em {count} jogadas.",
+      "other": "Você venceu o {rival} em {count} jogadas."
+    },
+    "loseTitle": "O adversário alinhou quatro",
+    "loseDetail": "O {rival} venceu. Fique de olho nas sequências de três.",
+    "drawTitle": "Cânion cheio: empate",
+    "drawDetail": "Ninguém alinhou quatro, então o adversário fica com a passagem."
+  },
+  "rivals": {
+    "greenhorn": "Novato",
+    "drifter": "Andarilho",
+    "gunslinger": "Pistoleiro",
+    "marshal": "Xerife"
+  }
+}

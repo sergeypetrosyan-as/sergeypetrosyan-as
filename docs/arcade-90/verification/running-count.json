@@ -3,8 +3,8 @@
   "title": "Running Count",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:38:10.517Z",
-  "base": "built output",
+  "at": "2026-12-13T18:00:29.438Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/running-count/"
+      "detail": "http://localhost:5416/games/running-count/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":400,\"title\":\"Steady head\",\"detail\":\"All three decks counted, 0 misses.\"}"
+      "detail": "{\"result\":\"win\",\"score\":400,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Count lost\",\"detail\":\"Not quite: the total was +2, you said 3. Two wrong totals end the game.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"total\":\"+2\",\"guess\":\"3\"}}"
     },
     {
       "name": "mobile first screen fits",

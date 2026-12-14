@@ -1,0 +1,67 @@
+{
+  "how": "Leia a fileira de marcas de gado, descubra a regra que a forma e toque na marca que vem a seguir. Mudam as formas e os pontos, e as regras ficam mais ardilosas a cada fileira.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Escolher a próxima marca"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Escolher resposta pelo número"
+    }
+  ],
+  "hud": {
+    "row": "Fileira",
+    "missesLeft": "Erros restantes"
+  },
+  "game": {
+    "prompt": "Qual marca vem a seguir?",
+    "shape": {
+      "star": "estrela",
+      "diamond": "losango",
+      "triangle": "triângulo",
+      "circle": "círculo",
+      "cross": "cruz"
+    },
+    "brand": {
+      "one": "{shape} com {count} ponto",
+      "many": "{shape} com {count} pontos",
+      "other": "{shape} com {count} pontos"
+    },
+    "seqAria": "Sequência: {list} e depois um ponto de interrogação",
+    "chooseAria": "Escolher {brand}",
+    "right": "Certo. {rule}",
+    "wrong": "Essa não. {rule}",
+    "rule": {
+      "alternate": "As duas marcas se alternam.",
+      "cycle": "As mesmas três marcas se repetem em ordem.",
+      "moreDots": "Cada marca tem um ponto a mais.",
+      "fewerDots": "Cada marca tem um ponto a menos.",
+      "stepShape": "A forma percorre a lista enquanto os pontos alternam um, dois.",
+      "growPairs": "Duas formas se alternam e os pontos crescem a cada par.",
+      "mirror": "A fileira se espelha na volta.",
+      "woven": "Duas fileiras estão entrelaçadas: uma forma que se repete e um número de pontos que cresce.",
+      "skipShape": "A forma pula uma a cada vez enquanto os pontos contam um, dois, três."
+    },
+    "loseTitle": "Marcas borradas",
+    "loseDetail": {
+      "one": "Três erros até a fileira {row}. Você leu {count} fileira certa.",
+      "many": "Três erros até a fileira {row}. Você leu {count} fileiras certas.",
+      "other": "Três erros até a fileira {row}. Você leu {count} fileiras certas."
+    },
+    "winTitle": "Todas as marcas lidas",
+    "winDetail": {
+      "one": "{right} de {rows} fileiras certas e ainda sobra {count} erro.",
+      "many": "{right} de {rows} fileiras certas e ainda sobram {count} erros.",
+      "other": "{right} de {rows} fileiras certas e ainda sobram {count} erros."
+    }
+  }
+}

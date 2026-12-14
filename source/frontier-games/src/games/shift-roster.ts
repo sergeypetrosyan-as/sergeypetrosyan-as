@@ -3,7 +3,8 @@ import { makeRng, shuffle } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
 /** Shift Roster: put hands on shifts so every post is covered and every rule holds, before the clock runs out. */
-const SLOTS = ['Dawn', 'Noon', 'Dusk', 'Night'];
+/** Shift ids; the shown names are the keys `slot.<id>`. */
+const SLOTS = ['dawn', 'noon', 'dusk', 'night'];
 const NAMES = ['Abel', 'Birdie', 'Cole', 'Dottie', 'Eli', 'Fern'];
 const LEVELS = [{ w: 4, s: 3, time: 60 }, { w: 5, s: 4, time: 80 }, { w: 6, s: 4, time: 100 }];
 
@@ -36,7 +37,7 @@ export default function shiftRoster(ctx: Ctx): Instance {
     .sr-c.on{background:var(--mw-tan);color:var(--mw-ink);border-color:var(--mw-bone)}
     .sr-c.lock{background:repeating-linear-gradient(45deg,var(--mw-night),var(--mw-night) 5px,var(--mw-dusk) 5px,var(--mw-dusk) 9px);color:var(--mw-smoke);cursor:not-allowed;border-style:dashed}
     .sr-rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font:500 .95rem var(--mw-font-body)}
-    .sr-rules li{padding:4px 8px;border-left:3px solid var(--mw-mesa);color:var(--mw-bone)}
+    .sr-rules li{padding:4px 8px;border-inline-start:3px solid var(--mw-mesa);color:var(--mw-bone)}
     .sr-rules li.bad{border-color:var(--mw-red);color:var(--mw-blush)}
   `);
   ctx.root.append(style, h('div', { class: 'sr-wrap' }, board, rules));
@@ -83,27 +84,30 @@ export default function shiftRoster(ctx: Ctx): Instance {
       const ok = cnt(i) === lv.need[i];
       board.append(h('div', { class: 'sr-head' + (ok ? '' : ' bad') },
         h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: GLYPH[si(i)], fill: i === 1 ? 'none' : undefined })),
-        SLOTS[si(i)], h('span', null, `${ok ? '✓' : '✕'} ${cnt(i)}/${lv.need[i]}`)));
+        ctx.t(`slot.${SLOTS[si(i)]}`), h('span', null, `${ok ? '✓' : '✕'} ${cnt(i)}/${lv.need[i]}`)));
     }
     for (let r = 0; r < w; r++) {
       const tags: HTMLElement[] = [];
-      if (lv.max[r] != null) tags.push(h('small', { class: rowN(r) > lv.max[r]! ? 'bad' : '' }, `${rowN(r) > lv.max[r]! ? '✕' : '✓'} max ${lv.max[r]} shift${lv.max[r] === 1 ? '' : 's'}`));
-      if (lv.flat[r]) tags.push(h('small', { class: flatOk(r) ? '' : 'bad' }, `${flatOk(r) ? '✓' : '✕'} no back-to-back`));
+      if (lv.max[r] != null) tags.push(h('small', { class: rowN(r) > lv.max[r]! ? 'bad' : '' }, `${rowN(r) > lv.max[r]! ? '✕' : '✓'} ${ctx.t('game.maxShifts', { count: lv.max[r]! })}`));
+      if (lv.flat[r]) tags.push(h('small', { class: flatOk(r) ? '' : 'bad' }, `${flatOk(r) ? '✓' : '✕'} ${ctx.t('game.noBackToBack')}`));
       board.append(h('div', { class: 'sr-name' }, NAMES[r], ...tags));
       for (let i = 0; i < s; i++) {
         const lock = lv.locked[r][i];
-        const b = h('button', { class: 'sr-c' + (a[r][i] ? ' on' : '') + (lock ? ' lock' : ''), type: 'button', 'data-cell': '', 'aria-label': `${NAMES[r]}, ${SLOTS[si(i)]}:${lock ? 'unavailable' : a[r][i] ? 'on shift' : 'off'}`, 'aria-pressed': String(a[r][i]), 'aria-disabled': lock ? 'true' : null }, lock ? '✕' : a[r][i] ? '●' : '');
+        const cellKey = lock ? 'game.cell.unavailable' : a[r][i] ? 'game.cell.on' : 'game.cell.off';
+        const b = h('button', { class: 'sr-c' + (a[r][i] ? ' on' : '') + (lock ? ' lock' : ''), type: 'button', 'data-cell': '', 'aria-label': ctx.t(cellKey, { name: NAMES[r], shift: ctx.t(`slot.${SLOTS[si(i)]}`) }), 'aria-pressed': String(a[r][i]), 'aria-disabled': lock ? 'true' : null }, lock ? '✕' : a[r][i] ? '●' : '');
         b.addEventListener('click', () => toggle(r, i));
         board.append(b);
       }
     }
     rules.replaceChildren(...lv.pairs.map((p) => {
       const ok = pairOk(p);
-      return h('li', { class: ok ? '' : 'bad' }, `${ok ? '✓' : '✕'} ${p.kind === 'apart' ? `${NAMES[p.a]} and ${NAMES[p.b]} never share a shift.` : `${NAMES[p.a]} only works shifts that ${NAMES[p.b]} also works.`}`);
+      return h('li', { class: ok ? '' : 'bad' }, `${ok ? '✓' : '✕'} ${ctx.t(p.kind === 'apart' ? 'game.rule.apart' : 'game.rule.with', { a: NAMES[p.a], b: NAMES[p.b] })}`);
     }));
     hud();
   }
-  function hud(): void { ctx.hud('Roster', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Rules broken', violations()); ctx.hud('Time', Math.ceil(left) + 's'); }
+  /** The board is rebuilt from translated strings, so a language change simply re-renders it. */
+  ctx.onLang(() => { if (a.length) render(); });
+  function hud(): void { ctx.hud('hud.roster', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.rulesBroken', violations()); ctx.hud('hud.time', ctx.t('hud.seconds', { n: Math.ceil(left) })); }
   function start(): void { gen(); a = lv.sol.map((r) => r.map(() => false)); left = LEVELS[lvl].time; render(); }
 
   /** The one player action: put a hand on, or take them off, a shift. */
@@ -112,7 +116,7 @@ export default function shiftRoster(ctx: Ctx): Instance {
     a[r][s] = !a[r][s]; ctx.sfx('tap'); render();
     if (violations() === 0) {
       score += 300 + Math.ceil(left) * 4; ctx.sfx('good');
-      if (lvl + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'Every post staffed', detail: 'All three rosters met every rule.' }); return; }
+      if (lvl + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail' }); return; }
       lvl++; start();
     }
   }
@@ -120,7 +124,7 @@ export default function shiftRoster(ctx: Ctx): Instance {
     if (ctx.finished) return;
     const before = Math.ceil(left); left -= dt;
     if (Math.ceil(left) !== before) hud();
-    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'The shift bell rings', detail: `Roster ${lvl + 1} was still broken with ${violations()} rule(s) unmet.` });
+    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { roster: lvl + 1, count: violations() } });
   }
   ctx.loop(tick, () => {});
 

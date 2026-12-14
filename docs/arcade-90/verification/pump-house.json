@@ -3,8 +3,8 @@
   "title": "Pump House",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:35:43.167Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:29.574Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/pump-house/"
+      "detail": "http://localhost:5401/games/pump-house/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"rate\":5,\"level\":50,\"t\":0.3} -> {\"rate\":5.5,\"level\":50,\"t\":0.6}"
+      "detail": "{\"rate\":5,\"level\":50,\"t\":0.3} -> {\"rate\":5.5,\"level\":50,\"t\":0.7}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1200,\"title\":\"Three days held\",\"detail\":\"The tank stayed in the band through every swing.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1200,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":11,\"title\":\"Tank ran dry\",\"detail\":\"The town went thirsty on day 1 at 4 seconds.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":13,\"title\":\"game.dryTitle\",\"detail\":\"game.thirsty\",\"params\":{\"day\":1,\"count\":4}}"
     },
     {
       "name": "mobile first screen fits",

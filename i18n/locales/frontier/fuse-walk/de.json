@@ -1,0 +1,53 @@
+{
+  "how": "Mehrere Lunten brennen unterschiedlich schnell auf das Pulverfass zu. Tippe auf eine Lunte, um sie zu löschen: Je später, desto mehr Punkte – aber brennt eine Lunte ganz ab, fliegt das Fass in die Luft.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klick"
+      ],
+      "action": "Lunte löschen"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Lunte A bis D löschen"
+    }
+  ],
+  "hud": {
+    "round": "Runde"
+  },
+  "game": {
+    "hint": "Tippe auf eine Lunte, um sie zu löschen. Später bringt mehr.",
+    "goal": {
+      "one": "Ziel: {count} Punkt",
+      "other": "Ziel: {count} Punkte"
+    },
+    "keg": "FASS",
+    "kegAria": "Pulverfass",
+    "snuffAria": "Lunte {fuse} löschen",
+    "snuffed": {
+      "one": "Lunte {fuse} gelöscht: {count} Punkt.",
+      "other": "Lunte {fuse} gelöscht: {count} Punkte."
+    },
+    "winTitle": "Fass gerettet",
+    "loseTitle": "Zu zaghaft",
+    "blewTitle": "Das Fass ist hochgegangen",
+    "winDetail": {
+      "one": "Du hast jede Lunte gelöscht und {count} Punkt geholt.",
+      "other": "Du hast jede Lunte gelöscht und {count} Punkte geholt."
+    },
+    "loseDetail": {
+      "one": "Nur {count} Punkt, nötig waren {goal}. Lösch nächstes Mal später.",
+      "other": "Nur {count} Punkte, nötig waren {goal}. Lösch nächstes Mal später."
+    },
+    "blewDetail": {
+      "one": "In Runde {round} ist eine Lunte abgebrannt. Bis dahin hattest du {count} Punkt.",
+      "other": "In Runde {round} ist eine Lunte abgebrannt. Bis dahin hattest du {count} Punkte."
+    }
+  }
+}

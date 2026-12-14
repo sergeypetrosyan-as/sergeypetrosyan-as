@@ -1,0 +1,37 @@
+{
+  "how": "Drag back from the comet and let go to sling it. Planets pull it into a curve; bend the path onto the star target before your launches run out.",
+  "controls": [
+    {
+      "keys": [
+        "Drag back"
+      ],
+      "action": "Aim and set power"
+    },
+    {
+      "keys": [
+        "Release"
+      ],
+      "action": "Launch"
+    }
+  ],
+  "hud": {
+    "sling": "Sling",
+    "launchesLeft": "Launches left",
+    "par": "Par"
+  },
+  "game": {
+    "aimHint": "Drag back from the comet, then let go",
+    "legend": "dashed rings: gravity wells",
+    "underPar": "Under par!",
+    "hit": "Hit!",
+    "burned": "Burned up on a planet.",
+    "lost": "Lost in the dark.",
+    "winTitle": "Bullseye, three times",
+    "winDetail": "You slung the comet through all three skies.",
+    "loseTitle": "Out of comets",
+    "loseDetail": {
+      "one": "All {count} launch spent on sling {sling}. Let a planet bend the path.",
+      "other": "All {count} launches spent on sling {sling}. Let a planet bend the path."
+    }
+  }
+}

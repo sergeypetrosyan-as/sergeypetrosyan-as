@@ -1,0 +1,35 @@
+{
+  "how": "Tippe ein Ventil an, um eine Einheit Wasser in die leerere Kammer zu leiten. Der Lastkahn kann nur in eine Nachbarkammer mit gleichem Wasserstand fahren. Bring ihn in die letzte Kammer.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Ventil öffnen oder Kahn fahren"
+    }
+  ],
+  "hud": {
+    "canal": "Kanal",
+    "movesLeft": "Züge übrig"
+  },
+  "game": {
+    "chamber": "Kammer {n}, Wasser {water} von {cap}",
+    "chamberBarge": "Kammer {n}, Wasser {water} von {cap}, Kahn liegt hier",
+    "chamberSail": "Kammer {n}, Wasser {water} von {cap}, tippen, um hierher zu fahren",
+    "goal": "Ziel",
+    "barge": "KAHN",
+    "sail": "Fahren",
+    "valveEqual": "Ventil {n}: Wasserstände gleich",
+    "valveRight": "Ventil {n}: Wasser nach rechts fließen lassen",
+    "valveLeft": "Ventil {n}: Wasser nach links fließen lassen",
+    "hint": "Ventile leiten eine Einheit Wasser in die leerere Kammer. Der Kahn fährt nur zwischen Kammern mit gleichem Wasserstand.",
+    "winTitle": "Der Kahn ist durch",
+    "winDetail": {
+      "one": "{count} Kanal geschafft.",
+      "other": "Alle {count} Kanäle geschafft."
+    },
+    "loseTitle": "Der Kahn steckt fest",
+    "loseDetail": "Kanal {canal}: Dir sind die Züge ausgegangen."
+  }
+}

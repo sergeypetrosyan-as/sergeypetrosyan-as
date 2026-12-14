@@ -3,8 +3,8 @@
   "title": "Lantern Path",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:38:15.037Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:22.457Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/lantern-path/"
+      "detail": "http://localhost:5417/games/lantern-path/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":4350,\"title\":\"Every route remembered\",\"detail\":\"You walked all 5 routes with 3 lanterns to spare.\"}"
+      "detail": "{\"result\":\"win\",\"score\":4350,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"total\":5,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The lanterns went out\",\"detail\":\"You lost the route on path 1 of 5.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"route\":1,\"total\":5}}"
     },
     {
       "name": "mobile first screen fits",

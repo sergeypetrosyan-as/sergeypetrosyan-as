@@ -26,6 +26,9 @@ export interface Contradiction {
   resolved: boolean;
   text: string;
   detail: string;
+  /** R2 only: minutes between the sightings and minutes the trip needs (for localized display). */
+  gap?: number;
+  need?: number;
 }
 
 const placeName = (p: string): string => (p === 'home' ? 'home' : p === 'building' ? 'the building' : LOCATIONS[p]?.name ?? p);
@@ -58,7 +61,7 @@ function verdictOf(a: Source, b: Source): Pick<Contradiction, 'verdict' | 'refut
  */
 export function detect(sources: Source[], have: Set<SourceId>): Contradiction[] {
   const out = new Map<string, Contradiction>();
-  const push = (rule: RuleId, a: Source, b: Source, ia: number, ib: number, detail: string): void => {
+  const push = (rule: RuleId, a: Source, b: Source, ia: number, ib: number, detail: string, travelInfo?: { gap: number; need: number }): void => {
     const [x, y, ix, iy] = a.id <= b.id ? [a, b, ia, ib] : [b, a, ib, ia];
     const id = `${rule}|${x.id}|${y.id}|${ix}|${iy}`;
     if (out.has(id)) return;
@@ -71,6 +74,7 @@ export function detect(sources: Source[], have: Set<SourceId>): Contradiction[] 
       id, rule, a: x.id, b: y.id, ...verdictOf(x, y), resolved,
       text: `${RULES[rule].name}: ${x.title} vs ${y.title}`,
       detail: detail || `${aText}  /  ${bText}`,
+      ...travelInfo,
     });
   };
 
@@ -104,7 +108,7 @@ export function detect(sources: Source[], have: Set<SourceId>): Contradiction[] 
               const [e, l] = ca.to < cb.from ? [ca, cb] : [cb, ca];
               const gap = l.from - e.to;
               const need = travel(e.loc, l.loc);
-              if (gap < need) push('R2', A, B, ia, ib, `${describeClaim(ca)}  /  ${describeClaim(cb)}  (${gap} min apart, ${need} min needed)`);
+              if (gap < need) push('R2', A, B, ia, ib, `${describeClaim(ca)}  /  ${describeClaim(cb)}  (${gap} min apart, ${need} min needed)`, { gap, need });
             }
           } else if (ca.k === 'light' && cb.k === 'light' && ca.lit !== cb.lit && scopesIntersect(ca.loc, cb.loc) && overlap(ca.from, ca.to, cb.from, cb.to)) {
             push('R3', A, B, ia, ib, '');

@@ -1,0 +1,40 @@
+{
+  "how": "点击下一个邮局即可骑马前往，数字表示英里数。走遍全部七个邮局，再在日落前回到驿站。",
+  "controls": [
+    {
+      "keys": [
+        "点击"
+      ],
+      "action": "骑马前往邮局"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "用键盘选择站点"
+    }
+  ],
+  "hud": {
+    "miles": "英里",
+    "stops": "站点"
+  },
+  "game": {
+    "mapLabel": "邮局地图",
+    "undo": "撤销上一段路程",
+    "homeLabel": "返回驿站",
+    "stopLabel": {
+      "other": "邮局 {n}，{count} 英里"
+    },
+    "depotMark": "驿",
+    "intro": "点击下一个邮局即可骑马前往。走遍七个邮局后返回“驿”站。每走一英里，太阳就落下一点。",
+    "loseTitle": "暮色追上了信使",
+    "loseDetail": {
+      "other": "你比当天的 {budget} 英里多走了 {count} 英里。"
+    },
+    "winTitle": "路线完成：{stars}/3 星",
+    "winDetail": {
+      "other": "共 {count} 英里。最短环线为 {best} 英里。获得 {stars}/3 星。"
+    }
+  }
+}

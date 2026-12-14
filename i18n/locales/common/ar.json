@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "اللغة",
+    "change": "تغيير اللغة"
+  },
+  "nav": {
+    "arcadeShort": "→ الصالة",
+    "backToArcade": "العودة إلى MYSTICAL WESTERN ARCADE",
+    "catalog": "الفهرس",
+    "backToCatalog": "العودة إلى الفهرس"
+  },
+  "actions": {
+    "play": "العب",
+    "playAgain": "العب مجددًا",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "restart": "إعادة البدء",
+    "settings": "الإعدادات",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "continue": "متابعة",
+    "done": "تم",
+    "retry": "حاول مجددًا",
+    "next": "التالي"
+  },
+  "sound": {
+    "label": "الصوت",
+    "on": "الصوت مفعّل",
+    "off": "الصوت مكتوم"
+  },
+  "status": {
+    "loading": "جارٍ التحميل…"
+  },
+  "score": "النتيجة",
+  "best": "الأفضل"
+}

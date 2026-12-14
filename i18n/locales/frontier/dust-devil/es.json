@@ -1,0 +1,37 @@
+{
+  "how": "Guía el remolino y trágate todo lo que sea más pequeño que tú para crecer. Esquiva las rocas rojas con púas: son más grandes y te despedazan. Crece hasta ser una tormenta antes de que amaine el viento.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar",
+        "Toque"
+      ],
+      "action": "Guiar el remolino"
+    },
+    {
+      "keys": [
+        "Flechas",
+        "WASD"
+      ],
+      "action": "Guiar"
+    }
+  ],
+  "hud": {
+    "size": "Tamaño",
+    "windLeft": "Viento restante",
+    "seconds": "{n} s",
+    "eaten": "Tragados"
+  },
+  "game": {
+    "winTitle": "Nace una tormenta",
+    "winSummary": {
+      "one": "Te tragaste {count} objeto y te convertiste en tormenta.",
+      "many": "Te tragaste {count} objetos y te convertiste en tormenta.",
+      "other": "Te tragaste {count} objetos y te convertiste en tormenta."
+    },
+    "tornTitle": "El viento muere",
+    "tornSummary": "Rocas y carretas más grandes despedazaron el remolino.",
+    "calmTitle": "El viento amaina",
+    "calmSummary": "Llegó la calma antes de que alcanzaras tamaño de tormenta ({size} de {goal})."
+  }
+}

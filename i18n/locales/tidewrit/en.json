@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — Ledger of the Long Ebb",
+    "description": "TIDEWRIT — Ledger of the Long Ebb. A 3D open-world economic drama on a tidal shelf where the sea is the clock, the map and the money."
+  },
+  "units": {
+    "metres": "{n} m",
+    "metresPerHour": "{n} m/h"
+  },
+  "time": {
+    "when": "day {day}, {clock}",
+    "notSoon": "not soon",
+    "spanHours": "{h} h {m}",
+    "spanMinutes": "{m} min"
+  },
+  "goods": {
+    "salt": {
+      "name": "Brine salt",
+      "unit": "sack",
+      "blurb": "Raked from the pans at ebb. The Shelf's oldest export.",
+      "amount": {
+        "one": "{count} sack of brine salt",
+        "other": "{count} sacks of brine salt"
+      },
+      "units": {
+        "one": "{count} sack",
+        "other": "{count} sacks"
+      }
+    },
+    "kelp": {
+      "name": "Greenline kelp",
+      "unit": "bale",
+      "blurb": "Cut on the low beds. Flour, fuel and glass-ash.",
+      "amount": {
+        "one": "{count} bale of kelp",
+        "other": "{count} bales of kelp"
+      },
+      "units": {
+        "one": "{count} bale",
+        "other": "{count} bales"
+      }
+    },
+    "fish": {
+      "name": "Drift fish",
+      "unit": "crate",
+      "blurb": "Netted on the flood. Spoils nobody's appetite.",
+      "amount": {
+        "one": "{count} crate of drift fish",
+        "other": "{count} crates of drift fish"
+      },
+      "units": {
+        "one": "{count} crate",
+        "other": "{count} crates"
+      }
+    },
+    "bread": {
+      "name": "Kelp loaf",
+      "unit": "loaf",
+      "blurb": "What the Low Rows actually eat.",
+      "amount": {
+        "one": "{count} kelp loaf",
+        "other": "{count} kelp loaves"
+      },
+      "units": {
+        "one": "{count} loaf",
+        "other": "{count} loaves"
+      }
+    },
+    "oil": {
+      "name": "Lamp oil",
+      "unit": "flask",
+      "blurb": "Rendered from the catch. Nights are long on the water.",
+      "amount": {
+        "one": "{count} flask of lamp oil",
+        "other": "{count} flasks of lamp oil"
+      },
+      "units": {
+        "one": "{count} flask",
+        "other": "{count} flasks"
+      }
+    },
+    "timber": {
+      "name": "Stilt timber",
+      "unit": "baulk",
+      "blurb": "Nothing grows here. Every post comes by ship.",
+      "amount": {
+        "one": "{count} baulk of stilt timber",
+        "other": "{count} baulks of stilt timber"
+      },
+      "units": {
+        "one": "{count} baulk",
+        "other": "{count} baulks"
+      }
+    },
+    "glass": {
+      "name": "Brineglass",
+      "unit": "pane",
+      "blurb": "Salt and kelp-ash, fired green. Ships sail in for it.",
+      "amount": {
+        "one": "{count} pane of brineglass",
+        "other": "{count} panes of brineglass"
+      },
+      "units": {
+        "one": "{count} pane",
+        "other": "{count} panes"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Sluicegate Exchange",
+    "cellar": "Exchange Cellar",
+    "bank": "The Sluice Bank",
+    "reevehall": "Tide-Reeve's Hall",
+    "glassworks": "Emberwell Glassworks",
+    "emberwellKilns": "Emberwell Kilns",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "Carriers' Yard",
+    "town1": "Halloran House",
+    "town2": "Kiln Row",
+    "town3": "Clerks' Lodging",
+    "town4": "Reeve's House",
+    "deepdock": "Halloran Dock",
+    "tavern": "The Slack Water",
+    "row1": "No. 1 Low Rows",
+    "row2": "No. 2 Low Rows",
+    "row3": "No. 3 Low Rows",
+    "row4": "No. 4 Low Rows",
+    "row5": "No. 5 Low Rows",
+    "row6": "No. 6 Low Rows",
+    "row7": "No. 7 Low Rows",
+    "row8": "No. 8 Low Rows",
+    "emptySuffix": "(empty)",
+    "vask": "The Vask House",
+    "quay": "Low Rows Quay",
+    "quayshed": "Quay Shed",
+    "driftquay": "Drift Quay",
+    "kelpbeds": "Greenline Sheds",
+    "yard": "Rakers' Yard",
+    "yardshed": "Yard Salt-Loft",
+    "cot1": "Raker Cottage East",
+    "cot2": "Raker Cottage West",
+    "saltworks": "Combine Pans",
+    "mottpans": "Mott Pans",
+    "manor": "Mott Manor",
+    "light": "The Drycrown Light",
+    "hulk": "The Hulk"
+  },
+  "firms": {
+    "combine": {
+      "name": "Rakers' Combine",
+      "blurb": "A cooperative of salt rakers who own their pans in common."
+    },
+    "mott": {
+      "name": "Mott Pans",
+      "blurb": "The bank's own saltworks, leased pan by pan."
+    },
+    "kelpers": {
+      "name": "Greenline Cutters",
+      "blurb": "They walk out with the ebb and cut until the water takes their knees."
+    },
+    "drifters": {
+      "name": "Low Rows Drift Fleet",
+      "blurb": "Flat boats that sit on the mud until the sea comes to fetch them."
+    },
+    "halloran": {
+      "name": "Halloran Deepwater",
+      "blurb": "A family boat with a keel, which is to say, ambitions."
+    },
+    "glass": {
+      "name": "Emberwell Glassworks",
+      "blurb": "The kilns that turn the Shelf's salt into something the world will pay for."
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "Kelp-flour loaves, out of the oven before the first bell."
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "Lamp oil, tallow, and the smell that comes with them."
+    },
+    "carriers": {
+      "name": "Causeway Carriers",
+      "blurb": "They buy where it is cheap and arrive where it is dear — tide permitting."
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "Named for the quarter hour when the sea does nothing at all."
+    },
+    "bank": {
+      "name": "The Sluice Bank",
+      "blurb": "Keeper of the Weir, issuer of scrip, landlord of half the Low Rows."
+    },
+    "reeve": {
+      "name": "The Tide-Reeve's Hall",
+      "blurb": "Tithes, tide tables, and the keeping of the sea wall."
+    },
+    "undertow": {
+      "name": "The Undertow",
+      "blurb": "No tithe, no questions, no receipts. Reachable when the sea allows."
+    }
+  },
+  "owners": {
+    "player": "You",
+    "bank": "The Sluice Bank",
+    "reeve": "The Tide-Reeve",
+    "public": "Small holders"
+  },
+  "roles": {
+    "combineForeman": "Combine foreman",
+    "raker": "Raker",
+    "panBoiler": "Pan-boiler",
+    "panOverseer": "Pan overseer",
+    "kelpMaster": "Kelp-master",
+    "cutter": "Cutter",
+    "fleetSkipper": "Fleet skipper",
+    "netter": "Netter",
+    "deckhand": "Deckhand",
+    "boatOwner": "Boat owner",
+    "mate": "Mate",
+    "glassmaster": "Glassmaster",
+    "blower": "Blower",
+    "kilnHand": "Kiln-hand",
+    "ashBurner": "Ash-burner",
+    "baker": "Baker",
+    "ovenHand": "Oven-hand",
+    "deliveryBoy": "Delivery boy",
+    "chandler": "Chandler",
+    "renderer": "Renderer",
+    "headCarrier": "Head carrier",
+    "carrier": "Carrier",
+    "tavernKeeper": "Tavern-keeper",
+    "potGirl": "Pot-girl",
+    "governor": "Governor of the Bank",
+    "ledgerClerk": "Ledger clerk",
+    "teller": "Teller",
+    "tideReeve": "Tide-Reeve",
+    "lightkeeper": "Lightkeeper",
+    "broker": "Broker of the Hulk",
+    "lookout": "Lookout"
+  },
+  "goals": {
+    "buyHouse": "to buy the house out from under the landlord",
+    "keelBoat": "a keel boat, one day",
+    "daughter": "to see the daughter apprenticed at the glassworks",
+    "oweNobody": "to owe nobody by the next long moon",
+    "stall": "a stall at the Exchange",
+    "dryFloor": "a dry floor, mostly",
+    "leave": "to leave the Shelf before the knees go",
+    "outEarn": "to out-earn the neighbours and have them know it",
+    "quietWinter": "a quiet winter",
+    "payBoat": "to pay off the boat",
+    "brother": "to get the brother out of the bank's books"
+  },
+  "traits": {
+    "frugal": "frugal",
+    "proud": "proud",
+    "warm": "warm",
+    "sly": "sly",
+    "anxious": "anxious"
+  },
+  "memory": {
+    "honouredOldNote": "honoured an old note",
+    "honoured": "honoured a note",
+    "dishonoured": "dishonoured a note",
+    "delivered": "delivered",
+    "letDown": "let them down",
+    "lentMoney": "lent money",
+    "repaid": "repaid",
+    "gift": "a gift",
+    "raisedRent": "raised the rent",
+    "easedRent": "eased the rent",
+    "mendedRoof": "mended the roof",
+    "damp": "the damp",
+    "raisedWages": "raised wages",
+    "cutWages": "cut wages",
+    "gaveWork": "gave work",
+    "heardWell": "heard well of you",
+    "boughtDeed": "bought the deed"
+  },
+  "results": {
+    "noDeal": "{place} does not deal in {goodLower}.",
+    "satchelFull": "Your satchel is full.",
+    "nothingLeft": "Nothing left on the boards.",
+    "notEnoughCoin": "Not enough coin.",
+    "bought": "Bought {units} for {cost} marks.",
+    "notEnoughScrip": "Not enough scrip at today's rate.",
+    "paperRefused": "The dealer will not take that much of your paper.",
+    "boughtScrip": "Bought {units} for {scrip} scrip (worth {worth}).",
+    "boughtPaper": "Bought {units} against a note for {face} marks, due in three days.",
+    "noneToSell": "You have none to sell.",
+    "dealerBroke": "The dealer is out of coin.",
+    "sold": "Sold {units} for {revenue} marks.",
+    "harvested": "+{amount}",
+    "notLending": "The Bank is not lending while there is a queue at the window.",
+    "overLimit": "The Bank will advance you {limit} at most.",
+    "tooSmall": "Too small to be worth the ink.",
+    "borrowed": {
+      "one": "The clerk counts out {amount} in Sluice scrip, due in {count} day.",
+      "other": "The clerk counts out {amount} in Sluice scrip, due in {count} days."
+    },
+    "noLoan": "No such loan.",
+    "repayInScrip": "Loans are repaid in scrip. Buy some at the window first.",
+    "loanCleared": "Loan cleared. The clerk strikes your name from the page.",
+    "repaid": "Repaid {scrip} scrip.",
+    "noScrip": "You hold no scrip.",
+    "windowShutToday": "\"The window is shut for today.\" Word of that will travel.",
+    "scripToCoin": "{scrip} scrip → {coin} marks.",
+    "noCoin": "You have no coin.",
+    "coinToScrip": "{coin} marks → {scrip} scrip.",
+    "noCoinDeposit": "You have no coin to deposit.",
+    "windowShut": "The window is shut.",
+    "deposited": "Deposited {amount} marks.",
+    "nothingDeposited": "Nothing on deposit.",
+    "cannotPayOut": "The Bank cannot pay you out today.",
+    "withdrew": "Withdrew {amount} marks.",
+    "lienAlreadyCleared": "The lien is already cleared.",
+    "lienNeedCoin": "You need {amount} marks in coin. The Bank does not take its own scrip for this.",
+    "lienCleared": "The lien is cleared.",
+    "noHouse": "No such house.",
+    "nobodySelling": "Nobody is selling that many.",
+    "needMarks": "You need {amount} marks.",
+    "sharesHeld": "You now hold {pct}% of {place}.",
+    "notThatMany": "You do not hold that many.",
+    "noBuyers": "No buyers on the floor today.",
+    "sharesSold": "Sold {pct}% for {amount} marks.",
+    "needMajority": "You need a majority to set the wage.",
+    "wageLean": "{place} now pays lean wages.",
+    "wageFair": "{place} now pays fair wages.",
+    "wageGenerous": "{place} now pays generous wages.",
+    "stillTrading": "That house is still trading.",
+    "reopenCost": "Reopening {place} takes {amount} marks of working capital.",
+    "reopened": "You own 70% of {place}.",
+    "notForSale": "Not for sale.",
+    "neverForSale": "That is not for sale at any price you can name.",
+    "deedCost": "The deed costs {amount} marks in coin.",
+    "deedSigned": "Deed signed: {place}.",
+    "notYourDeed": "That deed is not yours.",
+    "lienFirst": "The Bank holds a lien on this house. Clear it first.",
+    "bankNotBuying": "The Bank is not buying property today.",
+    "plotSold": "Sold {place} to the Bank for {amount} marks.",
+    "alreadySound": "Sound as the day it was raised.",
+    "waitForWater": "Wait for the water to leave.",
+    "repairTimber": "Repairs need {amount} in your satchel.",
+    "repairLabour": "Labour will cost {amount} marks.",
+    "repaired": "{place} is sound again.",
+    "noCoverWet": "The Bank does not insure a house that is already under water.",
+    "noCover": "The Bank is writing no cover.",
+    "coverWritten": "Flood cover written: {premium} marks a day at present odds.",
+    "coverCancelled": "Cover cancelled.",
+    "noRentThere": "You cannot set rent there.",
+    "rentSet": "Rent at {place} is now {rent} a day.",
+    "noStore": "You have no store there.",
+    "loftFull": "Nothing to put in, or the loft is full.",
+    "stored": "Stored {amount}.",
+    "nothingToTake": "Nothing to take, or your satchel is full.",
+    "took": "Took {amount}.",
+    "noVaskPaper": "They hold no Vask paper.",
+    "noteTooDear": "The note is for {amount} marks. You do not have it.",
+    "oldNotePaid": "The note is paid. They fold it once and hand it back to you.",
+    "noNote": "No such note.",
+    "noteRedeemed": "Note redeemed early. That gets noticed.",
+    "notThatMuchCoin": "You do not have that much coin.",
+    "lent": "Lent {amount} marks to {name}; {owed} due in three days.",
+    "noneToGive": "You have none to give.",
+    "gifted": "{name} takes the {goodLower}.",
+    "jobGone": "That job is gone.",
+    "needGoods": "You need {amount}.",
+    "delivered": "Delivered. {name} pays {amount} marks.",
+    "jobTaken": "Taken: {amount} to {place}.",
+    "noBed": "There is nowhere to lie down here.",
+    "roomCost": "A room is {amount} marks.",
+    "wokeMaking": "You wake at {clock} on day {day}. The sea stands at {level} and is making.",
+    "wokeFalling": "You wake at {clock} on day {day}. The sea stands at {level} and is falling.",
+    "saveUnreadable": "That save could not be read."
+  },
+  "news": {
+    "weatherBreaking": "The weather is breaking. The surge is going out of the water.",
+    "stormWarning": "Storm glass is falling. The Reeve warns of a surge of {surge} m on top of the tide.",
+    "overSill": "The sea is over the sill at {place}.",
+    "coverPays": "Flood cover on {place} pays out {amount} marks.",
+    "bankQueue": "There is a queue at the Sluice Bank window. People want coin for their scrip.",
+    "queueGone": "The queue at the Bank has gone home. Scrip is passing again.",
+    "bankShut": "The Sluice Bank has shut its window. Deposits are cut.",
+    "bankShutLoss": "The Sluice Bank has shut its window. Deposits are cut; you lose {amount} marks.",
+    "bankReopens": "The Sluice Bank reopens under the Reeve's seal.",
+    "shipTrades": "A trade ship clears the Weir: timber landed, {amount} marks of glass and salt taken aboard.",
+    "shipTooDear": "A trade ship lands timber but finds Shelf prices too dear and sails half empty.",
+    "letGo": "{place} lets {name} go.",
+    "hired": "{name} takes a place at {place}.",
+    "poached": "{name} leaves {from} for better pay at {place}.",
+    "shoal": "A shoal runs into the bay. The Quay is knee-deep in fish.",
+    "strike": "The Rakers' Combine downs rakes. No salt from the common pans until tomorrow night.",
+    "fair": "Springtide Fair: lamps on every boardwalk, and nobody is counting loaves.",
+    "bankrupt": "{place} is bankrupt. The Bank holds what is left.",
+    "titheUp": "The Reeve borrows from the Bank and raises the tithe to {pct}%.",
+    "titheDown": "The Hall is flush. The tithe eases to {pct}%.",
+    "loanPastDue": "A loan of yours is past due. The Bank adds its penalty and makes a note of you.",
+    "noteDishonoured": "A note with your name on it was presented and not paid. People will hear.",
+    "partPaid": "{name} could only pay {amount} of what they owe you, and asks for two more days.",
+    "paidBack": "{name} has paid you back in full.",
+    "coverLapses": "Flood cover on {place} lapses: the premium went unpaid.",
+    "lienForeclosed": "The lien has fallen due unpaid. The Vask house is the Bank's now, and you are its tenant.",
+    "missedDelivery": "You missed the delivery for {name}.",
+    "lienPaid": "The lien on the Vask house is paid in full. The deed is yours, clean.",
+    "reopens": "{place} reopens under new ownership: yours.",
+    "deedHeld": "You hold the deed to {place}.",
+    "oldNoteHonoured": "You honoured a dead Vask note held by {name}. People are talking about it.",
+    "movedIn": "{names} move into No. 8 Low Rows. There is a lamp in the window for the first time in a year.",
+    "drownedSeen": "Word is going round the Quay that a Vask has been seen out on the Drowned Quarter at the bottom of the ebb.",
+    "gatesOpen": "The Weir gates are open on the flood. The Low Rows will not drown this spring — and paper secured on drowned houses is suddenly worth very little.",
+    "weirHeld": "A Vask holds the Weir. The gates stand on the old order, tolls are payable to the holder, and Vask paper is passing like coin.",
+    "gatesSold": "The Bank announces \"improvements to the gate regime\". Flood cover in the Low Rows is to cost more this spring."
+  },
+  "story": {
+    "pageFound": "Ledger page found: {title}",
+    "newChapter": "New chapter: {title}",
+    "favourAsked": "A favour asked: {title}",
+    "chapterClosed": "Chapter closed: {title}",
+    "favourDone": "Favour done: {title}"
+  },
+  "map": {
+    "deliver": "Deliver {amount}",
+    "home": "Home",
+    "mudskate": "Your mudskate",
+    "weir": "The Weir",
+    "lowRows": "The Low Rows",
+    "flats": "The Flats",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "sill {sill}",
+    "legend": {
+      "sea": "Sea today at {level}",
+      "tidal": "Ground the tide takes",
+      "mine": "Your deeds",
+      "wet": "Flooded now",
+      "mark": "The ledger points here",
+      "north": "North is up. Dashed roads drown."
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "A House on Stilts",
+      "summary": "Your mother, Tamsin Vask, is dead. She left you a house over the mud in the Low Rows, and the debt that stands against it.",
+      "objectives": [
+        "Find the Vask house at the east end of the Low Rows boardwalk",
+        "Read the notice on the deed post at the foot of its gangway",
+        "Speak to the ledger clerk at the Sluice Bank, in town (by day)"
+      ]
+    },
+    "m2": {
+      "title": "First Ebb",
+      "summary": "Everything here is earned at low water. The Rakers' Combine lets strangers glean the common pans — if they can cross the Causeway before the sea shuts it.",
+      "objectives": [
+        "Cross the Causeway and speak to Harrow Tem at the Rakers' Yard",
+        "Rake 6 sacks of salt from the pans while they stand bare",
+        "Sell salt at any market",
+        "Tell Harrow how you got on"
+      ]
+    },
+    "m3": {
+      "title": "A Name Worth Something",
+      "summary": "On the Shelf a person can issue notes like a bank can — if anyone will take them. Yours trade at pennies, because your mother's went unpaid. That can be changed, one note at a time.",
+      "objectives": [
+        "Honour one of your mother's old notes (ask people who knew her)",
+        "Buy something at a market with a note of your own (tender: paper)",
+        "See a note of yours paid — when it falls due, or early at the Bank",
+        "Speak to Odalys Brenn again"
+      ]
+    },
+    "m4": {
+      "title": "What the Low Water Shows",
+      "summary": "There is a quarter of the old town the sea took. It stands clear of the water only at the bottom of a spring ebb — a little while, twice a day, for two or three days in seven. Your mother kept her true books there.",
+      "objectives": [
+        "Wait for a spring ebb (the Almanac shows them) and reach the Drowned Quarter",
+        "Find the old Vask counting house and open the strongbox"
+      ]
+    },
+    "m5": {
+      "title": "The Gate Ledger",
+      "summary": "A third of the Weir is yours by writ. Whatever the Bank has been doing with the gates, it has been writing it down: banks always do. The gallery runs through the heart of the dam.",
+      "objectives": [
+        "Enter the Weir gallery by the doorway in the west end of the dam",
+        "Read the gate ledger beside the console",
+        "Decide whom to tell: Harrow Tem, Reeve Pell Arrow, Sabe Quill — or Governor Mott himself"
+      ]
+    },
+    "m6": {
+      "title": "Whose Tide",
+      "summary": "Three levers, six gates, and a writ that says you may. Whatever you do at the console, the whole Shelf will price it in by morning.",
+      "objectives": [
+        "Go to the gate console in the Weir gallery and choose"
+      ]
+    },
+    "s1": {
+      "title": "Oil for the Light",
+      "summary": "Wren Dask keeps the Drycrown Light on three flasks a week when it needs four. He knew your mother.",
+      "objectives": [
+        "Bring Wren Dask 4 flasks of lamp oil (he keeps the light from dusk to morning)"
+      ]
+    },
+    "s2": {
+      "title": "Maud's Flour",
+      "summary": "Kelp is the Low Rows' flour, and the bakery is short of it.",
+      "objectives": [
+        "Bring Maud Kettering 8 bales of kelp"
+      ]
+    },
+    "s3": {
+      "title": "The Empty House",
+      "summary": "No. 8 Low Rows has stood empty since the Bank put the last family out. Tobin Kettering knows two cutters who would rent a dry floor.",
+      "objectives": [
+        "Buy the deed to No. 8 Low Rows",
+        "Repair it (timber and labour) until it is sound"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "Last entry",
+      "where": "In the Vask house",
+      "text": "Ione — if you are reading this the house is yours and so is what stands against it. Do not be ashamed of the notes. Every one of them was good when I wrote it. Ask yourself who gained when they went bad. — T.V."
+    },
+    "p2": {
+      "title": "The Reckoning Stones",
+      "where": "On the high moor",
+      "text": "Nine stones, one for each metre of the highest tide anyone living has seen. I measured them against the Weir scale. The ninth stone is new. Somebody is very sure the sea is going to get higher, and has been sure for six years."
+    },
+    "p3": {
+      "title": "The high cistern",
+      "where": "At the moor cistern",
+      "text": "The old gauge here reads the true tide: no gates between this water and the moon. I have logged it every spring for two years. The Low Rows floods a hand higher than this gauge says it should. A hand is the difference between a wet floor and a lost house."
+    },
+    "p4": {
+      "title": "What Wren remembers",
+      "where": "From the lightkeeper",
+      "text": "\"They can foreclose a house, Wren. They cannot foreclose a tide.\" She said it the night before she died, and then she said: if my girl ever comes, tell her I kept the real books where the Bank cannot walk."
+    },
+    "p5": {
+      "title": "A loaf at any tide",
+      "where": "From Maud Kettering",
+      "text": "One of Tamsin's notes, kept flat in a recipe book. Not marks: \"Good for one loaf at any tide, in any year.\" Maud says half the Rows ate on these the winter the pans failed. The Bank called it unlicensed issue. Maud calls it the only money that ever meant what it said."
+    },
+    "p6": {
+      "title": "The writ",
+      "where": "The strongbox in the Drowned Quarter",
+      "text": "\"Know all by these presents that one third part of the Weir, its gates, its gallery and its tolls, stands to the bearer Vask and the heirs of Vask, as it has since the stone was laid.\" The Bank does not own the Weir. It keeps it. Those are different words."
+    },
+    "p7": {
+      "title": "The gate ledger",
+      "where": "The Weir gallery",
+      "text": "Six years of springs. On each: GATES SHUT ON THE FLOOD, where the standing order says open. Beside each: a house number in the Low Rows, and \"lien called\". The hand is small and exact. It is the hand that wrote out your mother's debt for you on your first morning."
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "Let It Run",
+      "text": "You throw all three levers. Under your feet the gates grind up into the stone and the harbour, for the first time in six years, drinks the whole flood.\n\nThe Low Rows will still get wet floors. They will not lose them. By morning there is a queue at the Bank window that reaches the Exchange steps: paper secured on drowned houses is not worth much when the houses stop drowning.\n\nNobody owns the tide tonight. The ledger stays open — the Shelf is yours to live in."
+    },
+    "hold": {
+      "title": "Keep the Wheel",
+      "text": "You set the gates by the standing order, lock the console, and put the key on a cord round your neck where your mother's was.\n\nA third of the Weir is yours by writ, and the hand on the levers is yours by fact. Ships will pay their tolls to a Vask. Your notes will pass at the Quay like coin, because the sea itself stands behind them.\n\nIt is exactly what Aurel Mott would have done. You will have to decide, every spring, whether you are different."
+    },
+    "sell": {
+      "title": "Mott's Price",
+      "text": "You put the writ on the Governor's desk and he puts fifteen hundred marks beside it, in coin, counted twice.\n\nThe gate ledger goes into his fire. The gates stay shut on the flood. You are, as of this morning, one of the richest people on the Shelf, and you know to the hand how high the water will stand in every house in the Low Rows.\n\nYour mother's notes were good when she wrote them. You find you still have one, in your coat."
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount} marks",
+      "plusMarks": "+{amount} marks",
+      "backIn3Days": "{amount} back in 3 days"
+    },
+    "common": {
+      "payNote": "You hold one of my mother's notes. I want to pay it.",
+      "payNoteThanks": "\"Tamsin wrote that for a winter's bread. I never thought to see it made good.\"",
+      "haveYour": "I have your {amount}.",
+      "onTheDay": "\"On the day, too.\"",
+      "lend": "You look short. I could lend you {amount} marks.",
+      "lendThanks": "\"I will not forget it. Three days.\"",
+      "work": "How is the work?",
+      "news": "What do you hear?",
+      "giftBread": "Here — take a loaf.",
+      "giftFish": "Here — take a crate.",
+      "giftThanks": "\"I will remember that.\"",
+      "bye": "Good tide to you.",
+      "stepBack": "Step back.",
+      "leaveIt": "Leave it.",
+      "comeBackLower": "Come back at a lower ebb.",
+      "closeIt": "Close it.",
+      "notYet": "Not yet.",
+      "leaveItThere": "Leave it there."
+    },
+    "odalys": {
+      "askHouse": "I am Ione Vask. I have come about my mother's house.",
+      "intro": "\"Tamsin Vask's girl.\" She does not look up until she has finished the line she is writing. \"Your mother died owing this Bank four hundred marks. The house on stilts is what stands behind it. The lien falls due at midnight on the eighth day — in coin. The Governor does not take his own scrip for liens.\"\n\nShe turns the ledger so you can read it. The hand is small and exact.\n\n\"Her notes still turn up, you know. Dead paper. People keep them in drawers, the way you keep a tooth.\"",
+      "howFind": "How am I to find four hundred marks in eight days?",
+      "howFindReply": "\"The way anyone here finds anything: at low water. Harrow Tem at the Rakers' Yard lets strangers glean the common pans. Cross the Causeway while it is dry — the Almanac will tell you when. And Miss Vask: salt is cheap where it is raked and dear where it is not. The sea decides which is which.\"",
+      "ifNot": "And if I cannot?",
+      "ifNotReply": "\"Then the house is the Bank's and you are its tenant, at four marks a day. It is not the worst thing. Half the Low Rows lives that way.\" A pause. \"It is how the other half will, too, sooner or later.\"",
+      "paperAgain": "People are taking my paper again.",
+      "countingHouse": "\"I had noticed. I notice everything that passes this window.\" She caps her pen. \"Your mother's notes did not go bad because she was careless, Miss Vask. They went bad in a single week, six springs ago, and afterwards the books that would have shown why could not be found.\n\nShe did not keep them here. She kept them in the old Vask counting house — in the quarter the sea took. It stands clear at the bottom of a spring ebb and at no other time. I would look for a strongbox. I would not tell the Governor I had looked.\"",
+      "why": "Why are you telling me this?",
+      "whyReply": "\"Because I am a ledger clerk,\" she says, \"and I cannot abide a set of books that does not balance.\"",
+      "ledgerInHand": "The gate ledger is in your hand, Odalys.",
+      "confession": "She is quiet for the length of a held breath.\n\n\"Yes. I kept the false book because he paid me to, and I hid your mother's true one because I could not bring myself to burn it. And every spring since, when Vask paper went for pennies, I bought it. All of it I could find.\" She unlocks a drawer. It is full of notes in your mother's hand. \"Two hundred marks at face. If the Weir is yours, these are worth more than this Bank. I always meant them for you. I also always meant to be rich. You may decide which of those I get.\"",
+      "debt": "Then they are a debt I owe you, like any other.",
+      "debtReply": "\"Spoken like an issuer.\" She almost smiles. \"Pay me when you can. Or do not, and see what the Rows makes of a Vask who defaults twice.\"",
+      "watched": "You watched those houses drown.",
+      "watchedReply": "\"I counted them,\" she says. \"It is the only thing I know how to do.\"",
+      "whoToTell": "What will you do when I show this to someone?",
+      "whoToTellReply": "\"Whatever the books require. I would start with the Reeve if you want law, Harrow Tem if you want justice, and Sabe Quill if you want money. I would not start with the Governor unless you have already decided what you are worth.\""
+    },
+    "harrow": {
+      "glean": "The clerk at the Bank said you let strangers glean.",
+      "gleanCustom": "\"The clerk at the Bank.\" He spits, neatly, off the edge of the boards. \"Aye. Custom of the common pans: a stranger may take ten sacks an ebb from the east corner and no more. We are watching, and we can all count to ten.\n\nWait for the pans to stand bare — the staves out there are banded by the metre; the pans dry at about the half-mark below the red. Then rake. Hold your hand to it; salt does not jump into a sack. Sell here, or carry it to town if the Causeway has been shut a while: they pay better for what they could not get.\"",
+      "understood": "Ten sacks an ebb. Understood.",
+      "understoodReply": "\"Your mother held a share in these pans, once. Before.\" He goes back to his rake. \"Mind the water behind you. It comes back faster than it left.\"",
+      "raked": "I raked. I sold. I have salt in my boots.",
+      "rakedReply": "\"You rake like a clerk. But you rake.\" He jerks his chin east. \"Tamsin's old mudskate has been rotting under your house six years. I had the lads put a new runner on her this morning. She will plane on water and on wet mud and on nothing else — put her on dry ground and you will be carrying her. She is on the strand below your gangway.\"",
+      "ledger": "Harrow. Look at this. Six years of springs.",
+      "ledgerReply": "He reads it twice, slowly, moving his lips. Then he closes it very gently, like something that might go off. \"Twenty-two houses. I carried furniture out of nine of them.\" He looks at the Weir. \"Then we open them. All of them. Let the harbour drink what it was built to drink. The Combine will stand on that dam with you, girl. Go and throw the levers.\""
+    },
+    "pell": {
+      "ledger": "Reeve. The Bank has been setting the gates against the Low Rows.",
+      "ledgerReply": "He goes grey. \"I signed those foreclosures. Every one came with a tide table attached, and the tide table was — God. It was right. It was right because they made it right.\" He straightens his coat. \"I can seal the Bank's books by noon. But the standing order for the gates is the Weir-holder's to set, not mine. If that writ is good, it is yours. Set them by the order and hold them, and the Hall will back you.\"",
+      "whatDo": "What does a Tide-Reeve actually do?",
+      "whatDoReply": "\"Collects the tithe — {tithe} in the hundred this week — keeps the sea wall, pays the dole, and publishes the tide table that everyone's rent, wage and mortgage is written against. If the table is wrong, everything is wrong. So the table is never wrong.\" He says it like a prayer."
+    },
+    "sabe": {
+      "ledger": "What is this worth to the Undertow?",
+      "ledgerReply": "Sabe reads the way other people eat. \"Oh, this is lovely. This is the Governor's neck in a neat hand.\" A purse lands on the plank between you. \"That is for letting me read it first. Now — a third of the Weir. I know captains who would rather pay their tolls to a Vask than to a bank, and I know which of them carry cargo the Reeve never sees. Hold that console, Ione. Open it and you are a hero for a week. Hold it and you are a house.\"",
+      "place": "What is this place?",
+      "placeReply": "\"A ship that stopped. We buy what the tithe makes dear and sell what the Reeve does not need to hear about. No scrip — I do not hold other people's promises — and no paper but our own. You can walk out to us on the shoal at a low ebb, or sail any time. Do not be seen coming straight from the Hall.\""
+    },
+    "aurel": {
+      "ledger": "Governor. I have read the gate ledger. And I hold the Vask third.",
+      "ledgerReply": "He does you the courtesy of not pretending. \"Then you know what the Low Rows is, Miss Vask. It is collateral. It always was; I merely stopped waiting for the weather.\" He writes a figure and turns it toward you. \"Fifteen hundred marks, coin, for the writ and the book. You could buy the Exchange. Or you may go and play with the levers and find out what this town does to people who make its money worthless. Come to the console when you have decided who you are.\"",
+      "daughter": "I am Tamsin Vask's daughter.",
+      "daughterReply": "\"I know who you are. Your mother believed a promise was worth what the person was worth. I believe it is worth what stands behind it. One of us died owing four hundred marks.\" He is not unkind about it. \"Pay the lien, Miss Vask, and we need never speak again.\""
+    },
+    "wren": {
+      "knew": "You knew my mother.",
+      "knewReply": "\"Tamsin? She used to bring me oil when the Hall's allowance ran short. The light eats four flasks a week and they pay me for three.\" He looks at the lamp room the way you look at a child with a cough. \"Bring me four flasks, Ione, and I will tell you what she told me the night before she died. I have been keeping it eleven years. It is heavy.\"",
+      "oil": "Four flasks of lamp oil, Wren.",
+      "oilReply": "He fills the reservoir before he says a word. Then: \"She said: they can foreclose a house, Wren, they cannot foreclose a tide. And she said if her girl ever came, to send her where the water keeps its own books — the Reckoning Stones on the moor, and the high cistern past the mills. I never understood it. I think you are about to.\""
+    },
+    "maud": {
+      "short": "You look like someone short of something.",
+      "shortReply": "\"Kelp. Always kelp. It is {price} a bale at the Exchange and the cutters only work when the beds stand bare. Bring me eight bales and I will pay over the board price — and I have something of your mother's you should see.\"",
+      "kelp": "Eight bales of kelp for the ovens.",
+      "kelpReply": "\"Bless your wet feet.\" She counts coin into your hand, then takes a recipe book down and opens it at a pressed note. \"Read that. That is what money looked like before the Bank explained to us what money was.\"",
+      "kelpHint": "{amount} → {pay} marks"
+    },
+    "tobin": {
+      "no8": "Who lives at No. 8?",
+      "no8Reply": "\"Nobody. Not since the Bank put the Arlecks out after the spring flood. It is rotting and the Bank will take {price} marks for it today — less after the next flood, if you have the nerve to wait. Mend it and I know two cutters sleeping four to a room who would pay rent for a dry floor.\""
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "The Reckoning Stones",
+      "text": "Nine standing stones in a ring, each a little taller than the last, each cut with a year. The custom is one stone for every metre of the highest tide anyone living has seen.\n\nEight are furred with lichen. The ninth is clean, pale, and six years old."
+    },
+    "cistern": {
+      "title": "The high cistern",
+      "text": "A brass gauge, older than the Bank, fed by a culvert straight from the open sea: no gates between this water and the moon. Today it reads a range of {range} either side of the mean.\n\nSomeone has scratched a column of small figures into the stone beside it, spring after spring. The last entries are in your mother's hand."
+    },
+    "strongbox": {
+      "title": "The strongbox",
+      "empty": "Empty now, and open to the sea. The barnacles will have the hinges by summer.",
+      "underWater": "It is under water. You can feel the lid with your foot. You cannot work the hasp without drowning.",
+      "seized": "An iron box, bolted to the flagstones of a roofless room. The hasp is seized with six years of salt. You would need to know there was a reason to break it.",
+      "open": "The hasp gives on the third blow.\n\nInside, wrapped in oilcloth and dry as the day it was folded: a ledger in your mother's hand, every Vask note ever issued and what stood behind it — and under the ledger, a single sheet with a seal the size of your palm.\n\n\"One third part of the Weir, its gates, its gallery and its tolls, to the bearer Vask.\"\n\nBehind you, quite softly, the tide turns.",
+      "take": "Take the writ and the ledger. Go — the water is coming."
+    },
+    "gateLedger": {
+      "lockedTitle": "A ledger on a desk",
+      "locked": "A heavy book, chained to its desk and locked with a brass clasp stamped SLUICE BANK. Whatever it records, it is not for the public.",
+      "title": "The gate ledger",
+      "known": "You know what it says. You could recite the house numbers.",
+      "read": "The writ opens the clasp: a holder may inspect the gates' book.\n\nSix years of spring tides. The standing order — framed on the wall above you — says OPEN ON THE FLOOD, so the harbour takes the surge. The ledger says, in a small exact hand, spring after spring: GATES SHUT ON THE FLOOD.\n\nWith the gates shut the bore has nowhere to go but along the shore and into the Low Rows. Beside each entry: a house number, and two words. \"Lien called.\"\n\nYou know the hand. It wrote out your mother's debt for you on your first morning.",
+      "take": "Take the ledger."
+    },
+    "bell": {
+      "title": "The tide bell",
+      "text": "Bronze, green at the lip, hung where the whole Shelf can hear it. It is rung at every high and every low water: the one sound here that every wage, rent and loan is written against.",
+      "nextHigh": "Next high water at {t1} ({l1}); then low at {t2}.",
+      "nextLow": "Next low water at {t1} ({l1}); then high at {t2}."
+    },
+    "console": {
+      "title": "The gate console",
+      "after": "Three brass levers, set as you left them. The gates are {state}.",
+      "setOpen": "open to the flood",
+      "setHold": "on the standing order, under your key",
+      "setSold": "the Bank's again",
+      "chained": "Three brass levers, chained through the handles. A plate: BY WRIT OF THE HOLDERS ONLY.",
+      "nobodyTold": "The writ would open the chain. Your hand is on it.\n\nBut whatever you do here, the whole Shelf will wake up to it — and you have told nobody what you found. Somebody should know why, before the water changes.",
+      "allyHarrow": "Harrow Tem and forty rakers are standing on the dam above you.",
+      "allyReeve": "The Reeve's seal is already on the Bank's door.",
+      "allySabe": "Sabe Quill's boats are lying off the gates, lamps shuttered.",
+      "allyMott": "Governor Mott is waiting at the far end of the gallery with a strongbox and two porters.",
+      "ready": "The chain falls away. Three levers; six gates; the sea leaning on the other side of the stone. {who}\n\nThe standing order hangs framed on the wall: OPEN ON THE FLOOD. Beneath it, the false book. In your coat, the writ.",
+      "open": "Throw all three. Open every gate and let it run.",
+      "openHint": "Lower floods. The Bank's paper burns.",
+      "hold": "Set the gates by the order — and keep the key.",
+      "holdHint": "You become the Weir-holder.",
+      "sell": "Take Mott's fifteen hundred and walk away.",
+      "sellHint": "+{amount} marks. The Rows keeps drowning."
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}. {first} will do. And you are the Vask girl — it is in the jaw.",
+      "warm": "You will be Tamsin Vask's daughter. I am {first}. Mind the boards, they are slick after the ebb.",
+      "frugal": "{name}. If this is about money, I have none; if it is about work, ask the tide.",
+      "sly": "Well. A Vask, walking about in daylight. {first}. I hear things, if you ever need things heard.",
+      "anxious": "Oh — you are her. The daughter. I am {first}. Is it true about the lien? No. Not my business."
+    },
+    "memory": {
+      "honouredOldNote": [
+        "I kept that note of your mother's eleven years. You paid it at face. I have told everyone.",
+        "Tamsin's paper, paid by Tamsin's girl. I did not expect to live to see it."
+      ],
+      "honoured": [
+        "Your note came due and the coin was there. That is rarer than you would think."
+      ],
+      "dishonoured": [
+        "My note. Your name on it. Unpaid. I have not forgotten and I will not.",
+        "I took your paper in good faith. Do not ask me to take it again."
+      ],
+      "delivered": [
+        "That delivery came when it was needed. I remember who brought it."
+      ],
+      "letDown": [
+        "You said you would bring it. You did not bring it."
+      ],
+      "lentMoney": [
+        "I have not forgotten the loan. Nor when it falls due."
+      ],
+      "repaid": [
+        "We are square, you and I. I like being square."
+      ],
+      "gift": [
+        "You did not have to do that. I noticed that you did."
+      ],
+      "raisedRent": [
+        "The rent went up. We noticed whose name is on the deed."
+      ],
+      "easedRent": [
+        "You eased the rent. There is a candle in the window for you, if you want it."
+      ],
+      "mendedRoof": [
+        "The roof is sound and the floor is dry. First time in three winters."
+      ],
+      "damp": [
+        "The floor has been wet since the last spring tide. Landlords are all one landlord."
+      ],
+      "raisedWages": [
+        "The wage went up when you took the house over. People work differently for that."
+      ],
+      "cutWages": [
+        "You cut the wage. I know the sum to the half-mark."
+      ],
+      "gaveWork": [
+        "I had no place anywhere until you opened the doors again."
+      ],
+      "heardWell": [
+        "My people speak well of you. On the Shelf that is most of what there is."
+      ],
+      "boughtDeed": [
+        "You paid a fair price for the deed. I have no complaint."
+      ]
+    },
+    "greet": {
+      "fond1": "Ione. Good. Sit a moment, the sea is not going anywhere it has not been.",
+      "fond2": "There she is. A Vask who pays. Say it quietly or everyone will want one.",
+      "cold1": "I have nothing for you.",
+      "cold2": "Vask. Keep walking.",
+      "thin1": "You find me on a thin day. Say what you need.",
+      "thin2": "I have eaten better. What is it?",
+      "rising1": "Water is making. Say it quick or say it walking.",
+      "rising2": "Flood is on its way. What do you need?",
+      "falling1": "Ebb is running. Good hour for talking.",
+      "falling2": "Low water soon. What can I do for you?"
+    },
+    "work": {
+      "noPlace": "No place anywhere. The Hall gives {dole} a day and a loaf is {loaf}. Work that sum out.",
+      "strike": "Rakes are down. Nobody touches the common pans until the Combine says so.",
+      "bareGround": "The ground is bare and we are on it. {units} so far today.",
+      "boatsOut": {
+        "one": "The water is in and the boats are out. {count} crate landed.",
+        "other": "The water is in and the boats are out. {count} crates landed."
+      },
+      "waitEbb": "Nothing to do until the water goes",
+      "waitFlood": "Nothing to do until the water comes",
+      "lowAt": " — low is at {time}",
+      "highAt": " — high is at {time}",
+      "idle": "{wait}{when}. We are paid by the day and worked by the sea.",
+      "idleFor": "We are standing idle for want of {good}. The Causeway has a lot to answer for.",
+      "turningOut": "{place} is turning out {units} today.",
+      "hauling": "Causeway is dry, so we are hauling. Buy at the Yard, sell in town, back before the water.",
+      "causewayUnder": "Causeway is under. Salt stays at the Yard and the town pays for the privilege.",
+      "bank": "Scrip stands at {scrip} to the mark and money costs {rate} in the hundred by the week.",
+      "reeveKept": "The tithe is {tithe} in the hundred and the Hall holds {chest} marks. The sea wall is kept.",
+      "reeveNotKept": "The tithe is {tithe} in the hundred and the Hall holds {chest} marks. The sea wall is not being kept, and I would not sleep low this spring.",
+      "living": "It is a living. Most days.",
+      "wage": "Wage is {wage} a day; a loaf is {loaf}.",
+      "red": "The books have been red all week. Someone will be let go, and we all know how to count.",
+      "doingWell": "The house is doing well. Not that it reaches us quickly."
+    },
+    "gossip": {
+      "bankShut": "The Bank window is shut. My sister had forty marks in there. Had.",
+      "bankRun": "There is a queue at the Bank and I intend to be in it. Coin is coin; scrip is a promise from Aurel Mott.",
+      "scripFalling": "Nobody takes scrip at par any more. {rate} to the mark at the Exchange this morning, and falling.",
+      "paperGood": "They are taking Vask paper at the Quay again. Your mother would have laughed.",
+      "paperBad": "I heard a dealer took a note of yours. I hope he likes it; he will have it a long time.",
+      "wetHouse": "{place} had the sea in over the sill again. It is always the same houses, and always the Bank's.",
+      "storm": "Storm glass is falling. Surge on a spring tide is how people lose floors.",
+      "causewayShut": "Causeway is shut. Salt is {town} in town and {yard} at the Yard, for anyone with a boat and a spine.",
+      "friendJobless": "{name} has no place since they were let go. Proud, though. Will not take a loaf from me.",
+      "friendHungry": "{name} is not eating right. Wage does not stretch the way it did.",
+      "friendLikes": "{name} speaks well of you. I am making up my own mind.",
+      "friendDislikes": "{name} says you are not to be trusted. I am making up my own mind.",
+      "heard": "Have you heard? {news}",
+      "deadHouse": "{place} is shut and the Bank holds the keys. Someone with coin could open it again. Not me.",
+      "want": "What I want? {goal}. I have {amount} marks toward it."
+    }
+  },
+  "loading": {
+    "almanac": "Reading the almanac",
+    "sounding": "Sounding the flats",
+    "raising": "Raising the Low Rows",
+    "seaIn": "Letting the sea in",
+    "sowing": "Sowing reed and kelp",
+    "waking": "Waking the Low Rows",
+    "lowWater": "Low water"
+  },
+  "cine": {
+    "intro1": "On the Shelf the sea leaves twice a day. Everything anyone owns is whatever it leaves behind.",
+    "intro2": "The houses stand on stilts. Rent is set by how often the floor gets wet.",
+    "intro3": "The Sluice Bank keeps the Weir, issues the scrip, and holds the liens.",
+    "intro4": "Your mother died owing four hundred marks. She left you the house, the debt, and her name — which here is a kind of money."
+  },
+  "districts": {
+    "weir": "The Weir",
+    "sluicegate": "Sluicegate",
+    "lowRows": "The Low Rows",
+    "yard": "The Rakers' Yard",
+    "pans": "The Salt Pans",
+    "drowned": "The Drowned Quarter",
+    "drycrown": "Drycrown",
+    "hulk": "The Hulk",
+    "flats": "The Flats",
+    "moor": "The High Moor",
+    "strand": "The Strand"
+  },
+  "toasts": {
+    "highWater": "High water — {level}. The tide has turned.",
+    "lowWater": "Low water — {level}. The tide has turned.",
+    "flooding": "{place} is flooding.",
+    "runStarted": "A run on the Sluice Bank has begun.",
+    "runOver": "The run on the Bank is over.",
+    "notePaid": "Your note for {amount} marks was presented and paid.",
+    "noteUnpaid": "A note of yours was presented — and you could not pay it.",
+    "welcome": "Tab opens your ledger. E to use, F to board. Watch the tide gauge.",
+    "saveFailed": "Could not write the save: browser storage is full or blocked.",
+    "mudskate": "The mudskate is yours: on the strand below the Vask house. F to board.",
+    "tideBehind": "The water is making behind you. Get to high ground.",
+    "rescued": "The drift fleet fished you out off the Quay. Three hours gone.",
+    "rescuedLost": {
+      "one": "The drift fleet fished you out off the Quay — without your {count} unit of cargo. Three hours gone.",
+      "other": "The drift fleet fished you out off the Quay — without your {count} units of cargo. Three hours gone."
+    },
+    "gleaned": "+{amount} ({load}/{cap})"
+  },
+  "prompts": {
+    "stepOff": "Step off the mudskate",
+    "board": "Board the mudskate",
+    "talk": "Talk to {who}",
+    "trade": "Trade at {place}",
+    "bank": "The Bank window",
+    "deed": "Deed post — {place}",
+    "notices": "Read the notices",
+    "rakeSalt": "Hold to rake salt",
+    "cutKelp": "Hold to cut kelp",
+    "priseGlass": "Hold to prise out old brineglass",
+    "gleanLeft": {
+      "one": "{action} · {count} left this ebb",
+      "other": "{action} · {count} left this ebb"
+    },
+    "custom": "The Combine's custom: no more this ebb",
+    "points": {
+      "vask": "Your bed",
+      "tavern": "Take a room at the Slack Water",
+      "weir": "The gate console",
+      "gateledger": "The gate ledger",
+      "bell": "The tide bell",
+      "strongbox": "A strongbox, bolted to the floor",
+      "stones": "The Reckoning Stones",
+      "cistern": "The high cistern"
+    }
+  },
+  "ui": {
+    "nothingToShow": "Nothing to show.",
+    "unreadable": "This page of the book could not be read.",
+    "unreadableLedger": "This page of the ledger could not be read."
+  },
+  "hud": {
+    "groundTitle": "The ground you stand on",
+    "sea": "The Sea",
+    "ledger": "Ledger",
+    "compass": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    },
+    "markTitle": "Where the ledger points",
+    "coin": "Coin",
+    "scrip": "Scrip",
+    "yourName": "Your name",
+    "satchel": "Satchel",
+    "breath": "Breath",
+    "hintBook": " book · ",
+    "hintMap": " map · ",
+    "hintJournal": " journal · ",
+    "hintLedger": " ledger",
+    "holdToSkip": " hold to skip",
+    "slack": "slack",
+    "flooding": "▲ flooding {rate}",
+    "ebbing": "▼ ebbing {rate}",
+    "hw": "HW",
+    "lw": "LW",
+    "afloat": "Afloat on the skimmer.",
+    "outOfDepth": "Out of your depth.",
+    "highGround": "High ground. The sea does not come here.",
+    "driesIn": "This ground dries in {span}",
+    "floodsIn": "This ground floods in {span}",
+    "underForDays": "Under water for days.",
+    "dryForDays": "Dry for days.",
+    "day": "Day {day}",
+    "onTheMark": "{rate} on the mark",
+    "glean": {
+      "one": "glean {count}",
+      "other": "glean {count}"
+    }
+  },
+  "moon": {
+    "springs": "Springs",
+    "neaps": "Neaps",
+    "making": "Making",
+    "takingOff": "Taking off"
+  },
+  "weather": {
+    "stormSurge": "Storm · surge {surge}",
+    "storm": "Storm",
+    "rain": "Rain",
+    "mist": "Sea mist",
+    "blowing": "Blowing",
+    "fair": "Fair"
+  },
+  "menu": {
+    "subtitle": "Ledger of the Long Ebb",
+    "tagline": "The sea is the clock, the map and the money.",
+    "newGame": "New game",
+    "load": "Load",
+    "howPlayed": "How it is played",
+    "autosave": "Autosave",
+    "slot": "Slot {n}",
+    "slotInfo": "day {day}, {clock} · worth {worth}",
+    "empty": "Empty",
+    "overwrite": "Overwrite",
+    "saveHere": "Save here",
+    "onTheShelf": "On the Shelf",
+    "afterWeir": "After the Weir",
+    "freeTide": "Free tide"
+  },
+  "pause": {
+    "title": "Slack water",
+    "subtitle": "The world is holding its breath.",
+    "save": "Save",
+    "quit": "Quit to menu"
+  },
+  "ending": {
+    "closes": "The ledger closes",
+    "goOn": "Go on living on the Shelf"
+  },
+  "settings": {
+    "qualityAria": "Graphics quality",
+    "quality_low": "low",
+    "quality_medium": "medium",
+    "quality_high": "high",
+    "picture": "Picture",
+    "quality": "Quality",
+    "fov": "Field of view",
+    "sound": "Sound",
+    "master": "Master",
+    "music": "Music",
+    "effects": "Effects",
+    "handPace": "Hand & pace",
+    "sensitivity": "Mouse sensitivity",
+    "invertY": "Invert vertical look",
+    "timeScale": "Speed of the day",
+    "hints": "Show key hints"
+  },
+  "controls": {
+    "mouse": "Mouse",
+    "walk": "walk",
+    "run": "run",
+    "jump": "jump",
+    "look": "look",
+    "use": "use / talk / rake",
+    "board": "board the skimmer",
+    "book": "the book",
+    "panels": "map · journal · ledger",
+    "pause": "pause"
+  },
+  "about": {
+    "intro": "You are Ione Vask, come home to a stilt house with a lien on it and a name nobody will take at the counter. On the Shelf the sea decides what is land, what is work and what a promise is worth. Read the tide. Keep your word, or learn exactly what it costs not to.",
+    "credits": "An original game. World, simulation, sound and interface generated in code — no borrowed assets."
+  },
+  "book": {
+    "title": "The Book of Ione Vask",
+    "stamp": "day {day} · {clock} · sea {sea}",
+    "tabs": {
+      "ledger": "Ledger",
+      "almanac": "Almanac",
+      "markets": "Markets",
+      "houses": "Houses",
+      "people": "People",
+      "map": "Map",
+      "journal": "Journal",
+      "satchel": "Satchel"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "Coin",
+      "scrip": "Sluice scrip",
+      "deposit": "On deposit",
+      "goods": "Goods",
+      "deeds": "Deeds",
+      "shares": "Shares",
+      "owedToYou": "Owed to you",
+      "bankLoans": "Bank loans (scrip)",
+      "notesOut": "Your notes outstanding",
+      "lien": "Lien on the Vask house"
+    },
+    "total": "Total",
+    "netWorth": "Net worth",
+    "namePasses": "Your name passes at",
+    "dealersTake": "Dealers will take",
+    "more": "{amount} more",
+    "bankLend": "Bank would lend",
+    "standing": "Standing",
+    "standingLine": "Bank {bank} · Combine {combine} · Reeve {reeve} · Undertow {undertow}",
+    "have": "What you have",
+    "owe": "What you owe",
+    "netWorthChart": "Net worth, by day",
+    "lienBanner": "Lien on the Vask house: {amount} marks in coin, due {due} ({left}). Pay it at the Bank.",
+    "left": "{span} left",
+    "pastDue": "past due",
+    "bankLoans": "Bank loans",
+    "loanNo": "No. {n}",
+    "none": "None.",
+    "notes": "Notes in your name",
+    "dishonoured": "dishonoured",
+    "redeem": "Redeem",
+    "noPaper": "No paper of yours is out.",
+    "owedToYou": "Owed to you",
+    "nobodyOwes": "Nobody owes you.",
+    "shares": "Shares",
+    "noShares": "You hold no shares. See Houses.",
+    "deeds": "Deeds",
+    "flooded": " — flooded",
+    "perDay": "{amount}/d",
+    "noDeeds": "You hold no deeds.",
+    "col": {
+      "loan": "Loan",
+      "owedScrip": "Owed (scrip)",
+      "ratePerWeek": "Rate /wk",
+      "due": "Due",
+      "heldBy": "Held by",
+      "face": "Face",
+      "by": "By",
+      "lent": "Lent",
+      "toComeBack": "To come back",
+      "house": "House",
+      "youHold": "You hold",
+      "worth": "Worth",
+      "itsProfit": "Its profit /day",
+      "yourCut": "Your cut /day",
+      "property": "Property",
+      "sill": "Sill",
+      "value": "Value",
+      "rentPerDay": "Rent /day",
+      "condition": "Condition",
+      "cover": "Cover"
+    }
+  },
+  "almanac": {
+    "now": "now",
+    "beyond": "beyond",
+    "seaNow": "Sea now",
+    "longMoon": "Long moon",
+    "weather": "Weather",
+    "surge": "Surge on the tide",
+    "wind": "Wind",
+    "gates": "Weir gates",
+    "gatesBank": "as the Bank sets them",
+    "gatesOpened": "opened",
+    "coming": "The coming three days",
+    "highLow": "High and low water",
+    "col": {
+      "when": "When",
+      "height": "Height"
+    },
+    "highWater": "High water",
+    "lowWater": "Low water",
+    "causeway": "Causeway to the Yard",
+    "underTwoDays": "Under water for the next two days.",
+    "overSill": "Over the sill at the next peak ({peak})",
+    "sillBy": " · sill {sill} · by {by}",
+    "allDry": "Nothing. Every sill stays dry through the next day.",
+    "forecastNote": "The forecast assumes the present weather holds. A falling storm-glass adds its surge to every figure here."
+  },
+  "markets": {
+    "costOfLiving": "Cost of living",
+    "money": "Money on the Shelf",
+    "tithe": "Tithe",
+    "chest": "Reeve's chest",
+    "outOfWork": "Out of work",
+    "causeway": "Causeway",
+    "open": "open",
+    "underWater": "under water",
+    "midPrices": "Mid prices, all four boards",
+    "col": {
+      "good": "Good",
+      "gap": "Gap",
+      "youHold": "You hold"
+    },
+    "legend": "Green is the cheapest board, red the dearest. The Hulk pays no tithe and asks no questions.",
+    "dayByDay": "The Shelf, day by day",
+    "scripRate": "Scrip rate",
+    "outOfWorkPct": "Out of work %",
+    "gini": "Inequality (Gini)",
+    "bankRate": "Bank rate % /wk",
+    "yourName": "Your name"
+  },
+  "houses": {
+    "intro": "Every house on the Shelf keeps books. Half of a day's profit is paid out to its owners; a majority sets the wage.",
+    "makes": {
+      "carriers": "carriage between boards",
+      "tavern": "drink and talk",
+      "bank": "credit",
+      "reeve": "order, of a kind",
+      "undertow": "what the tithe misses"
+    },
+    "lean": "lean",
+    "generous": "generous",
+    "yours": "yours",
+    "bankrupt": "bankrupt",
+    "makesLabel": "Makes",
+    "hands": "Hands",
+    "wage": "Wage",
+    "profit": "Profit /day",
+    "coin": "Coin",
+    "owesBank": "Owes the Bank",
+    "worksEbb": "Works at ebb",
+    "worksFlood": "Works on the flood",
+    "reopen": "Reopen it · {amount} marks",
+    "buy": "Buy {pct}",
+    "sell": "Sell {pct}",
+    "policyLean": "Lean",
+    "policyFair": "Fair",
+    "policyGenerous": "Generous"
+  },
+  "people": {
+    "nobody": "You have met nobody yet. Walk the boardwalks; people here talk to those who stop.",
+    "known": "{met} of {count} people on the Shelf know your face. What one thinks of you leaks, slowly, to friends and kin.",
+    "oldNoteTitle": "Still holds one of your mother's dead notes",
+    "oldNote": "Vask note {amount}",
+    "owesYou": "owes you {amount}",
+    "line": "{role} · {house} · {trait} · wants {goal}",
+    "outOfWorkLower": "out of work",
+    "outOfWork": "Out of work",
+    "thinksOfYou": "Thinks of you",
+    "opinionOf": "{value} of ±100",
+    "gettingBy": "Getting by",
+    "dayShort": "d{day}",
+    "remembers": "remembers: {what}",
+    "noMemory": "Has nothing particular to remember you by."
+  },
+  "journal": {
+    "inHand": "What is in hand",
+    "theLedger": "the ledger",
+    "aFavour": "a favour",
+    "state_done": "done",
+    "state_failed": "failed",
+    "nothing": "Nothing written here yet.",
+    "pages": "Pages of the Vask ledger · {found} of {count}",
+    "pagesHint": "Your mother's ledger came to you with pages cut out. They are somewhere on the Shelf — some of them only when the sea allows."
+  },
+  "satchel": {
+    "carrying": "Carrying",
+    "worth": "Worth at the Exchange",
+    "gleanLeft": "Gleaning left this ebb",
+    "harvested": "Raked and cut, all told",
+    "inSatchel": "In the satchel",
+    "col": {
+      "count": "Count",
+      "exchangePays": "Exchange pays",
+      "worth": "Worth",
+      "loft": "Loft",
+      "holding": "Holding",
+      "sill": "Sill",
+      "state": "State"
+    },
+    "empty": "Empty. The flats are free to anyone who can read a tide table.",
+    "lofts": "In your lofts",
+    "loftEmpty": "empty",
+    "spoiling": "flooded — spoiling",
+    "dry": "dry"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "Exch.",
+      "yard": "Yard",
+      "quay": "Quay",
+      "hulk": "Hulk"
+    },
+    "tender": {
+      "coin": "Coin",
+      "coinNote": "{amount} marks",
+      "scrip": "Sluice scrip",
+      "paper": "Your own note",
+      "paperNote": "{rate} on the mark · up to {limit}",
+      "coinShort": "coin",
+      "scripShort": "scrip",
+      "paperShort": "paper"
+    },
+    "market": {
+      "tithed": "Tithe {tithe} to the Reeve on every purchase · dealer's turn {turn}",
+      "untithed": "No tithe, no receipts · dealer's turn {turn}",
+      "payWith": "Pay with",
+      "stockTitle": "{stock} on the boards, {usual} is usual",
+      "buy": "Buy",
+      "max": "Max",
+      "sell": "Sell",
+      "all": "All",
+      "quote": "{n} for {price} {tender}",
+      "satchel": "Satchel",
+      "dealerCoin": "Dealer's coin",
+      "sea": "Sea",
+      "cwOpen": "open · shuts in {span}",
+      "cwUnder": "under water · {span}",
+      "col": {
+        "onBoards": "On the boards",
+        "trend": "Trend",
+        "theyPay": "They pay",
+        "theyAsk": "They ask",
+        "elsewhere": "Elsewhere"
+      },
+      "nothing": "Nothing is traded here today.",
+      "note": "Prices move with every sack bought or sold. Green elsewhere means dearer there — carry it. A note in your own name falls due in three days, in coin."
+    },
+    "bank": {
+      "sub": "Keeper of the Weir, issuer of scrip. Loans are written and repaid in scrip; liens are paid in coin.",
+      "failed": "The window is shut. The Bank has failed; deposits are cut and nothing is being paid out.",
+      "run": "There is a queue at the window. Holders are turning scrip into coin and the Bank is not lending.",
+      "scripPasses": "Scrip passes at",
+      "reserves": "Reserves",
+      "confidence": "Confidence",
+      "lendingRate": "Lending rate",
+      "perWeek": "{rate} /wk",
+      "yourCoin": "Your coin",
+      "yourScrip": "Your scrip",
+      "onDeposit": "On deposit",
+      "lienTitle": "The lien on the Vask house",
+      "owedInCoin": "Owed in coin:",
+      "due": "due {when}",
+      "payLien": "Pay the lien",
+      "days": {
+        "one": "{count} day",
+        "other": "{count} days"
+      },
+      "toRepay": "≈ {amount} scrip to repay",
+      "borrow": "Borrow",
+      "advance": "The Bank will advance you up to {limit} in scrip at {rate} a week, against your deeds, shares, deposit and standing.",
+      "amount": "Amount",
+      "takeLoan": "Take the loan",
+      "owe": "What you owe the Bank",
+      "inMarks": "In marks today",
+      "repaySome": "Repay {amount}",
+      "repayAll": "Repay all",
+      "oweNothing": "You owe the Bank nothing.",
+      "window": "At the window",
+      "deposit": "Deposit coin",
+      "depositTitle": "Earns {rate} a week — while the Bank stands",
+      "withdraw": "Withdraw",
+      "coinToScrip": "Coin → scrip",
+      "coinToScripTitle": "1 mark buys {amount} scrip",
+      "scripToCoin": "Scrip → coin",
+      "scripToCoinTitle": "1 scrip pays {amount} marks — out of the Bank's reserves",
+      "drainNote": "Every scrip you cash drains the Bank's reserves. Enough of that, from enough people, is a run.",
+      "dishonouredGrowing": "dishonoured — growing",
+      "redeemNow": "Redeem now",
+      "nameNote": "Your name passes at {rate} on the mark. Notes honoured — early, especially — raise it. One dishonoured undoes five paid."
+    },
+    "plot": {
+      "post": "Deed post",
+      "bare": "The post is bare. No deed is registered here.",
+      "sub": "{kind} · deed held by {owner}",
+      "kind": {
+        "home": "Dwelling",
+        "shop": "Shop",
+        "works": "Works",
+        "store": "Store-loft"
+      },
+      "sill": "Sill stands at",
+      "peak": "Peak in 24 h",
+      "dry": "Dry, next 3 days",
+      "waterLeaves": "Water leaves in",
+      "nextFlood": "Next flood",
+      "notThisMoon": "not this moon",
+      "timesFlooded": "Times flooded",
+      "cover": "Flood cover",
+      "coverWritten": "written",
+      "coverNone": "none",
+      "wetBanner": "The sea is over the sill. Every hour of this costs the house.",
+      "livesHere": "Who lives here",
+      "worksHere": "Who works here",
+      "hands": {
+        "one": "{count} hand",
+        "other": "{count} hands"
+      },
+      "notMet": "Someone you have not met",
+      "behindRent": ", behind on rent",
+      "nobody": "Nobody. The boards are swelling.",
+      "asking": "Asking",
+      "marksInCoin": "marks in coin",
+      "buyDeed": "Buy the deed",
+      "sound": "Sound",
+      "repair": "Repair · {timber} timber + {marks} marks",
+      "cancelCover": "Cancel flood cover",
+      "writeCover": "Write flood cover · {amount} /day",
+      "coverTitle": "Priced each midnight on the coming day's odds. Pays for repairs when the water leaves.",
+      "sellBank": "Sell to the Bank · {amount}",
+      "rent": "Rent",
+      "deed": "The deed",
+      "lienNote": "The Bank holds a lien of {amount} on this house, due {due}."
+    },
+    "loft": {
+      "store1": "Store 1",
+      "storeAll": "Store all",
+      "take1": "Take 1",
+      "takeAll": "Take all",
+      "title": "The loft · {used} / {cap}",
+      "inLoft": "In the loft",
+      "empty": "Empty loft, empty satchel.",
+      "note": "Goods in a flooded loft spoil by the hour. Buy when the boards are full, sell when the causeway is shut."
+    },
+    "rest": {
+      "title": "Rest",
+      "bedCost": "{amount} marks for the bed",
+      "wake": "You wake",
+      "seaThen": "The sea then",
+      "slack": "slack",
+      "light": "Light",
+      "day": "day",
+      "dark": "dark",
+      "hoursShort": "{h} h",
+      "intro": "The world does not wait while you sleep. Tides turn, wages are paid, notes fall due.",
+      "hours": "Hours",
+      "sleep": "Sleep"
+    },
+    "notices": {
+      "title": "The Notice Board",
+      "sub": "Carrying work, by the tide. And what the Shelf is saying.",
+      "for": "for {who}",
+      "someone": "someone",
+      "handOver": "Hand over",
+      "need": "Need {n}",
+      "take": "Take the job",
+      "work": "Carrying work",
+      "col": {
+        "wanted": "Wanted",
+        "deliverTo": "Deliver to",
+        "by": "By",
+        "pays": "Pays"
+      },
+      "noWork": "No work posted. Come back after midnight.",
+      "missed": "A job taken and missed is remembered by the one who posted it.",
+      "heard": "Heard on the Shelf",
+      "quiet": "Quiet. Give it a day."
+    }
+  },
+  "charts": {
+    "firstFigures": "first figures at midnight",
+    "day": "day {day}",
+    "metresShort": "{n}m",
+    "causeway": "causeway",
+    "lowRowsSills": "Low Rows sills",
+    "whereYouStand": "where you stand"
+  }
+}

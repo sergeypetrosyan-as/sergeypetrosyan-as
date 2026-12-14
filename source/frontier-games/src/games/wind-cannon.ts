@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Wind Cannon: pick angle and charge, read the windsock, fire. Five targets, three shots each. */
 const TARGETS = 5, SHOTS = 3, G = 300, VK = 4.2, DT = 1 / 120, HITR = 22, GY = 250, PX = 40, PY = 16;
@@ -35,11 +35,11 @@ export default function windCannon(ctx: Ctx): Instance {
   let rand = makeRng(1);
   type Phase = 'aim' | 'fly' | 'after';
   let phase: Phase = 'aim';
-  let round = 0, shots = SHOTS, score = 0, angle = 45, power = 60, t = 0, win = false, msg = '';
+  let round = 0, shots = SHOTS, score = 0, angle = 45, power = 60, t = 0, win = false;
   let rnd: Rnd = { tx: 300, th: 0, wind: 0, wall: null };
   let ball: Ball = launch(45, 60), trail: string[] = [];
 
-  const svg = h('svg', { viewBox: '0 0 480 290', class: 'wc-svg', role: 'img', 'aria-label': 'Cannon, target and windsock' });
+  const svg = ctx.bindAttr(h('svg', { viewBox: '0 0 480 290', class: 'wc-svg', role: 'img' }), 'aria-label', 'game.sceneAria');
   const sky = h('rect', { x: 0, y: 0, width: 480, height: 290, fill: 'var(--mw-night)' });
   const mesa = h('path', { d: 'M0 250 L0 200 L50 200 L66 170 L150 170 L166 200 L260 200 L280 180 L350 180 L366 205 L480 205 L480 250 Z', fill: 'var(--mw-wine)' });
   const stars = [[30,30],[90,60],[150,24],[210,50],[270,22],[330,44],[430,28],[380,66],[60,100]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 1.6, fill: 'var(--mw-bone)', opacity: 0.45 }));
@@ -56,10 +56,10 @@ export default function windCannon(ctx: Ctx): Instance {
   const sock = h('g', null);
   svg.append(sky, ...stars, moon, mesa, ground, plat, wall, tg, sock, trailEl, marks, h('circle', { cx: PX, cy: GY - 8, r: 16, fill: 'var(--mw-saddle)', stroke: 'var(--mw-tan)', 'stroke-width': 3 }), barrel, h('circle', { cx: PX, cy: GY - PY, r: 9, fill: 'var(--mw-ink)', stroke: 'var(--mw-tan)', 'stroke-width': 3 }), ballEl);
 
-  const aIn = h('input', { type: 'range', min: 10, max: 80, value: 45, 'aria-label': 'Angle', oninput: () => setAngle(+(aIn as HTMLInputElement).value) }) as HTMLInputElement;
-  const pIn = h('input', { type: 'range', min: 20, max: 100, value: 60, 'aria-label': 'Charge', oninput: () => setPower(+(pIn as HTMLInputElement).value) }) as HTMLInputElement;
+  const aIn = ctx.bindAttr(h('input', { type: 'range', min: 10, max: 80, value: 45, oninput: () => setAngle(+(aIn as HTMLInputElement).value) }), 'aria-label', 'game.angle') as HTMLInputElement;
+  const pIn = ctx.bindAttr(h('input', { type: 'range', min: 20, max: 100, value: 60, oninput: () => setPower(+(pIn as HTMLInputElement).value) }), 'aria-label', 'game.charge') as HTMLInputElement;
   const aV = h('b', null), pV = h('b', null);
-  const fireBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-fire': '', style: { width: '100%', minHeight: '52px', fontSize: '1.2rem' }, onclick: () => fire() }, 'Fire');
+  const fireBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-fire': '', style: { width: '100%', minHeight: '52px', fontSize: '1.2rem' }, onclick: () => fire() }, ctx.text('game.fire'));
   const note = h('p', { class: 'mw-note', role: 'status', style: { minHeight: '2.8em', margin: 0 } });
   const style = h('style', null, `
     .wc{width:100%;max-width:480px;display:flex;flex-direction:column;gap:8px}
@@ -68,14 +68,14 @@ export default function windCannon(ctx: Ctx): Instance {
     .wc-ctl input{width:100%;min-height:44px;accent-color:var(--mw-rose)}
     .wc-ctl b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
   `);
-  ctx.root.append(style, h('div', { class: 'wc' }, svg, h('div', { class: 'wc-ctl' }, h('span', null, 'Angle'), aIn, aV, h('span', null, 'Charge'), pIn, pV), fireBtn, note));
+  ctx.root.append(style, h('div', { class: 'wc' }, svg, h('div', { class: 'wc-ctl' }, h('span', null, ctx.text('game.angle')), aIn, aV, h('span', null, ctx.text('game.charge')), pIn, pV), fireBtn, note));
 
   function sky2(): void {
     const w = rnd.wind, len = 12 + Math.abs(w) * 9, dir = w >= 0 ? 1 : -1, px = 392, py = 92;
     sock.replaceChildren(
       h('line', { x1: px, y1: py + 60, x2: px, y2: py - 6, stroke: 'var(--mw-tan)', 'stroke-width': 4 }),
       h('polygon', { points: w ? `${px},${py - 6} ${px + dir * len},${py} ${px + dir * len},${py + 10} ${px},${py + 14}` : `${px},${py - 6} ${px + 6},${py + 22} ${px - 6},${py + 22}`, fill: 'var(--mw-rose)', stroke: 'var(--mw-bone)', 'stroke-width': 2, 'stroke-linejoin': 'round' }),
-      h('text', { x: px, y: py + 80, 'text-anchor': 'middle', fill: 'var(--mw-bone)', 'font-size': 14, 'font-family': 'var(--mw-font-slab)', 'font-weight': 700 }, w ? `${w < 0 ? '←' : '→'} Wind ${Math.abs(w)}` : 'Calm'));
+      h('text', { x: px, y: py + 80, 'text-anchor': 'middle', fill: 'var(--mw-bone)', 'font-size': 14, 'font-family': 'var(--mw-font-slab)', 'font-weight': 700 }, w ? ctx.text('game.windsock', { arrow: w < 0 ? '←' : '→', n: Math.abs(w) }) : ctx.text('game.calm')));
   }
   function place(): void {
     tg.setAttribute('transform', `translate(${rnd.tx} ${GY - rnd.th - 22})`);
@@ -83,7 +83,11 @@ export default function windCannon(ctx: Ctx): Instance {
     if (rnd.wall) { wall.setAttribute('x', String(rnd.wall.x - 8)); wall.setAttribute('width', '16'); wall.setAttribute('y', String(GY - rnd.wall.h)); wall.setAttribute('height', String(rnd.wall.h)); } else { wall.setAttribute('width', '0'); wall.setAttribute('height', '0'); }
     sky2();
   }
-  function hud(): void { ctx.hud('Target', `${round + 1}/${TARGETS}`); ctx.hud('Shots left', shots); ctx.hud('Wind', rnd.wind ? `${rnd.wind < 0 ? '←' : '→'} ${Math.abs(rnd.wind)}` : 'calm'); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.target', `${round + 1}/${TARGETS}`); ctx.hud('hud.shots', shots); ctx.hud('hud.wind', rnd.wind ? `${rnd.wind < 0 ? '←' : '→'} ${Math.abs(rnd.wind)}` : ctx.t('game.calm')); ctx.hud('common:score', score); }
+  /** The status line: one or more translation keys, kept live as text nodes. */
+  function setNote(...parts: [string, I18nParams?][]): void {
+    note.replaceChildren(...parts.flatMap(([k, p], i) => (i ? [' ', ctx.text(k, p)] : [ctx.text(k, p)])));
+  }
   function controls(): void {
     aIn.value = String(angle); pIn.value = String(power); aV.textContent = `${angle}°`; pV.textContent = String(power);
     barrel.setAttribute('transform', `rotate(${-angle} ${PX} ${GY - PY})`);
@@ -101,23 +105,26 @@ export default function windCannon(ctx: Ctx): Instance {
       if (s >= 6) { rnd = r; break; }
     }
     shots = SHOTS; phase = 'aim'; trail = []; trailEl.setAttribute('d', ''); marks.replaceChildren(); ballEl.setAttribute('visibility', 'hidden');
-    msg = round === 0 ? 'Set the angle and charge, then Fire. A cross marks where each shot lands.' : `Target ${round + 1}: read the windsock before you fire.`;
-    place(); hud(); controls(); note.textContent = msg;
+    place(); hud(); controls(); if (round === 0) setNote(['game.intro']); else setNote(['game.readWind', { n: round + 1 }]);
   }
   /** The one scoring action: fire the cannon. */
   function fire(): void {
     if (ctx.finished || phase !== 'aim') return;
     shots--; ball = launch(angle, power); trail = [`M${ball.x.toFixed(1)} ${(GY - ball.y).toFixed(1)}`]; phase = 'fly'; t = 0; ballEl.setAttribute('visibility', 'visible'); ctx.sfx('tap'); hud(); controls();
-    note.textContent = 'Cannonball in flight…';
+    setNote(['game.inFlight']);
   }
   function landed(e: NonNullable<End>): void {
     win = e.hit;
     const cx = Math.min(468, Math.max(12, e.x)), cy = e.hit ? GY - rnd.th - 22 : GY;
     marks.append(e.hit ? h('circle', { cx, cy, r: 9, fill: 'var(--mw-rose)', stroke: 'var(--mw-bone)', 'stroke-width': 3 }) : h('path', { d: `M${cx - 8} ${GY - 8} L${cx + 8} ${GY + 8} M${cx + 8} ${GY - 8} L${cx - 8} ${GY + 8}`, stroke: 'var(--mw-red)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
     phase = 'after'; t = 0;
-    if (e.hit) { score += (shots + 1) * 100; ctx.sfx('good'); msg = `Direct hit! ${shots + 1} shot${shots ? 's' : ''} to spare scores ${(shots + 1) * 100}.`; }
-    else { ctx.sfx('bad'); const d = Math.round(e.x - rnd.tx); msg = e.wall ? 'The ball smacked into the wall. Lob it higher.' : e.x > 520 ? 'Way too long.' : d < 0 ? `Landed ${-d} short of the target.` : `Landed ${d} long of the target.`; msg += rnd.wind ? ' The wind is pushing it.' : ''; }
-    note.textContent = msg; hud(); controls();
+    if (e.hit) { score += (shots + 1) * 100; ctx.sfx('good'); setNote(['game.hit', { count: shots + 1, points: (shots + 1) * 100 }]); }
+    else {
+      ctx.sfx('bad'); const d = Math.round(e.x - rnd.tx);
+      const miss: [string, I18nParams?] = e.wall ? ['game.missWall'] : e.x > 520 ? ['game.missFar'] : d < 0 ? ['game.missShort', { d: -d }] : ['game.missLong', { d }];
+      if (rnd.wind) setNote(miss, ['game.windPush']); else setNote(miss);
+    }
+    hud(); controls();
   }
   function update(dt: number): void {
     if (phase === 'fly') {
@@ -131,15 +138,16 @@ export default function windCannon(ctx: Ctx): Instance {
       t += dt;
       if (t > 1.2) {
         if (win) {
-          if (round >= TARGETS - 1) { ctx.finish({ result: 'win', score, title: 'Every target down', detail: `You hit all ${TARGETS} targets.` }); return; }
+          if (round >= TARGETS - 1) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: TARGETS } }); return; }
           round++; startRound();
-        } else if (shots <= 0) ctx.finish({ result: 'lose', score, title: 'Out of powder', detail: `Three misses on target ${round + 1}.` });
-        else { phase = 'aim'; ballEl.setAttribute('visibility', 'hidden'); note.textContent = `${shots} shot${shots === 1 ? '' : 's'} left. Adjust and fire again.`; controls(); }
+        } else if (shots <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { n: round + 1 } });
+        else { phase = 'aim'; ballEl.setAttribute('visibility', 'hidden'); setNote(['game.shotsLeft', { count: shots }]); controls(); }
       }
     }
   }
   ctx.keys({ ArrowLeft: (d) => d && setAngle(angle - 1), ArrowRight: (d) => d && setAngle(angle + 1), ArrowUp: (d) => d && setPower(power + 2), ArrowDown: (d) => d && setPower(power - 2), ' ': (d) => d && fire() });
   ctx.loop(update, () => {});
+  ctx.onLang(hud);
 
   return {
     destroy() {},

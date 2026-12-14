@@ -46,7 +46,7 @@ export default function wantedPosters(ctx: Ctx): Instance {
   const poster = h('div', { class: 'wp-poster' });
   const lineEl = h('div', { class: 'wp-line' });
   const meter = h('i');
-  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-ready': '', style: { width: '100%', minHeight: '48px' } }, 'I have it memorised') as HTMLButtonElement;
+  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-ready': '', style: { width: '100%', minHeight: '48px' } }, ctx.text('game.ready')) as HTMLButtonElement;
   const say = h('p', { class: 'mw-note', role: 'status' });
   const style = h('style', null, `
     .wp{width:100%;max-width:470px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -63,15 +63,18 @@ export default function wantedPosters(ctx: Ctx): Instance {
   ctx.root.append(style, h('div', { class: 'wp' }, poster, h('div', { class: 'mw-meter', 'aria-hidden': 'true' }, meter), lineEl, go, say));
   go.addEventListener('click', () => ready());
 
-  function hud(): void { ctx.hud('Poster', `${round + 1}/${ROUNDS.length}`); ctx.hud('Caught', right); ctx.hud('Mistakes left', MISTAKES - mistakes); }
+  function hud(): void { ctx.hud('hud.poster', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.caught', right); ctx.hud('hud.mistakesLeft', MISTAKES - mistakes); }
+  /** The countdown line while the poster is up. */
+  function studyLine(sec: number): void { ctx.bind(say, 'game.study', { sec }); }
   function show(): void {
     const study = phase === 'study', R = ROUNDS[round];
     poster.style.display = study ? '' : 'none'; meter.parentElement!.style.display = study ? '' : 'none'; go.style.display = study ? '' : 'none';
-    poster.replaceChildren(h('div', null, 'WANTED'), face(target, 170), h('small', null, 'Reward: $' + (round + 1) * 500));
+    poster.replaceChildren(h('div', null, ctx.text('game.wanted')), face(target, 170), h('small', null, ctx.text('game.reward', { amount: (round + 1) * 500 })));
     lineEl.style.display = study ? 'none' : '';
     lineEl.style.gridTemplateColumns = `repeat(${lineup.length > 4 ? 3 : 2},1fr)`;
-    lineEl.replaceChildren(...lineup.map((f, i) => h('button', { class: 'wp-opt' + (phase === 'reveal' ? (i === answer ? ' ok' : i === chosen ? ' bad' : '') : ''), type: 'button', 'data-opt': i, disabled: phase !== 'pick', 'aria-label': `Suspect ${i + 1}`, onclick: () => pick(i) }, face(f, lineup.length > 4 ? 76 : 104), h('span', null, `${i + 1}`, phase === 'reveal' && i === answer ? ' ★ Him' : phase === 'reveal' && i === chosen ? ' ✕' : ''))));
-    say.textContent = study ? `Study the face. The poster comes down in ${Math.ceil(R.look - t)} s.` : phase === 'pick' ? 'Which one was on the poster?' : chosen === answer ? 'That is the outlaw.' : 'Wrong man. The outlaw is marked with a star.';
+    lineEl.replaceChildren(...lineup.map((f, i) => ctx.bindAttr(h('button', { class: 'wp-opt' + (phase === 'reveal' ? (i === answer ? ' ok' : i === chosen ? ' bad' : '') : ''), type: 'button', 'data-opt': i, disabled: phase !== 'pick', onclick: () => pick(i) }, face(f, lineup.length > 4 ? 76 : 104), h('span', null, `${i + 1}`, ...(phase === 'reveal' && i === answer ? [' ★ ', ctx.text('game.him')] : phase === 'reveal' && i === chosen ? [' ✕'] : []))), 'aria-label', 'game.suspect', { n: i + 1 })));
+    if (study) studyLine(Math.ceil(R.look - t));
+    else ctx.bind(say, phase === 'pick' ? 'game.which' : chosen === answer ? 'game.right' : 'game.wrong');
   }
   function startRound(): void {
     const R = ROUNDS[round], n = round < 2 ? 4 : round < 4 ? 5 : 6;
@@ -97,10 +100,10 @@ export default function wantedPosters(ctx: Ctx): Instance {
     t += dt;
     if (phase === 'study') {
       meter.style.width = `${Math.max(0, 100 * (1 - t / ROUNDS[round].look))}%`;
-      if (t >= ROUNDS[round].look) ready(); else { const sec = Math.ceil(ROUNDS[round].look - t); if (sec !== lastSec) { lastSec = sec; say.textContent = `Study the face. The poster comes down in ${sec} s.`; } }
+      if (t >= ROUNDS[round].look) ready(); else { const sec = Math.ceil(ROUNDS[round].look - t); if (sec !== lastSec) { lastSec = sec; studyLine(sec); } }
     } else if (phase === 'reveal' && t > 1.3) {
-      if (mistakes >= MISTAKES) ctx.finish({ result: 'lose', score, title: 'The outlaw rides free', detail: `You named ${right} outlaws before the second wrong man.` });
-      else if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score, title: 'Sharp eyes, Marshal', detail: `You picked ${right} of ${ROUNDS.length} outlaws from the lineup.` });
+      if (mistakes >= MISTAKES) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: right } });
+      else if (round >= ROUNDS.length - 1) ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { right, count: ROUNDS.length } });
       else { round++; startRound(); }
     }
   }

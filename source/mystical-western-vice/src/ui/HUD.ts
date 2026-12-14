@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { WeatherKind } from '../game/Types';
 import type { MapBlock } from '../world/WorldLayout';
+import { canvasFont, formatClock, formatDate, formatNumber, onLangChange } from '../../../../i18n/src';
+import { distanceText, num, t } from '../i18n';
 import { $, el, money, restart, setIcon } from './dom';
 import { paintBlip, paintPlayer, paintWorld } from './MapPainter';
 import type {
@@ -42,13 +44,14 @@ const WEATHER_ICON: Record<WeatherKind, string> = {
   bloodmoon: 'w-bloodmoon',
 };
 
+/** Duel call-outs (translation keys). */
 const DUEL_TEXT: Record<DuelState, string> = {
-  ready: 'READY',
-  steady: 'STEADY',
-  draw: 'DRAW!',
-  won: 'QUICKEST HAND',
-  lost: 'TOO SLOW',
-  foul: 'FOUL',
+  ready: 'hud.duel.ready',
+  steady: 'hud.duel.steady',
+  draw: 'hud.duel.draw',
+  won: 'hud.duel.won',
+  lost: 'hud.duel.lost',
+  foul: 'hud.duel.foul',
 };
 
 /**
@@ -91,8 +94,16 @@ export class HUD implements HudApi {
   private cashTarget = 0;
   private cashShown = 0;
   private heatLevel = 0;
+  private duelState: DuelState | null = null;
 
   constructor() {
+    // Language change: forget cached readouts so the next sync repaints them, and redo one-off text.
+    onLangChange(() => {
+      this.cache.clear();
+      for (const chip of this.chips) chip.metres = -1;
+      if (this.duelState) this.e.duelState.textContent = t(DUEL_TEXT[this.duelState]);
+      this.e.cash.textContent = money(this.cashShown);
+    });
     const canvas = $<HTMLCanvasElement>('radar');
     this.radarCtx = canvas.getContext('2d')!;
     this.heatStars = Array.from(this.e.heat.children);
@@ -177,7 +188,7 @@ export class HUD implements HudApi {
     if (!this.changed('hp', v)) return;
     const pct = Math.max(0, Math.min(1, value / max));
     this.e.health.style.strokeDasharray = `${(pct * 100).toFixed(1)} 100`;
-    this.e.healthNum.textContent = String(v);
+    this.e.healthNum.textContent = num(v);
     this.e.health.classList.toggle('low', pct < 0.3);
     this.e.healthNum.parentElement!.classList.toggle('low', pct < 0.3);
   }
@@ -186,7 +197,7 @@ export class HUD implements HudApi {
     const v = Math.max(0, Math.ceil(value));
     if (!this.changed('arm', v)) return;
     this.e.armor.style.strokeDasharray = `${(Math.max(0, Math.min(1, value / max)) * 100).toFixed(1)} 100`;
-    this.e.armorNum.textContent = v > 0 ? `+${v}` : '';
+    this.e.armorNum.textContent = v > 0 ? `+${num(v)}` : '';
   }
 
   setStamina(frac: number): void {
@@ -228,9 +239,9 @@ export class HUD implements HudApi {
   setClock(hours: number, day: number, weather: WeatherKind): void {
     const h24 = ((Math.floor(hours) % 24) + 24) % 24;
     const m = Math.floor((hours - Math.floor(hours)) * 60);
-    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-    this.text('clock', this.e.clock, `${h12}:${String(m).padStart(2, '0')} ${h24 < 12 ? 'AM' : 'PM'}`);
-    this.text('day', this.e.day, `DAY ${day}`);
+    if (this.changed('clockHM', h24 * 60 + m)) this.cache.delete('clock');
+    if (!this.cache.has('clock')) this.text('clock', this.e.clock, formatDate(new Date(2000, 0, 1, h24, m), { hour: 'numeric', minute: '2-digit' }));
+    this.text('day', this.e.day, t('hud.day', { day }));
     const night = h24 >= 20 || h24 < 5;
     const symbol = weather === 'clear' && night ? 'w-night' : WEATHER_ICON[weather];
     if (this.changed('wx', symbol)) {
@@ -248,8 +259,8 @@ export class HUD implements HudApi {
     this.toggle('wAway', this.e.weapon, 'away', w === null);
     if (!w) return;
     this.text('wName', this.e.weaponName, w.name);
-    if (this.text('mag', this.e.mag, String(w.mag))) this.e.mag.classList.toggle('low', w.mag <= Math.ceil(w.magSize * 0.25));
-    this.text('res', this.e.reserve, w.reserve === Infinity ? '∞' : String(w.reserve));
+    if (this.text('mag', this.e.mag, num(w.mag))) this.e.mag.classList.toggle('low', w.mag <= Math.ceil(w.magSize * 0.25));
+    this.text('res', this.e.reserve, w.reserve === Infinity ? '∞' : num(w.reserve));
     const reloading = w.reload > 0;
     this.toggle('rl', this.e.reloadWrap, 'on', reloading);
     if (reloading) this.e.reload.style.transform = `scaleX(${Math.min(1, w.reload).toFixed(3)})`;
@@ -267,8 +278,8 @@ export class HUD implements HudApi {
         this.e.slots.appendChild(node);
       }
     }
-    if (this.text('dyn', this.e.dynamite, String(dynamite))) this.e.dynamiteWrap.classList.toggle('none', dynamite <= 0);
-    if (this.text('ton', this.e.tonics, String(tonics))) this.e.tonicsWrap.classList.toggle('none', tonics <= 0);
+    if (this.text('dyn', this.e.dynamite, num(dynamite))) this.e.dynamiteWrap.classList.toggle('none', dynamite <= 0);
+    if (this.text('ton', this.e.tonics, num(tonics))) this.e.tonicsWrap.classList.toggle('none', tonics <= 0);
   }
 
   setCrosshair(visible: boolean, gapPx: number, kind: 'cross' | 'circle' = 'cross'): void {
@@ -290,7 +301,7 @@ export class HUD implements HudApi {
     this.toggle('vehOff', this.e.vehicle, 'off', v === null);
     if (!v) return;
     const kmh = Math.round(v.kmh);
-    if (this.text('spd', this.e.speedValue, String(kmh))) {
+    if (this.text('spd', this.e.speedValue, num(kmh))) {
       this.e.speedArc.style.strokeDasharray = `${(Math.min(1, v.kmh / 180) * 100).toFixed(1)} 100`;
     }
     this.text('car', this.e.speedCar, v.name);
@@ -308,7 +319,7 @@ export class HUD implements HudApi {
       this.e.boost.classList.toggle('hidden', !on);
       this.e.boostVignette.classList.toggle('on', on);
     }
-    if (on) this.text('boostT', this.e.boostTime, String(Math.ceil(seconds)));
+    if (on) this.text('boostT', this.e.boostTime, t('units.s', { n: num(Math.ceil(seconds)) }));
   }
 
   // -------------------------------------------------------------- objective
@@ -321,13 +332,13 @@ export class HUD implements HudApi {
     this.text('objP', this.e.objProgress, o.progress ?? '');
     let timer = '';
     if (o.timer !== undefined) {
-      const t = Math.max(0, Math.ceil(o.timer));
-      timer = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-      this.toggle('objUrgent', this.e.objTimer, 'urgent', t <= 10);
+      const secs = Math.max(0, Math.ceil(o.timer));
+      timer = formatClock(secs);
+      this.toggle('objUrgent', this.e.objTimer, 'urgent', secs <= 10);
     }
     this.text('objTm', this.e.objTimer, timer);
     let dist = '';
-    if (o.distance !== undefined) dist = o.distance >= 1000 ? `${(o.distance / 1000).toFixed(1)} km` : `${Math.round(o.distance / 5) * 5} m`;
+    if (o.distance !== undefined) dist = distanceText(o.distance, 5);
     this.text('objD', this.e.objDistance, dist);
   }
 
@@ -335,16 +346,16 @@ export class HUD implements HudApi {
     this.toggle('arOff', this.e.arena, 'off', a === null);
     if (!a) return;
     if (this.changed('arW', a.wave * 100 + a.total)) {
-      this.e.arenaWave.textContent = String(Math.max(1, a.wave));
+      this.e.arenaWave.textContent = num(Math.max(1, a.wave));
       this.e.arenaPips.textContent = '';
       for (let i = 1; i <= a.total; i++) this.e.arenaPips.appendChild(el('i', i < a.wave ? 'done' : i === a.wave ? 'now' : ''));
     }
-    this.text('arH', this.e.arenaHostiles, String(a.hostiles));
-    if (this.text('arS', this.e.arenaScore, a.score.toLocaleString('en-US'))) restart(this.e.arenaScore, 'bump');
-    this.text('arB', this.e.arenaBest, a.best.toLocaleString('en-US'));
+    this.text('arH', this.e.arenaHostiles, num(a.hostiles));
+    if (this.text('arS', this.e.arenaScore, formatNumber(a.score))) restart(this.e.arenaScore, 'bump');
+    this.text('arB', this.e.arenaBest, formatNumber(a.best));
     const on = a.multiplier > 1;
     this.toggle('arC', this.e.arenaCombo, 'on', on);
-    this.text('arCv', this.e.arenaComboValue, `x${a.multiplier}`);
+    this.text('arCv', this.e.arenaComboValue, `x${num(a.multiplier)}`);
     if (on) this.e.arenaComboBar.style.transform = `scaleX(${Math.max(0, Math.min(1, a.comboT)).toFixed(3)})`;
   }
 
@@ -430,7 +441,7 @@ export class HUD implements HudApi {
     n.pos.x += (Math.random() - 0.5) * 0.4;
     n.life = 0.8;
     n.vy = 1.6;
-    n.el.textContent = String(value);
+    n.el.textContent = num(value);
     n.el.className = head ? 'head' : '';
   }
 
@@ -440,9 +451,10 @@ export class HUD implements HudApi {
 
   duel(state: DuelState | null, detail = ''): void {
     this.toggle('duelOff', this.e.duel, 'off', state === null);
+    this.duelState = state;
     if (!state) return;
     if (this.changed('duelS', state)) {
-      this.e.duelState.textContent = DUEL_TEXT[state];
+      this.e.duelState.textContent = t(DUEL_TEXT[state]);
       this.e.duel.dataset.state = state;
       restart(this.e.duelState, 'hit');
     }
@@ -508,10 +520,10 @@ export class HUD implements HudApi {
     g.fillStyle = '#150607';
     g.beginPath(); g.arc(nx, ny, 6.5, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#F1EDE7';
-    g.font = '700 9px "Zilla Slab", Georgia, serif';
+    g.font = canvasFont('700 9px "Zilla Slab", Georgia, serif');
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText('N', nx, ny + 0.5);
+    g.fillText(t('hud.north'), nx, ny + 0.5);
     paintPlayer(g, R, R, 0, 0.9);
   }
 
@@ -597,7 +609,7 @@ export class HUD implements HudApi {
       const rounded = metres < 100 ? Math.round(metres) : Math.round(metres / 10) * 10;
       if (chip.metres !== rounded) {
         chip.metres = rounded;
-        chip.dist.textContent = rounded >= 1000 ? `${(rounded / 1000).toFixed(1)} km` : `${rounded} m`;
+        chip.dist.textContent = distanceText(rounded);
       }
       if (chip.edge !== edge) { chip.edge = edge; chip.root.classList.toggle('edge', edge); }
       if (edge) chip.arrow.style.transform = `rotate(${Math.atan2(dy, dx).toFixed(2)}rad)`;

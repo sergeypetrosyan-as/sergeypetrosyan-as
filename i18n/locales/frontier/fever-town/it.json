@@ -1,0 +1,65 @@
+{
+  "how": "Ogni giorno puoi mandare un medico in una casa malata e chiudere due porte, poi la febbre si diffonde lungo i vicoli. Resisti dieci giorni perdendo meno di cinque case.",
+  "controls": [
+    {
+      "keys": [
+        "Manda il medico",
+        "tocca una casa malata"
+      ],
+      "action": "Curala subito"
+    },
+    {
+      "keys": [
+        "Chiudi la porta",
+        "tocca una casa"
+      ],
+      "action": "Sbarrala per oggi"
+    },
+    {
+      "keys": [
+        "Fine giornata"
+      ],
+      "action": "Lascia diffondere la febbre"
+    }
+  ],
+  "hud": {
+    "day": "Giorno",
+    "sick": "Malate",
+    "lost": "Perse"
+  },
+  "game": {
+    "endDay": "Fine giornata",
+    "sendDoctor": "Manda il medico ({n})",
+    "closeDoor": "Chiudi la porta ({n})",
+    "healthy": "Sana",
+    "sick": "Malata",
+    "recovered": "Guarita",
+    "lost": "Persa",
+    "sickDay": "giorno {day}/{max}",
+    "closed": "sbarrata",
+    "houseAria": "Casa {n}: {state}",
+    "houseClosedAria": "Casa {n}: {state}, porta chiusa",
+    "intro": "Scegli uno strumento, tocca le case, poi chiudi la giornata. Le case malate passano la febbre lungo i vicoli.",
+    "doctorOnlySick": "Il medico può curare solo una casa malata, una volta al giorno.",
+    "treated": "Casa {n} curata e guarita.",
+    "shut": "La casa {n} è sbarrata: oggi non può prendere né passare la febbre.",
+    "noDoors": "Niente più porte oggi. Tocca una casa sbarrata per riaprirla.",
+    "dayOver": {
+      "one": "Fine del giorno {day}. All’inizio era malata {count} casa.",
+      "many": "Fine del giorno {day}. All’inizio erano malate {count} di case.",
+      "other": "Fine del giorno {day}. All’inizio erano malate {count} case."
+    },
+    "winTitle": "La febbre passa",
+    "winSummary": {
+      "one": "Resta in piedi {count} casa. {cases} casi in tutto, {lost} perse.",
+      "many": "Restano in piedi {count} di case. {cases} casi in tutto, {lost} perse.",
+      "other": "Restano in piedi {count} case. {cases} casi in tutto, {lost} perse."
+    },
+    "loseTitle": "La città si svuota",
+    "loseSummary": {
+      "one": "Entro il giorno {day} la febbre si è portata via {count} casa.",
+      "many": "Entro il giorno {day} la febbre si è portata via {count} di case.",
+      "other": "Entro il giorno {day} la febbre si è portata via {count} case."
+    }
+  }
+}

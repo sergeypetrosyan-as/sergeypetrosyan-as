@@ -3,8 +3,8 @@
   "title": "Compass Maze",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:36:36.737Z",
-  "base": "built output",
+  "at": "2026-12-13T17:57:54.935Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/compass-maze/"
+      "detail": "http://localhost:5413/games/compass-maze/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2850,\"title\":\"Out of the dark\",\"detail\":\"All 3 mazes escaped. The last one took 60 steps.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2850,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"total\":3,\"count\":60}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Lost in the dark\",\"detail\":\"You ran out of steps in maze 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"n\":1}}"
     },
     {
       "name": "mobile first screen fits",

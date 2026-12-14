@@ -1,0 +1,73 @@
+{
+  "how": "毎朝、牛の群れのペースを選ぶ：並足、速足、強行。速いほど距離を稼げるが、体力と水を消耗し、嵐や猛暑でさらに悪化する。10日以内に70頭以上を連れて市場のマイル標に着こう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "その日のペースを選ぶ"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "並足 / 速足 / 強行"
+    }
+  ],
+  "hud": {
+    "day": "日",
+    "herd": "群れ"
+  },
+  "game": {
+    "day": "{day}日目",
+    "gain": {
+      "other": "+{count}マイル"
+    },
+    "cost": "体力 {str}、水 {water}",
+    "intro": "{keep}頭以上を連れて{goal}マイル地点へ。下の数字は各ペースでの今日の結果。",
+    "log": {
+      "other": "{day}日目：{pace}。{count}マイル進んだ。"
+    },
+    "winTitle": "日暮れ前に市場へ",
+    "winDetail": {
+      "other": "{miles}マイル、{count}頭で到着。"
+    },
+    "loseTitle": "群れは届かなかった",
+    "tooFew": {
+      "other": "生き残ったのは{count}頭だけ。{keep}頭必要だった。"
+    },
+    "tooSlow": {
+      "other": "{count}マイル中{miles}マイル。買い手は去った。"
+    }
+  },
+  "pace": {
+    "walk": "並足",
+    "trot": "速足",
+    "push": "強行"
+  },
+  "ground": {
+    "river": "川",
+    "dry": "乾地",
+    "pass": "峠"
+  },
+  "weather": {
+    "fair": "晴れ",
+    "heat": "猛暑",
+    "storm": "嵐"
+  },
+  "meter": {
+    "miles": "マイル /{goal}",
+    "herd": "群れ",
+    "strength": "体力",
+    "water": "水"
+  },
+  "note": {
+    "stampede": "暴走 -8。",
+    "tired": "群れが疲弊 -3。",
+    "collapse": "倒れる -6。",
+    "thirst": "渇き -10。"
+  }
+}

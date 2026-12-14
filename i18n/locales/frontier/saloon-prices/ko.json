@@ -1,0 +1,71 @@
+{
+  "how": "술 한 잔 값을 정하고 오늘 밤 살롱을 여세요. 밤마다 장부 그래프에 점이 하나씩 찍히니, 가장 많이 버는 가격을 찾아낼 수 있습니다. 서른 밤 안에 저축 목표를 달성하세요.",
+  "controls": [
+    {
+      "keys": [
+        "슬라이더",
+        "-5",
+        "+5"
+      ],
+      "action": "가격 정하기"
+    },
+    {
+      "keys": [
+        "탭",
+        "Enter"
+      ],
+      "action": "살롱 열기"
+    }
+  ],
+  "hud": {
+    "night": "밤",
+    "savings": "저축",
+    "goal": "목표"
+  },
+  "game": {
+    "chartLabel": "시험한 가격별 판매 잔 수",
+    "priceLabel": "한 잔 가격(센트)",
+    "lower": "가격 내리기",
+    "raise": "가격 올리기",
+    "open": "살롱 열기",
+    "savingsGoal": "목표까지의 저축",
+    "axisPrice": "가격(센트) →",
+    "axisSold": "하룻밤 판매 잔 수",
+    "tonight": "오늘 밤: {event}",
+    "perDrink": "한 잔 {price}",
+    "intro": "가격이 높으면 한 잔당 더 벌지만 덜 팔립니다. 밤마다 장부 그래프에 점이 하나 찍힙니다.",
+    "report": {
+      "other": "{night}번째 밤: {price}에 {count}잔 팔았습니다. 매출 {takings}, 술값 {cost}, 임대료 {rent}. 이익 {profit}."
+    },
+    "winTitle": "저축 목표 달성",
+    "winDetail": {
+      "other": "{count}일 밤 만에 {saved}를 모았습니다."
+    },
+    "loseTitle": "서른 밤, 목표 미달",
+    "loseDetail": "{goal} 중 {saved}를 모았습니다."
+  },
+  "events": {
+    "quiet": {
+      "name": "조용한 밤",
+      "note": "평소와 같은 손님들."
+    },
+    "payday": {
+      "name": "월급날",
+      "note": "주머니가 두둑합니다. 더 비싸도 냅니다."
+    },
+    "rain": {
+      "name": "비",
+      "note": "마을에 기수가 적습니다. 목마른 손님도 적습니다."
+    },
+    "cattleDrive": {
+      "name": "소몰이 행렬",
+      "note": {
+        "other": "손님은 엄청난데 재고는 {count}잔뿐입니다."
+      }
+    },
+    "rivalSale": {
+      "name": "경쟁자 반값 행사",
+      "note": "옆집 살롱이 값을 후려칩니다."
+    }
+  }
+}

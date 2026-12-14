@@ -1,0 +1,62 @@
+{
+  "how": "Chaque client dit une seule chose : les honnêtes disent toujours la vérité, les menteurs mentent toujours. Marquez chaque client Honnête ou Menteur pour que toutes les déclarations tiennent, puis vérifiez vos marques.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Marquer Honnête ou Menteur"
+    },
+    {
+      "keys": [
+        "Vérifier"
+      ],
+      "action": "Tester vos marques"
+    }
+  ],
+  "hud": {
+    "round": "Manche",
+    "strikes": "Erreurs"
+  },
+  "game": {
+    "check": "Vérifier mes marques",
+    "honest": "Honnête",
+    "liar": "Menteur",
+    "st": {
+      "isHonest": "« {a} dit la vérité. »",
+      "isLying": "« {a} ment. »",
+      "bothHonest": "« {a} et {b} disent la vérité. »",
+      "bothLying": "« {a} et {b} mentent. »",
+      "one": "« Entre {a} et {b}, un seul ment. »",
+      "same": "« {a} et {b} sont du même bord. »",
+      "atLeast": {
+        "one": "« Au moins {count} d’entre nous ment. »",
+        "many": "« Au moins {count} d’entre nous mentent. »",
+        "other": "« Au moins {count} d’entre nous mentent. »"
+      }
+    },
+    "intro": {
+      "one": "{count} client. Les honnêtes disent toujours vrai, les menteurs mentent toujours. Marquez-les tous.",
+      "many": "{count} clients. Les honnêtes disent toujours vrai, les menteurs mentent toujours. Marquez-les tous.",
+      "other": "{count} clients. Les honnêtes disent toujours vrai, les menteurs mentent toujours. Marquez-les tous."
+    },
+    "correct": "Exact. Plus de clients, plus de nœuds.",
+    "wrong": {
+      "one": "Marques justes : {right} sur {count}. Ces déclarations ne tiennent pas.",
+      "many": "Marques justes : {right} sur {count}. Ces déclarations ne tiennent pas.",
+      "other": "Marques justes : {right} sur {count}. Ces déclarations ne tiennent pas."
+    },
+    "winTitle": "Tous les menteurs démasqués",
+    "winDetail": {
+      "one": "Vous avez résolu les {rounds} manches avec {count} erreur.",
+      "many": "Vous avez résolu les {rounds} manches avec {count} erreurs.",
+      "other": "Vous avez résolu les {rounds} manches avec {count} erreurs."
+    },
+    "loseTitle": "Le shérif abandonne",
+    "loseDetail": {
+      "one": "Trois fausses accusations. Manches réussies : {cleared} sur {count}.",
+      "many": "Trois fausses accusations. Manches réussies : {cleared} sur {count}.",
+      "other": "Trois fausses accusations. Manches réussies : {cleared} sur {count}."
+    }
+  }
+}

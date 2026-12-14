@@ -1,0 +1,37 @@
+{
+  "how": "Starte die Uhr. Zwei Sekunden lang ist sie zu sehen, dann verschwindet sie. Tippe auf Stopp, wenn du glaubst, dass genau sieben Sekunden vergangen sind. Zehn Versuche; deine mittlere Abweichung muss unter 0,4 Sekunden bleiben.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Leertaste"
+      ],
+      "action": "Starten / Stoppen"
+    }
+  ],
+  "hud": {
+    "try": "Versuch",
+    "avgMiss": "Ø Abweichung"
+  },
+  "game": {
+    "watch": "Schau genau hin…",
+    "hidden": "Verborgen. Zähl weiter.",
+    "stop": "Stopp",
+    "tryPrompt": "Versuch {n} von {total}: Stoppe bei 7 Sekunden.",
+    "target": "Ziel",
+    "avgMiss": "Ø Abweichung {v} s",
+    "seconds": "{v} s",
+    "start": "Uhr starten",
+    "startTry": "Versuch {n} starten",
+    "intro": "Nach 2 Sekunden verschwindet die Uhr. Zähl im Kopf mit.",
+    "perfect": "{time} s: perfekt!",
+    "early": "{time} s: {err} s zu früh",
+    "late": "{time} s: {err} s zu spät",
+    "winTitle": "Mit der Uhr im Blut",
+    "loseTitle": "Die Zeit ist dir entglitten",
+    "summary": {
+      "one": "Mittlere Abweichung {avg} s in {count} Versuch; die Grenze liegt bei {pass} s.",
+      "other": "Mittlere Abweichung {avg} s in {count} Versuchen; die Grenze liegt bei {pass} s."
+    }
+  }
+}

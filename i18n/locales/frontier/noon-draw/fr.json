@@ -1,0 +1,36 @@
+{
+  "how": "Attendez la cloche, puis touchez Dégainer le plus vite possible. Touchez avant la cloche et vous perdez le duel. Gagnez trois duels sur cinq.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Espace"
+      ],
+      "action": "Dégainer"
+    }
+  ],
+  "hud": {
+    "duel": "Duel",
+    "won": "Gagnés"
+  },
+  "game": {
+    "bell": "CLOCHE",
+    "draw": "Dégainer",
+    "wait": "Attendez la cloche…",
+    "waitNote": "Trop tôt, et le duel est perdu.",
+    "duelWon": "Vous gagnez le duel",
+    "duelLost": "Vous perdez le duel",
+    "falseStart": "Vous avez dégainé avant la cloche. Un faux départ, c’est perdu.",
+    "times": "Vous : {you} ms. Le pistolero : {rival} ms.",
+    "now": "MAINTENANT !",
+    "drawNow": "Dégainez !",
+    "tooSlow": "Trop lent. Le pistolero a tiré le premier.",
+    "winTitle": "La main la plus rapide de la ville",
+    "loseTitle": "Il faudra des mains plus vives",
+    "summary": {
+      "one": "Vous avez gagné {wins} duel sur {count}.",
+      "many": "Vous avez gagné {wins} duels sur {count}.",
+      "other": "Vous avez gagné {wins} duels sur {count}."
+    }
+  }
+}

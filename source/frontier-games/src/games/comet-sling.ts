@@ -1,5 +1,6 @@
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
+import { canvasFont } from '../../../../i18n/src';
 
 /** Comet Sling: drag back from the comet and let go. Planets bend its path; hit the star target before you run out of launches. */
 const W = 480, H = 640, G = 2300, SUB = 3, START = { x: 70, y: 560 }, MAX_PULL = 100, POWER = 4.4;
@@ -31,11 +32,13 @@ export default function cometSling(ctx: Ctx): Instance {
   const cv = ctx.canvas(W, H), g = cv.g;
   let rand = makeRng(1), stars: [number, number, number][] = [];
   let lvl = 0, used = 0, score = 0, pull: { x: number; y: number } | null = null, dragging = false;
-  let comet = { x: START.x, y: START.y, vx: 0, vy: 0 }, flying = false, wait = -1, ft = 0, trail: [number, number][] = [], won = false, msg = '', fired = false;
+  let comet = { x: START.x, y: START.y, vx: 0, vy: 0 }, flying = false, wait = -1, ft = 0, trail: [number, number][] = [], won = false, fired = false;
+  /** Status line over the sky: a translation key, or '' for none. */
+  let msg = '';
   const L = (): (typeof LEVELS)[number] => LEVELS[lvl];
   const limit = (): number => L().par + EXTRA;
 
-  function hud(): void { ctx.hud('Sling', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Launches left', limit() - used); ctx.hud('Par', L().par); }
+  function hud(): void { ctx.hud('hud.sling', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.launchesLeft', limit() - used); ctx.hud('hud.par', L().par); }
   /** The one action: launch the comet with a velocity (what a drag-back release produces). */
   function launch(vx: number, vy: number): void {
     if (ctx.finished || flying || wait >= 0) return;
@@ -43,8 +46,8 @@ export default function cometSling(ctx: Ctx): Instance {
   }
   function endShot(e: Exclude<End, null>): void {
     flying = false; wait = 0;
-    if (e === 'hit') { won = true; score += 300 + Math.max(0, L().par + 1 - used) * 100; ctx.sfx('good'); msg = used <= L().par ? 'Under par!' : 'Hit!'; }
-    else { won = false; ctx.sfx('bad'); msg = e === 'burn' ? 'Burned up on a planet.' : 'Lost in the dark.'; }
+    if (e === 'hit') { won = true; score += 300 + Math.max(0, L().par + 1 - used) * 100; ctx.sfx('good'); msg = used <= L().par ? 'game.underPar' : 'game.hit'; }
+    else { won = false; ctx.sfx('bad'); msg = e === 'burn' ? 'game.burned' : 'game.lost'; }
   }
   function update(dt: number): void {
     if (ctx.finished) return;
@@ -59,9 +62,9 @@ export default function cometSling(ctx: Ctx): Instance {
         wait = -1;
         if (won) {
           lvl++;
-          if (lvl >= LEVELS.length) { lvl = LEVELS.length - 1; ctx.finish({ result: 'win', score, title: 'Bullseye, three times', detail: 'You slung the comet through all three skies.' }); return; }
+          if (lvl >= LEVELS.length) { lvl = LEVELS.length - 1; ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail' }); return; }
           used = 0; won = false; msg = '';
-        } else if (used >= limit()) { ctx.finish({ result: 'lose', score, title: 'Out of comets', detail: `All ${limit()} launches spent on sling ${lvl + 1}. Let a planet bend the path.` }); return; }
+        } else if (used >= limit()) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: limit(), sling: lvl + 1 } }); return; }
         comet = { x: START.x, y: START.y, vx: 0, vy: 0 }; trail = []; hud();
       }
     }
@@ -100,10 +103,10 @@ export default function cometSling(ctx: Ctx): Instance {
     // comet
     if (trail.length) { g.strokeStyle = c.rose; g.lineWidth = 3; g.globalAlpha = 0.7; g.beginPath(); trail.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.globalAlpha = 1; }
     if (!(wait >= 0 && !won)) { g.fillStyle = c.bone; g.strokeStyle = c.red; g.lineWidth = 3; g.beginPath(); g.arc(comet.x, comet.y, 9, 0, 7); g.fill(); g.stroke(); }
-    g.font = '700 15px sans-serif'; g.textAlign = 'center'; g.fillStyle = c.bone;
-    if (msg) g.fillText(msg, W / 2, 40);
-    else if (!fired && lvl === 0) { g.fillStyle = c.smoke; g.fillText('Drag back from the comet, then let go', W / 2, 40); }
-    g.fillStyle = c.ash; g.font = '600 12px sans-serif'; g.fillText('dashed rings: gravity wells', W / 2, H - 12);
+    g.font = canvasFont('700 15px sans-serif'); g.textAlign = 'center'; g.fillStyle = c.bone;
+    if (msg) g.fillText(ctx.t(msg), W / 2, 40, W - 24);
+    else if (!fired && lvl === 0) { g.fillStyle = c.smoke; g.fillText(ctx.t('game.aimHint'), W / 2, 40, W - 24); }
+    g.fillStyle = c.ash; g.font = canvasFont('600 12px sans-serif'); g.fillText(ctx.t('game.legend'), W / 2, H - 12, W - 24);
   }
   const clampPull = (x: number, y: number): { x: number; y: number } => { const dx = START.x - x, dy = START.y - y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, MAX_PULL / d); return { x: dx * k, y: dy * k }; };
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => {

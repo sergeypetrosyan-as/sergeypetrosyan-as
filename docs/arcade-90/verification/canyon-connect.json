@@ -3,8 +3,8 @@
   "title": "Canyon Connect",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:38:19.729Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:15.923Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/canyon-connect/"
+      "detail": "http://localhost:5418/games/canyon-connect/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":955,\"title\":\"Four in a line\",\"detail\":\"You beat the Greenhorn in 8 drops.\"}"
+      "detail": "{\"result\":\"win\",\"score\":955,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"rival\":\"Greenhorn\",\"count\":8}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":50,\"title\":\"The rival lines up four\",\"detail\":\"The Drifter won. Watch for three in a row.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":50,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"rival\":\"Drifter\"}}"
     },
     {
       "name": "mobile first screen fits",

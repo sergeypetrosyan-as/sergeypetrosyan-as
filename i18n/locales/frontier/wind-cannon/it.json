@@ -1,0 +1,60 @@
+{
+  "how": "Regola l’angolo e la carica di polvere, guarda dove punta la manica a vento e fai fuoco. Un colpo mancato mostra dove è caduta la palla: correggi e riprova. Colpisci ogni bersaglio con al massimo tre colpi.",
+  "controls": [
+    {
+      "keys": [
+        "Cursori"
+      ],
+      "action": "Angolo e carica"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "↑",
+        "↓",
+        "Spazio"
+      ],
+      "action": "Angolo, carica, fuoco"
+    }
+  ],
+  "hud": {
+    "target": "Bersaglio",
+    "shots": "Colpi rimasti",
+    "wind": "Vento"
+  },
+  "game": {
+    "sceneAria": "Cannone, bersaglio e manica a vento",
+    "angle": "Angolo",
+    "charge": "Carica",
+    "fire": "Fuoco",
+    "windsock": "{arrow} Vento {n}",
+    "calm": "Calma",
+    "intro": "Regola angolo e carica, poi Fuoco. Una croce segna dove cade ogni colpo.",
+    "readWind": "Bersaglio {n}: guarda la manica a vento prima di sparare.",
+    "inFlight": "Palla di cannone in volo…",
+    "hit": {
+      "one": "Centro pieno! {count} colpo di scorta vale {points}.",
+      "many": "Centro pieno! {count} colpi di scorta valgono {points}.",
+      "other": "Centro pieno! {count} colpi di scorta valgono {points}."
+    },
+    "missWall": "La palla si è schiantata sul muro. Tira più a campanile.",
+    "missFar": "Troppo lungo.",
+    "missShort": "Caduta {d} prima del bersaglio.",
+    "missLong": "Caduta {d} oltre il bersaglio.",
+    "windPush": "Il vento la spinge.",
+    "shotsLeft": {
+      "one": "Resta {count} colpo. Correggi e spara ancora.",
+      "many": "Restano {count} colpi. Correggi e spara ancora.",
+      "other": "Restano {count} colpi. Correggi e spara ancora."
+    },
+    "winTitle": "Tutti i bersagli abbattuti",
+    "winDetail": {
+      "one": "Hai colpito il {count} bersaglio.",
+      "many": "Hai colpito tutti i {count} bersagli.",
+      "other": "Hai colpito tutti i {count} bersagli."
+    },
+    "loseTitle": "Polvere finita",
+    "loseDetail": "Tre colpi a vuoto sul bersaglio {n}."
+  }
+}

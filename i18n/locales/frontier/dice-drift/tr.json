@@ -1,0 +1,51 @@
+{
+  "how": "Zarı oraya devirmek için yanındaki bir kareye dokun. Numaralı işaretlere sırayla ulaş; üst yüz her işaretin istediği sayıyı göstermeli. Hamlelerin bitmeden yetiş.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Zarı komşu kareye devir"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Zarı devir"
+    }
+  ],
+  "hud": {
+    "map": "Harita",
+    "rollsLeft": "Hamle",
+    "marks": "İşaret"
+  },
+  "game": {
+    "undo": "Hamleyi geri al",
+    "rollUp": "Yukarı devir",
+    "rollDown": "Aşağı devir",
+    "rollRight": "Sağa devir",
+    "rollLeft": "Sola devir",
+    "cellAria": "Satır {row}, sütun {col}",
+    "markTitle": "İşaret {mark}: üstte {face}",
+    "dieAria": "Zar, üstte {face}",
+    "top": "Üst {face}",
+    "north": "Kuzey {face}",
+    "east": "Doğu {face}",
+    "next": "Sıradaki: {mark}. işaret üstte {face} istiyor. Karşılıklı yüzlerin toplamı 7’dir.",
+    "allMarks": "Bütün işaretlere ulaşıldı.",
+    "winTitle": "Zar tam isabet",
+    "winDetail": {
+      "one": "{count} haritanın hepsi tamamlandı.",
+      "other": "{count} haritanın hepsi tamamlandı."
+    },
+    "loseTitle": "Hamle kalmadı",
+    "loseDetail": {
+      "one": "Harita {map}: {count} işaretin {reached} tanesine ulaşıldı.",
+      "other": "Harita {map}: {count} işaretin {reached} tanesine ulaşıldı."
+    }
+  }
+}

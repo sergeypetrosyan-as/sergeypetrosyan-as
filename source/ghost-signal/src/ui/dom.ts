@@ -1,4 +1,5 @@
 // Tiny DOM helpers, modal stack with focus trap, and toasts.
+import { onLangChange, t } from '../i18n.ts';
 
 type Child = string | number | Node | null | undefined | false | Child[];
 type Attrs = Record<string, string | number | boolean | null | undefined | ((e: Event) => void)>;
@@ -35,6 +36,9 @@ export interface Modal {
   close: () => void;
   onKey?: (e: KeyboardEvent) => boolean;
   closable: boolean;
+  /** Re-translates the modal's content after a language change (without closing it). */
+  refresh?: () => void;
+  label?: string | (() => string);
 }
 const stack: Modal[] = [];
 let returnFocus: (HTMLElement | null)[] = [];
@@ -62,13 +66,15 @@ export function initModals(overlay: HTMLElement, app: HTMLElement, change: () =>
 export const modalOpen = (): boolean => stack.length > 0;
 export const topModal = (): Modal | undefined => stack[stack.length - 1];
 
-export function openModal(content: HTMLElement, opts: { closable?: boolean; onClose?: () => void; onKey?: (e: KeyboardEvent) => boolean; wide?: boolean; cls?: string; label?: string } = {}): Modal {
+const labelOf = (l: string | (() => string) | undefined): string => (typeof l === 'function' ? l() : l ?? t('ui.dialog'));
+
+export function openModal(content: HTMLElement, opts: { closable?: boolean; onClose?: () => void; onKey?: (e: KeyboardEvent) => boolean; wide?: boolean; cls?: string; label?: string | (() => string); refresh?: () => void } = {}): Modal {
   const closable = opts.closable !== false;
-  const root = h('div', { class: 'modal-layer ' + (opts.cls ?? ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.label ?? 'Dialog' });
+  const root = h('div', { class: 'modal-layer ' + (opts.cls ?? ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': labelOf(opts.label) });
   const panel = h('div', { class: 'modal' + (opts.wide ? ' wide' : '') }, content);
   root.appendChild(panel);
   const m: Modal = {
-    root, closable, onKey: opts.onKey,
+    root, closable, onKey: opts.onKey, refresh: opts.refresh, label: opts.label,
     close: () => {
       const i = stack.indexOf(m);
       if (i < 0) return;
@@ -98,6 +104,14 @@ export function openModal(content: HTMLElement, opts: { closable?: boolean; onCl
   return m;
 }
 export function closeAllModals(): void { while (stack.length) stack[stack.length - 1].close(); }
+
+// Language switch: every open modal re-translates in place; nothing closes, nothing resets.
+onLangChange(() => {
+  for (const m of [...stack]) {
+    m.root.setAttribute('aria-label', labelOf(m.label));
+    try { m.refresh?.(); } catch (err) { console.error(err); }
+  }
+});
 
 // ------------------------------------------------------------------ toasts and live region
 let toastHost: HTMLElement | null = null;

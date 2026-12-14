@@ -7,6 +7,8 @@ import { MaterialSet, PALETTE, timeUniform, type GlowColor } from './materials.t
 import { glowTexture, signTexture } from './textures.ts';
 import { mesaTexture, moonTexture, starTexture } from './frontier.ts';
 import type { QualityPreset } from './quality.ts';
+import { onLangChange } from '../../../../i18n/src';
+import { signText } from '../ui/i18n.ts';
 
 const CONTAINER_MATS = new Set<SurfaceMat>(['containerCyan', 'containerMagenta', 'containerSteel', 'containerAmber']);
 
@@ -33,6 +35,9 @@ export class ArenaView {
   private cpRingMat: THREE.ShaderMaterial | null = null;
   private cpBeamMat: THREE.ShaderMaterial | null = null;
   private readonly arena: ArenaDef;
+  /** Painted signs whose lettering follows the active language (DOCK 07 → ДОК 07). */
+  private readonly signs: Array<{ mat: THREE.MeshBasicMaterial; text: string; color: string }> = [];
+  private readonly offLang: () => void;
 
   constructor(arena: ArenaDef, env: THREE.Texture | null, quality: QualityPreset, showControlPoint: boolean) {
     this.arena = arena;
@@ -44,6 +49,12 @@ export class ArenaView {
     this.buildSpawnPads();
     if (showControlPoint) this.buildControlPoint();
     this.buildPickups();
+    this.offLang = onLangChange(() => {
+      for (const s of this.signs) {
+        s.mat.map = signTexture(signText(s.text), s.color);
+        s.mat.needsUpdate = true;
+      }
+    });
   }
 
   private track<T extends THREE.BufferGeometry>(g: T): T {
@@ -243,7 +254,8 @@ export class ArenaView {
       case 'sign': {
         // Painted lettering: bone, blush or tan on a night plank (readable, never mystical western).
         const color = { cyan: '#F1EDE7', magenta: '#EEB9B9', amber: '#D3B9B7' }[d.color];
-        const mat = this.mats.track(new THREE.MeshBasicMaterial({ map: signTexture(d.text, color), toneMapped: false, color: new THREE.Color(1.15, 1.15, 1.15) }));
+        const mat = this.mats.track(new THREE.MeshBasicMaterial({ map: signTexture(signText(d.text), color), toneMapped: false, color: new THREE.Color(1.15, 1.15, 1.15) }));
+        this.signs.push({ mat, text: d.text, color });
         const plane = new THREE.Mesh(this.track(new THREE.PlaneGeometry(d.w, d.h)), mat);
         plane.position.set(d.x, d.y, d.z);
         plane.rotation.y = d.yaw;
@@ -486,6 +498,7 @@ export class ArenaView {
   }
 
   dispose(): void {
+    this.offLang();
     this.group.removeFromParent();
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;

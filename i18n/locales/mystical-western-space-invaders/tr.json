@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Sergey Petrosyan’dan, sınır gözlemevi havasında bir Space Invaders mini oyunu."
+  },
+  "topbar": {
+    "status": "Sistem çevrimiçi",
+    "soundToggle": "Sesi aç/kapat"
+  },
+  "intro": {
+    "miniGame": "Mini oyun {number}",
+    "subtitle": "Hattı savun. Rekoru kovala. Sinyali canlı tut."
+  },
+  "layout": {
+    "gameArea": "Oyun alanı ve skor tablosu"
+  },
+  "hud": {
+    "wave": "Dalga",
+    "lives": "Can"
+  },
+  "canvas": {
+    "label": "Space Invaders oyunu. Sol ve sağ ok tuşlarıyla hareket et, Boşluk tuşuyla ateş et."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Gelen iletim",
+      "title": "Hazır mısın, pilot?",
+      "text": "Gemini hareket ettir, istilacılardan kaç ve olabildiğince uzun dayan.",
+      "button": "Göreve başla"
+    },
+    "won": {
+      "eyebrow": "Görev tamamlandı",
+      "title": "Dalga püskürtüldü!",
+      "text": "{wave}. dalga püskürtüldü. Filo geri çekiliyor — yeni bir oyuna hazır mısın?"
+    },
+    "lost": {
+      "eyebrow": "Görev başarısız",
+      "title": "Sinyal kayboldu",
+      "text": "Son skor: {score}. Hattın sana ihtiyacı var, pilot."
+    },
+    "keyHint": "Hareket <kbd>←</kbd> <kbd>→</kbd> veya <kbd>A</kbd> <kbd>D</kbd> · Ateş <kbd>Boşluk</kbd>"
+  },
+  "legend": {
+    "ship": "Gemin",
+    "invaders": "İstilacılar",
+    "note": "Hatta ulaşmalarına izin verme"
+  },
+  "controls": {
+    "label": "Dokunmatik kontroller",
+    "left": "Sola git",
+    "right": "Sağa git",
+    "fire": "Ateş"
+  },
+  "brief": {
+    "title": "Görev brifingi",
+    "text": "Bilinmeyen bir filo yaklaşıyor. Önleyicinin kumandasını al ve istilacılar hattı yarmadan her dalgayı püskürt.",
+    "objective": "Hedef",
+    "objectiveValue": "Dalgaları püskürt",
+    "threat": "Tehdit seviyesi",
+    "threatValue": "Kritik",
+    "controls": "Kontroller",
+    "controlsValue": "Klavye / dokunma"
+  },
+  "leaderboard": {
+    "title": "Yerel skor tablosu",
+    "note": "Bu cihazdaki en iyi oyunların.",
+    "empty": "Henüz oyun yok. Tarih yaz.",
+    "pilot": "Pilot",
+    "clear": "Yerel skorları sil",
+    "confirmClear": "Bu cihazdaki yerel skor tablosu silinsin mi?"
+  },
+  "tip": {
+    "title": "Pilot ipucu",
+    "text": "Hareket etmeyi bırakma. Duran hedef kolay hedeftir."
+  },
+  "footer": {
+    "tagline": "Temiz kod sevgisiyle yapıldı."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "how": "Toca o arrastra para mandar al perro. El ganado huye de él, así que colócate detrás de la manada y empuja a los novillos por la puerta hasta el corral antes de que se acabe el tiempo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Arrastrar"
+      ],
+      "action": "Mandar al perro allí"
+    }
+  ],
+  "hud": {
+    "herd": "Manada",
+    "penned": "En el corral",
+    "time": "Tiempo"
+  },
+  "game": {
+    "pen": "CORRAL",
+    "hint": "Toca o arrastra: el perro corre hacia allí",
+    "winTitle": "Todos los novillos en el corral",
+    "winSummary": {
+      "one": "Encerraste {count} manada.",
+      "many": "Encerraste las {count} manadas.",
+      "other": "Encerraste las {count} manadas."
+    },
+    "loseTitle": "Se acabó el tiempo",
+    "loseSummary": {
+      "one": "Manada {herd}: {penned} de {count} novillo llegó al corral.",
+      "many": "Manada {herd}: {penned} de {count} novillos llegaron al corral.",
+      "other": "Manada {herd}: {penned} de {count} novillos llegaron al corral."
+    }
+  }
+}

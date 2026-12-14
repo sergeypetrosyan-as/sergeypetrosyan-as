@@ -1,0 +1,42 @@
+{
+  "how": "Her satır ve sütundaki sayılar demir dizilerinin uzunluklarını verir. Hangi karelerin dolu olması gerektiğini bul, onlara damga vur ve kesin boş olanları işaretle.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Kareye damga vur veya işaretle"
+    },
+    {
+      "keys": [
+        "Damga",
+        "İşaretle"
+      ],
+      "action": "Araç değiştir"
+    }
+  ],
+  "hud": {
+    "brand": "Damga",
+    "mistakes": "Hata",
+    "time": "Süre",
+    "seconds": "{s} sn"
+  },
+  "game": {
+    "toolBrand": "Damga",
+    "toolMark": "Boş işaretle",
+    "cellOpen": "Satır {row}, sütun {col}: açık",
+    "cellBranded": "Satır {row}, sütun {col}: damgalı",
+    "cellEmpty": "Satır {row}, sütun {col}: boş işaretli",
+    "rules": "Sayılar her satır ve sütundaki dolu dizilerin uzunluklarıdır. Üstü çizili sayılar tamamlanmıştır.",
+    "wasIron": "O kare demirdi: açıldı.",
+    "wasEmpty": "O kare boştu: işaretlendi.",
+    "branded": "Damgalandı!",
+    "loseTitle": "Demir soğudu",
+    "loseSummary": "{brand}. damgada üç yanlış kare. Dizilerden çıkarım yap, tahmin etme.",
+    "winTitle": "Bütün damgalar vuruldu",
+    "winSummary": {
+      "one": "Üç damga {seconds} saniyede, {count} hata.",
+      "other": "Üç damga {seconds} saniyede, {count} hata."
+    }
+  }
+}

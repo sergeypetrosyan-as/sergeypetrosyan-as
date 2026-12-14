@@ -21,9 +21,8 @@ export function restart(el: Element, cls: string): void {
   el.classList.add(cls);
 }
 
-export function money(n: number): string {
-  return `$${Math.round(n).toLocaleString('en-US')}`;
-}
+/** Dollar amounts with the active language's digits and grouping. */
+export { money } from '../i18n';
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);

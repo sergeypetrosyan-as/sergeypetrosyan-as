@@ -1,0 +1,43 @@
+{
+  "how": "Compra le merci dove costano poco, poi cavalca fino a un accampamento a un giorno di distanza dove si vendono care. Le frecce mostrano come si muoverà il prezzo domani. Raggiungi l’obiettivo di fortuna in trenta giorni.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Compra, vendi o cavalca verso un accampamento illuminato"
+    }
+  ],
+  "hud": {
+    "day": "Giorno",
+    "cash": "Contanti",
+    "cargo": "Carico",
+    "goal": "Obiettivo"
+  },
+  "game": {
+    "goods": {
+      "flour": "Farina",
+      "hides": "Pelli",
+      "whiskey": "Whisky",
+      "silver": "Argento"
+    },
+    "wait": "Aspetta un giorno qui",
+    "pricesAria": "Prezzi di oggi in tutti gli accampamenti",
+    "youAreAt": "Sei a {camp}",
+    "rideTo": "Cavalca verso {camp}",
+    "tooFar": "Troppo lontano: {camp}",
+    "all": "Tutto",
+    "max": "Mass.",
+    "sellAllAria": "Vendi tutto: {good}",
+    "sellOneAria": "Vendi un’unità: {good}",
+    "buyOneAria": "Compra un’unità: {good}",
+    "buyMaxAria": "Compra il massimo: {good}",
+    "today": "Oggi",
+    "lastDay": "Ultimo giorno: qualsiasi mossa chiude la stagione e vende qui il tuo carico.",
+    "tip": "Le frecce mostrano il prezzo di domani. Compra basso dove scende e cavalca verso un accampamento dove sale.",
+    "winTitle": "Fortuna da febbre dell’oro",
+    "loseTitle": "Obiettivo mancato",
+    "summary": "Hai chiuso la stagione con ${final}; l’obiettivo era ${target}."
+  }
+}

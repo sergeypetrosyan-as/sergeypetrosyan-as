@@ -13,8 +13,8 @@ export default function starSweep(ctx: Ctx): Instance {
   let longFired = false, pressTok = 0;
   const N = (): number => SKIES[sky].n;
 
-  const grid = h('div', { class: 'ss-grid', role: 'grid', 'aria-label': 'Night sky' });
-  const modeBtn = h('button', { class: 'mw-chip', type: 'button', 'aria-pressed': 'false', 'data-mode': '' }, 'Mode: Reveal');
+  const grid = ctx.bindAttr(h('div', { class: 'ss-grid', role: 'grid' }), 'aria-label', 'game.skyAria');
+  const modeBtn = ctx.bind(h('button', { class: 'mw-chip', type: 'button', 'aria-pressed': 'false', 'data-mode': '' }), 'game.modeReveal');
   const note = h('p', { class: 'mw-note ss-note', role: 'status' });
   const style = h('style', null, `
     .ss-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:420px;margin:auto}
@@ -38,16 +38,19 @@ export default function starSweep(ctx: Ctx): Instance {
     return out;
   };
   function hud(): void {
-    ctx.hud('Sky', `${sky + 1}/${SKIES.length}`);
-    ctx.hud('Stars left', SKIES[sky].stars - cells.filter((c) => c.mark).length);
-    ctx.hud('Time', Math.floor(time) + 's');
+    ctx.hud('hud.sky', `${sky + 1}/${SKIES.length}`);
+    ctx.hud('hud.starsLeft', SKIES[sky].stars - cells.filter((c) => c.mark).length);
+    ctx.hud('hud.time', ctx.t('hud.seconds', { n: Math.floor(time) }));
   }
+  ctx.onLang(() => { if (cells.length) hud(); });
   function paint(i: number, reveal = false): void {
     const c = cells[i], b = btns[i];
     b.className = 'ss-cell' + (c.open ? ' open' : c.mark ? ' mark' : '') + (reveal && c.mine && !c.open ? ' shown' : '');
     b.dataset.n = String(c.adj);
     b.textContent = c.open ? (c.mine ? '✹' : String(c.adj)) : c.mark ? '★' : reveal && c.mine ? '★' : '';
-    b.setAttribute('aria-label', `Cell ${(i % N()) + 1},${((i / N()) | 0) + 1}: ${c.open ? (c.mine ? 'star' : c.adj + ' neighbouring stars') : c.mark ? 'marked' : 'hidden'}`);
+    const at = { x: (i % N()) + 1, y: ((i / N()) | 0) + 1 };
+    if (c.open && !c.mine) ctx.bindAttr(b, 'aria-label', 'game.cell.open', { ...at, count: c.adj });
+    else ctx.bindAttr(b, 'aria-label', c.open ? 'game.cell.star' : c.mark ? 'game.cell.marked' : 'game.cell.hidden', at);
   }
   function build(): void {
     const n = N();
@@ -65,7 +68,7 @@ export default function starSweep(ctx: Ctx): Instance {
       return b;
     });
     cells.forEach((_, i) => paint(i));
-    note.textContent = 'Tap a cell to uncover it. A number counts the stars touching it. Hold, or use Mode, to mark a star.';
+    ctx.bind(note, 'game.intro');
     hud();
   }
   function place(safe: number): void {
@@ -88,13 +91,13 @@ export default function starSweep(ctx: Ctx): Instance {
     cells.forEach((_, k) => paint(k, true));
     btns[i].className = 'ss-cell open boom'; btns[i].textContent = '✹';
     ctx.sfx('bad');
-    ctx.finish({ result: 'lose', score, title: 'A star burned you', detail: `You touched a hidden star on sky ${sky + 1}. Clue numbers tell where they are not.` });
+    ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { sky: sky + 1 } });
   }
   function checkClear(): void {
     if (cells.some((c) => !c.mine && !c.open)) return;
     score += 300 + Math.max(0, 200 - Math.floor(time)) + sky * 100;
     ctx.sfx('good');
-    if (sky + 1 >= SKIES.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'The sky is clear', detail: `All ${SKIES.length} skies swept without a burn.` }); return; }
+    if (sky + 1 >= SKIES.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: SKIES.length } }); return; }
     sky++; build();
   }
   /** Main action: uncover a cell (or chord a satisfied number). */
@@ -122,13 +125,13 @@ export default function starSweep(ctx: Ctx): Instance {
   }
   modeBtn.addEventListener('click', () => {
     marking = !marking; modeBtn.setAttribute('aria-pressed', String(marking));
-    modeBtn.textContent = marking ? 'Mode: Mark stars' : 'Mode: Reveal';
+    ctx.bind(modeBtn, marking ? 'game.modeMark' : 'game.modeReveal');
   });
   ctx.loop((dt) => { if (started && !ctx.finished) { time += dt; if (Math.floor(time) !== Math.floor(time - dt)) hud(); } }, () => {});
 
   return {
     destroy() { /* released by the shell */ },
-    reset(seed) { rand = makeRng(seed); sky = 0; score = 0; marking = false; modeBtn.setAttribute('aria-pressed', 'false'); modeBtn.textContent = 'Mode: Reveal'; build(); },
+    reset(seed) { rand = makeRng(seed); sky = 0; score = 0; marking = false; modeBtn.setAttribute('aria-pressed', 'false'); ctx.bind(modeBtn, 'game.modeReveal'); build(); },
     probe: () => ({ sky, score, open: cells.filter((c) => c.open).length, marks: cells.filter((c) => c.mark).length }),
     play(kind: Result) {
       for (let g = 0; g < 10 && !ctx.finished; g++) {

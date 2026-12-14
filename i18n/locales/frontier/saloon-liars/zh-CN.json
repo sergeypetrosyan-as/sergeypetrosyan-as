@@ -1,0 +1,52 @@
+{
+  "how": "每位酒客只说一句话：老实人永远说真话，骗子永远说假话。把每个人标为“老实人”或“骗子”，让所有说法都对得上，然后检验你的标记。",
+  "controls": [
+    {
+      "keys": [
+        "点击"
+      ],
+      "action": "标记老实人或骗子"
+    },
+    {
+      "keys": [
+        "检验"
+      ],
+      "action": "检验你的标记"
+    }
+  ],
+  "hud": {
+    "round": "回合",
+    "strikes": "失误"
+  },
+  "game": {
+    "check": "检验标记",
+    "honest": "老实人",
+    "liar": "骗子",
+    "st": {
+      "isHonest": "“{a}是老实人。”",
+      "isLying": "“{a}是骗子。”",
+      "bothHonest": "“{a}和{b}都是老实人。”",
+      "bothLying": "“{a}和{b}都是骗子。”",
+      "one": "“{a}和{b}之中恰好有一个是骗子。”",
+      "same": "“{a}和{b}是同一路人。”",
+      "atLeast": {
+        "other": "“我们当中至少有 {count} 个骗子。”"
+      }
+    },
+    "intro": {
+      "other": "{count} 位酒客。老实人永远说真话，骗子永远说假话。把他们全部标出来。"
+    },
+    "correct": "正确。人越多，越难理清。",
+    "wrong": {
+      "other": "{count} 个标记中对了 {right} 个。这组说法对不上。"
+    },
+    "winTitle": "骗子无所遁形",
+    "winDetail": {
+      "other": "你完成了全部 {rounds} 个回合，失误 {count} 次。"
+    },
+    "loseTitle": "警长不干了",
+    "loseDetail": {
+      "other": "三次冤枉好人。你通过了 {count} 个回合中的 {cleared} 个。"
+    }
+  }
+}

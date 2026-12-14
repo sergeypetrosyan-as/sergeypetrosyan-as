@@ -1,0 +1,47 @@
+{
+  "how": "Il labirinto è al buio. Muoviti con le frecce o toccando accanto alla tua pedina; i muri compaiono quando sei già stato in una casella. L’ago della bussola punta all’uscita. Fuggi da tre labirinti prima di finire i passi.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Fai un passo"
+    },
+    {
+      "keys": [
+        "Tocca accanto a te"
+      ],
+      "action": "Fai un passo da quella parte"
+    }
+  ],
+  "hud": {
+    "maze": "Labirinto",
+    "stepsLeft": "Passi rimasti"
+  },
+  "dir": {
+    "n": "a nord",
+    "ne": "a nord-est",
+    "e": "a est",
+    "se": "a sud-est",
+    "s": "a sud",
+    "sw": "a sud-ovest",
+    "w": "a ovest",
+    "nw": "a nord-ovest"
+  },
+  "game": {
+    "exit": "USCITA ▶",
+    "exitLies": "L’uscita è {dir}",
+    "steps": "Passi {steps} / {budget}. I muri si vedono dove sei già passato.",
+    "winTitle": "Fuori dal buio",
+    "winDetail": {
+      "one": "Sei fuggito da tutti i {total} labirinti. L’ultimo ha richiesto {count} passo.",
+      "many": "Sei fuggito da tutti i {total} labirinti. L’ultimo ha richiesto {count} passi.",
+      "other": "Sei fuggito da tutti i {total} labirinti. L’ultimo ha richiesto {count} passi."
+    },
+    "loseTitle": "Perso nel buio",
+    "loseDetail": "Hai finito i passi nel labirinto {n}."
+  }
+}

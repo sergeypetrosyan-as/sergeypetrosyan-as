@@ -4,11 +4,11 @@ import type { Ctx, Instance } from '../core/types';
 
 /** Observatory Power: split a failing battery between lamp, motor and cooling for one night. Keep light, aim and heat inside their bands until dawn. */
 const NIGHT = 60;
-const NAMES = ['Lamp', 'Motor', 'Cooling'];
-const GAUGES = ['Light', 'Aim', 'Heat'];
+/** Display keys for the three loads and their gauges (index 0 lamp/light, 1 motor/aim, 2 cooling/heat). */
+const LOADS = ['lamp', 'motor', 'cooling'];
+const GAUGES = ['light', 'aim', 'heat'];
 const GLYPH = ['☀', '⚙', '❄'];
 type Ev = { at: number; kind: 'cloud' | 'wind' | 'heat' };
-const KIND_TEXT = { cloud: 'Cloud bank: the lamp must burn brighter', wind: 'Gale: the dome needs a stronger motor', heat: 'Heat wave: the room runs hotter' };
 
 export default function observatoryPower(ctx: Ctx): Instance {
   let rand = makeRng(1);
@@ -48,13 +48,22 @@ export default function observatoryPower(ctx: Ctx): Instance {
     .op-btns .mw-btn{min-width:44px;min-height:44px;padding:0;font-size:1.3rem}
     .op-supply{text-align:center;font:600 .95rem var(--mw-font-slab);color:var(--mw-bone)}
   `);
-  const moon = h('i', { class: 'op-moon' }), banner = h('p', { class: 'op-banner', role: 'status' });
+  const moon = h('i', { class: 'op-moon' }), bannerLabel = h('b'), bannerText = h('span');
+  const banner = h('p', { class: 'op-banner', role: 'status' }, bannerLabel, ' ', bannerText);
+  let bannerNow = '';
+  /** Banner = optional bold lead-in key + a sentence key; rebound only when either changes, then kept live. */
+  function setBanner(label: string, text: string): void {
+    if (bannerNow === `${label}|${text}`) return;
+    bannerNow = `${label}|${text}`;
+    bannerLabel.hidden = !label; if (label) ctx.bind(bannerLabel, label);
+    ctx.bind(bannerText, text);
+  }
   const supplyEl = h('div', { class: 'op-supply' });
   const cols = [0, 1, 2].map((i) => {
-    const band = h('div', { class: 'op-band' }), needle = h('div', { class: 'op-need' }), state = h('div', { class: 'op-state' }), lvl = h('div', { class: 'op-lvl', 'aria-hidden': 'true' }, ...Array.from({ length: 6 }, () => h('i')));
-    const col = h('div', { class: 'op-col' }, h('div', { class: 'op-name' }, `${GLYPH[i]} ${GAUGES[i]}`), h('div', { class: 'op-bar' }, band, needle), state, h('div', { class: 'op-name', style: { fontWeight: '600' } }, NAMES[i]), lvl,
-      h('div', { class: 'op-btns' }, h('button', { class: 'mw-btn', type: 'button', 'data-load': i, 'data-dir': -1, 'aria-label': `Less power to ${NAMES[i]}`, onclick: () => adjust(i, -1) }, '−'), h('button', { class: 'mw-btn', type: 'button', 'data-load': i, 'data-dir': 1, 'aria-label': `More power to ${NAMES[i]}`, onclick: () => adjust(i, 1) }, '+')));
-    return { col, band, needle, state, lvl };
+    const band = h('div', { class: 'op-band' }), needle = h('div', { class: 'op-need' }), state = h('div', { class: 'op-state' }), stateKey = '', lvl = h('div', { class: 'op-lvl', 'aria-hidden': 'true' }, ...Array.from({ length: 6 }, () => h('i')));
+    const col = h('div', { class: 'op-col' }, h('div', { class: 'op-name' }, `${GLYPH[i]} `, ctx.text(`game.gauge.${GAUGES[i]}`)), h('div', { class: 'op-bar' }, band, needle), state, h('div', { class: 'op-name', style: { fontWeight: '600' } }, ctx.text(`game.load.${LOADS[i]}`)), lvl,
+      h('div', { class: 'op-btns' }, ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-load': i, 'data-dir': -1, onclick: () => adjust(i, -1) }, '−'), 'aria-label', `game.less.${LOADS[i]}`), ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-load': i, 'data-dir': 1, onclick: () => adjust(i, 1) }, '+'), 'aria-label', `game.more.${LOADS[i]}`)));
+    return { col, band, needle, state, stateKey, lvl };
   });
   ctx.root.append(style, h('div', { class: 'op' }, h('div', { class: 'op-sky', 'aria-hidden': 'true' }, moon, h('div', { class: 'op-dawn' })), banner, h('div', { class: 'op-cols' }, cols.map((c) => c.col)), supplyEl));
 
@@ -68,15 +77,15 @@ export default function observatoryPower(ctx: Ctx): Instance {
   function update(dt: number): void {
     if (ctx.finished) return;
     t += dt;
-    while (alloc[0] + alloc[1] + alloc[2] > supplyAt(t)) { const m = alloc.indexOf(Math.max(...alloc)); alloc[m]--; notice = 'Brownout: the battery weakens and a load was trimmed.'; ctx.sfx('bad'); }
+    while (alloc[0] + alloc[1] + alloc[2] > supplyAt(t)) { const m = alloc.indexOf(Math.max(...alloc)); alloc[m]--; notice = 'game.brownout'; ctx.sfx('bad'); }
     const ss = steady(alloc, t), rate = [0.9, 0.9, 0.4], b = bands(t);
     let out = 0;
     for (let i = 0; i < 3; i++) { g[i] += (ss[i] - g[i]) * Math.min(1, rate[i] * dt); if (g[i] < b[i][0] || g[i] > b[i][1]) out++; }
     strain = out ? Math.min(100, strain + 14 * dt) : Math.max(0, strain - 8 * dt);
     const nextEv = events.find((e) => e.at > t && e.at - t < 3), cur = active(t);
-    banner.innerHTML = cur ? `<b>Now:</b> ${KIND_TEXT[cur.kind]}.` : nextEv ? `<b>Incoming:</b> ${KIND_TEXT[nextEv.kind]}.` : notice || 'Calm sky. Keep every gauge in its hatched band.';
-    if (strain >= 100) { ctx.finish({ result: 'lose', score: Math.round(t * 10), title: 'The night won', detail: `A gauge stayed out of band too long at ${Math.round(t)} s of ${NIGHT}.` }); draw(); return; }
-    if (t >= NIGHT) { ctx.finish({ result: 'win', score: 400 + Math.round((100 - strain) * 2), title: 'Dawn at the observatory', detail: 'The lamp, motor and cooling held all night.' }); }
+    if (cur) setBanner('game.now', `game.event.${cur.kind}`); else if (nextEv) setBanner('game.incoming', `game.event.${nextEv.kind}`); else setBanner('', notice || 'game.calm');
+    if (strain >= 100) { ctx.finish({ result: 'lose', score: Math.round(t * 10), title: 'game.loseTitle', detail: 'game.loseDetail', params: { time: Math.round(t), night: NIGHT } }); draw(); return; }
+    if (t >= NIGHT) { ctx.finish({ result: 'win', score: 400 + Math.round((100 - strain) * 2), title: 'game.winTitle', detail: 'game.winDetail' }); }
     draw();
   }
   function draw(): void {
@@ -86,12 +95,13 @@ export default function observatoryPower(ctx: Ctx): Instance {
       c.band.style.bottom = `${b[i][0]}%`; c.band.style.height = `${b[i][1] - b[i][0]}%`;
       c.needle.style.bottom = `${Math.max(0, Math.min(100, g[i]))}%`;
       c.col.classList.toggle('out', out);
-      c.state.textContent = out ? (g[i] < b[i][0] ? '▼ TOO LOW' : '▲ TOO HIGH') : 'In band';
+      const sk = out ? (g[i] < b[i][0] ? 'game.tooLow' : 'game.tooHigh') : 'game.inBand';
+      if (sk !== c.stateKey) { c.stateKey = sk; ctx.bind(c.state, sk); }
       c.lvl.childNodes.forEach((n, k) => (n as HTMLElement).classList.toggle('on', k < alloc[i]));
     });
     moon.style.left = `${Math.min(100, (t / NIGHT) * 100)}%`;
-    supplyEl.textContent = `Battery output ${alloc[0] + alloc[1] + alloc[2]} / ${supplyAt(t)}`;
-    ctx.hud('Until dawn', `${Math.max(0, Math.ceil(NIGHT - t))} s`); ctx.hud('Strain', `${Math.round(strain)}%`);
+    ctx.bind(supplyEl, 'game.battery', { used: alloc[0] + alloc[1] + alloc[2], supply: supplyAt(t) });
+    ctx.hud('hud.untilDawn', ctx.t('game.seconds', { s: Math.max(0, Math.ceil(NIGHT - t)) })); ctx.hud('hud.strain', `${Math.round(strain)}%`);
   }
   ctx.loop(update, draw);
 

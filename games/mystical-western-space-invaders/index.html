@@ -6,38 +6,48 @@
   <meta name="theme-color" content="#150607">
   <meta name="description" content="A frontier-observatory Space Invaders mini-game by Sergey Petrosyan.">
   <title>Mystical Western Space Invaders | Sergey Petrosyan</title>
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/favicon-nB3lYBkf.svg" type="image/svg+xml" />
   <link rel="preload" href="./fonts/rye-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <script>
+    // The source folder is also served by GitHub Pages; send visitors to the built game.
+    if (location.hostname.endsWith('github.io') && location.pathname.includes('/source/mystical-western-space-invaders')) {
+      location.replace(location.pathname.replace(/source\/mystical-western-space-invaders\/?.*$/, 'games/mystical-western-space-invaders/'));
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/index-CxDDGTu7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbuzvvGn.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">
+      <a class="brand" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE" data-i18n-attr="aria-label:common:nav.backToArcade">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>MYSTICAL WESTERN<span class="brand-accent">ARCADE</span></span>
+        <span dir="ltr">MYSTICAL WESTERN<span class="brand-accent">ARCADE</span></span>
       </a>
-      <div class="top-status"><span class="status-dot"></span> SYSTEM ONLINE</div>
-      <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+      <div class="top-status"><span class="status-dot"></span> <span data-i18n="topbar.status">SYSTEM ONLINE</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle sound" data-i18n-attr="aria-label:topbar.soundToggle">♫ <span id="soundLabel">Sound off</span></button>
+        <div class="lang-slot" id="langSlot"></div>
+      </div>
     </header>
 
     <section class="intro">
-      <p class="eyebrow">SERGEY PETROSYAN <span>/</span> MINI GAME 001</p>
+      <p class="eyebrow">SERGEY PETROSYAN <span>/</span> <bdi class="eyebrow-text" data-i18n="intro.miniGame" data-i18n-params='{"number":"001"}'>MINI GAME 001</bdi></p>
       <h1>MYSTICAL WESTERN <span>SPACE</span><br class="mobile-break"> INVADERS</h1>
-      <p class="subtitle">Defend the grid. Chase the high score. Keep the signal alive.</p>
+      <p class="subtitle" data-i18n="intro.subtitle">Defend the grid. Chase the high score. Keep the signal alive.</p>
     </section>
 
-    <section class="game-layout" aria-label="Game area and leaderboard">
+    <section class="game-layout" aria-label="Game area and leaderboard" data-i18n-attr="aria-label:layout.gameArea">
       <div class="game-panel">
         <div class="hud">
-          <div><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
-          <div><span class="hud-label">WAVE</span><strong id="wave">01</strong></div>
-          <div><span class="hud-label">LIVES</span><strong id="lives" class="lives">♥ ♥ ♥</strong></div>
-          <div><span class="hud-label">BEST</span><strong id="best">000000</strong></div>
+          <div><span class="hud-label" data-i18n="common:score">SCORE</span><strong id="score">000000</strong></div>
+          <div><span class="hud-label" data-i18n="hud.wave">WAVE</span><strong id="wave">01</strong></div>
+          <div><span class="hud-label" data-i18n="hud.lives">LIVES</span><strong id="lives" class="lives">♥ ♥ ♥</strong></div>
+          <div><span class="hud-label" data-i18n="common:best">BEST</span><strong id="best">000000</strong></div>
         </div>
         <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="gameCanvas" aria-label="Space Invaders game. Use left and right arrow keys and space to shoot." role="img"></canvas>
+          <canvas id="gameCanvas" aria-label="Space Invaders game. Use left and right arrow keys and space to shoot." data-i18n-attr="aria-label:canvas.label" role="img"></canvas>
           <div class="overlay" id="overlay">
             <div class="overlay-card">
               <div class="mini-emblem">✦</div>
@@ -45,55 +55,54 @@
               <h2 id="overlayTitle">READY, PILOT?</h2>
               <p id="overlayText">Move your ship, dodge the invaders, and survive as long as you can.</p>
               <button class="primary-button" id="startButton" type="button">START MISSION <span>↗</span></button>
-              <p class="key-hint">MOVE <kbd>←</kbd> <kbd>→</kbd> OR <kbd>A</kbd> <kbd>D</kbd> <span>·</span> FIRE <kbd>SPACE</kbd></p>
+              <p class="key-hint" data-i18n-html="overlay.keyHint">MOVE <kbd>←</kbd> <kbd>→</kbd> OR <kbd>A</kbd> <kbd>D</kbd> · FIRE <kbd>SPACE</kbd></p>
             </div>
           </div>
         </div>
         <div class="game-footer">
-          <span><i class="legend-player"></i> YOUR SHIP</span>
-          <span><i class="legend-enemy"></i> INVADERS</span>
-          <span class="footer-note">DON'T LET THEM REACH THE GRID</span>
+          <span><i class="legend-player"></i> <span data-i18n="legend.ship">YOUR SHIP</span></span>
+          <span><i class="legend-enemy"></i> <span data-i18n="legend.invaders">INVADERS</span></span>
+          <span class="footer-note" data-i18n="legend.note">DON'T LET THEM REACH THE GRID</span>
         </div>
-        <div class="mobile-controls" aria-label="Touch game controls">
-          <button class="control-button" id="leftButton" type="button" aria-label="Move left">←</button>
-          <button class="control-button fire-button" id="fireButton" type="button" aria-label="Fire">FIRE <span>✦</span></button>
-          <button class="control-button" id="rightButton" type="button" aria-label="Move right">→</button>
+        <div class="mobile-controls" aria-label="Touch game controls" data-i18n-attr="aria-label:controls.label">
+          <button class="control-button" id="leftButton" type="button" aria-label="Move left" data-i18n-attr="aria-label:controls.left">←</button>
+          <button class="control-button fire-button" id="fireButton" type="button" aria-label="Fire" data-i18n-attr="aria-label:controls.fire"><span class="fire-label" data-i18n="controls.fire">FIRE</span> <span>✦</span></button>
+          <button class="control-button" id="rightButton" type="button" aria-label="Move right" data-i18n-attr="aria-label:controls.right">→</button>
         </div>
       </div>
 
       <aside class="side-column">
         <section class="side-card">
-          <div class="card-heading"><span class="card-icon">⌁</span><h2>MISSION BRIEF</h2></div>
-          <p class="side-copy">An unknown fleet is closing in. Take control of the interceptor and clear every wave before the invaders break through.</p>
+          <div class="card-heading"><span class="card-icon">⌁</span><h2 data-i18n="brief.title">MISSION BRIEF</h2></div>
+          <p class="side-copy" data-i18n="brief.text">An unknown fleet is closing in. Take control of the interceptor and clear every wave before the invaders break through.</p>
           <div class="mission-stats">
-            <div><span>OBJECTIVE</span><strong>Clear waves</strong></div>
-            <div><span>THREAT LEVEL</span><strong class="threat">CRITICAL</strong></div>
-            <div><span>CONTROLS</span><strong>Keyboard / Touch</strong></div>
+            <div><span data-i18n="brief.objective">OBJECTIVE</span><strong data-i18n="brief.objectiveValue">Clear waves</strong></div>
+            <div><span data-i18n="brief.threat">THREAT LEVEL</span><strong class="threat" data-i18n="brief.threatValue">CRITICAL</strong></div>
+            <div><span data-i18n="brief.controls">CONTROLS</span><strong data-i18n="brief.controlsValue">Keyboard / Touch</strong></div>
           </div>
         </section>
         <section class="side-card leaderboard-card">
-          <div class="card-heading"><span class="card-icon">↗</span><h2>LOCAL LEADERBOARD</h2></div>
-          <p class="side-copy small-copy">Your top runs on this device.</p>
+          <div class="card-heading"><span class="card-icon">↗</span><h2 data-i18n="leaderboard.title">LOCAL LEADERBOARD</h2></div>
+          <p class="side-copy small-copy" data-i18n="leaderboard.note">Your top runs on this device.</p>
           <ol class="leaderboard" id="leaderboard"><li class="empty-score">No runs yet. Make history.</li></ol>
-          <button class="text-button" id="clearScores" type="button">CLEAR LOCAL SCORES <span>↗</span></button>
+          <button class="text-button" id="clearScores" type="button"><span data-i18n="leaderboard.clear">CLEAR LOCAL SCORES</span> <span>↗</span></button>
         </section>
         <section class="tip-card">
           <span class="tip-icon">✧</span>
-          <div><strong>PILOT TIP</strong><p>Keep moving. A stationary target is an easy target.</p></div>
+          <div><strong data-i18n="tip.title">PILOT TIP</strong><p data-i18n="tip.text">Keep moving. A stationary target is an easy target.</p></div>
         </section>
       </aside>
     </section>
 
     <footer class="page-footer">
-      <div><span class="footer-brand">MYSTICAL WESTERN ARCADE</span><span>BUILT FOR THE LOVE OF CLEAN CODE.</span></div>
+      <div><span class="footer-brand">MYSTICAL WESTERN ARCADE</span><span data-i18n="footer.tagline">BUILT FOR THE LOVE OF CLEAN CODE.</span></div>
       <a href="https://github.com/sergeypetrosyan-as" target="_blank" rel="noreferrer">SERGEY PETROSYAN <span>↗</span></a>
     </footer>
   </main>
-  <script src="./game.js" defer></script>
   <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
   <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
   <style>
-    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
+    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
     #arcade-back:hover,#arcade-back:focus-visible{opacity:1;background:rgba(114,21,29,.92);border-color:#E96B74}
     #arcade-back:focus-visible{outline:2px solid #E96B74;outline-offset:2px}
     #arcade-back.is-tucked{opacity:0;pointer-events:none;visibility:hidden}

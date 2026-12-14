@@ -1,0 +1,54 @@
+{
+  "how": "Choisissez quatre symboles différents et appuyez sur « Essayer la serrure ». Elle indique combien sont bien placés et combien sont mal placés. Ouvrez le coffre en sept essais au plus.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "De 1 à 6"
+      ],
+      "action": "Placer un symbole"
+    },
+    {
+      "keys": [
+        "Toucher une case",
+        "Retour arrière"
+      ],
+      "action": "Retirer un symbole"
+    },
+    {
+      "keys": [
+        "Bouton",
+        "Entrée"
+      ],
+      "action": "Essayer la serrure"
+    }
+  ],
+  "hud": {
+    "triesLeft": "Essais restants"
+  },
+  "game": {
+    "tryLock": "Essayer la serrure",
+    "note": "● plein = bon symbole, bonne place. ○ = bon symbole, mauvaise place. Les symboles ne se répètent jamais.",
+    "exact": "Bien placés : {n}",
+    "misplaced": "Mal placés : {n}",
+    "place": "Placer : {sym}",
+    "clear": "Retirer : {sym}",
+    "emptySlot": "Case vide",
+    "winTitle": "Coffre ouvert",
+    "winSummary": {
+      "one": "Code craqué en {count} essai.",
+      "many": "Code craqué en {count} d’essais.",
+      "other": "Code craqué en {count} essais."
+    },
+    "loseTitle": "Le coffre reste fermé",
+    "loseSummary": "Le code était {code}."
+  },
+  "sym": {
+    "star": "étoile",
+    "moon": "lune",
+    "sun": "soleil",
+    "cross": "croix",
+    "diamond": "losange",
+    "triangle": "triangle"
+  }
+}

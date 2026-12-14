@@ -1,0 +1,73 @@
+{
+  "how": "Touchez les travaux dans l’ordre où ils doivent être bâtis. Un travail exige que ses prérequis soient faits et doit finir avant son jour limite. Trois granges, quatre erreurs permises.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher un travail"
+      ],
+      "action": "Le bâtir ensuite"
+    },
+    {
+      "keys": [
+        "Toucher un travail bâti"
+      ],
+      "action": "Le reprendre avec les suivants"
+    }
+  ],
+  "hud": {
+    "barn": "Grange",
+    "built": "Bâtis",
+    "mistakes": "Erreurs"
+  },
+  "job": {
+    "footing": "Fondations",
+    "posts": "Poteaux",
+    "frame": "Charpente",
+    "floor": "Plancher",
+    "walls": "Murs",
+    "rafters": "Chevrons",
+    "roof": "Toit",
+    "doors": "Portes",
+    "loft": "Fenil",
+    "paint": "Peinture"
+  },
+  "jobShort": {
+    "footing": "Fond.",
+    "posts": "Pot.",
+    "frame": "Charp.",
+    "floor": "Planch.",
+    "walls": "Murs",
+    "rafters": "Chev.",
+    "roof": "Toit",
+    "doors": "Portes",
+    "loft": "Fenil",
+    "paint": "Peint."
+  },
+  "game": {
+    "intro": "Règle des jours : touchez un travail ci-dessous pour le bâtir ensuite. Touchez un travail bâti pour le reprendre avec les suivants.",
+    "segAria": "{job}, jours {from} à {to}. Retirer",
+    "day": "Jour {n}",
+    "dayOf": "Jour {n} sur {total}",
+    "dur": {
+      "one": "{count} jour",
+      "many": "{count} jours",
+      "other": "{count} jours"
+    },
+    "due": "limite : jour {n}",
+    "after": "après {jobs}",
+    "noPre": "aucun prérequis",
+    "start": "Commencez par un travail qui ne demande rien avant lui.",
+    "rejectedNeeds": "Refusé : « {job} » exige d’abord « {pre} ».",
+    "rejectedLate": "Refusé : « {job} » finirait le jour {day}, après sa limite du jour {due}.",
+    "built": "« {job} » bâti, jour {day}.",
+    "next": "Grange {n} dressée. La suivante est plus grande.",
+    "loseTitle": "La grange s’est effondrée",
+    "loseDetail": "Trop de travaux bâtis dans le désordre ou après leur limite.",
+    "winTitle": "La grange tient debout",
+    "winDetail": {
+      "one": "Les {total} granges dressées avec {count} erreur.",
+      "many": "Les {total} granges dressées avec {count} erreurs.",
+      "other": "Les {total} granges dressées avec {count} erreurs."
+    }
+  }
+}

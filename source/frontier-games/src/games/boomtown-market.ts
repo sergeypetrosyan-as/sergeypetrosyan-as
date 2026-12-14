@@ -2,7 +2,8 @@ import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
 
-/** Boomtown Market: thirty days, five camps on a star map. Buy goods where they are cheap, ride to a camp one day away where they are dear. */
+/** Boomtown Market: thirty days, five camps on a star map. Buy goods where they are cheap, ride to a camp one day away where they are dear.
+ *  Camp names are proper names and stay as they are; goods are translated from their id (`game.goods.<id>`). */
 const DAYS = 30, CAP = 10, START = 150;
 const CAMPS = [
   { n: 'Dry Gulch', x: 0.14, y: 0.3 }, { n: 'Silver Fork', x: 0.5, y: 0.1 }, { n: 'Red Bluff', x: 0.87, y: 0.3 },
@@ -10,7 +11,7 @@ const CAMPS = [
 ];
 const EDGES: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 3]];
 const NEIGH = CAMPS.map((_, i) => EDGES.filter((e) => e.includes(i)).map((e) => (e[0] === i ? e[1] : e[0])));
-const GOODS = [{ n: 'Flour', b: 12, s: '●' }, { n: 'Hides', b: 28, s: '▲' }, { n: 'Whiskey', b: 46, s: '◆' }, { n: 'Silver', b: 80, s: '★' }];
+const GOODS = [{ id: 'flour', b: 12, s: '●' }, { id: 'hides', b: 28, s: '▲' }, { id: 'whiskey', b: 46, s: '◆' }, { id: 'silver', b: 80, s: '★' }];
 const ARROW = ['▼', '▬', '▲'];
 
 export default function boomtownMarket(ctx: Ctx): Instance {
@@ -28,16 +29,16 @@ export default function boomtownMarket(ctx: Ctx): Instance {
     .bm-t{width:100%;border-collapse:collapse;font:600 .82rem var(--mw-font-slab);color:var(--mw-bone)}
     .bm-t th{color:var(--mw-ash);font-weight:600;padding:2px 3px;text-align:center}
     .bm-t td{padding:3px;text-align:center;border-top:1px solid color-mix(in srgb,var(--mw-mesa) 60%,transparent)}
-    .bm-t td:first-child{text-align:left}
+    .bm-t td:first-child{text-align:start}
     .bm-t tr.here td{background:color-mix(in srgb,var(--mw-wine) 70%,transparent)}
     .bm-t .up{color:var(--mw-rose)} .bm-t .dn{color:var(--mw-tan)}
     .bm-row{width:100%;display:grid;grid-template-columns:1fr auto auto auto auto;gap:4px;align-items:center;font:600 .86rem var(--mw-font-slab);color:var(--mw-bone)}
     .bm-row .mw-btn{min-width:44px;padding:0 8px;font-size:.85rem}
   `);
   const map = h('div', { class: 'bm-map' });
-  const board = h('table', { class: 'bm-t', 'aria-label': 'Prices in every camp today' });
+  const board = ctx.bindAttr(h('table', { class: 'bm-t' }), 'aria-label', 'game.pricesAria');
   const trade = h('div', { style: { width: '100%', display: 'flex', flexDirection: 'column', gap: '4px' } });
-  const wait = h('button', { class: 'mw-btn', type: 'button', 'data-wait': '', style: { width: '100%' } }, 'Wait a day here');
+  const wait = h('button', { class: 'mw-btn', type: 'button', 'data-wait': '', style: { width: '100%' } }, ctx.text('game.wait'));
   const note = h('p', { class: 'mw-note', 'aria-live': 'polite' });
   ctx.root.append(style, h('div', { class: 'bm' }, map, trade, board, wait, note));
 
@@ -45,6 +46,8 @@ export default function boomtownMarket(ctx: Ctx): Instance {
   const trend = (g: number, c: number) => Math.sign(price(g, c, day + 1) - price(g, c)) + 1;
   const worth = () => cash + inv.reduce((a, n, g) => a + n * price(g), 0);
   const used = () => inv.reduce((a, b) => a + b, 0);
+  /** Translated name of a good (display only; logic uses the index). */
+  const goodName = (g: number) => ctx.t(`game.goods.${GOODS[g].id}`);
 
   function render(): void {
     const NS = 'http://www.w3.org/2000/svg';
@@ -58,21 +61,22 @@ export default function boomtownMarket(ctx: Ctx): Instance {
     }
     map.replaceChildren(svg, ...CAMPS.flatMap((c, i) => {
       const nb = NEIGH[camp].includes(i), here = i === camp;
-      const b = h('button', { class: 'bm-n' + (here ? ' here' : nb ? '' : ' far'), type: 'button', 'data-camp': i, disabled: !nb, 'aria-label': `${here ? 'You are at' : nb ? 'Ride to' : 'Too far:'} ${c.n}`, style: { left: `${c.x * 100}%`, top: `${c.y * 100}%` }, onclick: () => travel(i) }, here ? '★' : String.fromCharCode(65 + i));
+      const b = h('button', { class: 'bm-n' + (here ? ' here' : nb ? '' : ' far'), type: 'button', 'data-camp': i, disabled: !nb, style: { left: `${c.x * 100}%`, top: `${c.y * 100}%` }, onclick: () => travel(i) }, here ? '★' : String.fromCharCode(65 + i));
+      ctx.bindAttr(b, 'aria-label', here ? 'game.youAreAt' : nb ? 'game.rideTo' : 'game.tooFar', { camp: c.n });
       return [b, h('span', { class: 'bm-l', style: { left: `${c.x * 100}%`, top: `${c.y * 100}%` } }, c.n)];
     }));
     trade.replaceChildren(...GOODS.map((g, i) => h('div', { class: 'bm-row' },
-      h('span', null, `${g.s} ${g.n} `, h('b', null, `$${price(i)}`), ` ${ARROW[trend(i, camp)]}`, ` ×${inv[i]}`),
-      h('button', { class: 'mw-btn', type: 'button', 'aria-label': `Sell all ${g.n}`, 'data-sellall': i, onclick: () => sell(i, inv[i]) }, 'All'),
-      h('button', { class: 'mw-btn', type: 'button', 'aria-label': `Sell one ${g.n}`, 'data-sell': i, onclick: () => sell(i, 1) }, '−'),
-      h('button', { class: 'mw-btn', type: 'button', 'aria-label': `Buy one ${g.n}`, 'data-buy': i, onclick: () => buy(i, 1) }, '+'),
-      h('button', { class: 'mw-btn', type: 'button', 'aria-label': `Buy as many ${g.n} as possible`, 'data-max': i, onclick: () => buy(i, CAP) }, 'Max'))));
+      h('span', null, `${g.s} `, ctx.text(`game.goods.${g.id}`), ' ', h('b', null, `$${price(i)}`), ` ${ARROW[trend(i, camp)]}`, ` ×${inv[i]}`),
+      ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-sellall': i, onclick: () => sell(i, inv[i]) }, ctx.text('game.all')), 'aria-label', 'game.sellAllAria', { good: goodName(i) }),
+      ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-sell': i, onclick: () => sell(i, 1) }, '−'), 'aria-label', 'game.sellOneAria', { good: goodName(i) }),
+      ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-buy': i, onclick: () => buy(i, 1) }, '+'), 'aria-label', 'game.buyOneAria', { good: goodName(i) }),
+      ctx.bindAttr(h('button', { class: 'mw-btn', type: 'button', 'data-max': i, onclick: () => buy(i, CAP) }, ctx.text('game.max')), 'aria-label', 'game.buyMaxAria', { good: goodName(i) }))));
     board.replaceChildren(
-      h('tr', null, h('th', null, 'Today'), ...GOODS.map((g) => h('th', { title: g.n, 'aria-label': g.n }, g.s))),
+      h('tr', null, h('th', null, ctx.text('game.today')), ...GOODS.map((g, gi) => h('th', { title: goodName(gi), 'aria-label': goodName(gi) }, g.s))),
       ...CAMPS.map((c, ci) => h('tr', { class: ci === camp ? 'here' : '' }, h('td', null, String.fromCharCode(65 + ci), ' ', c.n),
         ...GOODS.map((_, gi) => { const t = trend(gi, ci); return h('td', { class: t === 2 ? 'up' : t === 0 ? 'dn' : '' }, `${price(gi, ci)}${ARROW[t]}`); }))));
-    ctx.hud('Day', `${day}/${DAYS}`); ctx.hud('Cash', `$${cash}`); ctx.hud('Cargo', `${used()}/${CAP}`); ctx.hud('Goal', `$${target}`);
-    note.textContent = day >= DAYS ? 'Last day: any move ends the season and sells your cargo here.' : 'Arrows show tomorrow’s price move. Buy low where it falls, ride to a camp where it climbs.';
+    ctx.hud('hud.day', `${day}/${DAYS}`); ctx.hud('hud.cash', `$${cash}`); ctx.hud('hud.cargo', `${used()}/${CAP}`); ctx.hud('hud.goal', `$${target}`);
+    ctx.bind(note, day >= DAYS ? 'game.lastDay' : 'game.tip');
   }
   function buy(g: number, n: number): void {
     if (ctx.finished) return;
@@ -88,7 +92,7 @@ export default function boomtownMarket(ctx: Ctx): Instance {
   function endDay(): boolean {
     if (day >= DAYS) {
       const final = Math.round(worth()); render();
-      ctx.finish({ result: final >= target ? 'win' : 'lose', score: final, title: final >= target ? 'Boomtown fortune' : 'Short of the goal', detail: `You closed the season with $${final}; the goal was $${target}.` });
+      ctx.finish({ result: final >= target ? 'win' : 'lose', score: final, title: final >= target ? 'game.winTitle' : 'game.loseTitle', detail: 'game.summary', params: { final, target } });
       return false;
     }
     day++; return true;
@@ -101,6 +105,8 @@ export default function boomtownMarket(ctx: Ctx): Instance {
   }
   function stay(): void { if (!ctx.finished && endDay()) { ctx.sfx('tick'); render(); } }
   wait.addEventListener('click', stay);
+  // good names inside aria-labels/titles are composed per render: rebuild them when the language changes
+  ctx.onLang(() => { if (P.length) render(); });
 
   /** Greedy planner: sell all, then buy the good with the best one-hop profit. Used for calibrating the goal and by the test bot. */
   function plan(d: number, c: number, money: number): { g: number; n: number; to: number } {

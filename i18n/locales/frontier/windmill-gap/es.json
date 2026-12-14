@@ -1,0 +1,39 @@
+{
+  "how": "Arrastra la mira sobre las aspas y suelta para lanzar una piedrita. Llega 0,9 s después, así que apunta adonde habrá un hueco, no adonde está ahora. Dos lanzamientos limpios superan una velocidad de aspas; supera las cinco.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar",
+        "← ↑ ↓ →"
+      ],
+      "action": "Apuntar la mira"
+    },
+    {
+      "keys": [
+        "Soltar",
+        "Espacio"
+      ],
+      "action": "Lanzar la piedrita"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Velocidad de aspas",
+    "passes": "Lanzamientos limpios",
+    "pebbles": "Piedritas"
+  },
+  "game": {
+    "throw": "Lanzar",
+    "hint": "Arrastra para apuntar, suelta para lanzar. Llega en 0,9 s.",
+    "struck": "Golpe en un aspa",
+    "through": "Por el hueco",
+    "speedUp": "Las aspas aceleran",
+    "winTitle": "El molino es tuyo",
+    "winDetail": {
+      "one": "Todas las velocidades superadas con {count} piedrita de sobra.",
+      "many": "Todas las velocidades superadas con {count} piedritas de sobra.",
+      "other": "Todas las velocidades superadas con {count} piedritas de sobra."
+    },
+    "loseTitle": "Sin piedritas",
+    "loseDetail": "Llegaste a la velocidad {level} de {total}."
+  }
+}

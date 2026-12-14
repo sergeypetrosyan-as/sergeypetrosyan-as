@@ -1,0 +1,73 @@
+{
+  "how": "Toca las mercancías para cargarlas o descargarlas. No pases del límite del eje, cubre lo que pide la ruta, lleva como mucho dos cajas frágiles y alcanza el valor objetivo; luego pulsa En marcha.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Del 1 al 9"
+      ],
+      "action": "Cargar o descargar una mercancía"
+    },
+    {
+      "keys": [
+        "Botón",
+        "Intro"
+      ],
+      "action": "En marcha"
+    }
+  ],
+  "hud": {
+    "trail": "Ruta",
+    "strikes": "Fallos"
+  },
+  "game": {
+    "setOff": "En marcha",
+    "axleAria": "Carga del eje",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "¡CRAC! {w}/{mx} kg",
+    "status": "Hace falta: {needs}. Frágil (!) máx. {max}: llevas {have}. Valor {value}/{target}.",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! Frágil",
+    "loaded": "CARGADO",
+    "trailIntro": "Ruta {n}: lleva al menos {target} de valor sin partir el eje.",
+    "crossed": "Ruta superada.",
+    "whySnapped": "El eje se partió con {w} kg (límite {limit}).",
+    "whyFragile": "Demasiadas cajas frágiles: se hicieron añicos.",
+    "without": {
+      "water": "Saliste sin agua para la ruta.",
+      "food": "Saliste sin comida para la ruta.",
+      "tool": "Saliste sin herramientas para la ruta."
+    },
+    "whyValue": "Solo {value} de valor; la ruta pedía {target}.",
+    "strike": "Fallo.",
+    "winTitle": "Carreta a salvo en casa",
+    "winSummary": {
+      "one": "Tres rutas superadas con {count} fallo.",
+      "many": "Tres rutas superadas con {count} de fallos.",
+      "other": "Tres rutas superadas con {count} fallos."
+    },
+    "loseTitle": "Varados en la ruta"
+  },
+  "kind": {
+    "water": "Agua",
+    "food": "Comida",
+    "tool": "Herramienta",
+    "trade": "Comercio"
+  },
+  "goods": {
+    "waterBarrel": "Barril de agua",
+    "canteens": "Cantimploras",
+    "flourSack": "Saco de harina",
+    "saltPork": "Tocino salado",
+    "jamJars": "Tarros de mermelada",
+    "plough": "Arado",
+    "ropeCoil": "Rollo de cuerda",
+    "lantern": "Farol",
+    "rifle": "Fusil",
+    "mirror": "Espejo",
+    "blankets": "Mantas",
+    "coffee": "Café",
+    "saddle": "Silla de montar",
+    "medicine": "Medicinas"
+  }
+}

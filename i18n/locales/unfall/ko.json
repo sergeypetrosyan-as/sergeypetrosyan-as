@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL — 시간 렌즈 게임",
+    "description": "UNFALL: 도시 Vesper는 오늘 밤 끝난다. 시간이 거꾸로 흐르는 원을 붙잡아 작은 배달부 Ilo를 등대까지 데려가자. 되돌리는 1초마다 그녀의 등불이 대가를 치른다."
+  },
+  "a11y": {
+    "view": "UNFALL 게임 화면"
+  },
+  "title": {
+    "eyebrow": "시간 렌즈 게임",
+    "tagline": "Vesper는 오늘 밤 끝난다. 너는 몇 초를 되돌릴 수 있다.",
+    "premise": "작은 배달부 Ilo가 도시의 마지막 빛을 등대로 나르고 있다. 너는 그녀를 조종할 수 없다. 시간이 거꾸로 흐르는 원을 붙잡아 둘 수 있을 뿐이다.",
+    "begin": "밤을 시작하기",
+    "continueTo": "이어서: {district}",
+    "districts": "구역",
+    "controlsAim": "마우스나 손가락으로 조준. 누르고 있으면 시간이 되돌아간다.",
+    "controlsKeys": "휠 또는 <kbd>Q</kbd> <kbd>E</kbd>로 원 크기 조절. 키보드: 방향키로 이동, <kbd>Space</kbd>로 붙잡기.",
+    "best": "지금까지 최고의 결말: 빛을 {percent} 지켜냈다."
+  },
+  "districts": {
+    "title": "구역",
+    "sub": "도달한 구역은 언제든 다시 플레이할 수 있다. 각 구역의 가장 최근 결과가 결말을 정한다.",
+    "locked": "아직 도달하지 않음",
+    "bestBorrowed": "{seconds}초 빌림"
+  },
+  "settings": {
+    "music": "음악",
+    "sfx": "효과음",
+    "mute": "모두 음소거",
+    "reducedMotion": "움직임 줄이기 (흔들림·날리는 재 없음)"
+  },
+  "intro": {
+    "count": "구역 {index} / {total}",
+    "quote": "“{line}”",
+    "skip": "클릭하거나 <kbd>Enter</kbd>를 눌러 시작"
+  },
+  "hud": {
+    "lantern": "등불",
+    "lanternTip": "Ilo가 든 등불. 1초를 빌릴 때마다 흐려진다.",
+    "spare": "여유 {seconds}초",
+    "noSpare": "여유 시간 없음",
+    "lensSmall": "작은 원",
+    "lensMedium": "중간 원",
+    "lensLarge": "큰 원"
+  },
+  "messages": {
+    "spark": "잃어버린 1초를 찾았다: 여유 +{seconds}초.",
+    "rewindHer": "그녀를 되감아!",
+    "deathTip": "Ilo가 흩어지고 있다. 원을 그녀 위에 붙잡아 되돌리자.",
+    "budgetEmpty": "여유 시간이 바닥났다. 불씨가 조금 돌려준다."
+  },
+  "pause": {
+    "title": "일시 정지",
+    "restart": "구역 다시 시작",
+    "quit": "타이틀로 나가기"
+  },
+  "failed": {
+    "title": "Ilo는 닿지 못했다",
+    "retry": "다시 시도 <kbd>R</kbd>",
+    "fell": "그녀가 떨어졌다. 그녀의 과거를 너무 일찍 놓아 버렸다.",
+    "crushed": "프레스가 그녀 위로 내려찍혔다.",
+    "struck": "떨어지는 간판이 그녀를 덮쳤다.",
+    "erased": "고요가 그녀에게 닿았다.",
+    "unknown": "그녀는 흩어져 버렸다."
+  },
+  "complete": {
+    "crossed": "{district}, 통과",
+    "borrowed": "빌린 시간",
+    "sparks": "찾은 불씨",
+    "time": "시간",
+    "seconds": "{seconds}초",
+    "yourBest": "최고 기록",
+    "best": "최고 {seconds}초",
+    "sparksValue": "{found} / {total}",
+    "next": "다음 구역",
+    "climb": "등대에 오르기",
+    "replay": "덜 빌리도록 다시 하기"
+  },
+  "ending": {
+    "again": "이 밤을 다시 살기",
+    "stats": "오늘 밤 너는 {seconds}초를 빌렸다. 빛의 {percent}가 등대에 닿았다.",
+    "dawn": {
+      "title": "새벽",
+      "text": "등불은 거의 가득 차 있었다. 등대가 그것을 받아들이자, 빛은 만을 건너 퍼져 모든 거리와 모든 창문, 모든 이름을 찾아냈다. Vesper는 끝났지만, 그 무엇도 잊히지 않았다."
+    },
+    "lantern": {
+      "title": "등불",
+      "text": "등대는 그녀가 가져온 것을 지켰다. 거리, 간판, 항구의 윤곽을. 얼굴들은 사라졌다. 그래도 누군가는 여기 도시가 있었다는 걸 알게 될 것이다."
+    },
+    "ember": {
+      "title": "불씨",
+      "text": "등불에는 거의 아무것도 남지 않았다. 등대는 거리 하나와, 간판 하나에 적힌 단어 하나를 지켰다. 누군가 찾아온다면, 이야기를 시작하기엔 그것으로 충분하다."
+    }
+  },
+  "fatal": {
+    "title": "이 브라우저에서는 UNFALL을 그릴 수 없습니다",
+    "noCanvas": "Canvas 2D를 사용할 수 없습니다. 최신 Chrome, Edge, Firefox 또는 Safari를 사용해 보세요.",
+    "startFailed": "UNFALL을 시작하지 못했습니다. 자세한 내용은 브라우저 콘솔에 있습니다."
+  },
+  "world": {
+    "goalOnward": "앞으로",
+    "goalFinal": "등대"
+  },
+  "levels": {
+    "tram": {
+      "name": "마지막 전차",
+      "line": "전차는 안 와. 걸어갈래.",
+      "hints": {
+        "walk": "이 아이가 Ilo다. 스스로 걷고, 앞길이 부서져 있으면 멈춘다.",
+        "hold": "부서진 다리 위에서 마우스 버튼을 누르고 있자. 원 안에서는 시간이 거꾸로 흐른다.",
+        "release": "그녀가 건너면 놓자. 되감은 것은 제때가 오면 다시 무너진다."
+      }
+    },
+    "signs": {
+      "name": "떠남의 징조",
+      "line": "간판들이 자꾸 떨어져. 도움이 되는 것도 있어.",
+      "hints": {
+        "lift": "간판을 다시 올려 두되, 원은 Ilo의 머리 위에 두자.",
+        "letFall": "모든 걸 구할 필요는 없다. 이건 떨어지는 걸 지켜보자."
+      }
+    },
+    "glass": {
+      "name": "유리 다리",
+      "line": "내 근처에서 시간을 돌리면, 마지막 몇 걸음을 잊어버려. 원은 내 앞에 둬.",
+      "hints": {
+        "rebuild": "유리가 그녀 뒤에서 무너진다. 그녀가 닿기 전에 빠진 판을 되살리자.",
+        "touch": "원이 Ilo에게 닿으면, 그녀는 자기 발자국을 따라 뒤로 걷는다."
+      }
+    },
+    "hush": {
+      "name": "고요",
+      "line": "고요는 한 시간 전에 항구에 닿았어. 멈추지 않아. 막아 둘 수 있을 뿐이야.",
+      "hints": {
+        "behind": "뒤에 고요가 있다. 그 가장자리에 원을 두어 밀어내자."
+      }
+    },
+    "market": {
+      "name": "태엽 시장",
+      "line": "시장의 시계들도 거꾸로 가고 있어. 누군가 초를 빌리고 있어.",
+      "hints": {
+        "press": "프레스를 되감아 위에 붙잡아 두자. 작은 원일수록 덜 든다.",
+        "lift": "리프트를 되감으면 반대 방향으로 움직인다."
+      }
+    },
+    "freefall": {
+      "name": "자유낙하",
+      "line": "네가 도와줄 때마다 내 등불이 흐려져. 알고 있었어?",
+      "hints": {
+        "catch": "그녀가 멈추면 이 바닥은 버티지 못한다. 떨어지면 붙잡자: 추락을 되감자."
+      }
+    },
+    "reveal": {
+      "name": "마지막 다리",
+      "line": "등불이야. 네가 되돌리는 1초는 모두 여기서 나가. 그리고 이 빛이 Vesper에 남은 전부야."
+    },
+    "lighthouse": {
+      "name": "등대",
+      "line": "등대는 닿는 빛을 모두 지켜 줘. 가자."
+    }
+  },
+  "billboards": {
+    "lastTram": "막차 23:58",
+    "serviceEnds": "오늘 밤 운행 종료",
+    "thankYou": "이곳에 살아 주셔서 감사합니다",
+    "mindGap": "틈새 주의",
+    "harborClosed": "항구선 폐쇄",
+    "evacuate": "바다로 대피하십시오",
+    "alreadyQuiet": "이곳은 이미 고요하다",
+    "openUntilEnd": "끝까지 영업합니다",
+    "clocksHalfPrice": "모든 시계 반값",
+    "dontLookDown": "아래를 보지 마시오",
+    "lightYouSave": "아낀 빛이 남는 빛이다",
+    "everySecond": "네가 되돌리는 1초는",
+    "fromLantern": "그녀의 등불에서 나온다",
+    "spendWell": "아껴 쓰라",
+    "keepLight": "빛을 지켜라"
+  },
+  "signs": {
+    "stay": "머물라",
+    "leave": "떠나라",
+    "noWayBack": "되돌아갈 길 없음",
+    "fall": "추락",
+    "rememberUs": "우리를 기억해"
+  }
+}

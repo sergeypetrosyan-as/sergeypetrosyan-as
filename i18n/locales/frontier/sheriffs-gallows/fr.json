@@ -1,0 +1,99 @@
+{
+  "how": "Lisez chaque indice des témoins, puis touchez « Écarter » sur chaque suspect qu’il exclut. Quand un seul correspond encore, touchez « Accuser ». Deux accusations erronées et le tireur s’en tire.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Écarter un suspect ou accuser"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Passer d’un bouton à l’autre et appuyer"
+    }
+  ],
+  "hud": {
+    "clues": "Indices",
+    "accusations": "Accusations"
+  },
+  "trait": {
+    "tallHat": "Haut chapeau",
+    "wideHat": "Chapeau large",
+    "bareHead": "Tête nue",
+    "duster": "Cache-poussière",
+    "vest": "Gilet",
+    "poncho": "Poncho",
+    "rope": "Corde",
+    "knife": "Couteau",
+    "pistol": "Pistolet"
+  },
+  "clue": {
+    "tallHat": {
+      "yes": "Le tireur portait un haut chapeau.",
+      "no": "Le tireur ne portait pas de haut chapeau."
+    },
+    "wideHat": {
+      "yes": "Le tireur portait un chapeau à larges bords.",
+      "no": "Le tireur ne portait pas de chapeau à larges bords."
+    },
+    "bareHead": {
+      "yes": "Le tireur était tête nue.",
+      "no": "Le tireur portait un chapeau."
+    },
+    "duster": {
+      "yes": "Le tireur portait un cache-poussière.",
+      "no": "Le tireur ne portait pas de cache-poussière."
+    },
+    "vest": {
+      "yes": "Le tireur portait un gilet.",
+      "no": "Le tireur ne portait pas de gilet."
+    },
+    "poncho": {
+      "yes": "Le tireur portait un poncho.",
+      "no": "Le tireur ne portait pas de poncho."
+    },
+    "rope": {
+      "yes": "Le tireur avait une corde.",
+      "no": "Le tireur n’avait pas de corde."
+    },
+    "knife": {
+      "yes": "Le tireur avait un couteau.",
+      "no": "Le tireur n’avait pas de couteau."
+    },
+    "pistol": {
+      "yes": "Le tireur avait un pistolet.",
+      "no": "Le tireur n’avait pas de pistolet."
+    }
+  },
+  "game": {
+    "fit": {
+      "one": "Un coup de feu au saloon. {count} sur {total} correspond encore à vos indices.",
+      "many": "Un coup de feu au saloon. {count} sur {total} correspondent encore à vos indices.",
+      "other": "Un coup de feu au saloon. {count} sur {total} correspondent encore à vos indices."
+    },
+    "nextClue": "Indice suivant ({shown}/{total})",
+    "allClues": "Tous les indices sont là",
+    "cleared": "HORS DE CAUSE",
+    "clear": "Écarter",
+    "undoClear": "Annuler",
+    "accuse": "Accuser",
+    "intro": "Écartez les suspects que les indices excluent, puis accusez le dernier. Chaque accusation erronée coûte un nœud coulant.",
+    "newWitness": "Un nouveau témoin se présente. Qui pouvez-vous écarter ?",
+    "innocent": {
+      "one": "{name} est hors de cause. Il vous reste {count} accusation.",
+      "many": "{name} est hors de cause. Il vous reste {count} accusations.",
+      "other": "{name} est hors de cause. Il vous reste {count} accusations."
+    },
+    "winTitle": "Affaire classée",
+    "winDetail": {
+      "one": "C’était {name}. Vous avez utilisé {shown} des {total} indices et fait {count} accusation erronée.",
+      "many": "C’était {name}. Vous avez utilisé {shown} des {total} indices et fait {count} accusations erronées.",
+      "other": "C’était {name}. Vous avez utilisé {shown} des {total} indices et fait {count} accusations erronées."
+    },
+    "loseTitle": "Le vrai tireur court toujours",
+    "loseDetail": "Vous avez accusé les mauvaises personnes. C’était {name}."
+  }
+}

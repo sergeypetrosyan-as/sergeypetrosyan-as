@@ -1,0 +1,40 @@
+{
+  "how": "点击一列，投下你那枚带星的骨色石子。抢在对手带 X 的红色石子之前，横、竖或斜连成四子。每次再战，对手都会更聪明。",
+  "controls": [
+    {
+      "keys": [
+        "点击"
+      ],
+      "action": "在该列投下石子"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "空格"
+      ],
+      "action": "瞄准并投下"
+    }
+  ],
+  "hud": {
+    "rival": "对手",
+    "stones": "石子"
+  },
+  "game": {
+    "drop": "投下",
+    "winTitle": "四子连线",
+    "winDetail": {
+      "other": "你用 {count} 手击败了“{rival}”。"
+    },
+    "loseTitle": "对手连成了四子",
+    "loseDetail": "“{rival}”赢了。留意三子连线。",
+    "drawTitle": "峡谷已满：平局",
+    "drawDetail": "谁也没连成四子，隘口仍归对手把守。"
+  },
+  "rivals": {
+    "greenhorn": "新手",
+    "drifter": "流浪汉",
+    "gunslinger": "枪手",
+    "marshal": "警长"
+  }
+}

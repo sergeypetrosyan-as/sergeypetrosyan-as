@@ -1,0 +1,42 @@
+{
+  "how": "Toque nos eventos da feira para mantê-los na sua agenda. Eventos que se sobrepõem no tempo não podem ficar juntos. Atinja a cota de valor e confirme a agenda.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Manter ou tirar um evento"
+    },
+    {
+      "keys": [
+        "Confirmar"
+      ],
+      "action": "Entregar a agenda"
+    }
+  ],
+  "hud": {
+    "fair": "Feira",
+    "value": "Valor",
+    "quota": "Cota",
+    "badLocks": "Erros restantes"
+  },
+  "game": {
+    "lock": "Confirmar agenda",
+    "event": "Evento {ev}, dias {from} a {to}, vale {value}",
+    "eventKept": "Evento {ev}, dias {from} a {to}, vale {value}, mantido",
+    "eventClash": "Evento {ev}, dias {from} a {to}, vale {value}, em conflito",
+    "total": "Valor {value} / cota {quota}",
+    "hint": "Toque num evento para mantê-lo. Eventos que se sobrepõem não podem ficar juntos.",
+    "collides": "{a} se sobrepõe a {b}. Tire {b} primeiro.",
+    "short": "Só {value} de {quota}. Troque eventos para somar mais valor sem sobreposição.",
+    "winTitle": "A feira corre bem",
+    "winDetail": {
+      "one": "Você bateu todas as cotas e ainda sobrou {count} erro.",
+      "many": "Você bateu todas as cotas e ainda sobraram {count} erros.",
+      "other": "Você bateu todas as cotas e ainda sobraram {count} erros."
+    },
+    "loseTitle": "A feira fracassa",
+    "loseDetail": "Feira {fair}: a melhor agenda valia {best}; você chegou a {value}."
+  }
+}

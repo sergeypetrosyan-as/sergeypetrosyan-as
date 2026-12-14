@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "title": "PARADOX ROOM",
+    "description": "PARADOX ROOM: uma aventura de quebra-cabeças num espaço impossível. Gire pequenas salas um quarto de volta para que as paredes virem chão e encontre o caminho pela Casa, desenhada para guardar uma pergunta."
+  },
+  "a11y": {
+    "view": "Tela de jogo de PARADOX ROOM. A linha de status abaixo do objetivo descreve o que está acontecendo.",
+    "objective": "Objetivo",
+    "roomRecord": "Ficha da sala",
+    "pad": "Painel de movimento",
+    "walkAway": "Andar para o fundo",
+    "walkLeft": "Andar para a esquerda",
+    "walkToward": "Andar para a frente",
+    "walkRight": "Andar para a direita"
+  },
+  "errors": {
+    "generic": "Algo deu errado. Recarregue a página para continuar.",
+    "fatal": "PARADOX ROOM não consegue iniciar neste navegador: precisa de WebGL 2 ou de um canvas 2D, e nenhum dos dois está disponível. Tente outro navegador ou reative a aceleração por hardware."
+  },
+  "notes": {
+    "noWebgl": "O WebGL 2 não está disponível neste navegador, então a Casa é desenhada na vista plana, mais simples.",
+    "viewLost": "A vista 3D se perdeu, então agora a Casa é desenhada na vista plana, mais simples.",
+    "cannotSave": "Não é possível salvar o progresso neste navegador.",
+    "noSave": "Não dá para salvar neste navegador; o progresso dura até você fechar a aba."
+  },
+  "title": {
+    "tagline": "O chão é questão de opinião.",
+    "premise": "Ilse Varga desenhou uma casa que nunca terminou de medir. Cada sala concorda com você, gira um quarto de volta e passa a discordar. Leve a lanterna, gire as salas e deixe uma parede virar o chão de que você precisa.",
+    "continue": "Continuar: {id} {name}",
+    "start": "Entrar na primeira sala",
+    "readEnding": "Reler o final"
+  },
+  "menu": {
+    "openPlans": "Abrir as plantas dos capítulos",
+    "howTo": "Como funcionam os giros",
+    "backToTitle": "Voltar à folha de rosto"
+  },
+  "controls": {
+    "caption": "Controles",
+    "walk": "Andar (ou setas)",
+    "roll": "Tombar a sala para a esquerda ou a direita",
+    "pitch": "Baixar a parede da frente ou a do fundo",
+    "use": "Usar uma alavanca ou um interruptor",
+    "undo": "Desfazer uma jogada",
+    "restart": "Recomeçar a sala",
+    "hint": "Pedir uma dica à Ilse",
+    "view": "Girar um pouco a vista",
+    "pause": "Pausar",
+    "mute": "Sem som"
+  },
+  "select": {
+    "heading": "Plantas da Casa Paradoxo",
+    "locked": "Ainda não medida",
+    "ready": "Pronta para medir",
+    "solved": {
+      "one": "Resolvida em {count} jogada",
+      "many": "Resolvida em {count} jogadas",
+      "other": "Resolvida em {count} jogadas"
+    },
+    "solvedNoCount": "Resolvida",
+    "noteFound": "Nota encontrada",
+    "noteHiddenTitle": "Há uma nota de margem escondida nesta sala",
+    "noteHiddenMark": "uma nota escondida aqui?",
+    "levelAria": "{id} “{name}”. {status}.",
+    "ariaNoteFound": "Nota de margem encontrada.",
+    "ariaNoteHidden": "Há uma nota de margem escondida aqui.",
+    "sheet": "Folha",
+    "sheetValue": "Casa Paradoxo, todos os andares",
+    "roomsSolved": "Salas resolvidas",
+    "marginNotes": "Notas de margem",
+    "ofTotal": "{n} de {total}"
+  },
+  "chapters": {
+    "foldedHall": {
+      "name": "O salão dobrado",
+      "blurb": "A gravidade gira no plano."
+    },
+    "stairwell": {
+      "name": "A escada que não existe",
+      "blurb": "A profundidade também gira. As alavancas assumem."
+    },
+    "mirrorHouse": {
+      "name": "A casa dos espelhos",
+      "blurb": "As salas lembram como ficaram."
+    }
+  },
+  "levels": {
+    "firstFold": {
+      "name": "Primeiro giro",
+      "objective": "Chegue ao portão. Há um pilar no caminho.",
+      "intro": "A Casa começa como um salão simples. Aperte Q ou F para girar a sala um quarto de volta.",
+      "hints": [
+        "O pilar bloqueia o chão, mas qualquer parede pode virar chão.",
+        "Continue girando para o mesmo lado. A cada giro você cai no novo chão."
+      ]
+    },
+    "twoAxioms": {
+      "name": "Dois axiomas",
+      "objective": "Pegue os dois axiomas e depois chegue ao portão.",
+      "intro": "Axiomas são as verdades sobre as quais a Casa foi erguida. O portão fica selado até você ter todos.",
+      "hints": [
+        "Um axioma está num canto do teto; uma parede pode levar você até ele.",
+        "A placa de pressão abre a porta da divisória. Basta pisar nela."
+      ]
+    },
+    "quietCorners": {
+      "name": "Cantos quietos",
+      "objective": "Pegue o axioma e depois chegue ao portão.",
+      "intro": "Quando um giro deixa você sem chão, você cai no novo. Aproveite isso.",
+      "hints": [
+        "Alguns cantos só se alcançam caindo ao redor da sala.",
+        "Gire para que a parede ao lado do axioma vire o chão e ande até ele."
+      ]
+    },
+    "theBox": {
+      "name": "A caixa",
+      "objective": "Pegue o axioma e depois chegue ao portão.",
+      "intro": "As salas também têm uma parede da frente e uma do fundo. X e V inclinam a sala na sua direção ou para longe.",
+      "hints": [
+        "Agora a parede do fundo e a da frente também podem ser chão.",
+        "Incline a sala e veja aonde o novo chão deixa você chegar."
+      ]
+    },
+    "leverRoom": {
+      "name": "A sala das alavancas",
+      "objective": "Pegue os dois axiomas e depois chegue ao portão. Nada de girar à mão: use as alavancas.",
+      "intro": "Algumas salas não obedecem à sua mão. As alavancas giram por você: pare junto a uma e aperte E ou Espaço.",
+      "hints": [
+        "Cada alavanca faz sempre o mesmo giro. Leia a barra na base antes de puxar.",
+        "Uma alavanca pode derrubar você em outra parede. Procure a próxima a partir dali."
+      ]
+    },
+    "seam": {
+      "name": "Costura",
+      "objective": "Pegue o axioma e depois chegue ao portão. Uma porta bloqueia o caminho.",
+      "intro": "Interruptores são reversíveis. Acione um e a porta que ele controla abre ou fecha.",
+      "hints": [
+        "O interruptor é um quadrado claro. Pare em cima ou ao lado e aperte E.",
+        "Porta aberta é espaço vazio; porta fechada é parede maciça. Gire de acordo."
+      ]
+    },
+    "twoRooms": {
+      "name": "Duas salas",
+      "objective": "Pegue o axioma e depois chegue ao portão.",
+      "intro": "Anéis gravados são portais. Enquanto você está fora, cada sala lembra como ficou girada.",
+      "hints": [
+        "Pode não haver chão sob um anel até que a sala dele seja girada.",
+        "Gire a sala do fundo enquanto estiver nela e volte pelo anel."
+      ]
+    },
+    "throughMargin": {
+      "name": "Pela margem",
+      "objective": "Pegue os dois axiomas e depois chegue ao portão.",
+      "intro": "Aqui as salas giram em qualquer direção, e um anel continua levando aonde levava.",
+      "hints": [
+        "Gire cada sala estando dentro dela; a outra mantém o próprio giro.",
+        "O axioma da primeira sala se alcança caindo, não andando."
+      ]
+    },
+    "lastQuestion": {
+      "name": "A última pergunta",
+      "objective": "Pegue todos os axiomas e depois chegue ao portão. Para que lado fica o chão?",
+      "intro": "Tudo o que você aprendeu, em duas salas.",
+      "hints": [
+        "Uma placa fica pressionada depois de pisada. Descubra o que ela abre.",
+        "Você vai cruzar o anel duas vezes. Cada sala fica do jeito que você a deixar."
+      ]
+    }
+  },
+  "rooms": {
+    "hall": "O salão",
+    "dividedHall": "O salão dividido",
+    "margin": "Uma margem",
+    "quietHall": "O salão quieto",
+    "box": "A caixa",
+    "leverRoom": "A sala das alavancas",
+    "seam": "A costura",
+    "nearRoom": "Sala da frente",
+    "farRoom": "Sala do fundo",
+    "firstRoom": "Primeira sala",
+    "secondRoom": "Segunda sala",
+    "study": "O escritório",
+    "question": "A pergunta"
+  },
+  "hud": {
+    "turns": "Jogadas",
+    "shortestKnown": "Menor conhecida",
+    "yourBest": "Seu recorde",
+    "marginNote": "Nota de margem",
+    "room": "Sala",
+    "noteFound": "Encontrada",
+    "noteHidden": "Escondida aqui",
+    "progress": {
+      "one": "{held} de {count} axioma em mãos",
+      "many": "{held} de {count} axiomas em mãos",
+      "other": "{held} de {count} axiomas em mãos"
+    },
+    "noAxioms": "Não há axiomas nesta sala. O portão está aberto.",
+    "allHeld": "Todos os axiomas em mãos. Chegue ao portão.",
+    "hintNo": "Dica {stage} de {total}",
+    "hintAnnounce": "Dica {stage} de {total}: {text}"
+  },
+  "rail": {
+    "fold": {
+      "rollL": {
+        "label": "Tombar esq.",
+        "title": "Tombar a sala: a parede esquerda vira o chão"
+      },
+      "rollR": {
+        "label": "Tombar dir.",
+        "title": "Tombar a sala: a parede direita vira o chão"
+      },
+      "pitchA": {
+        "label": "Frente abaixo",
+        "title": "Inclinar a sala: a parede da frente vira o chão"
+      },
+      "pitchB": {
+        "label": "Fundo abaixo",
+        "title": "Inclinar a sala: a parede do fundo vira o chão"
+      }
+    },
+    "foldsGroup": "Giros",
+    "actionsGroup": "Ações",
+    "lockedNote": "Aqui não dá para girar à mão. Use as alavancas.",
+    "use": "Usar",
+    "useTitle": "Usar a alavanca ou o interruptor destacado",
+    "undo": "Desfazer",
+    "undoTitle": "Desfazer a última jogada",
+    "restartTitle": "Recomeçar esta sala",
+    "hint": "Dica",
+    "hintsLeft": {
+      "one": "Dica, resta {count}",
+      "many": "Dica, restam {count}",
+      "other": "Dica, restam {count}"
+    },
+    "hintIn": {
+      "one": "Dica em {count} s",
+      "many": "Dica em {count} s",
+      "other": "Dica em {count} s"
+    },
+    "noHintsLeft": "Sem dicas",
+    "menu": "Menu",
+    "menuTitle": "Menu de pausa"
+  },
+  "prompt": {
+    "pullLever": "Puxar a alavanca",
+    "lever": {
+      "rollL": "tomba a sala para a esquerda",
+      "rollR": "tomba a sala para a direita",
+      "pitchA": "baixa a parede da frente",
+      "pitchB": "baixa a parede do fundo"
+    },
+    "switchOn": "Ligar o interruptor",
+    "switchOff": "Desligar o interruptor",
+    "doorWillOpen": "uma porta vai abrir",
+    "doorWillClose": "a porta vai fechar"
+  },
+  "reasons": {
+    "wall": "Uma parede bloqueia o caminho.",
+    "void": "Não há chão ali.",
+    "edge": "A sala termina ali.",
+    "nofloor": "Esse giro não encontra chão.",
+    "farside": "Do outro lado não há chão. Gire aquela sala primeiro.",
+    "doorway": "Tem alguma coisa parada no vão da porta.",
+    "locked": "Esta sala não gira à mão. Encontre uma alavanca.",
+    "fallback": "Assim não funciona."
+  },
+  "msg": {
+    "fold": "A sala gira.",
+    "foldFall": "A sala gira, e você cai no novo chão.",
+    "noteFound": "Uma nota de margem, em letra caprichada. Salva.",
+    "axiomHeld": "Axioma {held} de {total}.",
+    "axiomLast": "Axioma {total} de {total}. O portão está aberto.",
+    "plate": "A placa estala. Algo se abre.",
+    "switchOn": "Interruptor ligado. Uma porta se abre.",
+    "switchOff": "Interruptor desligado. Uma porta se fecha.",
+    "portal": "Através do anel.",
+    "sealed": {
+      "one": "O portão está selado. Falta {count} axioma.",
+      "many": "O portão está selado. Faltam {count} axiomas.",
+      "other": "O portão está selado. Faltam {count} axiomas."
+    },
+    "restarted": "Sala recomeçada.",
+    "undone": "Desfeito.",
+    "nothingToUndo": "Nada para desfazer.",
+    "nothingToUse": "Nada para usar aqui.",
+    "soundMuted": "Som desligado.",
+    "soundOn": "Som ligado.",
+    "gateOpens": "O portão se abre.",
+    "noHintsLeft": "Acabaram as dicas desta sala. Recomece-a pelas plantas dos capítulos para renová-las.",
+    "hintCooldown": {
+      "one": "A próxima dica fica pronta em {count} segundo.",
+      "many": "A próxima dica fica pronta em {count} segundos.",
+      "other": "A próxima dica fica pronta em {count} segundos."
+    },
+    "searchTooLarge": "Daqui a busca é grande demais. Tente desfazer algumas jogadas.",
+    "unsolvable": "Esta disposição não tem mais solução. Desfaça (Z) ou recomece (R).",
+    "noWayForward": "Daqui não há saída. Desfaça (Z) ou recomece (R).",
+    "contextLost": "A placa de vídeo parou de desenhar. Aguardando que ela volte.",
+    "contextRestored": "A imagem voltou.",
+    "viewLost": "A vista 3D se perdeu. Continuando na vista plana."
+  },
+  "hints": {
+    "generic": "Pense no que um giro deixaria ao seu alcance.",
+    "shortest": {
+      "one": "O caminho mais curto daqui é mais {count} jogada, e a próxima é {kind}.",
+      "many": "O caminho mais curto daqui são mais {count} jogadas, e a próxima é {kind}.",
+      "other": "O caminho mais curto daqui são mais {count} jogadas, e a próxima é {kind}."
+    },
+    "kindWalk": "andar",
+    "kindFold": "girar a sala",
+    "kindUse": "usar uma alavanca ou um interruptor",
+    "next": {
+      "one": "{action} ({key}). Depois, mais {count} jogada.",
+      "many": "{action} ({key}). Depois, mais {count} jogadas.",
+      "other": "{action} ({key}). Depois, mais {count} jogadas."
+    }
+  },
+  "describe": {
+    "stepRight": "Dê um passo para a direita",
+    "stepLeft": "Dê um passo para a esquerda",
+    "stepAway": "Dê um passo para o fundo",
+    "stepToward": "Dê um passo para a frente",
+    "keysRight": "D / →",
+    "keysLeft": "A / ←",
+    "keysAway": "W / ↑",
+    "keysToward": "S / ↓",
+    "keysUse": "E / Espaço",
+    "fold": "Gire: {what}",
+    "foldName": {
+      "rollL": "tombe a sala para que a parede esquerda vire o chão",
+      "rollR": "tombe a sala para que a parede direita vire o chão",
+      "pitchA": "incline a sala para que a parede da frente vire o chão",
+      "pitchB": "incline a sala para que a parede do fundo vire o chão"
+    },
+    "pullLever": "Puxe a alavanca de giro",
+    "flipSwitch": "Acione o interruptor"
+  },
+  "pause": {
+    "title": "Pausado",
+    "sub": "A Casa espera. Nada se move enquanto você pensa.",
+    "restartRoom": "Recomeçar esta sala",
+    "leave": "Sair para a folha de rosto"
+  },
+  "settings": {
+    "volume": "Volume",
+    "volumeAria": "Volume geral",
+    "mute": "Silenciar o som",
+    "effects": "Efeitos de câmera (animação do giro, balanço, tremor)",
+    "contrast": "Contornos de alto contraste",
+    "quality": "Qualidade gráfica",
+    "qualityOptions": {
+      "auto": "Automática",
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta"
+    },
+    "qualityFlat": "A vista plana não tem opções gráficas.",
+    "qualityAuto": "Escolhida automaticamente para este dispositivo: {name}.",
+    "qualityInUse": "Em uso: {name}.",
+    "textSize": "Tamanho do texto",
+    "textSizes": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande"
+    },
+    "progress": "Progresso",
+    "erase": "Apagar salas resolvidas e notas",
+    "eraseConfirm": "Clique de novo para apagar",
+    "eraseNote": "Isso apaga as salas resolvidas e as notas de margem. As configurações ficam.",
+    "erased": "Progresso apagado.",
+    "close": "Fechar configurações"
+  },
+  "howTo": {
+    "title": "Como funcionam os giros",
+    "rules": {
+      "floor": "<b>Você está de pé num chão.</b> Embaixo é a parede sobre a qual a sala está deitada. Você anda nela em quatro direções; nunca escala nem pula.",
+      "nothing": "<b>Não dá para pisar no vazio.</b> Um quadrado aceso marca cada passo possível. Uma cruz pálida marca um caminho fechado.",
+      "fold": "<b>Um giro vira a sala um quarto de volta.</b> Uma parede vira o chão. Se depois não houver nada sob você, você cai na direção do novo embaixo até pousar.",
+      "refused": "<b>Nenhum chão? O giro é recusado.</b> Nada se perde.",
+      "objects": "Os <b>axiomas</b> (cristais rosados) abrem o portão. As <b>alavancas</b> giram a sala por você. Os <b>interruptores</b> abrem e fecham portas; as <b>placas</b> ficam pressionadas.",
+      "portals": "Os <b>portais</b> (anéis cintilantes com uma letra) ligam duas salas. Cada sala lembra como estava girada quando você saiu.",
+      "stuck": "<b>Empacou?</b> Desfaça com <kbd>Z</kbd>, recomece com <kbd>R</kbd> ou peça uma dica à Ilse com <kbd>H</kbd>."
+    },
+    "back": "Voltar à Casa"
+  },
+  "complete": {
+    "dialog": "Sala resolvida",
+    "headline": "{name}: resolvida",
+    "sub": "O portão se abre, e a próxima sala também.",
+    "newBest": "É a sua melhor marca nesta sala.",
+    "sheet": "Folha",
+    "folds": "Giros",
+    "hintsUsed": "Dicas usadas",
+    "result": "Resultado",
+    "matched": "Igualou a menor",
+    "over": {
+      "one": "{count} a mais",
+      "many": "{count} a mais",
+      "other": "{count} a mais"
+    },
+    "next": "Ir para a próxima sala",
+    "finish": "Concluir a Casa",
+    "replay": "Jogar esta sala de novo"
+  },
+  "ending": {
+    "lastGate": "O último portão se abre. Atrás dele não há nada além da planta sobre a qual a Casa foi desenhada.",
+    "foldsFlat": "Todas as salas se dobram até ficarem planas. Cada parede se deita ao lado do chão sobre o qual sempre esteve.",
+    "ilseLine": "Na margem da última página, Ilse Varga deixou uma linha: “A sala que eu não consegui terminar nunca foi um lugar. Era uma pergunta. Para você, para que lado fica o chão?”",
+    "allNotes": "E na margem mais estreita, três notas com a letra dela: “O chão fica onde você decide ficar de pé. Decida com delicadeza.”",
+    "someNotes": "Notas de margem encontradas: {found} de {total}. As outras continuam dobradas em algum canto da Casa.",
+    "foldAgain": "Dobre-a de novo quando quiser.",
+    "page": "Página {page} de {total}",
+    "turnPage": "Virar a página",
+    "skip": "Pular para a folha de rosto"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "how": "内側の輪を一文字ずつ回し、下の電報が意味の通る英語になったら確定しよう。よく出る文字と単語の形がずらし幅を教えてくれる。",
+  "controls": [
+    {
+      "keys": [
+        "回す",
+        "◀ ▶"
+      ],
+      "action": "輪を回す"
+    },
+    {
+      "keys": [
+        "確定",
+        "Enter"
+      ],
+      "action": "読みを確定"
+    }
+  ],
+  "hud": {
+    "telegram": "電報",
+    "wrongLocks": "ミス"
+  },
+  "game": {
+    "wheelAria": "真鍮の暗号輪",
+    "turnBack": "◀ 回す",
+    "turnForward": "回す ▶",
+    "turnBackAria": "輪を一文字戻す",
+    "turnForwardAria": "輪を一文字進める",
+    "lock": "確定する",
+    "telegram": "電報",
+    "reads": "解読",
+    "outIn": "外/内",
+    "mostCommon": "頻出：",
+    "hintFirst": "ヒント：最初の単語は {word}。",
+    "hintLengths": "ヒント：単語の長さは {lengths}。",
+    "hintNone": "ヒントなし。英語で最もよく使われる文字は E と T。",
+    "winTitle": "電文解読",
+    "winDetail": {
+      "other": "電報三通をすべて解読。確定ミスは {count} 回。"
+    },
+    "loseTitle": "電線が冷えた",
+    "loseDetail": "確定ミス三回。輪のずらし幅は {shift} だった。"
+  }
+}

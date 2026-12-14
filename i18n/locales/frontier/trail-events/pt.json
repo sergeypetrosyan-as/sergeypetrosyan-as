@@ -1,0 +1,62 @@
+{
+  "how": "Em cada bifurcação escolha uma de três estradas. Cada uma mostra seu custo certo em comida, água e moral, além dos perigos que pode esconder. Chegue à nona parada sem deixar nenhum dos três chegar a zero.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Pegar uma estrada"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Estrada da esquerda / do meio / da direita"
+    }
+  ],
+  "hud": {
+    "stop": "Parada",
+    "supplies": "Suprimentos"
+  },
+  "game": {
+    "intro": "Escolha uma estrada. Os custos certos estão à mostra; a trilha pode trazer uma surpresa.",
+    "chance": "Chance de:",
+    "percent": "{n}%",
+    "quiet": "Um trecho sem incidentes.",
+    "loseTitle": "As carroças empacam",
+    "winTitle": "Fim da jornada",
+    "winDetail": "Você chegou à última parada com comida {food}, água {water} e moral {morale}."
+  },
+  "road": {
+    "plains": "Planície",
+    "river": "Rio",
+    "mountain": "Montanha",
+    "town": "Cidade",
+    "camp": "Acampamento"
+  },
+  "event": {
+    "antelope": "Seus caçadores trazem um antílope.",
+    "dustStorm": "Uma tempestade de poeira castiga as carroças.",
+    "fish": "O rio está cheio de peixes.",
+    "flood": "Uma enchente encharca a farinha.",
+    "spring": "Uma fonte fria enche todos os barris.",
+    "rockslide": "Um deslizamento soterra uma carroça de suprimentos.",
+    "view": "A vista do desfiladeiro levanta o ânimo.",
+    "thieves": "Ladrões agem na rua lotada.",
+    "feast": "Banquete e rabeca no saloon.",
+    "bandits": "Bandidos atacam o acampamento à noite."
+  },
+  "res": {
+    "food": "Comida",
+    "water": "Água",
+    "morale": "Moral"
+  },
+  "out": {
+    "food": "A comida acabou na parada {stop}. {log}",
+    "water": "A água acabou na parada {stop}. {log}",
+    "morale": "A moral desabou na parada {stop}. {log}"
+  }
+}

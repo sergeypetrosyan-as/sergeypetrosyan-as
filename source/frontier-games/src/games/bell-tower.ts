@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Bell Tower: the town bells ring a growing order. Echo it back; ring a peal of eight to win, with two cracks to spare. */
 const BELLS = 5, GOAL = 8, START = 2, CRACKS = 2;
@@ -12,7 +12,7 @@ export default function bellTower(ctx: Ctx): Instance {
   let rings = 0;
   let seq: number[] = [], len = START, step = 0, t = 0, cracks = CRACKS, score = 0, lit = -1, litT = 0, lastShown = -1;
 
-  const bells = Array.from({ length: BELLS }, (_, i) => h('button', { class: 'bt-bell', type: 'button', 'data-bell': i, 'aria-label': `Bell ${i + 1}`, style: `--s:${(0.72 + i * 0.07).toFixed(2)}`, onclick: () => ring(i) }, h('span', { class: 'bt-n' }, i + 1)));
+  const bells = Array.from({ length: BELLS }, (_, i) => ctx.bindAttr(h('button', { class: 'bt-bell', type: 'button', 'data-bell': i, style: `--s:${(0.72 + i * 0.07).toFixed(2)}`, onclick: () => ring(i) }, h('span', { class: 'bt-n' }, i + 1)), 'aria-label', 'game.bellAria', { n: i + 1 }));
   const pips = h('div', { class: 'bt-pips', 'aria-hidden': 'true' });
   const say = h('p', { class: 'mw-big', role: 'status', style: { margin: 0 } });
   const sub = h('p', { class: 'mw-note', style: { margin: 0 } });
@@ -36,10 +36,11 @@ export default function bellTower(ctx: Ctx): Instance {
   function render(): void {
     bells.forEach((b, i) => { b.classList.toggle('lit', i === lit); b.classList.toggle('lock', phase !== 'input'); });
     pips.replaceChildren(...Array.from({ length: GOAL }, (_, i) => h('span', { class: 'bt-pip sq' + (i < len ? ' got' : '') })), h('span', { style: { width: '14px' } }), ...Array.from({ length: len }, (_, i) => h('span', { class: 'bt-pip' + (i < step ? ' got' : i === step && phase === 'input' ? ' cur' : '') })));
-    ctx.hud('Peal', `${len}/${GOAL}`); ctx.hud('Cracks left', cracks); ctx.hud('Score', score);
+    ctx.hud('hud.peal', `${len}/${GOAL}`); ctx.hud('hud.cracks', cracks); ctx.hud('common:score', score);
   }
-  function setMsg(a: string, b: string): void { say.textContent = a; sub.textContent = b; }
-  function beginShow(): void { phase = 'show'; t = 0; step = 0; lit = -1; lastShown = -1; setMsg('Listen…', `Watch ${len} bells ring. Squares count the peal, circles your echo.`); render(); }
+  /** Both lines are translation keys, bound live so a language switch re-translates them mid-round. */
+  function setMsg(a: string, b: string, params?: I18nParams): void { ctx.bind(say, a, params); ctx.bind(sub, b, params); }
+  function beginShow(): void { phase = 'show'; t = 0; step = 0; lit = -1; lastShown = -1; setMsg('game.listen', 'game.listenNote', { count: len }); render(); }
   /** The one player action: ring a bell. */
   function ring(i: number): void {
     if (ctx.finished) return;
@@ -50,13 +51,13 @@ export default function bellTower(ctx: Ctx): Instance {
       step++;
       if (step >= len) {
         score += len * 50; ctx.sfx('good');
-        if (len >= GOAL) { render(); ctx.finish({ result: 'win', score, title: 'A full peal', detail: `You echoed all ${GOAL} bells with ${cracks} crack${cracks === 1 ? '' : 's'} left.` }); return; }
-        phase = 'ok'; t = 0; setMsg('Well rung', 'One more bell joins the peal.');
+        if (len >= GOAL) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { goal: GOAL, count: cracks } }); return; }
+        phase = 'ok'; t = 0; setMsg('game.wellRung', 'game.wellRungNote');
       }
     } else {
       ctx.sfx('bad');
-      if (cracks <= 0) { render(); ctx.finish({ result: 'lose', score, title: 'The bell cracks', detail: `You held a peal of ${len - (len > START ? 1 : 0)} bells before the mistake.` }); return; }
-      cracks--; phase = 'bad'; t = 0; setMsg('Wrong bell', `A crack forms. ${cracks} left. Listen again.`);
+      if (cracks <= 0) { render(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: len - (len > START ? 1 : 0) } }); return; }
+      cracks--; phase = 'bad'; t = 0; setMsg('game.wrongBell', 'game.wrongBellNote', { count: cracks });
     }
     render();
   }
@@ -66,7 +67,7 @@ export default function bellTower(ctx: Ctx): Instance {
     if (phase === 'show') {
       const per = Math.max(0.5, 0.72 - len * 0.03), k = Math.floor((t - 0.8) / per);
       const on = t >= 0.8 && (t - 0.8) - k * per < per * 0.62 ? k : -1;
-      if (k >= len) { phase = 'input'; t = 0; step = 0; lit = -1; setMsg('Your turn', `Ring the ${len} bells in the same order.`); render(); return; }
+      if (k >= len) { phase = 'input'; t = 0; step = 0; lit = -1; setMsg('game.yourTurn', 'game.yourTurnNote', { count: len }); render(); return; }
       const want = on >= 0 ? seq[on] : -1;
       if (litT > 0 && on < 0) return;
       if (want !== lit || (on >= 0 && on !== lastShown)) { lit = want; if (on >= 0 && on !== lastShown) ctx.sfx('tick'); lastShown = on >= 0 ? on : lastShown; render(); }

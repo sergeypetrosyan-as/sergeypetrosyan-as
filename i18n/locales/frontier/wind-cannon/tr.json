@@ -1,0 +1,57 @@
+{
+  "how": "Açıyı ve barut yükünü ayarla, rüzgâr çorabının nereyi gösterdiğine bak, sonra ateş et. Iska, güllenin nereye düştüğünü gösterir; düzelt ve yeniden dene. Her hedefi en fazla üç atışta vur.",
+  "controls": [
+    {
+      "keys": [
+        "Kaydırıcılar"
+      ],
+      "action": "Açı ve barut"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "↑",
+        "↓",
+        "Boşluk"
+      ],
+      "action": "Açı, barut, ateş"
+    }
+  ],
+  "hud": {
+    "target": "Hedef",
+    "shots": "Kalan atış",
+    "wind": "Rüzgâr"
+  },
+  "game": {
+    "sceneAria": "Top, hedef ve rüzgâr çorabı",
+    "angle": "Açı",
+    "charge": "Barut",
+    "fire": "Ateş",
+    "windsock": "{arrow} Rüzgâr {n}",
+    "calm": "Durgun",
+    "intro": "Açıyı ve barutu ayarla, sonra Ateş’e bas. Her atışın düştüğü yeri bir çarpı gösterir.",
+    "readWind": "Hedef {n}: ateş etmeden önce rüzgâr çorabına bak.",
+    "inFlight": "Gülle havada…",
+    "hit": {
+      "one": "Tam isabet! Elde kalan {count} atış {points} puan getirdi.",
+      "other": "Tam isabet! Elde kalan {count} atış {points} puan getirdi."
+    },
+    "missWall": "Gülle duvara çarptı. Daha yüksekten at.",
+    "missFar": "Çok uzun.",
+    "missShort": "Hedefin {d} gerisine düştü.",
+    "missLong": "Hedefin {d} ötesine düştü.",
+    "windPush": "Rüzgâr onu itiyor.",
+    "shotsLeft": {
+      "one": "{count} atış kaldı. Ayarla ve yeniden ateş et.",
+      "other": "{count} atış kaldı. Ayarla ve yeniden ateş et."
+    },
+    "winTitle": "Bütün hedefler düştü",
+    "winDetail": {
+      "one": "{count} hedefin hepsini vurdun.",
+      "other": "{count} hedefin hepsini vurdun."
+    },
+    "loseTitle": "Barut bitti",
+    "loseDetail": "{n}. hedefte üç ıska."
+  }
+}

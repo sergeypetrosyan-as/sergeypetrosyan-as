@@ -1,0 +1,44 @@
+{
+  "how": "Haritada sürükleyerek birkaç çıkıntı çiz, sonra Kumu bırak düğmesine dokun. Kum yamaçlarından kayar: her kabın göstergesini doldurmaya yetecek kadar tane yönlendir. Üç seviye.",
+  "controls": [
+    {
+      "keys": [
+        "Sürükle"
+      ],
+      "action": "Çıkıntı çiz"
+    },
+    {
+      "keys": [
+        "Boşluk"
+      ],
+      "action": "Kumu bırak"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Son çıkıntıyı geri al"
+    }
+  ],
+  "hud": {
+    "level": "Seviye",
+    "ledgesLeft": "Kalan çıkıntı",
+    "perCup": "Kap başına"
+  },
+  "pad": {
+    "undo": "Çıkıntıyı geri al",
+    "release": "Kumu bırak"
+  },
+  "game": {
+    "drawHint": "Haritada sürükleyip çıkıntılar çiz, sonra kumu bırak.",
+    "running": "Kum akıyor…",
+    "nextLevel": "Kaplar doldu. Sonraki seviye…",
+    "winTitle": "Bütün kaplar dolu",
+    "winDetail": {
+      "one": "{levels} seviyenin hepsi dolduruldu, {count} çıkıntı arttı.",
+      "other": "{levels} seviyenin hepsi dolduruldu, {count} çıkıntı arttı."
+    },
+    "loseTitle": "Kum akıp gitti",
+    "loseDetail": "Seviye {level}: kaplarda {counts} tane vardı, her birine {quota} tane gerekiyordu."
+  }
+}

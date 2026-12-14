@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN VICE",
+    "description": "Un western al neon a mondo aperto: una città costiera, un bacino desertico infestato, una campagna, incarichi secondari, corse, duelli e l'Arena Notturna. Si gioca nel browser."
+  },
+  "a11y": {
+    "gameView": "Vista di gioco"
+  },
+  "fatal": {
+    "title": "SEGNALE PERSO",
+    "hint": "Prova una versione recente di Chrome, Edge o Firefox con l'accelerazione hardware attiva.",
+    "noWebgl": "Il browser non è riuscito ad avviare WebGL 2, necessario a MYSTICAL WESTERN VICE per disegnare il mondo.",
+    "startFailed": "Il gioco non è riuscito ad avviarsi su questo dispositivo. I dettagli sono nella console del browser.",
+    "contextLost": "Il contesto grafico è andato perso. Ricarica la pagina per continuare."
+  },
+  "loading": {
+    "start": "IL BACINO SI RISVEGLIA…",
+    "raisingCity": "Costruendo Vice City",
+    "layingBasin": "Stendendo il Red Basin",
+    "chartingTrails": "Tracciando i sentieri",
+    "wakingTown": "Svegliando la gente",
+    "lightingLamps": "Accendendo le lanterne",
+    "ready": "Pronto",
+    "tips": [
+      "Rinfodera il ferro con H. A Vice la gente parla più volentieri a mani vuote.",
+      "Il treno merci non si ferma per nessuno. Attento alle campane del passaggio a livello.",
+      "Dormi nella Stanza 1 del Moonglow per salvare e far passare le ore.",
+      "Gli sceriffi perdono interesse se ti perdono di vista. Spezza la linea di vista e aspetta.",
+      "La sabbia mangia l'aderenza. Un buggy o un pick-up tengono il bacino meglio di una sportiva.",
+      "I frammenti di luna si nascondono lontano dalle strade. Venti, se il predicatore ha contato bene.",
+      "Certe porte si aprono solo col buio. Hollow Rest fa tardi.",
+      "Premi M per la mappa e clicca dove vuoi per mettere un segnalino.",
+      "Tieni premuto Shift per scattare, Alt sinistro per rotolare via da un colpo.",
+      "Mezzogiorno sulla Main Street di Dustwater. C'è sempre qualcuno in cerca di un duello."
+    ]
+  },
+  "title": {
+    "eyebrow": "UNA FRONTIERA APERTA",
+    "tagline": "IL BACINO RICORDA",
+    "sub": "VICE CITY · IL RED BASIN · UNA LUNGA NOTTE",
+    "newGame": "NUOVA PARTITA",
+    "controls": "COMANDI",
+    "deviceNote": "Gioco per computer · servono tastiera e mouse",
+    "deviceNoteTouch": "Questo è un gioco per computer. Servono tastiera e mouse — goditi il panorama.",
+    "continueSummary": "{zone} · Giorno {day} · {cash} · Storia {story} · {time}",
+    "savedAt": "Salvato {when}"
+  },
+  "records": {
+    "title": "ARENA NOTTURNA",
+    "bestScore": "PUNTEGGIO MIGLIORE",
+    "note": "Salvato solo in questo browser.",
+    "highestWave": "ONDATA MASSIMA {wave}",
+    "takedowns": {
+      "one": "{count} ABBATTUTO",
+      "many": "{count} ABBATTUTI",
+      "other": "{count} ABBATTUTI"
+    },
+    "noRuns": "NESSUNA PARTITA",
+    "empty": "Trova il totem in Palmwave Plaza per entrare nell'arena.",
+    "waveShort": "O{wave}"
+  },
+  "confirm": {
+    "cancel": "ANNULLA",
+    "newGame": "Iniziare una nuova partita? I progressi salvati in questo browser verranno sovrascritti.",
+    "newGameYes": "RICOMINCIA",
+    "quit": "Tornare alla schermata iniziale? Tutto ciò che non hai salvato andrà perso.",
+    "quitYes": "ESCI",
+    "resetRecords": "Azzerare punteggio migliore e record dell'Arena Notturna? Non si può annullare.",
+    "resetRecordsYes": "AZZERA"
+  },
+  "pause": {
+    "title": "IN PAUSA",
+    "options": "OPZIONI",
+    "tabsAria": "Sezioni del menu di pausa",
+    "tabs": {
+      "map": "MAPPA",
+      "journal": "DIARIO",
+      "stats": "STATISTICHE",
+      "controls": "COMANDI"
+    },
+    "save": "SALVA PARTITA",
+    "quit": "TORNA AL TITOLO",
+    "cantSave": {
+      "mission": "Non durante una missione",
+      "wanted": "Non da ricercato",
+      "now": "Non ora"
+    }
+  },
+  "map": {
+    "canvasAria": "Mappa di Vice City e del Red Basin",
+    "clearWaypoint": "RIMUOVI SEGNALINO",
+    "uncharted": "INESPLORATO",
+    "unknownBlurb": "Nessuno ti ha detto cosa c'è là fuori. Vai a vedere.",
+    "hoverHint": "Passa sopra un luogo per leggerne la descrizione. Clicca dove vuoi per mettere un segnalino; il tasto destro lo rimuove.",
+    "legend": {
+      "objective": "Obiettivo",
+      "waypoint": "Segnalino",
+      "quest": "Incarico",
+      "safehouse": "Rifugio",
+      "shop": "Negozio",
+      "garage": "Officina",
+      "activity": "Attività",
+      "shard": "Frammento",
+      "law": "Sceriffo",
+      "enemy": "Ostile"
+    }
+  },
+  "places": {
+    "moonglowRoom": "Moonglow, Stanza 1",
+    "plaza": {
+      "blurb": "Il cuore di Vice. Prima o poi tutti passano dalla fontana."
+    },
+    "downtown": {
+      "blurb": "Le torri delle banche del bestiame e delle compagnie del telegrafo."
+    },
+    "oceanfront": {
+      "blurb": "Alberghi di adobe, un lungo lungomare e la marea nera."
+    },
+    "backstreets": {
+      "blurb": "Vapore, noodles e gente che preferisce non farsi trovare."
+    },
+    "parking": {
+      "blurb": "Coyote Customs ha un box al primo piano."
+    },
+    "motel": {
+      "blurb": "La Stanza 1 è tua. Dormi, salva, cambiati d'abito."
+    },
+    "gas": {
+      "blurb": "Le ultime pompe prima del bacino."
+    },
+    "drivein": {
+      "blurb": "Lo schermo si accende solo col buio."
+    },
+    "dustwater": {
+      "blurb": "Un crocevia di frontiera: saloon, emporio, armaiolo, sceriffo."
+    },
+    "ranch": {
+      "blurb": "Rosa Calloway guida l'ultima mandria onesta del bacino."
+    },
+    "hollow": {
+      "blurb": "Una cappella e le sue tombe. Tranquilla di giorno."
+    },
+    "gulch": {
+      "blurb": "Territorio Red Hand. Entra armato."
+    },
+    "oil": {
+      "blurb": "Pompe che annuiscono giorno e notte per qualcun altro."
+    },
+    "henge": {
+      "blurb": "Otto pietre scolpite. Ronzano quando la luna è alta."
+    },
+    "crossing": {
+      "blurb": "Qui la ferrovia merci taglia la Route 19. Il treno non si ferma."
+    }
+  },
+  "journal": {
+    "groups": {
+      "story": "LA STORIA",
+      "side": "INCARICHI SECONDARI",
+      "activity": "ATTIVITÀ"
+    },
+    "status": {
+      "active": "IN CORSO",
+      "available": "DISPONIBILE",
+      "done": "COMPLETATO",
+      "locked": "BLOCCATO"
+    },
+    "reward": "Ricompensa: {reward}",
+    "lockedHint": "Continua a lavorare nel bacino. Le voci girano.",
+    "lockedSummary": "Prima completa gli incarichi precedenti.",
+    "unknown": "Sconosciuto",
+    "empty": "Ancora nessun incarico.",
+    "onlyBetween": "Solo tra le {from} e le {to}"
+  },
+  "settings": {
+    "controls": "COMANDI",
+    "sensitivity": "Sensibilità del mouse",
+    "fov": "Campo visivo",
+    "invertY": "Inverti asse Y del mouse",
+    "reducedShake": "Scossoni della telecamera ridotti",
+    "interface": "INTERFACCIA",
+    "subtitles": "Sottotitoli",
+    "highContrast": "HUD ad alto contrasto",
+    "showFps": "Mostra frame rate",
+    "audio": "AUDIO",
+    "music": "Musica",
+    "effects": "Effetti",
+    "ambience": "Ambiente",
+    "mute": "Disattiva tutto l'audio",
+    "graphics": "GRAFICA",
+    "quality": "Qualità",
+    "qualityLevels": {
+      "low": "BASSA",
+      "medium": "MEDIA",
+      "high": "ALTA",
+      "ultra": "ULTRA"
+    },
+    "qualityHints": {
+      "low": "Risoluzione ridotta, niente bloom né ombre. Per portatili datati.",
+      "medium": "Bloom e meteo completo. L'equilibrio consigliato.",
+      "high": "Aggiunge ombre, traffico più fitto e più particelle.",
+      "ultra": "Tutto attivo, immagine più nitida. Serve una scheda video dedicata."
+    },
+    "resetRecords": "AZZERA RECORD DELL'ARENA"
+  },
+  "controls": {
+    "onFoot": "A PIEDI",
+    "driving": "ALLA GUIDA",
+    "general": "GENERALE",
+    "move": "Muoviti",
+    "sprint": "Scatto",
+    "jump": "Salta",
+    "crouch": "Accovacciati",
+    "dodge": "Capriola",
+    "look": "Guarda",
+    "fire": "Spara · pugno se disarmato",
+    "aim": "Mira",
+    "reload": "Ricarica",
+    "weapons": "Armi",
+    "nextWeapon": "Arma successiva",
+    "holster": "Rinfodera",
+    "throwDynamite": "Lancia dinamite",
+    "drinkTonic": "Bevi tonico",
+    "interact": "Interagisci · sali sul veicolo",
+    "cameraDistance": "Distanza telecamera",
+    "swapShoulder": "Cambia spalla della telecamera",
+    "throttle": "Acceleratore · freno e retromarcia",
+    "steer": "Sterza",
+    "handbrake": "Freno a mano",
+    "driveBy": "Spara dal veicolo",
+    "radio": "Stazione radio",
+    "horn": "Clacson",
+    "lookBack": "Guarda dietro",
+    "exitVehicle": "Scendi dal veicolo",
+    "map": "Mappa",
+    "journal": "Diario",
+    "pause": "Pausa · libera il mouse"
+  },
+  "keys": {
+    "space": "Spazio",
+    "leftAlt": "Alt sinistro",
+    "mouse": "Mouse",
+    "leftClick": "Clic sinistro",
+    "rightClick": "Clic destro",
+    "wheel": "Rotellina"
+  },
+  "lock": {
+    "button": "CLICCA PER RIPARTIRE",
+    "text": "Il gioco cattura il mouse per guardarti intorno. Premi <kbd>Esc</kbd> in qualsiasi momento per mettere in pausa."
+  },
+  "shop": {
+    "cash": "CONTANTI",
+    "keysHint": "<kbd>↑</kbd><kbd>↓</kbd> scorri · <kbd>Enter</kbd> compra · <kbd>Esc</kbd> esci",
+    "leave": "ESCI",
+    "actions": {
+      "free": "GRATIS",
+      "equip": "EQUIPAGGIA",
+      "owned": "POSSEDUTO",
+      "equipped": "EQUIPAGGIATO",
+      "full": "PIENO",
+      "locked": "BLOCCATO"
+    }
+  },
+  "end": {
+    "newRecord": "NUOVO RECORD PERSONALE",
+    "finalScore": "PUNTEGGIO FINALE",
+    "defeated": "ABBATTUTI",
+    "waves": "ONDATE",
+    "accuracy": "PRECISIONE",
+    "headshots": "COLPI ALLA TESTA",
+    "bestCombo": "COMBO MIGLIORE",
+    "time": "TEMPO",
+    "purse": "BORSA",
+    "wonTitle": "LA PIAZZA REGGE",
+    "lostTitle": "ENCEFALOGRAMMA PIATTO",
+    "wonKicker": "ARENA NOTTURNA · TUTTE LE ONDATE SUPERATE",
+    "lostKicker": "ARENA NOTTURNA · TRAVOLTO"
+  },
+  "hud": {
+    "wave": "ONDATA",
+    "hostiles": "OSTILI",
+    "wantedLevel": "Livello di ricerca",
+    "damageBoost": "DANNO POTENZIATO",
+    "kmh": "KM/H",
+    "reloading": "RICARICA",
+    "day": "Giorno {day}",
+    "north": "N",
+    "story": "Storia",
+    "waypoint": "SEGNALINO",
+    "radioOff": "RADIO SPENTA",
+    "fps": "{n} FPS",
+    "moonShard": "Frammento di luna {n}",
+    "feed": {
+      "roadkill": "INVESTITO",
+      "headshot": "COLPO ALLA TESTA"
+    },
+    "duel": {
+      "ready": "PRONTI",
+      "steady": "FERMI",
+      "draw": "ESTRAI!",
+      "won": "MANO PIÙ RAPIDA",
+      "lost": "TROPPO LENTO",
+      "foul": "SCORRETTO"
+    }
+  },
+  "units": {
+    "s": "{n} s",
+    "km": "{n} km",
+    "m": "{n} m",
+    "hoursMinutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "banners": {
+    "kind": {
+      "story": "MISSIONE PRINCIPALE",
+      "side": "INCARICO SECONDARIO",
+      "activity": "ATTIVITÀ"
+    },
+    "passed": "MISSIONE COMPIUTA",
+    "failed": "MISSIONE FALLITA",
+    "discovered": "SCOPERTO",
+    "campCleared": "ACCAMPAMENTO RIPULITO",
+    "deathKicker": "IL BACINO RISCUOTE IL DOVUTO",
+    "death": "A TERRA NELLA POLVERE",
+    "newBest": "NUOVO RECORD",
+    "newBestTime": "NUOVO TEMPO MIGLIORE"
+  },
+  "intro": {
+    "line1": "Vice. L'ultima città prima del Red Basin.",
+    "line2": "Doc ha detto che una meccanica di nome Juno avrebbe avuto un'auto pronta. Comincia da lì.",
+    "title": "CALA LA NOTTE"
+  },
+  "dialogue": {
+    "you": "Tu",
+    "takeJob": "Accetta l'incarico",
+    "notNow": "Non ora"
+  },
+  "speakers": {
+    "redHand": "Red Hand",
+    "stones": "Le pietre"
+  },
+  "prompts": {
+    "talkTo": "Parla con {name}",
+    "offer": "{name} — “{title}”",
+    "tradeWith": "Commercia con {name}",
+    "greet": "Saluta",
+    "drive": "Guida {name}",
+    "steal": "Ruba quest'auto",
+    "rest": "Riposa (salva partita)",
+    "bed": "Letto",
+    "wardrobe": "Apri il guardaroba",
+    "garage": "Coyote Customs — riparazioni, vernice, elaborazioni",
+    "getOut": "Scendi",
+    "bailOut": "Salta giù!",
+    "reload": "Ricarica"
+  },
+  "rest": {
+    "role": "Il tuo rifugio",
+    "text": "Il letto è duro e le lenzuola sono pulite. Qui nessuno bussa.",
+    "morning": "Dormi fino al mattino",
+    "dusk": "Dormi fino al tramonto",
+    "hint": "{time} · cura e salva",
+    "save": "Salva soltanto",
+    "leave": "Esci"
+  },
+  "toasts": {
+    "gameSaved": "Partita salvata",
+    "autosaved": "Salvataggio automatico",
+    "rested": "Riposato e salvato",
+    "checkpoint": "Di nuovo all'ultimo punto di controllo. {reason}",
+    "abandoned": "{title}: abbandonata.",
+    "ambush": "Imboscata!",
+    "haunting": "Qualcosa di freddo si muove là fuori…",
+    "gratefulStranger": "Uno sconosciuto riconoscente",
+    "graveSilver": "Argento di tomba",
+    "onFire": "Sta andando a fuoco — salta giù!",
+    "marshalsLooking": "Gli sceriffi ti stanno cercando.",
+    "heatOff": "Le acque si sono calmate.",
+    "highNoon": "Mezzogiorno. Qualcuno sulla Main Street cerca un duello.",
+    "radioOff": "Radio spenta",
+    "noTonic": "Tonico finito.",
+    "fullHealth": "Sei tutto intero.",
+    "respawnMotel": "Trascinato di nuovo al Moonglow. Ti è costato {cash}.",
+    "respawnDoc": "Doc Vane ti ha rimesso in sesto. Ti è costato {cash}.",
+    "respawnFree": "Rinvieni, dolorante ma vivo.",
+    "waypointReached": "Segnalino raggiunto.",
+    "needStake": "Ti servono {cash} per la posta.",
+    "needShards": {
+      "one": "Le pietre restano fredde. Porta {count} frammento di luna.",
+      "many": "Le pietre restano fredde. Porta {count} frammenti di luna.",
+      "other": "Le pietre restano fredde. Porta {count} frammenti di luna."
+    },
+    "notWhileWanted": "Non con gli sceriffi alle calcagna.",
+    "marshalsOutside": "Non con gli sceriffi qui fuori.",
+    "finishFirst": "Prima finisci quello che hai iniziato."
+  },
+  "objectives": {
+    "findGiver": "Trova {name} — {zone}",
+    "findVehicle": "Trova un veicolo",
+    "getBackInVehicle": "Risali su un veicolo",
+    "left": {
+      "one": "Ne manca {count}",
+      "many": "Ne mancano {count}",
+      "other": "Ne mancano {count}"
+    },
+    "lostYou": "Ti hanno perso di vista…",
+    "heat": "Ricercato {level}"
+  },
+  "pickups": {
+    "health": "+40 SALUTE",
+    "ammo": "+MUNIZIONI",
+    "armor": "+25 ARMATURA",
+    "boost": "DANNO POTENZIATO",
+    "cash": "+CONTANTI"
+  },
+  "perks": [
+    {
+      "name": "Secondo Fiato",
+      "blurb": "Resistenza +25%"
+    },
+    {
+      "name": "Pellaccia",
+      "blurb": "Salute massima +25"
+    },
+    {
+      "name": "Vista Lunare",
+      "blurb": "I frammenti rimasti compaiono sulla mappa"
+    },
+    {
+      "name": "Luna Scolpita",
+      "blurb": "Danno del revolver +30%"
+    }
+  ],
+  "standing": {
+    "folkHero": "Eroe del popolo",
+    "wellRegarded": "Stimato",
+    "drifter": "Forestiero",
+    "troublemaker": "Attaccabrighe",
+    "outlaw": "Fuorilegge"
+  },
+  "stats": {
+    "timePlayed": "Tempo di gioco",
+    "day": "Giorno",
+    "cash": "Contanti",
+    "standing": "Reputazione",
+    "story": "Missioni principali",
+    "jobs": "Incarichi e attività completati",
+    "places": "Luoghi scoperti",
+    "shards": "Frammenti di luna",
+    "kills": "Ostili abbattuti",
+    "headshots": "Colpi alla testa",
+    "driven": "Distanza percorsa",
+    "carsStolen": "Auto rubate",
+    "carsWrecked": "Auto distrutte",
+    "duelsWon": "Duelli vinti",
+    "bestGallery": "Record a Fila di Bottiglie",
+    "bestRaceLoop": "Record alla Corsa del Crotalo",
+    "bestRaceCity": "Record al Circuito di Vice",
+    "bestArena": "Record all'Arena Notturna",
+    "encounters": "Incontri casuali superati",
+    "deaths": "Volte a terra nella polvere"
+  },
+  "weapons": {
+    "pistol": {
+      "name": "REVOLVER LUNA SCOLPITA",
+      "short": "REVOLVER",
+      "desc": "Sei colpi di ferro della luna scolpita. Affidabile e onesto."
+    },
+    "rifle": {
+      "name": "CARABINA DEL BACINO",
+      "short": "CARABINA",
+      "desc": "Carabina a leva veloce. Precisa da lontano, affamata di colpi.",
+      "ammo": "Colpi per carabina",
+      "ammoDesc": {
+        "one": "{count} colpo per la carabina.",
+        "many": "{count} colpi per la carabina.",
+        "other": "{count} colpi per la carabina."
+      }
+    },
+    "shotgun": {
+      "name": "DOPPIETTA",
+      "short": "DOPPIETTA",
+      "desc": "Due canne di pallettoni. Chiude le discussioni a distanza ravvicinata.",
+      "ammo": "Pallettoni",
+      "ammoDesc": {
+        "one": "{count} cartuccia per la doppietta.",
+        "many": "{count} cartucce per la doppietta.",
+        "other": "{count} cartucce per la doppietta."
+      }
+    }
+  },
+  "enemies": {
+    "enforcer": "PICCHIATORE RED HAND",
+    "gunner": "PISTOLERO RED HAND",
+    "lawman": "SCERIFFO DI VICE",
+    "brute": "LUOGOTENENTE RED HAND",
+    "wraith": "SPETTRO DI HOLLOW"
+  },
+  "waves": {
+    "final": "ONDATA FINALE",
+    "waveOf": "ONDATA {n}",
+    "lastStand": "ULTIMA RESISTENZA",
+    "inbound": "ARRIVANO I RED HAND",
+    "targets": {
+      "one": "{count} BERSAGLIO",
+      "many": "{count} BERSAGLI",
+      "other": "{count} BERSAGLI"
+    },
+    "cleared": "ONDATA {n} SUPERATA",
+    "quiet": "STRADE TRANQUILLE",
+    "healthBonus": "+{n} SALUTE",
+    "nextIn": "Prossima ondata tra {n}",
+    "obj": {
+      "final": "Ondata finale — non lasciarne in piedi nessuno",
+      "hold": "Difendi la piazza",
+      "intro": "Stanno arrivando. Difendi la piazza.",
+      "breather": "Riprendi fiato"
+    }
+  },
+  "activities": {
+    "race": {
+      "obj": "Passa per tutti i checkpoint",
+      "backInCar": "Torna in macchina",
+      "fail": "Troppo lento — tempo scaduto.",
+      "summary": "Gara a checkpoint contro il tempo. Oro sotto i {gold} s, argento sotto i {par} s.",
+      "medal": {
+        "gold": "ORO",
+        "silver": "ARGENTO",
+        "bronze": "BRONZO"
+      }
+    },
+    "trigger": {
+      "race": "Corsa: {title}",
+      "gallery": "Tiro a segno: {title}",
+      "duel": "Duello: {title} (posta {stake})",
+      "bounty": "Prendi una taglia dalla bacheca",
+      "arena": "Entra nell'{title}",
+      "henge": "Tocca l'altare"
+    }
+  },
+  "npc": {
+    "busyLater": "Ho del lavoro per te, ma non ora. {reason}.",
+    "cowerTalk": "Non ora — sei matto?",
+    "greet": [
+      "Buonasera, forestiero.",
+      "Salve.",
+      "Occhio alla marea.",
+      "Bel cappello.",
+      "Sei nuovo a Vice.",
+      "Stai lontano dalla gola.",
+      "Sta arrivando la polvere, la sento.",
+      "Tieni asciutta la polvere da sparo."
+    ],
+    "greetGood": [
+      "Ecco chi ci ha aiutati.",
+      "La prossima volta offro io, amico.",
+      "Vice dorme meglio grazie a te.",
+      "Lo sceriffo parla bene di te."
+    ],
+    "greetBad": [
+      "Tira dritto.",
+      "Non ho niente per te.",
+      "Sappiamo cosa hai fatto.",
+      "Non qui. Per favore."
+    ],
+    "night": [
+      "È tardi per stare in giro.",
+      "Stanotte la luna guarda.",
+      "Chiudi la porta quando fa buio.",
+      "Ancora luci a Hollow Rest..."
+    ],
+    "rain": [
+      "Finalmente, pioggia.",
+      "Con questa le strade diventano vetro.",
+      "Mettiti sotto un portico, sciocco."
+    ],
+    "dust": [
+      "Non vedo nemmeno i miei stivali.",
+      "Copriti la bocca!",
+      "Una tempesta così seppellisce i carri."
+    ],
+    "bloodmoon": [
+      "Luna rossa. Resta in casa.",
+      "Le pietre ronzano. Le senti?",
+      "La gente di Kane cavalca in notti come questa."
+    ],
+    "bump": [
+      "Attento!",
+      "Calma, amico.",
+      "Ehi!",
+      "Guarda dove vai."
+    ],
+    "scared": [
+      "Spari!",
+      "Scappate!",
+      "Stanno sparando!",
+      "Giù!",
+      "Qualcuno chiami lo sceriffo!"
+    ],
+    "surrender": [
+      "Non sparare!",
+      "Prendi, prendi pure!",
+      "Ho una famiglia!",
+      "Calma... calma adesso."
+    ],
+    "robbed": [
+      "È tutto quello che ho!",
+      "Prendi e vattene!"
+    ],
+    "honk": [
+      "Va bene, va bene!",
+      "Mi sposto!",
+      "Pazzo!"
+    ],
+    "carjack": [
+      "Quella è la mia auto!",
+      "Ladro! LADRO!",
+      "Finirai impiccato per questo!"
+    ],
+    "chatA": [
+      "Hai sentito del treno merci?",
+      "Hanno visto Kane alla gola.",
+      "L'emporio ha alzato di nuovo i prezzi.",
+      "Hanno trovato un'altra pietra scolpita.",
+      "Stasera allo Starlite danno un film.",
+      "La mandria di Rosa è magra quest'anno."
+    ],
+    "chatB": [
+      "Zitto. Non così forte.",
+      "Ho sentito. Brutta faccenda.",
+      "In questa città è sempre la stessa storia.",
+      "Qualcuno dovrebbe fare qualcosa.",
+      "Ci crederò quando lo vedrò.",
+      "Versamene un altro e raccontala di nuovo."
+    ],
+    "tips": [
+      "Dicono che i frammenti di luna spuntino dove nessuno guarda. Dietro le cose. Sotto le cose.",
+      "Il saloon di Dustwater vende voci a meno del whiskey.",
+      "Lo sceriffo Calder perdona molto, al giusto prezzo.",
+      "Una mano di vernice da Coyote Customs e la legge si scorda della tua auto.",
+      "Mettiti tra le pietre di Moonfall col buio e qualche frammento in tasca. Vedi chi risponde.",
+      "Mezzogiorno a Dustwater. Main Street. C'è sempre qualcuno che vuole estrarre.",
+      "Il treno merci non si ferma. Né per i camion, né per te.",
+      "Fuori strada una sportiva è una slitta. Prendi un camion o un buggy.",
+      "Accovacciati e i Red Hand ti passano accanto senza vederti. Per un po'.",
+      "Dormi al Moonglow e la notte finisce quando lo dici tu.",
+      "Bottiglie dietro l'armaiolo. Trenta secondi. Non sprecare colpi.",
+      "La sabbia mangia l'aderenza. La pioggia ancora di più."
+    ],
+    "law": [
+      "Gettala!",
+      "Sceriffi di Vice! Arrenditi!",
+      "La tua fuga è finita!",
+      "Circondatelo!"
+    ],
+    "redhand": [
+      "Per i Red Hand!",
+      "Kane ti manda i suoi saluti!",
+      "Mettiamolo nella polvere!",
+      "Sei lontano dalla città!"
+    ]
+  },
+  "cast": {
+    "juno": {
+      "role": "Meccanica, Coyote Customs",
+      "smallTalk": [
+        "Riportamela intera. O no — faccio pagare ad ammaccatura.",
+        "Di nuovo sabbia nell'aspirazione. Tutti guidano nel bacino come se fossero immortali.",
+        "Motore, corazza, gomme. Scegline due se sei al verde."
+      ]
+    },
+    "cook": {
+      "role": "Midnight Diner",
+      "smallTalk": [
+        "Il chili scotta, il caffè di più.",
+        "Aperto tutta la notte. Qualcuno deve pur sfamare questa città.",
+        "Hai la faccia di chi ha guidato a lungo."
+      ]
+    },
+    "doc": {
+      "role": "Medico, più o meno",
+      "smallTalk": [
+        "Io ricucio. Non faccio domande.",
+        "Un tonico per la strada? È quasi tutto medicina.",
+        "Gira parecchio avvelenamento da piombo."
+      ]
+    },
+    "dealer": {
+      "role": "Trafficante di vicolo",
+      "smallTalk": [
+        "Tu non mi hai visto.",
+        "I prezzi sono alti. Anche il rischio.",
+        "All'alba sparisco."
+      ]
+    },
+    "tailor": {
+      "role": "Lumen Tailors",
+      "smallTalk": [
+        "Un buon cappotto cambia come ti guarda una città.",
+        "La polvere non va mai via dal bianco osso. Indossalo lo stesso.",
+        "Il cappello è metà della persona."
+      ]
+    },
+    "clerk": {
+      "role": "Last Drop Fuel",
+      "smallTalk": [
+        "Le ultime pompe prima del bacino.",
+        "Attento al passaggio a livello. Il merci arriva come il giudizio universale.",
+        "Il caffè costa un dollaro. Non è buono."
+      ]
+    },
+    "bartender": {
+      "role": "The Carved Moon Saloon",
+      "smallTalk": [
+        "Whiskey, chili o pettegolezzi. Vendo tutti e tre.",
+        "Niente spari al chiuso. Il pianista è sensibile.",
+        "Prima o poi tutto il bacino passa dal mio bancone."
+      ]
+    },
+    "pianist": {
+      "role": "Pianista",
+      "smallTalk": [
+        "Le richieste costano un dollaro. Il silenzio due.",
+        "Io suono. Non alzo lo sguardo."
+      ]
+    },
+    "keeper": {
+      "role": "Dustwater Mercantile",
+      "smallTalk": [
+        "Tutto ciò di cui un corpo ha bisogno e niente di ciò che desidera.",
+        "Tonico, gilet, cappelli. Solo contanti.",
+        "Chiude alle nove. La polvere ha i suoi orari."
+      ]
+    },
+    "gunsmith": {
+      "role": "Iron & Powder",
+      "smallTalk": [
+        "Una carabina per la distanza, una doppietta per le porte.",
+        "Bottiglie sul retro, se vuoi dimostrare qualcosa.",
+        "La dinamite non è un giocattolo. È un attrezzo. Quasi sempre."
+      ]
+    },
+    "marshal": {
+      "role": "La legge a Dustwater",
+      "smallTalk": [
+        "La bacheca qui fuori paga per i Red Hand, vivi o no.",
+        "Ho sei vice e mille chilometri quadrati.",
+        "Niente guai nella mia città."
+      ]
+    },
+    "rosa": {
+      "role": "Calloway Ranch",
+      "smallTalk": [
+        "Quattro generazioni su questa terra.",
+        "Kane vuole i diritti sull'acqua. Può volerli quanto gli pare.",
+        "Attento al recinto quando esci."
+      ]
+    },
+    "preacher": {
+      "role": "Custode di Hollow Rest",
+      "smallTalk": [
+        "I morti qui sono inquieti, non malvagi.",
+        "La luna scolpita tiene il suo registro.",
+        "Accendi una candela quando esci."
+      ]
+    }
+  },
+  "shops": {
+    "gunsmith": {
+      "blurb": "Prezzi giusti, acciaio onesto. Niente rimborsi sulla dinamite."
+    },
+    "dealer": {
+      "title": "ARMI DI VICOLO",
+      "blurb": "Lo stesso ferro di Dustwater. Paghi per non farti vedere mentre lo compri."
+    },
+    "mercantile": {
+      "blurb": "Tutto ciò di cui un corpo ha bisogno e niente di ciò che desidera."
+    },
+    "tailor": {
+      "blurb": "Il colore costa poco. Sembrare uno del posto no."
+    },
+    "wardrobe": {
+      "title": "GUARDAROBA",
+      "keeper": "Moonglow, Stanza 1",
+      "blurb": "Tutto ciò che possiedi, sulle grucce."
+    },
+    "diner": {
+      "blurb": "Aperto tutta la notte. Qualcuno deve pur sfamare questa città."
+    },
+    "saloon": {
+      "blurb": "Whiskey, chili o pettegolezzi. Tutti e tre forti."
+    },
+    "gas": {
+      "blurb": "Le ultime pompe prima del bacino."
+    },
+    "doc": {
+      "blurb": "Lui ricuce. Non fa domande."
+    },
+    "garage": {
+      "blurb": "Portala ammaccata, riportala cattiva."
+    },
+    "marshal": {
+      "title": "UFFICIO DELLO SCERIFFO",
+      "blurb": "A Dustwater la legge è pratica."
+    },
+    "groups": {
+      "food": "Cibo e bevande",
+      "supplies": "Provviste",
+      "firearms": "Armi da fuoco",
+      "ammunition": "Munizioni",
+      "hats": "Cappelli",
+      "coats": "Cappotti",
+      "coatColour": "Colore del cappotto",
+      "hatColour": "Colore del cappello",
+      "shirtColour": "Colore della camicia",
+      "extras": "Accessori",
+      "tuning": "Elaborazioni (montate su ogni auto che guidi)",
+      "workshop": "Officina",
+      "paint": "Vernice",
+      "gossip": "Pettegolezzi",
+      "treatment": "Cure",
+      "fines": "Multe"
+    },
+    "notes": {
+      "noWeapon": "Nessuna arma",
+      "notOwned": "Non posseduto",
+      "noCar": "Nessuna auto vicina",
+      "nothingOwed": "Nessun debito",
+      "found": "{n} trovati",
+      "keepOnceBought": "Tuo per sempre una volta comprato; cambialo quando vuoi a un guardaroba.",
+      "fromWardrobe": "Dal tuo guardaroba."
+    },
+    "paints": {
+      "boneWhite": "Bianco osso",
+      "wine": "Vinaccia",
+      "emberRed": "Rosso brace",
+      "saddleRose": "Rosa sella",
+      "midnight": "Mezzanotte",
+      "smoke": "Fumo"
+    },
+    "hats": {
+      "cowboy": "Cappello da mandriano",
+      "bowler": "Bombetta",
+      "cap": "Coppola",
+      "none": "Testa scoperta"
+    },
+    "coats": {
+      "duster": "Spolverino lungo",
+      "vest": "Gilet",
+      "poncho": "Poncho del bacino",
+      "none": "In maniche di camicia"
+    },
+    "cloth": {
+      "coat": {
+        "bone": "Cappotto osso",
+        "tan": "Cappotto cuoio",
+        "saddle": "Cappotto sella",
+        "wine": "Cappotto vinaccia",
+        "umber": "Cappotto terra d'ombra",
+        "night": "Cappotto notte",
+        "ash": "Cappotto cenere"
+      },
+      "hat": {
+        "bone": "Cappello osso",
+        "tan": "Cappello cuoio",
+        "saddle": "Cappello sella",
+        "wine": "Cappello vinaccia",
+        "umber": "Cappello terra d'ombra",
+        "night": "Cappello notte",
+        "ash": "Cappello cenere"
+      },
+      "shirt": {
+        "bone": "Camicia osso",
+        "tan": "Camicia cuoio",
+        "saddle": "Camicia sella",
+        "wine": "Camicia vinaccia",
+        "umber": "Camicia terra d'ombra",
+        "night": "Camicia notte",
+        "ash": "Camicia cenere"
+      }
+    },
+    "tuning": {
+      "up_engine": {
+        "name": "Messa a punto motore",
+        "desc": "Partenza più decisa e velocità massima più alta."
+      },
+      "up_armor": {
+        "name": "Corazza d'acciaio",
+        "desc": "Incassa il cinquanta per cento in più prima di prendere fuoco."
+      },
+      "up_tyres": {
+        "name": "Gomme del bacino",
+        "desc": "Più aderenza ovunque, molta di più fuori strada."
+      }
+    },
+    "items": {
+      "tonic": {
+        "name": "Tonico all'olio di serpente",
+        "desc": "Bevilo con F per recuperare 50 di salute in movimento."
+      },
+      "armor": {
+        "name": "Armatura di cuoio",
+        "desc": "Assorbe quasi tutto il colpo finché non è ridotta a brandelli."
+      },
+      "dynamite": {
+        "name": "Dinamite",
+        "desc": "Lanciala con G. Miccia corta, opinioni ampie."
+      },
+      "bandana": "Bandana",
+      "noBandana": "Niente bandana",
+      "repair": {
+        "name": "Riparazione completa",
+        "desc": "Carrozzeria, vetri, motore. Come il giorno in cui è stata rubata."
+      },
+      "respray": {
+        "name": "Riverniciatura — {colour}",
+        "desc": "Colore nuovo. Gli sceriffi perdono di vista un'auto ricercata che non riconoscono."
+      },
+      "bowlOfRed": {
+        "name": "Ciotola di rosso",
+        "desc": "Un chili che reagisce. +60 salute."
+      },
+      "pie": {
+        "name": "Fetta di torta",
+        "desc": "+30 salute."
+      },
+      "coffee": {
+        "name": "Caffè nero",
+        "desc": "+15 salute e il fiato di nuovo."
+      },
+      "whiskey": {
+        "name": "Whiskey",
+        "desc": "Smussa gli spigoli. +25 salute."
+      },
+      "chili": {
+        "name": "Chili",
+        "desc": "+60 salute."
+      },
+      "rumour": {
+        "name": "Compra una voce",
+        "desc": "Orla segna un frammento di luna sulla tua mappa."
+      },
+      "round": {
+        "name": "Un giro per tutti",
+        "desc": "La città si ricorda della generosità."
+      },
+      "jerky": {
+        "name": "Carne secca",
+        "desc": "+20 salute."
+      },
+      "kit": {
+        "name": "Riparazione al volo",
+        "desc": "Eddie sistema l'auto più vicina nel piazzale."
+      },
+      "patchUp": {
+        "name": "Rimettimi in sesto",
+        "desc": "Salute di nuovo al massimo."
+      },
+      "bribe": {
+        "name": "Salda il conto",
+        "desc": "Una multa pagata in contanti e gli sceriffi smettono di cercarti."
+      }
+    }
+  },
+  "missions": {
+    "fail": {
+      "outOfTime": "Tempo scaduto.",
+      "down": "Sei a terra."
+    },
+    "race_loop": {
+      "title": "Corsa del Crotalo",
+      "giver": "Prova a tempo",
+      "reward": "Fino a ${top}"
+    },
+    "race_city": {
+      "title": "Circuito di Vice",
+      "giver": "Prova a tempo",
+      "reward": "Fino a ${top}"
+    },
+    "gallery": {
+      "title": "Fila di Bottiglie",
+      "summary": "Dieci bottiglie sulla sbarra dietro l'armaiolo. Trenta secondi.",
+      "reward": "${bottle} a bottiglia, +${sweep} se le prendi tutte",
+      "obj": "Abbatti le bottiglie sulla sbarra",
+      "bottles": "{n} BOTTIGLIE",
+      "cleanSweep": "EN PLEIN",
+      "time": "TEMPO"
+    },
+    "duel": {
+      "title": "Mezzogiorno di Fuoco",
+      "summary": "Mettiti sulla linea verso mezzogiorno. Estrai al rintocco, non prima. Posta: ${stake}.",
+      "reward": "${min} e oltre, sale con la serie di vittorie",
+      "obj": "Aspetta la campana. Poi estrai.",
+      "stake": "Posta {cash}",
+      "foul": "Estratto in anticipo — posta persa",
+      "won": "{ms} ms · +{cash}",
+      "lost": "Troppo lento di {ms} ms"
+    },
+    "bounty": {
+      "title": "Caccia alla Taglia",
+      "giver": "Bacheca dello sceriffo",
+      "summary": "Un nome dei Red Hand affisso e dove è stato visto l'ultima volta. Pagamento su prova.",
+      "wanted": "Ricercato: {name}, visto l'ultima volta {place}.",
+      "rideOut": "Raggiungi il posto: {place}",
+      "bringIn": "Consegna {name} e la banda",
+      "sites": {
+        "westFence": "lungo il recinto ovest",
+        "northCrossing": "a nord del passaggio a livello",
+        "southFlats": "nelle piane a sud",
+        "basinEdge": "al margine del bacino",
+        "bypassScrub": "nella sterpaglia della circonvallazione",
+        "northWash": "nel letto secco a nord"
+      }
+    },
+    "arena": {
+      "title": "Arena Notturna",
+      "giver": "Il totem della piazza",
+      "reward": "Contanti in base al punteggio",
+      "summary": "Rivivi la notte in cui Kane venne per Vice: sei ondate, un punteggio progressivo e una combo che premia la velocità."
+    },
+    "henge": {
+      "title": "Prova di Moonfall",
+      "giver": "Le pietre scolpite",
+      "reward": "{cash} · le pietre indicano altri due frammenti",
+      "summary": "Posa la mano sull'altare col buio, con tre frammenti di luna addosso. Qualunque cosa risponda, sopravvivile.",
+      "stonesSay": "Porti con te pezzi della luna. Mostraci che sai tenerli.",
+      "waking": "Le pietre si stanno svegliando…",
+      "circle1": "Sopravvivi al primo cerchio",
+      "circle2": "Sopravvivi al secondo cerchio",
+      "quiet": "LE PIETRE TACCIONO",
+      "marked": {
+        "one": "{count} frammento segnato sulla mappa",
+        "many": "{count} frammenti segnati sulla mappa",
+        "other": "{count} frammenti segnati sulla mappa"
+      }
+    },
+    "m3": {
+      "truck": "Camion {percent}",
+      "title": "Cavallo di Ferro",
+      "summary": "I ladri di bestiame si sono presi il foraggio invernale. Raggiungi il loro camion sul Rattlesnake Loop e riporta il foraggio a casa.",
+      "lines": {
+        "rosa1": "Calder ha detto che saresti venuto. I Red Hand mi hanno preso il camion del foraggio nemmeno dieci minuti fa — un inverno intero, verso ovest sul Loop.",
+        "rosa2": "Speronalo, sparagli, non m'importa come. Riportami solo i sacchi.",
+        "rosa3": "Camion marrone, lato sud del Loop, diretto a ovest. Vai!",
+        "you1": "Capolinea.",
+        "rosa4": "Tutti i sacchi. Hai tenuto in vita una mandria quest'inverno, forestiero.",
+        "rosa5": "Kane vuole la mia acqua, e mi dissanguerà un camion alla volta per averla. Di' a Calder che i Calloway stanno con lei."
+      },
+      "obj": {
+        "stopTruck": "Ferma il camion dei ladri",
+        "chaseTruck": "Sali su un veicolo e insegui il camion",
+        "grabSacks": "Recupera i sacchi di foraggio dal relitto",
+        "bringFeed": "Riporta il foraggio al Calloway Ranch",
+        "talkRosa": "Parla con Rosa"
+      }
+    },
+    "m1": {
+      "title": "Polvere nel Vento",
+      "summary": "Porta la Solara fuori dal cancello ovest e trova la tua stanza al Moonglow Motor Inn.",
+      "reward": "{cash} · Rifugio",
+      "lines": {
+        "juno1": "Sei il forestiero di cui mi ha telegrafato Doc Vane. Bene. Cominciavo a pensare che il bacino ti avesse mangiato.",
+        "juno2": "Le chiavi sono nella Solara. La stanza al Moonglow è pagata, a ovest oltre il cancello. Non graffiarmela.",
+        "juno3": "A ovest lungo il viale, oltre il cancello. E attento al passaggio del merci — non si ferma!",
+        "you1": "Quindi questo è il Red Basin. Sembra affamato.",
+        "you2": "Un letto, un guardaroba e una porta che si chiude a chiave. Andrà bene."
+      },
+      "obj": {
+        "getInSolara": "Sali sulla Solara GT",
+        "driveWest": "Guida verso ovest fuori da Vice",
+        "followRoute": "Segui la Route 19 fino al Moonglow Motor Inn",
+        "stepOut": "Scendi dall'auto",
+        "findBed": "Trova il letto nella Stanza 1"
+      },
+      "unlocked": "Rifugio sbloccato — dormi per salvare, curarti e far passare il tempo."
+    },
+    "m2": {
+      "title": "Cattive Compagnie",
+      "summary": "Pistoleri dei Red Hand bevono al Carved Moon senza pagare. Cacciali da Dustwater.",
+      "lines": {
+        "calder1": "Una faccia nuova. Bene — quelle vecchie sono tutte comprate. Ho i Red Hand al bar di Orla, quattro, e un vice col braccio rotto.",
+        "calder2": "Kane li manda a ricordarci di chi è questo bacino. Ricordaglielo tu a loro.",
+        "calder3": "Quattro nella polvere e la mia strada è ancora in piedi. Mi accontento.",
+        "calder4": "Torneranno in di più. Rosa Calloway chiede una mano, e anche il vecchio predicatore di Hollow Rest. Guadagnati la loro fiducia e colpiremo Kane dove fa male."
+      },
+      "obj": {
+        "goToSaloon": "Vai al Carved Moon Saloon",
+        "runThemOut": "Caccia i Red Hand da Dustwater",
+        "report": "Fai rapporto allo sceriffo Calder"
+      }
+    },
+    "m4": {
+      "title": "Notizie dalla Tomba",
+      "summary": "Tre reliquie sono state dissotterrate dalle tombe di Hollow Rest. Trovale col buio e riportale all'altare.",
+      "lines": {
+        "marrow1": "I Red Hand hanno scavato nel mio cimitero cercando pietra scolpita. I morti hanno protestato, e loro hanno lasciato cadere quel che avevano trovato e sono scappati.",
+        "marrow2": "Tre reliquie giacciono tra le tombe. Si mostrano solo col buio. Portale all'altare — e non attardarti.",
+        "you1": "Luci tra le lapidi. Saranno loro.",
+        "marrow3": "Di nuovo al loro posto. Hai la mano più ferma dell'ultimo sciocco che ci ha provato.",
+        "marrow4": "Kane raccoglie queste pietre per la luna rossa. Quando sorgerà, vuole prendersi Vice con qualcosa di peggio dei pistoleri. Calder deve saperlo."
+      },
+      "obj": {
+        "waitNight": "In attesa del buio…",
+        "findRelics": "Trova le tre reliquie tra le tombe",
+        "carryRelics": "Porta le reliquie all'altare della cappella",
+        "layDead": "Rimetti a riposo i morti inquieti",
+        "speakMarrow": "Parla con Ezekiel Marrow"
+      }
+    },
+    "m5": {
+      "title": "Acqua Nera",
+      "summary": "I soldi di Kane escono dal terreno a Blackwater. Piazza le cariche su tutte e tre le pompe e allontanati.",
+      "lines": {
+        "calder1": "Rosa è con noi. Anche Marrow, a modo suo. Ora tagliamo i fondi a Kane.",
+        "calder2": "Blackwater Field. Tre pompe, tre cariche — l'armaiolo le ha lasciate sulla mia scrivania. Alle sue guardie non piacerà.",
+        "you1": "Che Kane conti questo.",
+        "calder3": "Hanno visto le fiamme dal campanile. Stanotte Kane è più povero e due volte più furioso.",
+        "calder4": "Il suo luogotenente comanda l'accampamento a Scorpion Gulch. Spezzalo, e Kane dovrà uscire allo scoperto di persona."
+      },
+      "obj": {
+        "goToField": "Vai a Blackwater Field",
+        "plant": "Piazza una carica su ogni pompa",
+        "getClear": "Allontanati dal giacimento",
+        "return": "Torna dallo sceriffo Calder"
+      },
+      "plantPrompt": "Piazza la carica"
+    },
+    "m6": {
+      "title": "Scorpion Gulch",
+      "summary": "Assalta l'accampamento dei Red Hand nella gola e abbatti il luogotenente di Kane.",
+      "lines": {
+        "calder1": "Sentiero nord, oltre il campanile. La gola è una trappola: una sola entrata, e ti vedranno arrivare se non stai attento.",
+        "calder2": "Il luogotenente è una montagna con la bombetta. Compra pallettoni.",
+        "you1": "Il registro di Kane. «Vice, sotto la luna rossa.» Non si nasconde qui — sta marciando.",
+        "calder3": "La luna rossa è stanotte. Punta a Palmwave Plaza — prendi il cuore e la città crolla.",
+        "calder4": "Io tengo Dustwater. Vice è tua, forestiero. Fatti trovare in piedi in quella piazza quando sorge la luna."
+      },
+      "obj": {
+        "ride": "Prendi il sentiero nord fino a Scorpion Gulch",
+        "clearCamp": "Ripulisci l'accampamento e abbatti il luogotenente",
+        "bringLedger": "Porta il registro allo sceriffo Calder"
+      }
+    },
+    "m7": {
+      "title": "Cala la Notte",
+      "summary": "Silas Kane viene a prendersi Vice sotto la luna di sangue. Difendi Palmwave Plaza, poi chiudi la partita.",
+      "lines": {
+        "calder1": "Basta commissioni. Vai in piazza e fai scorte lungo la strada — Doc, la tavola calda, chiunque sia ancora aperto.",
+        "calder2": "Quando la luna cambia, arriveranno da ogni strada insieme.",
+        "kane1": "Vice! Il bacino è venuto a riscuotere.",
+        "you1": "Allora vieni a prendertelo.",
+        "kane2": "Basta. Lo farò io stesso.",
+        "you2": "La luna sta calando. E anche i Red Hand.",
+        "juno1": "Forestiero! Splendido idiota — l'ha visto tutta la città."
+      },
+      "obj": {
+        "getToPlaza": "Raggiungi Palmwave Plaza",
+        "moonRising": "La luna sta sorgendo…",
+        "bringDownKane": "Abbatti Silas Kane"
+      },
+      "unlocked": "Arena Notturna sbloccata al totem della piazza."
+    },
+    "s1": {
+      "title": "Ultimo Giro",
+      "summary": "Tre picchiatori dei Red Hand smaltiscono la sbornia sul portico del saloon. Buttali fuori — solo a pugni.",
+      "lines": {
+        "orla1": "Tre ragazzi di Kane sul mio portico, ubriachi, a rompere sedie. Li voglio fuori.",
+        "orla2": "Niente ferro. I proiettili nei muri fanno male agli affari. Usa le mani.",
+        "orla3": "Nemmeno un colpo sparato. Sei il benvenuto al mio bar ogni sera, forestiero."
+      },
+      "obj": {
+        "stepOutside": "Esci fuori",
+        "knockOut": "Metti KO i picchiatori — solo pugni (H per rinfoderare)",
+        "tellOrla": "Di' a Orla che è fatta"
+      },
+      "fail": "Orla aveva detto niente armi."
+    },
+    "s2": {
+      "title": "Consegna Speciale",
+      "summary": "Due ordini caldi, uno per Last Drop Fuel e uno per il Calloway Ranch. Freddi non valgono niente.",
+      "lines": {
+        "lou1": "Due ordini diretti a ovest e il mio ragazzo si è licenziato stamattina. Prima la stazione di servizio, poi i Calloway.",
+        "lou2": "Tre minuti. Dopo è solo chili in una scatola."
+      },
+      "obj": {
+        "getInVehicle": "Sali su un veicolo",
+        "deliverFuel": "Consegna a Last Drop Fuel",
+        "deliverRanch": "Consegna al Calloway Ranch"
+      },
+      "oneDown": "Una fatta. Ora il Calloway Ranch."
+    }
+  }
+}

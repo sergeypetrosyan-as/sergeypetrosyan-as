@@ -3,8 +3,8 @@
   "title": "Salt Mirage",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:36:54.821Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:16.640Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/salt-mirage/"
+      "detail": "http://localhost:5417/games/salt-mirage/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1240,\"title\":\"Water at last\",\"detail\":\"You found the real water on all three flats.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1240,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The canteen ran dry\",\"detail\":\"You ran out of water on flat 1. Trust the signs that agree.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"flat\":1}}"
     },
     {
       "name": "mobile first screen fits",

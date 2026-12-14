@@ -17,7 +17,7 @@ export function renderBody(): string {
     '<main id="main">',
     Hero(GAMES.filter(isPlayable).length),
     GameGrid(GAMES),
-    CatalogBand(CONCEPTS.length, CATEGORIES.map((c) => c.name)),
+    CatalogBand(CONCEPTS.length, CATEGORIES.map((c) => ({ id: c.id, name: c.name }))),
     FeaturedGame(featuredGame),
     About(),
     '</main>',

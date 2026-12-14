@@ -1,0 +1,45 @@
+{
+  "how": "マスをタップして作業員をシフトに入れよう。各シフトには表示どおりの人数がちょうど必要で、斜線のマスには入れない。時間切れまでに、各名前の下のルールもすべて守ろう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "作業員をシフトに入れる／外す"
+    }
+  ],
+  "hud": {
+    "roster": "勤務表",
+    "rulesBroken": "破れたルール",
+    "time": "時間",
+    "seconds": "{n}秒"
+  },
+  "slot": {
+    "dawn": "夜明け",
+    "noon": "正午",
+    "dusk": "夕暮れ",
+    "night": "夜"
+  },
+  "game": {
+    "maxShifts": {
+      "other": "最大{count}シフト"
+    },
+    "noBackToBack": "連続勤務なし",
+    "cell": {
+      "unavailable": "{name}、{shift}：勤務不可",
+      "on": "{name}、{shift}：勤務中",
+      "off": "{name}、{shift}：休み"
+    },
+    "rule": {
+      "apart": "{a}と{b}は同じシフトに入らない。",
+      "with": "{a}は{b}も入るシフトにしか入らない。"
+    },
+    "winTitle": "全持ち場に人がそろった",
+    "winDetail": "3つの勤務表すべてがルールを満たした。",
+    "loseTitle": "交代の鐘が鳴る",
+    "loseDetail": {
+      "other": "勤務表{roster}は、まだ{count}件のルールを満たしていなかった。"
+    }
+  }
+}

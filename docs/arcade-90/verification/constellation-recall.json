@@ -3,8 +3,8 @@
   "title": "Constellation Recall",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:37:47.985Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:30.141Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/constellation-recall/"
+      "detail": "http://localhost:5411/games/constellation-recall/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":3300,\"title\":\"Every figure recalled\",\"detail\":\"All 5 constellations redrawn with 3 lives left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":3300,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"rounds\":5,\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The figure fades\",\"detail\":\"You lost the shape on night 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"night\":1}}"
     },
     {
       "name": "mobile first screen fits",

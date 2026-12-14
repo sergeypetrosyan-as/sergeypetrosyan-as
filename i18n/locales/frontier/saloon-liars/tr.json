@@ -1,0 +1,57 @@
+{
+  "how": "Her müşteri tek bir şey söyler: dürüstler hep doğruyu söyler, yalancılar hep yalan söyler. Her ifade tutacak şekilde herkesi Dürüst ya da Yalancı olarak işaretle, sonra işaretlerini kontrol et.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Dürüst ya da Yalancı işaretle"
+    },
+    {
+      "keys": [
+        "Kontrol et"
+      ],
+      "action": "İşaretlerini sına"
+    }
+  ],
+  "hud": {
+    "round": "Tur",
+    "strikes": "Hata"
+  },
+  "game": {
+    "check": "İşaretleri kontrol et",
+    "honest": "Dürüst",
+    "liar": "Yalancı",
+    "st": {
+      "isHonest": "“{a} doğruyu söylüyor.”",
+      "isLying": "“{a} yalan söylüyor.”",
+      "bothHonest": "“{a} da {b} de doğruyu söylüyor.”",
+      "bothLying": "“{a} da {b} de yalan söylüyor.”",
+      "one": "“{a} ile {b} arasında tam olarak biri yalan söylüyor.”",
+      "same": "“{a} ile {b} aynı türden.”",
+      "atLeast": {
+        "one": "“Aramızda en az {count} kişi yalan söylüyor.”",
+        "other": "“Aramızda en az {count} kişi yalan söylüyor.”"
+      }
+    },
+    "intro": {
+      "one": "{count} müşteri. Dürüstler hep doğruyu, yalancılar hep yalanı söyler. Hepsini işaretle.",
+      "other": "{count} müşteri. Dürüstler hep doğruyu, yalancılar hep yalanı söyler. Hepsini işaretle."
+    },
+    "correct": "Doğru. Müşteri arttıkça düğüm de büyür.",
+    "wrong": {
+      "one": "{count} işaretten {right} tanesi doğru. Bu ifadeler birbirini tutmuyor.",
+      "other": "{count} işaretten {right} tanesi doğru. Bu ifadeler birbirini tutmuyor."
+    },
+    "winTitle": "Bütün yalancılar bulundu",
+    "winDetail": {
+      "one": "{rounds} turun hepsini {count} hatayla çözdün.",
+      "other": "{rounds} turun hepsini {count} hatayla çözdün."
+    },
+    "loseTitle": "Şerif pes ediyor",
+    "loseDetail": {
+      "one": "Üç yanlış suçlama. {count} turun {cleared} tanesini geçtin.",
+      "other": "Üç yanlış suçlama. {count} turun {cleared} tanesini geçtin."
+    }
+  }
+}

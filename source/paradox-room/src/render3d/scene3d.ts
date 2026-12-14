@@ -16,6 +16,7 @@ import { buildMaterials, COLORS, type MaterialBank } from './materials.ts';
 import { buildBackWall, buildRoomGeometry, cellLocal, dirLocal } from './roomMesh.ts';
 import { buildProp, buildSurveyor, doorSlab, type Prop, type Surveyor } from './props.ts';
 import { detectQuality, PRESETS } from './quality.ts';
+import { roomName } from '../i18n.ts';
 
 const BASE_YAW = THREE.MathUtils.degToRad(-18);
 const BASE_PITCH = THREE.MathUtils.degToRad(28);
@@ -536,7 +537,7 @@ export class Renderer3D implements ViewRenderer {
       this.pvTarget.copy(this.pv);
       this.camSnap = true;
       if (effects) this.dip = 1;
-      this.setCaption(this.level.rooms[after.room].name);
+      this.setCaption(roomName(this.level, after.room));
     }
     for (const e of events) {
       if (e.k === 'fold' && !roomChanged) {

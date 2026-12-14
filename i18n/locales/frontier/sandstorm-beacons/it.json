@@ -1,0 +1,48 @@
+{
+  "how": "Attraversa le dune fino al pozzo. La tempesta riduce la tua visuale; accendi un falò e il terreno attorno resterà visibile per sempre.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "→",
+        "↓"
+      ],
+      "action": "Cammina (o tocca accanto a te)"
+    },
+    {
+      "keys": [
+        "Spazio",
+        "B"
+      ],
+      "action": "Accendi un falò"
+    }
+  ],
+  "hud": {
+    "dune": "Duna",
+    "water": "Acqua",
+    "sight": "Visuale",
+    "well": "Pozzo"
+  },
+  "game": {
+    "mapAria": "Mappa delle dune",
+    "beacon": {
+      "one": "Accendi un falò (ne resta {count})",
+      "many": "Accendi un falò (ne restano {count})",
+      "other": "Accendi un falò (ne restano {count})"
+    },
+    "hint": "Muoviti con le frecce o tocca accanto a te. La tempesta nasconde il terreno scuro; quello illuminato resta visibile. La ★ è il pozzo.",
+    "winTitle": "Finalmente acqua",
+    "winDetail": {
+      "one": "Hai attraversato {count} duna e raggiunto ogni pozzo.",
+      "many": "Hai attraversato {count} dune e raggiunto ogni pozzo.",
+      "other": "Hai attraversato {count} dune e raggiunto ogni pozzo."
+    },
+    "loseTitle": "Vince la tempesta",
+    "loseDetail": {
+      "one": "Duna {dune}: hai finito l’acqua a {count} casella dal pozzo.",
+      "many": "Duna {dune}: hai finito l’acqua a {count} caselle dal pozzo.",
+      "other": "Duna {dune}: hai finito l’acqua a {count} caselle dal pozzo."
+    }
+  }
+}

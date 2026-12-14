@@ -3,7 +3,8 @@ import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
 /** Mesa Draughts: 6x6 checkers with forced captures against three rivals of rising skill. Beat all three. */
-const N = 6, FOES = [{ name: 'Tin Sheriff', depth: 0 }, { name: 'Dusty Gambler', depth: 2 }, { name: 'Black Hat', depth: 4 }];
+/** Rival ids are translation keys under game.foes (names are shown translated). */
+const N = 6, FOES = [{ id: 'tinSheriff', depth: 0 }, { id: 'dustyGambler', depth: 2 }, { id: 'blackHat', depth: 4 }];
 interface Mv { fr: number; fc: number; tr: number; tc: number; cap: [number, number] | null }
 interface St { b: number[][]; turn: 1 | -1; chain: [number, number] | null }
 const DR = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
@@ -76,7 +77,7 @@ export default function mesaDraughts(ctx: Ctx): Instance {
     .md-p.foe{background:var(--mw-red);color:var(--mw-white);border-color:var(--mw-rose)}
   `);
   const foes = h('div', { class: 'md-foes' });
-  const grid = h('div', { class: 'mw-grid md-b', role: 'grid', 'aria-label': 'Draughts board' });
+  const grid = ctx.bindAttr(h('div', { class: 'mw-grid md-b', role: 'grid' }), 'aria-label', 'game.board');
   const note = h('p', { class: 'mw-note', role: 'status' });
   ctx.root.append(style, h('div', { class: 'md' }, foes, grid, note));
   grid.style.gridTemplateColumns = `repeat(${N},1fr)`;
@@ -84,31 +85,33 @@ export default function mesaDraughts(ctx: Ctx): Instance {
   const setup = (): St => ({ b: Array.from({ length: N }, (_, r) => Array.from({ length: N }, (_, c) => (dark(r, c) ? (r < 2 ? -1 : r > 3 ? 1 : 0) : 0))), turn: 1, chain: null });
   const count = (sign: number) => st.b.flat().filter((v) => v * sign > 0).length;
   const legal = () => (st.turn === 1 ? genMoves(st) : []);
+  const foeName = (i: number) => ctx.t(`game.foes.${FOES[i].id}`);
   function render(): void {
     const mv = legal(), dests = sel ? mv.filter((m) => m.fr === sel![0] && m.fc === sel![1]) : [];
     grid.replaceChildren(...st.b.flatMap((row, r) => row.map((v, c) => {
       const isD = dests.some((m) => m.tr === r && m.tc === c), can = mv.some((m) => m.fr === r && m.fc === c);
-      const cell = h('div', { class: 'mw-cell ' + (dark(r, c) ? 'dk' : 'lt') + (sel && sel[0] === r && sel[1] === c ? ' sel' : '') + (isD ? ' dest' : '') + (last && ((last.fr === r && last.fc === c) || (last.tr === r && last.tc === c)) ? ' last' : ''), 'data-r': r, 'data-c': c, role: 'gridcell', 'aria-label': `${v > 0 ? 'Your' : v < 0 ? 'Rival' : 'Empty'} ${Math.abs(v) === 2 ? 'king' : v ? 'man' : 'square'} row ${r + 1} column ${c + 1}${can ? ', can move' : ''}${isD ? ', move here' : ''}` },
-        v ? h('span', { class: 'md-p ' + (v > 0 ? 'me' : 'foe') }, (v > 0 ? '▲' : '✕') + (Math.abs(v) === 2 ? 'K' : '')) : null);
+      const cell = h('div', { class: 'mw-cell ' + (dark(r, c) ? 'dk' : 'lt') + (sel && sel[0] === r && sel[1] === c ? ' sel' : '') + (isD ? ' dest' : '') + (last && ((last.fr === r && last.fc === c) || (last.tr === r && last.tc === c)) ? ' last' : ''), 'data-r': r, 'data-c': c, role: 'gridcell', 'aria-label': ctx.t(`game.cell.${v > 0 ? (Math.abs(v) === 2 ? 'myKing' : 'myMan') : v < 0 ? (Math.abs(v) === 2 ? 'rivalKing' : 'rivalMan') : 'empty'}`, { row: r + 1, col: c + 1 }) + (can ? ctx.t('game.cell.canMove') : '') + (isD ? ctx.t('game.cell.moveHere') : '') },
+        v ? h('span', { class: 'md-p ' + (v > 0 ? 'me' : 'foe') }, (v > 0 ? '▲' : '✕') + (Math.abs(v) === 2 ? ctx.t('game.kingMark') : '')) : null);
       if (dark(r, c)) cell.addEventListener('click', () => tap(r, c));
       return cell;
     })));
-    foes.replaceChildren(...FOES.map((f, i) => h('span', { class: i < bout ? 'won' : i === bout ? 'on' : '' }, (i < bout ? '★ ' : '') + f.name)));
-    note.textContent = msg || (st.turn === 1 ? (st.chain ? 'Keep jumping with the same piece.' : mv[0]?.cap ? 'You must capture.' : 'Your move: tap a ▲ piece, then a highlighted square.') : 'Rival is thinking...');
-    ctx.hud('Rival', `${bout + 1}/${FOES.length}`); ctx.hud('You', count(1)); ctx.hud('Rival pieces', count(-1)); ctx.hud('Score', score);
+    foes.replaceChildren(...FOES.map((_, i) => h('span', { class: i < bout ? 'won' : i === bout ? 'on' : '' }, (i < bout ? '★ ' : '') + foeName(i))));
+    ctx.bind(note, msg || (st.turn === 1 ? (st.chain ? 'game.keepJumping' : mv[0]?.cap ? 'game.mustCapture' : 'game.yourMove') : 'game.thinking'), msg === 'game.next' ? { beaten: foeName(bout - 1), next: foeName(bout) } : undefined);
+    ctx.hud('hud.rival', `${bout + 1}/${FOES.length}`); ctx.hud('hud.you', count(1)); ctx.hud('hud.rivalPieces', count(-1)); ctx.hud('common:score', score);
   }
-  function over(win: boolean, why: string): void {
+  /** reason: 'noMoves' (the loser has no legal move) or 'stalled' (36 quiet moves, decided on pieces). */
+  function over(win: boolean, reason: 'noMoves' | 'stalled'): void {
     if (win) {
       score += 200 + count(1) * 25; ctx.sfx('good');
-      if (bout + 1 >= FOES.length) { render(); ctx.finish({ result: 'win', score, title: 'Mesa champion', detail: `All three rivals beaten. ${why}` }); return; }
-      bout++; msg = `${FOES[bout - 1].name} falls. Next: ${FOES[bout].name}.`; newBout();
-    } else ctx.finish({ result: 'lose', score, title: 'Rival holds the mesa', detail: `${FOES[bout].name} won. ${why}` });
+      if (bout + 1 >= FOES.length) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: reason === 'noMoves' ? 'game.winNoMoves' : 'game.winAhead' }); return; }
+      bout++; msg = 'game.next'; newBout();
+    } else ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: `game.${reason === 'noMoves' ? 'lostNoMoves' : 'lostStalled'}.${FOES[bout].id}` });
   }
   function newBout(): void { st = setup(); sel = null; last = null; quiet = 0; render(); }
   /** After every step: end the bout if a side is out of pieces or moves, or hand over to the rival. */
   function after(): void {
-    if (!genMoves(st).length) { render(); over(st.turn === -1, st.turn === -1 ? 'The rival has no moves left.' : 'You have no moves left.'); return; }
-    if (quiet >= 36) { const a = count(1), b = count(-1); render(); over(a > b, a > b ? 'Ahead on pieces when play stalled.' : 'Play stalled with no lead.'); return; }
+    if (!genMoves(st).length) { render(); over(st.turn === -1, 'noMoves'); return; }
+    if (quiet >= 36) { const a = count(1), b = count(-1); render(); over(a > b, 'stalled'); return; }
     render();
     if (st.turn === -1) ctx.after(550, aiStep);
   }
@@ -122,7 +125,7 @@ export default function mesaDraughts(ctx: Ctx): Instance {
     const mv = legal(), pick = sel && mv.find((m) => m.fr === sel![0] && m.fc === sel![1] && m.tr === r && m.tc === c);
     if (pick) { ctx.sfx(pick.cap ? 'good' : 'tap'); step(pick); return; }
     if (st.chain) return;
-    if (mv.some((m) => m.fr === r && m.fc === c)) { sel = [r, c]; ctx.sfx('tap'); } else { sel = null; if (st.b[r][c] > 0) { msg = mv[0]?.cap ? 'A capture is available, you must take it.' : 'That piece cannot move.'; ctx.sfx('bad'); } }
+    if (mv.some((m) => m.fr === r && m.fc === c)) { sel = [r, c]; ctx.sfx('tap'); } else { sel = null; if (st.b[r][c] > 0) { msg = mv[0]?.cap ? 'game.captureAvailable' : 'game.cannotMove'; ctx.sfx('bad'); } }
     render(); msg = '';
   }
   function aiStep(): void {
@@ -133,6 +136,7 @@ export default function mesaDraughts(ctx: Ctx): Instance {
     else for (const m of mv) { const sc = search(apply(st, m), d - 1, -1e9, 1e9, -1) + rand() * 0.05; if (sc > bs) { bs = sc; best = m; } }
     ctx.sfx(best.cap ? 'bad' : 'tick'); step(best);
   }
+  ctx.onLang(() => { if (st.b.length) render(); }); // names and aria-labels are composed at render time
   ctx.loop(() => {}, () => {});
 
   return {

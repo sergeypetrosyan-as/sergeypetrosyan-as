@@ -1,24 +1,27 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Trail Events: nine forks, three roads each. Sure costs are shown; events are rolled per road when the world is made. */
 type V = [number, number, number]; // food, water, morale
+/** `id` / `t` are keys: road.<id> is the road's name, event.<t> what happened on it. */
 interface Ev { p: number; d: V; t: string }
-interface Road { name: string; g: string; base: V; ev: Ev[] }
+interface Road { id: string; g: string; base: V; ev: Ev[] }
 const ROADS: Road[] = [
-  { name: 'Plains', g: '═', base: [-1, -1, -1], ev: [{ p: 0.3, d: [2, 0, 0], t: 'Your hunters bring back antelope.' }, { p: 0.25, d: [0, -1, -1], t: 'A dust storm scours the wagons.' }] },
-  { name: 'River', g: '≈', base: [-1, 2, -1], ev: [{ p: 0.3, d: [2, 0, 0], t: 'The river runs thick with fish.' }, { p: 0.25, d: [-1, 0, -1], t: 'A flood soaks the flour.' }] },
-  { name: 'Mountain', g: '▲', base: [-2, -1, 0], ev: [{ p: 0.3, d: [0, 3, 0], t: 'A cold spring fills every barrel.' }, { p: 0.25, d: [-2, 0, 0], t: 'A rockslide buries a supply wagon.' }, { p: 0.2, d: [0, 0, 2], t: 'The view from the pass lifts spirits.' }] },
-  { name: 'Town', g: '⌂', base: [2, 0, 1], ev: [{ p: 0.3, d: [-1, 0, -2], t: 'Thieves work the crowded street.' }, { p: 0.3, d: [1, 0, 1], t: 'A feast and a fiddle at the saloon.' }] },
-  { name: 'Camp', g: '★', base: [-1, -1, 3], ev: [{ p: 0.2, d: [-2, 0, 0], t: 'Bandits raid the camp at night.' }] },
+  { id: 'plains', g: '═', base: [-1, -1, -1], ev: [{ p: 0.3, d: [2, 0, 0], t: 'antelope' }, { p: 0.25, d: [0, -1, -1], t: 'dustStorm' }] },
+  { id: 'river', g: '≈', base: [-1, 2, -1], ev: [{ p: 0.3, d: [2, 0, 0], t: 'fish' }, { p: 0.25, d: [-1, 0, -1], t: 'flood' }] },
+  { id: 'mountain', g: '▲', base: [-2, -1, 0], ev: [{ p: 0.3, d: [0, 3, 0], t: 'spring' }, { p: 0.25, d: [-2, 0, 0], t: 'rockslide' }, { p: 0.2, d: [0, 0, 2], t: 'view' }] },
+  { id: 'town', g: '⌂', base: [2, 0, 1], ev: [{ p: 0.3, d: [-1, 0, -2], t: 'thieves' }, { p: 0.3, d: [1, 0, 1], t: 'feast' }] },
+  { id: 'camp', g: '★', base: [-1, -1, 3], ev: [{ p: 0.2, d: [-2, 0, 0], t: 'bandits' }] },
 ];
-const FORKS = 9, MAXV = 9, NAMES = ['Food', 'Water', 'Morale'];
+const FORKS = 9, MAXV = 9, NAMES = ['food', 'water', 'morale']; // keys of res.*
 const roll = (r: () => number, rd: Road): Ev | null => { let u = r(); for (const e of rd.ev) { if (u < e.p) return e; u -= e.p; } return null; };
 const apply = (s: V, rd: Road, e: Ev | null): V => s.map((v, i) => Math.min(MAXV, v + rd.base[i] + (e ? e.d[i] : 0))) as V;
 
 export default function trailEvents(ctx: Ctx): Instance {
-  let rand = makeRng(1), forks: { road: number; ev: Ev | null }[][] = [], stop = 0, s: V = [6, 6, 6], log = '';
+  let rand = makeRng(1), forks: { road: number; ev: Ev | null }[][] = [], stop = 0, s: V = [6, 6, 6];
+  /** The last stretch (null before the first fork): road and what happened. */
+  let log: { road: string; ev: string | null } | null = null;
 
   const style = h('style', null, `
     .te{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
@@ -39,27 +42,35 @@ export default function trailEvents(ctx: Ctx): Instance {
   ctx.root.append(style, h('div', { class: 'te' }, map, meters, say, fk));
 
   const sg = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  /** "River: The river runs thick with fish." in the active language. */
+  const logText = (l: { road: string; ev: string | null }) => `${ctx.t(`road.${l.road}`)}: ${ctx.t(l.ev ? `event.${l.ev}` : 'game.quiet')}`;
   function render(): void {
     map.replaceChildren(...Array.from({ length: FORKS + 1 }, (_, i) => h('span', { class: 'te-s' + (i < stop ? ' past' : i === stop ? ' now' : '') }, i < stop ? '★' : i === FORKS ? '⚑' : i + 1)));
-    meters.replaceChildren(...NAMES.map((n, i) => h('div', { class: 'te-m' + (s[i] <= 2 ? ' low' : '') }, n, h('div', { class: 'mw-meter' }, h('i', { style: { width: `${(s[i] / MAXV) * 100}%` } })), s[i] <= 2 ? '!' : String(s[i]))));
+    meters.replaceChildren(...NAMES.map((n, i) => h('div', { class: 'te-m' + (s[i] <= 2 ? ' low' : '') }, ctx.text(`res.${n}`), h('div', { class: 'mw-meter' }, h('i', { style: { width: `${(s[i] / MAXV) * 100}%` } })), s[i] <= 2 ? '!' : String(s[i]))));
     fk.replaceChildren(...(stop < FORKS ? forks[stop] : []).map((f, i) => {
       const rd = ROADS[f.road];
-      return h('button', { class: 'mw-btn te-road', type: 'button', 'data-road': i, onclick: () => go(i) }, h('b', null, rd.g), rd.name,
-        h('small', null, `Food ${sg(rd.base[0])}`, h('br'), `Water ${sg(rd.base[1])}`, h('br'), `Morale ${sg(rd.base[2])}`, h('br'), h('em', null, 'Chance of:'), ...rd.ev.flatMap((e) => [h('br'), `${Math.round(e.p * 100)}% ${e.d.map((x, k) => (x ? `${['Food', 'Water', 'Mood'][k]} ${sg(x)}` : '')).filter(Boolean).join(' ')}`])));
+      const costs = NAMES.flatMap((n, k) => [...(k ? [h('br')] : []), ctx.text(`res.${n}`), ` ${sg(rd.base[k])}`]);
+      const chances = rd.ev.flatMap((e) => [h('br'), ctx.text('game.percent', { n: Math.round(e.p * 100) }), ...e.d.flatMap((x, k) => (x ? [' ', ctx.text(`res.${NAMES[k]}`), ` ${sg(x)}`] : []))]);
+      return h('button', { class: 'mw-btn te-road', type: 'button', 'data-road': i, onclick: () => go(i) }, h('b', null, rd.g), ctx.text(`road.${rd.id}`),
+        h('small', null, ...costs, h('br'), h('em', null, ctx.text('game.chance')), ...chances));
     }));
-    say.textContent = log || 'Pick a road. The sure costs are shown; the trail may add a surprise.';
-    ctx.hud('Stop', `${Math.min(stop + 1, FORKS)}/${FORKS}`); ctx.hud('Supplies', s.reduce((a, b) => a + b, 0));
+    if (log) { const l = log; say.replaceChildren(ctx.text(`road.${l.road}`), ': ', ctx.text(l.ev ? `event.${l.ev}` : 'game.quiet')); } else ctx.bind(say, 'game.intro');
+    ctx.hud('hud.stop', `${Math.min(stop + 1, FORKS)}/${FORKS}`); ctx.hud('hud.supplies', s.reduce((a, b) => a + b, 0));
   }
   /** The one player action: take one of the three roads. */
   function go(i: number): void {
     if (ctx.finished || stop >= FORKS) return;
     const f = forks[stop][i], rd = ROADS[f.road];
     s = apply(s, rd, f.ev); stop++;
-    log = `${rd.name}: ${f.ev ? f.ev.t : 'An uneventful stretch.'}`; ctx.sfx(f.ev && f.ev.d.some((x) => x < 0) ? 'bad' : 'tap');
+    const last = { road: rd.id, ev: f.ev ? f.ev.t : null };
+    log = last; ctx.sfx(f.ev && f.ev.d.some((x) => x < 0) ? 'bad' : 'tap');
     render();
     const dead = s.findIndex((v) => v <= 0);
-    if (dead >= 0) ctx.finish({ result: 'lose', score: stop * 40, title: 'The wagons stall', detail: `${NAMES[dead]} ran out at stop ${stop}. ${log}` });
-    else if (stop >= FORKS) ctx.finish({ result: 'win', score: 200 + s.reduce((a, b) => a + b, 0) * 20, title: 'Journey’s end', detail: `You reached the last stop with ${s.join(', ')} in food, water and morale.` });
+    if (dead >= 0) {
+      const params: I18nParams = { stop };
+      Object.defineProperty(params, 'log', { get: () => logText(last), enumerable: true }); // translated at paint time
+      ctx.finish({ result: 'lose', score: stop * 40, title: 'game.loseTitle', detail: `out.${NAMES[dead]}`, params });
+    } else if (stop >= FORKS) ctx.finish({ result: 'win', score: 200 + s.reduce((a, b) => a + b, 0) * 20, title: 'game.winTitle', detail: 'game.winDetail', params: { food: s[0], water: s[1], morale: s[2] } });
   }
   ctx.keys({ '1': (d) => d && go(0), '2': (d) => d && go(1), '3': (d) => d && go(2) });
 
@@ -76,7 +87,7 @@ export default function trailEvents(ctx: Ctx): Instance {
   return {
     destroy() {},
     reset(seed) {
-      rand = makeRng(seed); stop = 0; s = [6, 6, 6]; log = '';
+      rand = makeRng(seed); stop = 0; s = [6, 6, 6]; log = null;
       for (let t = 0; t < 200; t++) {
         forks = Array.from({ length: FORKS }, () => { const ids = [0, 1, 2, 3, 4].sort(() => rand() - 0.5).slice(0, 3); return ids.map((road) => ({ road, ev: roll(rand, ROADS[road]) })); });
         sol = search(); if (sol.win && sol.die && sol.frac > 0.02 && sol.frac < 0.5) break;

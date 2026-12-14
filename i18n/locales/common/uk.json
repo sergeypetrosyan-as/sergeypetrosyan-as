@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Мова",
+    "change": "Змінити мову"
+  },
+  "nav": {
+    "arcadeShort": "← Аркада",
+    "backToArcade": "Повернутися до MYSTICAL WESTERN ARCADE",
+    "catalog": "Каталог",
+    "backToCatalog": "Повернутися до каталогу"
+  },
+  "actions": {
+    "play": "Грати",
+    "playAgain": "Зіграти ще",
+    "pause": "Пауза",
+    "resume": "Продовжити",
+    "restart": "Почати знову",
+    "settings": "Налаштування",
+    "back": "Назад",
+    "close": "Закрити",
+    "continue": "Продовжити",
+    "done": "Готово",
+    "retry": "Спробувати ще",
+    "next": "Далі"
+  },
+  "sound": {
+    "label": "Звук",
+    "on": "Звук увімкнено",
+    "off": "Звук вимкнено"
+  },
+  "status": {
+    "loading": "Завантаження…"
+  },
+  "score": "Рахунок",
+  "best": "Рекорд"
+}

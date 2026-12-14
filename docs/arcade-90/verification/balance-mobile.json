@@ -3,8 +3,8 @@
   "title": "Balance Mobile",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:39:24.834Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:09.461Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/balance-mobile/"
+      "detail": "http://localhost:5413/games/balance-mobile/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1875,\"title\":\"Hangs level\",\"detail\":\"All 3 mobiles balanced.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1875,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Crashed to the ground\",\"detail\":\"Mobile 1 was not balanced in time.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"n\":1}}"
     },
     {
       "name": "mobile first screen fits",

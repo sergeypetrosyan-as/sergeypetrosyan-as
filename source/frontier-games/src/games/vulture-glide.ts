@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
@@ -17,13 +18,14 @@ export default function vultureGlide(ctx: Ctx): Instance {
     lastGy = Math.max(180, Math.min(430, lastGy + (rand() - 0.5) * 230));
     pipes.push({ x, gy: lastGy, done: false });
   }
-  function hud(): void { ctx.hud('Gaps passed', `${score}/${GOAL}`); }
+  function hud(): void { ctx.hud('hud.gaps', `${score}/${GOAL}`); }
   /** The one player action: a flap. */
   function flap(): void {
     if (ctx.finished) return;
     started = true; vy = FLAP; flapT = 0.18; ctx.sfx('tap');
   }
-  function crash(why: string): void { ctx.sfx('lose'); ctx.finish({ result: 'lose', score: score * 100, title: 'Grounded', detail: `${why} after ${score} ${score === 1 ? 'gap' : 'gaps'}.` }); }
+  /** `why` is the translation key of the crash sentence (display only). */
+  function crash(why: string): void { ctx.sfx('lose'); ctx.finish({ result: 'lose', score: score * 100, title: 'game.loseTitle', detail: why, params: { count: score } }); }
   function update(dt: number): void {
     t += dt; flapT = Math.max(0, flapT - dt);
     if (!started) { y = 300 + Math.sin(t * 4) * 8; return; }
@@ -32,11 +34,11 @@ export default function vultureGlide(ctx: Ctx): Instance {
     pipes.forEach((p) => (p.x -= speed * dt));
     if (pipes.length && pipes[0].x < -PW) pipes.shift();
     if (pipes[pipes.length - 1].x < W - SPACING + 20) addPipe(pipes[pipes.length - 1].x + SPACING);
-    if (y > GROUND - R) return crash('The vulture hit the canyon floor');
-    if (y < R) return crash('The vulture hit the sky ledge');
+    if (y > GROUND - R) return crash('game.crashFloor');
+    if (y < R) return crash('game.crashSky');
     for (const p of pipes) {
-      if (!p.done && p.x + PW / 2 < BX - R) { p.done = true; score++; hud(); ctx.sfx('good'); if (score >= GOAL) { ctx.finish({ result: 'win', score: score * 100 + 200, title: 'Through the canyon', detail: `Cleared ${GOAL} needle gaps.` }); return; } }
-      if (Math.abs(p.x - BX) < PW / 2 + R - 3 && (y < p.gy - GAP / 2 + R - 2 || y > p.gy + GAP / 2 - R + 2)) return crash('The vulture struck a needle');
+      if (!p.done && p.x + PW / 2 < BX - R) { p.done = true; score++; hud(); ctx.sfx('good'); if (score >= GOAL) { ctx.finish({ result: 'win', score: score * 100 + 200, title: 'game.winTitle', detail: 'game.winSummary', params: { count: GOAL } }); return; } }
+      if (Math.abs(p.x - BX) < PW / 2 + R - 3 && (y < p.gy - GAP / 2 + R - 2 || y > p.gy + GAP / 2 - R + 2)) return crash('game.crashNeedle');
     }
   }
   function draw(): void {
@@ -65,12 +67,12 @@ export default function vultureGlide(ctx: Ctx): Instance {
     g.beginPath(); g.moveTo(-4, 0); g.lineTo(-22, flapT > 0 ? -26 : 14); g.lineTo(6, flapT > 0 ? -4 : 4); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = c.red; g.beginPath(); g.moveTo(15, -3); g.lineTo(26, 3); g.lineTo(15, 6); g.fill();
     g.restore();
-    if (!started) { g.fillStyle = c.bone; g.font = '700 24px "Zilla Slab", serif'; g.textAlign = 'center'; g.fillText('Tap to flap', W / 2, 230); }
+    if (!started) { g.fillStyle = c.bone; g.font = canvasFont('700 24px "Zilla Slab", serif'); g.textAlign = 'center'; g.fillText(ctx.t('game.tapToFlap'), W / 2, 230, W - 40); }
   }
 
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => { e.preventDefault(); flap(); });
   ctx.keys({ ' ': (d) => d && flap(), ArrowUp: (d) => d && flap() });
-  ctx.pad([{ key: ' ', label: 'Flap', wide: true }]);
+  ctx.pad([{ key: ' ', label: 'game.flap', wide: true }]);
   ctx.loop(update, draw);
 
   return {

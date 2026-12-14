@@ -1,16 +1,19 @@
+import { unbind } from '../../../../i18n/src';
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Bluff Dice: you and a rival each hold hidden dice. Bid how many of a face are on the whole table, or call the last bid a bluff. */
 const START = 3;
 type Bid = { n: number; f: number } | null;
+/** A status line as a translation key plus its numbers, so it re-translates live. */
+type Msg = { key: string; params?: I18nParams } | null;
 
 export default function bluffDice(ctx: Ctx): Instance {
   type Phase = 'mine' | 'rival' | 'reveal';
   let rand = makeRng(1);
   let mine: number[] = [], riv: number[] = [], bid: Bid = null, bidder: 'me' | 'rival' = 'me', phase: Phase = 'mine';
-  let sel = { n: 1, f: 2 }, msg = '', starter: 'me' | 'rival' = 'me', rounds = 0, wonCalls = 0, loser: 'me' | 'rival' | '' = '';
+  let sel = { n: 1, f: 2 }, msg: Msg = null, starter: 'me' | 'rival' = 'me', rounds = 0, wonCalls = 0, loser: 'me' | 'rival' | '' = '';
 
   const style = h('style', null, `
     .bd{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -26,19 +29,19 @@ export default function bluffDice(ctx: Ctx): Instance {
     .bd-step button{width:48px;height:48px;border-radius:8px;border:2px solid var(--mw-ember);background:transparent;color:var(--mw-bone);font-size:1.4rem;cursor:pointer}
     .bd-lbl{font:600 .8rem var(--mw-font-slab);color:var(--mw-ash);margin:0}
   `);
-  const rivEl = h('div', { class: 'bd-dice', 'aria-label': 'Rival dice' });
-  const myEl = h('div', { class: 'bd-dice', 'aria-label': 'Your dice' });
+  const rivEl = ctx.bindAttr(h('div', { class: 'bd-dice' }), 'aria-label', 'game.rivalDiceAria');
+  const myEl = ctx.bindAttr(h('div', { class: 'bd-dice' }), 'aria-label', 'game.yourDiceAria');
   const bidEl = h('div', { class: 'bd-bid', role: 'status' });
   const faces = h('div', { class: 'bd-faces' });
   const cnt = h('span', { 'data-count': '' });
   const hint = h('p', { class: 'mw-note' });
-  const minus = h('button', { type: 'button', 'aria-label': 'Fewer', onclick: () => stepN(-1) }, '−');
-  const plus = h('button', { type: 'button', 'aria-label': 'More', onclick: () => stepN(1) }, '+');
+  const minus = ctx.bindAttr(h('button', { type: 'button', onclick: () => stepN(-1) }, '−'), 'aria-label', 'game.fewer');
+  const plus = ctx.bindAttr(h('button', { type: 'button', onclick: () => stepN(1) }, '+'), 'aria-label', 'game.more');
   const bidBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-bid': '' });
-  const callBtn = h('button', { class: 'mw-btn', type: 'button', 'data-call': '' }, 'Call bluff');
-  const nextBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-next': '' }, 'Next round');
+  const callBtn = h('button', { class: 'mw-btn', type: 'button', 'data-call': '' }, ctx.text('game.callBluff'));
+  const nextBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-next': '' }, ctx.text('game.nextRound'));
   const ctl = h('div', { class: 'bd-ctl mw-col', style: { width: '100%' } }, h('div', { class: 'bd-step' }, minus, cnt, plus), faces, h('div', { class: 'mw-row' }, bidBtn, callBtn));
-  ctx.root.append(style, h('div', { class: 'bd' }, h('p', { class: 'bd-lbl' }, 'Rival'), rivEl, bidEl, hint, ctl, nextBtn, h('p', { class: 'bd-lbl' }, 'Your dice (only you can see these)'), myEl));
+  ctx.root.append(style, h('div', { class: 'bd' }, h('p', { class: 'bd-lbl' }, ctx.text('game.rival')), rivEl, bidEl, hint, ctl, nextBtn, h('p', { class: 'bd-lbl' }, ctx.text('game.yourDiceNote')), myEl));
   bidBtn.addEventListener('click', () => makeBid(sel.n, sel.f));
   callBtn.addEventListener('click', () => call('me'));
   nextBtn.addEventListener('click', () => next());
@@ -48,25 +51,30 @@ export default function bluffDice(ctx: Ctx): Instance {
   const countF = (f: number) => mine.filter((d) => d === f).length + riv.filter((d) => d === f).length;
   function minRaise(): { n: number; f: number } { return !bid ? { n: 1, f: 2 } : bid.f < 6 ? { n: bid.n, f: bid.f + 1 } : { n: bid.n + 1, f: 1 }; }
   function stepN(d: number): void { sel.n = Math.max(1, Math.min(total(), sel.n + d)); render(); }
+  /** Shows a translated line in `el`, or clears it (and drops its live binding) when there is none. */
+  function say(el: HTMLElement, key: string | null, params?: I18nParams): void { if (key) ctx.bind(el, key, params); else { unbind(el); el.textContent = ''; } }
   function render(): void {
     const reveal = phase === 'reveal', f = bid?.f;
-    const die = (v: number, hide: boolean) => h('span', { class: 'bd-d' + (hide ? ' hid' : '') + (!hide && reveal && v === f ? ' hit' : ''), 'aria-label': hide ? 'Hidden die' : `Die showing ${v}` }, hide ? '?' : v);
+    const die = (v: number, hide: boolean) => ctx.bindAttr(h('span', { class: 'bd-d' + (hide ? ' hid' : '') + (!hide && reveal && v === f ? ' hit' : '') }, hide ? '?' : v),
+      'aria-label', hide ? 'game.hiddenDie' : 'game.dieAria', hide ? undefined : { face: v });
     rivEl.replaceChildren(...riv.map((v) => die(v, !reveal)));
     myEl.replaceChildren(...mine.map((v) => die(v, false)));
-    bidEl.textContent = msg || (bid ? `${bidder === 'me' ? 'You bid' : 'Rival bids'}: ${bid.n} × ${bid.f}${bidder === 'me' ? '' : '. Raise or call.'}` : phase === 'mine' ? 'You open the bidding.' : '');
+    if (msg) say(bidEl, msg.key, msg.params);
+    else if (bid) say(bidEl, bidder === 'me' ? 'game.youBidStatus' : 'game.rivalBids', { n: bid.n, face: bid.f });
+    else say(bidEl, phase === 'mine' ? 'game.youOpen' : null);
     cnt.textContent = `${sel.n} ×`;
-    faces.replaceChildren(...[1, 2, 3, 4, 5, 6].map((v) => h('button', { class: 'bd-f' + (sel.f === v ? ' sel' : ''), type: 'button', 'aria-label': `Face ${v}`, onclick: () => { sel.f = v; render(); } }, v)));
+    faces.replaceChildren(...[1, 2, 3, 4, 5, 6].map((v) => ctx.bindAttr(h('button', { class: 'bd-f' + (sel.f === v ? ' sel' : ''), type: 'button', onclick: () => { sel.f = v; render(); } }, v), 'aria-label', 'game.faceAria', { face: v })));
     const ok = phase === 'mine' && beats(sel.n, sel.f) && sel.n <= total();
-    (bidBtn as HTMLButtonElement).disabled = !ok; bidBtn.textContent = `Bid ${sel.n} × ${sel.f}`;
+    (bidBtn as HTMLButtonElement).disabled = !ok; ctx.bind(bidBtn, 'game.bidButton', { n: sel.n, face: sel.f });
     (callBtn as HTMLButtonElement).disabled = phase !== 'mine' || !bid || bidder !== 'rival';
     ctl.style.display = phase === 'reveal' ? 'none' : ''; nextBtn.style.display = phase === 'reveal' ? '' : 'none';
     const mineF = mine.filter((d) => d === sel.f).length;
-    hint.textContent = phase === 'mine' ? `Table holds ${total()} dice. You have ${mineF} of face ${sel.f}; expect about ${(mineF + riv.length / 6).toFixed(1)} on the table.` : '';
-    ctx.hud('Your dice', mine.length); ctx.hud('Rival dice', riv.length); ctx.hud('Rounds', rounds);
+    say(hint, phase === 'mine' ? 'game.hint' : null, { count: total(), mine: mineF, face: sel.f, expect: Math.round((mineF + riv.length / 6) * 10) / 10 });
+    ctx.hud('hud.yourDice', mine.length); ctx.hud('hud.rivalDice', riv.length); ctx.hud('hud.rounds', rounds);
   }
   function roll(): void {
     mine = Array.from({ length: mine.length }, () => 1 + Math.floor(rand() * 6)); riv = Array.from({ length: riv.length }, () => 1 + Math.floor(rand() * 6));
-    bid = null; msg = ''; rounds++;
+    bid = null; msg = null; rounds++;
     if (starter === 'me') { phase = 'mine'; sel = { n: 1, f: 2 }; } else { phase = 'rival'; ctx.after(800, rivalTurn); }
     render();
   }
@@ -74,8 +82,8 @@ export default function bluffDice(ctx: Ctx): Instance {
   function makeBid(n: number, f: number, who: 'me' | 'rival' = 'me'): void {
     if (ctx.finished || phase !== (who === 'me' ? 'mine' : 'rival') || n > total() || !beats(n, f)) return;
     bid = { n, f }; bidder = who; ctx.sfx('tap');
-    if (who === 'me') { phase = 'rival'; msg = `You bid ${n} × ${f}. Rival thinks…`; ctx.after(800, rivalTurn); }
-    else { phase = 'mine'; msg = ''; const m = minRaise(); sel = { n: Math.min(total(), m.n), f: m.f }; }
+    if (who === 'me') { phase = 'rival'; msg = { key: 'game.rivalThinks', params: { n, face: f } }; ctx.after(800, rivalTurn); }
+    else { phase = 'mine'; msg = null; const m = minRaise(); sel = { n: Math.min(total(), m.n), f: m.f }; }
     render();
   }
   function call(who: 'me' | 'rival'): void {
@@ -85,14 +93,16 @@ export default function bluffDice(ctx: Ctx): Instance {
     if (lose === 'me') mine.pop(); else riv.pop();
     if (lose === 'rival' && who === 'me') wonCalls++;
     starter = lose; phase = 'reveal';
-    msg = `${caller === 'me' ? 'You call' : 'Rival calls'}. Table holds ${real} × ${bid.f}, bid was ${bid.n}: ${good ? 'the bid stands' : 'a bluff'}. ${lose === 'me' ? 'You lose a die.' : 'Rival loses a die.'}`;
+    // the loser follows from caller and outcome, so four sentences cover every reveal
+    const key = caller === 'me' ? (good ? 'game.youCallStands' : 'game.youCallBluff') : (good ? 'game.rivalCallStands' : 'game.rivalCallBluff');
+    msg = { key, params: { real, face: bid.f, bid: bid.n } };
     ctx.sfx(lose === 'me' ? 'bad' : 'good'); render();
   }
   function next(): void {
     if (ctx.finished || phase !== 'reveal') return;
     if (!mine.length || !riv.length) {
       const win = mine.length > 0;
-      ctx.finish({ result: win ? 'win' : 'lose', score: win ? 400 + mine.length * 200 + wonCalls * 50 : wonCalls * 50, title: win ? 'Nerve of steel' : 'Called out', detail: win ? `Rival is out of dice. You kept ${mine.length}.` : `You lost all your dice after ${rounds} rounds.` });
+      ctx.finish({ result: win ? 'win' : 'lose', score: win ? 400 + mine.length * 200 + wonCalls * 50 : wonCalls * 50, title: win ? 'game.winTitle' : 'game.loseTitle', detail: win ? 'game.winSummary' : 'game.loseSummary', params: { count: win ? mine.length : rounds } });
       return;
     }
     roll();

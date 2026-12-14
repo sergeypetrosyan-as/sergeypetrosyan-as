@@ -1,0 +1,99 @@
+{
+  "how": "Leia cada pista das testemunhas e toque em Descartar em cada suspeito que ela exclui. Quando só um servir, toque em Acusar. Duas acusações erradas e o atirador escapa.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Descartar um suspeito ou acusar"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Navegar entre os botões e pressionar"
+    }
+  ],
+  "hud": {
+    "clues": "Pistas",
+    "accusations": "Acusações"
+  },
+  "trait": {
+    "tallHat": "Chapéu alto",
+    "wideHat": "Chapéu largo",
+    "bareHead": "Sem chapéu",
+    "duster": "Guarda-pó",
+    "vest": "Colete",
+    "poncho": "Poncho",
+    "rope": "Corda",
+    "knife": "Faca",
+    "pistol": "Pistola"
+  },
+  "clue": {
+    "tallHat": {
+      "yes": "O atirador usava chapéu alto.",
+      "no": "O atirador não usava chapéu alto."
+    },
+    "wideHat": {
+      "yes": "O atirador usava chapéu de aba larga.",
+      "no": "O atirador não usava chapéu de aba larga."
+    },
+    "bareHead": {
+      "yes": "O atirador estava sem chapéu.",
+      "no": "O atirador usava chapéu."
+    },
+    "duster": {
+      "yes": "O atirador usava guarda-pó.",
+      "no": "O atirador não usava guarda-pó."
+    },
+    "vest": {
+      "yes": "O atirador usava colete.",
+      "no": "O atirador não usava colete."
+    },
+    "poncho": {
+      "yes": "O atirador usava poncho.",
+      "no": "O atirador não usava poncho."
+    },
+    "rope": {
+      "yes": "O atirador levava uma corda.",
+      "no": "O atirador não levava corda."
+    },
+    "knife": {
+      "yes": "O atirador levava uma faca.",
+      "no": "O atirador não levava faca."
+    },
+    "pistol": {
+      "yes": "O atirador levava uma pistola.",
+      "no": "O atirador não levava pistola."
+    }
+  },
+  "game": {
+    "fit": {
+      "one": "Um tiro no saloon. {count} de {total} ainda combina com as suas pistas.",
+      "many": "Um tiro no saloon. {count} de {total} ainda combinam com as suas pistas.",
+      "other": "Um tiro no saloon. {count} de {total} ainda combinam com as suas pistas."
+    },
+    "nextClue": "Próxima pista ({shown}/{total})",
+    "allClues": "Todas as pistas reveladas",
+    "cleared": "FORA DE SUSPEITA",
+    "clear": "Descartar",
+    "undoClear": "Desfazer",
+    "accuse": "Acusar",
+    "intro": "Descarte os suspeitos que as pistas excluem e acuse quem sobrar. Cada acusação errada custa uma forca.",
+    "newWitness": "Surge uma nova testemunha. Quem você pode descartar?",
+    "innocent": {
+      "one": "{name} é inocente. Resta {count} acusação.",
+      "many": "{name} é inocente. Restam {count} acusações.",
+      "other": "{name} é inocente. Restam {count} acusações."
+    },
+    "winTitle": "Caso encerrado",
+    "winDetail": {
+      "one": "Foi {name}. Você usou {shown} de {total} pistas e fez {count} acusação errada.",
+      "many": "Foi {name}. Você usou {shown} de {total} pistas e fez {count} acusações erradas.",
+      "other": "Foi {name}. Você usou {shown} de {total} pistas e fez {count} acusações erradas."
+    },
+    "loseTitle": "O verdadeiro atirador cavalga livre",
+    "loseDetail": "Você acusou as pessoas erradas. Foi {name}."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "how": "Fixez le prix d’un verre, puis ouvrez le saloon pour la nuit. Chaque nuit ajoute un point au graphique de votre registre, pour trouver le prix le plus rentable. Atteignez l’objectif d’épargne en trente nuits.",
+  "controls": [
+    {
+      "keys": [
+        "Curseur",
+        "-5",
+        "+5"
+      ],
+      "action": "Fixer le prix"
+    },
+    {
+      "keys": [
+        "Toucher",
+        "Enter"
+      ],
+      "action": "Ouvrir le saloon"
+    }
+  ],
+  "hud": {
+    "night": "Nuit",
+    "savings": "Épargne",
+    "goal": "Objectif"
+  },
+  "game": {
+    "chartLabel": "Verres vendus à chaque prix essayé",
+    "priceLabel": "Prix du verre en cents",
+    "lower": "Baisser le prix",
+    "raise": "Augmenter le prix",
+    "open": "Ouvrir le saloon",
+    "savingsGoal": "Épargne vers l’objectif",
+    "axisPrice": "Prix (cents) →",
+    "axisSold": "Verres vendus par nuit",
+    "tonight": "Ce soir : {event}",
+    "perDrink": "{price} le verre",
+    "intro": "Un prix élevé rapporte plus par verre mais en vend moins. Chaque nuit ajoute un point au graphique de votre registre.",
+    "report": {
+      "one": "Nuit {night} : {count} verre vendu à {price}. Recette {takings}, coût des boissons {cost}, loyer {rent}. Bénéfice {profit}.",
+      "many": "Nuit {night} : {count} verres vendus à {price}. Recette {takings}, coût des boissons {cost}, loyer {rent}. Bénéfice {profit}.",
+      "other": "Nuit {night} : {count} verres vendus à {price}. Recette {takings}, coût des boissons {cost}, loyer {rent}. Bénéfice {profit}."
+    },
+    "winTitle": "Objectif d’épargne atteint",
+    "winDetail": {
+      "one": "Vous avez économisé {saved} en {count} nuit.",
+      "many": "Vous avez économisé {saved} en {count} nuits.",
+      "other": "Vous avez économisé {saved} en {count} nuits."
+    },
+    "loseTitle": "Trente nuits, objectif manqué",
+    "loseDetail": "Vous avez économisé {saved} sur {goal}."
+  },
+  "events": {
+    "quiet": {
+      "name": "Nuit calme",
+      "note": "Une clientèle ordinaire."
+    },
+    "payday": {
+      "name": "Jour de paie",
+      "note": "Les poches sont pleines : on paiera plus cher."
+    },
+    "rain": {
+      "name": "Pluie",
+      "note": "Peu de cavaliers en ville. Moins de gosiers secs."
+    },
+    "cattleDrive": {
+      "name": "Convoi de bétail",
+      "note": {
+        "one": "Une foule immense, mais vous n’avez que {count} verre en stock.",
+        "many": "Une foule immense, mais vous n’avez que {count} verres en stock.",
+        "other": "Une foule immense, mais vous n’avez que {count} verres en stock."
+      }
+    },
+    "rivalSale": {
+      "name": "Rival à moitié prix",
+      "note": "Le saloon d’à côté casse les prix."
+    }
+  }
+}

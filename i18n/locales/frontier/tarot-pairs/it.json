@@ -1,0 +1,51 @@
+{
+  "how": "Gira due carte degli arcani coperte alla volta. Se sono uguali restano scoperte; altrimenti ricorda dov’erano. Trova tutte le otto coppie prima del decimo errore.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Gira una carta"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Gira con la tastiera"
+    }
+  ],
+  "hud": {
+    "pairs": "Coppie",
+    "misses": "Errori"
+  },
+  "arcana": {
+    "star": "Stella",
+    "moon": "Luna",
+    "sun": "Sole",
+    "tower": "Torre",
+    "cup": "Coppa",
+    "sword": "Spada",
+    "wheel": "Ruota",
+    "eye": "Occhio"
+  },
+  "rank": {
+    "magician": "Grado: Mago",
+    "hermit": "Grado: Eremita",
+    "fool": "Grado: Matto"
+  },
+  "game": {
+    "cardDown": "Carta coperta {n}",
+    "cardMatched": "{name}, accoppiata",
+    "pair": "{name}: una coppia!",
+    "noMatch": "Niente coppia. Ricorda dov’erano.",
+    "intro": "Gira due carte. Gli arcani uguali restano scoperti.",
+    "winDetail": {
+      "one": "Tutte le otto coppie con {count} errore in {turns} turni.",
+      "many": "Tutte le otto coppie con {count} errori in {turns} turni.",
+      "other": "Tutte le otto coppie con {count} errori in {turns} turni."
+    },
+    "loseTitle": "La stesa è perduta",
+    "loseDetail": "Dieci errori. Hai formato {pairs} coppie su 8."
+  }
+}

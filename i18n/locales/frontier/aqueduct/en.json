@@ -1,0 +1,44 @@
+{
+  "how": "Tap a stone channel to turn it a quarter. Water pours from the spring and runs only through channels that join, so link the spring to every trough before your turns run out.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Turn a channel"
+    },
+    {
+      "keys": [
+        "Arrows",
+        "Enter"
+      ],
+      "action": "Move cursor, turn"
+    }
+  ],
+  "hud": {
+    "level": "Level",
+    "turnsLeft": "Turns left",
+    "troughs": "Troughs"
+  },
+  "tile": {
+    "spring": "Spring, row {row}, column {col}",
+    "fullTrough": "Full trough, row {row}, column {col}",
+    "emptyTrough": "Empty trough, row {row}, column {col}",
+    "channel": "Channel, row {row}, column {col}"
+  },
+  "game": {
+    "hint": "Tap a channel to turn it. The glowing stream shows where the water already runs.",
+    "nextTown": "Troughs filled. A bigger town next.",
+    "winTitle": "Water everywhere",
+    "winDetail": {
+      "one": "Every trough is full with {count} turn to spare.",
+      "other": "Every trough is full with {count} turns to spare."
+    },
+    "loseTitle": "The spring runs dry",
+    "loseDetail": {
+      "one": "Out of turns on level {level} with {full} of {count} trough full.",
+      "other": "Out of turns on level {level} with {full} of {count} troughs full."
+    }
+  }
+}

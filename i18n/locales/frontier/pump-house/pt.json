@@ -1,0 +1,46 @@
+{
+  "how": "Arraste a alavanca (ou pressione ↑ e ↓) para ajustar a vazão da bomba e manter o tanque na faixa segura enquanto a demanda da cidade sobe e desce. Fique de olho na previsão e aguente três dias.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar a alavanca",
+        "↑ ↓"
+      ],
+      "action": "Bomba mais rápida ou mais lenta"
+    }
+  ],
+  "hud": {
+    "day": "Dia",
+    "tank": "Tanque"
+  },
+  "game": {
+    "full": "CHEIO",
+    "safe": "SEGURO",
+    "empty": "VAZIO",
+    "pressure": "PRESSÃO",
+    "forecast": "DEMANDA DA CIDADE (próximos {secs} s)",
+    "now": "agora",
+    "demand": "demanda",
+    "yourPump": "sua bomba",
+    "rate": "Vazão {rate}",
+    "leverHint": "Arraste a alavanca ou pressione ↑ ↓",
+    "dayN": "Dia {day}",
+    "slower": "Mais devagar",
+    "faster": "Mais rápido",
+    "dryTitle": "O tanque secou",
+    "overflowTitle": "O tanque transbordou",
+    "burstTitle": "A pressão estourou um cano",
+    "thirsty": {
+      "one": "A cidade ficou sem água no dia {day}, no segundo {count}.",
+      "many": "A cidade ficou sem água no dia {day}, no segundo {count}.",
+      "other": "A cidade ficou sem água no dia {day}, no segundo {count}."
+    },
+    "flooded": {
+      "one": "A água inundou o pátio no dia {day}, no segundo {count}.",
+      "many": "A água inundou o pátio no dia {day}, no segundo {count}.",
+      "other": "A água inundou o pátio no dia {day}, no segundo {count}."
+    },
+    "winTitle": "Três dias aguentados",
+    "winDetail": "O tanque ficou na faixa em cada oscilação."
+  }
+}

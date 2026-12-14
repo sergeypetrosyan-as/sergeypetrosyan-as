@@ -1,0 +1,69 @@
+{
+  "how": "建てるべき順に作業をタップしよう。作業は記された前提作業がすんでいる必要があり、期日までに終わらなければならない。納屋は三棟、ミスは四回まで。",
+  "controls": [
+    {
+      "keys": [
+        "作業をタップ"
+      ],
+      "action": "次に建てる"
+    },
+    {
+      "keys": [
+        "済んだ作業をタップ"
+      ],
+      "action": "それ以降ごと取り消す"
+    }
+  ],
+  "hud": {
+    "barn": "納屋",
+    "built": "完了",
+    "mistakes": "ミス"
+  },
+  "job": {
+    "footing": "基礎",
+    "posts": "柱",
+    "frame": "骨組み",
+    "floor": "床",
+    "walls": "壁",
+    "rafters": "垂木",
+    "roof": "屋根",
+    "doors": "扉",
+    "loft": "屋根裏",
+    "paint": "塗装"
+  },
+  "jobShort": {
+    "footing": "基礎",
+    "posts": "柱",
+    "frame": "骨組",
+    "floor": "床",
+    "walls": "壁",
+    "rafters": "垂木",
+    "roof": "屋根",
+    "doors": "扉",
+    "loft": "屋根裏",
+    "paint": "塗装"
+  },
+  "game": {
+    "intro": "日程ルーラー：下の作業をタップすると次に建てる。済んだ作業をタップすると、それ以降ごと取り消せる。",
+    "segAria": "{job}、{from}日目〜{to}日目。取り消す",
+    "day": "{n}日目",
+    "dayOf": "{total}日中{n}日目",
+    "dur": {
+      "other": "{count}日"
+    },
+    "due": "期日 {n}日目",
+    "after": "前提：{jobs}",
+    "noPre": "前提なし",
+    "start": "まずは前提のいらない作業から始めよう。",
+    "rejectedNeeds": "却下：「{job}」には先に「{pre}」が必要。",
+    "rejectedLate": "却下：「{job}」は{day}日目に終わり、期日の{due}日目を過ぎる。",
+    "built": "「{job}」完了、{day}日目。",
+    "next": "納屋{n}が建った。次はもっと大きい。",
+    "loseTitle": "納屋が崩れた",
+    "loseDetail": "順番違いや期日遅れの作業が多すぎた。",
+    "winTitle": "納屋が建った",
+    "winDetail": {
+      "other": "{total}棟の納屋をすべて建てた。ミスは{count}回。"
+    }
+  }
+}

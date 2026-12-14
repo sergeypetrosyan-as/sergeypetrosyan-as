@@ -1,0 +1,41 @@
+{
+  "how": "Panayır etkinliklerini takvimde tutmak için onlara dokun. Zamanı çakışan etkinlikler birlikte kalamaz. Değer hedefine ulaş, sonra takvimini onayla.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Etkinliği tut ya da çıkar"
+    },
+    {
+      "keys": [
+        "Onayla"
+      ],
+      "action": "Takvimi teslim et"
+    }
+  ],
+  "hud": {
+    "fair": "Panayır",
+    "value": "Değer",
+    "quota": "Hedef",
+    "badLocks": "Kalan hata hakkı"
+  },
+  "game": {
+    "lock": "Takvimi onayla",
+    "event": "Etkinlik {ev}, {from}–{to}. günler, değeri {value}",
+    "eventKept": "Etkinlik {ev}, {from}–{to}. günler, değeri {value}, seçildi",
+    "eventClash": "Etkinlik {ev}, {from}–{to}. günler, değeri {value}, çakışıyor",
+    "total": "Değer {value} / hedef {quota}",
+    "hint": "Tutmak için bir etkinliğe dokun. Çakışan etkinlikler birlikte kalamaz.",
+    "collides": "{a}, {b} ile çakışıyor. Önce {b} etkinliğini çıkar.",
+    "short": "{quota} hedefin yalnızca {value} kadarı. Çakışma olmadan daha çok değer için etkinlikleri değiştir.",
+    "winTitle": "Panayır tıkır tıkır işliyor",
+    "winDetail": {
+      "one": "Her hedefi tutturdun, elinde {count} hata hakkı kaldı.",
+      "other": "Her hedefi tutturdun, elinde {count} hata hakkı kaldı."
+    },
+    "loseTitle": "Panayır fiyaskoyla bitti",
+    "loseDetail": "Panayır {fair}: en iyi takvim {best} değerindeydi; sen {value} topladın."
+  }
+}

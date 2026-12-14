@@ -1,0 +1,71 @@
+{
+  "how": "물건을 탭해 싣거나 내리세요. 차축 한도를 넘기지 말고, 길에 필요한 것을 챙기고, 깨지기 쉬운 상자는 두 개까지만, 목표 가치를 채운 뒤 ‘출발’을 누르세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "1~9"
+      ],
+      "action": "물건 싣기/내리기"
+    },
+    {
+      "keys": [
+        "버튼",
+        "엔터"
+      ],
+      "action": "출발"
+    }
+  ],
+  "hud": {
+    "trail": "길",
+    "strikes": "실수"
+  },
+  "game": {
+    "setOff": "출발",
+    "axleAria": "차축 하중",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "뚝! {w}/{mx} kg",
+    "status": "필요: {needs}. 깨짐 주의(!) 최대 {max}개, 현재 {have}개. 가치 {value}/{target}.",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! 깨짐 주의",
+    "loaded": "적재됨",
+    "trailIntro": "{n}번째 길: 차축을 부러뜨리지 말고 가치 {target} 이상을 실어 나르세요.",
+    "crossed": "길을 건넜습니다.",
+    "whySnapped": "{w} kg에서 차축이 부러졌습니다(한도 {limit}).",
+    "whyFragile": "깨지기 쉬운 상자가 너무 많아 박살 났습니다.",
+    "without": {
+      "water": "물 없이 길을 나섰습니다.",
+      "food": "식량 없이 길을 나섰습니다.",
+      "tool": "도구 없이 길을 나섰습니다."
+    },
+    "whyValue": "가치가 {value}뿐입니다. 이 길에는 {target}이 필요했습니다.",
+    "strike": "실수 1회.",
+    "winTitle": "마차 무사 귀환",
+    "winSummary": {
+      "other": "실수 {count}회로 세 길을 건넜습니다."
+    },
+    "loseTitle": "길 위에서 발이 묶였다"
+  },
+  "kind": {
+    "water": "물",
+    "food": "식량",
+    "tool": "도구",
+    "trade": "교역품"
+  },
+  "goods": {
+    "waterBarrel": "물통",
+    "canteens": "수통",
+    "flourSack": "밀가루 자루",
+    "saltPork": "소금에 절인 돼지고기",
+    "jamJars": "잼 병",
+    "plough": "쟁기",
+    "ropeCoil": "밧줄 뭉치",
+    "lantern": "랜턴",
+    "rifle": "소총",
+    "mirror": "거울",
+    "blankets": "담요",
+    "coffee": "커피",
+    "saddle": "안장",
+    "medicine": "약"
+  }
+}

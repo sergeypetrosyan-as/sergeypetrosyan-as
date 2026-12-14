@@ -1,0 +1,56 @@
+{
+  "how": "Verteile die Batterie mit + und − auf Lampe, Motor und Kühlung. Halte Licht, Ausrichtung und Hitze bis zum Morgengrauen in ihren schraffierten Bereichen, während die Batterie nachlässt und das Wetter umschlägt.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−"
+      ],
+      "action": "Einem Verbraucher eine Stufe Strom geben oder nehmen"
+    }
+  ],
+  "hud": {
+    "untilDawn": "Bis zum Morgen",
+    "strain": "Belastung"
+  },
+  "game": {
+    "gauge": {
+      "light": "Licht",
+      "aim": "Ausrichtung",
+      "heat": "Hitze"
+    },
+    "load": {
+      "lamp": "Lampe",
+      "motor": "Motor",
+      "cooling": "Kühlung"
+    },
+    "less": {
+      "lamp": "Weniger Strom für die Lampe",
+      "motor": "Weniger Strom für den Motor",
+      "cooling": "Weniger Strom für die Kühlung"
+    },
+    "more": {
+      "lamp": "Mehr Strom für die Lampe",
+      "motor": "Mehr Strom für den Motor",
+      "cooling": "Mehr Strom für die Kühlung"
+    },
+    "now": "Jetzt:",
+    "incoming": "Gleich:",
+    "event": {
+      "cloud": "Wolkenbank: Die Lampe muss heller brennen.",
+      "wind": "Sturm: Die Kuppel braucht mehr Motorkraft.",
+      "heat": "Hitzewelle: Der Raum wird heißer."
+    },
+    "brownout": "Spannungsabfall: Die Batterie lässt nach, ein Verbraucher wurde gedrosselt.",
+    "calm": "Ruhiger Himmel. Halte jede Anzeige in ihrem schraffierten Bereich.",
+    "tooLow": "▼ ZU NIEDRIG",
+    "tooHigh": "▲ ZU HOCH",
+    "inBand": "Im Bereich",
+    "battery": "Batterieleistung {used} / {supply}",
+    "seconds": "{s} s",
+    "loseTitle": "Die Nacht hat gewonnen",
+    "loseDetail": "Eine Anzeige lag zu lange außerhalb ihres Bereichs – nach {time} von {night} s.",
+    "winTitle": "Morgengrauen über der Sternwarte",
+    "winDetail": "Lampe, Motor und Kühlung haben die ganze Nacht durchgehalten."
+  }
+}

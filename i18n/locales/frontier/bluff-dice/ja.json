@@ -1,0 +1,63 @@
+{
+  "how": "あなたと相手は隠したダイスを3個ずつ持つ。テーブル全体にある特定の目の数をビッドし、レイズするかブラフをコールする。間違えた側がダイスを1個失い、先に3個すべて失った方が負け。",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "目"
+      ],
+      "action": "ビッドを選ぶ"
+    },
+    {
+      "keys": [
+        "ビッド"
+      ],
+      "action": "宣言する"
+    },
+    {
+      "keys": [
+        "ブラフをコール"
+      ],
+      "action": "直前のビッドに挑む"
+    }
+  ],
+  "hud": {
+    "yourDice": "自分のダイス",
+    "rivalDice": "相手のダイス",
+    "rounds": "ラウンド"
+  },
+  "game": {
+    "rival": "相手",
+    "yourDiceNote": "自分のダイス（あなたにしか見えない）",
+    "rivalDiceAria": "相手のダイス",
+    "yourDiceAria": "自分のダイス",
+    "fewer": "減らす",
+    "more": "増やす",
+    "callBluff": "ブラフをコール",
+    "nextRound": "次のラウンド",
+    "hiddenDie": "伏せたダイス",
+    "dieAria": "ダイスの目 {face}",
+    "faceAria": "目 {face}",
+    "bidButton": "ビッド {n} × {face}",
+    "youOpen": "あなたが最初にビッドする。",
+    "youBidStatus": "あなたのビッド：{n} × {face}",
+    "rivalBids": "相手のビッド：{n} × {face}。レイズかコールを。",
+    "rivalThinks": "あなたのビッドは {n} × {face}。相手が考えている…",
+    "hint": {
+      "other": "テーブルのダイスは{count}個。あなたは{face}の目を{mine}個持っている。テーブル全体では約{expect}個の見込み。"
+    },
+    "youCallStands": "あなたがコール。テーブルには{real} × {face}、ビッドは{bid}：ビッドは成立。あなたがダイスを1個失う。",
+    "youCallBluff": "あなたがコール。テーブルには{real} × {face}、ビッドは{bid}：ブラフだった。相手がダイスを1個失う。",
+    "rivalCallStands": "相手がコール。テーブルには{real} × {face}、ビッドは{bid}：ビッドは成立。相手がダイスを1個失う。",
+    "rivalCallBluff": "相手がコール。テーブルには{real} × {face}、ビッドは{bid}：ブラフだった。あなたがダイスを1個失う。",
+    "winTitle": "鋼の神経",
+    "winSummary": {
+      "other": "相手のダイスが尽きた。あなたの残りは{count}個。"
+    },
+    "loseTitle": "見破られた",
+    "loseSummary": {
+      "other": "{count}ラウンドでダイスをすべて失った。"
+    }
+  }
+}

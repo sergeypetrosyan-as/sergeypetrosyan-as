@@ -1,0 +1,30 @@
+{
+  "how": "Tournez un anneau à gauche ou à droite pour aligner son encoche sous le repère rose en haut. Chaque anneau entraîne un voisin : prévoyez vos coups.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Tourner un anneau d’un cran"
+    }
+  ],
+  "hud": {
+    "orrery": "Planétaire",
+    "turnsLeft": "Coups restants"
+  },
+  "game": {
+    "ringsAria": "Anneaux imbriqués avec encoches",
+    "ring": "Anneau {n}",
+    "aligned": "aligné",
+    "turnLeftAria": "Tourner l’anneau {n} à gauche",
+    "turnRightAria": "Tourner l’anneau {n} à droite",
+    "dragsSame": "Entraîne aussi l’anneau {n} dans le même sens.",
+    "dragsOther": "Entraîne aussi l’anneau {n} en sens inverse.",
+    "intro": "Alignez toutes les encoches sous le repère rose en haut. Chaque rotation coûte un coup.",
+    "alignedNote": "Aligné ! L’étoile brille au travers.",
+    "winTitle": "Le planétaire tourne juste",
+    "winDetail": "Les trois planétaires sont alignés.",
+    "loseTitle": "Plus de coups",
+    "loseDetail": "Les encoches sont restées de travers sur le planétaire {n}. Vérifiez quel anneau chacun entraîne."
+  }
+}

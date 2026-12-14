@@ -1,0 +1,56 @@
+{
+  "how": "Watch the bells ring, then ring them back in the same order. Each round adds one more bell. Ring a peal of eight to win; two cracks are allowed.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Ring a bell"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Ring that bell"
+    }
+  ],
+  "hud": {
+    "peal": "Peal",
+    "cracks": "Cracks left"
+  },
+  "game": {
+    "bellAria": "Bell {n}",
+    "listen": "Listen…",
+    "listenNote": {
+      "one": "Watch {count} bell ring. Squares count the peal, circles your echo.",
+      "other": "Watch {count} bells ring. Squares count the peal, circles your echo."
+    },
+    "wellRung": "Well rung",
+    "wellRungNote": "One more bell joins the peal.",
+    "wrongBell": "Wrong bell",
+    "wrongBellNote": {
+      "one": "A crack forms. {count} left. Listen again.",
+      "other": "A crack forms. {count} left. Listen again."
+    },
+    "yourTurn": "Your turn",
+    "yourTurnNote": {
+      "one": "Ring the {count} bell in the same order.",
+      "other": "Ring the {count} bells in the same order."
+    },
+    "winTitle": "A full peal",
+    "winDetail": {
+      "one": "You echoed all {goal} bells with {count} crack left.",
+      "other": "You echoed all {goal} bells with {count} cracks left."
+    },
+    "loseTitle": "The bell cracks",
+    "loseDetail": {
+      "one": "You held a peal of {count} bell before the mistake.",
+      "other": "You held a peal of {count} bells before the mistake."
+    }
+  }
+}

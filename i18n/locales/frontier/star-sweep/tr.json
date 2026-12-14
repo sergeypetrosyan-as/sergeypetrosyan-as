@@ -1,0 +1,54 @@
+{
+  "how": "Açmak için gökyüzünün bir parçasına dokun. Sayı, o hücreye kaç gizli yıldızın değdiğini gösterir; sayılarla güvenli hücreleri bul ve emin olduğun yıldızları işaretle.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Hücre aç"
+    },
+    {
+      "keys": [
+        "Basılı tut",
+        "Sağ tık",
+        "Mod"
+      ],
+      "action": "Yıldız işaretle"
+    },
+    {
+      "keys": [
+        "Sayıya dokun"
+      ],
+      "action": "Yıldızları işaretlenince çevresini aç"
+    }
+  ],
+  "hud": {
+    "sky": "Gök",
+    "starsLeft": "Kalan yıldız",
+    "time": "Süre",
+    "seconds": "{n} sn"
+  },
+  "game": {
+    "skyAria": "Gece göğü",
+    "modeReveal": "Mod: aç",
+    "modeMark": "Mod: yıldız işaretle",
+    "intro": "Açmak için bir hücreye dokun. Sayı, ona değen yıldızları sayar. Yıldız işaretlemek için basılı tut ya da Mod düğmesini kullan.",
+    "cell": {
+      "open": {
+        "one": "Hücre {x},{y}: {count} komşu yıldız",
+        "other": "Hücre {x},{y}: {count} komşu yıldız"
+      },
+      "star": "Hücre {x},{y}: yıldız",
+      "marked": "Hücre {x},{y}: işaretli",
+      "hidden": "Hücre {x},{y}: kapalı"
+    },
+    "loseTitle": "Bir yıldız seni yaktı",
+    "loseDetail": "{sky}. gökte gizli bir yıldıza dokundun. Sayılar yıldızların nerede olmadığını söyler.",
+    "winTitle": "Gök tertemiz",
+    "winDetail": {
+      "one": "{count} gök yanmadan tarandı.",
+      "other": "{count} göğün hepsi yanmadan tarandı."
+    }
+  }
+}

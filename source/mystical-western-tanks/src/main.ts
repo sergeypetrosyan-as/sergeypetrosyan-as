@@ -6,6 +6,7 @@ import '@fontsource/public-sans/400.css';
 import '@fontsource/public-sans/600.css';
 import './styles.css';
 import { Game } from './game/Game.ts';
+import { bindMeta, bindText, bindTitle, setupI18n } from '../../../i18n/src';
 
 function webgl2(): boolean {
   try {
@@ -15,15 +16,25 @@ function webgl2(): boolean {
   }
 }
 
-function fail(message: string): void {
+function fail(messageKey: string): void {
   document.getElementById('loading')?.classList.add('hidden');
-  document.getElementById('fatalText')!.textContent = message;
+  bindText(document.getElementById('fatalText')!, messageKey);
   document.getElementById('fatal')!.classList.remove('hidden');
 }
 
-function boot(): void {
+async function boot(): Promise<void> {
+  try {
+    await setupI18n({
+      ns: 'mystical-western-tanks',
+      files: import.meta.glob('../../../i18n/locales/mystical-western-tanks/*.json'),
+    });
+  } catch (err) {
+    console.error('[i18n] setup failed; continuing in English', err);
+  }
+  bindTitle('meta.title');
+  bindMeta('description', 'meta.description');
   if (!webgl2()) {
-    fail('Your browser could not start WebGL 2, which MYSTICAL WESTERN TANKS needs to render the arena.');
+    fail('mystical-western-tanks:fatal.noWebgl2');
     return;
   }
   const bar = document.getElementById('loadBar');
@@ -33,7 +44,7 @@ function boot(): void {
     game = new Game(document.getElementById('scene') as HTMLCanvasElement);
   } catch (err) {
     console.error(err);
-    fail('The game failed to start on this device. Details are in the browser console.');
+    fail('mystical-western-tanks:fatal.startFailed');
     return;
   }
   game.start();
@@ -50,5 +61,5 @@ function boot(): void {
 /// Yield so the loading screen paints first; give the slab face a moment so baked sign textures use it.
 window.setTimeout(() => {
   const faces = Promise.all([document.fonts.load('700 50px "Zilla Slab"'), document.fonts.load('400 40px Rye')]).catch(() => undefined);
-  void Promise.race([faces, new Promise((r) => setTimeout(r, 1500))]).then(boot);
+  void Promise.race([faces, new Promise((r) => setTimeout(r, 1500))]).then(() => boot());
 }, 30);

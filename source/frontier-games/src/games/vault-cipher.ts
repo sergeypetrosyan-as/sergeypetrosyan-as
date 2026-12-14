@@ -33,21 +33,26 @@ export default function vaultCipher(ctx: Ctx): Instance {
   const hist = h('div', { class: 'vc-hist', 'aria-live': 'polite' });
   const curEl = h('div', { class: 'vc-cur' });
   const pal = h('div', { class: 'vc-pal' });
-  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-try': '', style: { width: '100%', minHeight: '48px' } }, 'Try the lock');
-  const note = h('p', { class: 'mw-note' }, 'Full ● = right symbol, right place. ○ = right symbol, wrong place. Symbols never repeat.');
+  const go = h('button', { class: 'mw-btn primary', type: 'button', 'data-try': '', style: { width: '100%', minHeight: '48px' } }, ctx.text('game.tryLock'));
+  const note = h('p', { class: 'mw-note' }, ctx.text('game.note'));
   ctx.root.append(style, h('div', { class: 'vc' }, dial, hist, curEl, pal, go, note));
 
-  SYMS.forEach((s, i) => pal.append(h('button', { class: 'vc-sym', type: 'button', 'aria-label': `Place ${NAMES[i]}`, 'data-sym': i, onclick: () => place(i) }, s)));
+  SYMS.forEach((s, i) => pal.append(h('button', { class: 'vc-sym', type: 'button', 'data-sym': i, onclick: () => place(i) }, s)));
+  /** Symbol names are translated at display time; NAMES stay the internal ids. */
+  const symName = (i: number) => ctx.t(`sym.${NAMES[i]}`);
+  function labelPalette(): void { pal.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-label', ctx.t('game.place', { sym: symName(i) }))); }
+  labelPalette();
+  ctx.onLang(() => { labelPalette(); render(); });
   go.addEventListener('click', () => submit());
 
   function render(): void {
     dial.replaceChildren(...Array.from({ length: TRIES }, (_, i) => h('span', { class: 'vc-tick' + (i < TRIES - rows.length ? '' : ' off') })));
-    hist.replaceChildren(...rows.map((r, i) => h('div', { class: 'vc-row' }, h('span', { class: 'vc-n' }, i + 1), ...r.g.map((s) => h('span', { class: 'vc-g' }, SYMS[s])), h('span', { class: 'vc-fb' }, h('span', null, h('b', null, '● '), r.ex, ' exact'), h('span', null, '○ ', r.mis, ' misplaced')))));
+    hist.replaceChildren(...rows.map((r, i) => h('div', { class: 'vc-row' }, h('span', { class: 'vc-n' }, i + 1), ...r.g.map((s) => h('span', { class: 'vc-g' }, SYMS[s])), h('span', { class: 'vc-fb' }, h('span', null, h('b', null, '● '), ctx.text('game.exact', { n: r.ex })), h('span', null, '○ ', ctx.text('game.misplaced', { n: r.mis }))))));
     hist.scrollTop = hist.scrollHeight;
-    curEl.replaceChildren(...Array.from({ length: SLOTS }, (_, i) => h('button', { class: 'vc-slot' + (cur[i] != null ? ' f' : ''), type: 'button', 'aria-label': cur[i] != null ? `Clear ${NAMES[cur[i]]}` : 'Empty slot', onclick: () => clear(i) }, cur[i] != null ? SYMS[cur[i]] : '?')));
+    curEl.replaceChildren(...Array.from({ length: SLOTS }, (_, i) => h('button', { class: 'vc-slot' + (cur[i] != null ? ' f' : ''), type: 'button', 'aria-label': cur[i] != null ? ctx.t('game.clear', { sym: symName(cur[i]) }) : ctx.t('game.emptySlot'), onclick: () => clear(i) }, cur[i] != null ? SYMS[cur[i]] : '?')));
     pal.querySelectorAll('button').forEach((b, i) => { (b as HTMLButtonElement).disabled = cur.includes(i) || cur.length >= SLOTS; });
     (go as HTMLButtonElement).disabled = cur.length < SLOTS;
-    ctx.hud('Tries left', TRIES - rows.length);
+    ctx.hud('hud.triesLeft', TRIES - rows.length);
   }
   function place(i: number): void { if (ctx.finished || cur.length >= SLOTS || cur.includes(i)) return; cur.push(i); ctx.sfx('tap'); render(); }
   function clear(i: number): void { if (ctx.finished || i >= cur.length) return; cur.splice(i, 1); render(); }
@@ -58,8 +63,8 @@ export default function vaultCipher(ctx: Ctx): Instance {
     const mis = cur.filter((s) => secret.includes(s)).length - ex;
     rows.push({ g: cur.slice(), ex, mis }); cur = [];
     render();
-    if (ex === SLOTS) { ctx.sfx('win'); ctx.finish({ result: 'win', score: (TRIES - rows.length + 1) * 100, title: 'Vault open', detail: `Cracked in ${rows.length} ${rows.length === 1 ? 'try' : 'tries'}.` }); }
-    else if (rows.length >= TRIES) ctx.finish({ result: 'lose', score: 0, title: 'Vault stays shut', detail: `The code was ${secret.map((s) => SYMS[s]).join(' ')}.` });
+    if (ex === SLOTS) { ctx.sfx('win'); ctx.finish({ result: 'win', score: (TRIES - rows.length + 1) * 100, title: 'game.winTitle', detail: 'game.winSummary', params: { count: rows.length } }); }
+    else if (rows.length >= TRIES) ctx.finish({ result: 'lose', score: 0, title: 'game.loseTitle', detail: 'game.loseSummary', params: { code: secret.map((s) => SYMS[s]).join(' ') } });
     else ctx.sfx(ex ? 'good' : 'bad');
   }
   ctx.keys({

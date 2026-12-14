@@ -1,0 +1,79 @@
+{
+  "how": "Her mevsim kır kurtları için ödülü seç, sonra Sonraki mevsim düğmesine bas. Kır kurtları tavşanları yer, tavşanlar da kır kurtlarını besler; bu yüzden fazla av da az av da çöküşle biter. İki sürüyü de beş yıl hayatta tut.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Ödül seviyesini seç"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Enter"
+      ],
+      "action": "Ödül, sonraki mevsim"
+    }
+  ],
+  "hud": {
+    "year": "Yıl",
+    "rabbits": "Tavşanlar",
+    "coyotes": "Kır kurtları"
+  },
+  "season": {
+    "spring": "İlkbahar",
+    "summer": "Yaz",
+    "autumn": "Sonbahar",
+    "winter": "Kış"
+  },
+  "bounty": {
+    "protect": "Koru",
+    "protectNote": "Kır kurtlarını besle (+%10)",
+    "none": "Yok",
+    "noneNote": "Kendi hâllerine bırak",
+    "low": "Düşük ödül",
+    "lowNote": "Yaklaşık %15 av",
+    "high": "Yüksek ödül",
+    "highNote": "Yaklaşık %35 av"
+  },
+  "chart": {
+    "diesOut": "tükeniş",
+    "overrun": "istila",
+    "year": "Y{n}"
+  },
+  "game": {
+    "chartAria": "Beş yıllık nüfus grafiği",
+    "bountyGroup": "Ödül",
+    "next": "Sonraki mevsim",
+    "intro": "Kır kurtları tavşanları yer; tavşanlar kır kurtlarını besler. Bir ödül seç, sonra mevsimi geçir.",
+    "springPassed": "İlkbahar geçti.",
+    "summerPassed": "Yaz geçti.",
+    "autumnPassed": "Sonbahar geçti.",
+    "winterPassed": "Kış geçti.",
+    "rabbitsScarce": "Tavşanlar azalıyor!",
+    "coyotesScarce": "Kır kurtları azalıyor!",
+    "rabbitsSwarm": "Tavşanlar kaynıyor!",
+    "coyotesSwarm": "Kır kurtları kaynıyor!",
+    "loseTitle": "Denge bozuldu",
+    "rabbitsDied": {
+      "one": "Tavşanlar tükendi, kır kurtları açlıktan öldü. {count} mevsim dayandın.",
+      "other": "Tavşanlar tükendi, kır kurtları açlıktan öldü. {count} mevsim dayandın."
+    },
+    "coyotesDied": {
+      "one": "Kır kurtları yok edildi, tavşanlar otlağı silip süpürdü. {count} mevsim dayandın.",
+      "other": "Kır kurtları yok edildi, tavşanlar otlağı silip süpürdü. {count} mevsim dayandın."
+    },
+    "rabbitsOverran": {
+      "one": "Tavşanlar otlağı istila etti. {count} mevsim dayandın.",
+      "other": "Tavşanlar otlağı istila etti. {count} mevsim dayandın."
+    },
+    "coyotesOverran": {
+      "one": "Kır kurtları otlağı istila etti. {count} mevsim dayandın.",
+      "other": "Kır kurtları otlağı istila etti. {count} mevsim dayandın."
+    },
+    "winTitle": "Dengeli beş yıl",
+    "winDetail": "İki sürü de hayatta: {rabbits} tavşan ve {coyotes} kır kurdu."
+  }
+}

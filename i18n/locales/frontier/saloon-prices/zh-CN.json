@@ -1,0 +1,71 @@
+{
+  "how": "给酒定好价，然后开张营业一晚。每晚都会在账本图表上添一个点，帮你找出最赚钱的价格。在三十晚内攒够储蓄目标。",
+  "controls": [
+    {
+      "keys": [
+        "滑块",
+        "-5",
+        "+5"
+      ],
+      "action": "设定价格"
+    },
+    {
+      "keys": [
+        "点击",
+        "Enter"
+      ],
+      "action": "开张营业"
+    }
+  ],
+  "hud": {
+    "night": "夜",
+    "savings": "储蓄",
+    "goal": "目标"
+  },
+  "game": {
+    "chartLabel": "你试过的每个价格各卖出多少杯",
+    "priceLabel": "每杯价格（美分）",
+    "lower": "降价",
+    "raise": "涨价",
+    "open": "开张营业",
+    "savingsGoal": "离目标的储蓄进度",
+    "axisPrice": "价格（美分）→",
+    "axisSold": "每晚卖出杯数",
+    "tonight": "今晚：{event}",
+    "perDrink": "每杯 {price}",
+    "intro": "价格越高，每杯赚得越多，但卖得越少。每晚都会在账本图表上留下一个点。",
+    "report": {
+      "other": "第 {night} 晚：以 {price} 卖出 {count} 杯。营业额 {takings}，酒水成本 {cost}，租金 {rent}。利润 {profit}。"
+    },
+    "winTitle": "储蓄目标达成",
+    "winDetail": {
+      "other": "你在 {count} 晚里攒下了 {saved}。"
+    },
+    "loseTitle": "三十晚过去，目标未达成",
+    "loseDetail": "你攒下了 {saved}，目标是 {goal}。"
+  },
+  "events": {
+    "quiet": {
+      "name": "平静之夜",
+      "note": "客人和往常一样。"
+    },
+    "payday": {
+      "name": "发薪日",
+      "note": "大家口袋鼓鼓：愿意多花钱。"
+    },
+    "rain": {
+      "name": "下雨",
+      "note": "镇上骑手很少，口渴的人也少。"
+    },
+    "cattleDrive": {
+      "name": "赶牛队进城",
+      "note": {
+        "other": "人山人海，可你只备了 {count} 杯酒。"
+      }
+    },
+    "rivalSale": {
+      "name": "对手半价",
+      "note": "隔壁酒馆在压你的价。"
+    }
+  }
+}

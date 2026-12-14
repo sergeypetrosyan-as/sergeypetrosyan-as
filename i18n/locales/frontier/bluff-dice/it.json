@@ -1,0 +1,69 @@
+{
+  "how": "Tu e un avversario avete tre dadi nascosti a testa. Dichiara quanti dadi di un certo valore ci sono su tutto il tavolo, poi rilancia o smaschera il bluff. Chi sbaglia perde un dado; il primo a perderli tutti e tre perde.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−",
+        "Valore"
+      ],
+      "action": "Scegli la puntata"
+    },
+    {
+      "keys": [
+        "Punta"
+      ],
+      "action": "Falla"
+    },
+    {
+      "keys": [
+        "Smaschera il bluff"
+      ],
+      "action": "Contesta l’ultima puntata"
+    }
+  ],
+  "hud": {
+    "yourDice": "I tuoi dadi",
+    "rivalDice": "Dadi avversari",
+    "rounds": "Mani"
+  },
+  "game": {
+    "rival": "Avversario",
+    "yourDiceNote": "I tuoi dadi (li vedi solo tu)",
+    "rivalDiceAria": "Dadi dell’avversario",
+    "yourDiceAria": "I tuoi dadi",
+    "fewer": "Meno",
+    "more": "Più",
+    "callBluff": "Smaschera il bluff",
+    "nextRound": "Mano successiva",
+    "hiddenDie": "Dado nascosto",
+    "dieAria": "Dado che mostra {face}",
+    "faceAria": "Valore {face}",
+    "bidButton": "Punta {n} × {face}",
+    "youOpen": "Apri tu le puntate.",
+    "youBidStatus": "La tua puntata: {n} × {face}",
+    "rivalBids": "L’avversario punta: {n} × {face}. Rilancia o smaschera.",
+    "rivalThinks": "Punti {n} × {face}. L’avversario ci pensa…",
+    "hint": {
+      "one": "Sul tavolo c’è {count} dado. Ne hai {mine} con valore {face}; aspettane circa {expect} sul tavolo.",
+      "many": "Sul tavolo ci sono {count} di dadi. Ne hai {mine} con valore {face}; aspettane circa {expect} sul tavolo.",
+      "other": "Sul tavolo ci sono {count} dadi. Ne hai {mine} con valore {face}; aspettane circa {expect} sul tavolo."
+    },
+    "youCallStands": "Smascheri. Sul tavolo ci sono {real} × {face}, la puntata era {bid}: la puntata regge. Perdi un dado.",
+    "youCallBluff": "Smascheri. Sul tavolo ci sono {real} × {face}, la puntata era {bid}: era un bluff. L’avversario perde un dado.",
+    "rivalCallStands": "L’avversario smaschera. Sul tavolo ci sono {real} × {face}, la puntata era {bid}: la puntata regge. L’avversario perde un dado.",
+    "rivalCallBluff": "L’avversario smaschera. Sul tavolo ci sono {real} × {face}, la puntata era {bid}: era un bluff. Perdi un dado.",
+    "winTitle": "Nervi d’acciaio",
+    "winSummary": {
+      "one": "L’avversario è senza dadi. Te ne resta {count}.",
+      "many": "L’avversario è senza dadi. Te ne restano {count}.",
+      "other": "L’avversario è senza dadi. Te ne restano {count}."
+    },
+    "loseTitle": "Smascherato",
+    "loseSummary": {
+      "one": "Hai perso tutti i dadi dopo {count} mano.",
+      "many": "Hai perso tutti i dadi dopo {count} di mani.",
+      "other": "Hai perso tutti i dadi dopo {count} mani."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "how": "Toca una piedra para marcarla junto con todas las que tiene a su derecha en ese montón y luego pulsa Tomar piedras. Juegas por turnos con el rival; quien tome la última piedra pierde. Gana dos de tres partidas.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Marcar piedras de un montón"
+    },
+    {
+      "keys": [
+        "Tomar piedras"
+      ],
+      "action": "Retirar las piedras marcadas"
+    },
+    {
+      "keys": [
+        "Pista"
+      ],
+      "action": "Mostrar una jugada segura (dos en total)"
+    }
+  ],
+  "hud": {
+    "game": "Partida",
+    "you": "Tus victorias",
+    "rival": "Victorias del rival",
+    "hints": "Pistas"
+  },
+  "game": {
+    "take": "Tomar piedras",
+    "hint": "Pista",
+    "takeFrom": {
+      "one": "Tomar {count} piedra del montón {pile}",
+      "many": "Tomar {count} piedras del montón {pile}",
+      "other": "Tomar {count} piedras del montón {pile}"
+    },
+    "pileAria": {
+      "one": "Montón {pile}, {count} piedra",
+      "many": "Montón {pile}, {count} piedras",
+      "other": "Montón {pile}, {count} piedras"
+    },
+    "stoneAria": {
+      "one": "Montón {pile}: tomar {count} piedra",
+      "many": "Montón {pile}: tomar {count} piedras",
+      "other": "Montón {pile}: tomar {count} piedras"
+    },
+    "intro": "Toca una piedra para marcarla junto con todas las de su derecha y luego pulsa Tomar piedras. Si tomas la última piedra, pierdes.",
+    "pondering": "El rival lo piensa…",
+    "rivalTook": {
+      "one": "El rival tomó {count} piedra del montón {pile}. Te toca.",
+      "many": "El rival tomó {count} piedras del montón {pile}. Te toca.",
+      "other": "El rival tomó {count} piedras del montón {pile}. Te toca."
+    },
+    "rivalLast": "El rival tomó la última piedra. Partida para ti.",
+    "youLast": "Tomaste la última piedra. Partida para el rival.",
+    "hintSay": {
+      "one": "Pista: toma {count} piedra del montón {pile}.",
+      "many": "Pista: toma {count} piedras del montón {pile}.",
+      "other": "Pista: toma {count} piedras del montón {pile}."
+    },
+    "winTitle": "El rival, derrotado",
+    "winSummary": {
+      "one": "Ganaste {wins} de {count} partida sin tomar la última piedra.",
+      "many": "Ganaste {wins} de {count} partidas sin tomar la última piedra.",
+      "other": "Ganaste {wins} de {count} partidas sin tomar la última piedra."
+    },
+    "loseTitle": "Te superaron",
+    "loseSummary": "Cuando solo queden piedras sueltas, déjale al rival un número impar de ellas."
+  }
+}

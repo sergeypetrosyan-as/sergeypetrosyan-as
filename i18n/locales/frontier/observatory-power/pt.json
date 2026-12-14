@@ -1,0 +1,56 @@
+{
+  "how": "Use os botões + e − para dividir a bateria entre lâmpada, motor e resfriamento. Mantenha luz, mira e calor dentro das faixas hachuradas até o amanhecer, enquanto a bateria enfraquece e o tempo piora.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−"
+      ],
+      "action": "Adicionar ou tirar um nível de energia de uma carga"
+    }
+  ],
+  "hud": {
+    "untilDawn": "Até o amanhecer",
+    "strain": "Sobrecarga"
+  },
+  "game": {
+    "gauge": {
+      "light": "Luz",
+      "aim": "Mira",
+      "heat": "Calor"
+    },
+    "load": {
+      "lamp": "Lâmpada",
+      "motor": "Motor",
+      "cooling": "Resfriamento"
+    },
+    "less": {
+      "lamp": "Menos energia para a lâmpada",
+      "motor": "Menos energia para o motor",
+      "cooling": "Menos energia para o resfriamento"
+    },
+    "more": {
+      "lamp": "Mais energia para a lâmpada",
+      "motor": "Mais energia para o motor",
+      "cooling": "Mais energia para o resfriamento"
+    },
+    "now": "Agora:",
+    "incoming": "A caminho:",
+    "event": {
+      "cloud": "Nuvens: a lâmpada precisa brilhar mais.",
+      "wind": "Ventania: a cúpula precisa de um motor mais forte.",
+      "heat": "Onda de calor: a sala esquenta."
+    },
+    "brownout": "Queda de tensão: a bateria enfraquece e uma carga foi reduzida.",
+    "calm": "Céu calmo. Mantenha cada medidor na sua faixa hachurada.",
+    "tooLow": "▼ BAIXO DEMAIS",
+    "tooHigh": "▲ ALTO DEMAIS",
+    "inBand": "Na faixa",
+    "battery": "Saída da bateria {used} / {supply}",
+    "seconds": "{s} s",
+    "loseTitle": "A noite venceu",
+    "loseDetail": "Um medidor ficou fora da faixa por tempo demais, aos {time} s de {night}.",
+    "winTitle": "Amanhecer no observatório",
+    "winDetail": "A lâmpada, o motor e o resfriamento aguentaram a noite toda."
+  }
+}

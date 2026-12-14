@@ -4,7 +4,8 @@ import { TIMED_PERIOD, type Platform } from '../entities/Platforms';
 import { Level, T } from '../world/Level';
 import type { World } from '../world/World';
 import { LAYER_H, LAYER_W, backdrop } from './Backgrounds';
-import { SpriteBank, drawText, textWidth, type Sprite } from './Sprites';
+import { canvasFont } from '../../../../i18n/src';
+import { SpriteBank, drawText, pixelFontCovers, textWidth, type Sprite } from './Sprites';
 
 const SIGNS = [
   ['VOLT CAFE', 'OPEN 24/7', 'NOODLES', 'ARCADE', 'MYSTICAL WESTERN', 'RIDE ON'],
@@ -1062,8 +1063,20 @@ export class Renderer {
     ctx.globalAlpha = 1;
     g.globalAlpha = 1;
     for (const t of world.fx.texts) {
-      const w = textWidth(t.text);
       ctx.globalAlpha = Math.min(1, t.life * 2);
+      if (!pixelFontCovers(t.text)) {
+        // Scripts the 3×5 pixel font can't draw (Cyrillic, Armenian, CJK…) use a small system face.
+        ctx.font = canvasFont('700 9px "Public Sans"');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#150607';
+        ctx.fillText(t.text, Math.round(t.x) + 1, Math.round(t.y) - 1);
+        ctx.fillStyle = t.color;
+        ctx.fillText(t.text, Math.round(t.x), Math.round(t.y) - 2);
+        ctx.textAlign = 'start';
+        continue;
+      }
+      const w = textWidth(t.text);
       drawText(ctx, t.text, Math.round(t.x - w / 2) + 1, Math.round(t.y) + 1, '#150607');
       drawText(ctx, t.text, Math.round(t.x - w / 2), Math.round(t.y), t.color);
     }

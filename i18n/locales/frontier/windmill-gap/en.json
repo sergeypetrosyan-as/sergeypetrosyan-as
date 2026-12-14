@@ -1,0 +1,38 @@
+{
+  "how": "Drag the reticle over the sails and let go to throw a pebble. It lands 0.9 s later, so aim where a gap will be, not where it is now. Two clean passes clear a sail speed; clear all five.",
+  "controls": [
+    {
+      "keys": [
+        "Drag",
+        "← ↑ ↓ →"
+      ],
+      "action": "Aim the reticle"
+    },
+    {
+      "keys": [
+        "Let go",
+        "Space"
+      ],
+      "action": "Throw the pebble"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Sail speed",
+    "passes": "Passes",
+    "pebbles": "Pebbles"
+  },
+  "game": {
+    "throw": "Throw",
+    "hint": "Drag to aim, let go to throw. It lands in 0.9 s.",
+    "struck": "Struck a sail",
+    "through": "Through the gap",
+    "speedUp": "Sails speed up",
+    "winTitle": "The mill is yours",
+    "winDetail": {
+      "one": "Every sail speed cleared with {count} pebble to spare.",
+      "other": "Every sail speed cleared with {count} pebbles to spare."
+    },
+    "loseTitle": "Out of pebbles",
+    "loseDetail": "You reached sail speed {level} of {total}."
+  }
+}

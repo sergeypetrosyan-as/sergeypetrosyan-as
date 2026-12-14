@@ -14,7 +14,7 @@ export default function dustDevil(ctx: Ctx): Instance {
   const dir = { l: false, r: false, u: false, d: false };
 
   const state = (o: Obj): 'eat' | 'hurt' | 'near' => (o.r < r * 0.88 ? 'eat' : o.r > r * 1.05 ? 'hurt' : 'near');
-  function hud(): void { ctx.hud('Size', `${Math.round(r)}/${GOAL}`); ctx.hud('Wind left', Math.ceil(time) + 's'); ctx.hud('Eaten', eaten); }
+  function hud(): void { ctx.hud('hud.size', `${Math.round(r)}/${GOAL}`); ctx.hud('hud.windLeft', ctx.t('hud.seconds', { n: Math.ceil(time) })); ctx.hud('hud.eaten', eaten); }
 
   function spawn(): void {
     const big = rand() < 0.3;
@@ -51,9 +51,9 @@ export default function dustDevil(ctx: Ctx): Instance {
     }
     objs = objs.filter((o) => o.r > 0 && o.x > -90 && o.x < W + 90 && o.y < H + 90);
     if (Math.floor(time * 2) !== Math.floor((time + dt) * 2)) hud();
-    if (r >= GOAL) { ctx.sfx('win'); ctx.finish({ result: 'win', score: 500 + Math.round(time * 8) + eaten * 5, title: 'A storm is born', detail: `You swallowed ${eaten} objects and grew into a storm.` }); }
-    else if (r < 9) ctx.finish({ result: 'lose', score: eaten * 5, title: 'The wind dies', detail: 'Bigger rocks and wagons tore the whirlwind apart.' });
-    else if (time <= 0) ctx.finish({ result: 'lose', score: eaten * 5, title: 'The wind drops', detail: `Calm came before you reached storm size (${Math.round(r)} of ${GOAL}).` });
+    if (r >= GOAL) { ctx.sfx('win'); ctx.finish({ result: 'win', score: 500 + Math.round(time * 8) + eaten * 5, title: 'game.winTitle', detail: 'game.winSummary', params: { count: eaten } }); }
+    else if (r < 9) ctx.finish({ result: 'lose', score: eaten * 5, title: 'game.tornTitle', detail: 'game.tornSummary' });
+    else if (time <= 0) ctx.finish({ result: 'lose', score: eaten * 5, title: 'game.calmTitle', detail: 'game.calmSummary', params: { size: Math.round(r), goal: GOAL } });
   }
 
   function glyph(o: Obj, st: string): void {
@@ -109,6 +109,7 @@ export default function dustDevil(ctx: Ctx): Instance {
   });
   ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }]);
   ctx.loop(update, draw);
+  ctx.onLang(hud); // the seconds unit in the HUD value is translated text
 
   return {
     destroy() { /* released by the shell */ },

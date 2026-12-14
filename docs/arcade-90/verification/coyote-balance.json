@@ -3,8 +3,8 @@
   "title": "Coyote Balance",
   "batch": 4,
   "ok": true,
-  "at": "2026-11-19T18:35:52.057Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:28.263Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/coyote-balance/"
+      "detail": "http://localhost:5403/games/coyote-balance/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":800,\"title\":\"Five balanced years\",\"detail\":\"Both herds are alive: 136 rabbits and 308 coyotes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":800,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"rabbits\":136,\"coyotes\":308}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":120,\"title\":\"The balance broke\",\"detail\":\"The coyotes were wiped out and the rabbits ate the range bare. You held out 4 seasons.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":120,\"title\":\"game.loseTitle\",\"detail\":\"game.coyotesDied\",\"params\":{\"count\":4}}"
     },
     {
       "name": "mobile first screen fits",

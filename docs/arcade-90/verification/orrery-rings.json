@@ -3,8 +3,8 @@
   "title": "Orrery Rings",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:34:53.237Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:31.214Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/orrery-rings/"
+      "detail": "http://localhost:5408/games/orrery-rings/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1460,\"title\":\"The orrery turns true\",\"detail\":\"All three orreries aligned.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1460,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out of turns\",\"detail\":\"The gaps stayed crooked on orrery 1. Check which ring each one drags.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"n\":1}}"
     },
     {
       "name": "mobile first screen fits",

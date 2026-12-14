@@ -1,0 +1,37 @@
+{
+  "how": "滑动屏幕或按左右键换道，躲开风滚草。点击或按 ↑ 跳过矮石。带着至少一颗心抵达 2400 米外的小镇。",
+  "controls": [
+    {
+      "keys": [
+        "滑动",
+        "← →",
+        "A D"
+      ],
+      "action": "换道"
+    },
+    {
+      "keys": [
+        "点击",
+        "↑",
+        "空格键"
+      ],
+      "action": "跳过石头"
+    }
+  ],
+  "hud": {
+    "distance": "距离",
+    "hearts": "红心"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} 米",
+    "town": "小镇",
+    "hopMark": "跳",
+    "hop": "跳跃",
+    "loseTitle": "被风滚草撞翻",
+    "loseDetail": "你跑了 {dist} 米，目标 {goal} 米。",
+    "winTitle": "小镇在望",
+    "winDetail": {
+      "other": "跑完 {goal} 米，剩下 {count} 颗心，收集了 {stars} 颗星。"
+    }
+  }
+}

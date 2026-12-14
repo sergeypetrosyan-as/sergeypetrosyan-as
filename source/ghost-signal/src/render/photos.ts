@@ -8,11 +8,15 @@ import { sceneStill } from './scene.ts';
 import type { SceneKey } from './scene.ts';
 import { paintScript } from './script.ts';
 import type { PersonId, Source } from '../story/types.ts';
-import { fmt } from '../story/types.ts';
+import { canvasFont } from '../../../../i18n/src';
+import { clock, getLang, t } from '../i18n.ts';
 
 const CACHE = new Map<string, string>();
-const MONO = '"IBM Plex Mono", ui-monospace, Consolas, monospace';
-const SANS = '"Public Sans", "Segoe UI", system-ui, sans-serif';
+const MONO_BASE = '"IBM Plex Mono", ui-monospace, Consolas, monospace';
+const SANS_BASE = '"Public Sans", "Segoe UI", system-ui, sans-serif';
+// Captions burned into the images are translated, so the font stack gets a script fallback.
+let MONO = MONO_BASE;
+let SANS = SANS_BASE;
 
 /** Which scene each fragment (or camera archive) was recorded in, and how well exposed it is. */
 const FRAME_OF: Record<string, { key: SceneKey; exposure: number; who: string; cam?: string }> = {
@@ -25,7 +29,7 @@ const FRAME_OF: Record<string, { key: SceneKey; exposure: number; who: string; c
   'f-pell-lobby': { key: 'lobby', exposure: 0.9, who: 'OP' },
   'f-brisk-discovery': { key: 'vault', exposure: 1, who: 'TB' },
   'f-mother': { key: 'street', exposure: 1.2, who: 'IV' },
-  'ev-dock-cam': { key: 'dock', exposure: 0.85, who: 'CAM', cam: 'Dock cam 2' },
+  'ev-dock-cam': { key: 'dock', exposure: 0.85, who: 'CAM', cam: 'dockCam' },
 };
 
 type Kind = 'printout' | 'chart' | 'gap' | 'board' | 'fuse' | 'box' | 'doc' | 'ledger' | 'sign' | 'roll' | 'receipt' | 'screen';
@@ -39,7 +43,8 @@ export function isFrame(src: Source): boolean { return !!FRAME_OF[src.id] || src
 
 /** Image for any source. `w`/`h` are the drawn pixel size. */
 export function sourceImage(src: Source, w: number, h: number): string {
-  const id = `${src.id}|${w}x${h}`;
+  const id = `${src.id}|${w}x${h}|${getLang()}`;
+  MONO = canvasFont(MONO_BASE); SANS = canvasFont(SANS_BASE);
   const hit = CACHE.get(id);
   if (hit) return hit;
   const cv = makeCanvas(w, h); const c = ctx2d(cv);
@@ -88,10 +93,10 @@ function videoFrame(c: Ctx, w: number, h: number, src: Source, r: Rng): void {
   // burn-in: timecode, owner, a script tag
   const fs = Math.max(8, Math.round(h * 0.085));
   c.font = `500 ${fs}px ${MONO}`; c.textBaseline = 'alphabetic';
-  const tc = src.ts !== undefined ? `${fmt(src.ts)}:${String(Math.floor(r() * 60)).padStart(2, '0')}` : '--:--:--';
+  const tc = src.ts !== undefined ? `${clock(src.ts)}:${String(Math.floor(r() * 60)).padStart(2, '0')}` : '--:--:--';
   const shadowText = (t: string, x: number, y: number, align: CanvasTextAlign): void => { c.textAlign = align; c.fillStyle = 'rgba(3, 3, 3,0.7)'; c.fillText(t, x + 1, y + 1); c.fillStyle = 'rgba(251, 250, 248,0.9)'; c.fillText(t, x, y); };
   shadowText(tc, w - fs * 0.6, h - fs * 0.6, 'right');
-  shadowText(f.cam ?? `${f.who} feed`, fs * 0.6, fs * 1.3, 'left');
+  shadowText(f.cam ? t(`ui.photo.${f.cam}`) : t('ui.photo.feed', { who: f.who }), fs * 0.6, fs * 1.3, 'left');
   c.fillStyle = 'rgba(211, 3, 23,0.9)'; c.beginPath(); c.arc(w - fs * 0.9, fs * 0.95, fs * 0.28, 0, Math.PI * 2); c.fill();
   paintScript(c, 'feed', fs * 0.6, h - fs * 1.1, fs * 0.55, 'rgba(251, 250, 248,0.6)', { align: 'left' }, 0.12);
 }
@@ -106,7 +111,7 @@ function slip(c: Ctx, w: number, h: number, src: Source, r: Rng): void {
   c.fillStyle = 'rgba(81, 23, 28,0.08)'; for (let i = 0; i < 40; i++) c.fillRect(px + r() * pw, py + r() * ph, 2, 2);
   const fs = Math.max(7, Math.round(h * 0.075));
   c.font = `600 ${fs}px ${SANS}`; c.fillStyle = '#1a0708'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.fillText('Interview record', px + pw * 0.07, py + fs * 1.5);
+  c.fillText(t('ui.photo.interviewRecord'), px + pw * 0.07, py + fs * 1.5);
   c.font = `400 ${fs}px ${MONO}`; c.fillStyle = '#2b0a0c'; c.textAlign = 'right';
   c.fillText(src.subject === 'scene' ? '' : initials(src.subject), px + pw * 0.93, py + fs * 1.5);
   c.fillStyle = '#ae0a1a'; c.fillRect(px + pw * 0.07, py + fs * 1.9, pw * 0.86, 1);

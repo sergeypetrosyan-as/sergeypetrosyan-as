@@ -1,0 +1,34 @@
+{
+  "how": "Há uma nascente enterrada em algum lugar do campo. Toque numa casa para sondá-la: um anel mostra a que distância a nascente está dessa casa. Cruze dois ou três anéis para encontrá-la.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Sondar uma casa"
+    }
+  ],
+  "hud": {
+    "probesLeft": "Sondagens"
+  },
+  "game": {
+    "probeCell": "Sondar coluna {col}, linha {row}",
+    "warmth": {
+      "scorching": "Fervendo",
+      "warm": "Quente",
+      "cool": "Morno",
+      "cold": "Frio"
+    },
+    "noteStart": "Toque numa casa para sondá-la. Um anel mostra a que distância a nascente está dessa casa.",
+    "noteCross": "A nascente está sobre todos os anéis. Onde eles se cruzam?",
+    "winTitle": "Água!",
+    "winDetail": {
+      "one": "Você encontrou a nascente com {count} sondagem.",
+      "many": "Você encontrou a nascente com {count} sondagens.",
+      "other": "Você encontrou a nascente com {count} sondagens."
+    },
+    "loseTitle": "O poço secou",
+    "loseDetail": "A nascente estava na coluna {col}, linha {row}."
+  }
+}

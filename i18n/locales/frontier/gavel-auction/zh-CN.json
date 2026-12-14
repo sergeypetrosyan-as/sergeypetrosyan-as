@@ -1,0 +1,54 @@
+{
+  "how": "每件拍品都标出它对你值多少。设定一个密封出价并提交：出价最高者拿下拍品，你赚到的是价值减去出价。对手按各自隐藏的胆量出价，所以要从每次揭晓中学习。拍完八件拍品，利润最高者胜。",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "出价调整 5 或 10"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "回车键"
+      ],
+      "action": "加价 / 减价，提交出价"
+    }
+  ],
+  "hud": {
+    "lot": "拍品",
+    "profit": "你的利润",
+    "cash": "现金"
+  },
+  "lots": {
+    "spurs": "银马刺",
+    "lantern": "黄铜提灯",
+    "saddle": "上等马鞍",
+    "rifle": "Winchester 步枪",
+    "watch": "金怀表",
+    "cloth": "一匹布",
+    "mule": "获奖骡子",
+    "piano": "客厅钢琴"
+  },
+  "game": {
+    "place": "提交出价",
+    "bidUp": "加价 {n}",
+    "bidDown": "减价 {n}",
+    "lotOf": "第 {n} 件，共 {total} 件",
+    "worth": "对你价值 ${worth}",
+    "paddle": "{n} 号牌",
+    "lotsWon": "拍得：{n} 件",
+    "rivalProfit": "利润：${n}",
+    "lastBidNone": "上次出价：-",
+    "lastBid": "上次出价：${n}",
+    "intro": "你有 ${cash}。出价要低于拍品价值，但要高于对手愿付的价钱。",
+    "youWon": "你以 ${bid} 拍得“{lot}”：+${gain}。对手出价 ${a}、${b}、${c}。",
+    "rivalWon": "{paddle} 号牌以 ${top} 拍走了“{lot}”（你出价 ${bid}）。",
+    "noSale": "“{lot}”流拍。",
+    "winTitle": "最高出价者",
+    "winSummary": "你赚了 ${profit}；最强的对手赚了 ${best}。",
+    "loseTitle": "被压价了",
+    "loseMin": "你赚了 ${profit}；最低要求是 ${need}。",
+    "loseRival": "你赚了 ${profit}，但有对手赚了 ${best}。"
+  }
+}

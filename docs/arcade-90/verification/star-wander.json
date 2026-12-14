@@ -3,8 +3,8 @@
   "title": "Star Wander",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:36:27.674Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:23.418Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/star-wander/"
+      "detail": "http://localhost:5411/games/star-wander/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1355,\"title\":\"The sky is charted\",\"detail\":\"All three constellations traced with 24 hops to spare.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1355,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":24}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Dawn breaks\",\"detail\":\"Out of hops with 3 constellation(s) still hidden.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "mobile first screen fits",

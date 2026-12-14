@@ -1,0 +1,43 @@
+{
+  "how": "Observe a cidadezinha, veja-a piscar e toque no lugar onde algo mudou. As mudanças começam óbvias e ficam mais sutis. Três erros encerram a partida.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar um lugar"
+      ],
+      "action": "Apontar a mudança"
+    },
+    {
+      "keys": [
+        "Pronto: piscar"
+      ],
+      "action": "Pular o tempo de observação"
+    }
+  ],
+  "hud": {
+    "round": "Rodada",
+    "strikes": "Erros"
+  },
+  "game": {
+    "sceneAria": "Vista da cidade",
+    "ready": "Pronto: piscar",
+    "blink": "piscada",
+    "spotAria": "Lugar {row}, {col}",
+    "study": "Observe a cidade. Ela vai piscar e mudar.",
+    "pick": "O que mudou? Toque nesse lugar (um lugar vazio conta se algo apareceu).",
+    "right": "Sim, foi isso que mudou.",
+    "wrong": "Não: o que mudou foi o lugar destacado.",
+    "loseTitle": "Olhos lentos demais",
+    "loseDetail": {
+      "one": "Você achou {right} de {count} mudança antes do terceiro erro.",
+      "many": "Você achou {right} de {count} mudanças antes do terceiro erro.",
+      "other": "Você achou {right} de {count} mudanças antes do terceiro erro."
+    },
+    "winTitle": "Olho de águia",
+    "winDetail": {
+      "one": "{right} de {count} mudança encontrada.",
+      "many": "{right} de {count} mudanças encontradas.",
+      "other": "{right} de {count} mudanças encontradas."
+    }
+  }
+}

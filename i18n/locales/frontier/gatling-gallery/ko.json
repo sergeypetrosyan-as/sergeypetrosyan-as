@@ -1,0 +1,46 @@
+{
+  "how": "조준하고 탭해 발사하세요. 총알이 날아가는 데 시간이 걸리니 움직이는 빨간 무법자의 앞을 노리세요. 창백한 마을 사람은 쏘지 말고, 총알 수를 세며 실린더가 비기 전에 재장전하세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "그 지점에 발사"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "스페이스",
+        "R"
+      ],
+      "action": "조준, 발사, 재장전"
+    }
+  ],
+  "hud": {
+    "bounty": "현상금",
+    "time": "시간",
+    "ammo": "탄약",
+    "strikes": "벌점"
+  },
+  "game": {
+    "townsfolkHit": "마을 사람! -$100",
+    "reloading": "재장전 중…",
+    "reserve": "예비 {n}",
+    "reload": "재장전 (R)",
+    "legendOutlaw": "빨강 + 엑스 = 무법자",
+    "legendTownsfolk": "창백 + 고리 = 마을 사람, 쏘지 마세요",
+    "legendLead": "앞을 노리세요: 총알은 늦게 닿습니다",
+    "winTitle": "사격장 정리 완료",
+    "winDetail": {
+      "other": "${bounty}를 벌었습니다. {count}발 중 {hits}발 명중."
+    },
+    "strikesTitle": "마을 사람이 다쳤습니다",
+    "strikesDetail": "마을 사람 세 명이 맞았습니다. 보안관이 사격장을 닫습니다.",
+    "dryTitle": "총알이 떨어졌습니다",
+    "dryDetail": "${goal} 중 ${bounty}에서 총알이 떨어졌습니다.",
+    "timeTitle": "시간 종료",
+    "timeDetail": "${goal} 중 ${bounty}에서 사격장이 문을 닫았습니다."
+  }
+}

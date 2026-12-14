@@ -1,0 +1,40 @@
+{
+  "how": "一个图形会在群星间闪耀几秒，它的星星按顺序编了号。图形消失后，按同样的顺序点击这些星星。点错三次，这一夜就结束了。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击",
+        "Enter"
+      ],
+      "action": "选择星星"
+    },
+    {
+      "keys": [
+        "我记住了"
+      ],
+      "action": "提前结束展示"
+    }
+  ],
+  "hud": {
+    "night": "夜晚",
+    "lives": "生命"
+  },
+  "game": {
+    "fieldAria": "星空",
+    "ready": "我记住了",
+    "memorise": "记住发光的图形和其中星星的顺序。",
+    "recall": {
+      "other": "按同样的顺序点击这 {count} 颗星星。"
+    },
+    "whole": "图形完整了。",
+    "wrong": "这不是图形的第 {n} 颗星。",
+    "starAria": "星星 {n}",
+    "loseTitle": "图形消散了",
+    "loseDetail": "你在第 {night} 夜丢失了图形。",
+    "winTitle": "所有图形都记起来了",
+    "winDetail": {
+      "other": "{rounds} 个星座全部重现，还剩 {count} 条命。"
+    }
+  }
+}

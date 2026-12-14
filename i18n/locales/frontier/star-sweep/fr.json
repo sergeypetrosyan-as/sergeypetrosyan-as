@@ -1,0 +1,56 @@
+{
+  "how": "Touchez un coin de ciel pour le dévoiler. Un nombre indique combien d’étoiles cachées touchent cette case : servez-vous des nombres pour trouver les cases sûres et marquez les étoiles dont vous êtes certain.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Dévoiler une case"
+    },
+    {
+      "keys": [
+        "Maintenir",
+        "Clic droit",
+        "Mode"
+      ],
+      "action": "Marquer une étoile"
+    },
+    {
+      "keys": [
+        "Toucher un nombre"
+      ],
+      "action": "Dégager autour une fois ses étoiles marquées"
+    }
+  ],
+  "hud": {
+    "sky": "Ciel",
+    "starsLeft": "Étoiles restantes",
+    "time": "Temps",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "skyAria": "Ciel nocturne",
+    "modeReveal": "Mode : dévoiler",
+    "modeMark": "Mode : marquer les étoiles",
+    "intro": "Touchez une case pour la dévoiler. Un nombre compte les étoiles qui la touchent. Maintenez, ou utilisez Mode, pour marquer une étoile.",
+    "cell": {
+      "open": {
+        "one": "Case {x},{y} : {count} étoile voisine",
+        "many": "Case {x},{y} : {count} d’étoiles voisines",
+        "other": "Case {x},{y} : {count} étoiles voisines"
+      },
+      "star": "Case {x},{y} : étoile",
+      "marked": "Case {x},{y} : marquée",
+      "hidden": "Case {x},{y} : cachée"
+    },
+    "loseTitle": "Une étoile vous a brûlé",
+    "loseDetail": "Vous avez touché une étoile cachée dans le ciel {sky}. Les nombres disent où elles ne sont pas.",
+    "winTitle": "Le ciel est dégagé",
+    "winDetail": {
+      "one": "{count} ciel balayé sans une brûlure.",
+      "many": "Les {count} de cieux balayés sans une brûlure.",
+      "other": "Les {count} cieux balayés sans une brûlure."
+    }
+  }
+}

@@ -3,8 +3,8 @@
   "title": "Vault Cipher",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:33:39.596Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:23.921Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/vault-cipher/"
+      "detail": "http://localhost:5410/games/vault-cipher/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":700,\"title\":\"Vault open\",\"detail\":\"Cracked in 1 try.\"}"
+      "detail": "{\"result\":\"win\",\"score\":700,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":1}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Vault stays shut\",\"detail\":\"The code was ▲ ◆ ☀ ☾.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"code\":\"▲ ◆ ☀ ☾\"}}"
     },
     {
       "name": "mobile first screen fits",

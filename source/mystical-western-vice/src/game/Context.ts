@@ -87,7 +87,7 @@ export interface Ctx {
   teleport(x: number, z: number, yaw: number): void;
   openShop(id: ShopId): void;
   /** Shows a choice dialogue; the world keeps running but the player stands still until they answer. */
-  dialogue(view: DialogueView, onChoice: (id: string) => void): void;
+  dialogue(view: DialogueView | (() => DialogueView), onChoice: (id: string) => void): void;
   /** Speak to a named character: mission hand-ins, job offers, shops, small talk. */
   talk(castId: string): void;
   /** Hides the HUD, shows letterbox bars and freezes player input. */

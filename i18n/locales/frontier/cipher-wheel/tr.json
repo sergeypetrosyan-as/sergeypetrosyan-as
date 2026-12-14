@@ -1,0 +1,45 @@
+{
+  "how": "İç çarkı harf harf çevir; altındaki telgraf düzgün bir İngilizce metne dönüşünce okumayı kilitle. Sık geçen harfler ve kelime biçimleri kaydırmayı ele verir.",
+  "controls": [
+    {
+      "keys": [
+        "Çevir",
+        "◀ ▶"
+      ],
+      "action": "Çarkı döndür"
+    },
+    {
+      "keys": [
+        "Kilitle",
+        "Enter"
+      ],
+      "action": "Okumayı kilitle"
+    }
+  ],
+  "hud": {
+    "telegram": "Telgraf",
+    "wrongLocks": "Hatalar"
+  },
+  "game": {
+    "wheelAria": "Pirinç şifre çarkı",
+    "turnBack": "◀ Çevir",
+    "turnForward": "Çevir ▶",
+    "turnBackAria": "Çarkı bir harf geri çevir",
+    "turnForwardAria": "Çarkı bir harf ileri çevir",
+    "lock": "Kilitle",
+    "telegram": "Telgraf",
+    "reads": "Okunan",
+    "outIn": "DIŞ/İÇ",
+    "mostCommon": "En sık:",
+    "hintFirst": "İpucu: ilk kelime {word}.",
+    "hintLengths": "İpucu: kelime uzunlukları {lengths}.",
+    "hintNone": "İpucu yok. İngilizcede en sık geçen harfler E ve T’dir.",
+    "winTitle": "Mesaj çözüldü",
+    "winDetail": {
+      "one": "Üç telgrafın üçü de çözüldü, hatalı kilit sayısı: {count}.",
+      "other": "Üç telgrafın üçü de çözüldü, hatalı kilit sayısı: {count}."
+    },
+    "loseTitle": "Hat soğudu",
+    "loseDetail": "Üç hatalı kilit. Çarkın kayması {shift} idi."
+  }
+}

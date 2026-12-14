@@ -1,0 +1,65 @@
+{
+  "how": "Touchez un de vos trous pour en prendre les graines et en déposer une dans chaque trou suivant, autour du plateau. Finir dans votre grenier vous fait rejouer ; finir dans un de vos trous vide capture les graines d’en face.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Semer un trou"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Semer un trou par numéro"
+    }
+  ],
+  "hud": {
+    "match": "Manche",
+    "you": "Vous",
+    "rival": "Adversaire"
+  },
+  "game": {
+    "rivalStore": "Grenier adverse",
+    "yourStore": "Votre grenier",
+    "rivalWay": "l’adversaire sème par ici",
+    "yourWay": "vous semez par ici",
+    "yourPit": {
+      "one": "Votre trou {n}, {count} graine",
+      "many": "Votre trou {n}, {count} graines",
+      "other": "Votre trou {n}, {count} graines"
+    },
+    "rivalPit": {
+      "one": "Trou adverse {n}, {count} graine",
+      "many": "Trou adverse {n}, {count} graines",
+      "other": "Trou adverse {n}, {count} graines"
+    },
+    "yourMove": "À vous de jouer",
+    "youCapture": "Vous capturez {n} !",
+    "rivalCaptures": "L’adversaire capture {n} !",
+    "youAgain": "Vous rejouez.",
+    "rivalAgain": "L’adversaire rejoue.",
+    "matchWon": "Manche gagnée {you} à {rival}. Un adversaire plus coriace s’installe.",
+    "winTitle": "Les deux adversaires battus",
+    "drawTitle": "Un nul ne suffit pas",
+    "loseTitle": "L’adversaire a raflé les trous"
+  },
+  "rivals": {
+    "apprentice": {
+      "thinking": "L’apprenti réfléchit…",
+      "versus": "Contre l’apprenti. Choisissez un de vos trous (rangée du bas) pour le semer.",
+      "won": "Vous avez gagné {you} à {rival} contre l’apprenti.",
+      "lost": "{you} à {rival} contre l’apprenti."
+    },
+    "sharp": {
+      "thinking": "L’adversaire coriace réfléchit…",
+      "versus": "Contre l’adversaire coriace. Choisissez un de vos trous (rangée du bas) pour le semer.",
+      "won": "Vous avez gagné {you} à {rival} contre l’adversaire coriace.",
+      "lost": "{you} à {rival} contre l’adversaire coriace."
+    }
+  }
+}

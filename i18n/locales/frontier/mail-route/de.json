@@ -1,0 +1,43 @@
+{
+  "how": "Tippe auf das nächste Postamt, um hinzureiten; die Zahl zeigt die Meilen. Erreiche alle sieben und reite vor Sonnenuntergang heim zum Depot.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen"
+      ],
+      "action": "Zu einem Postamt reiten"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Halt mit der Tastatur wählen"
+    }
+  ],
+  "hud": {
+    "miles": "Meilen",
+    "stops": "Halte"
+  },
+  "game": {
+    "mapLabel": "Karte der Postämter",
+    "undo": "Letzte Etappe zurücknehmen",
+    "homeLabel": "Heim zum Depot reiten",
+    "stopLabel": {
+      "one": "Postamt {n}, {count} Meile",
+      "other": "Postamt {n}, {count} Meilen"
+    },
+    "depotMark": "D",
+    "intro": "Tippe auf das nächste Postamt, um hinzureiten. Besuche alle sieben und reite dann heim zum Depot D. Mit jeder Meile sinkt die Sonne.",
+    "loseTitle": "Die Dämmerung holt den Reiter ein",
+    "loseDetail": {
+      "one": "Du bist {count} Meile über die {budget} des Tages hinaus geritten.",
+      "other": "Du bist {count} Meilen über die {budget} des Tages hinaus geritten."
+    },
+    "winTitle": "Route geritten: {stars} von 3 Sternen",
+    "winDetail": {
+      "one": "{count} Meile. Die kürzeste Runde misst {best}. {stars} von 3 Sternen.",
+      "other": "{count} Meilen. Die kürzeste Runde misst {best}. {stars} von 3 Sternen."
+    }
+  }
+}

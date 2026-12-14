@@ -7,7 +7,7 @@ export interface Perk {
   blurb: string;
 }
 
-/** Rewards for moon shards, in the order they unlock. */
+/** Rewards for moon shards, in the order they unlock. Shown as `perks.<index>.name/blurb`. */
 export const PERKS: readonly Perk[] = [
   { shards: 5, name: 'Second Wind', blurb: 'Stamina +25%' },
   { shards: 10, name: 'Thick Hide', blurb: 'Max health +25' },
@@ -89,8 +89,9 @@ export class Progress {
     return Math.max(1, Math.round(base * this.priceFactor));
   }
 
+  /** Standing id (`standing.<id>` in the translations). */
   get standing(): string {
     const h = this.honor;
-    return h >= 60 ? 'Folk hero' : h >= 25 ? 'Well regarded' : h > -25 ? 'Drifter' : h > -60 ? 'Troublemaker' : 'Outlaw';
+    return h >= 60 ? 'folkHero' : h >= 25 ? 'wellRegarded' : h > -25 ? 'drifter' : h > -60 ? 'troublemaker' : 'outlaw';
   }
 }

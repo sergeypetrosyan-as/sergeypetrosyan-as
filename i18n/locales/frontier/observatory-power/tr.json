@@ -1,0 +1,56 @@
+{
+  "how": "+ ve − düğmeleriyle pili lamba, motor ve soğutma arasında paylaştır. Pil zayıflarken ve hava bozarken ışığı, nişanı ve ısıyı şafağa kadar taralı bantlarında tut.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−"
+      ],
+      "action": "Bir yüke bir kademe güç ekle ya da çıkar"
+    }
+  ],
+  "hud": {
+    "untilDawn": "Şafağa",
+    "strain": "Zorlanma"
+  },
+  "game": {
+    "gauge": {
+      "light": "Işık",
+      "aim": "Nişan",
+      "heat": "Isı"
+    },
+    "load": {
+      "lamp": "Lamba",
+      "motor": "Motor",
+      "cooling": "Soğutma"
+    },
+    "less": {
+      "lamp": "Lambaya daha az güç",
+      "motor": "Motora daha az güç",
+      "cooling": "Soğutmaya daha az güç"
+    },
+    "more": {
+      "lamp": "Lambaya daha çok güç",
+      "motor": "Motora daha çok güç",
+      "cooling": "Soğutmaya daha çok güç"
+    },
+    "now": "Şimdi:",
+    "incoming": "Yaklaşıyor:",
+    "event": {
+      "cloud": "Bulut kümesi: lamba daha parlak yanmalı.",
+      "wind": "Fırtına: kubbe daha güçlü bir motor istiyor.",
+      "heat": "Sıcak dalgası: oda daha çok ısınıyor."
+    },
+    "brownout": "Voltaj düşüşü: pil zayıflıyor, bir yük kısıldı.",
+    "calm": "Gökyüzü sakin. Her göstergeyi kendi taralı bandında tut.",
+    "tooLow": "▼ ÇOK DÜŞÜK",
+    "tooHigh": "▲ ÇOK YÜKSEK",
+    "inBand": "Bantta",
+    "battery": "Pil çıkışı {used} / {supply}",
+    "seconds": "{s} sn",
+    "loseTitle": "Gece kazandı",
+    "loseDetail": "Bir gösterge bandın dışında çok uzun kaldı; {night} saniyenin {time}. saniyesinde.",
+    "winTitle": "Gözlemevinde şafak",
+    "winDetail": "Lamba, motor ve soğutma bütün gece dayandı."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "how": "A caverna está escura. Toque em Eco para ouvir até onde cada direção vai antes que uma parede devolva o som, depois caminhe até a saída da estrela. Passos, trombadas e ecos gastam ar.",
+  "controls": [
+    {
+      "keys": [
+        "← ↑ ↓ →",
+        "WASD"
+      ],
+      "action": "Andar uma casa"
+    },
+    {
+      "keys": [
+        "Espaço",
+        "Botão Eco"
+      ],
+      "action": "Eco nas quatro direções (2 de ar)"
+    }
+  ],
+  "hud": {
+    "cave": "Caverna",
+    "air": "Ar"
+  },
+  "game": {
+    "ping": "Eco",
+    "hint": "Setas: andar. Espaço: eco ({cost} de ar).",
+    "caveIntro": "Caverna {n}: encontre a saída da estrela no escuro.",
+    "noAir": "Falta ar para um eco.",
+    "echoes": "Ecos: {list}",
+    "echoDir": "{d} {n}",
+    "listSep": ", ",
+    "winTitle": "Lá fora, sob as estrelas",
+    "winSummary": "As três cavernas vencidas com {air} de ar sobrando.",
+    "loseTitle": "O ar acabou",
+    "loseSummary": {
+      "one": "Você estava a {count} passo da saída na caverna {cave}.",
+      "many": "Você estava a {count} de passos da saída na caverna {cave}.",
+      "other": "Você estava a {count} passos da saída na caverna {cave}."
+    }
+  },
+  "dir": {
+    "up": "cima",
+    "right": "direita",
+    "down": "baixo",
+    "left": "esquerda"
+  },
+  "thud": {
+    "up": "Pum! Parede acima.",
+    "right": "Pum! Parede à direita.",
+    "down": "Pum! Parede abaixo.",
+    "left": "Pum! Parede à esquerda."
+  }
+}

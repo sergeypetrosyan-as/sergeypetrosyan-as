@@ -1,0 +1,34 @@
+{
+  "how": "Un cappio oscilla e pulsa sopra la pista. Tocca ovunque per lanciarlo quando è sopra un manzo ed è abbastanza largo da circondarlo, ma non troppo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Spazio"
+      ],
+      "action": "Lancia il lazo"
+    }
+  ],
+  "hud": {
+    "herd": "Mandria",
+    "roped": "Presi",
+    "missesLeft": "Errori rimasti"
+  },
+  "game": {
+    "coiling": "Riavvolgo la corda…",
+    "nextHerd": "Prossima mandria",
+    "hint": "Tocca per lanciare quando il cappio circonda un manzo",
+    "winTitle": "Tutta la mandria presa al lazo",
+    "winSummary": {
+      "one": "Hai preso {count} manzo. Errori di scorta: {spare}.",
+      "many": "Hai preso {count} manzi. Errori di scorta: {spare}.",
+      "other": "Hai preso {count} manzi. Errori di scorta: {spare}."
+    },
+    "loseTitle": "La mandria è scappata",
+    "loseSummary": {
+      "one": "Hai preso {count} manzo prima del terzo errore.",
+      "many": "Hai preso {count} manzi prima del terzo errore.",
+      "other": "Hai preso {count} manzi prima del terzo errore."
+    }
+  }
+}

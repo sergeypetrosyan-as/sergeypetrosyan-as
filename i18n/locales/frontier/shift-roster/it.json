@@ -1,0 +1,49 @@
+{
+  "how": "Tocca una casella per mettere un mandriano in un turno. Ogni turno richiede esattamente il numero indicato, le caselle tratteggiate non sono disponibili e le regole sotto ogni nome devono valere prima che scada il tempo.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Metti o togli un mandriano da un turno"
+    }
+  ],
+  "hud": {
+    "roster": "Prospetto",
+    "rulesBroken": "Regole violate",
+    "time": "Tempo",
+    "seconds": "{n} s"
+  },
+  "slot": {
+    "dawn": "Alba",
+    "noon": "Mezzogiorno",
+    "dusk": "Tramonto",
+    "night": "Notte"
+  },
+  "game": {
+    "maxShifts": {
+      "one": "max {count} turno",
+      "many": "max {count} di turni",
+      "other": "max {count} turni"
+    },
+    "noBackToBack": "niente turni di fila",
+    "cell": {
+      "unavailable": "{name}, {shift}: non disponibile",
+      "on": "{name}, {shift}: di turno",
+      "off": "{name}, {shift}: libero"
+    },
+    "rule": {
+      "apart": "{a} e {b} non condividono mai un turno.",
+      "with": "{a} lavora solo nei turni in cui lavora anche {b}."
+    },
+    "winTitle": "Ogni posto coperto",
+    "winDetail": "Tutti e tre i prospetti rispettano ogni regola.",
+    "loseTitle": "Suona la campana del turno",
+    "loseDetail": {
+      "one": "Il prospetto {roster} era ancora sbagliato: {count} regola non rispettata.",
+      "many": "Il prospetto {roster} era ancora sbagliato: {count} di regole non rispettate.",
+      "other": "Il prospetto {roster} era ancora sbagliato: {count} regole non rispettate."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "how": "Hayvan damgalarından oluşan sırayı incele, onu kuran kuralı bul ve sıradaki damgaya dokun. Hem şekiller hem noktalar değişir; kurallar her sırada biraz daha çetrefilleşir.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Sıradaki damgayı seç"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Cevabı numarayla seç"
+    }
+  ],
+  "hud": {
+    "row": "Sıra",
+    "missesLeft": "Kalan hata hakkı"
+  },
+  "game": {
+    "prompt": "Sırada hangi damga var?",
+    "shape": {
+      "star": "yıldız",
+      "diamond": "baklava",
+      "triangle": "üçgen",
+      "circle": "daire",
+      "cross": "haç"
+    },
+    "brand": {
+      "one": "{count} noktalı {shape}",
+      "other": "{count} noktalı {shape}"
+    },
+    "seqAria": "Dizi: {list}, ardından bir soru işareti",
+    "chooseAria": "Seç: {brand}",
+    "right": "Doğru. {rule}",
+    "wrong": "O değil. {rule}",
+    "rule": {
+      "alternate": "İki damga sırayla gelir.",
+      "cycle": "Aynı üç damga sırayla tekrar eder.",
+      "moreDots": "Her damgada bir nokta fazla var.",
+      "fewerDots": "Her damgada bir nokta eksik var.",
+      "stepShape": "Şekil listede ilerlerken noktalar bir, iki diye değişir.",
+      "growPairs": "İki şekil sırayla gelir ve her çiftte noktalar artar.",
+      "mirror": "Sıra dönüşte kendini aynalar.",
+      "woven": "İki dizi iç içe örülmüş: tekrar eden bir şekil ve artan bir nokta sayısı.",
+      "skipShape": "Şekil her seferinde birini atlar, noktalar bir, iki, üç diye sayar."
+    },
+    "loseTitle": "Damgalar karıştı",
+    "loseDetail": {
+      "one": "{row}. sırada üç hata. {count} sırayı doğru okudun.",
+      "other": "{row}. sırada üç hata. {count} sırayı doğru okudun."
+    },
+    "winTitle": "Bütün damgalar okundu",
+    "winDetail": {
+      "one": "{rows} sıradan {right} doğru, {count} hata hakkı kaldı.",
+      "other": "{rows} sıradan {right} doğru, {count} hata hakkı kaldı."
+    }
+  }
+}

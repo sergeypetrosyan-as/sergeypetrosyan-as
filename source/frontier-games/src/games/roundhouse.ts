@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Roundhouse: a turntable with 12 stalls. Each engine names its stall; swing the bridge there before it rolls in. */
 const N = 12, SHIFTS = [3, 4, 5, 6], LIMIT = [4.4, 3.8, 3.3, 2.9], MAX_MISS = 3, STEP = 0.17, GAP = 0.9;
@@ -12,7 +12,9 @@ export default function roundhouse(ctx: Ctx): Instance {
   let targets: number[][] = [];
   let shift = 0, idx = 0, hits = 0, miss = 0, score = 0;
   let raw = 0, cur = 0, stepT = 0, queue: number[] = [];
-  let phase: 'run' | 'gap' = 'gap', t = 0, limit = 4, target = 0, msg = '', ang = 0;
+  let phase: 'run' | 'gap' = 'gap', t = 0, limit = 4, target = 0, ang = 0;
+  /** The status line between engines, as a translation key with its params. */
+  let msg: { key: string; params?: I18nParams } = { key: 'game.shiftFirst', params: { shift: 1 } };
 
   const SVG = (tag: string, a: Record<string, any>, ...k: any[]) => h(tag, a, ...k);
   const stalls = Array.from({ length: N }, (_, k) => {
@@ -24,13 +26,18 @@ export default function roundhouse(ctx: Ctx): Instance {
     return { g, c, tx };
   });
   const bridge = SVG('g', {}, SVG('rect', { x: 140, y: 56, width: 20, height: 94, rx: 4, class: 'rh-bridge' }), SVG('polygon', { points: '150,40 164,62 136,62', class: 'rh-tip' }), SVG('line', { x1: 150, y1: 62, x2: 150, y2: 150, class: 'rh-rail' }));
-  const svg = SVG('svg', { viewBox: '0 0 300 300', class: 'rh-svg', role: 'img', 'aria-label': 'Turntable with twelve stalls' },
+  const svg = SVG('svg', { viewBox: '0 0 300 300', class: 'rh-svg', role: 'img' },
     SVG('circle', { cx: 150, cy: 150, r: 92, class: 'rh-pit' }), SVG('circle', { cx: 150, cy: 150, r: 104, class: 'rh-pit2' }),
     ...stalls.map((s) => s.g), bridge, SVG('circle', { cx: 150, cy: 150, r: 10, class: 'rh-hub' }));
   const say = h('p', { class: 'mw-big rh-say', role: 'status' });
   const sub = h('p', { class: 'mw-note' });
   const bar = h('i', {});
-  const queueEl = h('div', { class: 'rh-queue', 'aria-label': 'Upcoming engines' });
+  const queueEl = h('div', { class: 'rh-queue' });
+  ctx.bindAttr(svg, 'aria-label', 'game.turntableAria');
+  ctx.bindAttr(queueEl, 'aria-label', 'game.queueAria');
+  const thenLabel = ctx.text('game.then');
+  /** Shows a key (live) in a line, or clears it. */
+  const line = (el: HTMLElement, key?: string, params?: I18nParams): void => { el.replaceChildren(...(key ? [ctx.text(key, params)] : [])); };
   const style = h('style', null, `
     .rh{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .rh-svg{width:100%;max-width:340px;touch-action:manipulation;user-select:none}
@@ -45,16 +52,16 @@ export default function roundhouse(ctx: Ctx): Instance {
   ctx.root.append(style, h('div', { class: 'rh' }, say, h('div', { class: 'mw-meter' }, bar), svg, queueEl, sub));
 
   const pos = (): number => mod(raw);
-  function hud(): void { ctx.hud('Shift', `${shift + 1}/${SHIFTS.length}`); ctx.hud('Engines in', hits); ctx.hud('Wrecks', `${miss}/${MAX_MISS}`); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.shift', `${shift + 1}/${SHIFTS.length}`); ctx.hud('hud.enginesIn', hits); ctx.hud('hud.wrecks', `${miss}/${MAX_MISS}`); ctx.hud('common:score', score); }
   function paint(): void {
     stalls.forEach((s, k) => { s.c.setAttribute('class', 'rh-stall' + (phase === 'run' && k === target ? (pos() === target ? ' ok' : ' tgt') : '')); });
     const ahead = (targets[shift] ?? []).slice(idx + 1, idx + 4);
-    queueEl.replaceChildren('Then:', ...ahead.map((k) => h('b', null, k + 1)));
-    say.textContent = phase === 'run' ? `Engine for stall ${target + 1}${pos() === target ? ' - ready' : ''}` : msg;
+    queueEl.replaceChildren(thenLabel, ...ahead.map((k) => h('b', null, k + 1)));
+    if (phase === 'run') line(say, pos() === target ? 'game.engineReady' : 'game.engineFor', { stall: target + 1 }); else line(say, msg.key, msg.params);
   }
   function spawn(): void {
     target = targets[shift][idx]; limit = LIMIT[shift]; t = limit; phase = 'run';
-    sub.textContent = 'Swing the bridge so its arrow points at the stall before the timer ends.';
+    line(sub, 'game.swingHint');
     paint();
   }
   /** Player action: queue one quarter-step turn (one stall) left (-1) or right (+1). */
@@ -71,8 +78,8 @@ export default function roundhouse(ctx: Ctx): Instance {
   }
   function resolve(): void {
     const ok = pos() === target && !cur;
-    if (ok) { hits++; score += 100 + Math.round(t * 20); ctx.sfx('good'); msg = `Engine ${hits} stabled.`; } else { miss++; ctx.sfx('bad'); msg = `Wreck! It needed stall ${target + 1}.`; }
-    phase = 'gap'; t = GAP; sub.textContent = ''; hud(); paint();
+    if (ok) { hits++; score += 100 + Math.round(t * 20); ctx.sfx('good'); msg = { key: 'game.stabled', params: { n: hits } }; } else { miss++; ctx.sfx('bad'); msg = { key: 'game.wreck', params: { stall: target + 1 } }; }
+    phase = 'gap'; t = GAP; line(sub); hud(); paint();
   }
   function update(dt: number): void {
     if (ctx.finished) return;
@@ -82,12 +89,12 @@ export default function roundhouse(ctx: Ctx): Instance {
     else {
       t -= dt;
       if (t <= 0) {
-        if (miss >= MAX_MISS) { ctx.finish({ result: 'lose', score, title: 'Roundhouse wrecked', detail: `${hits} engines stabled before the third wreck.` }); return; }
+        if (miss >= MAX_MISS) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { count: hits } }); return; }
         idx++;
         if (idx >= targets[shift].length) {
           shift++; idx = 0;
-          if (shift >= SHIFTS.length) { shift = SHIFTS.length - 1; ctx.finish({ result: 'win', score: score + (MAX_MISS - miss) * 150, title: 'Every engine stabled', detail: `${hits} engines in, ${miss} wrecked.` }); return; }
-          msg = `Shift ${shift + 1}: faster engines.`; phase = 'gap'; t = 1.2; hud(); paint(); idx = -1; return;
+          if (shift >= SHIFTS.length) { shift = SHIFTS.length - 1; ctx.finish({ result: 'win', score: score + (MAX_MISS - miss) * 150, title: 'game.winTitle', detail: 'game.winDetail', params: { count: hits, wrecks: miss } }); return; }
+          msg = { key: 'game.shiftNext', params: { shift: shift + 1 } }; phase = 'gap'; t = 1.2; hud(); paint(); idx = -1; return;
         }
         hud(); spawn();
       }
@@ -100,7 +107,7 @@ export default function roundhouse(ctx: Ctx): Instance {
     (bar as HTMLElement).style.width = phase === 'run' ? `${Math.max(0, (t / limit) * 100)}%` : '0%';
   }
   ctx.keys({ ArrowLeft: (d) => d && turn(-1), ArrowRight: (d) => d && turn(1), a: (d) => d && turn(-1), d: (d) => d && turn(1) });
-  ctx.pad([{ key: 'ArrowLeft', label: '↺ Left' }, { key: 'ArrowRight', label: 'Right ↻' }]);
+  ctx.pad([{ key: 'ArrowLeft', label: 'pad.left' }, { key: 'ArrowRight', label: 'pad.right' }]);
   ctx.loop(update, draw);
 
   return {
@@ -110,8 +117,8 @@ export default function roundhouse(ctx: Ctx): Instance {
       targets = []; let prev = 0;
       for (const n of SHIFTS) { const row: number[] = []; for (let i = 0; i < n; i++) { const d = rint(rand, 2, 6) * (rand() < 0.5 ? 1 : -1); prev = mod(prev + d); row.push(prev); } targets.push(row); }
       shift = 0; idx = -1; hits = 0; miss = 0; score = 0; raw = 0; cur = 0; stepT = 0; queue = []; ang = 0;
-      msg = 'Shift 1: the first engines.'; phase = 'gap'; t = 0.9; hud(); paint(); (bar as HTMLElement).style.width = '0%';
-      sub.textContent = 'Tap a stall or use Left / Right to turn the bridge.';
+      msg = { key: 'game.shiftFirst', params: { shift: 1 } }; phase = 'gap'; t = 0.9; hud(); paint(); (bar as HTMLElement).style.width = '0%';
+      line(sub, 'game.startHint');
     },
     probe: () => ({ shift, idx, pos: pos(), target: phase === 'run' ? target : null, queue: queue.length, turning: cur, hits, miss, score }),
     play(kind: Result) {

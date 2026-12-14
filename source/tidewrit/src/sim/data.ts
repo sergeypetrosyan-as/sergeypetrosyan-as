@@ -162,7 +162,7 @@ const PLOTS: [string, string, string, Plot['kind'], number, string, number, numb
   ['cellar', 'Exchange Cellar', 'cellar', 'store', 8, 'bank', 4, 50],
 ];
 
-const GOALS = [
+export const GOALS = [
   'to buy the house out from under the landlord', 'a keel boat, one day', 'to see the daughter apprenticed at the glassworks',
   'to owe nobody by the next long moon', 'a stall at the Exchange', 'a dry floor, mostly', 'to leave the Shelf before the knees go',
   'to out-earn the neighbours and have them know it', 'a quiet winter', 'to pay off the boat', 'to get the brother out of the bank\'s books',

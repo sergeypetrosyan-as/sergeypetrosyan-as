@@ -1,0 +1,42 @@
+{
+  "how": "Yıldızların arasında birkaç saniye bir şekil parlar, yıldızları sırayla numaralanmıştır. Şekil sönünce aynı yıldızlara aynı sırayla dokun. Üç yanlış dokunuş geceyi bitirir.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla",
+        "Enter"
+      ],
+      "action": "Yıldız seç"
+    },
+    {
+      "keys": [
+        "Aklımda"
+      ],
+      "action": "Gösterimi erken bitir"
+    }
+  ],
+  "hud": {
+    "night": "Gece",
+    "lives": "Can"
+  },
+  "game": {
+    "fieldAria": "Yıldız alanı",
+    "ready": "Aklımda",
+    "memorise": "Parlayan şekli ve yıldızlarının sırasını aklında tut.",
+    "recall": {
+      "one": "{count} yıldıza aynı sırayla dokun.",
+      "other": "{count} yıldıza aynı sırayla dokun."
+    },
+    "whole": "Şekil tamamlandı.",
+    "wrong": "Bu, şeklin {n}. yıldızı değil.",
+    "starAria": "Yıldız {n}",
+    "loseTitle": "Şekil soluyor",
+    "loseDetail": "Şekli {night}. gecede kaybettin.",
+    "winTitle": "Her şekil hatırlandı",
+    "winDetail": {
+      "one": "{rounds} takımyıldızın hepsi yeniden çizildi, {count} can kaldı.",
+      "other": "{rounds} takımyıldızın hepsi yeniden çizildi, {count} can kaldı."
+    }
+  }
+}

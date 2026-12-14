@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
@@ -23,7 +24,7 @@ export default function windmillGap(ctx: Ctx): Instance {
     let d = (Math.atan2(y - HY, x - HX) - a) % s; if (d < 0) d += s;
     return Math.min(d, s - d) < half;
   }
-  function hud(): void { ctx.hud('Sail speed', `${level + 1}/${LEVELS.length}`); ctx.hud('Passes', `${passes}/${NEED}`); ctx.hud('Pebbles', pebbles); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.sailSpeed', `${level + 1}/${LEVELS.length}`); ctx.hud('hud.passes', `${passes}/${NEED}`); ctx.hud('hud.pebbles', pebbles); ctx.hud('common:score', score); }
   function aim(x: number, y: number): void {
     const r = Math.hypot(x - HX, y - HY), k = r > R1 - 8 ? (R1 - 8) / r : 1;
     ax = HX + (x - HX) * k; ay = HY + (y - HY) * k;
@@ -41,19 +42,19 @@ export default function windmillGap(ctx: Ctx): Instance {
       fly.t += dt;
       if (fly.t >= FLIGHT) {
         const hit = covered(fly.x, fly.y, ang); fly = null;
-        if (hit) { flash = 0.8; flashGood = false; flashMsg = 'Struck a sail'; ctx.sfx('bad'); }
+        if (hit) { flash = 0.8; flashGood = false; flashMsg = 'game.struck'; ctx.sfx('bad'); }
         else {
-          passes++; score += 50 + level * 25; flash = 0.8; flashGood = true; flashMsg = 'Through the gap'; ctx.sfx('good');
+          passes++; score += 50 + level * 25; flash = 0.8; flashGood = true; flashMsg = 'game.through'; ctx.sfx('good');
           if (passes >= NEED) {
             score += 100 + pebbles * 10; passes = 0;
-            if (level + 1 >= LEVELS.length) { hud(); ctx.finish({ result: 'win', score, title: 'The mill is yours', detail: `Every sail speed cleared with ${pebbles} pebbles to spare.` }); return; }
-            level++; pebbles++; hold = 0.7; flashMsg = 'Sails speed up';
+            if (level + 1 >= LEVELS.length) { hud(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: pebbles } }); return; }
+            level++; pebbles++; hold = 0.7; flashMsg = 'game.speedUp';
           }
         }
         hud();
       }
     }
-    if (!fly && pebbles <= 0 && hold <= 0) { hud(); ctx.finish({ result: 'lose', score, title: 'Out of pebbles', detail: `You reached sail speed ${level + 1} of ${LEVELS.length}.` }); }
+    if (!fly && pebbles <= 0 && hold <= 0) { hud(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { level: level + 1, total: LEVELS.length } }); }
   }
   function draw(): void {
     g.fillStyle = C.bg; g.fillRect(0, 0, 480, 640);
@@ -79,15 +80,15 @@ export default function windmillGap(ctx: Ctx): Instance {
     if (fly) { const p = fly.t / FLIGHT, x = 240 + (fly.x - 240) * p, y = LY + (fly.y - LY) * p, r = 13 - 7 * p; g.fillStyle = C.collectible; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.stroke(); }
     else { g.fillStyle = C.collectible; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(240, LY + 2, 13, 0, TAU); g.fill(); g.stroke(); }
     g.textAlign = 'center';
-    if (flash > 0) { g.fillStyle = flashGood ? C.bone : C.rose; g.font = '700 24px "Zilla Slab", serif'; g.fillText((flashGood ? '✓ ' : '✕ ') + flashMsg, 240, 36); }
-    else { g.fillStyle = C.ash; g.font = '600 15px "Public Sans", sans-serif'; g.fillText('Drag to aim, let go to throw. It lands in 0.9 s.', 240, 36); }
+    if (flash > 0) { g.fillStyle = flashGood ? C.bone : C.rose; g.font = canvasFont('700 24px "Zilla Slab"'); g.fillText((flashGood ? '✓ ' : '✕ ') + ctx.t(flashMsg), 240, 36, 460); }
+    else { g.fillStyle = C.ash; g.font = canvasFont('600 15px "Public Sans"'); g.fillText(ctx.t('game.hint'), 240, 36, 460); }
   }
   ctx.on(cv.el, 'pointerdown', (e: PointerEvent) => { aiming = true; const p = cv.pt(e); aim(p.x, p.y); });
   ctx.on(cv.el, 'pointermove', (e: PointerEvent) => { if (aiming) { const p = cv.pt(e); aim(p.x, p.y); } });
   ctx.on(cv.el, 'pointerup', (e: PointerEvent) => { if (!aiming) return; aiming = false; const p = cv.pt(e); aim(p.x, p.y); fire(); });
   ctx.on(cv.el, 'pointercancel', () => { aiming = false; });
   ctx.keys({ ArrowLeft: (d) => d && aim(ax - 14, ay), ArrowRight: (d) => d && aim(ax + 14, ay), ArrowUp: (d) => d && aim(ax, ay - 14), ArrowDown: (d) => d && aim(ax, ay + 14), ' ': (d) => d && fire() });
-  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }, { key: ' ', label: 'Throw', wide: true }]);
+  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }, { key: ' ', label: 'game.throw', wide: true }]);
   ctx.loop(update, draw);
 
   return {

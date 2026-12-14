@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "A frontier-observatory Space Invaders mini-game by Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "System online",
+    "soundToggle": "Toggle sound"
+  },
+  "intro": {
+    "miniGame": "Mini game {number}",
+    "subtitle": "Defend the grid. Chase the high score. Keep the signal alive."
+  },
+  "layout": {
+    "gameArea": "Game area and leaderboard"
+  },
+  "hud": {
+    "wave": "Wave",
+    "lives": "Lives"
+  },
+  "canvas": {
+    "label": "Space Invaders game. Use left and right arrow keys and space to shoot."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Incoming transmission",
+      "title": "Ready, pilot?",
+      "text": "Move your ship, dodge the invaders, and survive as long as you can.",
+      "button": "Start mission"
+    },
+    "won": {
+      "eyebrow": "Mission complete",
+      "title": "Wave cleared!",
+      "text": "Wave {wave} cleared. The fleet is retreating — ready for another run?"
+    },
+    "lost": {
+      "eyebrow": "Mission failed",
+      "title": "Signal lost",
+      "text": "Final score: {score}. The grid needs you, pilot."
+    },
+    "keyHint": "Move <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> · Fire <kbd>Space</kbd>"
+  },
+  "legend": {
+    "ship": "Your ship",
+    "invaders": "Invaders",
+    "note": "Don't let them reach the grid"
+  },
+  "controls": {
+    "label": "Touch game controls",
+    "left": "Move left",
+    "right": "Move right",
+    "fire": "Fire"
+  },
+  "brief": {
+    "title": "Mission brief",
+    "text": "An unknown fleet is closing in. Take control of the interceptor and clear every wave before the invaders break through.",
+    "objective": "Objective",
+    "objectiveValue": "Clear waves",
+    "threat": "Threat level",
+    "threatValue": "Critical",
+    "controls": "Controls",
+    "controlsValue": "Keyboard / Touch"
+  },
+  "leaderboard": {
+    "title": "Local leaderboard",
+    "note": "Your top runs on this device.",
+    "empty": "No runs yet. Make history.",
+    "pilot": "Pilot",
+    "clear": "Clear local scores",
+    "confirmClear": "Clear the local leaderboard on this device?"
+  },
+  "tip": {
+    "title": "Pilot tip",
+    "text": "Keep moving. A stationary target is an easy target."
+  },
+  "footer": {
+    "tagline": "Built for the love of clean code."
+  }
+}

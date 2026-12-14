@@ -1,0 +1,43 @@
+{
+  "how": "Os números de cada linha e coluna dão o comprimento dos trechos de ferro. Descubra quais casas devem ser preenchidas, marque-as a ferro e assinale as que certamente estão vazias.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Marcar ou assinalar uma casa"
+    },
+    {
+      "keys": [
+        "Marcar",
+        "Assinalar"
+      ],
+      "action": "Trocar de ferramenta"
+    }
+  ],
+  "hud": {
+    "brand": "Ferro",
+    "mistakes": "Erros",
+    "time": "Tempo",
+    "seconds": "{s} s"
+  },
+  "game": {
+    "toolBrand": "Marcar",
+    "toolMark": "Assinalar vazia",
+    "cellOpen": "Linha {row}, coluna {col}: livre",
+    "cellBranded": "Linha {row}, coluna {col}: marcada",
+    "cellEmpty": "Linha {row}, coluna {col}: assinalada vazia",
+    "rules": "Os números são os comprimentos dos trechos preenchidos de cada linha e coluna. Números riscados já estão completos.",
+    "wasIron": "Essa casa era de ferro: revelada.",
+    "wasEmpty": "Essa casa estava vazia: assinalada.",
+    "branded": "Marcado!",
+    "loseTitle": "O ferro esfriou",
+    "loseSummary": "Três casas erradas no ferro {brand}. Deduza pelos trechos, não chute.",
+    "winTitle": "Todos os ferros marcados",
+    "winSummary": {
+      "one": "Três ferros em {seconds} s com {count} erro.",
+      "many": "Três ferros em {seconds} s com {count} de erros.",
+      "other": "Três ferros em {seconds} s com {count} erros."
+    }
+  }
+}

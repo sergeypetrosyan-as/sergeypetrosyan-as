@@ -5,6 +5,7 @@ import { Laser, Rotor, Spring, SweepLaser } from '../entities/Hazards';
 import { Pickup, type PickupKind } from '../entities/Pickups';
 import { Platform, type PlatformKind } from '../entities/Platforms';
 import { Player, type Controls } from '../entities/Player';
+import { t } from '../lang';
 import { Particles } from '../render/Particles';
 import { Camera } from './Camera';
 import { Level, T, isSolidTile, type LevelDef } from './Level';
@@ -424,7 +425,7 @@ export class World {
         this.respawnAt = { x: cp.x + (TILE - p.w) / 2, y: cp.y + cp.h - p.h };
         this.emit('checkpoint');
         this.fx.burst(cp.x + 8, cp.y + 6, 24, '#D3B9B7', 110, 0.8, 60, true);
-        this.fx.text(cp.x + 8, cp.y - 6, 'CHECKPOINT', '#D3B9B7');
+        this.fx.text(cp.x + 8, cp.y - 6, t('float.checkpoint'), '#D3B9B7');
       }
     }
 
@@ -449,7 +450,7 @@ export class World {
           this.secrets++;
           this.score += SCORE.secret;
           this.emit('secret');
-          this.fx.text(p.cx, p.y - 8, 'SECRET!', '#D3B9B7');
+          this.fx.text(p.cx, p.y - 8, t('float.secret'), '#D3B9B7');
         }
       }
     }
@@ -553,14 +554,14 @@ export class World {
           this.score += SCORE.shard;
           this.emit('shard', k.index);
           this.fx.burst(k.cx, k.cy, 22, '#E96B74', 120, 0.8, 0, true);
-          this.fx.text(k.cx, k.y - 6, `SHARD ${this.shardCount}/3`, '#E96B74');
+          this.fx.text(k.cx, k.y - 6, t('float.shard', { n: this.shardCount, total: 3 }), '#E96B74');
           break;
         case 'token':
           this.token = true;
           this.score += SCORE.token;
           this.emit('token');
           this.fx.burst(k.cx, k.cy, 22, '#D3B9B7', 120, 0.8, 0, true);
-          this.fx.text(k.cx, k.y - 6, 'ARCADE TOKEN', '#D3B9B7');
+          this.fx.text(k.cx, k.y - 6, t('float.token'), '#D3B9B7');
           break;
         case 'repair':
           if (p.hp < 3) p.hp++;
@@ -572,13 +573,13 @@ export class World {
           p.shield = PHYS.shieldTime;
           this.emit('shield');
           this.fx.burst(k.cx, k.cy, 18, '#F1EDE7', 110, 0.6, 0, true);
-          this.fx.text(k.cx, k.y - 6, 'PULSE SHIELD', '#F1EDE7');
+          this.fx.text(k.cx, k.y - 6, t('float.shield'), '#F1EDE7');
           break;
         case 'overdrive':
           p.overdrive = PHYS.overdriveTime;
           this.emit('overdrive');
           this.fx.burst(k.cx, k.cy, 18, '#EEB9B9', 110, 0.6, 0, true);
-          this.fx.text(k.cx, k.y - 6, 'OVERDRIVE', '#EEB9B9');
+          this.fx.text(k.cx, k.y - 6, t('float.overdrive'), '#EEB9B9');
           break;
       }
     }

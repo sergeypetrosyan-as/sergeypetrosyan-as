@@ -1,0 +1,55 @@
+{
+  "how": "Tippe auf einen leuchtenden Nachbarstern, um dorthin zu springen. Drei Karten zeigen verborgene Figuren: Springe die gepunkteten Bahnen entlang, zeichne eine davon exakt nach, und sie leuchtet am Himmel auf.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klick",
+        "Enter"
+      ],
+      "action": "Zu einem Nachbarstern springen"
+    }
+  ],
+  "hud": {
+    "hopsLeft": "Sprünge übrig",
+    "charts": "Karten"
+  },
+  "game": {
+    "skyAria": "Sternenklarer Nachthimmel",
+    "intro": "Springe die gepunkteten Bahnen entlang. Zeichne eine der Kartenfiguren exakt von Anfang bis Ende nach, um sie am Himmel zu enthüllen.",
+    "star": {
+      "plain": "Stern {n}",
+      "here": "Stern {n}, du bist hier",
+      "reach": "Stern {n}, hierher springen"
+    },
+    "chart": {
+      "found": "Karte: {name}, gefunden",
+      "unknown": "Karte: unbekannte Figur",
+      "find": "Finde diese Figur"
+    },
+    "winTitle": "Der Himmel ist kartiert",
+    "winDetail": {
+      "one": "Alle drei Sternbilder nachgezeichnet, {count} Sprung übrig.",
+      "other": "Alle drei Sternbilder nachgezeichnet, {count} Sprünge übrig."
+    },
+    "loseTitle": "Der Morgen graut",
+    "loseDetail": {
+      "one": "Keine Sprünge mehr, und {count} Sternbild ist noch verborgen.",
+      "other": "Keine Sprünge mehr, und {count} Sternbilder sind noch verborgen."
+    }
+  },
+  "figName": {
+    "lasso": "Das Lasso",
+    "rattler": "Die Klapperschlange",
+    "spur": "Der Sporn",
+    "canteen": "Die Feldflasche",
+    "saddle": "Der Sattel"
+  },
+  "figTraced": {
+    "lasso": "Du hast das Lasso nachgezeichnet. Karte erhalten.",
+    "rattler": "Du hast die Klapperschlange nachgezeichnet. Karte erhalten.",
+    "spur": "Du hast den Sporn nachgezeichnet. Karte erhalten.",
+    "canteen": "Du hast die Feldflasche nachgezeichnet. Karte erhalten.",
+    "saddle": "Du hast den Sattel nachgezeichnet. Karte erhalten."
+  }
+}

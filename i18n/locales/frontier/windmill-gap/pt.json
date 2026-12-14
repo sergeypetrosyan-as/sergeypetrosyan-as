@@ -1,0 +1,39 @@
+{
+  "how": "Arraste a mira sobre as pás e solte para atirar uma pedrinha. Ela só chega 0,9 s depois, então mire onde haverá uma brecha, não onde ela está agora. Dois arremessos limpos vencem uma velocidade das pás; vença as cinco.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar",
+        "← ↑ ↓ →"
+      ],
+      "action": "Mirar"
+    },
+    {
+      "keys": [
+        "Soltar",
+        "Espaço"
+      ],
+      "action": "Atirar a pedrinha"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Velocidade das pás",
+    "passes": "Arremessos limpos",
+    "pebbles": "Pedrinhas"
+  },
+  "game": {
+    "throw": "Atirar",
+    "hint": "Arraste para mirar, solte para atirar. Chega em 0,9 s.",
+    "struck": "Acertou uma pá",
+    "through": "Pela brecha",
+    "speedUp": "As pás aceleram",
+    "winTitle": "O moinho é seu",
+    "winDetail": {
+      "one": "Todas as velocidades vencidas com {count} pedrinha de sobra.",
+      "many": "Todas as velocidades vencidas com {count} pedrinhas de sobra.",
+      "other": "Todas as velocidades vencidas com {count} pedrinhas de sobra."
+    },
+    "loseTitle": "Sem pedrinhas",
+    "loseDetail": "Você chegou à velocidade {level} de {total}."
+  }
+}

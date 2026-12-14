@@ -1,0 +1,45 @@
+{
+  "how": "Durchquere die Dünen bis zum Brunnen. Der Sturm schränkt deine Sicht ein; entzünde ein Leuchtfeuer, damit der Boden darum herum dauerhaft sichtbar bleibt.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "→",
+        "↓"
+      ],
+      "action": "Gehen (oder neben dich tippen)"
+    },
+    {
+      "keys": [
+        "Leertaste",
+        "B"
+      ],
+      "action": "Leuchtfeuer entzünden"
+    }
+  ],
+  "hud": {
+    "dune": "Düne",
+    "water": "Wasser",
+    "sight": "Sicht",
+    "well": "Brunnen"
+  },
+  "game": {
+    "mapAria": "Dünenkarte",
+    "beacon": {
+      "one": "Leuchtfeuer entzünden (noch {count})",
+      "other": "Leuchtfeuer entzünden (noch {count})"
+    },
+    "hint": "Geh mit den Pfeiltasten oder tippe neben dich. Dunklen Boden verbirgt der Sturm; beleuchteter bleibt sichtbar. Der ★ ist der Brunnen.",
+    "winTitle": "Endlich Wasser",
+    "winDetail": {
+      "one": "Du hast {count} Düne durchquert und jeden Brunnen erreicht.",
+      "other": "Du hast {count} Dünen durchquert und jeden Brunnen erreicht."
+    },
+    "loseTitle": "Der Sturm siegt",
+    "loseDetail": {
+      "one": "Düne {dune}: Dein Wasser ging {count} Feld vor dem Brunnen aus.",
+      "other": "Düne {dune}: Dein Wasser ging {count} Felder vor dem Brunnen aus."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "how": "Studia il fuorilegge sul manifesto: cappello, occhi, bocca, barba e ogni segno. Quando il manifesto viene tolto, tocca lo stesso uomo nella fila di sosia.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Indica il fuorilegge"
+    },
+    {
+      "keys": [
+        "Pronto"
+      ],
+      "action": "Togli il manifesto prima"
+    }
+  ],
+  "hud": {
+    "poster": "Manifesto",
+    "caught": "Presi",
+    "mistakesLeft": "Errori rimasti"
+  },
+  "game": {
+    "ready": "L’ho memorizzato",
+    "wanted": "RICERCATO",
+    "reward": "Taglia: ${amount}",
+    "suspect": "Sospettato {n}",
+    "him": "È lui",
+    "study": "Studia il volto. Il manifesto viene tolto tra {sec} s.",
+    "which": "Chi era sul manifesto?",
+    "right": "È lui il fuorilegge.",
+    "wrong": "Uomo sbagliato. Il fuorilegge è segnato con una stella.",
+    "winTitle": "Occhio di falco, marshal",
+    "winDetail": {
+      "one": "Hai riconosciuto {right} fuorilegge su {count} nella fila.",
+      "many": "Hai riconosciuto {right} fuorilegge su {count} nella fila.",
+      "other": "Hai riconosciuto {right} fuorilegge su {count} nella fila."
+    },
+    "loseTitle": "Il fuorilegge la fa franca",
+    "loseDetail": {
+      "one": "Hai indicato {count} fuorilegge prima del secondo errore.",
+      "many": "Hai indicato {count} fuorilegge prima del secondo errore.",
+      "other": "Hai indicato {count} fuorilegge prima del secondo errore."
+    }
+  }
+}

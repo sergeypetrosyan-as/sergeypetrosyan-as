@@ -1,0 +1,73 @@
+{
+  "how": "매일 아침 소 떼의 속도를 고르세요: 걷기, 속보, 강행. 빠를수록 더 멀리 가지만 체력과 물을 더 쓰고, 폭풍과 더위는 상황을 더 나쁘게 만듭니다. 열흘 안에 70마리 이상을 데리고 시장 이정표에 도착하세요.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "오늘의 속도 고르기"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "걷기 / 속보 / 강행"
+    }
+  ],
+  "hud": {
+    "day": "일차",
+    "herd": "소 떼"
+  },
+  "game": {
+    "day": "{day}일차",
+    "gain": {
+      "other": "+{count}마일"
+    },
+    "cost": "체력 {str}, 물 {water}",
+    "intro": "{keep}마리 이상으로 {goal}마일 지점에 도착하세요. 아래 숫자는 속도별 오늘의 결과입니다.",
+    "log": {
+      "other": "{day}일차: {pace}. {count}마일 이동."
+    },
+    "winTitle": "해 지기 전 시장 도착",
+    "winDetail": {
+      "other": "{miles}마일, {count}마리."
+    },
+    "loseTitle": "소 떼가 닿지 못했다",
+    "tooFew": {
+      "other": "살아남은 소는 {count}마리뿐. {keep}마리가 필요했습니다."
+    },
+    "tooSlow": {
+      "other": "{count}마일 중 {miles}마일. 상인들은 떠났습니다."
+    }
+  },
+  "pace": {
+    "walk": "걷기",
+    "trot": "속보",
+    "push": "강행"
+  },
+  "ground": {
+    "river": "강",
+    "dry": "건조",
+    "pass": "고개"
+  },
+  "weather": {
+    "fair": "맑음",
+    "heat": "폭염",
+    "storm": "폭풍"
+  },
+  "meter": {
+    "miles": "마일 /{goal}",
+    "herd": "소 떼",
+    "strength": "체력",
+    "water": "물"
+  },
+  "note": {
+    "stampede": "광란 질주 -8.",
+    "tired": "지친 소 떼 -3.",
+    "collapse": "탈진 -6.",
+    "thirst": "갈증 -10."
+  }
+}

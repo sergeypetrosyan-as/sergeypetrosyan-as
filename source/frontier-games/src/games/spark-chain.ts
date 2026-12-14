@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance } from '../core/types';
 
@@ -49,7 +50,7 @@ export default function sparkChain(ctx: Ctx): Instance {
     const best = Math.max(...cands.map((q) => q.lit));
     target = Math.max(2, Math.min(cfg.target, best)); phase = 'aim'; pause = 0; won = false; hud();
   }
-  function hud(): void { ctx.hud('Level', `${level}/${LEVELS.length}`); ctx.hud('Lit', `${lit(dots)}/${target}`); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.level', `${level}/${LEVELS.length}`); ctx.hud('hud.lit', `${lit(dots)}/${target}`); ctx.hud('common:score', score); }
   /** The one player action: drop the spark. */
   function tap(x: number, y: number): void {
     if (ctx.finished || phase !== 'aim') return;
@@ -61,8 +62,8 @@ export default function sparkChain(ctx: Ctx): Instance {
     if (phase === 'result') {
       pause -= dt;
       if (pause <= 0) {
-        if (!won) { ctx.finish({ result: 'lose', score, title: 'The chain fizzled', detail: `Level ${level}: ${lit(dots)} kegs lit, ${target} needed.` }); return; }
-        if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'The whole field went up', detail: `All ${LEVELS.length} fields lit.` }); return; }
+        if (!won) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { level, count: lit(dots), target } }); return; }
+        if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
         level++; startLevel();
       }
       return;
@@ -77,10 +78,10 @@ export default function sparkChain(ctx: Ctx): Instance {
   function draw(): void {
     g.fillStyle = c.night; g.fillRect(0, 0, 480, 640);
     g.strokeStyle = c.ember; g.lineWidth = 3; g.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
-    g.fillStyle = c.bone; g.font = '700 20px "Zilla Slab", serif'; g.textAlign = 'center';
-    g.fillText(phase === 'aim' ? 'Tap once to drop the spark' : phase === 'burn' ? 'Watch the chain' : won ? 'Field lit' : 'Not enough lit', 240, 36);
-    g.fillStyle = c.ash; g.font = '600 15px "Zilla Slab", serif';
-    g.fillText(`Light ${target} of ${LEVELS[level - 1].n} kegs`, 240, 62);
+    g.fillStyle = c.bone; g.font = canvasFont('700 20px "Zilla Slab", serif'); g.textAlign = 'center';
+    g.fillText(ctx.t(phase === 'aim' ? 'game.aim' : phase === 'burn' ? 'game.watch' : won ? 'game.fieldLit' : 'game.notEnough'), 240, 36);
+    g.fillStyle = c.ash; g.font = canvasFont('600 15px "Zilla Slab", serif');
+    g.fillText(ctx.t('game.goal', { target, count: LEVELS[level - 1].n }), 240, 62);
     for (const d of dots) {
       if (d.s === 1) {
         const r = radius(d);

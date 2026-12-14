@@ -1,0 +1,44 @@
+{
+  "how": "Präg dir den Gesetzlosen auf dem Steckbrief ein: Hut, Augen, Mund, Bart und jedes Merkmal. Wenn der Steckbrief abgenommen wird, tippe denselben Mann in der Reihe der Doppelgänger an.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Gesetzlosen wählen"
+    },
+    {
+      "keys": [
+        "Bereit"
+      ],
+      "action": "Steckbrief früher abnehmen"
+    }
+  ],
+  "hud": {
+    "poster": "Steckbrief",
+    "caught": "Gefasst",
+    "mistakesLeft": "Fehler übrig"
+  },
+  "game": {
+    "ready": "Ich hab ihn mir gemerkt",
+    "wanted": "GESUCHT",
+    "reward": "Belohnung: ${amount}",
+    "suspect": "Verdächtiger {n}",
+    "him": "Er",
+    "study": "Präg dir das Gesicht ein. Der Steckbrief kommt in {sec} s ab.",
+    "which": "Wer war auf dem Steckbrief?",
+    "right": "Das ist der Gesetzlose.",
+    "wrong": "Falscher Mann. Der Gesetzlose ist mit einem Stern markiert.",
+    "winTitle": "Scharfe Augen, Marshal",
+    "winDetail": {
+      "one": "Du hast {right} von {count} Gesetzlosen aus der Reihe gepickt.",
+      "other": "Du hast {right} von {count} Gesetzlosen aus der Reihe gepickt."
+    },
+    "loseTitle": "Der Gesetzlose reitet davon",
+    "loseDetail": {
+      "one": "Vor dem zweiten Fehlgriff hast du {count} Gesetzlosen erkannt.",
+      "other": "Vor dem zweiten Fehlgriff hast du {count} Gesetzlose erkannt."
+    }
+  }
+}

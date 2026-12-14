@@ -1,0 +1,952 @@
+{
+  "meta": {
+    "title": "GHOST SIGNAL",
+    "description": "GHOST SIGNAL : un thriller policier cyberpunk. Reconstituez une nuit contestée à partir de fragments de mémoire, de dépositions et de preuves qui se contredisent. L’un des souvenirs est un faux."
+  },
+  "ui": {
+    "fatal": {
+      "title": "Signal perdu",
+      "text": "Impossible d’ouvrir le dossier. Réinitialiser les données sauvegardées règle généralement le problème.",
+      "reset": "Réinitialiser les données"
+    },
+    "dialog": "Dialogue",
+    "skip": "Aller à l’enquête",
+    "header": {
+      "night": "Nuit",
+      "sources": "Sources",
+      "sourcesOf": "sur {total}",
+      "openConflicts": "Conflits ouverts",
+      "help": "Aide",
+      "menu": "Menu",
+      "mainSections": "Sections principales",
+      "openCount": ", ouverts : "
+    },
+    "sound": {
+      "muteAria": "Couper le son (M)",
+      "unmuteAria": "Rétablir le son (M)",
+      "mutedToast": "Son coupé.",
+      "onToast": "Son activé."
+    },
+    "tabs": {
+      "scene": "Scène",
+      "log": "Journal des preuves",
+      "board": "Tableau d’enquête",
+      "reconstruct": "Reconstitution",
+      "contradictions": "Contradictions",
+      "conclude": "Conclusion"
+    },
+    "toast": {
+      "collected": "Recueilli : {title}",
+      "contradiction": "Contradiction : {text}"
+    },
+    "kinds": {
+      "log": "Journal machine",
+      "physical": "Objet",
+      "forensic": "Résultat de labo",
+      "document": "Document",
+      "fragment": "Fragment de mémoire",
+      "testimony": "Déposition"
+    },
+    "flags": {
+      "refuted": "Réfutée par une preuve solide",
+      "refutes": {
+        "one": "Réfute {count} source",
+        "many": "Réfute {count} sources",
+        "other": "Réfute {count} sources"
+      },
+      "inConflict": "En conflit",
+      "inConflictCount": "En conflit : {count}",
+      "resolved": "Résolue",
+      "hard": "Source solide",
+      "soft": "Source fragile",
+      "logged": "Consignée",
+      "locked": "Verrouillée",
+      "onBoard": "Sur le tableau",
+      "canonical": "Canonique",
+      "associationOnly": "Simple association",
+      "contradictionResolved": "Contradiction résolue",
+      "confirmed": "Confirmé : {rule} ({id})"
+    },
+    "claimsNone": "Aucune affirmation lisible par la machine. À prendre comme contexte.",
+    "notLogged": "Non consignée",
+    "scene": {
+      "goTo": "Aller à",
+      "goToAria": "Aller à un lieu",
+      "sideAria": "Briefing de la nuit et cette pièce",
+      "cam": "Cam. {n}",
+      "opensNight": "Ouvre la nuit {n}",
+      "verbs": {
+        "talk": "Parler à",
+        "lore": "Regarder",
+        "decision": "Décider",
+        "evidence": "Examiner"
+      },
+      "briefTitle": "Nuit {n} : {title}",
+      "tonight": "Cette nuit",
+      "finalNight": "Dernière nuit",
+      "finalGoal": "Complétez la reconstitution, puis déposez une conclusion. Le Magistrat ne note pas avec indulgence.",
+      "goalDone": " (fait)",
+      "goalOpen": " (en cours)",
+      "closeDay": "Clore la journée",
+      "openReconstruction": "Ouvrir la reconstitution",
+      "inRoom": "Dans cette pièce"
+    },
+    "log": {
+      "title": "Journal des preuves",
+      "count": "Sources consignées : {count} sur {total}. Ouvrez une ligne pour lire l’entrée complète.",
+      "filters": {
+        "all": "Tout",
+        "evidence": "Objets et journaux",
+        "fragment": "Fragments de mémoire",
+        "testimony": "Dépositions"
+      },
+      "showAria": "Afficher",
+      "searchLabel": "Rechercher dans le journal",
+      "searchPlaceholder": "Rechercher titres et texte",
+      "noMatch": "Rien ne correspond à cette recherche.",
+      "empty": "Votre journal est vide. Examinez quelque chose dans la scène.",
+      "hard": "solide",
+      "soft": "fragile",
+      "rowSub": "{kind}, {reliability}. Lieu : {where}."
+    },
+    "board": {
+      "title": "Tableau d’enquête",
+      "intro": "Choisissez deux éléments, puis reliez-les. Un lien appuyé par l’une des sept règles est marqué comme confirmé. Chaque contradiction figure aussi sous Contradictions, reliée ou non.",
+      "linkPair": "Relier la paire choisie",
+      "pickTwo": "Choisissez deux éléments ({count} sur 2)",
+      "clearSelection": "Effacer la sélection",
+      "openConflicts": {
+        "one": "{n} conflit ouvert",
+        "many": "{n} conflits ouverts",
+        "other": "{n} conflits ouverts"
+      },
+      "links": {
+        "one": "{n} lien",
+        "many": "{n} liens",
+        "other": "{n} liens"
+      },
+      "pinConflicts": {
+        "one": "{count} conflit",
+        "many": "{count} conflits",
+        "other": "{count} conflits"
+      },
+      "pinLinks": {
+        "one": "{count} lien",
+        "many": "{count} liens",
+        "other": "{count} liens"
+      },
+      "sceneGroup": "La scène",
+      "empty": "Rien sur le tableau pour l’instant. Les preuves consignées apparaissent ici.",
+      "selectedAria": "Éléments sélectionnés",
+      "selected": "Sélection : {n}",
+      "readFull": "Lire l’entrée complète",
+      "linksTitle": "Liens",
+      "with": "avec",
+      "removeLink": "Supprimer le lien"
+    },
+    "recon": {
+      "title": "Reconstitution",
+      "intro": "Placez un fragment de mémoire dans chaque créneau. Un fragment ne va que dans le créneau dont la fenêtre contient son horodatage. Le tableau confronte chaque fragment placé à toutes les preuves solides que vous détenez.",
+      "valid": "La reconstitution tient : tous les créneaux clés sont remplis et rien sur le tableau ne contredit quoi que ce soit.",
+      "conflicts": {
+        "one": "{count} contradiction sur le tableau. Retirez ou remplacez le fragment en conflit.",
+        "many": "{count} contradictions sur le tableau. Retirez ou remplacez le fragment en conflit.",
+        "other": "{count} contradictions sur le tableau. Retirez ou remplacez le fragment en conflit."
+      },
+      "keyEmpty": "Les quatre créneaux clés attendent encore des fragments.",
+      "keyUnverified": "Un créneau clé contient un fragment auquel la chronologie ne peut pas encore se fier.",
+      "conflictsWith": {
+        "one": "En conflit avec {count} source",
+        "many": "En conflit avec {count} sources",
+        "other": "En conflit avec {count} sources"
+      },
+      "holds": "Tient",
+      "unverified": "Pas encore vérifié",
+      "empty": "Vide",
+      "window": "De {from} à {to}",
+      "keySlot": "Créneau clé",
+      "read": "Lire",
+      "clearSlot": "Vider le créneau",
+      "placeHere": "Placer ici le fragment choisi",
+      "noFragment": "Aucun fragment",
+      "tray": "Plateau des fragments",
+      "trayHintSelected": "Choisissez maintenant le créneau en surbrillance.",
+      "trayHint": "Choisissez un fragment, puis son créneau.",
+      "recorded": "Enregistré à {time}. Va dans : {slot}.",
+      "noSlot": "aucun créneau",
+      "select": "Choisir",
+      "selectedBtn": "Choisi",
+      "trayEmpty": "Aucun fragment de mémoire consigné pour l’instant.",
+      "boardContradicts": "Ce que le tableau contredit"
+    },
+    "contra": {
+      "title": "Contradictions",
+      "intro": "Sept règles fixes comparent chaque paire de sources que vous détenez. Rien ici n’est aléatoire. Une preuve solide l’emporte sur une source fragile ; deux sources fragiles en désaccord vous disent seulement que l’une d’elles ment.",
+      "rulesSummary": "Les sept règles",
+      "empty": "Aucune contradiction ouverte. Soit tout le monde est honnête, soit vous n’avez pas assez consigné.",
+      "showResolved": {
+        "one": "Afficher {count} résolue",
+        "many": "Afficher {count} résolues",
+        "other": "Afficher {count} résolues"
+      },
+      "verdictResolved": "Résolue. Une déposition a été retirée.",
+      "verdictRefuted": "{title} est réfuté : les preuves solides disent autre chose.",
+      "softFallback": "La source fragile",
+      "verdictDisputed": "Contestée. Les deux sources sont fragiles, donc l’une d’elles est fausse.",
+      "hardKind": "Solide, {kind}",
+      "softKind": "Fragile, {kind}",
+      "against": "contre"
+    },
+    "conclude": {
+      "filedTitle": "Dossier déposé",
+      "filedText": "Le Magistrat a entendu votre conclusion.",
+      "readEnding": "Lire la fin",
+      "newCase": "Ouvrir une nouvelle enquête",
+      "title": "Conclusion",
+      "draftEarly": "Vous pouvez rédiger une conclusion dès maintenant, mais le Magistrat ne l’entendra que la troisième nuit.",
+      "intro": "Répondez à trois questions et citez les sources qui prouvent chaque réponse. Le Magistrat vérifie les réponses, les preuves et votre reconstitution.",
+      "who": "Qui ?",
+      "how": "Comment ?",
+      "why": "Pourquoi ?",
+      "cite": "Citez vos sources ({count} sur {max})",
+      "logEmpty": "Votre journal est vide.",
+      "runCheck": "Lancer la vérification du Magistrat",
+      "file": "Déposer la conclusion",
+      "reportTitle": "Vérification du Magistrat",
+      "reportPreview": "Un aperçu. Rien n’a été déposé.",
+      "supported": "{label} : étayé",
+      "notSupported": "{label} : non étayé",
+      "labels": {
+        "culprit": "Coupable",
+        "mechanism": "Mécanisme",
+        "motive": "Mobile",
+        "reconstruction": "Reconstitution",
+        "lawfulness": "Légalité du grand livre"
+      },
+      "hintBoardContradicts": "Le tableau se contredit lui-même.",
+      "hintFillKeys": "Remplissez les quatre créneaux clés avec des fragments qui tiennent.",
+      "hintLawfulness": "Le grand livre vient d’un déchiffrement au marché noir. La défense le découvrira.",
+      "culprits": {
+        "none": "Personne : il s’est tué lui-même"
+      },
+      "mechanisms": {
+        "self-overload": "Roque a surchargé sa propre station",
+        "sabotage-restore": "Le protecteur a été saboté et le pic du rétablissement l’a tué",
+        "blackout-strike": "Une attaque directe à l’instant où la lumière s’est éteinte"
+      },
+      "motives": {
+        "inheritance-money": "L’argent : la vente à Corvane",
+        "cover-smuggling": "Couvrir un arrangement de contrebande",
+        "stolen-grief": "Le deuil : quelque chose qu’on a pris au tueur",
+        "despair": "Le désespoir"
+      }
+    },
+    "sheet": {
+      "photoAlt": "Photographie : {title}",
+      "found": "Lieu",
+      "recorded": "Enregistré",
+      "type": "Type",
+      "reliability": "Fiabilité",
+      "hardReliability": "Solide : fait autorité",
+      "softReliability": "Fragile : peut être erronée ou falsifiée",
+      "claimsTitle": "Ce qu’elle affirme",
+      "contradictionsTitle": "Contradictions",
+      "conWith": "{rule} avec",
+      "conResolved": " (résolue)"
+    },
+    "hotspot": {
+      "observation": "Observation, non consignée",
+      "alreadyLogged": "Déjà dans votre journal des preuves.",
+      "bleed": "Saigner l’ICE avec un déchiffreur du marché noir (illégal, tout de suite)",
+      "subpoena": "Déposer une réquisition (légal, arrive la troisième nuit)",
+      "collect": "Recueillir et consigner",
+      "notAvailable": "Pas encore disponible",
+      "cannotReach": "Vous ne pouvez pas encore y accéder.",
+      "taintWarning": "Un grand livre saigné est entaché. S’il finit dans votre dossier, la défense découvrira comment vous l’avez obtenu."
+    },
+    "talk": {
+      "roleLine": "{role}. Interrogatoire : {place}.",
+      "hint": "Appuyez sur 1 à 9 pour choisir une réponse. Échap met fin à l’interrogatoire.",
+      "aria": "Interrogatoire de {name}"
+    },
+    "chapter": {
+      "nightWord": {
+        "1": "un",
+        "2": "deux",
+        "3": "trois"
+      },
+      "title": "Nuit {word} : {title}",
+      "begin": "Commencer la nuit {word}"
+    },
+    "closeDay": {
+      "title": "Clore la journée ?",
+      "text": "La nuit {n} s’achève. Vous gardez tout ce que vous détenez, mais le monde continue : de nouveaux lieux s’ouvrent et les dépositions changent.",
+      "notYet": "Pas encore"
+    },
+    "submit": {
+      "title": "Déposer la conclusion",
+      "text": "Vous allez dire au Magistrat que {name} est responsable. Impossible de revenir en arrière.",
+      "noOne": "personne",
+      "incomplete": "Vos réponses sont incomplètes. Le Magistrat le remarquera.",
+      "motherLegend": "Le souvenir retrouvé d’Ilse Voss : qu’en faire ?",
+      "mother": {
+        "return": "Le rendre à Linnea Voss. Il lui appartient.",
+        "seal": "Le mettre sous scellés. La procédure, c’est la procédure.",
+        "release": "Le rendre public. Que la ville entende ce qu’elle a vendu."
+      },
+      "fileIt": "Déposer"
+    },
+    "ending": {
+      "canonical": "Ceci est la fin canonique.",
+      "choicesTitle": "Ce que vos choix ont laissé derrière eux",
+      "found": "Fins découvertes : {count} sur {total}.",
+      "stillOut": "La fin canonique vous attend encore si vous ne l’avez pas trouvée.",
+      "readCaseFile": "Lire le dossier",
+      "titleScreen": "Écran titre"
+    },
+    "help": {
+      "title": "Comment jouer",
+      "intro": "Un homme est mort dans une chambre forte et quatre personnes se souviennent de la nuit différemment. Visitez les lieux, examinez et recueillez des preuves, interrogez les gens et reconstituez la chronologie. Le jeu ne devine jamais : il applique sept règles fixes à ce que vous détenez.",
+      "sourcesTitle": "Sources",
+      "sources": "Les sources solides (journaux, objets, résultats de labo) font autorité. Les sources fragiles (fragments de mémoire, dépositions) peuvent mentir ou être falsifiées. Une source solide en désaccord avec une source fragile la réfute. Deux sources fragiles en désaccord vous disent seulement que l’une est fausse.",
+      "reconTitle": "La reconstitution",
+      "recon": "Placez un fragment dans chaque créneau. Un fragment ne va que dans le créneau qui contient son horodatage. Les quatre créneaux clés doivent contenir des fragments qui résistent à toutes vos sources solides.",
+      "conclusionTitle": "La conclusion",
+      "conclusion": "La troisième nuit, dites qui l’a fait, comment et pourquoi, et citez les sources qui prouvent chaque réponse. Les accusations erronées ont des conséquences. Il y a cinq fins.",
+      "rulesTitle": "Les règles",
+      "keysTitle": "Touches",
+      "keys": {
+        "focusKeys": "Tab, Shift+Tab",
+        "focus": "Déplacer le focus",
+        "activateKeys": "Enter, Space",
+        "activate": "Activer",
+        "sectionsKeys": "1 à 6",
+        "sections": "Changer de section",
+        "replyKeys": "1 à 9 en interrogatoire",
+        "reply": "Choisir une réponse",
+        "closeKeys": "Esc",
+        "close": "Fermer le panneau du dessus",
+        "muteKeys": "M",
+        "mute": "Couper ou rétablir le son",
+        "helpKeys": "?",
+        "help": "Cette aide"
+      }
+    },
+    "settings": {
+      "volume": "Volume",
+      "mute": "Couper tout le son (M)",
+      "textSize": "Taille du texte",
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "quality": "Qualité visuelle",
+      "low": "Basse",
+      "high": "Haute",
+      "lowHint": "Pluie plus légère, sans grain ni gouttes sur la vitre. Idéal pour les téléphones.",
+      "highHint": "Pluie complète, gouttes, grain et frange chromatique.",
+      "qualityNote": "La qualité règle la densité de la pluie, le flou, le grain, les reflets et les gouttes sur la vitre. La qualité basse garde les téléphones fluides.",
+      "reducedMotion": "Réduire les animations (scène fixe : ni pluie en mouvement, ni scintillement, ni vapeur)",
+      "highContrast": "Contraste élevé"
+    },
+    "gallery": {
+      "title": "Fins découvertes : {count} sur {total}",
+      "notFound": "Pas encore découverte",
+      "playAgain": "Rejouez et faites d’autres choix.",
+      "aria": "Fins"
+    },
+    "confirm": {
+      "cancel": "Annuler",
+      "newTitle": "Commencer une nouvelle enquête ?",
+      "newText": "Votre dossier actuel sera remplacé. Les fins découvertes et vos réglages sont conservés.",
+      "newYes": "Recommencer"
+    },
+    "title": {
+      "aria": "Écran titre de Ghost Signal",
+      "tagline": "Les souvenirs mentent. Les horodatages, jamais.",
+      "caseLine": "{case}, Kestrel Bay, le {date}",
+      "continue": "Reprendre l’enquête",
+      "newCase": "Nouvelle enquête",
+      "endings": "Fins découvertes ({count} sur {total})",
+      "foot": "Bureau des événements enregistrés, kit de terrain 7"
+    },
+    "photo": {
+      "interviewRecord": "Procès-verbal",
+      "feed": "Enreg. {who}",
+      "dockCam": "Cam quai 2"
+    }
+  },
+  "case": {
+    "name": "L’incendie Halcyon",
+    "intro": [
+      "La ville garde ce dont vous vous souvenez. Contre paiement, elle garde aussi ce que vous auriez voulu vivre.",
+      "L’inspecteur Noor Halvard, du Bureau des événements enregistrés, a sur les bras un archiviste mort, une station grillée et une pile de souvenirs qui ne s’accordent pas.",
+      "Les horodatages d’abord. Les sentiments coûtent moins cher."
+    ],
+    "people": {
+      "quill": {
+        "role": "Associée",
+        "blurb": "Copropriétaire de Halcyon. Vive, fatiguée, riche sur le papier. Veut l’accord avec Corvane."
+      },
+      "brisk": {
+        "role": "Chef de la sécurité de nuit",
+        "blurb": "Ancien flic du port. Tient la guérite, les clés et quelques arrangements privés."
+      },
+      "voss": {
+        "role": "Archiviste apprentie",
+        "blurb": "Apprentie de Roque depuis six ans. Précise, la voix douce, jamais sans son cordon de badge."
+      },
+      "pell": {
+        "role": "Agente d’entretien de nuit",
+        "blurb": "Soixante et un ans. Lave les sols de Halcyon depuis avant que l’endroit ait un nom."
+      },
+      "roque": {
+        "role": "Victime",
+        "blurb": "Cofondateur et archiviste. Retrouvé mort dans la Chambre froide à côté d’une station d’enregistrement grillée."
+      }
+    },
+    "locations": {
+      "lobby": {
+        "name": "Hall de Halcyon",
+        "floor": "Rez-de-chaussée",
+        "blurb": "Du marbre mouillé, une guérite de sécurité derrière une vitre et un panneau de relais du réseau qui ronronne tout seul."
+      },
+      "office": {
+        "name": "Bureau de Roque",
+        "floor": "Niveau 3",
+        "blurb": "Un bureau plus vieux que l’immeuble, un berceau mémoriel, un coffre qui coûte plus cher que le bureau."
+      },
+      "vault": {
+        "name": "La Chambre froide",
+        "floor": "Sous-sol B2",
+        "blurb": "Du givre sur les rayonnages. Une station d’enregistrement grillée. Une silhouette à la craie qui n’est pas de la craie."
+      },
+      "annex": {
+        "name": "Annexe des archives",
+        "floor": "Niveau 2",
+        "blurb": "Des étagères d’arriérés et une haute fenêtre face au Mystical Western d’Undertow Street."
+      },
+      "dock": {
+        "name": "Quai de chargement",
+        "floor": "Rez-de-chaussée, arrière",
+        "blurb": "Un rideau métallique, une console à clé et la pluie qui entre de biais."
+      },
+      "bar": {
+        "name": "The Sump Lantern",
+        "floor": "Rue",
+        "blurb": "Un bar aménagé dans un collecteur d’égout. Tout le monde paie en liquide et personne ne se souvient de rien."
+      }
+    },
+    "hotspots": {
+      "hs-door-ledger": {
+        "label": "Registre de la porte"
+      },
+      "hs-relay": {
+        "label": "Panneau du relais réseau"
+      },
+      "hs-booth-recorder": {
+        "label": "Enregistreur de la guérite"
+      },
+      "hs-booth-loop": {
+        "label": "Terminal : patchs caméra",
+        "locked": "Le terminal exige la clé du chef. Brisk ne l’a pas proposée."
+      },
+      "hs-booth-badge": {
+        "label": "Terminal : badges des portes",
+        "locked": "Le terminal exige la clé du chef. Brisk ne l’a pas proposée."
+      },
+      "hs-cradle": {
+        "label": "Berceau mémoriel"
+      },
+      "hs-wire": {
+        "label": "Terminal du bureau"
+      },
+      "hs-safe": {
+        "label": "Coffre mural",
+        "locked": "Le coffre est scellé par un ICE de qualité Corvane. Il ne fait pas encore partie de l’inventaire de cette nuit."
+      },
+      "hs-photo": {
+        "label": "Photographie encadrée",
+        "examine": "Un jeune Roque et une jeune Quill devant une chambre froide, sous une enseigne peinte à la main : HALCYON, MEMORIES KEPT. Entre eux, une troisième personne a été découpée aux ciseaux, si proprement que la coupe est le seul bord net. Halvard : « Dans cet immeuble, tout le monde retouche quelque chose. »"
+      },
+      "hs-rig": {
+        "label": "Station grillée"
+      },
+      "hs-fuse": {
+        "label": "Panneau du protecteur"
+      },
+      "hs-b2-cam": {
+        "label": "Caméra du couloir"
+      },
+      "hs-blackbox": {
+        "label": "Boîte noire de la station",
+        "locked": "Le labo a encore la boîte noire. Demain soir."
+      },
+      "hs-roque-reader": {
+        "label": "Lecteur d’implant",
+        "locked": "L’implant de Roque est sous scellés en attendant le légiste. Le labo l’ouvrira la troisième nuit."
+      },
+      "hs-chalk": {
+        "label": "Sol marqué",
+        "examine": "Une silhouette pâle sur le sol givré, là où gisait Roque, avec une traînée là où l’on a arraché la fiche. Les rayonnages autour sont étiquetés par décennie. Quelqu’un a posé son manteau sur l’étagère la plus proche, puis l’a repris. Halvard : « Une pièce se souvient autrement que les gens qui s’y trouvent. »"
+      },
+      "hs-annex-sign": {
+        "label": "Fenêtre et circuit de l’enseigne"
+      },
+      "hs-locker": {
+        "label": "Casier à outils"
+      },
+      "hs-dock-cam": {
+        "label": "Boîtier caméra du quai",
+        "locked": "Le boîtier de la caméra répond aux identifiants du chef. Brisk ne les a pas proposés."
+      },
+      "hs-dock-console": {
+        "label": "Console à clé",
+        "examine": "Une console en acier avec une seule fente pour la clé du quai. Une empreinte de pouce fraîche et humide sur le boîtier. La clé est dans sa fente, mais le journal de la console indique qu’elle en est sortie deux fois cette nuit. Halvard : « Une clé qui quitte deux fois sa fente, c’est une histoire à deux personnages. »"
+      },
+      "hs-receipt": {
+        "label": "La caisse à tickets"
+      }
+    },
+    "chapters": {
+      "1": {
+        "title": "Silence radio",
+        "brief": "3 novembre 2091, 00:41. Pluie. La Bourse mémorielle Halcyon a un cofondateur mort dans son sous-sol, un avocat sur chaque palier et un acheteur qui attend vendredi. La Bourse veut qu’on parle de suicide. Vous voulez qu’on parle juste. Commencez par la pièce, le réseau et les gens qui étaient dans l’immeuble. Les horodatages d’abord.",
+        "close": "La première nuit se referme sur plus de questions que de portes. Trois personnes vous ont menti dès la première heure, ce qui est à peu près la moyenne à Kestrel Bay. Le labo promet la boîte noire de la station pour demain soir."
+      },
+      "2": {
+        "title": "Signal fantôme",
+        "brief": "La boîte noire est revenue du labo. L’Annexe et le quai vous sont ouverts. Quelque chose cloche encore dans cette soirée : ceux qui disent avoir été quelque part le disent avec trop d’aisance. Trouvez le souvenir trop beau pour être vrai.",
+        "close": "La reconstitution n’est plus une théorie. Vous savez quel souvenir ment. Il vous faut maintenant le mobile, et une chronologie qui résiste à un magistrat."
+      },
+      "3": {
+        "title": "La reconstitution",
+        "brief": "Le labo a ouvert l’implant de Roque. Un mandat a débloqué le terminal de la guérite et le coffre. The Sump Lantern vous est ouvert. Remplissez la chronologie créneau par créneau, puis déposez une conclusion que le Magistrat ne pourra pas démonter."
+      }
+    },
+    "goals": {
+      "g1-door": "Lire le registre de la porte d’entrée",
+      "g1-power": "Lire le journal du relais réseau",
+      "g1-rig": "Examiner la station grillée",
+      "g1-fuse": "Examiner le panneau du protecteur de surtension",
+      "g1-cam": "Trouver le trou de la caméra du B2",
+      "g1-quill": "Recueillir la déposition de Mara Quill",
+      "g1-brisk": "Recueillir la déposition de Teodor Brisk",
+      "g1-decide": "Décider comment traiter Brisk au sujet du trou de la caméra",
+      "g2-box": "Lire la boîte noire de la station",
+      "g2-sign": "Vérifier le circuit de l’enseigne Mystical Western dans l’Annexe",
+      "g2-voss": "Interroger Linnea Voss",
+      "g2-feed": "Obtenir l’enregistrement de Voss dans l’Annexe",
+      "g2-ghost": "Démasquer le signal fantôme"
+    },
+    "slots": {
+      "s1": "La dispute",
+      "s2": "Heures calmes",
+      "s3": "L’altercation",
+      "s4": "La coupure",
+      "s5": "Le rétablissement",
+      "s6": "La découverte"
+    },
+    "revelations": {
+      "rev-restore": {
+        "title": "IL N’EST PAS MORT DANS LE NOIR",
+        "lines": [
+          "La boîte noire lit le secteur, pas les lumières. Le pic du rétablissement a frappé à 23:46:00, et Anselm Roque est mort 0,4 seconde plus tard.",
+          "Toute déposition bâtie sur 23:42 vise la mauvaise minute. Qui voulait un homme mort à l’instant où le courant reviendrait devait se tenir au bon endroit et avoir préparé la station à l’avance."
+        ]
+      },
+      "rev-ghost": {
+        "title": "LE SIGNAL FANTÔME",
+        "lines": [
+          "Le souvenir de Linnea Voss dans l’Annexe est éclairé par une enseigne qui était éteinte, et il se rappelle une surtension qui n’avait pas encore eu lieu.",
+          "Ce n’est pas un souvenir. C’est un faux. Quelqu’un lui a fabriqué un alibi, et dans cet immeuble une seule personne en avait autant besoin."
+        ]
+      }
+    },
+    "proofHints": {
+      "culprit": "Montrez que l’alibi s’effondre et placez Voss sur les lieux : le souvenir falsifié, une source solide qui le détruit et une source qui la met dans la chambre froide ou sur le quai.",
+      "mechanism": "Montrez comment la station a été piégée et quand elle s’est réellement déclenchée.",
+      "motive": "Montrez ce que Roque a fait pour donner un mobile à quelqu’un."
+    },
+    "notices": {
+      "notOpen": "{place} ne vous est pas encore accessible.",
+      "notAvailable": "Pas encore disponible.",
+      "locked": "Verrouillé.",
+      "boothFriendlyWait": "Brisk vous a donné la clé, mais la fenêtre d’audit n’ouvre que demain soir.",
+      "boothPressured": "Brisk a verrouillé le terminal quand vous l’avez poussé à bout. Il s’ouvrira avec le mandat la troisième nuit.",
+      "safeSubpoenaFiled": "Réquisition déposée. Le grand livre arrivera avec le mandat la troisième nuit.",
+      "decideSafeFirst": "Décidez d’abord comment ouvrir le coffre.",
+      "nothingToDecide": "Rien à décider ici.",
+      "decryptBurned": "La carte de déchiffrement a grillé dans votre main. Le grand livre est ouvert, le risque aussi.",
+      "subpoenaNote": "Réquisition déposée. Le grand livre arrivera avec le mandat.",
+      "nightNotFinished": "La nuit n’est pas terminée. Vérifiez les objectifs.",
+      "fragmentNotHeld": "Vous ne détenez pas ce fragment.",
+      "outsideWindow": "L’horodatage du fragment tombe hors de la fenêtre de ce créneau.",
+      "alreadyLinked": "Déjà reliés.",
+      "linkConfirmed": "Lien confirmé : ces deux sources se contredisent.",
+      "linkNeutral": "Reliés. Aucune règle n’oppose directement ces deux-là.",
+      "tooEarly": "Le Magistrat n’entendra pas de conclusion avant la troisième nuit.",
+      "nameCulprit": "Désignez un coupable, sinon le Magistrat n’a rien à entendre."
+    }
+  },
+  "fragments": {
+    "f-quill-office": {
+      "title": "Quill : la dispute",
+      "where": "Bureau, berceau mémoriel",
+      "text": "Enregistrement mémoriel, Mara Quill, 22:30, bureau de Roque. La lumière d’une lampe sur un bureau. Roque : « Tu signeras les papiers de Corvane sur ma neurodentelle morte, Mara. » Sa voix à elle : « Fais attention à ce que tu souhaites, Anselm. » Odeur de vieux café et d’ozone. L’enregistrement s’arrête à l’ouverture de l’ascenseur principal."
+    },
+    "f-quill-bar": {
+      "title": "Quill : The Sump Lantern",
+      "where": "Bar, enregistrement de Quill",
+      "text": "Enregistrement mémoriel, Mara Quill, 23:05, The Sump Lantern. Lueur ambrée des bouteilles. Un courtier fait glisser une ardoise sur le comptoir : « Dernière offre de Corvane. » Le juke-box joue un morceau plein de basses et sans mélodie. La pluie sur le toit du collecteur."
+    },
+    "f-brisk-booth": {
+      "title": "Brisk : la guérite, 23:10",
+      "where": "Hall, enregistreur de la guérite",
+      "text": "Enregistrement mémoriel, Teodor Brisk, 23:10, la guérite de sécurité. Six écrans de pluie. Une tasse de thé qui refroidit. La caméra du hall ne montre personne. Il jette un œil à une clé du quai pendue à un crochet, puis à l’horloge."
+    },
+    "f-pell-corridor": {
+      "title": "Pell : couloir B2, 23:30",
+      "where": "Enregistrement de Pell",
+      "text": "Enregistrement mémoriel, Ottoline Pell, 23:30, le couloir du B2. Un seau de serpillière, un néon qui clignote. Derrière la porte de la chambre froide, deux voix : « Tu l’as vendue, Anselm ! » et une voix plus âgée, plus calme : « J’ai vendu un fichier. » Pell fait pivoter le seau et s’éloigne en le poussant. La silhouette d’une femme mince passe derrière le verre dépoli : un cordon de badge, une lampe torche."
+    },
+    "f-voss-annex": {
+      "title": "Voss : l’Annexe, 23:41",
+      "where": "Annexe, enregistrement de Voss",
+      "text": "Enregistrement mémoriel, Linnea Voss, 23:41, l’Annexe des archives. Elle range des arriérés sous la haute fenêtre. Le Mystical Western rose et bleu d’UNDERTOW se déverse sur les dos des reliures. Elle fredonne. « Quand la lumière est revenue d’un coup, j’ai cru que tout l’immeuble allait se réveiller. » Odeur de poussière et de papier. L’horodatage est net. Les bords du cadre sont parfaits."
+    },
+    "f-roque-last": {
+      "title": "Le dernier enregistrement de Roque",
+      "where": "Chambre froide, lecteur d’implant",
+      "text": "Enregistrement mémoriel, Dr Anselm Roque, 23:44, la Chambre froide, dans le noir. Seule une lampe torche éclaire la station. Une voix de femme : « Dis son nom. » La sienne : « Linnea, qu’as-tu fait au protecteur ? » Le faisceau oscille et un cordon de badge luit. « Dis son nom, Anselm. » La neurodentelle enregistre jusqu’au retour du courant, puis l’enregistrement s’arrête."
+    },
+    "f-pell-lobby": {
+      "title": "Pell : le hall, 23:49",
+      "where": "Enregistrement de Pell",
+      "text": "Enregistrement mémoriel, Ottoline Pell, 23:49, le hall. Les lumières viennent de revenir, dures et blanches. Brisk est à côté d’elle, son thé à la main. « Cette surtension a secoué tout l’étage, dit-il. En bas, au B2, ils ont dû l’entendre. » Pell : « On est restés dans le noir. Vous n’avez pas bougé. » Dix minutes d’attente ordinaire."
+    },
+    "f-brisk-discovery": {
+      "title": "Brisk : la découverte de Roque",
+      "where": "Enregistrement de Brisk",
+      "text": "Enregistrement mémoriel, Teodor Brisk, 23:58, la Chambre froide. Les néons sont allumés. Roque est affalé devant la station, la fiche encore branchée. Brisk lui cherche le pouls au cou et ne trouve rien. Il dit l’heure à voix haute, comme si la pièce en avait besoin : « Deux minutes après la surtension. Deux minutes trop tard. » Il déclenche l’alarme."
+    },
+    "f-mother": {
+      "title": "Ilse Voss : le dernier après-midi",
+      "where": "Archive du grand livre scellé",
+      "text": "Un souvenir scellé : le dernier après-midi d’Ilse Voss. Une cuisine. La vapeur d’une bouilloire. Une femme fredonne une vieille chanson des marées en montrant à sa fille comment plier un bateau en papier. Elle ne sait pas que c’est son dernier après-midi. Il dure onze minutes. Il ne peut pas être placé sur la chronologie de la nuit."
+    }
+  },
+  "testimony": {
+    "t-quill-1": {
+      "title": "Quill : « Je suis rentrée »",
+      "where": "Interrogatoire, Quill",
+      "text": "Quill : « Je suis partie vers onze heures moins vingt, je suis rentrée directement et j’ai passé ma porte à moins le quart. Je ne suis jamais revenue. Anselm était vivant et furieux quand je suis sortie. »"
+    },
+    "t-quill-2": {
+      "title": "Quill : « The Sump Lantern »",
+      "where": "Interrogatoire, Quill",
+      "text": "Quill : « Bon. 22:38, par la grande porte, et droit au Sump Lantern pour voir le courtier de Corvane. Je vendais mes parts, inspecteur. Ce n’est pas un meurtre. »"
+    },
+    "t-quill-3": {
+      "title": "Quill sur Voss",
+      "where": "Interrogatoire, Quill",
+      "text": "Quill : « Linnea le vénérait jusqu’à il y a un mois. Ensuite, il ne l’a plus laissée entrer dans la salle du grand livre. Demandez-lui ce qu’il y a rangé. »"
+    },
+    "t-brisk-1": {
+      "title": "Brisk : « Toute la nuit à la guérite »",
+      "where": "Interrogatoire, Brisk",
+      "text": "Brisk : « J’étais à la guérite jusqu’à ce que les lumières s’éteignent. Toute la nuit, les yeux sur la caméra du hall, et la clé du quai n’a jamais quitté ma ceinture. »"
+    },
+    "t-brisk-2": {
+      "title": "Brisk : « Alarme à 23:42 »",
+      "where": "Interrogatoire, Brisk",
+      "text": "Brisk : « À 23:42, l’alarme de la chambre froide a bipé, puis les lumières se sont éteintes. J’ai donné l’alerte. Il était déjà mort à ce moment-là. »"
+    },
+    "t-brisk-3": {
+      "title": "Brisk : « La boucle, c’était moi »",
+      "where": "Interrogatoire, Brisk",
+      "text": "Brisk : « J’ai patché la boucle du B2 de 23:20 à 23:35 depuis la console du quai. Un coursier avec une caisse, rien à voir avec Roque. J’étais sur le quai. J’ai laissé la clé du quai dans la console. »"
+    },
+    "t-pell-1": {
+      "title": "Pell : les cris",
+      "where": "Interrogatoire, Pell",
+      "text": "Pell : « Je lavais le couloir du B2 depuis 23:25. Entre 23:28 et 23:31 environ, j’ai entendu Mlle Voss et le docteur derrière la porte de la chambre froide. Ensuite, je suis montée au hall. »"
+    },
+    "t-pell-2": {
+      "title": "Pell : le hall dans le noir",
+      "where": "Interrogatoire, Pell",
+      "text": "Pell : « Teodor et moi, on est restés assis dans le hall obscur depuis que je suis montée jusqu’au retour des lumières, et un moment après. Il n’a jamais quitté le hall. J’aurais entendu son thé clapoter. »"
+    },
+    "t-voss-1": {
+      "title": "Voss : « Toute la nuit à l’Annexe »",
+      "where": "Interrogatoire, Voss",
+      "text": "Voss : « J’étais à l’Annexe depuis onze heures moins vingt jusqu’à ce qu’on vienne me chercher. Je cataloguais l’arriéré Dredge. Demandez aux étagères. »"
+    },
+    "t-voss-3": {
+      "title": "Voss : l’aveu",
+      "where": "Interrogatoire, Voss",
+      "text": "Voss : « J’ai retiré le fusible. J’ai attendu que le quartier tombe en panne et que le secteur revienne. Je suis restée près de lui dans le noir et je lui ai demandé de dire son nom. Il a refusé. Je suis partie par le quai à 23:50. »"
+    }
+  },
+  "evidence": {
+    "ev-door-log": {
+      "title": "Registre de la porte d’entrée",
+      "where": "Hall, porte d’entrée",
+      "text": "Le registre à côté de la porte d’entrée horodate chaque badge, à l’entrée comme à la sortie. Cette nuit : V. VOSS in 21:58. M. QUILL in 22:10. M. QUILL out 22:38. Ensuite, rien n’entre ni ne sort avant le Bureau à 00:41. Halvard : « Quill est sortie par cette porte à 22:38. Quoi qu’elle ait dit à quelqu’un, elle l’a dit après. »"
+    },
+    "ev-power-log": {
+      "title": "Journal du relais réseau",
+      "where": "Hall, panneau du relais",
+      "text": "La sous-station d’Undertow a coupé tout le quartier à 23:40:00 et l’a rétabli à 23:46:00. Le relais a consigné les deux fronts. Entre les deux, tout était noir chez Halcyon : lumières, enseignes, bandeaux des portes. L’alarme de la chambre froide est alimentée par le secteur et s’est éteinte avec lui. Halvard : « Six minutes de noir. Tout souvenir éclairé pendant ces six minutes ment. »"
+    },
+    "ev-rig-burn": {
+      "title": "Station d’enregistrement grillée",
+      "where": "Chambre froide, baie de la station",
+      "text": "La station est cuite de l’intérieur. Le motif de brûlure est celui d’une surtension, un courant renvoyé à rebours par la fiche, pas une charge que l’utilisateur aurait montée lui-même. Un homme qui surcharge sa propre neurodentelle grille d’abord la neurodentelle. La station de Roque a brûlé côté secteur. Halvard : « Quelqu’un, ou quelque chose, a envoyé trop de courant à un homme qui était branché. »"
+    },
+    "ev-fuse": {
+      "title": "Panneau du protecteur de surtension",
+      "where": "Chambre froide, panneau du protecteur",
+      "text": "Le fusible du protecteur, censé écrêter le pic, est un faux en céramique peinte. Un extracteur de fusible a laissé une rayure sur le boîtier. Le faux est récent : pas de givre dans le logement, il a donc été posé dans l’heure. Cette station était condamnée avant que quiconque y touche. Halvard : « On l’a armée comme un piège. Puis quelqu’un a attendu la météo. »"
+    },
+    "ev-b2-gap": {
+      "title": "Trou de la caméra du B2",
+      "where": "Chambre froide, tête de caméra",
+      "text": "La caméra du couloir du B2 enregistre en continu. Cette nuit, elle a un trou : de 23:20 à 23:35, remplacé par un patch en boucle d’un couloir vide. Le patch a été écrit avec des identifiants de chef de la sécurité. Qui que ce soit voulait quinze minutes sans personne pour surveiller le B2. Halvard : « Quinze minutes. C’est un service rendu ou un crime. Demandez à qui sont les identifiants. »"
+    },
+    "ev-rig-blackbox": {
+      "title": "Boîte noire de la station",
+      "where": "Chambre froide, baie de la station",
+      "text": "Le labo a récupéré la boîte noire de la station. Elle lit le front du secteur, pas les lumières : le pic du rétablissement a frappé à 23:46:00 et la station a consigné la cascade mortelle 0,4 seconde plus tard. La neurodentelle de Roque s’est éteinte à 23:46. Halvard : « Il n’est pas mort quand les lumières se sont éteintes. Il est mort quand elles sont revenues. »"
+    },
+    "ev-corvane-wire": {
+      "title": "Virement Corvane en attente",
+      "where": "Bureau, terminal du bureau",
+      "text": "Un virement préparé de Corvane Biotech vers le compte personnel de Mara Quill : 2,4 millions, débloqués seulement quand Roque signera la cession des archives. Roque refuse de signer depuis deux semaines. C’est un mobile avec un ruban autour. Halvard : « Un virement qui a besoin de la signature d’un mort, c’est une raison. Ce n’est ni une heure ni un lieu. »"
+    },
+    "ev-ledger": {
+      "title": "Grand livre scellé, article 2207",
+      "where": "Bureau, coffre mural",
+      "text": "Le grand livre scellé recense toutes les ventes privées que Roque ait jamais conclues. Article 2207, 14 octobre : « L. VOSS, M-9114, le dernier souvenir d’Ilse Voss, décédée. Vendu à Corvane Echo Ward pour 90 000. Cliente non informée. » Ilse Voss était la mère de Linnea. Echo Ward transforme un souvenir en compagnon qui vous répond. Halvard : « Il a vendu le dernier après-midi d’une morte à une société qui le loue. Et il ne l’a jamais dit à la fille. »"
+    },
+    "ev-annex-sign": {
+      "title": "Circuit de l’enseigne Mystical Western",
+      "where": "Annexe, cadre de la fenêtre",
+      "text": "La haute fenêtre de l’Annexe fait face à l’enseigne Mystical Western d’UNDERTOW. L’enseigne est branchée sur le réseau, sans batterie. La trace du relais sur le panneau la montre éteinte de 23:40 à 23:46. Rien dans cette pièce n’a pu être éclairé par cette enseigne pendant la coupure. Halvard : « Si vous vous souvenez du Mystical Western sur ces étagères entre 23:40 et 23:46, vous vous souvenez de quelque chose qui n’a pas eu lieu. »"
+    },
+    "ev-annex-locker": {
+      "title": "Trousse à outils de Voss",
+      "where": "Annexe, casier à outils",
+      "text": "Une trousse à outils empruntée au nom de Voss. Tous les logements sont remplis sauf un : l’extracteur de fusible de 4 mm. L’inventaire de 22:40 le notait présent. C’est le bon outil pour le boîtier d’un protecteur. Cela prouve qu’elle y avait accès, rien de plus. Halvard : « Les outils manquants prouvent l’occasion. Ils ne prouvent pas une heure. »"
+    },
+    "ev-loop-log": {
+      "title": "Patch en boucle de la caméra",
+      "where": "Hall, terminal de la guérite",
+      "text": "Le patch en boucle du B2 a été écrit depuis la console du quai, la clé physique du quai insérée, avec les identifiants de chef de la sécurité de Teodor Brisk : de 23:20 à 23:35. Halvard : « Brisk était sur le quai, pas à la guérite, et il avait la clé du quai en main. »"
+    },
+    "ev-badge-log": {
+      "title": "Badges : chambre froide et quai",
+      "where": "Hall, terminal de la guérite",
+      "text": "Le journal des badges des portes à accès restreint. VOSS, L. : porte de la Chambre froide, 23:12. VOSS, L. : porte du quai, 23:50, ouverte avec la clé du quai prise dans la console (clé enregistrée sur la console, sortie de 23:49 à 23:51). Halvard : « Elle a dit qu’elle n’avait jamais quitté l’Annexe. Les portes disent que l’Annexe est le dernier endroit où elle se trouvait. »"
+    },
+    "ev-dock-cam": {
+      "title": "Archives de la caméra du quai",
+      "where": "Quai, boîtier caméra",
+      "text": "La caméra du quai montre une silhouette en manteau gris, trempée jusqu’aux genoux, sous une lampe torche à 23:50 : Linnea Voss, le cordon de badge qui se balance, se glissant dehors sous le rideau métallique. L’enregistrement court jusqu’à 23:53. Halvard : « L’Annexe est au deuxième étage. Elle était au rez-de-chaussée, sous la pluie, trois minutes après la mort d’un homme. »"
+    },
+    "ev-quill-receipt": {
+      "title": "Ticket du Sump Lantern",
+      "where": "Bar, caisse",
+      "text": "The Sump Lantern utilise une caisse à tickets papier. M. QUILL, deux whiskies, payés à 23:05. Une deuxième note à 00:01. Le barman se souvient d’une femme en manteau rouge qui a rencontré un courtier de Corvane et qui est repartie furieuse. Halvard : « Douze minutes de tram entre Halcyon et ce tabouret. Elle était ici à 23:05. Mara Quill est une menteuse et une vendeuse, pas une meurtrière. »"
+    }
+  },
+  "rules": {
+    "R1": {
+      "name": "Double présence",
+      "explain": "Une même personne ne peut pas être à deux endroits pendant les mêmes minutes."
+    },
+    "R2": {
+      "name": "Trajet impossible",
+      "explain": "Deux lieux sont trop éloignés pour le temps écoulé entre les deux observations."
+    },
+    "R3": {
+      "name": "Conflit de lumière",
+      "explain": "Une source dit qu’un lieu était éclairé, une autre qu’il était dans le noir."
+    },
+    "R4": {
+      "name": "Conflit d’horaire",
+      "explain": "Deux sources placent le même événement à des heures différentes."
+    },
+    "R5": {
+      "name": "Son impossible",
+      "explain": "Un son a été entendu alors que le système qui le produit était hors service."
+    },
+    "R6": {
+      "name": "Anachronisme",
+      "explain": "Un enregistrement mentionne un événement qui n’avait pas encore eu lieu au moment où il a été fait."
+    },
+    "R7": {
+      "name": "Objet exclusif",
+      "explain": "Deux personnes ne peuvent pas tenir en même temps la même clé unique."
+    },
+    "claim": {
+      "at": "{who} : {place}, {span}",
+      "holds": "{who} détient la {item}, {span}",
+      "lit": "{place} : éclairage, {span}",
+      "dark": "{place} : obscurité, {span}",
+      "heard": "Entendu : {sound}, {place}, {time}",
+      "mute": "Hors service : {sound}, {place}, {span}",
+      "event": "{event} à {time}",
+      "ref": "évoque {event} comme un fait accompli"
+    },
+    "span": "{from}–{to}",
+    "places": {
+      "home": "à domicile",
+      "building": "le bâtiment"
+    },
+    "items": {
+      "dock-key": "clé du quai"
+    },
+    "sounds": {
+      "alarm": "l’alarme de la chambre froide",
+      "voices": "des éclats de voix",
+      "generic": "un son"
+    },
+    "events": {
+      "blackout": "la coupure",
+      "restore": "le rétablissement",
+      "death": "la mort"
+    },
+    "versus": "{a} contre {b}",
+    "travelGap": "{gap} min d’écart, {need} min nécessaires"
+  },
+  "dialogue": {
+    "leave": "Ce sera tout pour l’instant.",
+    "tone": {
+      "pressure": "(pression)",
+      "rapport": "(confiance)"
+    },
+    "quill": {
+      "nodes": {
+        "open": "Inspecteur. Anselm et moi avons bâti cet endroit à partir d’une chambre froide louée. Je suis partie vers onze heures moins vingt, je suis rentrée directement et j’ai passé ma porte à moins le quart. Il était vivant et furieux quand je suis sortie. C’est toute ma déposition.",
+        "corvane": "Corvane veut les archives pour sa gamme de compagnons. Ils paient ce que vaut le deuil, c’est-à-dire beaucoup. Anselm a dit non par sentimentalisme. J’ai dit oui parce que je sais compter.",
+        "voss": "Linnea le vénérait jusqu’à il y a un mois. Ensuite, il ne l’a plus laissée entrer dans la salle du grand livre. Demandez-lui ce qu’il y a rangé.",
+        "confess": "Vous avez lu les portes. Bon. 22:38, par la grande porte, droit au Sump Lantern pour voir le courtier de Corvane. Je vendais mes parts, inspecteur. Ce n’est pas un meurtre.",
+        "wire": "Conditionné à sa signature. C’est une raison, pas un couteau. Si je l’avais voulu mort, j’aurais attendu que le virement passe.",
+        "feed": "Prenez-le. C’est un verre, un courtier et une très mauvaise chanson. Regardez l’heure dessus. J’étais loin de cette chambre froide."
+      },
+      "choices": {
+        "q-corvane": "L’interroger sur le rachat par Corvane.",
+        "q-voss": "L’interroger sur Linnea Voss.",
+        "q-door": "Présenter le registre de la porte. « Vous étiez encore dans le hall à 22:38. Vous ne pouviez pas être chez vous à 22:45. »",
+        "q-wire": "Présenter le virement Corvane en attente.",
+        "q-feed": "Lui demander son enregistrement du Sump Lantern."
+      }
+    },
+    "brisk": {
+      "nodes": {
+        "open": "Brisk, sécurité de nuit. J’étais à la guérite toute la nuit, les yeux sur la caméra du hall, et la clé du quai n’a jamais quitté ma ceinture. À 23:42, l’alarme de la chambre froide a bipé, puis les lumières se sont éteintes, et j’ai donné l’alerte. Roque était déjà mort à ce moment-là.",
+        "pressed": "Les avocats existent pour les gens comme vous. Bon. J’ai patché la boucle de 23:20 à 23:35 à la console du quai. Un coursier avec une caisse, rien à voir avec Roque. C’est tout ce que vous aurez. Le terminal reste verrouillé jusqu’à ce que vous apportiez un papier.",
+        "dealt": "… D’accord. La boucle, c’était moi. De 23:20 à 23:35, la console du quai, un coursier avec une caisse. J’ai laissé la clé du quai dans la console et j’en suis malade depuis. La clé du terminal de la guérite est à vous. Prenez les journaux.",
+        "discovery": "Je vais vous donner l’enregistrement. Je ne veux pas le revoir. Deux minutes après la surtension, je l’ai trouvé. Deux minutes trop tard.",
+        "pell": "Pell ? Elle est remontée du B2 vers la demie, toute tremblante, et elle est restée avec moi dans le noir jusqu’au retour des lumières. Je ne l’ai jamais quittée des yeux."
+      },
+      "choices": {
+        "b-press": "Le cuisiner sur le trou de la caméra du B2. Menacer son insigne.",
+        "b-deal": "Proposer un marché : le petit boulot reste hors procès-verbal s’il joue franc jeu.",
+        "b-discovery": "Lui demander son enregistrement de la découverte du corps.",
+        "b-pell": "L’interroger sur Ottoline Pell."
+      }
+    },
+    "pell": {
+      "nodes": {
+        "open": "Ottoline Pell. De nuit, le B2 et le hall. Je lavais le couloir depuis 23:25. Entre la demie et une minute après, j’ai entendu le docteur et Mlle Voss se disputer derrière la porte de la chambre froide. Ensuite, je suis montée au hall et je me suis assise avec Teodor.",
+        "gift": "Vous demandez comme quelqu’un à qui on dit non pour gagner sa vie. Tenez, prenez-le. Je n’ai rien à cacher à part un mauvais genou. Revenez plus tard, et je vous parlerai du noir.",
+        "cold": "Entrave. Par une serpillière. Prenez votre enregistrement, inspecteur. Ne comptez pas sur moi pour me souvenir d’autre chose tant que personne n’aura de manières, ou ne m’y obligera.",
+        "dark": "Le noir a duré longtemps. Les lumières sont revenues comme une gifle. Teodor n’a jamais quitté ce hall, et je le dirai devant n’importe quel tribunal. Voici ce passage de mon enregistrement."
+      },
+      "choices": {
+        "p-gentle": "Lui demander gentiment si elle veut bien partager son enregistrement du couloir.",
+        "p-demand": "Lui ordonner de remettre l’enregistrement, sinon c’est l’inculpation pour entrave.",
+        "p-dark": "Lui demander ce qu’elle a vu dans le hall, dans le noir."
+      }
+    },
+    "voss": {
+      "nodes": {
+        "open": "Inspecteur. J’étais à l’Annexe depuis onze heures moins vingt jusqu’à ce qu’on vienne me chercher. Je cataloguais l’arriéré Dredge. Demandez aux étagères.",
+        "feed": "Bien sûr. Il est propre ; je ne retouche pas les miens. Vous verrez l’heure entière, fenêtre comprise.",
+        "roque": "Il m’a appris à lire un horodatage. Il m’a tout appris, sauf à tenir une promesse. Je l’aimais comme on aime un phare, puis j’ai découvert que les phares sont un commerce.",
+        "power": "Une coupure de courant ne touche pas un souvenir. Votre journal se trompe, ou ma neurodentelle tournait sur sa propre pile. Ne confondez pas une horloge avec un fait.",
+        "badge": "Les badges, ça se clone. Demandez à la sécurité qui les clone.",
+        "cam": "N’importe qui peut porter un manteau gris.",
+        "admit": "Article 2207. Le dernier après-midi de ma mère, dans un tableur. Bon. J’ai retiré le fusible. J’ai attendu que le quartier tombe en panne et que le secteur revienne. Je suis restée près de lui dans le noir et je lui ai demandé de dire son nom. Il a refusé. Je suis partie par le quai à 23:50. Prenez ça. Je veux récupérer son après-midi plus que je ne veux un avocat."
+      },
+      "choices": {
+        "v-feed": "Lui demander son enregistrement de cette heure-là.",
+        "v-roque": "L’interroger sur le Dr Roque.",
+        "v-power": "Opposer le journal du réseau à son enregistrement.",
+        "v-badge": "Présenter le journal des badges de la chambre froide et du quai.",
+        "v-cam": "Présenter les archives de la caméra du quai.",
+        "v-ledger": "Présenter l’article 2207 du grand livre, sur Ilse Voss."
+      }
+    }
+  },
+  "endings": {
+    "clean-signal": {
+      "title": "SIGNAL PROPRE",
+      "summary": "La chronologie tient. Le fantôme a un nom. Le grand livre est légal.",
+      "body": [
+        "Le Magistrat lit votre reconstitution créneau par créneau. Chaque fragment tient. Le seul qui ne tient pas, le souvenir de Linnea Voss dans l’Annexe, apparaît pour ce qu’il est : une enseigne Mystical Western qui n’a jamais brillé et une surtension remémorée avant d’avoir eu lieu.",
+        "Voss ne conteste pas l’arithmétique. « Il a vendu son dernier après-midi, dit-elle, et il a gardé le reçu. »",
+        "Le rachat par Corvane s’enlise en examen. Les archives de Halcyon restent où elles sont. La mort de Roque est enregistrée comme homicide par sabotage, et la ville classe une affaire de plus sous la loi silencieuse qui veut que les horodatages survivent à ceux qui les retouchent.",
+        "Sur les marches mouillées du Bureau, vous regardez l’heure, parce que c’est ce que vous faites. 06:12. Ce n’est qu’une heure. Pour une fois, cela suffit."
+      ]
+    },
+    "burned-evidence": {
+      "title": "PREUVES GRILLÉES",
+      "summary": "Juste sur chaque minute. Faux sur la manière de les apprendre.",
+      "body": [
+        "Vous avez désigné Voss et vous aviez raison pour le fusible, le noir, la surtension et le deuil. Mais la défense a lu votre dossier. Le grand livre sort d’une carte de déchiffrement du marché noir, et le tribunal écarte l’article 2207.",
+        "Sans le mobile et sans le seul document qui fait du fusible un choix, le Magistrat voit une femme restée dans une pièce obscure avec un homme mort d’une coupure de courant. Voss ressort libre.",
+        "Vous savez. Le dossier dit que vous ne pouvez pas savoir. Sur les marches, dehors, vous lisez l’heure à votre poignet et, pour la première fois, elle sonne comme un verdict contre vous."
+      ]
+    },
+    "ghost-remains": {
+      "title": "LE FANTÔME DEMEURE",
+      "summary": "Vous l’avez désignée ; le dossier n’a pas tenu.",
+      "body": [
+        "Vous avez désigné Linnea Voss, mais la conclusion n’a pas tenu : un mauvais mécanisme, une preuve manquante ou une chronologie qui se disputait avec elle-même. Son avocate qualifie le souvenir falsifié de « réminiscence d’une témoin fatiguée ». Les charges sont abandonnées avant midi.",
+        "Le signal fantôme ne disparaît pas. Il se tait et attend dans les archives de quelqu’un d’autre, toujours éclairé par une enseigne Mystical Western qui était éteinte."
+      ]
+    },
+    "wrong-hand": {
+      "title": "MAUVAISE MAIN",
+      "summary": "Quelqu’un est inculpé. Ce n’est pas le bon.",
+      "body": [
+        "Le Magistrat accepte votre chronologie parce que personne ne peut la contredire assez vite. Quelqu’un est inculpé.",
+        "Quelque part au deuxième rang de la tribune du public, une femme au cordon de badge écoute avec une attention parfaite."
+      ]
+    },
+    "quiet-closure": {
+      "title": "CLASSEMENT DISCRET",
+      "summary": "Suicide. Affaire classée d’ici vendredi.",
+      "body": [
+        "Suicide. Le mot se classe facilement, et la Bourse vous en est reconnaissante. Le rachat par Corvane est conclu vendredi.",
+        "Dans la Chambre froide, le faux fusible est mis sous sachet comme « divers ». Personne ne lit la boîte noire. La pluie continue de tomber. Vous restez éveillé quand même, à compter des minutes qu’on ne vous a pas demandé de compter."
+      ]
+    },
+    "aftermath": {
+      "wrong": {
+        "quill": "Mara Quill est inculpée sur la foi d’un mensonge et d’un virement. Le ticket du Sump Lantern arrive une semaine trop tard pour compter aux yeux des gros titres.",
+        "brisk": "Teodor Brisk est inculpé. La boucle de la caméra est tout ce dont on se souvient de lui, et cela suffit.",
+        "pell": "Ottoline Pell, soixante et un ans, est inculpée parce qu’elle était la plus proche. Elle n’a jamais mis les pieds dans un tribunal, et elle le dit, poliment, jusqu’au bout."
+      },
+      "briskFriendly": "Vous avez tenu parole envers Teodor Brisk. La caisse du coursier n’a jamais été mentionnée, et la clé du quai pend à un cordon neuf.",
+      "briskPressured": "Brisk est poursuivi pour la boucle de la caméra. Vous avez pris ce qu’il vous fallait et lui avez laissé l’addition.",
+      "bled": "La carte de déchiffrement de l’intermédiaire dort dans un tiroir que vous n’ouvrez plus.",
+      "pellTrust": "Ottoline Pell a gardé votre numéro et vous envoie un thermos les nuits froides.",
+      "motherReturn": "Vous avez rendu à sa fille le dernier après-midi d’Ilse Voss. Le Bureau a noté l’irrégularité et l’a classée sous « clémence ».",
+      "motherSeal": "Le dernier après-midi d’Ilse Voss dort dans la salle des scellés sous un numéro d’affaire. C’était la bonne procédure. Ce n’était pas tendre.",
+      "motherRelease": "Le souvenir était public au matin. Une ville qui vend des souvenirs a pleuré sur celui qu’on avait volé, et l’action Corvane a perdu onze points."
+    }
+  }
+}

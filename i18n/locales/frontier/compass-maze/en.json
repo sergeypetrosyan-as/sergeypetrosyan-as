@@ -1,0 +1,46 @@
+{
+  "how": "The maze is dark. Walk with the arrow keys or by tapping beside your marker; walls appear once you have stood in a cell. The compass needle points at the exit. Escape three mazes before your steps run out.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Step"
+    },
+    {
+      "keys": [
+        "Tap beside you"
+      ],
+      "action": "Step that way"
+    }
+  ],
+  "hud": {
+    "maze": "Maze",
+    "stepsLeft": "Steps left"
+  },
+  "dir": {
+    "n": "north",
+    "ne": "northeast",
+    "e": "east",
+    "se": "southeast",
+    "s": "south",
+    "sw": "southwest",
+    "w": "west",
+    "nw": "northwest"
+  },
+  "game": {
+    "exit": "EXIT ▶",
+    "exitLies": "Exit lies {dir}",
+    "steps": "Steps {steps} / {budget}. Walls show once you have stood there.",
+    "winTitle": "Out of the dark",
+    "winDetail": {
+      "one": "All {total} mazes escaped. The last one took {count} step.",
+      "other": "All {total} mazes escaped. The last one took {count} steps."
+    },
+    "loseTitle": "Lost in the dark",
+    "loseDetail": "You ran out of steps in maze {n}."
+  }
+}

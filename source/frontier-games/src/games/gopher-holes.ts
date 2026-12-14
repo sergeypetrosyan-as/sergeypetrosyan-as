@@ -25,23 +25,27 @@ export default function gopherHoles(ctx: Ctx): Instance {
     .gh-lives{font:700 .95rem var(--mw-font-slab);color:var(--mw-bone)}
   `);
   const sun = h('span', { class: 'gh-sun' }), lifeEl = h('div', { class: 'gh-lives', 'aria-live': 'polite' });
-  const btns = Array.from({ length: 9 }, (_, i) => h('button', { class: 'gh-h', type: 'button', 'data-hole': i, 'data-k': '0', 'aria-label': `Hole ${i + 1}`, onpointerdown: (e: Event) => { e.preventDefault(); whack(i); }, onclick: (e: MouseEvent) => { if (e.detail === 0) whack(i); } },
-    h('span', { class: 'gh-pop' }, h('span', null, h('b', null, '· ·'), 'GOPHER')), h('span', { class: 'gh-mound' })));
-  ctx.root.append(style, h('div', { class: 'gh' }, h('div', { class: 'gh-track', 'aria-hidden': 'true' }, sun), lifeEl, h('div', { class: 'gh-grid' }, ...btns), h('p', { class: 'mw-note' }, 'Tan GOPHER: tap it. Red ★ HAT: leave it.')));
+  const btns = Array.from({ length: 9 }, (_, i) => h('button', { class: 'gh-h', type: 'button', 'data-hole': i, 'data-k': '0', onpointerdown: (e: Event) => { e.preventDefault(); whack(i); }, onclick: (e: MouseEvent) => { if (e.detail === 0) whack(i); } },
+    h('span', { class: 'gh-pop' }, popFace(1)), h('span', { class: 'gh-mound' })));
+  btns.forEach((b, i) => ctx.bindAttr(b, 'aria-label', 'game.hole', { n: i + 1 }));
+  ctx.root.append(style, h('div', { class: 'gh' }, h('div', { class: 'gh-track', 'aria-hidden': 'true' }, sun), lifeEl, h('div', { class: 'gh-grid' }, ...btns), h('p', { class: 'mw-note' }, ctx.text('game.legend'))));
+
+  /** What pops out of a hole: a gopher face or the sheriff's star, with its (translated) name. */
+  function popFace(k: number): HTMLElement { return k === 2 ? h('span', null, h('b', null, '★'), ctx.text('game.hat')) : h('span', null, h('b', null, '· ·'), ctx.text('game.gopher')); }
 
   function paint(i: number): void {
     const b = btns[i], k = holes[i].kind; b.dataset.k = String(k); b.dataset.f = holes[i].flash;
-    const pop = b.firstElementChild as HTMLElement; pop.innerHTML = k === 2 ? '<span><b>★</b>HAT</span>' : '<span><b>· ·</b>GOPHER</span>';
-    b.setAttribute('aria-label', `Hole ${i + 1}${k === 1 ? ': gopher' : k === 2 ? ': sheriff hat, do not tap' : ''}`);
+    const pop = b.firstElementChild as HTMLElement; pop.replaceChildren(popFace(k));
+    ctx.bindAttr(b, 'aria-label', k === 1 ? 'game.holeGopher' : k === 2 ? 'game.holeHat' : 'game.hole', { n: i + 1 });
   }
-  function hud(): void { ctx.hud('Score', `${score}/${GOAL}`); ctx.hud('Lives', lives); lifeEl.textContent = `Hat taps allowed: ${lives}`; }
+  function hud(): void { ctx.hud('common:score', `${score}/${GOAL}`); ctx.hud('hud.lives', lives); ctx.bind(lifeEl, 'game.hatTaps', { count: lives }); }
   /** The one player action: tap a hole. */
   function whack(i: number): void {
     const hl = holes[i]; if (ctx.finished || !hl) return;
     if (hl.kind === 1) { score += 10; got++; hl.kind = 0; hl.flash = 'hit'; ctx.sfx('good'); }
     else if (hl.kind === 2) {
       lives--; score = Math.max(0, score - 15); hl.kind = 0; hl.flash = 'bad'; ctx.sfx('bad');
-      if (lives <= 0) { hud(); paint(i); ctx.finish({ result: 'lose', score, title: 'Sheriff’s hat hit', detail: `You tapped three sheriff’s hats after ${got} gophers.` }); return; }
+      if (lives <= 0) { hud(); paint(i); ctx.finish({ result: 'lose', score, title: 'game.hatTitle', detail: 'game.hatSummary', params: { count: got } }); return; }
     } else return;
     hud(); paint(i);
   }
@@ -56,7 +60,7 @@ export default function gopherHoles(ctx: Ctx): Instance {
       if (free.length) { const i = free[Math.floor(rand() * free.length)]; holes[i] = { kind: rand() < 0.25 ? 2 : 1, left: 1.15 - 0.5 * p, flash: '' }; paint(i); }
     }
     if (t >= LEN) {
-      const win = score >= GOAL; ctx.finish({ result: win ? 'win' : 'lose', score, title: win ? 'Sundown, field cleared' : 'Gophers got the day', detail: win ? `${score} points with ${lives} hat spares left.` : `${score} of ${GOAL} points before sundown.` });
+      const win = score >= GOAL; ctx.finish({ result: win ? 'win' : 'lose', score, title: win ? 'game.winTitle' : 'game.loseTitle', detail: win ? 'game.winSummary' : 'game.loseSummary', params: { score, goal: GOAL, count: lives } });
     }
   }
   ctx.keys(Object.fromEntries(PAD_KEYS.map((k, i) => [k, (d: boolean) => { if (d) whack(i); }])));

@@ -1,0 +1,48 @@
+{
+  "how": "Memorize a pepita de ouro, toque para cobri-la, siga o copo dela durante as trocas e depois toque no copo que a esconde. Seis rodadas, cada vez mais rápidas; dois erros e o trapaceiro vence.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espaço"
+      ],
+      "action": "Cobrir a pepita"
+    },
+    {
+      "keys": [
+        "Tocar copo",
+        "De 1 a 5"
+      ],
+      "action": "Escolher um copo"
+    }
+  ],
+  "hud": {
+    "round": "Rodada",
+    "misses": "Erros"
+  },
+  "game": {
+    "cover": "Cobrir a pepita",
+    "memorise": "Memorize a pepita e depois cubra-a.",
+    "follow": "Siga-a…",
+    "whichCup": "Qual copo esconde a pepita?",
+    "found": "Achou!",
+    "missed": "Vazio. A pepita estava sob o outro copo.",
+    "foundTag": "✓ Achou",
+    "emptyTag": "✕ Vazio",
+    "hintCover": "Toque em qualquer lugar ou aperte Espaço para cobri-la",
+    "hintPick": "Toque em um copo ou aperte o número dele",
+    "swapsLeft": "Trocas restantes: {n}",
+    "winTitle": "Olhos de falcão",
+    "winSummary": {
+      "one": "Todas as seis rodadas com {count} erro.",
+      "many": "Todas as seis rodadas com {count} de erros.",
+      "other": "Todas as seis rodadas com {count} erros."
+    },
+    "loseTitle": "Passado para trás",
+    "loseSummary": {
+      "one": "Dois erros. Você passou {n} de {count} rodada.",
+      "many": "Dois erros. Você passou {n} de {count} de rodadas.",
+      "other": "Dois erros. Você passou {n} de {count} rodadas."
+    }
+  }
+}

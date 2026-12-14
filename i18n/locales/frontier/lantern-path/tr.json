@@ -1,0 +1,40 @@
+{
+  "how": "Fenerlerin bir yolu kare kare aydınlatmasını izle. Söndüklerinde, yıldızdan başlayarak aynı karelere aynı sırayla dokun.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Sonraki kareye yürü"
+    },
+    {
+      "keys": [
+        "Tekrar göster"
+      ],
+      "action": "Yolu yeniden göster (bir fenere mal olur)"
+    }
+  ],
+  "hud": {
+    "route": "Yol",
+    "lanterns": "Fenerler"
+  },
+  "game": {
+    "lanternsLeft": "Kalan fener",
+    "lanternsLabel": "Fenerler:",
+    "tileAria": "Kare {x}, {y}",
+    "skip": "Gösterimi geç",
+    "showAgain": "Yolu tekrar göster (−1 fener)",
+    "watch": "Fenerleri izle: yolu kare kare aydınlatıyorlar.",
+    "walked": "Yol tamam!",
+    "wrongTile": "Yanlış kare. Yol yeniden yanıyor.",
+    "walkNow": "Şimdi yolu başlangıç karesinden (★) yürü.",
+    "loseTitle": "Fenerler söndü",
+    "loseSummary": "{total} yolun {route}. yolunda izi kaybettin.",
+    "loseLook": "Son fenerini ikinci bir bakışa harcadın.",
+    "winTitle": "Her yol hatırlandı",
+    "winSummary": {
+      "one": "{total} yolun hepsini yürüdün, elinde {count} fener kaldı.",
+      "other": "{total} yolun hepsini yürüdün, elinde {count} fener kaldı."
+    }
+  }
+}

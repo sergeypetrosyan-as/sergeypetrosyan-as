@@ -1,0 +1,33 @@
+{
+  "how": "The moon fires a beam in from the left. Tap a mirror to flip its slant and watch the beam re-route; light every lantern before your turns run out.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click",
+        "Enter"
+      ],
+      "action": "Flip a mirror"
+    }
+  ],
+  "hud": {
+    "night": "Night",
+    "turns": "Turns"
+  },
+  "game": {
+    "board": "Mirror board",
+    "intro": "Tap a mirror to flip its slant. Light every lantern before the turns run out.",
+    "mirrorRising": "Mirror {x},{y}, slant rising",
+    "mirrorFalling": "Mirror {x},{y}, slant falling",
+    "winTitle": "Every lantern burns",
+    "winSummary": {
+      "one": "The moonbeam reached every lantern on {count} night.",
+      "other": "The moonbeam reached every lantern on all {count} nights."
+    },
+    "loseTitle": "The moon sets",
+    "loseSummary": {
+      "one": "Out of turns on night {night} with {count} lantern still dark.",
+      "other": "Out of turns on night {night} with {count} lanterns still dark."
+    }
+  }
+}

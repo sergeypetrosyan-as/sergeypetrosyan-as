@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Deep Shaft: dig for ore, then climb back to the surface before the air runs out. Three trips to bank the quota. */
 const W = 5, H = 9, QUOTA = 36, TRIPS = 3, AIR = 26;
@@ -10,7 +10,10 @@ const KEY: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1,
 
 export default function deepShaft(ctx: Ctx): Instance {
   let rand = makeRng(1);
-  let grid: Tile[][] = [], pr = 0, pc = 2, air = AIR, carry = 0, banked = 0, trip = 0, msg = '';
+  let grid: Tile[][] = [], pr = 0, pc = 2, air = AIR, carry = 0, banked = 0, trip = 0;
+  /** The status line as a translation key (empty = no message), so it re-translates live. */
+  let msg = '', msgParams: I18nParams | undefined;
+  const say = (key: string, params?: I18nParams): void => { msg = key; msgParams = params; };
 
   const style = h('style', null, `
     .ds{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -35,7 +38,7 @@ export default function deepShaft(ctx: Ctx): Instance {
   const board = h('div', { class: 'ds-board' }), info = h('div', { class: 'ds-info', 'aria-live': 'polite' });
   const bar = h('i'), meter = h('div', { class: 'mw-meter', 'aria-hidden': 'true' }, bar), airTxt = h('span');
   const note = h('p', { class: 'mw-note', role: 'status' });
-  ctx.root.append(style, h('div', { class: 'ds' }, h('div', { class: 'ds-air' }, h('span', null, 'Air'), meter, airTxt), board, info, note));
+  ctx.root.append(style, h('div', { class: 'ds' }, h('div', { class: 'ds-air' }, h('span', null, ctx.text('hud.air')), meter, airTxt), board, info, note));
 
   const digCost = (t: Tile): number => (t.dug ? 1 : t.kind === 'hard' ? 2 : 1);
   /** Fewest steps back to the surface through already dug ground (plus `extra` tiles). */
@@ -59,17 +62,17 @@ export default function deepShaft(ctx: Ctx): Instance {
       const t = grid[r][c], near = Math.abs(r - pr) + Math.abs(c - pc) === 1;
       const cls = r === 0 ? 'sf' : t.dug ? 'dug' : !t.seen ? 'unk' : t.kind;
       const label = r === 0 ? (c === 2 ? '⌂' : '') : t.dug ? '' : !t.seen ? '?' : t.kind === 'ore' ? `◆${t.v}` : t.kind === 'air' ? '○+4' : t.kind === 'hard' ? '▦' : '';
-      const b = h('button', { class: `ds-t ${cls}${near ? ' near' : ''}`, type: 'button', 'aria-label': r === 0 ? 'Surface' : t.dug ? 'Dug tunnel' : !t.seen ? 'Unknown ground' : t.kind === 'ore' ? `Ore worth ${t.v}` : t.kind === 'air' ? 'Air pocket' : t.kind === 'hard' ? 'Hard rock' : 'Rock', onclick: () => act(r, c) }, label);
+      const b = h('button', { class: `ds-t ${cls}${near ? ' near' : ''}`, type: 'button', 'aria-label': ctx.t(`game.tile.${r === 0 ? 'surface' : t.dug ? 'dug' : !t.seen ? 'unknown' : t.kind}`, { v: t.v }), onclick: () => act(r, c) }, label);
       if (near) { b.setAttribute('data-dig', ''); b.setAttribute('data-cost', r === 0 ? '' : String(digCost(t))); }
-      if (r === pr && c === pc) b.append(h('span', { class: 'ds-me', 'aria-label': 'You' }, '☻'));
+      if (r === pr && c === pc) b.append(h('span', { class: 'ds-me', 'aria-label': ctx.t('game.you') }, '☻'));
       cells.push(b);
     }
     board.replaceChildren(...cells);
     const back = climb(pr, pc);
     bar.style.width = `${Math.min(100, (air / AIR) * 100)}%`; meter.classList.toggle('low', pr > 0 && air <= back + 3); airTxt.textContent = `${air}`;
-    info.replaceChildren(h('span', null, `Carrying ◆${carry}`), h('span', null, `Banked ◆${banked}/${QUOTA}`), h('span', { class: pr > 0 && air <= back + 3 ? 'warn' : '' }, pr > 0 ? `Climb back ${back}${air <= back + 3 ? ' ▲ turn back' : ''}` : 'At surface'));
-    note.textContent = msg;
-    ctx.hud('Trip', `${Math.min(trip, TRIPS)}/${TRIPS}`); ctx.hud('Banked', banked); ctx.hud('Air', air);
+    info.replaceChildren(h('span', null, ctx.t('game.carrying', { n: carry })), h('span', null, ctx.t('game.bankedOf', { n: banked, quota: QUOTA })), h('span', { class: pr > 0 && air <= back + 3 ? 'warn' : '' }, pr > 0 ? ctx.t(air <= back + 3 ? 'game.climbBackWarn' : 'game.climbBack', { n: back }) : ctx.t('game.atSurface')));
+    note.textContent = msg ? ctx.t(msg, msgParams) : '';
+    ctx.hud('hud.trip', `${Math.min(trip, TRIPS)}/${TRIPS}`); ctx.hud('hud.banked', banked); ctx.hud('hud.air', air);
   }
   /** The one player action: step to a neighbouring tile, digging it first if it is solid. */
   function step(r: number, c: number): void {
@@ -77,24 +80,25 @@ export default function deepShaft(ctx: Ctx): Instance {
     const t = grid[r][c];
     if (r === 0) { pr = r; pc = c; reveal(); render(); return; }
     if (pr === 0) trip++;
-    air -= digCost(t); msg = '';
+    air -= digCost(t); say('');
     if (!t.dug) {
       t.dug = true; ctx.sfx('tap');
-      if (t.kind === 'ore') { carry += t.v; msg = `Struck ore worth ${t.v}.`; ctx.sfx('good'); }
-      if (t.kind === 'air') { air += 4; msg = 'Air pocket: +4 air.'; ctx.sfx('good'); }
+      if (t.kind === 'ore') { carry += t.v; say('game.struck', { v: t.v }); ctx.sfx('good'); }
+      if (t.kind === 'air') { air += 4; say('game.airPocket'); ctx.sfx('good'); }
     }
     pr = r; pc = c; reveal();
-    if (air <= 0 && pr > 0) { render(); ctx.finish({ result: 'lose', score: banked * 10, title: 'Out of air', detail: `You ran out of air ${pr} levels down with ${carry} ore unbanked.` }); return; }
+    if (air <= 0 && pr > 0) { render(); ctx.finish({ result: 'lose', score: banked * 10, title: 'game.airTitle', detail: 'game.airDetail', params: { count: pr, ore: carry } }); return; }
     render();
   }
   function surface(): void {
-    banked += carry; msg = carry ? `Banked ${carry} ore.` : 'Back at the surface.'; carry = 0; air = AIR; render();
-    if (banked >= QUOTA) { ctx.sfx('win'); ctx.finish({ result: 'win', score: banked * 10 + (TRIPS - trip) * 50, title: 'Quota hauled', detail: `${banked} ore banked in ${trip} ${trip === 1 ? 'trip' : 'trips'}.` }); }
-    else if (trip >= TRIPS) ctx.finish({ result: 'lose', score: banked * 10, title: 'Quota missed', detail: `Only ${banked} of ${QUOTA} ore banked over ${TRIPS} trips.` });
+    banked += carry; if (carry) say('game.bankedMsg', { n: carry }); else say('game.surfaced'); carry = 0; air = AIR; render();
+    if (banked >= QUOTA) { ctx.sfx('win'); ctx.finish({ result: 'win', score: banked * 10 + (TRIPS - trip) * 50, title: 'game.winTitle', detail: 'game.winDetail', params: { ore: banked, count: trip } }); }
+    else if (trip >= TRIPS) ctx.finish({ result: 'lose', score: banked * 10, title: 'game.quotaTitle', detail: 'game.quotaDetail', params: { ore: banked, quota: QUOTA, count: TRIPS } });
   }
   const origStep = step;
   function act(r: number, c: number): void { const was = pr; origStep(r, c); if (!ctx.finished && was > 0 && pr === 0) surface(); }
   ctx.keys(Object.fromEntries(Object.entries(KEY).map(([k, [dy, dx]]) => [k, (d: boolean) => d && act(pr + dy, pc + dx)])));
+  ctx.onLang(() => { if (grid.length) render(); }); // tile labels, the info chips and the status line are composed at render time
   ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }]);
 
   /** Bot: pick the best ore it can still afford to climb back from, else head home. Returns the next tile to step to. */
@@ -138,7 +142,7 @@ export default function deepShaft(ctx: Ctx): Instance {
   return {
     destroy() {},
     reset(seed) {
-      rand = makeRng(seed); pr = 0; pc = 2; air = AIR; carry = 0; banked = 0; trip = 0; msg = 'Tap a tile beside you to dig. Deeper ore is worth more.';
+      rand = makeRng(seed); pr = 0; pc = 2; air = AIR; carry = 0; banked = 0; trip = 0; say('game.intro');
       grid = Array.from({ length: H }, (_, r) => Array.from({ length: W }, () => {
         const x = rand();
         const kind: Kind = r === 0 ? 'rock' : x < 0.4 ? 'ore' : x < 0.44 ? 'air' : x < 0.6 + r * 0.01 ? 'hard' : 'rock';

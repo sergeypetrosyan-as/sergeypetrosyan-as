@@ -3,8 +3,8 @@
   "title": "Saloon Prices",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:35:39.352Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:00.653Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/saloon-prices/"
+      "detail": "http://localhost:5418/games/saloon-prices/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":3479,\"title\":\"Savings goal reached\",\"detail\":\"You saved $339.90 in 26 nights.\"}"
+      "detail": "{\"result\":\"win\",\"score\":3479,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"saved\":\"$339.90\",\"count\":26}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":126,\"title\":\"Thirty nights, short of the goal\",\"detail\":\"You saved $25.20 of $325.00.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":126,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"saved\":\"$25.20\",\"goal\":\"$325.00\"}}"
     },
     {
       "name": "mobile first screen fits",

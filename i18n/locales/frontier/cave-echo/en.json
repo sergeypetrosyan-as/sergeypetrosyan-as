@@ -1,0 +1,51 @@
+{
+  "how": "The cave is dark. Press Ping to hear how far each direction runs before a wall rings back, then walk to the star exit. Steps, bumps and pings all spend air.",
+  "controls": [
+    {
+      "keys": [
+        "← ↑ ↓ →",
+        "WASD"
+      ],
+      "action": "Walk one cell"
+    },
+    {
+      "keys": [
+        "Space",
+        "Ping button"
+      ],
+      "action": "Ping all four directions (2 air)"
+    }
+  ],
+  "hud": {
+    "cave": "Cave",
+    "air": "Air"
+  },
+  "game": {
+    "ping": "Ping",
+    "hint": "Arrows move. Space pings ({cost} air).",
+    "caveIntro": "Cave {n}: find the star exit in the dark.",
+    "noAir": "Not enough air to ping.",
+    "echoes": "Echoes: {list}",
+    "echoDir": "{d} {n}",
+    "listSep": ", ",
+    "winTitle": "Out into the starlight",
+    "winSummary": "All three caves crossed with {air} air left.",
+    "loseTitle": "The air ran out",
+    "loseSummary": {
+      "one": "You were {count} step from the exit in cave {cave}.",
+      "other": "You were {count} steps from the exit in cave {cave}."
+    }
+  },
+  "dir": {
+    "up": "up",
+    "right": "right",
+    "down": "down",
+    "left": "left"
+  },
+  "thud": {
+    "up": "Thud. A wall above.",
+    "right": "Thud. A wall to the right.",
+    "down": "Thud. A wall below.",
+    "left": "Thud. A wall to the left."
+  }
+}

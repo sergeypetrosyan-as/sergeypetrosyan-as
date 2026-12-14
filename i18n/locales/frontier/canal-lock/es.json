@@ -1,0 +1,36 @@
+{
+  "how": "Toca una compuerta para pasar una unidad de agua hacia la cámara más vacía. La barcaza solo puede navegar a una cámara vecina con el mismo nivel de agua. Llévala a la última cámara.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Abrir una compuerta o mover la barcaza"
+    }
+  ],
+  "hud": {
+    "canal": "Canal",
+    "movesLeft": "Movimientos"
+  },
+  "game": {
+    "chamber": "Cámara {n}, agua {water} de {cap}",
+    "chamberBarge": "Cámara {n}, agua {water} de {cap}, aquí está la barcaza",
+    "chamberSail": "Cámara {n}, agua {water} de {cap}, toca para navegar aquí",
+    "goal": "meta",
+    "barge": "BARCAZA",
+    "sail": "Navegar",
+    "valveEqual": "Compuerta {n}: niveles iguales",
+    "valveRight": "Compuerta {n}: dejar correr el agua a la derecha",
+    "valveLeft": "Compuerta {n}: dejar correr el agua a la izquierda",
+    "hint": "Las compuertas pasan una unidad de agua hacia la cámara más vacía. La barcaza solo navega entre cámaras al mismo nivel.",
+    "winTitle": "La barcaza pasó",
+    "winDetail": {
+      "one": "{count} canal superado.",
+      "many": "Superados los {count} canales.",
+      "other": "Superados los {count} canales."
+    },
+    "loseTitle": "La barcaza encalla",
+    "loseDetail": "Canal {canal}: te quedaste sin movimientos."
+  }
+}

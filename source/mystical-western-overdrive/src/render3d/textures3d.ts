@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import type { Palette } from '../state/types';
+import { canvasFont, raw, scoped } from '../../../../i18n/src';
 import { FONT_SLAB, FONT_TITLE, PALETTE, grain, mesa, observatory, stampBorder } from '../theme';
+
+const tr = scoped('mystical-western-overdrive');
 
 export function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -293,7 +296,8 @@ export function skylineStrip(seed: number, pal: Palette, far: boolean): THREE.Ca
   return t;
 }
 
-const WORDS = ['MOTEL', 'DINER', 'DEPOT', 'OASIS', 'ASSAY', 'LIVERY', 'SALOON', 'STAR', 'COMET', 'ORBIT', 'MESA', 'FUEL'];
+// ids of the signboard words; the lettering comes from world.signWords.<id> in the active language
+const WORDS = ['motel', 'diner', 'depot', 'oasis', 'assay', 'livery', 'saloon', 'star', 'comet', 'orbit', 'mesa', 'fuel'];
 
 /** Stamped leather signboards along the road. Used as an unlit colour map. */
 export function signTexture(seed: number, color: string): THREE.CanvasTexture {
@@ -305,15 +309,16 @@ export function signTexture(seed: number, color: string): THREE.CanvasTexture {
   g.fillRect(0, 0, W, H);
   grain(g, 0, 0, W, H, { seed, density: 2.2, colors: [PALETTE.tan, PALETTE.ember], alpha: 0.12 });
   stampBorder(g, 8, 8, W - 16, H - 16, { color, stitch: PALETTE.tan, radius: 14, inset: 10, corner: 8, stitchAlpha: 0.55 });
-  const word = WORDS[Math.floor(r() * WORDS.length)];
+  const word = tr(`world.signWords.${WORDS[Math.floor(r() * WORDS.length)]}`);
   g.fillStyle = color;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = `${H * 0.36}px ${FONT_TITLE}`;
-  g.fillText(word, W / 2, H * 0.45);
+  g.font = `${H * 0.36}px ${canvasFont(FONT_TITLE)}`;
+  g.fillText(word, W / 2, H * 0.45, W - 64);
   g.fillStyle = PALETTE.tan;
-  g.font = `600 ${H * 0.1}px ${FONT_SLAB}`;
-  g.fillText(['Open all night', 'Rooms by the moon', 'Water and fuel', 'Last stop west', 'Mesa line'][Math.floor(r() * 5)], W / 2, H * 0.76);
+  g.font = `600 ${H * 0.1}px ${canvasFont(FONT_SLAB)}`;
+  const lines = raw<string[]>('mystical-western-overdrive:world.signLines') ?? [];
+  g.fillText(lines[Math.floor(r() * 5)] ?? '', W / 2, H * 0.76, W - 64);
   return tex(c, true);
 }
 
@@ -378,10 +383,10 @@ export function bannerTexture(text: string, color: string): THREE.CanvasTexture 
   g.setLineDash([]);
   g.globalAlpha = 1;
   g.fillStyle = PALETTE.bone;
-  g.font = `600 58px ${FONT_SLAB}`;
+  g.font = `600 58px ${canvasFont(FONT_SLAB)}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(text, 512, 50);
+  g.fillText(text, 512, 50, 980);
   return tex(c, true);
 }
 

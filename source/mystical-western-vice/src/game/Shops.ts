@@ -4,6 +4,7 @@ import { SHARDS } from '../world/WorldMap';
 import type { Ctx } from './Context';
 import { PLAYER } from './GameConfig';
 import type { CoatKind, HatKind, WeaponId } from './Types';
+import { frac, k, num, t, tOr } from '../i18n';
 
 export type ShopId = 'gunsmith' | 'dealer' | 'mercantile' | 'tailor' | 'wardrobe' | 'diner' | 'saloon' | 'gas' | 'doc' | 'garage' | 'marshal';
 
@@ -21,6 +22,7 @@ interface ItemDef {
   apply(c: Ctx): void;
 }
 
+/** Shop texts are translation keys; items are rebuilt (and translated) every time the shop renders. */
 interface ShopDef {
   title: string;
   keeper: string;
@@ -30,33 +32,34 @@ interface ShopDef {
 
 const MAX_TONICS = 5;
 const MAX_DYNAMITE = 6;
-const PAINTS: Array<[string, number]> = [['Bone white', 0xe6dfd8], ['Wine', 0x72151d], ['Ember red', 0xab0b1a], ['Saddle rose', 0xaf7d7e], ['Midnight', 0x150607], ['Smoke', 0x6e6c6a]];
-const CLOTH_COLOURS: Array<[string, number]> = [['Bone', 0xf1ede7], ['Tan', 0xd3b9b7], ['Saddle', 0xaf7d7e], ['Wine', 0x72151d], ['Umber', 0x2d0a0d], ['Night', 0x150607], ['Ash', 0xa5a29e]];
-const HATS: Array<[HatKind, string, number]> = [['cowboy', 'Cattleman hat', 0], ['bowler', 'Bowler', 38], ['cap', 'Flat cap', 26], ['none', 'Bare head', 0]];
-const COATS: Array<[CoatKind, string, number]> = [['duster', 'Long duster', 0], ['vest', 'Waistcoat', 42], ['poncho', 'Basin poncho', 55], ['none', 'Shirt sleeves', 0]];
+const PAINTS: Array<[string, number]> = [['shops.paints.boneWhite', 0xe6dfd8], ['shops.paints.wine', 0x72151d], ['shops.paints.emberRed', 0xab0b1a], ['shops.paints.saddleRose', 0xaf7d7e], ['shops.paints.midnight', 0x150607], ['shops.paints.smoke', 0x6e6c6a]];
+const CLOTH_COLOURS: Array<[string, number]> = [['bone', 0xf1ede7], ['tan', 0xd3b9b7], ['saddle', 0xaf7d7e], ['wine', 0x72151d], ['umber', 0x2d0a0d], ['night', 0x150607], ['ash', 0xa5a29e]];
+const HATS: Array<[HatKind, string, number]> = [['cowboy', 'shops.hats.cowboy', 0], ['bowler', 'shops.hats.bowler', 38], ['cap', 'shops.hats.cap', 26], ['none', 'shops.hats.none', 0]];
+const COATS: Array<[CoatKind, string, number]> = [['duster', 'shops.coats.duster', 0], ['vest', 'shops.coats.vest', 42], ['poncho', 'shops.coats.poncho', 55], ['none', 'shops.coats.none', 0]];
 
-const heal = (name: string, desc: string, price: number, hp: number, group = 'Food & drink'): ItemDef => ({
-  id: `heal:${name}`, name, desc, price, group,
+/** `key` names the item: `<key>.name` / `<key>.desc`; the id stays the same in every language. */
+const heal = (key: string, price: number, hp: number, group = 'shops.groups.food'): ItemDef => ({
+  id: `heal:${key}`, name: t(`${key}.name`), desc: t(`${key}.desc`), price, group: t(group),
   state: (c) => (c.player.health >= c.player.maxHealth ? 'full' : 'buy'),
   apply: (c) => c.player.heal(hp),
 });
 
 const tonic = (price: number): ItemDef => ({
-  id: 'tonic', name: 'Snake-oil tonic', desc: 'Drink with F to mend 50 health on the move.', price, group: 'Supplies',
+  id: 'tonic', name: t('shops.items.tonic.name'), desc: t('shops.items.tonic.desc'), price, group: t('shops.groups.supplies'),
   state: (c) => (c.progress.tonics >= MAX_TONICS ? 'full' : 'buy'),
-  note: (c) => `${c.progress.tonics} / ${MAX_TONICS}`,
+  note: (c) => frac(c.progress.tonics, MAX_TONICS),
   apply: (c) => { c.progress.tonics++; },
 });
 
 const vest = (price: number): ItemDef => ({
-  id: 'armor', name: 'Leather armour', desc: 'Soaks up most of a hit until it is cut to ribbons.', price, group: 'Supplies',
+  id: 'armor', name: t('shops.items.armor.name'), desc: t('shops.items.armor.desc'), price, group: t('shops.groups.supplies'),
   state: (c) => (c.player.armor >= PLAYER.maxArmor ? 'full' : 'buy'),
-  note: (c) => `${Math.round(c.player.armor)} / ${PLAYER.maxArmor}`,
+  note: (c) => frac(Math.round(c.player.armor), PLAYER.maxArmor),
   apply: (c) => c.player.addArmor(50),
 });
 
-const gun = (id: WeaponId, price: number, desc: string): ItemDef => ({
-  id: `gun:${id}`, name: WEAPONS[id].name, desc, price, group: 'Firearms',
+const gun = (id: WeaponId, price: number): ItemDef => ({
+  id: `gun:${id}`, name: t(k('weapons', id, 'name')), desc: t(k('weapons', id, 'desc')), price, group: t('shops.groups.firearms'),
   state: (c) => (c.combat.owned.has(id) ? 'owned' : 'buy'),
   apply: (c) => {
     if (c.combat.owned.has(id)) return;
@@ -65,27 +68,27 @@ const gun = (id: WeaponId, price: number, desc: string): ItemDef => ({
   },
 });
 
-const ammo = (id: WeaponId, name: string, rounds: number, price: number): ItemDef => ({
-  id: `ammo:${id}`, name, desc: `${rounds} rounds for the ${WEAPONS[id].shortName.toLowerCase()}.`, price, group: 'Ammunition',
+const ammo = (id: WeaponId, rounds: number, price: number): ItemDef => ({
+  id: `ammo:${id}`, name: t(k('weapons', id, 'ammo')), desc: t(k('weapons', id, 'ammoDesc'), { count: rounds }), price, group: t('shops.groups.ammunition'),
   state: (c) => (!c.combat.owned.has(id) ? 'locked' : c.combat.weapons[id].reserve >= WEAPONS[id].reserveMax ? 'full' : 'buy'),
-  note: (c) => (c.combat.owned.has(id) ? `${c.combat.weapons[id].reserve} / ${WEAPONS[id].reserveMax}` : 'No weapon'),
+  note: (c) => (c.combat.owned.has(id) ? frac(c.combat.weapons[id].reserve, WEAPONS[id].reserveMax) : t('shops.notes.noWeapon')),
   apply: (c) => c.combat.weapons[id].addAmmo(rounds),
 });
 
 const dynamite = (price: number): ItemDef => ({
-  id: 'dynamite', name: 'Dynamite', desc: 'Throw with G. Short fuse, wide opinions.', price, group: 'Ammunition',
+  id: 'dynamite', name: t('shops.items.dynamite.name'), desc: t('shops.items.dynamite.desc'), price, group: t('shops.groups.ammunition'),
   state: (c) => (c.combat.dynamite >= MAX_DYNAMITE ? 'full' : 'buy'),
-  note: (c) => `${c.combat.dynamite} / ${MAX_DYNAMITE}`,
+  note: (c) => frac(c.combat.dynamite, MAX_DYNAMITE),
   apply: (c) => { c.combat.dynamite++; },
 });
 
 function arms(markup: number): ItemDef[] {
   const p = (n: number) => Math.round(n * markup);
   return [
-    gun('rifle', p(420), 'Fast lever gun. Accurate at range, hungry for rounds.'),
-    gun('shotgun', p(560), 'Two barrels of buckshot. Ends arguments at close quarters.'),
-    ammo('rifle', 'Repeater rounds', 32, p(34)),
-    ammo('shotgun', 'Buckshot', 12, p(38)),
+    gun('rifle', p(420)),
+    gun('shotgun', p(560)),
+    ammo('rifle', 32, p(34)),
+    ammo('shotgun', 12, p(38)),
     dynamite(p(55)),
     vest(p(90)),
   ];
@@ -98,10 +101,10 @@ function clothing(c: Ctx, sell: boolean, kinds: { hats: boolean; coats: boolean;
   const add = (id: string, name: string, group: string, price: number, equipped: boolean, wear: () => void, swatch?: number) => {
     const free = price === 0;
     items.push({
-      id, name, group, swatch, price: sell ? price : 0, fixed: !sell,
-      desc: sell ? 'Yours to keep once bought; change any time at a wardrobe.' : 'From your wardrobe.',
+      id, name, group: t(group), swatch, price: sell ? price : 0, fixed: !sell,
+      desc: sell ? t('shops.notes.keepOnceBought') : t('shops.notes.fromWardrobe'),
       state: () => (equipped ? 'equipped' : owns(id, free) ? 'owned' : sell ? 'buy' : 'locked'),
-      note: () => (!sell && !owns(id, free) ? 'Not owned' : ''),
+      note: () => (!sell && !owns(id, free) ? t('shops.notes.notOwned') : ''),
       apply: (cx) => {
         cx.progress.flags.add(`own:${id}`);
         wear();
@@ -110,14 +113,14 @@ function clothing(c: Ctx, sell: boolean, kinds: { hats: boolean; coats: boolean;
       },
     });
   };
-  if (kinds.hats) for (const [kind, name, price] of HATS) add(`hat:${kind}`, name, 'Hats', price, o.hat === kind, () => { o.hat = kind; });
-  if (kinds.coats) for (const [kind, name, price] of COATS) add(`coat:${kind}`, name, 'Coats', price, o.coat === kind, () => { o.coat = kind; });
+  if (kinds.hats) for (const [kind, name, price] of HATS) add(`hat:${kind}`, t(name), 'shops.groups.hats', price, o.hat === kind, () => { o.hat = kind; });
+  if (kinds.coats) for (const [kind, name, price] of COATS) add(`coat:${kind}`, t(name), 'shops.groups.coats', price, o.coat === kind, () => { o.coat = kind; });
   if (kinds.colours) {
-    for (const [name, hex] of CLOTH_COLOURS) add(`coatc:${hex}`, `${name} coat`, 'Coat colour', hex === 0xf1ede7 ? 0 : 22, o.coatColor === hex, () => { o.coatColor = hex; }, hex);
-    for (const [name, hex] of CLOTH_COLOURS) add(`hatc:${hex}`, `${name} hat`, 'Hat colour', hex === 0x2d0a0d ? 0 : 16, o.hatColor === hex, () => { o.hatColor = hex; }, hex);
-    for (const [name, hex] of CLOTH_COLOURS) add(`shirtc:${hex}`, `${name} shirt`, 'Shirt colour', hex === 0xd3b9b7 ? 0 : 14, o.shirtColor === hex, () => { o.shirtColor = hex; }, hex);
-    add('bandana:on', 'Bandana', 'Extras', 0, o.bandana, () => { o.bandana = true; });
-    add('bandana:off', 'No bandana', 'Extras', 0, !o.bandana, () => { o.bandana = false; });
+    for (const [name, hex] of CLOTH_COLOURS) add(`coatc:${hex}`, t(k('shops', 'cloth', 'coat', name)), 'shops.groups.coatColour', hex === 0xf1ede7 ? 0 : 22, o.coatColor === hex, () => { o.coatColor = hex; }, hex);
+    for (const [name, hex] of CLOTH_COLOURS) add(`hatc:${hex}`, t(k('shops', 'cloth', 'hat', name)), 'shops.groups.hatColour', hex === 0x2d0a0d ? 0 : 16, o.hatColor === hex, () => { o.hatColor = hex; }, hex);
+    for (const [name, hex] of CLOTH_COLOURS) add(`shirtc:${hex}`, t(k('shops', 'cloth', 'shirt', name)), 'shops.groups.shirtColour', hex === 0xd3b9b7 ? 0 : 14, o.shirtColor === hex, () => { o.shirtColor = hex; }, hex);
+    add('bandana:on', t('shops.items.bandana'), 'shops.groups.extras', 0, o.bandana, () => { o.bandana = true; });
+    add('bandana:off', t('shops.items.noBandana'), 'shops.groups.extras', 0, !o.bandana, () => { o.bandana = false; });
   }
   return items;
 }
@@ -126,23 +129,23 @@ function garage(c: Ctx): ItemDef[] {
   const v = c.fleet.current;
   if (!v) return [];
   const up = c.progress.flags;
-  const upgrade = (flag: string, name: string, desc: string, price: number): ItemDef => ({
-    id: flag, name, desc, price, group: 'Tuning (fitted to every car you drive)',
+  const upgrade = (flag: string, price: number): ItemDef => ({
+    id: flag, name: t(k('shops', 'tuning', flag, 'name')), desc: t(k('shops', 'tuning', flag, 'desc')), price, group: t('shops.groups.tuning'),
     state: () => (up.has(flag) ? 'owned' : 'buy'),
     apply: (cx) => { cx.progress.flags.add(flag); cx.fleet.applyUpgrades(); },
   });
   const items: ItemDef[] = [
     {
-      id: 'repair', name: 'Full repair', desc: 'Panels, glass, engine. Good as the day it was stolen.', group: 'Workshop',
+      id: 'repair', name: t('shops.items.repair.name'), desc: t('shops.items.repair.desc'), group: t('shops.groups.workshop'),
       price: Math.round(18 + (1 - v.healthFrac) * 120),
       state: () => (v.healthFrac > 0.98 ? 'full' : 'buy'),
-      note: () => `${Math.round(v.healthFrac * 100)}%`,
+      note: () => `${num(v.healthFrac * 100)}%`,
       apply: () => v.repair(),
     },
   ];
   for (const [name, hex] of PAINTS) {
     items.push({
-      id: `paint:${hex}`, name: `Respray — ${name}`, desc: 'New colour. The marshals lose a hot car they cannot recognise.', price: 70, group: 'Paint', swatch: hex,
+      id: `paint:${hex}`, name: t('shops.items.respray.name', { colour: t(name) }), desc: t('shops.items.respray.desc'), price: 70, group: t('shops.groups.paint'), swatch: hex,
       state: () => (v.color === hex ? 'equipped' : 'buy'),
       apply: (cx) => {
         v.setPaint(hex);
@@ -151,75 +154,75 @@ function garage(c: Ctx): ItemDef[] {
     });
   }
   items.push(
-    upgrade('up_engine', 'Engine tune', 'Harder launch and a higher top end.', 850),
-    upgrade('up_armor', 'Steel plating', 'Half again as much punishment before she burns.', 650),
-    upgrade('up_tyres', 'Basin tyres', 'More grip everywhere, far more off the road.', 480),
+    upgrade('up_engine', 850),
+    upgrade('up_armor', 650),
+    upgrade('up_tyres', 480),
   );
   return items;
 }
 
 const SHOPS: Record<ShopId, ShopDef> = {
-  gunsmith: { title: 'IRON & POWDER', keeper: 'Ada Brandt', blurb: 'Fair prices, honest steel. No refunds on dynamite.', items: () => arms(1) },
-  dealer: { title: 'BACK-ALLEY ARMS', keeper: 'Whisper', blurb: 'Same iron as Dustwater. You pay for not being seen buying it.', items: () => arms(1.22) },
+  gunsmith: { title: 'IRON & POWDER', keeper: 'Ada Brandt', blurb: 'shops.gunsmith.blurb', items: () => arms(1) },
+  dealer: { title: 'shops.dealer.title', keeper: 'Whisper', blurb: 'shops.dealer.blurb', items: () => arms(1.22) },
   mercantile: {
-    title: 'DUSTWATER MERCANTILE', keeper: 'Hollis Pratt', blurb: 'Everything a body needs and nothing it wants.',
+    title: 'DUSTWATER MERCANTILE', keeper: 'Hollis Pratt', blurb: 'shops.mercantile.blurb',
     items: (c) => [tonic(28), vest(90), ...clothing(c, true, { hats: true, coats: true, colours: false })],
   },
-  tailor: { title: 'LUMEN TAILORS', keeper: 'Madame Odile', blurb: 'Colour is cheap. Looking like you belong is not.', items: (c) => clothing(c, true, { hats: false, coats: false, colours: true }) },
-  wardrobe: { title: 'WARDROBE', keeper: 'Moonglow Room 1', blurb: 'Everything you own, on hangers.', items: (c) => clothing(c, false, { hats: true, coats: true, colours: true }) },
+  tailor: { title: 'LUMEN TAILORS', keeper: 'Madame Odile', blurb: 'shops.tailor.blurb', items: (c) => clothing(c, true, { hats: false, coats: false, colours: true }) },
+  wardrobe: { title: 'shops.wardrobe.title', keeper: 'shops.wardrobe.keeper', blurb: 'shops.wardrobe.blurb', items: (c) => clothing(c, false, { hats: true, coats: true, colours: true }) },
   diner: {
-    title: 'MIDNIGHT DINER', keeper: 'Big Lou', blurb: 'Open all night. Somebody has to feed this town.',
-    items: () => [heal('Bowl of red', 'Chili that fights back. +60 health.', 10, 60), heal('Slice of pie', '+30 health.', 6, 30), heal('Black coffee', '+15 health and your wind back.', 4, 15)],
+    title: 'MIDNIGHT DINER', keeper: 'Big Lou', blurb: 'shops.diner.blurb',
+    items: () => [heal('shops.items.bowlOfRed', 10, 60), heal('shops.items.pie', 6, 30), heal('shops.items.coffee', 4, 15)],
   },
   saloon: {
-    title: 'THE CARVED MOON SALOON', keeper: 'Mama Orla', blurb: 'Whiskey, chili, or gossip. All three are strong.',
+    title: 'THE CARVED MOON SALOON', keeper: 'Mama Orla', blurb: 'shops.saloon.blurb',
     items: (c) => [
-      heal('Whiskey', 'Takes the edge off. +25 health.', 6, 25),
-      heal('Chili', '+60 health.', 10, 60),
+      heal('shops.items.whiskey', 6, 25),
+      heal('shops.items.chili', 10, 60),
       {
-        id: 'rumour', name: 'Buy a rumour', desc: 'Orla marks a moon shard on your map.', price: 20, group: 'Gossip',
+        id: 'rumour', name: t('shops.items.rumour.name'), desc: t('shops.items.rumour.desc'), price: 20, group: t('shops.groups.gossip'),
         state: () => (nextHint(c) < 0 ? 'full' : 'buy'),
-        note: () => `${c.progress.shards.size} / ${SHARDS.length} found`,
+        note: () => t('shops.notes.found', { n: frac(c.progress.shards.size, SHARDS.length) }),
         apply: (cx) => {
           const i = nextHint(cx);
           if (i >= 0) cx.progress.flags.add(`hint:${i}`);
         },
       },
       {
-        id: 'round', name: 'Round for the house', desc: 'The town remembers generosity.', price: 40, group: 'Gossip',
+        id: 'round', name: t('shops.items.round.name'), desc: t('shops.items.round.desc'), price: 40, group: t('shops.groups.gossip'),
         state: () => 'buy',
         apply: (cx) => cx.progress.addHonor(5),
       },
     ],
   },
   gas: {
-    title: 'LAST DROP FUEL', keeper: 'Eddie', blurb: 'Last pumps before the basin.',
+    title: 'LAST DROP FUEL', keeper: 'Eddie', blurb: 'shops.gas.blurb',
     items: (c) => [
-      heal('Jerky', '+20 health.', 4, 20),
+      heal('shops.items.jerky', 4, 20),
       tonic(32),
       {
-        id: 'kit', name: 'Roadside repair', desc: 'Eddie patches up the nearest car on the forecourt.', price: 60, group: 'Supplies',
+        id: 'kit', name: t('shops.items.kit.name'), desc: t('shops.items.kit.desc'), price: 60, group: t('shops.groups.supplies'),
         state: () => {
           const v = c.fleet.nearest(c.player.position.x, c.player.position.z, 16);
           return !v ? 'locked' : v.healthFrac > 0.98 ? 'full' : 'buy';
         },
-        note: () => (c.fleet.nearest(c.player.position.x, c.player.position.z, 16) ? '' : 'No car nearby'),
+        note: () => (c.fleet.nearest(c.player.position.x, c.player.position.z, 16) ? '' : t('shops.notes.noCar')),
         apply: (cx) => cx.fleet.nearest(cx.player.position.x, cx.player.position.z, 16)?.repair(),
       },
     ],
   },
   doc: {
-    title: 'DOC VANE', keeper: 'Doc Hollis Vane', blurb: 'He stitches. He does not ask.',
-    items: () => [heal('Patch me up', 'Back to full health.', 35, 999, 'Treatment'), tonic(30), vest(100)],
+    title: 'DOC VANE', keeper: 'Doc Hollis Vane', blurb: 'shops.doc.blurb',
+    items: () => [heal('shops.items.patchUp', 35, 999, 'shops.groups.treatment'), tonic(30), vest(100)],
   },
-  garage: { title: 'COYOTE CUSTOMS', keeper: 'Juno Reyes', blurb: "Bring her in bent, drive her out mean.", items: garage },
+  garage: { title: 'COYOTE CUSTOMS', keeper: 'Juno Reyes', blurb: 'shops.garage.blurb', items: garage },
   marshal: {
-    title: "MARSHAL'S OFFICE", keeper: 'Marshal Ines Calder', blurb: 'The law in Dustwater is practical.',
+    title: 'shops.marshal.title', keeper: 'Marshal Ines Calder', blurb: 'shops.marshal.blurb',
     items: (c) => [{
-      id: 'bribe', name: 'Settle your account', desc: 'A fine, paid in cash, and the marshals stop looking.', group: 'Fines', fixed: true,
+      id: 'bribe', name: t('shops.items.bribe.name'), desc: t('shops.items.bribe.desc'), group: t('shops.groups.fines'), fixed: true,
       price: c.wanted.level * 140,
       state: () => (c.wanted.level === 0 ? 'full' : 'buy'),
-      note: () => (c.wanted.level === 0 ? 'Nothing owed' : `Heat ${c.wanted.level}`),
+      note: () => (c.wanted.level === 0 ? t('shops.notes.nothingOwed') : t('objectives.heat', { level: c.wanted.level })),
       apply: (cx) => { cx.wanted.clear(); cx.progress.addHonor(-2); },
     }],
   },
@@ -247,7 +250,8 @@ export function shopView(c: Ctx, id: ShopId): ShopView {
     note: it.note?.(c) || undefined,
     swatch: it.swatch,
   }));
-  return { id, title: def.title, keeper: def.keeper, blurb: def.blurb, cash: c.progress.cash, items };
+  // Shop names on signs (IRON & POWDER…) and keepers are proper names; anything descriptive is a key.
+  return { id, title: tOr(def.title, def.title), keeper: tOr(def.keeper, def.keeper), blurb: t(def.blurb), cash: c.progress.cash, items };
 }
 
 /** Attempts a purchase (or an equip of something owned). Returns whether anything changed. */

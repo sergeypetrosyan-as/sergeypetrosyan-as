@@ -1,0 +1,34 @@
+{
+  "how": "Um laço balança e pulsa sobre a trilha. Toque em qualquer lugar para lançá-lo quando ele estiver sobre um novilho e largo o bastante para envolvê-lo, mas não largo demais.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Espaço"
+      ],
+      "action": "Lançar o laço"
+    }
+  ],
+  "hud": {
+    "herd": "Manada",
+    "roped": "Laçados",
+    "missesLeft": "Erros restantes"
+  },
+  "game": {
+    "coiling": "Enrolando a corda…",
+    "nextHerd": "Próxima manada",
+    "hint": "Toque para lançar quando o laço envolver um novilho",
+    "winTitle": "Manada inteira laçada",
+    "winSummary": {
+      "one": "Você laçou {count} novilho. Erros de sobra: {spare}.",
+      "many": "Você laçou {count} novilhos. Erros de sobra: {spare}.",
+      "other": "Você laçou {count} novilhos. Erros de sobra: {spare}."
+    },
+    "loseTitle": "A manada escapou",
+    "loseSummary": {
+      "one": "Você laçou {count} novilho antes do terceiro erro.",
+      "many": "Você laçou {count} novilhos antes do terceiro erro.",
+      "other": "Você laçou {count} novilhos antes do terceiro erro."
+    }
+  }
+}

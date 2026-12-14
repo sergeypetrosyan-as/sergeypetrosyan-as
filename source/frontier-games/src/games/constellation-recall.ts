@@ -10,8 +10,8 @@ export default function constellationRecall(ctx: Ctx): Instance {
   let rand = makeRng(1);
   let px: number[] = [], py: number[] = [], path: number[] = [], got = 0, round = 1, lives = LIVES, score = 0, phase: Phase = 'show', t = 0, showFor = 3, wrong = -1, wrongT = 0, taps = 0;
 
-  const svg = h('svg', { class: 'cr-svg', viewBox: `0 0 ${W} ${W}`, role: 'group', 'aria-label': 'Star field' });
-  const ready = h('button', { class: 'mw-btn', type: 'button', 'data-ready': '' }, 'I remember it');
+  const svg = ctx.bindAttr(h('svg', { class: 'cr-svg', viewBox: `0 0 ${W} ${W}`, role: 'group' }), 'aria-label', 'game.fieldAria');
+  const ready = h('button', { class: 'mw-btn', type: 'button', 'data-ready': '' }, ctx.text('game.ready'));
   const meter = h('div', { class: 'mw-meter' }, h('i'));
   const note = h('p', { class: 'mw-note cr-note', role: 'status' });
   const style = h('style', null, `
@@ -23,7 +23,7 @@ export default function constellationRecall(ctx: Ctx): Instance {
   `);
   ctx.root.append(style, h('div', { class: 'cr-wrap' }, svg, meter, ready, note));
 
-  function hud(): void { ctx.hud('Night', `${round}/${ROUNDS}`); ctx.hud('Lives', '★'.repeat(lives) + '☆'.repeat(LIVES - lives)); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.night', `${round}/${ROUNDS}`); ctx.hud('hud.lives', '★'.repeat(lives) + '☆'.repeat(LIVES - lives)); ctx.hud('common:score', score); }
   function build(): void {
     px = []; py = [];
     for (let r = 0; r < COLS; r++) for (let c = 0; c < COLS; c++) { px.push(52 + c * SP + (rand() - 0.5) * 36); py.push(52 + r * SP + (rand() - 0.5) * 36); }
@@ -40,7 +40,7 @@ export default function constellationRecall(ctx: Ctx): Instance {
     }
     got = 0; phase = 'show'; t = 0; showFor = 1.4 + k * 0.45; wrong = -1;
     ready.hidden = false; meter.style.visibility = 'visible';
-    note.textContent = 'Memorise the glowing figure and the order of its stars.';
+    ctx.bind(note, 'game.memorise');
     draw(); hud();
   }
   function draw(): void {
@@ -55,7 +55,8 @@ export default function constellationRecall(ctx: Ctx): Instance {
       if (inFig) svg.append(h('polygon', { points: starPts(px[i], py[i], 13), fill: 'var(--mw-rose)', stroke: 'var(--mw-bone)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
       else svg.append(h('circle', { cx: px[i], cy: py[i], r: i === wrong ? 9 : 5, fill: i === wrong ? 'var(--mw-red)' : 'var(--mw-bone)', opacity: showing ? 0.45 : 0.9 }));
       if (i === wrong) svg.append(h('text', { x: px[i], y: py[i] + 5, 'text-anchor': 'middle', fill: 'var(--mw-white)', 'font-size': 13, 'font-weight': 700 }, '✕'));
-      const hit = h('circle', { class: 'cr-hit', cx: px[i], cy: py[i], r: 24, tabindex: 0, role: 'button', 'aria-label': `Star ${i + 1}`, 'data-star': i });
+      const hit = h('circle', { class: 'cr-hit', cx: px[i], cy: py[i], r: 24, tabindex: 0, role: 'button', 'data-star': i });
+      ctx.bindAttr(hit, 'aria-label', 'game.starAria', { n: i + 1 });
       hit.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(i); });
       hit.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } });
       svg.append(hit);
@@ -67,7 +68,7 @@ export default function constellationRecall(ctx: Ctx): Instance {
   function beginRecall(): void {
     phase = 'recall'; t = 0; ready.hidden = true; got = 0;
     meter.style.visibility = 'hidden';
-    note.textContent = `Tap the ${path.length} stars in the same order.`; draw();
+    ctx.bind(note, 'game.recall', { count: path.length }); draw();
   }
   /** The one player action: tap a star. */
   function tap(i: number): void {
@@ -76,12 +77,12 @@ export default function constellationRecall(ctx: Ctx): Instance {
     if (i === path[got]) {
       got++; ctx.sfx('good'); wrong = -1;
       if (got === path.length) {
-        score += path.length * 100; phase = 'ok'; t = 0; note.textContent = 'The figure is whole.'; hud();
+        score += path.length * 100; phase = 'ok'; t = 0; ctx.bind(note, 'game.whole'); hud();
       }
     } else {
       lives--; wrong = i; wrongT = 0; ctx.sfx('bad'); hud();
-      note.textContent = `That is not star ${got + 1} of the figure.`;
-      if (lives <= 0) { draw(); ctx.finish({ result: 'lose', score, title: 'The figure fades', detail: `You lost the shape on night ${round}.` }); return; }
+      ctx.bind(note, 'game.wrong', { n: got + 1 });
+      if (lives <= 0) { draw(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { night: round } }); return; }
     }
     draw();
   }
@@ -91,7 +92,7 @@ export default function constellationRecall(ctx: Ctx): Instance {
     if (phase === 'show') { (meter.firstChild as HTMLElement).style.width = `${Math.max(0, 100 - (t / showFor) * 100)}%`; if (t >= showFor) beginRecall(); }
     else if (phase === 'recall' && wrong >= 0) { wrongT += dt; if (wrongT > 0.6) { wrong = -1; draw(); } }
     else if (phase === 'ok' && t > 1) {
-      if (round >= ROUNDS) { ctx.sfx('win'); ctx.finish({ result: 'win', score: score + lives * 100, title: 'Every figure recalled', detail: `All ${ROUNDS} constellations redrawn with ${lives} lives left.` }); }
+      if (round >= ROUNDS) { ctx.sfx('win'); ctx.finish({ result: 'win', score: score + lives * 100, title: 'game.winTitle', detail: 'game.winDetail', params: { rounds: ROUNDS, count: lives } }); }
       else { round++; build(); }
     }
   }

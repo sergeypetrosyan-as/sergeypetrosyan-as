@@ -1,0 +1,41 @@
+{
+  "how": "Guarda le lanterne illuminare un percorso una casella alla volta. Quando si spengono, tocca le stesse caselle nello stesso ordine, partendo dalla stella.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Vai alla casella successiva"
+    },
+    {
+      "keys": [
+        "Mostra di nuovo"
+      ],
+      "action": "Rivedi il percorso (costa una lanterna)"
+    }
+  ],
+  "hud": {
+    "route": "Percorso",
+    "lanterns": "Lanterne"
+  },
+  "game": {
+    "lanternsLeft": "Lanterne rimaste",
+    "lanternsLabel": "Lanterne:",
+    "tileAria": "Casella {x}, {y}",
+    "skip": "Salta l’anteprima",
+    "showAgain": "Mostra di nuovo il percorso (−1 lanterna)",
+    "watch": "Guarda le lanterne: illuminano il percorso una casella alla volta.",
+    "walked": "Percorso compiuto!",
+    "wrongTile": "Casella sbagliata. Il percorso si riaccende.",
+    "walkNow": "Ora segui il percorso dalla casella di partenza (★).",
+    "loseTitle": "Le lanterne si sono spente",
+    "loseSummary": "Hai perso il percorso {route} di {total}.",
+    "loseLook": "Hai speso l’ultima lanterna per una seconda occhiata.",
+    "winTitle": "Ogni percorso ricordato",
+    "winSummary": {
+      "one": "Hai compiuto tutti i {total} percorsi con {count} lanterna di scorta.",
+      "many": "Hai compiuto tutti i {total} percorsi con {count} di lanterne di scorta.",
+      "other": "Hai compiuto tutti i {total} percorsi con {count} lanterne di scorta."
+    }
+  }
+}

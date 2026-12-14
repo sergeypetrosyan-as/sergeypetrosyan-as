@@ -3,8 +3,8 @@
   "title": "Comet Sling",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:37:35.142Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:46.767Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/comet-sling/"
+      "detail": "http://localhost:5408/games/comet-sling/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"lvl\":0,\"used\":0,\"flying\":false,\"score\":0,\"x\":70,\"y\":560} -> {\"lvl\":0,\"used\":1,\"flying\":true,\"score\":0,\"x\":198,\"y\":524}"
+      "detail": "{\"lvl\":0,\"used\":0,\"flying\":false,\"score\":0,\"x\":70,\"y\":560} -> {\"lvl\":0,\"used\":1,\"flying\":true,\"score\":0,\"x\":227,\"y\":515}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1700,\"title\":\"Bullseye, three times\",\"detail\":\"You slung the comet through all three skies.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1700,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out of comets\",\"detail\":\"All 4 launches spent on sling 1. Let a planet bend the path.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":4,\"sling\":1}}"
     },
     {
       "name": "mobile first screen fits",

@@ -1,0 +1,46 @@
+{
+  "how": "Toca a un alguacil y luego un cruce resaltado para moverlo allí; vuelve a tocar al alguacil para que se quede quieto. Cuando ambos alguaciles han actuado, el forajido huye. Acorrálalo sin ningún cruce seguro antes de quedarte sin turnos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Elegir un alguacil y luego el cruce al que avanza"
+    },
+    {
+      "keys": [
+        "Quietos"
+      ],
+      "action": "Terminar el turno con todos los alguaciles en su sitio"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "turn": "Turno"
+  },
+  "game": {
+    "mapAria": "Mapa de callejones",
+    "holdAll": "Todos quietos y fin del turno",
+    "intro": "Toca a un alguacil y luego un cruce resaltado. Tócalo otra vez para que se quede quieto.",
+    "marshalAria": "Alguacil {n}",
+    "outlawAria": "Forajido",
+    "junctionAria": "Cruce {n}",
+    "winTitle": "Forajido acorralado",
+    "winDetail": {
+      "one": "Atrapado en {count} mapa.",
+      "many": "Atrapado en los {count} de mapas.",
+      "other": "Atrapado en los {count} mapas."
+    },
+    "nowhere": "El forajido no tiene adónde huir.",
+    "reached": "¡Un alguacil alcanzó al forajido!",
+    "cornered": "¡El forajido quedó acorralado!",
+    "loseTitle": "El forajido escapó",
+    "loseDetail": {
+      "one": "Mapa {map}: sin turnos tras {count}.",
+      "many": "Mapa {map}: sin turnos tras {count}.",
+      "other": "Mapa {map}: sin turnos tras {count}."
+    },
+    "ran": "El forajido huyó. Te toca."
+  }
+}

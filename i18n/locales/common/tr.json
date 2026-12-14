@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Dil",
+    "change": "Dili değiştir"
+  },
+  "nav": {
+    "arcadeShort": "← Arcade",
+    "backToArcade": "MYSTICAL WESTERN ARCADE'e dön",
+    "catalog": "Katalog",
+    "backToCatalog": "Kataloğa dön"
+  },
+  "actions": {
+    "play": "Oyna",
+    "playAgain": "Tekrar oyna",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "restart": "Yeniden başlat",
+    "settings": "Ayarlar",
+    "back": "Geri",
+    "close": "Kapat",
+    "continue": "Devam",
+    "done": "Tamam",
+    "retry": "Tekrar dene",
+    "next": "Sonraki"
+  },
+  "sound": {
+    "label": "Ses",
+    "on": "Ses açık",
+    "off": "Ses kapalı"
+  },
+  "status": {
+    "loading": "Yükleniyor…"
+  },
+  "score": "Skor",
+  "best": "En iyi"
+}

@@ -223,15 +223,16 @@ export function paintPlayer(g: CanvasRenderingContext2D, x: number, y: number, a
   g.restore();
 }
 
+/** Map legend; labels are translation keys. */
 export const LEGEND: Array<{ kind: BlipKind; label: string }> = [
-  { kind: 'objective', label: 'Objective' },
-  { kind: 'waypoint', label: 'Waypoint' },
-  { kind: 'quest', label: 'Job' },
-  { kind: 'safehouse', label: 'Safehouse' },
-  { kind: 'shop', label: 'Store' },
-  { kind: 'garage', label: 'Garage' },
-  { kind: 'activity', label: 'Activity' },
-  { kind: 'shard', label: 'Moon shard' },
-  { kind: 'law', label: 'Marshal' },
-  { kind: 'enemy', label: 'Hostile' },
+  { kind: 'objective', label: 'map.legend.objective' },
+  { kind: 'waypoint', label: 'map.legend.waypoint' },
+  { kind: 'quest', label: 'map.legend.quest' },
+  { kind: 'safehouse', label: 'map.legend.safehouse' },
+  { kind: 'shop', label: 'map.legend.shop' },
+  { kind: 'garage', label: 'map.legend.garage' },
+  { kind: 'activity', label: 'map.legend.activity' },
+  { kind: 'shard', label: 'map.legend.shard' },
+  { kind: 'law', label: 'map.legend.law' },
+  { kind: 'enemy', label: 'map.legend.enemy' },
 ];

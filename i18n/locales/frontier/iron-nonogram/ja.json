@@ -1,0 +1,41 @@
+{
+  "how": "各行と各列の数字は、鉄のマスが連続する長さを示す。どのマスが埋まるかを推理して焼印を押し、確実に空のマスには印をつけよう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ"
+      ],
+      "action": "マスに焼印または印をつける"
+    },
+    {
+      "keys": [
+        "焼印",
+        "空き印"
+      ],
+      "action": "道具を切り替える"
+    }
+  ],
+  "hud": {
+    "brand": "焼印",
+    "mistakes": "ミス",
+    "time": "時間",
+    "seconds": "{s}秒"
+  },
+  "game": {
+    "toolBrand": "焼印",
+    "toolMark": "空き印",
+    "cellOpen": "{row}行{col}列：未確定",
+    "cellBranded": "{row}行{col}列：焼印済み",
+    "cellEmpty": "{row}行{col}列：空き",
+    "rules": "数字は各行・各列で埋まるマスの連続数。線で消された数字は完成済み。",
+    "wasIron": "そのマスは鉄だった。表示した。",
+    "wasEmpty": "そのマスは空だった。印をつけた。",
+    "branded": "焼印完了！",
+    "loseTitle": "鉄が冷めた",
+    "loseSummary": "{brand}つ目の焼印で3マス間違えた。当て推量せず、数字から推理しよう。",
+    "winTitle": "すべての焼印が完成",
+    "winSummary": {
+      "other": "{seconds}秒で焼印3つ、ミス{count}回。"
+    }
+  }
+}

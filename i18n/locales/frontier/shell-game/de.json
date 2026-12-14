@@ -1,0 +1,46 @@
+{
+  "how": "Merk dir das Goldnugget, tippe, um es abzudecken, verfolge seinen Becher durch die Vertauschungen und tippe dann auf den Becher, unter dem es liegt. Sechs Runden, jede schneller; zwei Fehlgriffe und der Gauner gewinnt.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Leertaste"
+      ],
+      "action": "Nugget abdecken"
+    },
+    {
+      "keys": [
+        "Becher antippen",
+        "1 bis 5"
+      ],
+      "action": "Becher wählen"
+    }
+  ],
+  "hud": {
+    "round": "Runde",
+    "misses": "Fehlgriffe"
+  },
+  "game": {
+    "cover": "Nugget abdecken",
+    "memorise": "Merk dir das Nugget und deck es dann ab.",
+    "follow": "Folge ihm…",
+    "whichCup": "Unter welchem Becher liegt das Nugget?",
+    "found": "Gefunden!",
+    "missed": "Leer. Das Nugget lag unter dem anderen Becher.",
+    "foundTag": "✓ Gefunden",
+    "emptyTag": "✕ Leer",
+    "hintCover": "Tippe irgendwohin oder drücke die Leertaste zum Abdecken",
+    "hintPick": "Tippe auf einen Becher oder drücke seine Nummer",
+    "swapsLeft": "Noch {n} Vertauschungen",
+    "winTitle": "Augen wie ein Falke",
+    "winSummary": {
+      "one": "Alle sechs Runden mit {count} Fehlgriff.",
+      "other": "Alle sechs Runden mit {count} Fehlgriffen."
+    },
+    "loseTitle": "Vom Gauner ausgetrickst",
+    "loseSummary": {
+      "one": "Zwei Fehlgriffe. Du hast {n} von {count} Runde geschafft.",
+      "other": "Zwei Fehlgriffe. Du hast {n} von {count} Runden geschafft."
+    }
+  }
+}

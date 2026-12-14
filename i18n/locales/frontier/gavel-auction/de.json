@@ -1,0 +1,54 @@
+{
+  "how": "Jedes Los zeigt, was es dir wert ist. Leg ein verdecktes Gebot fest und gib es ab: Das höchste Gebot gewinnt das Los, und du steckst Wert minus Gebot ein. Die Rivalen bieten nach ihren eigenen verborgenen Nerven, also lerne aus jeder Aufdeckung. Bring die acht Lose mit dem höchsten Gewinn durch.",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "Gebot um 5 oder 10 ändern"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "Enter"
+      ],
+      "action": "Erhöhen / senken, Gebot abgeben"
+    }
+  ],
+  "hud": {
+    "lot": "Los",
+    "profit": "Dein Gewinn",
+    "cash": "Bargeld"
+  },
+  "lots": {
+    "spurs": "Silberne Sporen",
+    "lantern": "Messinglaterne",
+    "saddle": "Edler Sattel",
+    "rifle": "Winchester-Gewehr",
+    "watch": "Goldene Uhr",
+    "cloth": "Stoffballen",
+    "mule": "Preisgekröntes Maultier",
+    "piano": "Salonklavier"
+  },
+  "game": {
+    "place": "Gebot abgeben",
+    "bidUp": "Gebot +{n}",
+    "bidDown": "Gebot −{n}",
+    "lotOf": "Los {n} von {total}",
+    "worth": "Für dich ${worth} wert",
+    "paddle": "Bieterschild {n}",
+    "lotsWon": "Gewonnene Lose: {n}",
+    "rivalProfit": "Gewinn: ${n}",
+    "lastBidNone": "Letztes Gebot: -",
+    "lastBid": "Letztes Gebot: ${n}",
+    "intro": "Du hast ${cash}. Biete unter dem Wert des Loses, aber über dem, was die Rivalen zahlen.",
+    "youWon": "Du ersteigerst „{lot}“ für ${bid}: +${gain}. Die Rivalen boten ${a}, ${b}, ${c}.",
+    "rivalWon": "Bieterschild {paddle} holte „{lot}“ für ${top} (dein Gebot: ${bid}).",
+    "noSale": "„{lot}“ ging nicht weg.",
+    "winTitle": "Höchstbietender",
+    "winSummary": "Du hast ${profit} verdient; der beste Rivale ${best}.",
+    "loseTitle": "Überboten",
+    "loseMin": "Du hast ${profit} verdient; ${need} waren das Minimum.",
+    "loseRival": "Du hast ${profit} verdient, aber ein Rivale ${best}."
+  }
+}

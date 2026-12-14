@@ -1,0 +1,38 @@
+{
+  "how": "Swipe or press left and right to change lane and dodge the tumbleweeds. Tap or press Up to hop low rocks. Reach the town 2,400 m away with a heart left.",
+  "controls": [
+    {
+      "keys": [
+        "Swipe",
+        "← →",
+        "A D"
+      ],
+      "action": "Change lane"
+    },
+    {
+      "keys": [
+        "Tap",
+        "↑",
+        "Space"
+      ],
+      "action": "Hop a rock"
+    }
+  ],
+  "hud": {
+    "distance": "Distance",
+    "hearts": "Hearts"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "TOWN",
+    "hopMark": "HOP",
+    "hop": "Hop",
+    "loseTitle": "Trampled by tumbleweeds",
+    "loseDetail": "You made it {dist} m of {goal} m.",
+    "winTitle": "Town in sight",
+    "winDetail": {
+      "one": "Ran {goal} m with {count} heart left. Stars: {stars}.",
+      "other": "Ran {goal} m with {count} hearts left. Stars: {stars}."
+    }
+  }
+}

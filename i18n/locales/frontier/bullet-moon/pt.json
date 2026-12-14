@@ -1,0 +1,39 @@
+{
+  "how": "Guie a lanterna em losango pelos tiros da lua (discos vermelhos marcados com X) e passe pelas brechas de cada anel. Resista quarenta e cinco segundos até o amanhecer; três acertos apagam a lanterna.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Mover (ou WASD)"
+    },
+    {
+      "keys": [
+        "Arrastar"
+      ],
+      "action": "Deslize a lanterna com o dedo ou o mouse"
+    }
+  ],
+  "hud": {
+    "lantern": "Lanterna",
+    "dawnIn": "Amanhece em",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "winTitle": "Amanhece",
+    "winDetail": {
+      "one": "A lanterna resistiu a noite toda com {hp} de {count} vida.",
+      "many": "A lanterna resistiu a noite toda com {hp} de {count} vidas.",
+      "other": "A lanterna resistiu a noite toda com {hp} de {count} vidas."
+    },
+    "loseTitle": "Esta noite é da lua",
+    "loseDetail": {
+      "one": "A lanterna se apagou após {secs} de {count} segundo.",
+      "many": "A lanterna se apagou após {secs} de {count} segundos.",
+      "other": "A lanterna se apagou após {secs} de {count} segundos."
+    }
+  }
+}

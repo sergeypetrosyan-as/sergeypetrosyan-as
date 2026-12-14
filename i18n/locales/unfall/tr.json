@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "UNFALL — bir zaman merceği oyunu",
+    "description": "UNFALL: Vesper şehri bu gece sona eriyor. Küçük kurye Ilo'yu deniz fenerine ulaştırmak için zamanın geriye aktığı bir çemberi tut. Geri aldığın her saniye, fenerinin ışığından gider."
+  },
+  "a11y": {
+    "view": "UNFALL oyun ekranı"
+  },
+  "title": {
+    "eyebrow": "Bir zaman merceği oyunu",
+    "tagline": "Vesper bu gece sona eriyor. Birkaç saniyeyi geri alabilirsin.",
+    "premise": "Küçük kurye Ilo, şehrin son ışığını deniz fenerine taşıyor. Onu yönlendiremezsin. Yalnızca zamanın geriye aktığı bir çemberi tutabilirsin.",
+    "begin": "Geceyi başlat",
+    "continueTo": "Devam et: {district}",
+    "districts": "Mahalleler",
+    "controlsAim": "Fareyle ya da parmağınla nişan al. Zamanı geri sarmak için basılı tut.",
+    "controlsKeys": "Tekerlek ya da <kbd>Q</kbd> <kbd>E</kbd> çemberi boyutlandırır. Klavye: oklar onu taşır, <kbd>Space</kbd> tutar.",
+    "best": "Şimdiye kadarki en iyi son: ışığın {percent} kadarı korundu."
+  },
+  "districts": {
+    "title": "Mahalleler",
+    "sub": "Ulaştığın her mahalleyi yeniden oyna. Her birindeki en son sonucun, oyunun sonunu belirler.",
+    "locked": "Henüz ulaşılmadı",
+    "bestBorrowed": "{seconds} sn ödünç"
+  },
+  "settings": {
+    "music": "Müzik",
+    "sfx": "Ses efektleri",
+    "mute": "Tüm sesleri kapat",
+    "reducedMotion": "Hareketi azalt (sarsıntı ve uçuşan kül yok)"
+  },
+  "intro": {
+    "count": "Mahalle {index}/{total}",
+    "quote": "“{line}”",
+    "skip": "Başlamak için tıkla ya da <kbd>Enter</kbd> tuşuna bas"
+  },
+  "hud": {
+    "lantern": "Fener",
+    "lanternTip": "Ilo'nun taşıdığı fener. Ödünç aldığın her saniye onu biraz söndürür.",
+    "spare": "{seconds} sn yedek",
+    "noSpare": "Yedek zaman yok",
+    "lensSmall": "Küçük çember",
+    "lensMedium": "Orta çember",
+    "lensLarge": "Büyük çember"
+  },
+  "messages": {
+    "spark": "Kayıp bir saniye bulundu: +{seconds} sn yedek.",
+    "rewindHer": "Onu geri sar!",
+    "deathTip": "Ilo dağılıyor. Bunu geri almak için çemberi onun üzerinde tut.",
+    "budgetEmpty": "Yedek zaman kalmadı. Kıvılcımlar biraz geri verir."
+  },
+  "pause": {
+    "title": "Duraklatıldı",
+    "restart": "Mahalleyi yeniden başlat",
+    "quit": "Ana ekrana dön"
+  },
+  "failed": {
+    "title": "Ilo başaramadı",
+    "retry": "Yeniden dene <kbd>R</kbd>",
+    "fell": "Düştü ve sen onun geçmişini çok erken bıraktın.",
+    "crushed": "Bir pres üzerine indi.",
+    "struck": "Düşen bir tabela ona çarptı.",
+    "erased": "Sessizlik ona ulaştı.",
+    "unknown": "Dağılıp gitti."
+  },
+  "complete": {
+    "crossed": "{district} geçildi",
+    "borrowed": "Ödünç saniyeler",
+    "sparks": "Bulunan kıvılcım",
+    "time": "Süre",
+    "seconds": "{seconds} sn",
+    "yourBest": "En iyin",
+    "best": "En iyi: {seconds} sn",
+    "sparksValue": "{found}/{total}",
+    "next": "Sonraki mahalle",
+    "climb": "Deniz fenerine tırman",
+    "replay": "Daha az ödünç için tekrar"
+  },
+  "ending": {
+    "again": "Geceyi yeniden yaşa",
+    "stats": "Bu gece {seconds} saniye ödünç aldın. Işığın {percent} kadarı deniz fenerine ulaştı.",
+    "dawn": {
+      "title": "Şafak",
+      "text": "Fener neredeyse doluydu. Deniz feneri onu aldığında ışık körfezin üzerine yayıldı ve her sokağı, her pencereyi, her ismi buldu. Vesper sona erdi, ama ondan hiçbir şey unutulmadı."
+    },
+    "lantern": {
+      "title": "Fener",
+      "text": "Deniz feneri onun taşıdıklarını sakladı: sokakları, tabelaları, limanın şeklini. Yüzler kayboldu. Yine de biri burada bir şehir olduğunu bilecek."
+    },
+    "ember": {
+      "title": "Kor",
+      "text": "Fenerde neredeyse hiçbir şey kalmamıştı. Deniz feneri tek bir sokağı ve tek bir tabeladaki tek bir kelimeyi sakladı. Biri aramaya gelirse, bir hikâyeye başlamak için bu yeter."
+    }
+  },
+  "fatal": {
+    "title": "Bu tarayıcı UNFALL'u çizemiyor",
+    "noCanvas": "Canvas 2D kullanılamıyor. Chrome, Edge, Firefox ya da Safari'nin güncel bir sürümünü dene.",
+    "startFailed": "UNFALL başlatılamadı. Ayrıntılar tarayıcı konsolunda."
+  },
+  "world": {
+    "goalOnward": "İLERİ",
+    "goalFinal": "DENİZ FENERİ"
+  },
+  "levels": {
+    "tram": {
+      "name": "Son Tramvay",
+      "line": "Tramvay gelmeyecek. Yürüyeceğim.",
+      "hints": {
+        "walk": "Bu Ilo. Kendi kendine yürür ve önündeki yol kırıksa durur.",
+        "hold": "Fare tuşunu kırık köprünün üzerinde basılı tut. Çemberin içinde zaman geriye akar.",
+        "release": "Karşıya geçince bırak. Geri sardığın her şey, zamanı gelince yeniden düşecek."
+      }
+    },
+    "signs": {
+      "name": "Gidişin İşaretleri",
+      "line": "Tabelalar düşmeye devam ediyor. Bazıları işe yarıyor.",
+      "hints": {
+        "lift": "Tabelayı yukarı kaldır, ama çemberi Ilo'nun başının üstünde tut.",
+        "letFall": "Her şeyin kurtarılması gerekmez. Bunun düşüşünü izle."
+      }
+    },
+    "glass": {
+      "name": "Cam Köprü",
+      "line": "Yanımda saati çevirdiğinde son adımlarımı unutuyorum. Çemberini önümde tut.",
+      "hints": {
+        "rebuild": "Cam arkasında çöküyor. O varmadan eksik camı yeniden kur.",
+        "touch": "Çember Ilo'ya değerse, kendi adımlarını geriye doğru yürür."
+      }
+    },
+    "hush": {
+      "name": "Sessizlik",
+      "line": "Sessizlik bir saat önce limana ulaştı. Durmuyor. Sadece geri tutabilirsin.",
+      "hints": {
+        "behind": "Arkanda: Sessizlik. Onu geri itmek için çemberi kenarına koy."
+      }
+    },
+    "market": {
+      "name": "Kurmalı Çarşı",
+      "line": "Çarşıdaki saatler de geriye işliyor. Biri saniye ödünç alıyor.",
+      "hints": {
+        "press": "Bir presi geri sararak yukarıda tut. Küçük çemberler daha ucuzdur.",
+        "lift": "Asansörü geri sarmak onu ters yöne gönderir."
+      }
+    },
+    "freefall": {
+      "name": "Serbest Düşüş",
+      "line": "Bana her yardım ettiğinde fenerim biraz daha sönüyor. Fark ettin mi?",
+      "hints": {
+        "catch": "Durursa bu zemin dayanmaz. Düşerse onu yakala: düşüşü geri sar."
+      }
+    },
+    "reveal": {
+      "name": "Son Köprü",
+      "line": "Mesele fener. Geri aldığın her saniye ondan gidiyor ve o ışık, Vesper'den geriye kalan her şey."
+    },
+    "lighthouse": {
+      "name": "Deniz Feneri",
+      "line": "Deniz feneri ona ulaşan her ışığı saklar. Hadi gidelim."
+    }
+  },
+  "billboards": {
+    "lastTram": "SON TRAMVAY 23:58",
+    "serviceEnds": "SEFERLER BU GECE BİTİYOR",
+    "thankYou": "BURADA YAŞADIĞINIZ İÇİN SAĞ OLUN",
+    "mindGap": "BOŞLUĞA DİKKAT",
+    "harborClosed": "LİMAN HATTI KAPALI",
+    "evacuate": "DENİZ YOLUYLA TAHLİYE",
+    "alreadyQuiet": "ŞİMDİDEN SESSİZ",
+    "openUntilEnd": "SONUNA KADAR AÇIĞIZ",
+    "clocksHalfPrice": "TÜM SAATLER YARI FİYATINA",
+    "dontLookDown": "AŞAĞI BAKMA",
+    "lightYouSave": "SAKLADIĞIN IŞIK SENDE KALIR",
+    "everySecond": "GERİ ALDIĞIN HER SANİYE",
+    "fromLantern": "ONUN FENERİNDEN GİDER",
+    "spendWell": "İYİ HARCA",
+    "keepLight": "IŞIĞI KORU"
+  },
+  "signs": {
+    "stay": "KAL",
+    "leave": "GİT",
+    "noWayBack": "DÖNÜŞ YOK",
+    "fall": "DÜŞ",
+    "rememberUs": "BİZİ UNUTMA"
+  }
+}

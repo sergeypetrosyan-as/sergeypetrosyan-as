@@ -1,0 +1,83 @@
+{
+  "how": "A ogni stagione scegli la taglia sui coyote, poi premi Stagione successiva. I coyote mangiano i conigli e i conigli nutrono i coyote: cacciare troppo o troppo poco porta al collasso. Tieni in vita entrambe le popolazioni per cinque anni.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli il livello di taglia"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Invio"
+      ],
+      "action": "Taglia, stagione successiva"
+    }
+  ],
+  "hud": {
+    "year": "Anno",
+    "rabbits": "Conigli",
+    "coyotes": "Coyote"
+  },
+  "season": {
+    "spring": "Primavera",
+    "summer": "Estate",
+    "autumn": "Autunno",
+    "winter": "Inverno"
+  },
+  "bounty": {
+    "protect": "Proteggi",
+    "protectNote": "Nutri i coyote (+10%)",
+    "none": "Nessuna",
+    "noneNote": "Lasciali stare",
+    "low": "Taglia bassa",
+    "lowNote": "Caccia ~15%",
+    "high": "Taglia alta",
+    "highNote": "Caccia ~35%"
+  },
+  "chart": {
+    "diesOut": "estinzione",
+    "overrun": "invasione",
+    "year": "A{n}"
+  },
+  "game": {
+    "chartAria": "Grafico delle popolazioni in cinque anni",
+    "bountyGroup": "Taglia",
+    "next": "Stagione successiva",
+    "intro": "I coyote mangiano i conigli; i conigli nutrono i coyote. Scegli una taglia, poi fai passare la stagione.",
+    "springPassed": "La primavera è passata.",
+    "summerPassed": "L’estate è passata.",
+    "autumnPassed": "L’autunno è passato.",
+    "winterPassed": "L’inverno è passato.",
+    "rabbitsScarce": "I conigli scarseggiano!",
+    "coyotesScarce": "I coyote scarseggiano!",
+    "rabbitsSwarm": "I conigli dilagano!",
+    "coyotesSwarm": "I coyote dilagano!",
+    "loseTitle": "L’equilibrio si è spezzato",
+    "rabbitsDied": {
+      "one": "I conigli si sono estinti e i coyote sono morti di fame. Hai resistito {count} stagione.",
+      "many": "I conigli si sono estinti e i coyote sono morti di fame. Hai resistito {count} stagioni.",
+      "other": "I conigli si sono estinti e i coyote sono morti di fame. Hai resistito {count} stagioni."
+    },
+    "coyotesDied": {
+      "one": "I coyote sono stati sterminati e i conigli hanno spogliato il pascolo. Hai resistito {count} stagione.",
+      "many": "I coyote sono stati sterminati e i conigli hanno spogliato il pascolo. Hai resistito {count} stagioni.",
+      "other": "I coyote sono stati sterminati e i conigli hanno spogliato il pascolo. Hai resistito {count} stagioni."
+    },
+    "rabbitsOverran": {
+      "one": "I conigli hanno invaso la prateria. Hai resistito {count} stagione.",
+      "many": "I conigli hanno invaso la prateria. Hai resistito {count} stagioni.",
+      "other": "I conigli hanno invaso la prateria. Hai resistito {count} stagioni."
+    },
+    "coyotesOverran": {
+      "one": "I coyote hanno invaso la prateria. Hai resistito {count} stagione.",
+      "many": "I coyote hanno invaso la prateria. Hai resistito {count} stagioni.",
+      "other": "I coyote hanno invaso la prateria. Hai resistito {count} stagioni."
+    },
+    "winTitle": "Cinque anni in equilibrio",
+    "winDetail": "Entrambe le popolazioni sono vive: {rabbits} conigli e {coyotes} coyote."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "how": "Every patron says one thing, and honest patrons always tell the truth while liars always lie. Mark each patron Honest or Liar so every statement fits, then check your labels.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Mark Honest or Liar"
+    },
+    {
+      "keys": [
+        "Check"
+      ],
+      "action": "Test your labels"
+    }
+  ],
+  "hud": {
+    "round": "Round",
+    "strikes": "Strikes"
+  },
+  "game": {
+    "check": "Check my labels",
+    "honest": "Honest",
+    "liar": "Liar",
+    "st": {
+      "isHonest": "“{a} is honest.”",
+      "isLying": "“{a} is lying.”",
+      "bothHonest": "“{a} and {b} are both honest.”",
+      "bothLying": "“{a} and {b} are both lying.”",
+      "one": "“Exactly one of {a} and {b} is lying.”",
+      "same": "“{a} and {b} are the same kind.”",
+      "atLeast": {
+        "one": "“At least {count} of us here is lying.”",
+        "other": "“At least {count} of us here are lying.”"
+      }
+    },
+    "intro": {
+      "one": "{count} patron. Honest ones always tell the truth, liars always lie. Mark them all.",
+      "other": "{count} patrons. Honest ones always tell the truth, liars always lie. Mark them all."
+    },
+    "correct": "Correct. More patrons, more tangles.",
+    "wrong": {
+      "one": "{right} of {count} label is right. That statement set does not fit.",
+      "other": "{right} of {count} labels are right. That statement set does not fit."
+    },
+    "winTitle": "Every liar named",
+    "winDetail": {
+      "one": "You sorted all {rounds} rounds with {count} strike.",
+      "other": "You sorted all {rounds} rounds with {count} strikes."
+    },
+    "loseTitle": "The sheriff gives up",
+    "loseDetail": {
+      "one": "Three wrong accusations. You cleared {cleared} of {count} round.",
+      "other": "Three wrong accusations. You cleared {cleared} of {count} rounds."
+    }
+  }
+}

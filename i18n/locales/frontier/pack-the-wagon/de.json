@@ -1,0 +1,72 @@
+{
+  "how": "Tippe Waren an, um sie auf- oder abzuladen. Bleib unter der Achslast, deck den Bedarf der Route, nimm höchstens zwei zerbrechliche Kisten mit und erreiche den Zielwert, dann drücke „Losfahren“.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "1 bis 9"
+      ],
+      "action": "Ware auf- oder abladen"
+    },
+    {
+      "keys": [
+        "Schaltfläche",
+        "Eingabetaste"
+      ],
+      "action": "Losfahren"
+    }
+  ],
+  "hud": {
+    "trail": "Route",
+    "strikes": "Patzer"
+  },
+  "game": {
+    "setOff": "Losfahren",
+    "axleAria": "Achslast",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "KRACH! {w}/{mx} kg",
+    "status": "Benötigt: {needs}. Zerbrechlich (!) max. {max}: du hast {have}. Wert {value}/{target}.",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! Zerbrechlich",
+    "loaded": "GELADEN",
+    "trailIntro": "Route {n}: Lade mindestens {target} an Wert, ohne dass die Achse bricht.",
+    "crossed": "Route geschafft.",
+    "whySnapped": "Die Achse brach bei {w} kg (Limit {limit}).",
+    "whyFragile": "Zu viele zerbrechliche Kisten: alles in Scherben.",
+    "without": {
+      "water": "Du bist ohne Wasser losgefahren.",
+      "food": "Du bist ohne Proviant losgefahren.",
+      "tool": "Du bist ohne Werkzeug losgefahren."
+    },
+    "whyValue": "Nur {value} an Wert; die Route verlangte {target}.",
+    "strike": "Patzer.",
+    "winTitle": "Wagen heil daheim",
+    "winSummary": {
+      "one": "Drei Routen mit {count} Patzer geschafft.",
+      "other": "Drei Routen mit {count} Patzern geschafft."
+    },
+    "loseTitle": "Gestrandet auf der Route"
+  },
+  "kind": {
+    "water": "Wasser",
+    "food": "Proviant",
+    "tool": "Werkzeug",
+    "trade": "Handel"
+  },
+  "goods": {
+    "waterBarrel": "Wasserfass",
+    "canteens": "Feldflaschen",
+    "flourSack": "Mehlsack",
+    "saltPork": "Pökelfleisch",
+    "jamJars": "Marmeladengläser",
+    "plough": "Pflug",
+    "ropeCoil": "Seilrolle",
+    "lantern": "Laterne",
+    "rifle": "Gewehr",
+    "mirror": "Spiegel",
+    "blankets": "Decken",
+    "coffee": "Kaffee",
+    "saddle": "Sattel",
+    "medicine": "Arznei"
+  }
+}

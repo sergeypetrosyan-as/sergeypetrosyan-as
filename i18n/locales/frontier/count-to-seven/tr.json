@@ -1,0 +1,37 @@
+{
+  "how": "Saati başlat. İki saniye görünür, sonra gizlenir. Tam yedi saniye geçtiğini düşündüğünde Durdur’a dokun. On deneme; ortalama sapman 0,4 saniyenin altında kalmalı.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Boşluk"
+      ],
+      "action": "Başlat / Durdur"
+    }
+  ],
+  "hud": {
+    "try": "Deneme",
+    "avgMiss": "Ort. sapma"
+  },
+  "game": {
+    "watch": "Gözünü ayırma…",
+    "hidden": "Gizlendi. Saymaya devam et.",
+    "stop": "Durdur",
+    "tryPrompt": "Deneme {n}/{total}: 7. saniyede durdur.",
+    "target": "Hedef",
+    "avgMiss": "Ortalama sapma {v} sn",
+    "seconds": "{v} sn",
+    "start": "Saati başlat",
+    "startTry": "{n}. denemeyi başlat",
+    "intro": "Saat 2 saniye sonra gizlenir. İçinden say.",
+    "perfect": "{time} sn: kusursuz!",
+    "early": "{time} sn: {err} sn erken",
+    "late": "{time} sn: {err} sn geç",
+    "winTitle": "Saatle doğmuş",
+    "loseTitle": "Zaman elinden kaydı",
+    "summary": {
+      "one": "{count} denemede ortalama sapma {avg} sn; geçme sınırı {pass} sn.",
+      "other": "{count} denemede ortalama sapma {avg} sn; geçme sınırı {pass} sn."
+    }
+  }
+}

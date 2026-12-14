@@ -1,0 +1,39 @@
+{
+  "how": "Take turns planting stakes; you have more stakes than the rival. When they run out, open land touching only your fence counts for you and land touching both counts for nobody. Finish with at least as much as the rival (ties go to you).",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Plant a stake"
+    }
+  ],
+  "hud": {
+    "board": "Board",
+    "stakesLeft": "Stakes left",
+    "yourLand": "Your land",
+    "rivalLand": "Rival land"
+  },
+  "cell": {
+    "yourStake": "Row {row}, column {col}: your stake",
+    "rivalStake": "Row {row}, column {col}: rival stake",
+    "yourLand": "Row {row}, column {col}: your land",
+    "rivalLand": "Row {row}, column {col}: rival land",
+    "open": "Row {row}, column {col}: open"
+  },
+  "game": {
+    "pass": "Pass (wastes a stake)",
+    "intro": {
+      "one": "Board {board}: You have {count} stake, the rival {rival}. Fence open land so it touches only your stakes. Ties go to you.",
+      "other": "Board {board}: You have {count} stakes, the rival {rival}. Fence open land so it touches only your stakes. Ties go to you."
+    },
+    "thinking": "The rival is thinking…",
+    "yourTurn": "Your stake.",
+    "boardWon": "Board won {you} to {rival}. A bigger range and a sharper rival next.",
+    "winTitle": "Biggest spread in the county",
+    "winDetail": "You won the last board {you} to {rival}.",
+    "loseTitle": "The rival fenced you out",
+    "loseDetail": "Board {board} ended {you} to {rival}."
+  }
+}

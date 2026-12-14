@@ -3,8 +3,8 @@
   "title": "Observatory Power",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:36:05.940Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:22.062Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/observatory-power/"
+      "detail": "http://localhost:5406/games/observatory-power/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"t\":0.3,\"alloc\":[2,2,2],\"g\":[32,32,22],\"strain\":0} -> {\"t\":0.7,\"alloc\":[3,2,2],\"g\":[36,32,22],\"strain\":0}"
+      "detail": "{\"t\":0.4,\"alloc\":[2,2,2],\"g\":[32,32,22],\"strain\":0} -> {\"t\":0.9,\"alloc\":[3,2,2],\"g\":[36,32,22],\"strain\":0}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"Dawn at the observatory\",\"detail\":\"The lamp, motor and cooling held all night.\"}"
+      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":74,\"title\":\"The night won\",\"detail\":\"A gauge stayed out of band too long at 7 s of 60.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":75,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"time\":7,\"night\":60}}"
     },
     {
       "name": "mobile first screen fits",

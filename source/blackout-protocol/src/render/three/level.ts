@@ -9,6 +9,8 @@ import { FIXTURE_H, WALL_H, bakeLightField, patchMaterial } from './bake.ts';
 import * as TX from './textures.ts';
 import { hash2 } from './textures.ts';
 import { PALETTE } from '../../theme.ts';
+import { canvasFont, getLang } from '../../../../../i18n/src';
+import { t as tr, terminalLabel } from '../../l10n.ts';
 
 type Disposable = { dispose(): void };
 type Skin = 'rack' | 'shelf' | 'crates' | 'cabinet';
@@ -475,7 +477,8 @@ export class Level {
   private drawScreen(tv: TermView, w: World, time: number): void {
     const t = w.terminals[tv.i];
     const active = w.puzzle?.terminal === tv.i;
-    const st = t.done ? 'done' : t.lockT > 0 ? `lock${Math.ceil(t.lockT)}` : active ? `run${Math.floor(time * 4)}` : 'idle';
+    // the language is part of the signature so a language switch repaints the plate
+    const st = `${getLang()}|${t.done ? 'done' : t.lockT > 0 ? `lock${Math.ceil(t.lockT)}` : active ? `run${Math.floor(time * 4)}` : 'idle'}`;
     if (st === tv.sig) return;
     tv.sig = st;
     const g = tv.ctx;
@@ -487,16 +490,15 @@ export class Level {
     g.strokeStyle = t.lockT > 0 ? PALETTE.red : 'rgba(36, 8, 11, 0.75)'; g.lineWidth = 3; g.strokeRect(5, 5, 246, 150);
     g.setLineDash([5, 4]); g.lineWidth = 1; g.strokeRect(11, 11, 234, 138); g.setLineDash([]);
     g.fillStyle = col;
-    g.font = '700 17px "Zilla Slab", Georgia, serif';
-    g.fillText(`Terminal ${t.id}`, 20, 32);
-    g.font = '600 13px "IBM Plex Mono", monospace';
+    g.font = canvasFont('700 17px "Zilla Slab", Georgia, serif');
+    g.fillText(tr('puzzle.plateTitle', { id: t.id }), 20, 32);
+    g.font = canvasFont('600 13px "IBM Plex Mono", monospace');
     g.globalAlpha = 0.85;
-    const label = t.def.label.charAt(0) + t.def.label.slice(1).toLowerCase();
-    g.fillText(label, 20, 52);
+    g.fillText(terminalLabel(t.def.label), 20, 52, 216);
     g.globalAlpha = 1;
-    g.font = '700 25px "Zilla Slab", Georgia, serif';
-    const big = t.done ? 'Complete' : t.lockT > 0 ? `Locked ${Math.ceil(t.lockT)} s` : active ? 'Session open' : 'Standby';
-    g.fillText(big, 20, 94);
+    g.font = canvasFont('700 25px "Zilla Slab", Georgia, serif');
+    const big = t.done ? tr('puzzle.plate.complete') : t.lockT > 0 ? tr('puzzle.plate.locked', { secs: Math.ceil(t.lockT) }) : active ? tr('puzzle.plate.open') : tr('puzzle.plate.standby');
+    g.fillText(big, 20, 94, 216);
     g.globalAlpha = 0.5;
     for (let i = 0; i < 4; i++) g.fillRect(20, 112 + i * 8, 40 + ((i * 53 + (active ? Math.floor(time * 6) * 17 : 0)) % 170), 2);
     g.globalAlpha = 1;

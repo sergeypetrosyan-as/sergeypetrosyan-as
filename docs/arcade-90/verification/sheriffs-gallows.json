@@ -3,8 +3,8 @@
   "title": "Who Shot the Sheriff",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:33:34.930Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:51.487Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/sheriffs-gallows/"
+      "detail": "http://localhost:5409/games/sheriffs-gallows/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":640,\"title\":\"Case closed\",\"detail\":\"Dusty Reyes did it. You used 4 of 4 clues and 0 wrong accusations.\"}"
+      "detail": "{\"result\":\"win\",\"score\":640,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"name\":\"Dusty Reyes\",\"shown\":4,\"total\":4,\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The real shooter rides free\",\"detail\":\"You accused the wrong people. It was Pearl Mercer.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"name\":\"Pearl Mercer\"}}"
     },
     {
       "name": "mobile first screen fits",

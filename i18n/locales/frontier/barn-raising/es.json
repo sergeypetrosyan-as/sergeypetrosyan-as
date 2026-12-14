@@ -1,0 +1,73 @@
+{
+  "how": "Toca los trabajos en el orden en que deben construirse. Cada trabajo necesita antes sus requisitos y debe terminar a tiempo para su día límite. Tres graneros y cuatro errores permitidos.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar un trabajo"
+      ],
+      "action": "Construirlo a continuación"
+    },
+    {
+      "keys": [
+        "Tocar uno construido"
+      ],
+      "action": "Retirarlo junto con los posteriores"
+    }
+  ],
+  "hud": {
+    "barn": "Granero",
+    "built": "Hechos",
+    "mistakes": "Errores"
+  },
+  "job": {
+    "footing": "Cimientos",
+    "posts": "Postes",
+    "frame": "Armazón",
+    "floor": "Suelo",
+    "walls": "Paredes",
+    "rafters": "Vigas",
+    "roof": "Tejado",
+    "doors": "Puertas",
+    "loft": "Pajar",
+    "paint": "Pintura"
+  },
+  "jobShort": {
+    "footing": "Cim.",
+    "posts": "Post.",
+    "frame": "Arm.",
+    "floor": "Suelo",
+    "walls": "Pared",
+    "rafters": "Vigas",
+    "roof": "Tejado",
+    "doors": "Puer.",
+    "loft": "Pajar",
+    "paint": "Pint."
+  },
+  "game": {
+    "intro": "Regla de días: toca un trabajo de abajo para construirlo a continuación. Toca uno ya construido para retirarlo junto con los posteriores.",
+    "segAria": "{job}, días {from} a {to}. Quitar",
+    "day": "Día {n}",
+    "dayOf": "Día {n} de {total}",
+    "dur": {
+      "one": "{count} día",
+      "many": "{count} días",
+      "other": "{count} días"
+    },
+    "due": "límite: día {n}",
+    "after": "tras {jobs}",
+    "noPre": "sin requisitos",
+    "start": "Empieza por un trabajo que no necesite nada antes.",
+    "rejectedNeeds": "Rechazado: {job} necesita antes {pre}.",
+    "rejectedLate": "Rechazado: {job} terminaría el día {day}, después de su límite, el día {due}.",
+    "built": "{job}: hecho, día {day}.",
+    "next": "Granero {n} levantado. El siguiente es más grande.",
+    "loseTitle": "El granero se vino abajo",
+    "loseDetail": "Demasiados trabajos fuera de orden o pasados de plazo.",
+    "winTitle": "Granero en pie",
+    "winDetail": {
+      "one": "Los {total} graneros, levantados con {count} error.",
+      "many": "Los {total} graneros, levantados con {count} errores.",
+      "other": "Los {total} graneros, levantados con {count} errores."
+    }
+  }
+}

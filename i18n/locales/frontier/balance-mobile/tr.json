@@ -1,0 +1,45 @@
+{
+  "how": "Bir ağırlığa, sonra asmak için çubuktaki bir yuvaya dokun. Her ağırlık, sayısı çarpı ortaya uzaklığı kadar çeker; iki taraf da eşit çekmeli. Süre bitmeden bütün ağırlıkları as.",
+  "controls": [
+    {
+      "keys": [
+        "Ağırlığa dokun"
+      ],
+      "action": "Onu al"
+    },
+    {
+      "keys": [
+        "Yuvaya dokun"
+      ],
+      "action": "Oraya as"
+    },
+    {
+      "keys": [
+        "Asılı ağırlığa dokun"
+      ],
+      "action": "Geri al"
+    }
+  ],
+  "hud": {
+    "mobile": "Mobil",
+    "time": "Süre"
+  },
+  "game": {
+    "mobileAria": "Asma mobil",
+    "slotLeft": "Sol yuva {d}",
+    "slotRight": "Sağ yuva {d}",
+    "slotLeftHung": "Sol yuva {d}, ağırlık {w}",
+    "slotRightHung": "Sağ yuva {d}, ağırlık {w}",
+    "weightAria": "Ağırlık {w}",
+    "intro": "Bir ağırlığa, sonra bir yuvaya dokun. Soldaki ağırlık × uzaklık sağdakine eşit olmalı.",
+    "pickFirst": "Önce tepsiden bir ağırlık al.",
+    "level": "Dengede! Mobil kıpırdamadan asılı.",
+    "winTitle": "Tam dengede",
+    "winDetail": {
+      "one": "{count} mobilin hepsi dengelendi.",
+      "other": "{count} mobilin hepsi dengelendi."
+    },
+    "loseTitle": "Yere çakıldı",
+    "loseDetail": "{n}. mobil zamanında dengelenemedi."
+  }
+}

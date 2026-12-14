@@ -1,0 +1,71 @@
+{
+  "how": "酒の値段を決めて、今夜の酒場を開けよう。毎晩、帳簿のグラフに点が一つ増えるので、いちばん儲かる値段が見えてくる。三十夜のうちに貯金の目標を達成しよう。",
+  "controls": [
+    {
+      "keys": [
+        "スライダー",
+        "-5",
+        "+5"
+      ],
+      "action": "値段を決める"
+    },
+    {
+      "keys": [
+        "タップ",
+        "Enter"
+      ],
+      "action": "酒場を開ける"
+    }
+  ],
+  "hud": {
+    "night": "夜",
+    "savings": "貯金",
+    "goal": "目標"
+  },
+  "game": {
+    "chartLabel": "試した値段ごとの売れた杯数",
+    "priceLabel": "一杯の値段（セント）",
+    "lower": "値下げ",
+    "raise": "値上げ",
+    "open": "酒場を開ける",
+    "savingsGoal": "目標までの貯金",
+    "axisPrice": "値段（セント）→",
+    "axisSold": "一晩に売れた杯数",
+    "tonight": "今夜：{event}",
+    "perDrink": "一杯 {price}",
+    "intro": "値段を上げれば一杯の儲けは増えるが、売れる数は減る。毎晩、帳簿のグラフに点が一つ打たれる。",
+    "report": {
+      "other": "{night} 夜目：{price} で {count} 杯売れた。売上 {takings}、仕入れ {cost}、家賃 {rent}。利益 {profit}。"
+    },
+    "winTitle": "貯金目標を達成！",
+    "winDetail": {
+      "other": "{count} 夜で {saved} を貯めた。"
+    },
+    "loseTitle": "三十夜、目標に届かず",
+    "loseDetail": "{goal} のうち {saved} を貯めた。"
+  },
+  "events": {
+    "quiet": {
+      "name": "静かな夜",
+      "note": "いつも通りの客入り。"
+    },
+    "payday": {
+      "name": "給料日",
+      "note": "懐が温かい。客は高くても払う。"
+    },
+    "rain": {
+      "name": "雨",
+      "note": "町に来る騎手は少ない。喉の渇いた客も少ない。"
+    },
+    "cattleDrive": {
+      "name": "牛追いの一団",
+      "note": {
+        "other": "大入りだが、在庫は {count} 杯しかない。"
+      }
+    },
+    "rivalSale": {
+      "name": "ライバルが半額",
+      "note": "隣の酒場が値下げで客を奪いに来た。"
+    }
+  }
+}

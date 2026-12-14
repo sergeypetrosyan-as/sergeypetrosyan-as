@@ -1,0 +1,56 @@
+{
+  "how": "点击你的骨白色 ▲ 棋子，再点击高亮的格子，让它斜向前进。能吃对手的 ✕ 棋子时必须吃。击败三名对手，一个比一个精明。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "选中棋子，再选目标格"
+    }
+  ],
+  "hud": {
+    "rival": "对手",
+    "you": "你",
+    "rivalPieces": "对手棋子"
+  },
+  "game": {
+    "board": "跳棋棋盘",
+    "foes": {
+      "tinSheriff": "铁皮警长",
+      "dustyGambler": "风尘赌徒",
+      "blackHat": "黑帽客"
+    },
+    "kingMark": "王",
+    "cell": {
+      "myMan": "你的棋子，第 {row} 行第 {col} 列",
+      "myKing": "你的王棋，第 {row} 行第 {col} 列",
+      "rivalMan": "对手棋子，第 {row} 行第 {col} 列",
+      "rivalKing": "对手王棋，第 {row} 行第 {col} 列",
+      "empty": "空格，第 {row} 行第 {col} 列",
+      "canMove": "，可移动",
+      "moveHere": "，可走到这里"
+    },
+    "yourMove": "轮到你：点击一枚 ▲ 棋子，再点击高亮的格子。",
+    "keepJumping": "用同一枚棋子继续吃。",
+    "mustCapture": "必须吃子。",
+    "captureAvailable": "有子可吃，必须吃。",
+    "cannotMove": "这枚棋子无法移动。",
+    "thinking": "对手正在思考……",
+    "next": "{beaten} 落败。下一位：{next}。",
+    "winTitle": "台地冠军",
+    "winNoMoves": "三名对手全部击败。对手已无棋可走。",
+    "winAhead": "三名对手全部击败。棋局僵持时你的棋子更多。",
+    "loseTitle": "台地归对手所有",
+    "lostNoMoves": {
+      "tinSheriff": "铁皮警长获胜。 你已无棋可走。",
+      "dustyGambler": "风尘赌徒获胜。 你已无棋可走。",
+      "blackHat": "黑帽客获胜。 你已无棋可走。"
+    },
+    "lostStalled": {
+      "tinSheriff": "铁皮警长获胜。 棋局僵持，你没有领先。",
+      "dustyGambler": "风尘赌徒获胜。 棋局僵持，你没有领先。",
+      "blackHat": "黑帽客获胜。 棋局僵持，你没有领先。"
+    }
+  }
+}

@@ -896,13 +896,14 @@ export class Sim {
     for (const [fid, n] of Object.entries(p.shares)) c += n * this.sharePrice(this.firm(fid)!) * 0.4;
     return Math.max(0, c - this.debtTotal());
   }
-  playerAssets(): { label: string; value: number }[] {
+  /** `id` names the line for the interface (it translates `ledger.lines.<id>`); `label` is the English text. */
+  playerAssets(): { id: string; label: string; value: number }[] {
     const s = this.s;
     const p = s.player;
     const out = [
-      { label: 'Coin', value: p.cash },
-      { label: 'Sluice scrip', value: p.scrip * s.bank.scripRate },
-      { label: 'On deposit', value: p.deposit },
+      { id: 'coin', label: 'Coin', value: p.cash },
+      { id: 'scrip', label: 'Sluice scrip', value: p.scrip * s.bank.scripRate },
+      { id: 'deposit', label: 'On deposit', value: p.deposit },
     ];
     let cargo = 0;
     for (const g of GOODS) {
@@ -910,18 +911,18 @@ export class Sim {
       for (const st of Object.values(p.store)) n += st[g];
       cargo += n * this.bid('exchange', g);
     }
-    out.push({ label: 'Goods', value: cargo });
-    out.push({ label: 'Deeds', value: s.plots.filter((x) => x.owner === 'player').reduce((x, pl) => x + this.plotValue(pl), 0) });
-    out.push({ label: 'Shares', value: Object.entries(p.shares).reduce((x, [fid, n]) => x + n * this.sharePrice(this.firm(fid)!), 0) });
-    out.push({ label: 'Owed to you', value: p.npcLoans.reduce((x, l) => x + l.owed, 0) });
+    out.push({ id: 'goods', label: 'Goods', value: cargo });
+    out.push({ id: 'deeds', label: 'Deeds', value: s.plots.filter((x) => x.owner === 'player').reduce((x, pl) => x + this.plotValue(pl), 0) });
+    out.push({ id: 'shares', label: 'Shares', value: Object.entries(p.shares).reduce((x, [fid, n]) => x + n * this.sharePrice(this.firm(fid)!), 0) });
+    out.push({ id: 'owedToYou', label: 'Owed to you', value: p.npcLoans.reduce((x, l) => x + l.owed, 0) });
     return out;
   }
-  playerLiabilities(): { label: string; value: number }[] {
+  playerLiabilities(): { id: string; label: string; value: number }[] {
     const p = this.s.player;
     return [
-      { label: 'Bank loans (scrip)', value: this.debtTotal() * this.s.bank.scripRate },
-      { label: 'Your notes outstanding', value: this.paperOutstanding() },
-      { label: 'Lien on the Vask house', value: p.lien },
+      { id: 'bankLoans', label: 'Bank loans (scrip)', value: this.debtTotal() * this.s.bank.scripRate },
+      { id: 'notesOut', label: 'Your notes outstanding', value: this.paperOutstanding() },
+      { id: 'lien', label: 'Lien on the Vask house', value: p.lien },
     ];
   }
   playerNetWorth(): number {

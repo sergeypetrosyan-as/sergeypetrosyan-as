@@ -1,0 +1,63 @@
+{
+  "how": "手札からカードを1枚出すと、ディーラーが秘密のルールで「採用」か「不採用」かを告げる。試せるのは全部で8回。慎重に選んでから、リストからルールを当てよう。2回までの外れは許されるが、3回目で負け。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "カードを出し、ルールを当てる"
+    },
+    {
+      "keys": [
+        "1",
+        "6"
+      ],
+      "action": "1〜6番目のカードを出す"
+    }
+  ],
+  "hud": {
+    "testsLeft": "残り試行",
+    "guessesLeft": "残り回答"
+  },
+  "game": {
+    "hand": "手札：タップしてカードを出す",
+    "accepted": "採用",
+    "rejected": "不採用",
+    "nameRule": "ルールを当てる",
+    "intro": "カードを出して、ディーラーが何を採用するか探ろう。",
+    "isAccepted": "{card}は採用。",
+    "isRejected": "{card}は不採用。",
+    "noTestsLeft": "試行を使い切った。ルールを当てよう。",
+    "offer": "{card}を出す",
+    "wrongGuess": {
+      "other": "「{rule}」ではない。残り{count}回。"
+    },
+    "winTitle": "ルール発見",
+    "winDetail": {
+      "other": "ディーラーのルールは「{rule}」。{count}回の試行で見抜いた。"
+    },
+    "loseTitle": "ディーラーがほくそ笑む",
+    "loseDetail": "ルールは「{rule}」だった。"
+  },
+  "suits": {
+    "spades": "スペードの{rank}",
+    "hearts": "ハートの{rank}",
+    "diamonds": "ダイヤの{rank}",
+    "clubs": "クラブの{rank}"
+  },
+  "rules": {
+    "redSuits": "赤のスート",
+    "blackSuits": "黒のスート",
+    "evenRanks": "偶数",
+    "oddRanks": "奇数",
+    "rank6Up": "6以上",
+    "rank5Down": "5以下",
+    "heartsSpades": "ハートかスペード",
+    "diamondsClubs": "ダイヤかクラブ",
+    "primeRanks": "素数（2 3 5 7）",
+    "redEven": "赤で偶数",
+    "black8Up": "黒か8以上",
+    "rank3To8": "3〜8"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "how": "Set the price of a drink, then open the saloon for the night. Each night adds a point to your ledger chart, so you can find the price that earns the most. Reach the savings goal within thirty nights.",
+  "controls": [
+    {
+      "keys": [
+        "Slider",
+        "-5",
+        "+5"
+      ],
+      "action": "Set the price"
+    },
+    {
+      "keys": [
+        "Tap",
+        "Enter"
+      ],
+      "action": "Open the saloon"
+    }
+  ],
+  "hud": {
+    "night": "Night",
+    "savings": "Savings",
+    "goal": "Goal"
+  },
+  "game": {
+    "chartLabel": "Drinks sold at each price you tried",
+    "priceLabel": "Drink price in cents",
+    "lower": "Lower price",
+    "raise": "Raise price",
+    "open": "Open the saloon",
+    "savingsGoal": "Savings toward the goal",
+    "axisPrice": "Price (cents) →",
+    "axisSold": "Drinks sold per night",
+    "tonight": "Tonight: {event}",
+    "perDrink": "{price} a drink",
+    "intro": "Higher prices earn more per drink but sell fewer. Each night shows one point on your ledger chart.",
+    "report": {
+      "one": "Night {night}: sold {count} drink at {price}. Takings {takings}, drinks cost {cost}, rent {rent}. Profit {profit}.",
+      "other": "Night {night}: sold {count} drinks at {price}. Takings {takings}, drinks cost {cost}, rent {rent}. Profit {profit}."
+    },
+    "winTitle": "Savings goal reached",
+    "winDetail": {
+      "one": "You saved {saved} in {count} night.",
+      "other": "You saved {saved} in {count} nights."
+    },
+    "loseTitle": "Thirty nights, short of the goal",
+    "loseDetail": "You saved {saved} of {goal}."
+  },
+  "events": {
+    "quiet": {
+      "name": "Quiet night",
+      "note": "An ordinary crowd."
+    },
+    "payday": {
+      "name": "Payday",
+      "note": "Pockets are full: people will pay more."
+    },
+    "rain": {
+      "name": "Rain",
+      "note": "Few riders in town. Fewer thirsty people."
+    },
+    "cattleDrive": {
+      "name": "Cattle drive",
+      "note": {
+        "one": "A huge crowd, but you only stock {count} drink.",
+        "other": "A huge crowd, but you only stock {count} drinks."
+      }
+    },
+    "rivalSale": {
+      "name": "Rival half-price",
+      "note": "The saloon next door undercuts you."
+    }
+  }
+}

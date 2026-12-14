@@ -3,8 +3,8 @@
   "title": "Pigment Mix",
   "batch": 9,
   "ok": true,
-  "at": "2026-11-19T18:39:43.604Z",
-  "base": "built output",
+  "at": "2026-12-13T17:58:28.426Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/pigment-mix/"
+      "detail": "http://localhost:5417/games/pigment-mix/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2450,\"title\":\"Every sunset matched\",\"detail\":\"Four swatches matched, each tighter than the last.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2450,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The sunset got away\",\"detail\":\"Three misses on swatch 1. Compare the swatches, then adjust one pigment at a time.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"swatch\":1}}"
     },
     {
       "name": "mobile first screen fits",

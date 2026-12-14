@@ -7,6 +7,8 @@ const LEVELS = [{ n: 4, len: 6, marks: 2, slack: 3 }, { n: 5, len: 9, marks: 3, 
 const DIRS: Record<string, [number, number]> = { N: [-1, 0], S: [1, 0], E: [0, 1], W: [0, -1] };
 const ARROW: Record<string, string> = { N: '▲', S: '▼', E: '▶', W: '◀' };
 const KEY: Record<string, string> = { ArrowUp: 'N', ArrowDown: 'S', ArrowRight: 'E', ArrowLeft: 'W' };
+/** Translation keys for the roll aria-labels (display only; the logic keeps N/S/E/W ids). */
+const ROLL_KEY: Record<string, string> = { N: 'game.rollUp', S: 'game.rollDown', E: 'game.rollRight', W: 'game.rollLeft' };
 const PIPS: number[][] = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 
 interface Die { r: number; c: number; t: number; n: number; e: number }
@@ -48,7 +50,7 @@ export default function diceDrift(ctx: Ctx): Instance {
   const board = h('div', { class: 'dd-board' });
   const info = h('div', { class: 'dd-info', 'aria-live': 'polite' });
   const note = h('p', { class: 'mw-note' });
-  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '', onclick: () => undo() }, 'Undo roll');
+  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '', onclick: () => undo() }, ctx.text('game.undo'));
   ctx.root.append(style, h('div', { class: 'dd' }, board, info, note, h('div', { class: 'dd-row' }, undoBtn)));
 
   const pips = (n: number) => h('span', { class: 'dd-p', 'aria-hidden': 'true' }, ...Array.from({ length: 9 }, (_, i) => PIPS[n].includes(i) ? h('i') : h('span')));
@@ -59,17 +61,18 @@ export default function diceDrift(ctx: Ctx): Instance {
     for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
       const dir = Object.keys(DIRS).find((k) => die.r + DIRS[k][0] === r && die.c + DIRS[k][1] === c);
       const mi = marks.findIndex((m) => m.r === r && m.c === c);
-      const cell = h('button', { class: 'dd-cell' + (dir ? ' near' : ''), type: 'button', 'aria-label': dir ? `Roll ${dir === 'N' ? 'up' : dir === 'S' ? 'down' : dir === 'E' ? 'right' : 'left'}` : `Row ${r + 1} column ${c + 1}`, onclick: () => dir && roll(dir) });
+      const cell = h('button', { class: 'dd-cell' + (dir ? ' near' : ''), type: 'button', onclick: () => dir && roll(dir) });
+      if (dir) ctx.bindAttr(cell, 'aria-label', ROLL_KEY[dir]); else ctx.bindAttr(cell, 'aria-label', 'game.cellAria', { row: r + 1, col: c + 1 });
       if (dir) { cell.setAttribute('data-roll', dir); cell.setAttribute('data-arrow', ARROW[dir]); }
-      if (mi >= 0) cell.append(h('span', { class: 'dd-mark' + (mi < next ? ' done' : mi === next ? ' next' : ''), title: `Mark ${mi + 1}: top face ${marks[mi].face}` }, h('b', null, mi < next ? '✓' : mi + 1), pips(marks[mi].face)));
-      if (die.r === r && die.c === c) cell.append(h('span', { class: 'dd-die', 'aria-label': `Die, top face ${die.t}` }, pips(die.t)));
+      if (mi >= 0) cell.append(ctx.bindAttr(h('span', { class: 'dd-mark' + (mi < next ? ' done' : mi === next ? ' next' : '') }, h('b', null, mi < next ? '✓' : mi + 1), pips(marks[mi].face)), 'title', 'game.markTitle', { mark: mi + 1, face: marks[mi].face }));
+      if (die.r === r && die.c === c) cell.append(ctx.bindAttr(h('span', { class: 'dd-die' }, pips(die.t)), 'aria-label', 'game.dieAria', { face: die.t }));
       cells.push(cell);
     }
     board.replaceChildren(...cells);
-    info.replaceChildren(h('span', null, `Top ${die.t}`), h('span', null, `North ${die.n}`), h('span', null, `East ${die.e}`));
-    note.textContent = next < marks.length ? `Next: mark ${next + 1} needs ${marks[next].face} on top. Opposite faces add to 7.` : 'All marks reached.';
+    info.replaceChildren(ctx.bind(h('span'), 'game.top', { face: die.t }), ctx.bind(h('span'), 'game.north', { face: die.n }), ctx.bind(h('span'), 'game.east', { face: die.e }));
+    if (next < marks.length) ctx.bind(note, 'game.next', { mark: next + 1, face: marks[next].face }); else ctx.bind(note, 'game.allMarks');
     (undoBtn as HTMLButtonElement).disabled = !hist.length;
-    ctx.hud('Map', `${level}/${LEVELS.length}`); ctx.hud('Rolls left', limit - rolls); ctx.hud('Marks', `${next}/${marks.length}`); ctx.hud('Score', score);
+    ctx.hud('hud.map', `${level}/${LEVELS.length}`); ctx.hud('hud.rollsLeft', limit - rolls); ctx.hud('hud.marks', `${next}/${marks.length}`); ctx.hud('common:score', score);
   }
   function build(): void {
     const cfg = LEVELS[level - 1]; size = cfg.n; limit = cfg.len + cfg.slack; rolls = 0; next = 0; hist = [];
@@ -97,9 +100,9 @@ export default function diceDrift(ctx: Ctx): Instance {
     render();
     if (next >= marks.length) {
       score += 200 + (limit - rolls) * 50;
-      if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'Dice on the marks', detail: `All ${LEVELS.length} maps cleared.` }); return; }
+      if (level >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
       level++; build(); render();
-    } else if (rolls >= limit) ctx.finish({ result: 'lose', score, title: 'Out of rolls', detail: `Map ${level}: ${next} of ${marks.length} marks reached.` });
+    } else if (rolls >= limit) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { map: level, reached: next, count: marks.length } });
   }
   function undo(): void {
     const s = hist.pop(); if (!s || ctx.finished) return;

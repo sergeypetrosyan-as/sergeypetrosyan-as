@@ -3,8 +3,8 @@
   "title": "Fever Town",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:35:56.728Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:30.023Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/fever-town/"
+      "detail": "http://localhost:5404/games/fever-town/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1240,\"title\":\"The fever breaks\",\"detail\":\"12 houses stand. 5 cases in all, 0 lost.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1240,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":12,\"cases\":5,\"lost\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The town empties\",\"detail\":\"5 houses were lost to the fever by day 4.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"count\":5,\"day\":4}}"
     },
     {
       "name": "mobile first screen fits",

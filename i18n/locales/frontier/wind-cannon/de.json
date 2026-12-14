@@ -1,0 +1,57 @@
+{
+  "how": "Stell Winkel und Pulverladung ein, sieh nach, wohin der Windsack zeigt, und feuere. Ein Fehlschuss zeigt, wo die Kugel gelandet ist – korrigiere und versuch es erneut. Triff jedes Ziel mit höchstens drei Schüssen.",
+  "controls": [
+    {
+      "keys": [
+        "Schieberegler"
+      ],
+      "action": "Winkel und Ladung"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "↑",
+        "↓",
+        "Leertaste"
+      ],
+      "action": "Winkel, Ladung, Feuer"
+    }
+  ],
+  "hud": {
+    "target": "Ziel",
+    "shots": "Schüsse übrig",
+    "wind": "Wind"
+  },
+  "game": {
+    "sceneAria": "Kanone, Ziel und Windsack",
+    "angle": "Winkel",
+    "charge": "Ladung",
+    "fire": "Feuer",
+    "windsock": "{arrow} Windstärke {n}",
+    "calm": "Windstill",
+    "intro": "Stell Winkel und Ladung ein und drück auf Feuer. Ein Kreuz markiert, wo jeder Schuss landet.",
+    "readWind": "Ziel {n}: Sieh auf den Windsack, bevor du feuerst.",
+    "inFlight": "Kanonenkugel im Flug…",
+    "hit": {
+      "one": "Volltreffer! {count} Schuss übrig bringt {points}.",
+      "other": "Volltreffer! {count} Schüsse übrig bringen {points}."
+    },
+    "missWall": "Die Kugel ist gegen die Mauer gekracht. Schieß steiler.",
+    "missFar": "Viel zu weit.",
+    "missShort": "{d} vor dem Ziel gelandet.",
+    "missLong": "{d} hinter dem Ziel gelandet.",
+    "windPush": "Der Wind treibt sie ab.",
+    "shotsLeft": {
+      "one": "Noch {count} Schuss. Korrigiere und feuere erneut.",
+      "other": "Noch {count} Schüsse. Korrigiere und feuere erneut."
+    },
+    "winTitle": "Alle Ziele getroffen",
+    "winDetail": {
+      "one": "Du hast {count} Ziel getroffen.",
+      "other": "Du hast alle {count} Ziele getroffen."
+    },
+    "loseTitle": "Kein Pulver mehr",
+    "loseDetail": "Drei Fehlschüsse auf Ziel {n}."
+  }
+}

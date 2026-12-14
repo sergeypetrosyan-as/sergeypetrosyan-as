@@ -1,0 +1,39 @@
+{
+  "how": "Schlagt abwechselnd Pflöcke ein; du hast mehr als der Rivale. Sind alle gesetzt, zählt freies Land, das nur an deinen Zaun grenzt, für dich, und Land an beiden Zäunen für niemanden. Beende mindestens gleichauf mit dem Rivalen (Gleichstand gehört dir).",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Pflock einschlagen"
+    }
+  ],
+  "hud": {
+    "board": "Feld",
+    "stakesLeft": "Pflöcke",
+    "yourLand": "Dein Land",
+    "rivalLand": "Land des Rivalen"
+  },
+  "cell": {
+    "yourStake": "Reihe {row}, Spalte {col}: dein Pflock",
+    "rivalStake": "Reihe {row}, Spalte {col}: Pflock des Rivalen",
+    "yourLand": "Reihe {row}, Spalte {col}: dein Land",
+    "rivalLand": "Reihe {row}, Spalte {col}: Land des Rivalen",
+    "open": "Reihe {row}, Spalte {col}: frei"
+  },
+  "game": {
+    "pass": "Passen (kostet einen Pflock)",
+    "intro": {
+      "one": "Feld {board}: Du hast {count} Pflock, der Rivale {rival}. Umzäune freies Land so, dass es nur an deine Pflöcke grenzt. Gleichstand gehört dir.",
+      "other": "Feld {board}: Du hast {count} Pflöcke, der Rivale {rival}. Umzäune freies Land so, dass es nur an deine Pflöcke grenzt. Gleichstand gehört dir."
+    },
+    "thinking": "Der Rivale überlegt…",
+    "yourTurn": "Du bist dran.",
+    "boardWon": "Feld gewonnen, {you} zu {rival}. Als Nächstes mehr Land und ein gerissenerer Rivale.",
+    "winTitle": "Die größte Ranch im County",
+    "winDetail": "Du hast das letzte Feld {you} zu {rival} gewonnen.",
+    "loseTitle": "Der Rivale hat dich ausgezäunt",
+    "loseDetail": "Feld {board} endete {you} zu {rival}."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Ein Space-Invaders-Minispiel im Stil eines Grenzland-Observatoriums, von Sergey Petrosyan."
+  },
+  "topbar": {
+    "status": "System aktiv",
+    "soundToggle": "Ton an/aus"
+  },
+  "intro": {
+    "miniGame": "Minispiel {number}",
+    "subtitle": "Verteidige die Linie. Jag den Highscore. Halte das Signal am Leben."
+  },
+  "layout": {
+    "gameArea": "Spielfeld und Bestenliste"
+  },
+  "hud": {
+    "wave": "Welle",
+    "lives": "Leben"
+  },
+  "canvas": {
+    "label": "Space-Invaders-Spiel. Steuere mit den Pfeiltasten links und rechts, schieße mit der Leertaste."
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "Eingehende Übertragung",
+      "title": "Bereit, Pilot?",
+      "text": "Steuere dein Schiff, weiche den Invasoren aus und halte so lange durch wie möglich.",
+      "button": "Mission starten"
+    },
+    "won": {
+      "eyebrow": "Mission erfüllt",
+      "title": "Welle abgewehrt!",
+      "text": "Welle {wave} abgewehrt. Die Flotte zieht sich zurück – bereit für eine neue Runde?"
+    },
+    "lost": {
+      "eyebrow": "Mission gescheitert",
+      "title": "Signal verloren",
+      "text": "Endpunktzahl: {score}. Die Linie braucht dich, Pilot."
+    },
+    "keyHint": "Bewegen <kbd>←</kbd> <kbd>→</kbd> oder <kbd>A</kbd> <kbd>D</kbd> · Feuer <kbd>Leertaste</kbd>"
+  },
+  "legend": {
+    "ship": "Dein Schiff",
+    "invaders": "Invasoren",
+    "note": "Lass sie nicht an die Linie"
+  },
+  "controls": {
+    "label": "Touch-Steuerung",
+    "left": "Nach links",
+    "right": "Nach rechts",
+    "fire": "Feuer"
+  },
+  "brief": {
+    "title": "Einsatzbriefing",
+    "text": "Eine unbekannte Flotte rückt näher. Übernimm den Abfangjäger und wehre jede Welle ab, bevor die Invasoren durchbrechen.",
+    "objective": "Ziel",
+    "objectiveValue": "Wellen abwehren",
+    "threat": "Bedrohungsstufe",
+    "threatValue": "Kritisch",
+    "controls": "Steuerung",
+    "controlsValue": "Tastatur / Touch"
+  },
+  "leaderboard": {
+    "title": "Lokale Bestenliste",
+    "note": "Deine besten Runden auf diesem Gerät.",
+    "empty": "Noch keine Runden. Schreib Geschichte.",
+    "pilot": "Pilot",
+    "clear": "Lokale Punkte löschen",
+    "confirmClear": "Lokale Bestenliste auf diesem Gerät löschen?"
+  },
+  "tip": {
+    "title": "Piloten-Tipp",
+    "text": "Bleib in Bewegung. Ein stilles Ziel ist ein leichtes Ziel."
+  },
+  "footer": {
+    "tagline": "Gebaut aus Liebe zu sauberem Code."
+  }
+}

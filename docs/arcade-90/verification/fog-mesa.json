@@ -3,8 +3,8 @@
   "title": "Fog Mesa",
   "batch": 1,
   "ok": true,
-  "at": "2026-11-19T18:36:19.184Z",
-  "base": "built output",
+  "at": "2026-12-13T17:51:13.378Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/fog-mesa/"
+      "detail": "http://localhost:5409/games/fog-mesa/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"You reached the flag\",\"detail\":\"Across the mesa in 13 steps with 12 water left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":600,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":13,\"water\":12}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":20,\"title\":\"The canteen runs dry\",\"detail\":\"You got 1 rows across before the water ended.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":20,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"count\":1}}"
     },
     {
       "name": "mobile first screen fits",

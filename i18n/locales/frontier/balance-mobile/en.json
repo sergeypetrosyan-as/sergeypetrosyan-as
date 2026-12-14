@@ -1,0 +1,45 @@
+{
+  "how": "Tap a weight, then tap a slot on the bar to hang it. Each weight pulls with its number times its distance from the middle, and both sides must pull equally. Hang every weight before the clock runs out.",
+  "controls": [
+    {
+      "keys": [
+        "Tap a weight"
+      ],
+      "action": "Pick it up"
+    },
+    {
+      "keys": [
+        "Tap a slot"
+      ],
+      "action": "Hang it there"
+    },
+    {
+      "keys": [
+        "Tap a hung weight"
+      ],
+      "action": "Take it back"
+    }
+  ],
+  "hud": {
+    "mobile": "Mobile",
+    "time": "Time"
+  },
+  "game": {
+    "mobileAria": "Hanging mobile",
+    "slotLeft": "Slot left {d}",
+    "slotRight": "Slot right {d}",
+    "slotLeftHung": "Slot left {d}, weight {w}",
+    "slotRightHung": "Slot right {d}, weight {w}",
+    "weightAria": "Weight {w}",
+    "intro": "Tap a weight, then tap a slot. Weight × distance on the left must equal the right.",
+    "pickFirst": "Pick a weight from the tray first.",
+    "level": "Level! The mobile hangs still.",
+    "winTitle": "Hangs level",
+    "winDetail": {
+      "one": "All {count} mobile balanced.",
+      "other": "All {count} mobiles balanced."
+    },
+    "loseTitle": "Crashed to the ground",
+    "loseDetail": "Mobile {n} was not balanced in time."
+  }
+}

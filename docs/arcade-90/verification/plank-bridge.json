@@ -3,8 +3,8 @@
   "title": "Plank Bridge",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:39:10.914Z",
-  "base": "built output",
+  "at": "2026-12-13T17:56:50.593Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/plank-bridge/"
+      "detail": "http://localhost:5410/games/plank-bridge/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1040,\"title\":\"Every span crossed\",\"detail\":\"Four bridges held with 0 collapses.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1040,\"title\":\"game.winTitle\",\"detail\":\"game.winSummary\",\"params\":{\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The gorge wins\",\"detail\":\"Three collapses on span 1.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseSummary\",\"params\":{\"span\":1}}"
     },
     {
       "name": "mobile first screen fits",

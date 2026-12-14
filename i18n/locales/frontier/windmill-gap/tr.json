@@ -1,0 +1,38 @@
+{
+  "how": "Nişangâhı kanatların üzerine sürükle ve çakıl atmak için bırak. Çakıl ancak 0,9 sn sonra varır; boşluğun şimdi olduğu yere değil, olacağı yere nişan al. İki temiz atış bir kanat hızını geçer; beşini de geç.",
+  "controls": [
+    {
+      "keys": [
+        "Sürükle",
+        "← ↑ ↓ →"
+      ],
+      "action": "Nişangâhı ayarla"
+    },
+    {
+      "keys": [
+        "Bırak",
+        "Boşluk"
+      ],
+      "action": "Çakılı at"
+    }
+  ],
+  "hud": {
+    "sailSpeed": "Kanat hızı",
+    "passes": "Temiz atış",
+    "pebbles": "Çakıl"
+  },
+  "game": {
+    "throw": "At",
+    "hint": "Nişan almak için sürükle, atmak için bırak. 0,9 sn’de varır.",
+    "struck": "Kanada çarptı",
+    "through": "Boşluktan geçti",
+    "speedUp": "Kanatlar hızlanıyor",
+    "winTitle": "Değirmen senin",
+    "winDetail": {
+      "one": "Tüm kanat hızları geçildi, {count} çakıl arttı.",
+      "other": "Tüm kanat hızları geçildi, {count} çakıl arttı."
+    },
+    "loseTitle": "Çakıl kalmadı",
+    "loseDetail": "{total} kanat hızından {level}. hıza ulaştın."
+  }
+}

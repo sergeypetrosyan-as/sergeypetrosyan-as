@@ -1,0 +1,65 @@
+{
+  "how": "A cada dia você pode mandar um médico a uma casa doente e fechar duas portas; depois a febre se espalha pelas vielas. Aguente dez dias perdendo menos de cinco casas.",
+  "controls": [
+    {
+      "keys": [
+        "Mandar médico",
+        "tocar casa doente"
+      ],
+      "action": "Curá-la já"
+    },
+    {
+      "keys": [
+        "Fechar porta",
+        "tocar casa"
+      ],
+      "action": "Fechá-la por hoje"
+    },
+    {
+      "keys": [
+        "Encerrar o dia"
+      ],
+      "action": "Deixar a febre se espalhar"
+    }
+  ],
+  "hud": {
+    "day": "Dia",
+    "sick": "Doentes",
+    "lost": "Perdidas"
+  },
+  "game": {
+    "endDay": "Encerrar o dia",
+    "sendDoctor": "Mandar médico ({n})",
+    "closeDoor": "Fechar porta ({n})",
+    "healthy": "Saudável",
+    "sick": "Doente",
+    "recovered": "Recuperada",
+    "lost": "Perdida",
+    "sickDay": "dia {day}/{max}",
+    "closed": "fechada",
+    "houseAria": "Casa {n}: {state}",
+    "houseClosedAria": "Casa {n}: {state}, porta fechada",
+    "intro": "Escolha uma ferramenta, toque nas casas e encerre o dia. Casas doentes passam a febre pelas vielas.",
+    "doctorOnlySick": "O médico só trata uma casa doente, uma vez por dia.",
+    "treated": "Casa {n} tratada e recuperada.",
+    "shut": "A casa {n} está fechada: hoje ela não pega nem passa a febre.",
+    "noDoors": "Acabaram as portas de hoje. Toque numa casa fechada para reabri-la.",
+    "dayOver": {
+      "one": "Fim do dia {day}. {count} casa estava doente no início.",
+      "many": "Fim do dia {day}. {count} de casas estavam doentes no início.",
+      "other": "Fim do dia {day}. {count} casas estavam doentes no início."
+    },
+    "winTitle": "A febre cede",
+    "winSummary": {
+      "one": "{count} casa de pé. {cases} casos ao todo, {lost} perdidas.",
+      "many": "{count} de casas de pé. {cases} casos ao todo, {lost} perdidas.",
+      "other": "{count} casas de pé. {cases} casos ao todo, {lost} perdidas."
+    },
+    "loseTitle": "A cidade se esvazia",
+    "loseSummary": {
+      "one": "Até o fim do dia {day}, a febre levou {count} casa.",
+      "many": "Até o fim do dia {day}, a febre levou {count} de casas.",
+      "other": "Até o fim do dia {day}, a febre levou {count} casas."
+    }
+  }
+}

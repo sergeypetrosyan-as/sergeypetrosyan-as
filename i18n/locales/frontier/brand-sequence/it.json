@@ -1,0 +1,67 @@
+{
+  "how": "Leggi la fila di marchi a fuoco, scopri la regola che la costruisce e tocca il marchio che viene dopo. Cambiano sia le forme sia i punti, e le regole si fanno più insidiose a ogni fila.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli il marchio successivo"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "action": "Scegli la risposta col numero"
+    }
+  ],
+  "hud": {
+    "row": "Fila",
+    "missesLeft": "Errori rimasti"
+  },
+  "game": {
+    "prompt": "Quale marchio viene dopo?",
+    "shape": {
+      "star": "stella",
+      "diamond": "rombo",
+      "triangle": "triangolo",
+      "circle": "cerchio",
+      "cross": "croce"
+    },
+    "brand": {
+      "one": "{shape} con {count} punto",
+      "many": "{shape} con {count} punti",
+      "other": "{shape} con {count} punti"
+    },
+    "seqAria": "Sequenza: {list}, poi un punto interrogativo",
+    "chooseAria": "Scegli {brand}",
+    "right": "Giusto. {rule}",
+    "wrong": "Non quello. {rule}",
+    "rule": {
+      "alternate": "I due marchi si alternano.",
+      "cycle": "Gli stessi tre marchi si ripetono in ordine.",
+      "moreDots": "Ogni marchio ha un punto in più.",
+      "fewerDots": "Ogni marchio ha un punto in meno.",
+      "stepShape": "La forma scorre la lista mentre i punti alternano uno, due.",
+      "growPairs": "Due forme si alternano e i punti crescono a ogni coppia.",
+      "mirror": "La fila si specchia al ritorno.",
+      "woven": "Due file sono intrecciate: una forma che si ripete e un numero di punti che cresce.",
+      "skipShape": "La forma ne salta una ogni volta mentre i punti contano uno, due, tre."
+    },
+    "loseTitle": "Marchi confusi",
+    "loseDetail": {
+      "one": "Tre errori entro la fila {row}. Hai letto giusta {count} fila.",
+      "many": "Tre errori entro la fila {row}. Hai letto giuste {count} file.",
+      "other": "Tre errori entro la fila {row}. Hai letto giuste {count} file."
+    },
+    "winTitle": "Ogni marchio letto",
+    "winDetail": {
+      "one": "{right} file giuste su {rows}, con {count} errore di scorta.",
+      "many": "{right} file giuste su {rows}, con {count} errori di scorta.",
+      "other": "{right} file giuste su {rows}, con {count} errori di scorta."
+    }
+  }
+}

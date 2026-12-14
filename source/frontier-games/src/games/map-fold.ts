@@ -73,8 +73,8 @@ export default function mapFold(ctx: Ctx): Instance {
   const board = h('div', { class: 'mf-board' });
   const line = h('div', { class: 'mf-line' });
   const ghost = h('div', { class: 'mf-ghost' });
-  const foldBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-fold': '' }, 'Fold along line') as HTMLButtonElement;
-  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '' }, 'Undo') as HTMLButtonElement;
+  const foldBtn = h('button', { class: 'mw-btn primary', type: 'button', 'data-fold': '' }, ctx.text('game.fold')) as HTMLButtonElement;
+  const undoBtn = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '' }, ctx.text('game.undo')) as HTMLButtonElement;
   const note = h('p', { class: 'mw-note' });
   ctx.root.append(style, h('div', { class: 'mf' }, h('div', { class: 'mf-frame' }, h('div'), top, side, board), ghost, h('div', { class: 'mf-acts' }, undoBtn, foldBtn), note));
 
@@ -91,15 +91,16 @@ export default function mapFold(ctx: Ctx): Instance {
     if (sel) {
       const v = sel[0] === 'v', p = `${(100 * sel[1]) / (v ? w : hh)}%`;
       Object.assign(line.style, v ? { left: p, top: '0', bottom: '0', width: '0', height: '', borderLeftWidth: '3px', borderTopWidth: '0' } : { top: p, left: '0', right: '0', height: '0', width: '', borderTopWidth: '3px', borderLeftWidth: '0' });
-      ghost.replaceChildren(h('span', { class: 'mw-note' }, 'After this fold:'), gridEl(fold(grid, sel)));
-    } else ghost.replaceChildren(h('span', { class: 'mw-note' }, 'Pick an arrow to preview a fold.'));
+      ghost.replaceChildren(h('span', { class: 'mw-note' }, ctx.text('game.after')), gridEl(fold(grid, sel)));
+    } else ghost.replaceChildren(h('span', { class: 'mw-note' }, ctx.text('game.pick')));
     foldBtn.disabled = !sel || ctx.finished; undoBtn.disabled = history.length === 0 || ctx.finished;
-    ctx.hud('Map', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Folds left', left); ctx.hud('Marks apart', cells(grid));
-    note.textContent = 'Both sides mirror onto the dashed line. Stack every star.';
+    ctx.hud('hud.map', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.foldsLeft', left); ctx.hud('hud.marksApart', cells(grid));
+    ctx.bind(note, 'game.note');
   }
   function foldButton(f: Fold, pos: string): HTMLElement {
     const on = !!sel && sel[0] === f[0] && sel[1] === f[1];
-    const b = h('button', { class: 'mf-fb' + (on ? ' on' : ''), type: 'button', 'data-line': `${f[0]}${f[1]}`, 'aria-label': `Choose fold line ${f[0] === 'v' ? 'between columns' : 'between rows'} ${f[1]} and ${f[1] + 1}`, 'aria-pressed': on, onclick: () => select(f) }, f[0] === 'v' ? '▼' : '▶');
+    const b = h('button', { class: 'mf-fb' + (on ? ' on' : ''), type: 'button', 'data-line': `${f[0]}${f[1]}`, 'aria-pressed': on, onclick: () => select(f) }, f[0] === 'v' ? '▼' : '▶');
+    ctx.bindAttr(b, 'aria-label', f[0] === 'v' ? 'game.lineCols' : 'game.lineRows', { a: f[1], b: f[1] + 1 });
     b.style[f[0] === 'v' ? 'left' : 'top'] = pos;
     return b;
   }
@@ -123,12 +124,12 @@ export default function mapFold(ctx: Ctx): Instance {
     history.push({ g: grid, left }); grid = fold(grid, sel); left--; sel = null; ctx.sfx('good');
     if (cells(grid) <= 1) {
       score += 200 + left * 50; ctx.sfx('win');
-      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'Every mark aligned', detail: `All ${LEVELS.length} maps folded with the stars stacked.` }); return; }
+      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: LEVELS.length } }); return; }
       lvl++; newLevel(); return;
     }
     solution = solve(grid, 7) ?? [];
     render();
-    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'Out of folds', detail: `Map ${lvl + 1}: ${cells(grid)} marks were still apart.` });
+    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { map: lvl + 1, count: cells(grid) } });
   }
   function undo(): void { const p = history.pop(); if (!p || ctx.finished) return; grid = p.g; left = p.left; sel = null; render(); }
   foldBtn.addEventListener('click', commit); undoBtn.addEventListener('click', undo);

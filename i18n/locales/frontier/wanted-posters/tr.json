@@ -1,0 +1,44 @@
+{
+  "how": "Afişteki kanun kaçağını iyice incele: şapkası, gözleri, ağzı, sakalı ve varsa izi. Afiş inince, birbirine benzeyen şüpheliler arasından aynı adama dokun.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Kaçağı seç"
+    },
+    {
+      "keys": [
+        "Hazırım"
+      ],
+      "action": "Afişi erken indir"
+    }
+  ],
+  "hud": {
+    "poster": "Afiş",
+    "caught": "Yakalanan",
+    "mistakesLeft": "Kalan hata hakkı"
+  },
+  "game": {
+    "ready": "Aklımda tuttum",
+    "wanted": "ARANIYOR",
+    "reward": "Ödül: ${amount}",
+    "suspect": "Şüpheli {n}",
+    "him": "Bu o",
+    "study": "Yüzü incele. Afiş {sec} sn sonra iniyor.",
+    "which": "Afişteki hangisiydi?",
+    "right": "Kanun kaçağı bu.",
+    "wrong": "Yanlış adam. Kaçak yıldızla işaretli.",
+    "winTitle": "Keskin gözlüsün, şerif",
+    "winDetail": {
+      "one": "Sıradan {count} kaçağın {right} tanesini seçtin.",
+      "other": "Sıradan {count} kaçağın {right} tanesini seçtin."
+    },
+    "loseTitle": "Kaçak elden kaçtı",
+    "loseDetail": {
+      "one": "İkinci yanlış adamdan önce {count} kaçağı teşhis ettin.",
+      "other": "İkinci yanlış adamdan önce {count} kaçağı teşhis ettin."
+    }
+  }
+}

@@ -12,11 +12,11 @@ export default function sandstormBeacons(ctx: Ctx): Instance {
   let lvl = 0, rock: boolean[] = [], px = 1, py = N - 2, ex = N - 2, ey = 1, steps = 0, limit = 0, fuel = 0, beacons: [number, number][] = [], found = false, score = 0;
   let route: [number, number][] = [];
 
-  const grid = h('div', { class: 'mw-grid sb-grid', style: { gridTemplateColumns: `repeat(${N},1fr)` }, role: 'grid', 'aria-label': 'Dune map' });
+  const grid = ctx.bindAttr(h('div', { class: 'mw-grid sb-grid', style: { gridTemplateColumns: `repeat(${N},1fr)` }, role: 'grid' }), 'aria-label', 'game.mapAria');
   const cells = Array.from({ length: N * N }, (_, i) => h('div', { class: 'mw-cell sb-c', 'data-i': i }));
   grid.append(...cells);
   const note = h('p', { class: 'mw-note', 'aria-live': 'polite' });
-  const bBtn = h('button', { class: 'mw-btn', type: 'button', 'data-beacon': '', style: { minHeight: '48px', width: '100%', maxWidth: '380px' } }, 'Light a beacon') as HTMLButtonElement;
+  const bBtn = h('button', { class: 'mw-btn', type: 'button', 'data-beacon': '', style: { minHeight: '48px', width: '100%', maxWidth: '380px' } }) as HTMLButtonElement;
   const style = h('style', null, `
     .sb{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;align-items:center}
     .sb-grid{width:100%;gap:2px}
@@ -48,9 +48,9 @@ export default function sandstormBeacons(ctx: Ctx): Instance {
       el.textContent = isMe ? '◉' : isBc ? '✦' : isWell && (vis || found) ? '★' : vis && rock[i] ? '▲' : '';
     });
     bBtn.disabled = fuel <= 0 || ctx.finished;
-    bBtn.textContent = `Light a beacon (${fuel} left)`;
-    ctx.hud('Dune', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Water', limit - steps); ctx.hud('Sight', r); ctx.hud('Well', bearing());
-    note.textContent = 'Move with arrows or tap beside you. Dark ground is hidden by the storm; lit ground stays visible. The ★ is the well.';
+    ctx.bind(bBtn, 'game.beacon', { count: fuel });
+    ctx.hud('hud.dune', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.water', limit - steps); ctx.hud('hud.sight', r); ctx.hud('hud.well', bearing());
+    ctx.bind(note, 'game.hint');
   }
   function bfs(): [number, number][] | null {
     const prev = new Map<number, number>(); const q = [py * N + px]; prev.set(q[0], -1);
@@ -87,11 +87,11 @@ export default function sandstormBeacons(ctx: Ctx): Instance {
     if (man(px, py, ex, ey) <= sight() || litAt(ex, ey)) found = true;
     if (px === ex && py === ey) {
       score += 300 + (limit - steps) * 5; ctx.sfx('win');
-      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'Water at last', detail: `You crossed ${LEVELS.length} dunes and reached every well.` }); return; }
+      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
       lvl++; newLevel(); return;
     }
     render();
-    if (steps >= limit) ctx.finish({ result: 'lose', score, title: 'The storm wins', detail: `Dune ${lvl + 1}: your water ran out ${Math.abs(man(px, py, ex, ey))} squares from the well.` });
+    if (steps >= limit) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { dune: lvl + 1, count: Math.abs(man(px, py, ex, ey)) } });
   }
   function light(): void {
     if (ctx.finished || fuel <= 0 || beacons.some(([x, y]) => x === px && y === py)) return;

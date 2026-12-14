@@ -1,0 +1,56 @@
+{
+  "how": "Toca un trozo de cielo para descubrirlo. Un número indica cuántas estrellas ocultas tocan esa casilla: usa los números para encontrar casillas seguras y marca las estrellas de las que estés seguro.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Descubrir una casilla"
+    },
+    {
+      "keys": [
+        "Mantener",
+        "Clic derecho",
+        "Modo"
+      ],
+      "action": "Marcar una estrella"
+    },
+    {
+      "keys": [
+        "Toque en un número"
+      ],
+      "action": "Despejar alrededor cuando sus estrellas estén marcadas"
+    }
+  ],
+  "hud": {
+    "sky": "Cielo",
+    "starsLeft": "Estrellas restantes",
+    "time": "Tiempo",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "skyAria": "Cielo nocturno",
+    "modeReveal": "Modo: descubrir",
+    "modeMark": "Modo: marcar estrellas",
+    "intro": "Toca una casilla para descubrirla. Un número cuenta las estrellas que la tocan. Mantén pulsado, o usa Modo, para marcar una estrella.",
+    "cell": {
+      "open": {
+        "one": "Casilla {x},{y}: {count} estrella vecina",
+        "many": "Casilla {x},{y}: {count} de estrellas vecinas",
+        "other": "Casilla {x},{y}: {count} estrellas vecinas"
+      },
+      "star": "Casilla {x},{y}: estrella",
+      "marked": "Casilla {x},{y}: marcada",
+      "hidden": "Casilla {x},{y}: oculta"
+    },
+    "loseTitle": "Una estrella te quemó",
+    "loseDetail": "Tocaste una estrella oculta en el cielo {sky}. Los números dicen dónde no están.",
+    "winTitle": "El cielo está despejado",
+    "winDetail": {
+      "one": "Barriste {count} cielo sin quemarte.",
+      "many": "Barriste los {count} de cielos sin quemarte.",
+      "other": "Barriste los {count} cielos sin quemarte."
+    }
+  }
+}

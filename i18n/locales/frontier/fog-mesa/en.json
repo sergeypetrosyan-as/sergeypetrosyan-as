@@ -1,0 +1,36 @@
+{
+  "how": "Step toward the flag at the top. Your lantern shows only two squares around you, and each step spends water: scrub costs double, rock blocks, and a spring refills the canteen once.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Step one square"
+    },
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Tap a square beside you to step there"
+    }
+  ],
+  "hud": {
+    "water": "Water",
+    "steps": "Steps"
+  },
+  "game": {
+    "winTitle": "You reached the flag",
+    "winDetail": {
+      "one": "Across the mesa in {count} step with {water} water left.",
+      "other": "Across the mesa in {count} steps with {water} water left."
+    },
+    "loseTitle": "The canteen runs dry",
+    "loseDetail": {
+      "one": "You got {count} row across before the water ended.",
+      "other": "You got {count} rows across before the water ended."
+    }
+  }
+}

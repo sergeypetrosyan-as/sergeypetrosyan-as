@@ -1,0 +1,41 @@
+{
+  "how": "Tap a column to drop your starred bone stone. Line up four in a row, across, down or diagonal, before the rival's red X stones do. Each replay brings a smarter rival.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Drop a stone in that column"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Space"
+      ],
+      "action": "Aim and drop"
+    }
+  ],
+  "hud": {
+    "rival": "Rival",
+    "stones": "Stones"
+  },
+  "game": {
+    "drop": "Drop",
+    "winTitle": "Four in a line",
+    "winDetail": {
+      "one": "You beat the {rival} in {count} drop.",
+      "other": "You beat the {rival} in {count} drops."
+    },
+    "loseTitle": "The rival lines up four",
+    "loseDetail": "The {rival} won. Watch for three in a row.",
+    "drawTitle": "Canyon full: a draw",
+    "drawDetail": "Nobody lined up four, so the rival holds the pass."
+  },
+  "rivals": {
+    "greenhorn": "Greenhorn",
+    "drifter": "Drifter",
+    "gunslinger": "Gunslinger",
+    "marshal": "Marshal"
+  }
+}

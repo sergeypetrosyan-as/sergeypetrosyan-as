@@ -1,0 +1,43 @@
+{
+  "how": "Tippe auf einen Pfeil, um eine Faltlinie zu wählen und das Ergebnis vorab zu sehen, dann drücke „Falten“. Beide Seiten spiegeln sich auf die gestrichelte Linie. Staple alle Sterne auf ein Feld, bevor dir die Faltungen ausgehen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Faltlinie wählen"
+    },
+    {
+      "keys": [
+        "Falten",
+        "Rückgängig"
+      ],
+      "action": "Bestätigen oder zurücknehmen"
+    }
+  ],
+  "hud": {
+    "map": "Karte",
+    "foldsLeft": "Faltungen übrig",
+    "marksApart": "Felder mit Sternen"
+  },
+  "game": {
+    "fold": "Falten entlang der Linie",
+    "undo": "Rückgängig",
+    "after": "Nach dieser Faltung:",
+    "pick": "Wähle einen Pfeil für eine Vorschau.",
+    "note": "Beide Seiten spiegeln sich auf die gestrichelte Linie. Staple alle Sterne.",
+    "lineCols": "Faltlinie zwischen Spalte {a} und {b} wählen",
+    "lineRows": "Faltlinie zwischen Zeile {a} und {b} wählen",
+    "winTitle": "Alle Sterne gestapelt",
+    "winSummary": {
+      "one": "{count} Karte gefaltet, alle Sterne gestapelt.",
+      "other": "Alle {count} Karten gefaltet, alle Sterne gestapelt."
+    },
+    "loseTitle": "Keine Faltungen mehr",
+    "loseSummary": {
+      "one": "Karte {map}: Die Sterne lagen noch auf {count} Feld.",
+      "other": "Karte {map}: Die Sterne lagen noch auf {count} Feldern."
+    }
+  }
+}

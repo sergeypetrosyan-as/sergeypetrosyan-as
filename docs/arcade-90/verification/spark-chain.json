@@ -3,8 +3,8 @@
   "title": "Spark Chain",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:37:26.120Z",
-  "base": "built output",
+  "at": "2026-12-13T17:54:31.564Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/spark-chain/"
+      "detail": "http://localhost:5406/games/spark-chain/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":770,\"title\":\"The whole field went up\",\"detail\":\"All 4 fields lit.\"}"
+      "detail": "{\"result\":\"win\",\"score\":770,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":4}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The chain fizzled\",\"detail\":\"Level 1: 0 kegs lit, 3 needed.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"level\":1,\"count\":0,\"target\":3}}"
     },
     {
       "name": "mobile first screen fits",

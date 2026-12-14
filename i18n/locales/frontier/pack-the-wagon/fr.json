@@ -1,0 +1,73 @@
+{
+  "how": "Touchez les marchandises pour les charger ou les décharger. Restez sous la limite de l’essieu, couvrez les besoins de la piste, emportez au plus deux caisses fragiles et atteignez la valeur visée, puis appuyez sur « En route ».",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "De 1 à 9"
+      ],
+      "action": "Charger ou décharger une marchandise"
+    },
+    {
+      "keys": [
+        "Bouton",
+        "Entrée"
+      ],
+      "action": "En route"
+    }
+  ],
+  "hud": {
+    "trail": "Piste",
+    "strikes": "Fautes"
+  },
+  "game": {
+    "setOff": "En route",
+    "axleAria": "Charge de l’essieu",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "CRAC ! {w}/{mx} kg",
+    "status": "Il faut : {needs}. Fragile (!) max {max} : vous en avez {have}. Valeur {value}/{target}.",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! Fragile",
+    "loaded": "CHARGÉ",
+    "trailIntro": "Piste {n} : emportez au moins {target} de valeur sans briser l’essieu.",
+    "crossed": "Piste franchie.",
+    "whySnapped": "L’essieu a cédé à {w} kg (limite {limit}).",
+    "whyFragile": "Trop de caisses fragiles : tout a volé en éclats.",
+    "without": {
+      "water": "Vous êtes parti sans eau pour la piste.",
+      "food": "Vous êtes parti sans vivres pour la piste.",
+      "tool": "Vous êtes parti sans outils pour la piste."
+    },
+    "whyValue": "Seulement {value} de valeur ; la piste en demandait {target}.",
+    "strike": "Faute.",
+    "winTitle": "Chariot rentré sain et sauf",
+    "winSummary": {
+      "one": "Trois pistes franchies avec {count} faute.",
+      "many": "Trois pistes franchies avec {count} de fautes.",
+      "other": "Trois pistes franchies avec {count} fautes."
+    },
+    "loseTitle": "En rade sur la piste"
+  },
+  "kind": {
+    "water": "Eau",
+    "food": "Vivres",
+    "tool": "Outil",
+    "trade": "Négoce"
+  },
+  "goods": {
+    "waterBarrel": "Tonneau d’eau",
+    "canteens": "Gourdes",
+    "flourSack": "Sac de farine",
+    "saltPork": "Porc salé",
+    "jamJars": "Pots de confiture",
+    "plough": "Charrue",
+    "ropeCoil": "Rouleau de corde",
+    "lantern": "Lanterne",
+    "rifle": "Fusil",
+    "mirror": "Miroir",
+    "blankets": "Couvertures",
+    "coffee": "Café",
+    "saddle": "Selle",
+    "medicine": "Remèdes"
+  }
+}

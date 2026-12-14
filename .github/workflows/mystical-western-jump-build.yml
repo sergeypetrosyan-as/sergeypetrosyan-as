@@ -7,12 +7,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'i18n/**'
       - 'source/mystical-western-jump/**'
       - 'design/19_mystical-western/**'
       - 'games/mystical-western-jump/**'
       - '.github/workflows/mystical-western-jump-build.yml'
   pull_request:
     paths:
+      - 'i18n/**'
       - 'source/mystical-western-jump/**'
       - 'design/19_mystical-western/**'
   workflow_dispatch:

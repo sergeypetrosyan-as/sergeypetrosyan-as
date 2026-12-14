@@ -1,0 +1,42 @@
+{
+  "how": "Tocca per battere le ali e far salire l’avvoltoio, poi lascialo cadere. Infilati nei varchi tra le guglie del canyon. Supera dodici varchi per uscirne.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Spazio",
+        "↑"
+      ],
+      "action": "Batti le ali"
+    }
+  ],
+  "hud": {
+    "gaps": "Varchi superati"
+  },
+  "game": {
+    "flap": "Batti le ali",
+    "tapToFlap": "Tocca per battere le ali",
+    "crashFloor": {
+      "one": "L’avvoltoio ha colpito il fondo del canyon dopo {count} varco.",
+      "many": "L’avvoltoio ha colpito il fondo del canyon dopo {count} di varchi.",
+      "other": "L’avvoltoio ha colpito il fondo del canyon dopo {count} varchi."
+    },
+    "crashSky": {
+      "one": "L’avvoltoio ha urtato la cornice di roccia in alto dopo {count} varco.",
+      "many": "L’avvoltoio ha urtato la cornice di roccia in alto dopo {count} di varchi.",
+      "other": "L’avvoltoio ha urtato la cornice di roccia in alto dopo {count} varchi."
+    },
+    "crashNeedle": {
+      "one": "L’avvoltoio si è schiantato su una guglia dopo {count} varco.",
+      "many": "L’avvoltoio si è schiantato su una guglia dopo {count} di varchi.",
+      "other": "L’avvoltoio si è schiantato su una guglia dopo {count} varchi."
+    },
+    "winTitle": "Attraverso il canyon",
+    "winSummary": {
+      "one": "Superato {count} varco tra le guglie.",
+      "many": "Superati {count} di varchi tra le guglie.",
+      "other": "Superati {count} varchi tra le guglie."
+    },
+    "loseTitle": "A terra"
+  }
+}

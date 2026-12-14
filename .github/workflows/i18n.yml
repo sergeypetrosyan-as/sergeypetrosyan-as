@@ -1,0 +1,44 @@
+name: Localization check
+
+# Validates the 15-language resources of the hub, the catalog, every game and the profile README.
+# Fails on missing languages or keys, empty strings, broken {placeholders}, missing plural forms,
+# unknown locale codes, a game that never initializes the runtime, new hardcoded user-facing
+# strings beyond the committed baseline, stale frontier English, or README structure drift.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'i18n/**'
+      - 'README*.md'
+      - 'assets/flags/**'
+      - 'site/src/**'
+      - 'source/**'
+      - '.github/workflows/i18n.yml'
+  pull_request:
+    paths:
+      - 'i18n/**'
+      - 'README*.md'
+      - 'site/src/**'
+      - 'source/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Translation resources
+        run: node i18n/scripts/validate.mjs --report
+      - name: Frontier English is in step with concepts and meta
+        run: node i18n/scripts/sync-frontier.mjs --check
+      - name: README in 15 languages
+        run: node i18n/scripts/readmes.mjs --check
+      - name: Coverage report
+        if: always()
+        run: cat i18n/COVERAGE.md >> "$GITHUB_STEP_SUMMARY"

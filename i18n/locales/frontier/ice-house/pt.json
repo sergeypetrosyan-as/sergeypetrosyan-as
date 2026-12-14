@@ -1,0 +1,54 @@
+{
+  "how": "Abra o respiro enquanto o ar lá fora estiver abaixo da linha fria para recarregar o frio das paredes, e mantenha-o fechado no calor. Estenda o toldo nas horas de sol para manter o gelo por cinco dias.",
+  "controls": [
+    {
+      "keys": [
+        "Respiro"
+      ],
+      "action": "Abrir ou fechar"
+    },
+    {
+      "keys": [
+        "Toldo"
+      ],
+      "action": "Estender ou recolher"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "O mesmo, pelo teclado"
+    }
+  ],
+  "hud": {
+    "day": "Dia",
+    "hour": "Hora",
+    "ice": "Gelo"
+  },
+  "game": {
+    "intro": "Respiro aberto: o ar frio da noite recarrega as paredes, o ar quente do dia as esvazia. O toldo corta o sol.",
+    "wallCold": "Frio das paredes",
+    "vent": "Respiro",
+    "ventOpen": "ABERTO",
+    "ventShut": "fechado",
+    "shade": "Toldo",
+    "shadeUp": "ESTENDIDO · {hours} h de lona",
+    "shadeDown": "recolhido · {hours} h de lona",
+    "sunHours": "HORAS DE SOL",
+    "coldLine": "Linha fria {deg}°: abra abaixo dela",
+    "now": "Agora {time}, {deg}° lá fora",
+    "ventOpenTag": "RESPIRO ABERTO",
+    "ventShutTag": "respiro fechado",
+    "shadeUpTag": "TOLDO ESTENDIDO",
+    "shadeDownTag": "toldo recolhido",
+    "warming": "paredes esquentando",
+    "chilling": "paredes esfriando",
+    "goneTitle": "O gelo acabou",
+    "goneDetail": "O gelo derreteu no dia {day}. Abra só com ar frio e cubra as horas quentes.",
+    "winTitle": "Gelo o verão inteiro",
+    "winDetail": "Restam {pct}% do gelo após cinco dias.",
+    "shortTitle": "Sobrou pouco demais",
+    "shortDetail": "Só {pct}% do gelo resistiu; eram precisos {need}%."
+  }
+}

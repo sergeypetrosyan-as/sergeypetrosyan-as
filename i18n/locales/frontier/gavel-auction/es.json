@@ -1,0 +1,54 @@
+{
+  "how": "Cada lote muestra cuánto vale para ti. Fija una puja cerrada y preséntala: la puja más alta se lleva el lote y tú te embolsas el valor menos la puja. Los rivales pujan según su propio temple oculto, así que aprende de cada revelación. Termina los ocho lotes con la mayor ganancia.",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "Ajustar la puja en 5 o 10"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "Intro"
+      ],
+      "action": "Subir / bajar, presentar la puja"
+    }
+  ],
+  "hud": {
+    "lot": "Lote",
+    "profit": "Tu ganancia",
+    "cash": "Efectivo"
+  },
+  "lots": {
+    "spurs": "Espuelas de plata",
+    "lantern": "Farol de latón",
+    "saddle": "Silla de montar fina",
+    "rifle": "Rifle Winchester",
+    "watch": "Reloj de oro",
+    "cloth": "Pieza de tela",
+    "mule": "Mula premiada",
+    "piano": "Piano de salón"
+  },
+  "game": {
+    "place": "Pujar",
+    "bidUp": "Subir {n}",
+    "bidDown": "Bajar {n}",
+    "lotOf": "Lote {n} de {total}",
+    "worth": "Para ti vale ${worth}",
+    "paddle": "Paleta {n}",
+    "lotsWon": "Lotes ganados: {n}",
+    "rivalProfit": "Ganancia: ${n}",
+    "lastBidNone": "Última puja: -",
+    "lastBid": "Última puja: ${n}",
+    "intro": "Tienes ${cash}. Puja por debajo del valor del lote, pero por encima de lo que pagarán los rivales.",
+    "youWon": "Te llevas «{lot}» por ${bid}: +${gain}. Los rivales pujaron ${a}, ${b}, ${c}.",
+    "rivalWon": "La paleta {paddle} se llevó «{lot}» por ${top} (tú pujaste ${bid}).",
+    "noSale": "«{lot}» queda sin vender.",
+    "winTitle": "El mejor postor",
+    "winSummary": "Ganaste ${profit}; el mejor rival hizo ${best}.",
+    "loseTitle": "Superado",
+    "loseMin": "Ganaste ${profit}; el mínimo era ${need}.",
+    "loseRival": "Ganaste ${profit}, pero un rival hizo ${best}."
+  }
+}

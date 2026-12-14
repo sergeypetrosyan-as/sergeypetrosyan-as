@@ -1,0 +1,71 @@
+{
+  "how": "荷物をタップして積み込み・積み下ろしします。車軸の限界を超えず、道中に必要な物をそろえ、割れ物は2箱まで、目標の価値に届いたら「出発」を押しましょう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "1〜9"
+      ],
+      "action": "荷物を積む／下ろす"
+    },
+    {
+      "keys": [
+        "ボタン",
+        "Enter"
+      ],
+      "action": "出発"
+    }
+  ],
+  "hud": {
+    "trail": "道",
+    "strikes": "ミス"
+  },
+  "game": {
+    "setOff": "出発",
+    "axleAria": "車軸の荷重",
+    "axleLoad": "{w}/{mx} kg",
+    "axleSnap": "バキッ！ {w}/{mx} kg",
+    "status": "必要：{needs}。割れ物（!）は最大 {max}、いま {have}。価値 {value}/{target}。",
+    "goodInfo": "{k} · {w} kg · ${v}",
+    "fragile": "! 割れ物",
+    "loaded": "積載済み",
+    "trailIntro": "道 {n}：車軸を折らずに価値 {target} 以上を運ぼう。",
+    "crossed": "道を越えた。",
+    "whySnapped": "{w} kg で車軸が折れた（限界 {limit}）。",
+    "whyFragile": "割れ物が多すぎて、粉々になった。",
+    "without": {
+      "water": "水を持たずに出発してしまった。",
+      "food": "食料を持たずに出発してしまった。",
+      "tool": "道具を持たずに出発してしまった。"
+    },
+    "whyValue": "価値は {value} だけ。この道には {target} が必要だった。",
+    "strike": "ミス1回。",
+    "winTitle": "馬車は無事に帰還",
+    "winSummary": {
+      "other": "3つの道をミス {count} 回で越えた。"
+    },
+    "loseTitle": "道半ばで立ち往生"
+  },
+  "kind": {
+    "water": "水",
+    "food": "食料",
+    "tool": "道具",
+    "trade": "交易品"
+  },
+  "goods": {
+    "waterBarrel": "水樽",
+    "canteens": "水筒",
+    "flourSack": "小麦粉袋",
+    "saltPork": "塩漬け豚肉",
+    "jamJars": "ジャムの瓶",
+    "plough": "鋤",
+    "ropeCoil": "ロープ",
+    "lantern": "ランタン",
+    "rifle": "ライフル",
+    "mirror": "鏡",
+    "blankets": "毛布",
+    "coffee": "コーヒー",
+    "saddle": "鞍",
+    "medicine": "薬"
+  }
+}

@@ -3,8 +3,8 @@
   "title": "Telegraph Taps",
   "batch": 3,
   "ok": true,
-  "at": "2026-11-19T18:33:02.605Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:47.598Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/telegraph-taps/"
+      "detail": "http://localhost:5402/games/telegraph-taps/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"Message delivered\",\"detail\":\"All 5 messages keyed back cleanly.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1500,\"title\":\"game.winTitle\",\"detail\":\"game.summary\",\"params\":{\"count\":5}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":100,\"title\":\"The line went dead\",\"detail\":\"That mark was a dash: hold the key longer.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":100,\"title\":\"game.loseTitle\",\"detail\":\"game.wantDash\"}"
     },
     {
       "name": "mobile first screen fits",

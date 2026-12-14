@@ -1,0 +1,77 @@
+{
+  "how": "Fissa il prezzo di un bicchiere, poi apri il saloon per la notte. Ogni notte aggiunge un punto al grafico del tuo libro contabile, così trovi il prezzo che rende di più. Raggiungi l’obiettivo di risparmio in trenta notti.",
+  "controls": [
+    {
+      "keys": [
+        "Cursore",
+        "-5",
+        "+5"
+      ],
+      "action": "Fissare il prezzo"
+    },
+    {
+      "keys": [
+        "Tocco",
+        "Enter"
+      ],
+      "action": "Aprire il saloon"
+    }
+  ],
+  "hud": {
+    "night": "Notte",
+    "savings": "Risparmi",
+    "goal": "Obiettivo"
+  },
+  "game": {
+    "chartLabel": "Bicchieri venduti a ogni prezzo provato",
+    "priceLabel": "Prezzo del bicchiere in centesimi",
+    "lower": "Abbassa il prezzo",
+    "raise": "Alza il prezzo",
+    "open": "Apri il saloon",
+    "savingsGoal": "Risparmi verso l’obiettivo",
+    "axisPrice": "Prezzo (centesimi) →",
+    "axisSold": "Bicchieri venduti per notte",
+    "tonight": "Stanotte: {event}",
+    "perDrink": "{price} al bicchiere",
+    "intro": "Prezzi alti rendono di più per bicchiere, ma vendono meno. Ogni notte segna un punto sul grafico del tuo libro contabile.",
+    "report": {
+      "one": "Notte {night}: venduto {count} bicchiere a {price}. Incasso {takings}, costo delle bevande {cost}, affitto {rent}. Profitto {profit}.",
+      "many": "Notte {night}: venduti {count} bicchieri a {price}. Incasso {takings}, costo delle bevande {cost}, affitto {rent}. Profitto {profit}.",
+      "other": "Notte {night}: venduti {count} bicchieri a {price}. Incasso {takings}, costo delle bevande {cost}, affitto {rent}. Profitto {profit}."
+    },
+    "winTitle": "Obiettivo di risparmio raggiunto",
+    "winDetail": {
+      "one": "Hai messo da parte {saved} in {count} notte.",
+      "many": "Hai messo da parte {saved} in {count} notti.",
+      "other": "Hai messo da parte {saved} in {count} notti."
+    },
+    "loseTitle": "Trenta notti, obiettivo mancato",
+    "loseDetail": "Hai messo da parte {saved} su {goal}."
+  },
+  "events": {
+    "quiet": {
+      "name": "Notte tranquilla",
+      "note": "Clientela normale."
+    },
+    "payday": {
+      "name": "Giorno di paga",
+      "note": "Tasche piene: la gente pagherà di più."
+    },
+    "rain": {
+      "name": "Pioggia",
+      "note": "Pochi cavalieri in città. Meno gente assetata."
+    },
+    "cattleDrive": {
+      "name": "Transumanza",
+      "note": {
+        "one": "Una folla enorme, ma hai solo {count} bicchiere in magazzino.",
+        "many": "Una folla enorme, ma hai solo {count} bicchieri in magazzino.",
+        "other": "Una folla enorme, ma hai solo {count} bicchieri in magazzino."
+      }
+    },
+    "rivalSale": {
+      "name": "Rivale a metà prezzo",
+      "note": "Il saloon accanto ti fa concorrenza sul prezzo."
+    }
+  }
+}

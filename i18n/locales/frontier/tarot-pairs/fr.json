@@ -1,0 +1,51 @@
+{
+  "how": "Retournez deux arcanes face cachée à la fois. S’ils sont identiques, ils restent visibles ; sinon, retenez leur place. Trouvez les huit paires avant le dixième raté.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Retourner une carte"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Retourner au clavier"
+    }
+  ],
+  "hud": {
+    "pairs": "Paires",
+    "misses": "Ratés"
+  },
+  "arcana": {
+    "star": "Étoile",
+    "moon": "Lune",
+    "sun": "Soleil",
+    "tower": "Tour",
+    "cup": "Coupe",
+    "sword": "Épée",
+    "wheel": "Roue",
+    "eye": "Œil"
+  },
+  "rank": {
+    "magician": "Rang : le Bateleur",
+    "hermit": "Rang : l’Hermite",
+    "fool": "Rang : le Mat"
+  },
+  "game": {
+    "cardDown": "Carte face cachée {n}",
+    "cardMatched": "{name}, paire trouvée",
+    "pair": "{name} : une paire !",
+    "noMatch": "Pas de paire. Retenez leur place.",
+    "intro": "Retournez deux cartes. Les arcanes identiques restent visibles.",
+    "winDetail": {
+      "one": "Les huit paires trouvées avec {count} raté en {turns} tours.",
+      "many": "Les huit paires trouvées avec {count} ratés en {turns} tours.",
+      "other": "Les huit paires trouvées avec {count} ratés en {turns} tours."
+    },
+    "loseTitle": "Le tirage est perdu",
+    "loseDetail": "Dix ratés. Vous avez formé {pairs} paires sur 8."
+  }
+}

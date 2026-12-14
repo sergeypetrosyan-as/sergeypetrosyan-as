@@ -1,0 +1,83 @@
+{
+  "how": "Ogni mattina scegli l’andatura della mandria: Passo, Trotto o Forzata. Più veloce copre più miglia ma consuma forza e acqua, e temporali e caldo peggiorano le cose. Raggiungi il cippo del mercato in dieci giorni con 70 capi o più.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli l’andatura del giorno"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Passo / Trotto / Forzata"
+    }
+  ],
+  "hud": {
+    "day": "Giorno",
+    "herd": "Mandria"
+  },
+  "game": {
+    "day": "Giorno {day}",
+    "gain": {
+      "one": "+{count} miglio",
+      "many": "+{count} miglia",
+      "other": "+{count} miglia"
+    },
+    "cost": "forza {str}, acqua {water}",
+    "intro": "Raggiungi il miglio {goal} con {keep}+ capi. I numeri sotto mostrano il risultato di oggi per ogni andatura.",
+    "log": {
+      "one": "Giorno {day}: {pace}. {count} miglio.",
+      "many": "Giorno {day}: {pace}. {count} miglia.",
+      "other": "Giorno {day}: {pace}. {count} miglia."
+    },
+    "winTitle": "Al mercato prima del tramonto",
+    "winDetail": {
+      "one": "{miles} miglia con {count} capo.",
+      "many": "{miles} miglia con {count} capi.",
+      "other": "{miles} miglia con {count} capi."
+    },
+    "loseTitle": "La mandria non ce l’ha fatta",
+    "tooFew": {
+      "one": "È sopravvissuto solo {count} capo; ne servivano {keep}.",
+      "many": "Sono sopravvissuti solo {count} capi; ne servivano {keep}.",
+      "other": "Sono sopravvissuti solo {count} capi; ne servivano {keep}."
+    },
+    "tooSlow": {
+      "one": "{miles} miglia su {count}; i compratori se ne sono andati.",
+      "many": "{miles} miglia su {count}; i compratori se ne sono andati.",
+      "other": "{miles} miglia su {count}; i compratori se ne sono andati."
+    }
+  },
+  "pace": {
+    "walk": "Passo",
+    "trot": "Trotto",
+    "push": "Forzata"
+  },
+  "ground": {
+    "river": "Fiume",
+    "dry": "Arido",
+    "pass": "Valico"
+  },
+  "weather": {
+    "fair": "Sereno",
+    "heat": "Caldo",
+    "storm": "Temporale"
+  },
+  "meter": {
+    "miles": "Miglia /{goal}",
+    "herd": "Mandria",
+    "strength": "Forza",
+    "water": "Acqua"
+  },
+  "note": {
+    "stampede": "Fuga in massa -8.",
+    "tired": "Mandria stanca -3.",
+    "collapse": "Crollo -6.",
+    "thirst": "Sete -10."
+  }
+}

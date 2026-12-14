@@ -1,0 +1,42 @@
+{
+  "how": "Touchez pour battre des ailes et faire monter le vautour, puis laissez-le retomber. Faufilez-vous entre les aiguilles du canyon. Franchissez douze passages pour en sortir.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Espace",
+        "↑"
+      ],
+      "action": "Battre des ailes"
+    }
+  ],
+  "hud": {
+    "gaps": "Passages franchis"
+  },
+  "game": {
+    "flap": "Battre des ailes",
+    "tapToFlap": "Touchez pour battre des ailes",
+    "crashFloor": {
+      "one": "Le vautour a heurté le fond du canyon après {count} passage.",
+      "many": "Le vautour a heurté le fond du canyon après {count} de passages.",
+      "other": "Le vautour a heurté le fond du canyon après {count} passages."
+    },
+    "crashSky": {
+      "one": "Le vautour a heurté la corniche du ciel après {count} passage.",
+      "many": "Le vautour a heurté la corniche du ciel après {count} de passages.",
+      "other": "Le vautour a heurté la corniche du ciel après {count} passages."
+    },
+    "crashNeedle": {
+      "one": "Le vautour a percuté une aiguille après {count} passage.",
+      "many": "Le vautour a percuté une aiguille après {count} de passages.",
+      "other": "Le vautour a percuté une aiguille après {count} passages."
+    },
+    "winTitle": "À travers le canyon",
+    "winSummary": {
+      "one": "{count} passage entre les aiguilles franchi.",
+      "many": "{count} de passages entre les aiguilles franchis.",
+      "other": "{count} passages entre les aiguilles franchis."
+    },
+    "loseTitle": "Cloué au sol"
+  }
+}

@@ -1,5 +1,6 @@
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
+import { canvasFont } from '../../../../i18n/src';
 
 /** Gatling Gallery: bullets take time to fly, so lead the red outlaws, spare the townsfolk, and mind the ammo. */
 const W = 480, H = 640, GX = 240, GY = 596, SPEED = 540;
@@ -7,7 +8,8 @@ const LANES = [210, 310, 410], CHAMBER = 6, RESERVE = 24, RELOAD = 1.1, TIME = 4
 
 interface T { id: number; x: number; y: number; vx: number; bad: boolean; alive: boolean; born: number }
 interface Bu { x: number; y: number; vx: number; vy: number }
-interface Fl { x: number; y: number; txt: string; ttl: number; hot: boolean }
+/** `txt` is a translation key when `key` is set (translated at draw time, so it stays live). */
+interface Fl { x: number; y: number; txt: string; ttl: number; hot: boolean; key?: boolean }
 
 export default function gatlingGallery(ctx: Ctx): Instance {
   const cv = ctx.canvas(W, H);
@@ -19,9 +21,9 @@ export default function gatlingGallery(ctx: Ctx): Instance {
 
   const RELOAD_BOX = { x: 346, y: 560, w: 124, h: 68 };
   const cy = (t: T) => t.y - 24;
-  function hud(): void { ctx.hud('Bounty', `$${bounty} / ${GOAL}`); ctx.hud('Time', Math.ceil(Math.max(0, time))); ctx.hud('Ammo', `${ammo} + ${reserve}`); ctx.hud('Strikes', `${strikes}/${MAX_STRIKES}`); }
-  function over(win: boolean, title: string, detail: string): void {
-    ctx.finish({ result: win ? 'win' : 'lose', score: Math.max(0, bounty) + (win ? (ammo + reserve) * 10 + Math.ceil(time) * 5 : 0), title, detail });
+  function hud(): void { ctx.hud('hud.bounty', `${bounty} / ${GOAL}`); ctx.hud('hud.time', Math.ceil(Math.max(0, time))); ctx.hud('hud.ammo', `${ammo} + ${reserve}`); ctx.hud('hud.strikes', `${strikes}/${MAX_STRIKES}`); }
+  function over(win: boolean, title: string, detail: string, params?: I18nParams): void {
+    ctx.finish({ result: win ? 'win' : 'lose', score: Math.max(0, bounty) + (win ? (ammo + reserve) * 10 + Math.ceil(time) * 5 : 0), title, detail, params });
   }
   function reload(): void {
     if (ctx.finished || rel > 0 || ammo >= CHAMBER || reserve <= 0) return;
@@ -36,7 +38,7 @@ export default function gatlingGallery(ctx: Ctx): Instance {
     ammo--; shots++; spin += 0.9; kick = 6; ctx.sfx('tap'); hud();
   }
   const struck = (b: Bu, t: T) => Math.hypot(b.x - t.x, b.y - cy(t)) < 24;
-  function popup(x: number, y: number, txt: string, hot: boolean): void { fl.push({ x, y, txt, ttl: 1, hot }); }
+  function popup(x: number, y: number, txt: string, hot: boolean, key = false): void { fl.push({ x, y, txt, ttl: 1, hot, key }); }
   function update(dt: number): void {
     if (ctx.finished) return;
     el += dt; time -= dt;
@@ -61,7 +63,7 @@ export default function gatlingGallery(ctx: Ctx): Instance {
         const t = ts.find((q) => q.alive && struck(b, q));
         if (t) {
           t.alive = false; b.x = -999; hits++;
-          if (t.bad) { bounty += 100; popup(t.x, cy(t), '+$100', false); ctx.sfx('good'); } else { strikes++; bounty = Math.max(0, bounty - 100); popup(t.x, cy(t), 'Townsfolk! -$100', true); ctx.sfx('bad'); }
+          if (t.bad) { bounty += 100; popup(t.x, cy(t), '+$100', false); ctx.sfx('good'); } else { strikes++; bounty = Math.max(0, bounty - 100); popup(t.x, cy(t), 'game.townsfolkHit', true, true); ctx.sfx('bad'); }
           hud(); break;
         }
       }
@@ -69,10 +71,10 @@ export default function gatlingGallery(ctx: Ctx): Instance {
     bs = bs.filter((b) => b.x > -50 && b.x < W + 50 && b.y > -50 && b.y < H + 50);
     fl.forEach((f) => { f.ttl -= dt; f.y -= 24 * dt; }); fl = fl.filter((f) => f.ttl > 0);
     hud();
-    if (bounty >= GOAL) { over(true, 'Gallery cleared', `You collected $${bounty} with ${hits} hits from ${shots} shots.`); return; }
-    if (strikes >= MAX_STRIKES) { over(false, 'Townsfolk down', 'Three townsfolk were hit. The sheriff closes the gallery.'); return; }
-    if (ammo + reserve <= 0 && !bs.length) { over(false, 'Out of bullets', `You ran dry at $${bounty} of $${GOAL}.`); return; }
-    if (time <= 0) over(false, 'Time is up', `The gallery closed at $${bounty} of $${GOAL}.`);
+    if (bounty >= GOAL) { over(true, 'game.winTitle', 'game.winDetail', { bounty, hits, count: shots }); return; }
+    if (strikes >= MAX_STRIKES) { over(false, 'game.strikesTitle', 'game.strikesDetail'); return; }
+    if (ammo + reserve <= 0 && !bs.length) { over(false, 'game.dryTitle', 'game.dryDetail', { bounty, goal: GOAL }); return; }
+    if (time <= 0) over(false, 'game.timeTitle', 'game.timeDetail', { bounty, goal: GOAL });
   }
 
   function person(t: T): void {
@@ -84,6 +86,14 @@ export default function gatlingGallery(ctx: Ctx): Instance {
     g.lineWidth = 3.5;
     if (bad) { g.fillStyle = c.ink; g.fillRect(x - 10, y - 42, 20, 5); g.strokeStyle = c.white; g.beginPath(); g.moveTo(x - 9, y - 28); g.lineTo(x + 9, y - 12); g.moveTo(x + 9, y - 28); g.lineTo(x - 9, y - 12); g.stroke(); }
     else { g.strokeStyle = c.blush; g.lineWidth = 3; g.beginPath(); g.arc(x, y - 22, 8, 0, 7); g.stroke(); g.fillStyle = c.ink; g.fillRect(x - 6, y - 24, 12, 4); g.fillRect(x - 2, y - 28, 4, 12); }
+  }
+  /** fillText that shrinks the 16px label font until the translated text fits `max` logical px. */
+  let fam = '"Zilla Slab"';
+  function fit(txt: string, x: number, y: number, max: number): void {
+    let px = 16;
+    g.font = `700 16px ${fam}`;
+    while (px > 9 && g.measureText(txt).width > max) { px--; g.font = `700 ${px}px ${fam}`; }
+    g.fillText(txt, x, y);
   }
   function draw(): void {
     g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
@@ -102,14 +112,15 @@ export default function gatlingGallery(ctx: Ctx): Instance {
     g.restore();
     const ax = aimX, ay = aimY;
     g.strokeStyle = c.bone; g.lineWidth = 2.5; g.beginPath(); g.arc(ax, ay, 15, 0, 7); g.moveTo(ax - 22, ay); g.lineTo(ax + 22, ay); g.moveTo(ax, ay - 22); g.lineTo(ax, ay + 22); g.stroke();
-    g.font = '700 16px "Zilla Slab", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    fl.forEach((f) => { g.fillStyle = f.hot ? c.red : c.bone; g.globalAlpha = Math.min(1, f.ttl * 2); g.fillText(f.txt, f.x, f.y - 30); g.globalAlpha = 1; });
+    fam = canvasFont('"Zilla Slab"'); // family + the active script's fallback stack, once per frame
+    g.font = `700 16px ${fam}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    fl.forEach((f) => { g.fillStyle = f.hot ? c.red : c.bone; g.globalAlpha = Math.min(1, f.ttl * 2); g.fillText(f.key ? ctx.t(f.txt) : f.txt, f.x, f.y - 30); g.globalAlpha = 1; });
     for (let i = 0; i < CHAMBER; i++) { g.beginPath(); g.arc(34 + i * 26, 590, 9, 0, 7); g.fillStyle = i < ammo ? c.rose : 'transparent'; g.fill(); g.strokeStyle = c.bone; g.lineWidth = 2; g.stroke(); }
-    g.textAlign = 'left'; g.fillStyle = c.ash; g.fillText(rel > 0 ? 'Reloading…' : `Reserve ${reserve}`, 20, 618);
+    g.textAlign = 'left'; g.fillStyle = c.ash; fit(rel > 0 ? ctx.t('game.reloading') : ctx.t('game.reserve', { n: reserve }), 20, 618, 320);
     const rb = RELOAD_BOX; g.fillStyle = rel > 0 ? c.night : c.wine; g.fillRect(rb.x, rb.y, rb.w, rb.h); g.strokeStyle = c.rose; g.lineWidth = 3; g.strokeRect(rb.x, rb.y, rb.w, rb.h);
-    g.fillStyle = c.bone; g.textAlign = 'center'; g.fillText('RELOAD (R)', rb.x + rb.w / 2, rb.y + rb.h / 2);
-    g.textAlign = 'left'; g.fillStyle = c.bone; g.fillText('Red + cross = outlaw', 12, 24); g.fillStyle = c.blush; g.fillText('Pale + ring = townsfolk, hold fire', 12, 46);
-    g.fillStyle = c.ash; g.fillText('Aim ahead: bullets take time to land', 12, 68);
+    g.fillStyle = c.bone; g.textAlign = 'center'; fit(ctx.t('game.reload'), rb.x + rb.w / 2, rb.y + rb.h / 2, rb.w - 12);
+    g.textAlign = 'left'; g.fillStyle = c.bone; fit(ctx.t('game.legendOutlaw'), 12, 24, W - 24); g.fillStyle = c.blush; fit(ctx.t('game.legendTownsfolk'), 12, 46, W - 24);
+    g.fillStyle = c.ash; fit(ctx.t('game.legendLead'), 12, 68, W - 24);
   }
 
   function press(e: PointerEvent): void {

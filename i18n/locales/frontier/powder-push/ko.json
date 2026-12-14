@@ -1,0 +1,46 @@
+{
+  "how": "화약통 쪽으로 걸어가면 한 칸 밀 수 있습니다. 밀 수만 있고 당길 수는 없습니다. 이동 제한 안에 모든 별 표시를 통으로 덮으세요. 되돌리기도 한 수를 씁니다.",
+  "controls": [
+    {
+      "keys": [
+        "방향키",
+        "WASD"
+      ],
+      "action": "이동 / 밀기"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "되돌리기 (한 수 소모)"
+    },
+    {
+      "keys": [
+        "마당 탭"
+      ],
+      "action": "탭한 쪽으로 이동"
+    }
+  ],
+  "hud": {
+    "yard": "마당",
+    "movesLeft": "남은 수"
+  },
+  "pad": {
+    "undo": "되돌리기",
+    "restart": "다시 시작 (+9)"
+  },
+  "game": {
+    "yardGoal": {
+      "other": "마당 {yard}/{total}: 화약통 {count}개를 별 위로 미세요."
+    },
+    "wedged": "통이 구석에 끼었습니다. 되돌리세요 (한 수 소모).",
+    "winTitle": "마당 정리 완료",
+    "winSummary": {
+      "other": "마당 {total}곳을 모두 정리했습니다. 남은 수: {count}."
+    },
+    "loseTitle": "도화선이 다 탔다",
+    "loseSummary": {
+      "other": "마당 {yard}에서 수가 떨어졌습니다. 통 {count}개 중 {placed}개 배치."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "how": "Tocca uno sceriffo, poi un incrocio evidenziato per spostarlo lì; tocca di nuovo lo sceriffo per farlo restare fermo. Quando entrambi gli sceriffi hanno agito, il fuorilegge scappa. Mettilo all’angolo senza incroci sicuri prima di finire i turni.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli uno sceriffo, poi l’incrocio dove spostarlo"
+    },
+    {
+      "keys": [
+        "Fermi"
+      ],
+      "action": "Chiudi il turno lasciando tutti gli sceriffi fermi"
+    }
+  ],
+  "hud": {
+    "map": "Mappa",
+    "turn": "Turno"
+  },
+  "game": {
+    "mapAria": "Mappa dei vicoli",
+    "holdAll": "Tutti fermi, fine turno",
+    "intro": "Tocca uno sceriffo, poi un incrocio evidenziato. Toccalo di nuovo per restare fermo.",
+    "marshalAria": "Sceriffo {n}",
+    "outlawAria": "Fuorilegge",
+    "junctionAria": "Incrocio {n}",
+    "winTitle": "Fuorilegge all’angolo",
+    "winDetail": {
+      "one": "Preso in {count} mappa.",
+      "many": "Preso in tutte le {count} di mappe.",
+      "other": "Preso in tutte le {count} mappe."
+    },
+    "nowhere": "Il fuorilegge non ha più vie di fuga.",
+    "reached": "Uno sceriffo ha raggiunto il fuorilegge!",
+    "cornered": "Il fuorilegge è in trappola!",
+    "loseTitle": "Il fuorilegge è scappato",
+    "loseDetail": {
+      "one": "Mappa {map}: turni finiti dopo {count}.",
+      "many": "Mappa {map}: turni finiti dopo {count}.",
+      "other": "Mappa {map}: turni finiti dopo {count}."
+    },
+    "ran": "Il fuorilegge è fuggito. Tocca a te."
+  }
+}

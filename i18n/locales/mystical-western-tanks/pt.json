@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE — um jogo de tiro com tanques em 3D em arenas. Dirija, mire com uma torre independente, enfrente tanques bots em duas arenas nos modos Mata-mata em equipe, Todos contra todos e Ponto de controle e depois melhore seu equipamento na garagem."
+  },
+  "a11y": {
+    "gameView": "Tela de jogo de MYSTICAL WESTERN TANKS",
+    "mainMenu": "Menu principal",
+    "graphicsQuality": "Qualidade gráfica"
+  },
+  "teams": {
+    "riders": "CAVALEIROS",
+    "outlaws": "FORAS DA LEI"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "VOCÊ",
+    "leader": "LÍDER",
+    "botTag": "BOT",
+    "fps": "{fps} FPS",
+    "fight": "LUTEM!",
+    "hull": "CHASSI",
+    "boost": "TURBO",
+    "armor": "BLD {value}",
+    "fireKey": "CLIQUE ESQ."
+  },
+  "controlPoint": {
+    "neutral": "NEUTRO",
+    "contested": "EM DISPUTA",
+    "capturing": "CAPTURANDO",
+    "ridersHold": "DOS CAVALEIROS",
+    "outlawsHold": "DOS FORAS DA LEI"
+  },
+  "weaponState": {
+    "ready": "PRONTA",
+    "reloading": "RECARREGANDO",
+    "overheated": "SUPERAQUECIDA",
+    "venting": "RESFRIANDO",
+    "heatCritical": "CALOR CRÍTICO",
+    "heat": "CALOR",
+    "charging": "CARREGANDO",
+    "cycling": "ENGATILHANDO"
+  },
+  "abilityState": {
+    "active": "ATIVA",
+    "ready": "PRONTA",
+    "charging": "CARREGANDO"
+  },
+  "chips": {
+    "overdrive": "SOBRECARGA {seconds} s",
+    "nitro": "NITRO {seconds} s",
+    "aegis": "ÉGIDE {seconds} s",
+    "spawnShield": "ESCUDO DE RENASCIMENTO",
+    "jolted": "ATORDOADO",
+    "turretJammed": "TORRE TRAVADA",
+    "selfRepair": "AUTORREPARO"
+  },
+  "streak": {
+    "rampage": "MASSACRE",
+    "quadKill": "ABATE QUÁDRUPLO",
+    "tripleKill": "ABATE TRIPLO",
+    "doubleKill": "ABATE DUPLO",
+    "enemyDestroyed": "INIMIGO DESTRUÍDO"
+  },
+  "respawn": {
+    "destroyed": "DESTRUÍDO",
+    "selfDestructed": "AUTODESTRUÍDO",
+    "destroyedBy": "DESTRUÍDO POR {name}",
+    "hint": "Renascendo — pressione <kbd>Tab</kbd> para ver o placar"
+  },
+  "banner": {
+    "controlPoint": "PONTO DE CONTROLE",
+    "captured": "CAPTURADO",
+    "lost": "PERDIDO",
+    "neutralised": "NEUTRALIZADO",
+    "pickup": "ITEM",
+    "hullRepaired": "CHASSI REPARADO",
+    "overdrive": "SOBRECARGA ×1,5 DANO",
+    "nitroCharged": "NITRO CARREGADO",
+    "overheated": "SUPERAQUECIDA"
+  },
+  "scoreboard": {
+    "tank": "TANQUE",
+    "kills": "AB",
+    "killsFull": "Abates",
+    "deaths": "M",
+    "deathsFull": "Mortes",
+    "assists": "AS",
+    "assistsFull": "Assistências",
+    "damage": "DANO",
+    "score": "PONTOS",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "TODOS CONTRA TODOS · ATÉ {limit}"
+  },
+  "tutorial": {
+    "skip": "PULAR TUTORIAL",
+    "step": "{step}/{total}",
+    "steps": [
+      "Ande para a frente e para trás com <kbd>W</kbd> <kbd>S</kbd> e gire o chassi com <kbd>A</kbd> <kbd>D</kbd>.",
+      "Mova o mouse para mirar — a torre gira sozinha, independente do chassi.",
+      "<b>Clique esquerdo</b> para atirar. O anel pequeno mostra para onde o cano aponta neste momento.",
+      "Segure <kbd>Shift</kbd> enquanto avança para usar o turbo.",
+      "Quando o anel encher, pressione <kbd>Space</kbd> para usar <b>{ability}</b>.",
+      "<kbd>R</kbd> recarrega ou resfria, <kbd>Tab</kbd> mostra o placar, <kbd>Esc</kbd> pausa. Boa caçada!"
+    ]
+  },
+  "menu": {
+    "eyebrow": "COMBATE DE TANQUES 3D",
+    "deploy": "PARA O COMBATE",
+    "modesArenas": "MODOS E ARENAS",
+    "garage": "GARAGEM",
+    "controls": "CONTROLES",
+    "deviceNote": "Partidas offline contra bots (marcados com BOT). Computador · teclado e mouse."
+  },
+  "profile": {
+    "defaultCallsign": "PILOTO",
+    "levelShort": "NV",
+    "creditsShort": "CR",
+    "xp": "{xp}/{need} XP"
+  },
+  "career": {
+    "title": "CARREIRA",
+    "matches": "Partidas",
+    "wins": "Vitórias",
+    "killsDeaths": "Abates / mortes",
+    "bestStreak": "Melhor sequência",
+    "damageDealt": "Dano causado",
+    "timeInCombat": "Tempo em combate",
+    "currentBuild": "CONFIGURAÇÃO ATUAL",
+    "upgrades": "melhorias {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "CONFIGURAR PARTIDA",
+    "mode": "MODO",
+    "arena": "ARENA",
+    "difficulty": "Dificuldade dos bots",
+    "scoreLimit": "Limite de pontos",
+    "timeLimit": "Limite de tempo",
+    "deploy": "PARA O COMBATE ↗",
+    "teamTag": "4 CONTRA 4 · BOTS",
+    "ffaTag": "8 TANQUES · BOTS",
+    "minutes": {
+      "one": "{count} MIN",
+      "many": "{count} MIN",
+      "other": "{count} MIN"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "CHASSIS",
+      "turrets": "TORRES",
+      "paint": "PINTURA",
+      "upgrades": "MELHORIAS"
+    },
+    "equipped": "EQUIPADO",
+    "owned": "ADQUIRIDO",
+    "locked": "BLOQUEADO · NV {level}",
+    "equip": "EQUIPAR",
+    "buy": "COMPRAR · ◆ {cost}",
+    "needMore": "FALTAM ◆ {amount}",
+    "reachLevel": "ALCANCE O NÍVEL {level}",
+    "abilityLine": "Habilidade: {ability}.",
+    "paintDesc": "Acabamento da carroceria com friso luminoso combinando (nos modos em equipe, as cores da equipe continuam valendo).",
+    "upgradeLevel": "NV {level}/{max}",
+    "upgradeDesc": "{effect} por nível. Vale para todos os chassis e torres.",
+    "maxed": "NO MÁXIMO",
+    "upgradeButton": "MELHORAR · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "CHASSI",
+    "armor": "BLINDAGEM",
+    "topSpeed": "VEL. MÁXIMA",
+    "turning": "GIRO",
+    "damagePerShot": "DANO / TIRO",
+    "fireRate": "CADÊNCIA",
+    "sustained": "DANO CONTÍNUO",
+    "range": "ALCANCE",
+    "turret": "TORRE",
+    "abilityRecharge": "Recarrega em {seconds} s (mais rápido quando você causa dano)."
+  },
+  "units": {
+    "kmh": "{value} km/h",
+    "degPerSec": "{value}°/s",
+    "perSec": "{value}/s",
+    "dps": "{value} dano/s",
+    "meters": "{value} m",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "CONFIGURAÇÕES",
+    "audio": "ÁUDIO",
+    "masterVolume": "Volume geral",
+    "effectsVolume": "Volume dos efeitos",
+    "musicVolume": "Volume da música",
+    "muteAll": "Silenciar todo o áudio <kbd>M</kbd>",
+    "controlsCamera": "CONTROLES E CÂMERA",
+    "sensitivity": "Sensibilidade do mouse",
+    "fov": "Campo de visão",
+    "smoothing": "Suavização da câmera",
+    "cameraDistance": "Distância padrão da câmera",
+    "invertY": "Inverter eixo Y do mouse",
+    "shake": "Tremor da câmera",
+    "graphics": "GRÁFICOS",
+    "quality": "Qualidade",
+    "qualityLevels": {
+      "low": "BAIXA",
+      "medium": "MÉDIA",
+      "high": "ALTA"
+    },
+    "qualityNote": {
+      "low": "Baixa: sem sombras, brilho ou luzes dinâmicas. Vale a partir da próxima partida.",
+      "medium": "Média: sombras suaves, brilho e algumas luzes dinâmicas. Vale a partir da próxima partida.",
+      "high": "Alta: sombras mais nítidas, todas as luzes da arena e resolução maior. Vale a partir da próxima partida."
+    },
+    "showFps": "Mostrar contador de FPS",
+    "resetProgress": "REDEFINIR PROGRESSO",
+    "resetConfirm": "Redefinir nível, créditos, desbloqueios e melhorias? Isso não pode ser desfeito."
+  },
+  "controls": {
+    "driveForwardReverse": "Avançar / dar ré",
+    "turnHull": "Girar o chassi",
+    "mouse": "Mouse",
+    "orbitAim": "Girar a câmera e mirar a torre",
+    "leftClick": "Clique esquerdo",
+    "fire": "Atirar",
+    "wheel": "Roda do mouse",
+    "zoom": "Zoom da câmera",
+    "boost": "Turbo (gasta a barra de turbo)",
+    "ability": "Habilidade do chassi quando carregada",
+    "reload": "Recarregar / resfriar",
+    "scoreboard": "Placar (segurar)",
+    "pause": "Pausar e liberar o mouse",
+    "mute": "Silenciar",
+    "tips": [
+      "Chassi e torre são independentes: dirija para um lado e atire para outro. O círculo pequeno mostra para onde o cano aponta <i>neste momento</i>; a mira, para onde ele está girando.",
+      "Fique 6 segundos fora da linha de fogo e o chassi se repara aos poucos. As estações de reparo com estrela rosa consertam tudo na hora.",
+      "Os <b class=\"c-amber\">FOGUETES “NOVA”</b> fazem um arco — mire acima de alvos atrás de cobertura. O <b class=\"c-cyan\">CANHÃO DE TRILHO</b> carrega por um instante antes de disparar.",
+      "Habilidades: <b>HORNET</b> — investida de fase, <b>VANGUARD</b> — escudo Égide, <b>BASTION</b> — impacto de onda de choque."
+    ],
+    "gotIt": "ENTENDI"
+  },
+  "pause": {
+    "title": "PAUSADO",
+    "restartMatch": "REINICIAR PARTIDA",
+    "quitToMenu": "SAIR PARA O MENU"
+  },
+  "results": {
+    "victory": "VITÓRIA",
+    "defeat": "DERROTA",
+    "draw": "EMPATE",
+    "ridersScore": "CAVALEIROS {score}",
+    "outlawsScore": "{score} FORAS DA LEI",
+    "placed": "{rank}º LUGAR DE {total}",
+    "levelUp": "SUBIU DE NÍVEL · NV {level}",
+    "nowAvailable": "AGORA DISPONÍVEL",
+    "rewards": "RECOMPENSAS",
+    "kda": "Abates / mortes / assistências",
+    "damageDealt": "Dano causado",
+    "bestStreak": "Melhor sequência",
+    "experience": "Experiência",
+    "credits": "Créditos",
+    "xpGain": "+{xp} XP",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "MENU PRINCIPAL"
+  },
+  "lock": {
+    "engage": "CLIQUE PARA COMBATER",
+    "hint": "A torre precisa do seu mouse. <kbd>Esc</kbd> pausa e o libera."
+  },
+  "loading": {
+    "init": "INICIALIZANDO…",
+    "deploying": "INDO PARA {arena}…",
+    "contextLost": "CONTEXTO GRÁFICO PERDIDO — RESTAURANDO…"
+  },
+  "fatal": {
+    "title": "SINAL PERDIDO",
+    "noWebgl": "Seu navegador não conseguiu iniciar o WebGL, necessário para este jogo.",
+    "noWebgl2": "Seu navegador não conseguiu iniciar o WebGL 2, de que MYSTICAL WESTERN TANKS precisa para renderizar a arena.",
+    "startFailed": "O jogo não conseguiu iniciar neste dispositivo. Os detalhes estão no console do navegador.",
+    "browserHint": "Tente uma versão recente do Chrome, Edge ou Firefox com a aceleração de hardware ativada.",
+    "backToArcade": "VOLTAR AO FLIPERAMA"
+  },
+  "signs": {
+    "containment": "CONTENÇÃO",
+    "dock": "DOCA {number}",
+    "lab": "LAB. {number} · VOID"
+  },
+  "modeNames": {
+    "tdm": "MATA-MATA EM EQUIPE",
+    "ffa": "TODOS CONTRA TODOS",
+    "cp": "PONTO DE CONTROLE"
+  },
+  "modeBlurbs": {
+    "tdm": "Cavaleiros contra foras da lei, quatro tanques de cada lado. Cada inimigo destruído vale ponto para sua equipe.",
+    "ffa": "Oito tanques, nenhum amigo. Vence quem chegar primeiro ao limite de abates — ou quem tiver mais quando a sirene tocar.",
+    "cp": "Capture o link central e segure-o. A equipe que o controla ganha um ponto por segundo."
+  },
+  "arenaSubtitles": {
+    "docks": "Porto de contêineres · passarelas elevadas · píer central",
+    "void": "Centro de pesquisa · núcleo do reator · barreiras de energia"
+  },
+  "difficultyNames": {
+    "rookie": "NOVATO",
+    "veteran": "VETERANO",
+    "elite": "ELITE"
+  },
+  "hullRoles": {
+    "hornet": "INVASOR LEVE",
+    "vanguard": "TANQUE DE BATALHA",
+    "bastion": "PESADO DE CERCO"
+  },
+  "hullBlurbs": {
+    "hornet": "Baixo, rápido e arisco. Flanqueia num piscar de olhos, mas cede sob fogo concentrado.",
+    "vanguard": "O faz-tudo. Velocidade e blindagem equilibradas, com um escudo tático.",
+    "bastion": "Uma fortaleza sobre lagartas. Lento para virar, brutal de perto com sua onda de choque."
+  },
+  "weaponNames": {
+    "plasma": "CANHÃO DE PLASMA",
+    "rail": "CANHÃO DE TRILHO",
+    "volt": "EMISSOR VOLTAICO",
+    "nova": "FOGUETES “NOVA”"
+  },
+  "weaponRoles": {
+    "plasma": "EQUILIBRADA",
+    "rail": "ATIRADOR DE ELITE",
+    "volt": "CURTA DISTÂNCIA",
+    "nova": "ARTILHARIA"
+  },
+  "weaponBlurbs": {
+    "plasma": "Pente de oito projéteis de plasma incandescente com pequeno dano em área. Confiável em qualquer distância.",
+    "rail": "Carrega por um instante e então perfura 50% da blindagem. Recarga longa — faça cada tiro valer.",
+    "volt": "Um arco elétrico contínuo de curto alcance. Cada acerto atordoa o alvo. Fique de olho no calor — R resfria antes da hora.",
+    "nova": "Lançador de quatro foguetes. Tiros em arco com explosão de 6 m que empurra os tanques. Lance por cima da cobertura."
+  },
+  "abilityNames": {
+    "dash": "INVESTIDA DE FASE",
+    "aegis": "ESCUDO ÉGIDE",
+    "shockwave": "ONDA DE CHOQUE"
+  },
+  "abilityBlurbs": {
+    "dash": "Uma explosão de impulso que reduz pela metade o dano recebido enquanto dura.",
+    "aegis": "Uma cúpula de luz sólida que bloqueia 60% do dano por 5 segundos.",
+    "shockwave": "Um golpe no chão: dano alto e repulsão num raio de 12 m; trava as torres."
+  },
+  "paintNames": {
+    "graphite": "LUAR",
+    "arctic": "OSSO E SELA",
+    "ultraviolet": "ADEGA",
+    "ember": "CREPÚSCULO NA MESA",
+    "chrome": "REDEMOINHO DE POEIRA",
+    "midnight": "LUA ENTALHADA"
+  },
+  "upgradeNames": {
+    "damage": "NÚCLEO DE DANO",
+    "armor": "BLINDAGEM COMPÓSITA",
+    "speed": "BOBINAS DE TRAÇÃO",
+    "reload": "SERVO DE CARREGAMENTO"
+  },
+  "upgradeEffects": {
+    "damage": "+6% de dano da arma",
+    "armor": "+7 de blindagem",
+    "speed": "+4% de velocidade máxima",
+    "reload": "−6% de tempo de recarga"
+  }
+}

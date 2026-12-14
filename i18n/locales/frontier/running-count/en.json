@@ -1,0 +1,53 @@
+{
+  "how": "Cards flash by one at a time. Keep a running total in your head: 2 to 6 add one, 7 to 9 add nothing, 10 to Ace subtract one. When the deck ends, enter your total. Three rounds, each faster; two wrong totals lose.",
+  "controls": [
+    {
+      "keys": [
+        "Tap Deal",
+        "Space"
+      ],
+      "action": "Start the deck"
+    },
+    {
+      "keys": [
+        "+",
+        "−",
+        "↑ ↓"
+      ],
+      "action": "Set your total"
+    },
+    {
+      "keys": [
+        "Enter"
+      ],
+      "action": "Lock in"
+    }
+  ],
+  "hud": {
+    "round": "Round",
+    "misses": "Misses"
+  },
+  "game": {
+    "roundInfo": {
+      "one": "Round {round} of {rounds}: {count} card, one every {gap} s",
+      "other": "Round {round} of {rounds}: {count} cards, one every {gap} s"
+    },
+    "deal": "Deal",
+    "intro": "Start from 0. Add as the chart says. No notes, no fingers.",
+    "ask": "What is your total?",
+    "minusOne": "Minus one",
+    "plusOne": "Plus one",
+    "lock": "Lock in",
+    "deckDone": "The deck is done. Enter the total you kept.",
+    "cardOf": "Card {n} of {total}",
+    "correct": "Correct: the total was {total}.",
+    "wrong": "Not quite: the total was {total}, you said {guess}.",
+    "loseTitle": "Count lost",
+    "loseDetail": "Not quite: the total was {total}, you said {guess}. Two wrong totals end the game.",
+    "winTitle": "Steady head",
+    "winDetail": {
+      "one": "All three decks counted, {count} miss.",
+      "other": "All three decks counted, {count} misses."
+    }
+  }
+}

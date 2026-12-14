@@ -1,0 +1,59 @@
+{
+  "how": "点击一颗石子，标记它以及同一堆中它右边的所有石子，然后按“取石子”。你和对手轮流取，谁取走最后一颗石子谁就输。三局两胜。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "标记同一堆中的石子"
+    },
+    {
+      "keys": [
+        "取石子"
+      ],
+      "action": "取走标记的石子"
+    },
+    {
+      "keys": [
+        "提示"
+      ],
+      "action": "显示一步安全的走法（共两次）"
+    }
+  ],
+  "hud": {
+    "game": "局数",
+    "you": "你的胜局",
+    "rival": "对手胜局",
+    "hints": "提示"
+  },
+  "game": {
+    "take": "取石子",
+    "hint": "提示",
+    "takeFrom": {
+      "other": "从 {pile} 堆取 {count} 颗"
+    },
+    "pileAria": {
+      "other": "{pile} 堆，{count} 颗石子"
+    },
+    "stoneAria": {
+      "other": "{pile} 堆：取 {count} 颗石子"
+    },
+    "intro": "点击一颗石子，标记它和它右边的所有石子，然后按“取石子”。取走最后一颗就输。",
+    "pondering": "对手正在思考……",
+    "rivalTook": {
+      "other": "对手从 {pile} 堆取走了 {count} 颗。轮到你了。"
+    },
+    "rivalLast": "对手取走了最后一颗石子。这一局归你。",
+    "youLast": "你取走了最后一颗石子。这一局归对手。",
+    "hintSay": {
+      "other": "提示：从 {pile} 堆取 {count} 颗。"
+    },
+    "winTitle": "击败了对手",
+    "winSummary": {
+      "other": "你在 {count} 局中赢了 {wins} 局，从未取走最后一颗石子。"
+    },
+    "loseTitle": "棋差一着",
+    "loseSummary": "只剩单颗石子时，要给对手留下奇数颗。"
+  }
+}

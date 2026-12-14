@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Land Grab: take turns planting stakes. Open land touching only your fence is yours; land touching both fences is nobody's. */
 const LV = [{ n: 5, stakes: 6, rs: 5, ai: 0 }, { n: 6, stakes: 8, rs: 7, ai: 1 }, { n: 7, stakes: 10, rs: 9, ai: 2 }];
@@ -56,7 +56,10 @@ export default function landGrab(ctx: Ctx): Instance {
   let rand = makeRng(1);
   type Phase = 'you' | 'rival' | 'done';
   let phase: Phase = 'you';
-  let level = 0, score = 0, n = 5, left = [0, 0], t = 0, msg = '';
+  let level = 0, score = 0, n = 5, left = [0, 0], t = 0;
+  /** Status line as a translation key ('' = empty) and its params. */
+  let msg = '', msgParams: I18nParams | undefined;
+  const say = (key: string, params?: I18nParams) => { msg = key; msgParams = params; };
   let b: number[] = [];
   let cells: HTMLButtonElement[] = [];
 
@@ -76,7 +79,7 @@ export default function landGrab(ctx: Ctx): Instance {
     .lg-f.v{top:50%;left:calc(50% - 2px);width:4px;height:calc(100% + 3px)}
     .lg-f.p{background:var(--mw-bone)}.lg-f.r{background:var(--mw-red)}
   `);
-  const pass = h('button', { class: 'mw-btn', type: 'button', 'data-pass': '', onclick: () => place(-1) }, 'Pass (wastes a stake)');
+  const pass = h('button', { class: 'mw-btn', type: 'button', 'data-pass': '', onclick: () => place(-1) }, ctx.text('game.pass'));
   ctx.root.append(style, h('div', { class: 'lg' }, grid, pass, note));
 
   function render(): void {
@@ -87,16 +90,16 @@ export default function landGrab(ctx: Ctx): Instance {
       el.disabled = phase !== 'you' || !!o;
       const fence = (j: number, cls: string) => (b[j] === o && o ? `<i class="lg-f ${cls} ${o === 1 ? 'p' : 'r'}"></i>` : '');
       el.innerHTML = fence(i + 1 < n * n && x < n - 1 ? i + 1 : -1, 'h') + fence(y < n - 1 ? i + n : -1, 'v') + (o === 1 ? '<span class="lg-m"><span class="lg-p"></span></span>' : o === 2 ? '<span class="lg-m"><span class="lg-r"></span></span>' : land ? `<span class="lg-m">${land === 1 ? '<b style="color:var(--mw-bone)">•</b>' : '<b style="color:var(--mw-red)">×</b>'}</span>` : '');
-      el.setAttribute('aria-label', `Row ${y + 1} column ${x + 1}: ${o === 1 ? 'your stake' : o === 2 ? 'rival stake' : land === 1 ? 'your land' : land === 2 ? 'rival land' : 'open'}`);
+      ctx.bindAttr(el, 'aria-label', o === 1 ? 'cell.yourStake' : o === 2 ? 'cell.rivalStake' : land === 1 ? 'cell.yourLand' : land === 2 ? 'cell.rivalLand' : 'cell.open', { row: y + 1, col: x + 1 });
     });
-    note.textContent = msg;
-    ctx.hud('Board', `${level + 1}/${LV.length}`); ctx.hud('Stakes left', left[0]); ctx.hud('Your land', s.p); ctx.hud('Rival land', s.r); ctx.hud('Score', score);
+    note.replaceChildren(...(msg ? [ctx.text(msg, msgParams)] : []));
+    ctx.hud('hud.board', `${level + 1}/${LV.length}`); ctx.hud('hud.stakesLeft', left[0]); ctx.hud('hud.yourLand', s.p); ctx.hud('hud.rivalLand', s.r); ctx.hud('common:score', score);
   }
   function startLevel(): void {
     n = LV[level].n; b = Array(n * n).fill(0); left = [LV[level].stakes, LV[level].rs]; phase = 'you'; t = 0;
     cells = Array.from({ length: n * n }, (_, i) => h('button', { class: 'lg-c', type: 'button', 'data-i': i, onclick: () => place(i) }));
     grid.style.gridTemplateColumns = `repeat(${n},1fr)`; grid.replaceChildren(...cells);
-    msg = `Board ${level + 1}: You have ${left[0]} stakes, the rival ${left[1]}. Fence open land so it touches only your stakes. Ties go to you.`;
+    say('game.intro', { board: level + 1, count: left[0], rival: left[1] });
     render();
   }
   /** Search: score is (your total - rival total) after both sides spend their remaining stakes greedily to `depth` plies. */
@@ -130,16 +133,16 @@ export default function landGrab(ctx: Ctx): Instance {
     const s = tally(n, b); phase = 'done'; render();
     if (s.p >= s.r) {
       score += 200 + (s.p - s.r) * 20; ctx.sfx('good');
-      if (level >= LV.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'Biggest spread in the county', detail: `You won the last board ${s.p} to ${s.r}.` }); return; }
-      msg = `Board won ${s.p} to ${s.r}. A bigger range and a sharper rival next.`; level++; t = -1; phase = 'done';
-    } else ctx.finish({ result: 'lose', score, title: 'The rival fenced you out', detail: `Board ${level + 1} ended ${s.p} to ${s.r}.` });
+      if (level >= LV.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { you: s.p, rival: s.r } }); return; }
+      say('game.boardWon', { you: s.p, rival: s.r }); level++; t = -1; phase = 'done';
+    } else ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { board: level + 1, you: s.p, rival: s.r } });
   }
   /** The one player action: plant a stake. */
   function place(i: number): void {
     if (ctx.finished || phase !== 'you' || (i >= 0 && b[i]) || !left[0]) return;
     if (i >= 0) b[i] = 1;
     left[0]--; ctx.sfx('tap'); t = 0;
-    if (left[1] > 0) { msg = 'The rival is thinking…'; phase = 'rival'; render(); } else { msg = left[0] ? 'Your stake.' : ''; render(); endIfDone(); }
+    if (left[1] > 0) { say('game.thinking'); phase = 'rival'; render(); } else { say(left[0] ? 'game.yourTurn' : ''); render(); endIfDone(); }
   }
   function rivalMove(): void {
     const ai = LV[level].ai;
@@ -147,7 +150,7 @@ export default function landGrab(ctx: Ctx): Instance {
     const free = b.map((o, k) => (o ? -1 : k)).filter((k) => k >= 0);
     if (ai === 0 && rand() < 0.3) i = free[Math.floor(rand() * free.length)]; else i = choose(2, ai === 2 ? 2 : 1);
     b[i] = 2; left[1]--; ctx.sfx('bad');
-    phase = 'you'; msg = left[0] ? 'Your stake.' : ''; render(); endIfDone();
+    phase = 'you'; say(left[0] ? 'game.yourTurn' : ''); render(); endIfDone();
   }
   function update(dt: number): void {
     t += dt;

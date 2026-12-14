@@ -1,0 +1,54 @@
+{
+  "how": "外気が冷気線より低いあいだは通気口を開けて壁に冷えを蓄え、暑いときは閉めておこう。日の照る時間は日よけを張って、5日間氷を守り抜こう。",
+  "controls": [
+    {
+      "keys": [
+        "通気口"
+      ],
+      "action": "開ける／閉める"
+    },
+    {
+      "keys": [
+        "日よけ"
+      ],
+      "action": "張る／たたむ"
+    },
+    {
+      "keys": [
+        "V",
+        "S"
+      ],
+      "action": "キーボードでも同じ"
+    }
+  ],
+  "hud": {
+    "day": "日数",
+    "hour": "時刻",
+    "ice": "氷"
+  },
+  "game": {
+    "intro": "通気口を開けると、夜の冷気が壁を冷やし、昼の熱気は冷えを奪う。日よけは日差しをさえぎる。",
+    "wallCold": "壁の冷え",
+    "vent": "通気口",
+    "ventOpen": "開",
+    "ventShut": "閉",
+    "shade": "日よけ",
+    "shadeUp": "張っている・布あと{hours}時間",
+    "shadeDown": "たたんだ・布あと{hours}時間",
+    "sunHours": "日照時間",
+    "coldLine": "冷気線 {deg}°：これより下で通気",
+    "now": "現在 {time}、外気 {deg}°",
+    "ventOpenTag": "通気口 開",
+    "ventShutTag": "通気口 閉",
+    "shadeUpTag": "日よけ 張り",
+    "shadeDownTag": "日よけ なし",
+    "warming": "壁が温まっている",
+    "chilling": "壁が冷えている",
+    "goneTitle": "氷が消えた",
+    "goneDetail": "{day}日目に氷が溶けきった。通気は冷たい空気のときだけ、暑い時間は日よけを張ろう。",
+    "winTitle": "夏を越えた氷",
+    "winDetail": "5日後、氷が{pct}%残った。",
+    "shortTitle": "残りが少なすぎる",
+    "shortDetail": "残った氷は{pct}%だけ。{need}%必要だった。"
+  }
+}

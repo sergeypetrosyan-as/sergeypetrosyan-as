@@ -9,16 +9,18 @@ export interface Shot {
   lookFrom: V3;
   lookTo: V3;
   dur: number;
+  /** Brand title, shown as is. */
   title?: string;
+  /** i18n key of the caption (translated by the HUD). */
   caption?: string;
 }
 
 /** The arrival: four shots that say what this place is before the player is given their feet. */
 export const INTRO: Shot[] = [
-  { from: [-430, 70, 540], to: [-270, 38, 390], lookFrom: [-120, 0, 80], lookTo: [-70, 2, 10], dur: 10, title: 'TIDEWRIT', caption: 'On the Shelf the sea leaves twice a day. Everything anyone owns is whatever it leaves behind.' },
-  { from: [-292, 8.5, 26], to: [-128, 7, 20], lookFrom: [-210, 4.4, -8], lookTo: [-50, 4.4, -8], dur: 9, caption: 'The houses stand on stilts. Rent is set by how often the floor gets wet.' },
-  { from: [300, 26, 170], to: [372, 15, 118], lookFrom: [433, 4, 50], lookTo: [433, 5, 50], dur: 9, caption: 'The Sluice Bank keeps the Weir, issues the scrip, and holds the liens.' },
-  { from: [26, 13, 46], to: [4, 6.4, 4], lookFrom: [-22, 5, 14], lookTo: [-14, 4.6, -4], dur: 9, caption: 'Your mother died owing four hundred marks. She left you the house, the debt, and her name — which here is a kind of money.' },
+  { from: [-430, 70, 540], to: [-270, 38, 390], lookFrom: [-120, 0, 80], lookTo: [-70, 2, 10], dur: 10, title: 'TIDEWRIT', caption: 'cine.intro1' },
+  { from: [-292, 8.5, 26], to: [-128, 7, 20], lookFrom: [-210, 4.4, -8], lookTo: [-50, 4.4, -8], dur: 9, caption: 'cine.intro2' },
+  { from: [300, 26, 170], to: [372, 15, 118], lookFrom: [433, 4, 50], lookTo: [433, 5, 50], dur: 9, caption: 'cine.intro3' },
+  { from: [26, 13, 46], to: [4, 6.4, 4], lookFrom: [-22, 5, 14], lookTo: [-14, 4.6, -4], dur: 9, caption: 'cine.intro4' },
 ];
 
 export const ENDING_SHOTS: Shot[] = [

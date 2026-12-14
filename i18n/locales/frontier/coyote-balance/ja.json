@@ -1,0 +1,75 @@
+{
+  "how": "季節ごとにコヨーテの懸賞金を決めて「次の季節へ」を押す。コヨーテはウサギを食べ、ウサギはコヨーテを養う。狩りすぎても狩らなさすぎても崩壊する。5年間、両方の群れを生かし続けよう。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "懸賞金を選ぶ"
+    },
+    {
+      "keys": [
+        "←",
+        "→",
+        "Enter"
+      ],
+      "action": "懸賞金・次の季節"
+    }
+  ],
+  "hud": {
+    "year": "年",
+    "rabbits": "ウサギ",
+    "coyotes": "コヨーテ"
+  },
+  "season": {
+    "spring": "春",
+    "summer": "夏",
+    "autumn": "秋",
+    "winter": "冬"
+  },
+  "bounty": {
+    "protect": "保護",
+    "protectNote": "コヨーテに餌（+10%）",
+    "none": "なし",
+    "noneNote": "放っておく",
+    "low": "低い懸賞金",
+    "lowNote": "約15%を狩る",
+    "high": "高い懸賞金",
+    "highNote": "約35%を狩る"
+  },
+  "chart": {
+    "diesOut": "絶滅",
+    "overrun": "過剰",
+    "year": "{n}年目"
+  },
+  "game": {
+    "chartAria": "5年間の個体数グラフ",
+    "bountyGroup": "懸賞金",
+    "next": "次の季節へ",
+    "intro": "コヨーテはウサギを食べ、ウサギはコヨーテを養う。懸賞金を選んで、季節を進めよう。",
+    "springPassed": "春が過ぎた。",
+    "summerPassed": "夏が過ぎた。",
+    "autumnPassed": "秋が過ぎた。",
+    "winterPassed": "冬が過ぎた。",
+    "rabbitsScarce": "ウサギが減ってきた！",
+    "coyotesScarce": "コヨーテが減ってきた！",
+    "rabbitsSwarm": "ウサギが増えすぎた！",
+    "coyotesSwarm": "コヨーテが増えすぎた！",
+    "loseTitle": "均衡が崩れた",
+    "rabbitsDied": {
+      "other": "ウサギが絶え、コヨーテは飢え死にした。 {count} 季節もちこたえた。"
+    },
+    "coyotesDied": {
+      "other": "コヨーテが狩り尽くされ、ウサギが草原を食い尽くした。 {count} 季節もちこたえた。"
+    },
+    "rabbitsOverran": {
+      "other": "ウサギが草原を埋め尽くした。 {count} 季節もちこたえた。"
+    },
+    "coyotesOverran": {
+      "other": "コヨーテが草原を埋め尽くした。 {count} 季節もちこたえた。"
+    },
+    "winTitle": "均衡の5年間",
+    "winDetail": "どちらの群れも健在だ。ウサギ {rabbits} 匹、コヨーテ {coyotes} 匹。"
+  }
+}

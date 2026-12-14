@@ -1,0 +1,56 @@
+{
+  "how": "Tocca una delle tue pedine d’osso ▲, poi una casella evidenziata per muoverla in diagonale in avanti. Mangiare una pedina avversaria ✕ è obbligatorio. Batti tre avversari, ognuno più scaltro del precedente.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Scegli una pedina, poi la destinazione"
+    }
+  ],
+  "hud": {
+    "rival": "Avversario",
+    "you": "Tu",
+    "rivalPieces": "Pedine avversarie"
+  },
+  "game": {
+    "board": "Damiera",
+    "foes": {
+      "tinSheriff": "Sceriffo di Latta",
+      "dustyGambler": "Giocatore Impolverato",
+      "blackHat": "Cappello Nero"
+    },
+    "kingMark": "D",
+    "cell": {
+      "myMan": "La tua pedina, riga {row}, colonna {col}",
+      "myKing": "La tua dama, riga {row}, colonna {col}",
+      "rivalMan": "Pedina avversaria, riga {row}, colonna {col}",
+      "rivalKing": "Dama avversaria, riga {row}, colonna {col}",
+      "empty": "Casella vuota, riga {row}, colonna {col}",
+      "canMove": ", può muovere",
+      "moveHere": ", muovi qui"
+    },
+    "yourMove": "Tocca a te: tocca una pedina ▲, poi una casella evidenziata.",
+    "keepJumping": "Continua a mangiare con la stessa pedina.",
+    "mustCapture": "Devi mangiare.",
+    "captureAvailable": "C’è una presa disponibile: devi farla.",
+    "cannotMove": "Quella pedina non può muovere.",
+    "thinking": "L’avversario sta pensando…",
+    "next": "{beaten} è battuto. Prossimo: {next}.",
+    "winTitle": "Campione dell’altopiano",
+    "winNoMoves": "Tutti e tre gli avversari battuti. L’avversario non ha più mosse.",
+    "winAhead": "Tutti e tre gli avversari battuti. Eri avanti di pedine quando la partita si è bloccata.",
+    "loseTitle": "L’avversario tiene l’altopiano",
+    "lostNoMoves": {
+      "tinSheriff": "Ha vinto lo Sceriffo di Latta. Non hai più mosse.",
+      "dustyGambler": "Ha vinto il Giocatore Impolverato. Non hai più mosse.",
+      "blackHat": "Ha vinto Cappello Nero. Non hai più mosse."
+    },
+    "lostStalled": {
+      "tinSheriff": "Ha vinto lo Sceriffo di Latta. La partita si è bloccata senza vantaggio per te.",
+      "dustyGambler": "Ha vinto il Giocatore Impolverato. La partita si è bloccata senza vantaggio per te.",
+      "blackHat": "Ha vinto Cappello Nero. La partita si è bloccata senza vantaggio per te."
+    }
+  }
+}

@@ -3,13 +3,14 @@ import type { SaveData } from '../storage/storage.ts';
 import type { Sound } from '../audio/audio.ts';
 
 export type Tab = 'scene' | 'log' | 'board' | 'reconstruct' | 'contradictions' | 'conclude';
-export const TABS: { id: Tab; label: string; key: string }[] = [
-  { id: 'scene', label: 'Scene', key: '1' },
-  { id: 'log', label: 'Evidence log', key: '2' },
-  { id: 'board', label: 'Case board', key: '3' },
-  { id: 'reconstruct', label: 'Reconstruction', key: '4' },
-  { id: 'contradictions', label: 'Contradictions', key: '5' },
-  { id: 'conclude', label: 'Conclusion', key: '6' },
+/** Tab labels are `ui.tabs.<id>` in the locale files. */
+export const TABS: { id: Tab; key: string }[] = [
+  { id: 'scene', key: '1' },
+  { id: 'log', key: '2' },
+  { id: 'board', key: '3' },
+  { id: 'reconstruct', key: '4' },
+  { id: 'contradictions', key: '5' },
+  { id: 'conclude', key: '6' },
 ];
 
 export interface Host {

@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE ― 3Dアリーナ戦車シューター。車体を走らせ、独立した砲塔で狙いをつけ、2つのアリーナでチームデスマッチ、バトルロイヤル、拠点制圧のボット戦車と戦い、ガレージで構成を強化しよう。"
+  },
+  "a11y": {
+    "gameView": "MYSTICAL WESTERN TANKS ゲーム画面",
+    "mainMenu": "メインメニュー",
+    "graphicsQuality": "グラフィック品質"
+  },
+  "teams": {
+    "riders": "ライダーズ",
+    "outlaws": "アウトローズ"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "あなた",
+    "leader": "トップ",
+    "botTag": "BOT",
+    "fps": "{fps} fps",
+    "fight": "戦闘開始！",
+    "hull": "車体",
+    "boost": "ブースト",
+    "armor": "装甲 {value}",
+    "fireKey": "左クリック"
+  },
+  "controlPoint": {
+    "neutral": "中立",
+    "contested": "争奪中",
+    "capturing": "制圧中",
+    "ridersHold": "ライダーズ確保",
+    "outlawsHold": "アウトローズ確保"
+  },
+  "weaponState": {
+    "ready": "発射可能",
+    "reloading": "装填中",
+    "overheated": "オーバーヒート",
+    "venting": "排熱中",
+    "heatCritical": "熱量危険",
+    "heat": "熱量",
+    "charging": "チャージ中",
+    "cycling": "次弾準備"
+  },
+  "abilityState": {
+    "active": "発動中",
+    "ready": "使用可能",
+    "charging": "チャージ中"
+  },
+  "chips": {
+    "overdrive": "オーバードライブ {seconds}秒",
+    "nitro": "ニトロ {seconds}秒",
+    "aegis": "イージス {seconds}秒",
+    "spawnShield": "復帰シールド",
+    "jolted": "感電",
+    "turretJammed": "砲塔故障",
+    "selfRepair": "自己修復"
+  },
+  "streak": {
+    "rampage": "大暴れ",
+    "quadKill": "クアドラキル",
+    "tripleKill": "トリプルキル",
+    "doubleKill": "ダブルキル",
+    "enemyDestroyed": "敵を撃破"
+  },
+  "respawn": {
+    "destroyed": "撃破された",
+    "selfDestructed": "自滅",
+    "destroyedBy": "{name} に撃破された",
+    "hint": "復帰中 ― <kbd>Tab</kbd> でスコアボード"
+  },
+  "banner": {
+    "controlPoint": "拠点",
+    "captured": "制圧",
+    "lost": "喪失",
+    "neutralised": "中立化",
+    "pickup": "アイテム",
+    "hullRepaired": "車体修復",
+    "overdrive": "オーバードライブ ダメージ×1.5",
+    "nitroCharged": "ニトロ充填",
+    "overheated": "オーバーヒート"
+  },
+  "scoreboard": {
+    "tank": "戦車",
+    "kills": "撃",
+    "killsFull": "撃破",
+    "deaths": "死",
+    "deathsFull": "被撃破",
+    "assists": "援",
+    "assistsFull": "アシスト",
+    "damage": "ダメージ",
+    "score": "スコア",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "バトルロイヤル · 先に {limit} 撃破"
+  },
+  "tutorial": {
+    "skip": "チュートリアルをスキップ",
+    "step": "{step} / {total}",
+    "steps": [
+      "<kbd>W</kbd> <kbd>S</kbd> で前進・後退、<kbd>A</kbd> <kbd>D</kbd> で車体を旋回します。",
+      "マウスを動かして照準 ― 砲塔は車体とは独立して自動で回ります。",
+      "<b>左クリック</b>で発射。小さなリングは今この瞬間に砲身が向いている位置です。",
+      "前進中に <kbd>Shift</kbd> を押し続けるとブーストします。",
+      "リングが満タンになったら <kbd>Space</kbd> で<b>{ability}</b>を発動。",
+      "<kbd>R</kbd> で装填または排熱、<kbd>Tab</kbd> でスコア、<kbd>Esc</kbd> で一時停止。幸運を祈る！"
+    ]
+  },
+  "menu": {
+    "eyebrow": "3D戦車バトル",
+    "deploy": "出撃",
+    "modesArenas": "モードとアリーナ",
+    "garage": "ガレージ",
+    "controls": "操作方法",
+    "deviceNote": "ボット（BOT表示）とのオフライン対戦。PC · キーボードとマウス。"
+  },
+  "profile": {
+    "defaultCallsign": "パイロット",
+    "levelShort": "Lv",
+    "creditsShort": "CR",
+    "xp": "{xp} / {need} XP"
+  },
+  "career": {
+    "title": "戦歴",
+    "matches": "試合数",
+    "wins": "勝利数",
+    "killsDeaths": "撃破 / 被撃破",
+    "bestStreak": "最高連続撃破",
+    "damageDealt": "与ダメージ",
+    "timeInCombat": "戦闘時間",
+    "currentBuild": "現在の構成",
+    "upgrades": "強化 {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "試合設定",
+    "mode": "モード",
+    "arena": "アリーナ",
+    "difficulty": "ボットの強さ",
+    "scoreLimit": "スコア上限",
+    "timeLimit": "制限時間",
+    "deploy": "出撃 ↗",
+    "teamTag": "4対4 · ボット",
+    "ffaTag": "戦車8台 · ボット",
+    "minutes": {
+      "other": "{count}分"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "車体",
+      "turrets": "砲塔",
+      "paint": "塗装",
+      "upgrades": "強化"
+    },
+    "equipped": "装備中",
+    "owned": "所持",
+    "locked": "ロック中 · Lv {level}",
+    "equip": "装備する",
+    "buy": "購入 · ◆ {cost}",
+    "needMore": "◆ {amount} 不足",
+    "reachLevel": "レベル{level}で解放",
+    "abilityLine": "アビリティ：{ability}。",
+    "paintDesc": "ボディ塗装と、それに合う発光トリム（チーム戦ではチームカラーが優先されます）。",
+    "upgradeLevel": "Lv {level}/{max}",
+    "upgradeDesc": "1レベルごとに{effect}。すべての車体と砲塔に適用。",
+    "maxed": "最大",
+    "upgradeButton": "強化 · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "車体",
+    "armor": "装甲",
+    "topSpeed": "最高速度",
+    "turning": "旋回",
+    "damagePerShot": "1発ダメージ",
+    "fireRate": "連射速度",
+    "sustained": "持続火力",
+    "range": "射程",
+    "turret": "砲塔",
+    "abilityRecharge": "{seconds}秒で再チャージ（ダメージを与えると短縮）。"
+  },
+  "units": {
+    "kmh": "{value} km/h",
+    "degPerSec": "{value}°/秒",
+    "perSec": "{value}/秒",
+    "dps": "毎秒 {value} ダメージ",
+    "meters": "{value} m",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "設定",
+    "audio": "サウンド",
+    "masterVolume": "マスター音量",
+    "effectsVolume": "効果音の音量",
+    "musicVolume": "音楽の音量",
+    "muteAll": "すべての音をミュート <kbd>M</kbd>",
+    "controlsCamera": "操作とカメラ",
+    "sensitivity": "マウス感度",
+    "fov": "視野角",
+    "smoothing": "カメラのスムージング",
+    "cameraDistance": "カメラの初期距離",
+    "invertY": "マウスのY軸を反転",
+    "shake": "カメラの揺れ",
+    "graphics": "グラフィック",
+    "quality": "品質",
+    "qualityLevels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "qualityNote": {
+      "low": "低：影、ブルーム、動的ライトなし。次の試合から適用。",
+      "medium": "中：やわらかい影、ブルーム、少数の動的ライト。次の試合から適用。",
+      "high": "高：くっきりした影、アリーナの全ライト、高解像度。次の試合から適用。"
+    },
+    "showFps": "FPSカウンターを表示",
+    "resetProgress": "進行状況をリセット",
+    "resetConfirm": "レベル、クレジット、解放済み要素、強化をリセットしますか？ この操作は取り消せません。"
+  },
+  "controls": {
+    "driveForwardReverse": "前進 / 後退",
+    "turnHull": "車体の旋回",
+    "mouse": "マウス",
+    "orbitAim": "カメラ回転と砲塔の照準",
+    "leftClick": "左クリック",
+    "fire": "発射",
+    "wheel": "ホイール",
+    "zoom": "カメラのズーム",
+    "boost": "ブースト（ブーストゲージを消費）",
+    "ability": "チャージ完了時に車体アビリティ",
+    "reload": "装填 / 排熱",
+    "scoreboard": "スコアボード（長押し）",
+    "pause": "一時停止とマウス解放",
+    "mute": "ミュート",
+    "tips": [
+      "車体と砲塔は独立しています。ある方向に走りながら別の方向を撃てます。小さな円は砲身が<i>今</i>向いている位置、照準は砲身が向かっている先です。",
+      "6秒間被弾しなければ、車体はゆっくり自己修復します。バラ色の星の修理ステーションなら一瞬で回復。",
+      "<b class=\"c-amber\">「NOVA」ロケット</b>は弧を描いて飛ぶ ― 遮蔽物の陰の敵には上を狙おう。<b class=\"c-cyan\">レールガン</b>は発射前に一瞬チャージが必要。",
+      "アビリティ：<b>HORNET</b> はフェイズダッシュ、<b>VANGUARD</b> はイージスシールド、<b>BASTION</b> はショックウェーブ。"
+    ],
+    "gotIt": "了解"
+  },
+  "pause": {
+    "title": "一時停止",
+    "restartMatch": "試合をやり直す",
+    "quitToMenu": "メニューに戻る"
+  },
+  "results": {
+    "victory": "勝利",
+    "defeat": "敗北",
+    "draw": "引き分け",
+    "ridersScore": "ライダーズ {score}",
+    "outlawsScore": "{score} アウトローズ",
+    "placed": "{total}台中 {rank}位",
+    "levelUp": "レベルアップ · Lv {level}",
+    "nowAvailable": "新たに解放",
+    "rewards": "報酬",
+    "kda": "撃破 / 被撃破 / アシスト",
+    "damageDealt": "与ダメージ",
+    "bestStreak": "最高連続撃破",
+    "experience": "経験値",
+    "credits": "クレジット",
+    "xpGain": "+{xp} XP",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "メインメニュー"
+  },
+  "lock": {
+    "engage": "クリックで開始",
+    "hint": "砲塔の操作にはマウスが必要です。<kbd>Esc</kbd> で一時停止してマウスを解放。"
+  },
+  "loading": {
+    "init": "初期化中…",
+    "deploying": "{arena} へ出撃中…",
+    "contextLost": "グラフィックコンテキスト消失 ― 復旧中…"
+  },
+  "fatal": {
+    "title": "信号途絶",
+    "noWebgl": "このゲームに必要な WebGL をブラウザで起動できませんでした。",
+    "noWebgl2": "MYSTICAL WESTERN TANKS がアリーナの描画に必要とする WebGL 2 をブラウザで起動できませんでした。",
+    "startFailed": "このデバイスではゲームを起動できませんでした。詳細はブラウザのコンソールを確認してください。",
+    "browserHint": "ハードウェアアクセラレーションを有効にした最新の Chrome、Edge、Firefox をお試しください。",
+    "backToArcade": "アーケードに戻る"
+  },
+  "signs": {
+    "containment": "隔離区画",
+    "dock": "第{number}ドック",
+    "lab": "第{number}研究室 · VOID"
+  },
+  "modeNames": {
+    "tdm": "チームデスマッチ",
+    "ffa": "バトルロイヤル",
+    "cp": "拠点制圧"
+  },
+  "modeBlurbs": {
+    "tdm": "ライダーズ対アウトローズ、各チーム4台。敵を1台撃破するごとにチームに1点。",
+    "ffa": "戦車8台、味方なし。最初に撃破数の上限に達するか、終了時に最も多く撃破した者が勝者。",
+    "cp": "中央の通信拠点を制圧して守り抜け。確保しているチームは毎秒1点を獲得。"
+  },
+  "arenaSubtitles": {
+    "docks": "コンテナ港 · 高架通路 · 中央桟橋",
+    "void": "研究施設 · 原子炉コア · エネルギー障壁"
+  },
+  "difficultyNames": {
+    "rookie": "新兵",
+    "veteran": "ベテラン",
+    "elite": "エリート"
+  },
+  "hullRoles": {
+    "hornet": "軽量レイダー",
+    "vanguard": "主力戦車",
+    "bastion": "重攻城"
+  },
+  "hullBlurbs": {
+    "hornet": "低く、速く、機敏。素早く側面に回り込むが、集中砲火には弱い。",
+    "vanguard": "万能型。速度と装甲のバランスがよく、戦術シールドを備える。",
+    "bastion": "動く要塞。旋回は遅いが、ショックウェーブで接近戦は容赦ない。"
+  },
+  "weaponNames": {
+    "plasma": "プラズマキャノン",
+    "rail": "レールガン",
+    "volt": "ボルトエミッター",
+    "nova": "「NOVA」ロケット"
+  },
+  "weaponRoles": {
+    "plasma": "バランス",
+    "rail": "狙撃",
+    "volt": "近接戦",
+    "nova": "砲撃"
+  },
+  "weaponBlurbs": {
+    "plasma": "灼熱のプラズマ弾を8発装填、小さな範囲ダメージ付き。どの距離でも頼れる。",
+    "rail": "一瞬チャージしてから、装甲の50%を貫通する弾を撃ち込む。クールダウンが長い ― 確実に当てよう。",
+    "volt": "短射程のアーク放電。命中するたびに標的を感電させる。熱に注意 ― R で早めに排熱できる。",
+    "nova": "4連装ロケットポッド。弧を描く弾道で、6 mの爆風が戦車を吹き飛ばす。遮蔽物越しに撃ち込め。"
+  },
+  "abilityNames": {
+    "dash": "フェイズダッシュ",
+    "aegis": "イージスシールド",
+    "shockwave": "ショックウェーブ"
+  },
+  "abilityBlurbs": {
+    "dash": "瞬間的に加速し、効果中は受けるダメージが半減する。",
+    "aegis": "ハードライトのドームが5秒間ダメージの60%を防ぐ。",
+    "shockwave": "地面への一撃：12 m以内に大ダメージとノックバック、砲塔を故障させる。"
+  },
+  "paintNames": {
+    "graphite": "月明かり",
+    "arctic": "骨と鞍",
+    "ultraviolet": "ワインセラー",
+    "ember": "メサの夕暮れ",
+    "chrome": "つむじ風",
+    "midnight": "彫りの月"
+  },
+  "upgradeNames": {
+    "damage": "ダメージコア",
+    "armor": "複合装甲",
+    "speed": "駆動コイル",
+    "reload": "装填サーボ"
+  },
+  "upgradeEffects": {
+    "damage": "武器ダメージ+6%",
+    "armor": "装甲+7",
+    "speed": "最高速度+4%",
+    "reload": "クールダウンと装填 −6%"
+  }
+}

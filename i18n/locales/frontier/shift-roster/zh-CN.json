@@ -1,0 +1,45 @@
+{
+  "how": "点击格子，把一名雇工排进班次。每个班次的人数必须与显示的完全一致，斜纹格子不可安排，每个名字下方的规则也要在时间耗尽前全部满足。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "给雇工排班或撤班"
+    }
+  ],
+  "hud": {
+    "roster": "排班表",
+    "rulesBroken": "违反规则",
+    "time": "时间",
+    "seconds": "{n} 秒"
+  },
+  "slot": {
+    "dawn": "黎明",
+    "noon": "正午",
+    "dusk": "黄昏",
+    "night": "深夜"
+  },
+  "game": {
+    "maxShifts": {
+      "other": "最多 {count} 班"
+    },
+    "noBackToBack": "不可连班",
+    "cell": {
+      "unavailable": "{name}，{shift}：不可排",
+      "on": "{name}，{shift}：在班",
+      "off": "{name}，{shift}：休息"
+    },
+    "rule": {
+      "apart": "{a} 和 {b} 从不同班。",
+      "with": "{a} 只在 {b} 也上班的班次上班。"
+    },
+    "winTitle": "岗位全部到齐",
+    "winDetail": "三张排班表都满足了每条规则。",
+    "loseTitle": "换班钟响了",
+    "loseDetail": {
+      "other": "第 {roster} 张排班表仍有 {count} 条规则未满足。"
+    }
+  }
+}

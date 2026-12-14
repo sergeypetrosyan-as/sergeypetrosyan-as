@@ -1,0 +1,61 @@
+{
+  "how": "내 구멍 하나를 탭해 씨앗을 집어 들고, 판을 따라 다음 구멍마다 하나씩 넣으세요. 마지막 씨앗이 내 곳간에 들어가면 한 번 더, 내 빈 구멍에 들어가면 맞은편 씨앗을 가져옵니다.",
+  "controls": [
+    {
+      "keys": [
+        "탭"
+      ],
+      "action": "구멍에서 씨 뿌리기"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "번호로 구멍 골라 뿌리기"
+    }
+  ],
+  "hud": {
+    "match": "판",
+    "you": "나",
+    "rival": "상대"
+  },
+  "game": {
+    "rivalStore": "상대 곳간",
+    "yourStore": "내 곳간",
+    "rivalWay": "상대는 이쪽으로 뿌림",
+    "yourWay": "나는 이쪽으로 뿌림",
+    "yourPit": {
+      "other": "내 구멍 {n}, 씨앗 {count}개"
+    },
+    "rivalPit": {
+      "other": "상대 구멍 {n}, 씨앗 {count}개"
+    },
+    "yourMove": "내 차례",
+    "youCapture": "{n}개 획득!",
+    "rivalCaptures": "상대가 {n}개 획득!",
+    "youAgain": "한 번 더 둡니다.",
+    "rivalAgain": "상대가 한 번 더 둡니다.",
+    "matchWon": "{you} 대 {rival}로 승리. 더 노련한 상대가 앉습니다.",
+    "winTitle": "두 상대 모두 격파",
+    "drawTitle": "무승부로는 부족합니다",
+    "loseTitle": "상대가 판을 가져갔습니다"
+  },
+  "rivals": {
+    "apprentice": {
+      "thinking": "견습생이 생각 중…",
+      "versus": "상대는 견습생. 내 구멍(아래 줄)을 골라 씨를 뿌리세요.",
+      "won": "견습생을 {you} 대 {rival}로 이겼습니다.",
+      "lost": "견습생 상대로 {you} 대 {rival}."
+    },
+    "sharp": {
+      "thinking": "노련한 상대가 생각 중…",
+      "versus": "상대는 노련한 고수. 내 구멍(아래 줄)을 골라 씨를 뿌리세요.",
+      "won": "노련한 상대를 {you} 대 {rival}로 이겼습니다.",
+      "lost": "노련한 상대에게 {you} 대 {rival}."
+    }
+  }
+}

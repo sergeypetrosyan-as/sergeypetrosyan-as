@@ -1,0 +1,39 @@
+{
+  "how": "Guida la lanterna a rombo tra i colpi della luna (dischi rossi segnati da una X) e infilati nei varchi di ogni anello. Resisti quarantacinque secondi fino all’alba; tre colpi spengono la lanterna.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Muoviti (o WASD)"
+    },
+    {
+      "keys": [
+        "Trascina"
+      ],
+      "action": "Sposta la lanterna con il dito o il mouse"
+    }
+  ],
+  "hud": {
+    "lantern": "Lanterna",
+    "dawnIn": "Alba tra",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "winTitle": "Spunta l’alba",
+    "winDetail": {
+      "one": "La lanterna ha retto tutta la notte con {hp} vita su {count}.",
+      "many": "La lanterna ha retto tutta la notte con {hp} vite su {count}.",
+      "other": "La lanterna ha retto tutta la notte con {hp} vite su {count}."
+    },
+    "loseTitle": "Stanotte vince la luna",
+    "loseDetail": {
+      "one": "La lanterna si è spenta dopo {secs} secondo su {count}.",
+      "many": "La lanterna si è spenta dopo {secs} secondi su {count}.",
+      "other": "La lanterna si è spenta dopo {secs} secondi su {count}."
+    }
+  }
+}

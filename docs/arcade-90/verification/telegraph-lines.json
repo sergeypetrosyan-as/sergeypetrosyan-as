@@ -3,8 +3,8 @@
   "title": "Telegraph Lines",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:35:25.821Z",
-  "base": "built output",
+  "at": "2026-12-13T17:55:18.333Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/telegraph-lines/"
+      "detail": "http://localhost:5415/games/telegraph-lines/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1020,\"title\":\"Every town on the wire\",\"detail\":\"All 3 maps connected within budget.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1020,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":3}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Out of wire\",\"detail\":\"Map 1: 22 left but 30 needed to link the rest.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\",\"params\":{\"map\":1,\"funds\":22,\"need\":30}}"
     },
     {
       "name": "mobile first screen fits",

@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive: gece geçen bir 3D arcade yarış oyunu. Drift atarak rezervini doldur, takviyeyle üç rakibi geç ve Omurga'dan kestirme yap: kapıları yalnızca dolu bir araca açılan daha hızlı bir iç yol."
+  },
+  "a11y": {
+    "view": "Mystical Western Overdrive yarış görünümü",
+    "mainMenu": "Ana menü",
+    "pauseMenu": "Duraklatma menüsü",
+    "trackList": "Pist",
+    "profile": "Bir turun yükseklik profili"
+  },
+  "title": {
+    "tagline": "Rezervi yak. Omurga'dan kes.",
+    "hint": "W A S D ya da ok tuşlarıyla sür. Drift için Shift'i, takviye için B'yi basılı tut."
+  },
+  "menu": {
+    "start": "Yarışa başla",
+    "guide": "Nasıl sürülür",
+    "records": "Kişisel rekorlar"
+  },
+  "nav": {
+    "backToMenu": "Menüye dön"
+  },
+  "hud": {
+    "lapOf": "Tur {lap}/{total}",
+    "unitKmh": "km/sa",
+    "reserve": "Rezerv",
+    "boost": "Takviye",
+    "spineIn": "Omurga'dasın",
+    "spineOpen": "Omurga açık",
+    "spineSealedBelow": "Omurga kapalı: {pct} altı",
+    "nextGate": "sonraki kapı {dist} m",
+    "leader": "Lider",
+    "split": "Ara {n}",
+    "lapTime": "Tur {n}",
+    "go": "Bas!"
+  },
+  "messages": {
+    "spineHint": "Ortadaki ışıklı şerit Omurga'dır. Kapıları rezerv {pct} olunca açılır.",
+    "checkpoint": "Kontrol noktası {n}",
+    "lap": "Tur {n}",
+    "finalLap": "Son tur",
+    "finish": "Bitiş",
+    "spineSealed": "Omurga kapalı. Önce rezervini doldur."
+  },
+  "announce": {
+    "start": {
+      "one": "{track}. {count} tur. Hazırlan.",
+      "other": "{track}. {count} tur. Hazırlan."
+    },
+    "checkpoint": {
+      "one": "Kontrol noktası {n}, {seconds} saniye",
+      "other": "Kontrol noktası {n}, {seconds} saniye"
+    },
+    "lap": {
+      "one": "Tur {done} tamamlandı, {seconds} saniye. Tur {next}.",
+      "other": "Tur {done} tamamlandı, {seconds} saniye. Tur {next}."
+    },
+    "finish": "Yarışı bitirdin. Sıra: {pos}.",
+    "position": "Sıra {pos}/{total}",
+    "gateOpen": "Omurga kapısı açık.",
+    "gateSealed": "Omurga kapısı kapalı. Rezerv çok düşük.",
+    "results": "Sonuçlar. Sıra: {pos}. Toplam süre: {time}."
+  },
+  "notice": {
+    "dismiss": "Kapat",
+    "glLost": "Tarayıcı grafikleri kesintiye uğrattı. Yeniden yüklemesi bekleniyor. Bir şey olmazsa sayfayı yenile.",
+    "glRestored": "Grafikler geri geldi.",
+    "no3d": "3D görünüm bu cihazda başlatılamadı.",
+    "noWebgl": "Bu tarayıcıda WebGL kullanılamıyor.",
+    "fallback2d": "{reason} Basitleştirilmiş 2D görünümü görüyorsun. Tam 3D grafik için tarayıcı ayarlarından donanım hızlandırmayı aç, tarayıcıyı güncelle ve sayfayı yenile."
+  },
+  "touch": {
+    "steerLeft": "Sola",
+    "steerRight": "Sağa",
+    "drift": "Drift",
+    "boost": "Takviye",
+    "brake": "Fren",
+    "gas": "Gaz"
+  },
+  "setup": {
+    "heading": "Pist seç",
+    "trackMeta": "{km} km · {tagline}",
+    "profileCaption": "Bir turdaki yükseklik. Gölgeli bantlar Omurga bölgeleridir.",
+    "facts": {
+      "lapLength": "Tur uzunluğu",
+      "climb": "Tur başına tırmanış",
+      "gates": "Omurga kapıları",
+      "sharpest": "En keskin viraj"
+    },
+    "bend": {
+      "hairpin": "Firkete",
+      "tight": "Keskin",
+      "medium": "Orta",
+      "open": "Geniş"
+    },
+    "difficulty": "Zorluk",
+    "gateThreshold": "Omurga kapıları rezerv {pct} olunca açılır.",
+    "noBest": "Bu pistte ve bu zorlukta henüz kişisel rekor yok.",
+    "best": "Rekorun: yarış {race}, tur {lap}, en iyi sıra: {place}.",
+    "startOn": "Yarışı başlat: {track}"
+  },
+  "units": {
+    "km": "km",
+    "m": "m"
+  },
+  "ordinals": ["birinci", "ikinci", "üçüncü", "dördüncü"],
+  "tracks": {
+    "tagline": {
+      "halogen": "sahil boyunca ısınma turu",
+      "violet": "tepe mahallesinden dalış",
+      "meridian": "finans kanyonunda sürat koşusu"
+    },
+    "blurb": {
+      "halogen": "Geniş caddeler, yumuşak uzun virajlar ve ışıl ışıl uzun bir rıhtım. Omurga liman ışıklarının altından geçer.",
+      "violet": "Yol eski teraslar boyunca tırmanır ve birden düşer. Tepeler sonraki kapıyı saklar; rezervine göz kulak ol.",
+      "meridian": "Cam uçurumlar arasında gaza sonuna kadar basılan uzun düzlükler, ardından sert S virajlar. Omurga tek dürüst kestirmedir."
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "Gezinti",
+      "velocity": "Sürat",
+      "redline": "Kırmızı Çizgi"
+    },
+    "blurb": {
+      "cruise": "Affedici yol tutuşu, hızlı rezerv, sakin rakipler.",
+      "velocity": "Asıl yarış bu. Rakipler sıkı bastırır.",
+      "redline": "Kaygan yol tutuşu, yavaş rezerv, rakipler son sürat."
+    }
+  },
+  "guide": {
+    "controls": "Kontroller",
+    "keys": {
+      "accelerate": "Hızlan",
+      "brake": "Fren ve geri vites",
+      "steer": "Direksiyon",
+      "drift": "Drift",
+      "boost": "Takviye",
+      "sound": "Sesi aç/kapat"
+    },
+    "tips": {
+      "charge": "<b>Drift at, doldur.</b> Hızlıyken direksiyonu çevirirken Shift'i basılı tut. Kaymak ve temiz sürmek, hız göstergesinin altındaki rezerv göstergesini doldurur.",
+      "boost": "<b>Takviye onu harcar.</b> Düzlüklerde ve sollarken B'yi basılı tut. Gösterge hızla boşalır.",
+      "spine": "<b>Omurga'dan kes.</b> Ortadaki ışıklı şerit daha kısa ve daha hızlıdır. Kapısı, ona vardığında rezervin göstergedeki çentiği geçmişse açılır; kapalı kapı seni dışarı fırlatır ve hızının çoğunu alır.",
+      "barriers": "<b>Bariyerlerden uzak dur.</b> Banket seni yavaşlatır, duvarlar can yakar. Üç tur, her turda dört kontrol noktası."
+    }
+  },
+  "settings": {
+    "volume": "Ana ses",
+    "mute": "Tüm sesi kapat (M)",
+    "music": "Müzik",
+    "comfort": "Konfor",
+    "shake": "Çarpışmalarda kamera sarsıntısı",
+    "streaks": "Hız çizgileri",
+    "reduceFlash": "Yanıp sönmeyi azalt",
+    "highContrast": "Yüksek kontrastlı yol ve HUD",
+    "graphics": "Grafik kalitesi"
+  },
+  "quality": {
+    "name": {
+      "auto": "Otomatik",
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek"
+    },
+    "status": {
+      "low": "Düşük: parlama ve gölge yok, şehir daha seyrek. Eski ya da pil tasarrufundaki dizüstüler için.",
+      "medium": "Orta: parlama, araç gölgeleri ve şehrin çoğu. Çoğu dizüstü için hedeflenen ayar.",
+      "high": "Yüksek: daha keskin görüntü, yumuşak gölgeler, şehrin tamamı ve daha fazla sokak lambası."
+    },
+    "autoChose": "Otomatik ayar bu cihaz için şunu seçti: {level}. Kareler yavaşlarsa bir kademe düşer.",
+    "fallback2d": "WebGL kullanılamadığı için basitleştirilmiş 2D görünüm çalışıyor. Kalite seçenekleri için 3D görünüm gerekir."
+  },
+  "records": {
+    "erase": "Kişisel rekorları sil",
+    "confirm": "Bu cihazdaki tüm kişisel rekorlar silinsin mi? Bu işlem geri alınamaz.",
+    "confirmYes": "Sil",
+    "confirmNo": "Kalsın",
+    "table": {
+      "track": "Pist",
+      "difficulty": "Zorluk",
+      "bestRace": "En iyi yarış",
+      "bestLap": "En iyi tur",
+      "bestPlace": "En iyi sıra",
+      "races": "Yarışlar"
+    }
+  },
+  "pause": {
+    "heading": "Duraklatıldı",
+    "restart": "Yarışı yeniden başlat",
+    "quit": "Menüye çık"
+  },
+  "results": {
+    "placeBadge": "{place}.",
+    "finished": ["Birinci oldun", "İkinci oldun", "Üçüncü oldun", "Dördüncü oldun"],
+    "trackLine": "{track}, zorluk: {difficulty}, toplam {total}",
+    "table": {
+      "pos": "Sıra",
+      "driver": "Sürücü",
+      "time": "Süre",
+      "gap": "Fark"
+    },
+    "you": "{name} (sen)",
+    "winner": "Kazanan",
+    "yourLaps": "Turların",
+    "lap": "Tur {n}",
+    "bestTags": {
+      "race": "yarış süresi",
+      "lap": "tur süresi",
+      "place": "bitiş sırası"
+    },
+    "newBest": "Yeni kişisel rekor: {list}. En hızlı turun vurgulandı.",
+    "noNewBest": "Bu sefer yeni kişisel rekor yok. En hızlı turun vurgulandı.",
+    "raceAgain": "Tekrar yarış: {track}",
+    "nextTrack": "Sonraki pist: {track}"
+  },
+  "tutorial": {
+    "heading": "İlk gecen, Juno",
+    "steps": {
+      "drive": "Hızlanmak için <kbd>W</kbd> ya da <kbd>↑</kbd>, fren için <kbd>S</kbd> ya da <kbd>↓</kbd>, direksiyon için <kbd>A</kbd> <kbd>D</kbd> ya da oklar.",
+      "drift": "Drift atmak için dönerken <kbd>Shift</kbd>'i basılı tut. Drift rezerv göstergesini doldurur.",
+      "boost": "Takviye için <kbd>B</kbd>'yi basılı tut. Rezervi harcar.",
+      "spine": "Ortadaki ışıklı şerit <b>Omurga</b>'dır. Kapısı yalnızca rezervin göstergedeki çentiği geçtiğinde açılır."
+    },
+    "ok": "Menüye git"
+  },
+  "fatal": {
+    "heading": "Oyun başlatılamıyor",
+    "noView": "Sayfada oyun görünümü eksik. Tekrar denemek için sayfayı yenile.",
+    "noCanvas": "Bu tarayıcı oyunu çizemiyor: ne WebGL ne de Canvas 2D kullanılabiliyor. Güncel bir Chrome, Edge, Firefox ya da Safari dene.",
+    "failed": "Mystical Western Overdrive başlatılamadı. Sayfayı yenile; sorun sürerse ayrıntılar tarayıcı konsolunda."
+  },
+  "world": {
+    "spineOpen": "Omurga açık",
+    "spineExit": "Omurga çıkışı",
+    "sealedBelow": "Omurga kapalı: {pct} altı",
+    "gateSealed": "Kapalı, {pct} gerek",
+    "checkpoint": "Kontrol noktası {n}",
+    "transitLine": "{name} transit hattı",
+    "signWords": {
+      "motel": "MOTEL",
+      "diner": "LOKANTA",
+      "depot": "DEPO",
+      "oasis": "VAHA",
+      "assay": "TAHLİL",
+      "livery": "AHIR",
+      "saloon": "MEYHANE",
+      "star": "YILDIZ",
+      "comet": "KOMET",
+      "orbit": "YÖRÜNGE",
+      "mesa": "MESA",
+      "fuel": "YAKIT",
+      "inn": "HAN"
+    },
+    "signLines": ["Bütün gece açık", "Ay ışığında odalar", "Su ve yakıt", "Batıdaki son durak", "Mesa hattı"]
+  }
+}

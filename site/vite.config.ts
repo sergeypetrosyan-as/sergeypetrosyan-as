@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { GAMES } from './src/data/games';
@@ -44,6 +44,28 @@ function validateRegistry(): Plugin {
   };
 }
 
+/**
+ * The game registry (src/data/games.ts) is the English source for the cards; this keeps the
+ * `games` section of i18n/locales/hub/en.json identical to it so translators and the validator
+ * see exactly what the page renders. Runs on dev start and on every build.
+ */
+function syncHubEnglish(): Plugin {
+  const file = resolve(REPO_ROOT, 'i18n/locales/hub/en.json');
+  const sync = (): void => {
+    const en = JSON.parse(readFileSync(file, 'utf8'));
+    en.games = Object.fromEntries(GAMES.map((g) => [g.id, {
+      tagline: g.tagline,
+      description: g.description,
+      alt: g.thumbnailAlt,
+      genre: g.genre,
+      controls: (g.controls ?? []).map((c) => ({ keys: c.keys, action: c.action })),
+    }]));
+    const next = `${JSON.stringify(en, null, 2)}\n`;
+    if (readFileSync(file, 'utf8') !== next) writeFileSync(file, next);
+  };
+  return { name: 'mystical-western-arcade:sync-hub-english', buildStart: sync, configureServer: sync };
+}
+
 /** Injects the pre-rendered page and structured data; emits sitemap.xml. */
 function prerender(): Plugin {
   return {
@@ -86,7 +108,7 @@ function serveRepoGames(): Plugin {
 // (emptyOutDir is off; scripts/clean.mjs clears only arcade/assets).
 export default defineConfig({
   base: './',
-  plugins: [validateRegistry(), prerender(), serveRepoGames()],
+  plugins: [syncHubEnglish(), validateRegistry(), prerender(), serveRepoGames()],
   build: {
     outDir: REPO_ROOT,
     emptyOutDir: false,

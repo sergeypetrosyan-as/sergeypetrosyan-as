@@ -1,0 +1,46 @@
+{
+  "how": "Étudiez le hors-la-loi de l’affiche : chapeau, yeux, bouche, barbe et toute marque. Quand l’affiche est retirée, touchez le même homme parmi les sosies alignés.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Désigner le hors-la-loi"
+    },
+    {
+      "keys": [
+        "Prêt"
+      ],
+      "action": "Retirer l’affiche plus tôt"
+    }
+  ],
+  "hud": {
+    "poster": "Affiche",
+    "caught": "Arrêtés",
+    "mistakesLeft": "Erreurs permises"
+  },
+  "game": {
+    "ready": "Je l’ai mémorisé",
+    "wanted": "RECHERCHÉ",
+    "reward": "Récompense : {amount} $",
+    "suspect": "Suspect {n}",
+    "him": "C’est lui",
+    "study": "Étudiez le visage. L’affiche est retirée dans {sec} s.",
+    "which": "Lequel était sur l’affiche ?",
+    "right": "C’est bien le hors-la-loi.",
+    "wrong": "Mauvais homme. Le hors-la-loi est marqué d’une étoile.",
+    "winTitle": "Œil de lynx, marshal",
+    "winDetail": {
+      "one": "Vous avez reconnu {right} hors-la-loi sur {count}.",
+      "many": "Vous avez reconnu {right} hors-la-loi sur {count}.",
+      "other": "Vous avez reconnu {right} hors-la-loi sur {count}."
+    },
+    "loseTitle": "Le hors-la-loi s’enfuit",
+    "loseDetail": {
+      "one": "Vous avez désigné {count} hors-la-loi avant la deuxième erreur.",
+      "many": "Vous avez désigné {count} hors-la-loi avant la deuxième erreur.",
+      "other": "Vous avez désigné {count} hors-la-loi avant la deuxième erreur."
+    }
+  }
+}

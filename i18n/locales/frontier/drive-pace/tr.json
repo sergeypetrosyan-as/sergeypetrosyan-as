@@ -1,0 +1,78 @@
+{
+  "how": "Her sabah sürü için bir tempo seç: Yürüyüş, Tırıs ya da Zorlama. Hızlı gitmek daha çok mil kazandırır ama güç ve su tüketir; fırtına ve sıcak işi zorlaştırır. On günde pazarın mil taşına en az 70 baş hayvanla ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun",
+        "Tıkla"
+      ],
+      "action": "Günün temposunu seç"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Yürüyüş / Tırıs / Zorlama"
+    }
+  ],
+  "hud": {
+    "day": "Gün",
+    "herd": "Sürü"
+  },
+  "game": {
+    "day": "{day}. gün",
+    "gain": {
+      "one": "+{count} mil",
+      "other": "+{count} mil"
+    },
+    "cost": "güç {str}, su {water}",
+    "intro": "{goal}. mile {keep}+ baş hayvanla ulaş. Aşağıdaki sayılar her tempo için bugünün sonucunu gösterir.",
+    "log": {
+      "one": "{day}. gün: {pace}. {count} mil.",
+      "other": "{day}. gün: {pace}. {count} mil."
+    },
+    "winTitle": "Gün batmadan pazarda",
+    "winDetail": {
+      "one": "{count} baş hayvanla {miles} mil.",
+      "other": "{count} baş hayvanla {miles} mil."
+    },
+    "loseTitle": "Sürü yetişemedi",
+    "tooFew": {
+      "one": "Yalnızca {count} baş hayvan sağ kaldı; {keep} gerekiyordu.",
+      "other": "Yalnızca {count} baş hayvan sağ kaldı; {keep} gerekiyordu."
+    },
+    "tooSlow": {
+      "one": "{count} milin {miles} mili alındı; alıcılar gitti.",
+      "other": "{count} milin {miles} mili alındı; alıcılar gitti."
+    }
+  },
+  "pace": {
+    "walk": "Yürüyüş",
+    "trot": "Tırıs",
+    "push": "Zorlama"
+  },
+  "ground": {
+    "river": "Nehir",
+    "dry": "Kurak",
+    "pass": "Geçit"
+  },
+  "weather": {
+    "fair": "Açık",
+    "heat": "Sıcak",
+    "storm": "Fırtına"
+  },
+  "meter": {
+    "miles": "Mil /{goal}",
+    "herd": "Sürü",
+    "strength": "Güç",
+    "water": "Su"
+  },
+  "note": {
+    "stampede": "İzdiham -8.",
+    "tired": "Yorgun sürü -3.",
+    "collapse": "Çöküş -6.",
+    "thirst": "Susuzluk -10."
+  }
+}

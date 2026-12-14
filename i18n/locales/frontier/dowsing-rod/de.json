@@ -1,0 +1,33 @@
+{
+  "how": "Irgendwo im Boden liegt eine Quelle verborgen. Tippe ein Feld an, um es zu prüfen: Ein Ring zeigt, wie weit die Quelle von diesem Feld entfernt ist. Lass zwei oder drei Ringe sich kreuzen, um sie genau zu finden.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Feld prüfen"
+    }
+  ],
+  "hud": {
+    "probesLeft": "Proben"
+  },
+  "game": {
+    "probeCell": "Spalte {col}, Reihe {row} prüfen",
+    "warmth": {
+      "scorching": "Glühend",
+      "warm": "Warm",
+      "cool": "Kühl",
+      "cold": "Kalt"
+    },
+    "noteStart": "Tippe ein Feld an, um es zu prüfen. Ein Ring zeigt, wie weit die Quelle von diesem Feld entfernt ist.",
+    "noteCross": "Die Quelle liegt auf jedem Ring. Wo kreuzen sich die Ringe?",
+    "winTitle": "Wasser!",
+    "winDetail": {
+      "one": "Du hast die Quelle mit {count} Probe gefunden.",
+      "other": "Du hast die Quelle mit {count} Proben gefunden."
+    },
+    "loseTitle": "Der Brunnen bleibt trocken",
+    "loseDetail": "Die Quelle lag in Spalte {col}, Reihe {row}."
+  }
+}

@@ -1,6 +1,6 @@
 import { h } from '../core/dom';
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance } from '../core/types';
+import type { Ctx, I18nParams, Instance } from '../core/types';
 
 /** Fair Calendar: tap fair events onto your schedule. Events that overlap cannot both be kept. Lock in a schedule worth the quota. Three bad locks end the run. */
 const DAYS = 12, STRIKES = 3;
@@ -27,13 +27,15 @@ function greedy(evs: Ev[]): number {
 
 export default function fairCalendar(ctx: Ctx): Instance {
   let rand = makeRng(1);
-  let round = 0, strikes = 0, score = 0, quota = 0, evs: Ev[] = [], picked = new Set<number>(), msg = '', optMask = 0;
+  let round = 0, strikes = 0, score = 0, quota = 0, evs: Ev[] = [], picked = new Set<number>(), optMask = 0;
+  /** The feedback line as a translation key (+ params); null shows the hint. */
+  let msg: { key: string; params?: I18nParams } | null = null;
 
   const axis = h('div', { class: 'fc-axis', 'aria-hidden': 'true' }, Array.from({ length: DAYS }, (_, i) => h('span', null, i + 1)));
   const lanes = h('div', { class: 'fc-lanes' });
   const total = h('p', { class: 'mw-big fc-total', role: 'status' });
   const note = h('p', { class: 'mw-note', 'aria-live': 'polite' });
-  const lock = h('button', { class: 'mw-btn primary', type: 'button', 'data-lock': '', style: { width: '100%', minHeight: '52px' } }, 'Lock in schedule');
+  const lock = h('button', { class: 'mw-btn primary', type: 'button', 'data-lock': '', style: { width: '100%', minHeight: '52px' } }, ctx.text('game.lock'));
   const style = h('style', null, `
     .fc{width:100%;max-width:520px;display:flex;flex-direction:column;gap:8px;align-items:center}
     .fc-axis{width:100%;display:grid;grid-template-columns:repeat(${DAYS},1fr);color:var(--mw-ash);font:600 .68rem var(--mw-font-slab);text-align:center}
@@ -53,14 +55,14 @@ export default function fairCalendar(ctx: Ctx): Instance {
     const nl = Math.max(...evs.map((e) => e.lane)) + 1;
     lanes.replaceChildren(...Array.from({ length: nl }, (_, l) => h('div', { class: 'fc-lane' }, evs.filter((e) => e.lane === l).map((e) => {
       const on = picked.has(e.id), no = !on && !!blocker(e);
-      return h('button', { class: 'fc-ev' + (on ? ' on' : '') + (no ? ' no' : ''), type: 'button', 'data-ev': e.id, 'aria-pressed': on,
-        'aria-label': `Event ${letter(e.id)}, days ${e.s + 1} to ${e.e}, worth ${e.v}${on ? ', kept' : no ? ', collides' : ''}`,
+      const btn = h('button', { class: 'fc-ev' + (on ? ' on' : '') + (no ? ' no' : ''), type: 'button', 'data-ev': e.id, 'aria-pressed': on,
         style: { left: `${(e.s / DAYS) * 100}%`, width: `calc(${((e.e - e.s) / DAYS) * 100}% - 4px)`, marginLeft: '2px' }, onclick: () => toggle(e.id) },
       on ? '✓' : no ? '✕' : '', letter(e.id), h('small', null, e.v));
+      return ctx.bindAttr(btn, 'aria-label', on ? 'game.eventKept' : no ? 'game.eventClash' : 'game.event', { ev: letter(e.id), from: e.s + 1, to: e.e, value: e.v });
     }))));
-    total.textContent = `Value ${sum()} / quota ${quota}`;
-    note.textContent = msg || 'Tap an event to keep it. Overlapping events cannot both stay.';
-    ctx.hud('Fair', `${round + 1}/${ROUNDS.length}`); ctx.hud('Value', sum()); ctx.hud('Quota', quota); ctx.hud('Bad locks left', STRIKES - strikes);
+    ctx.bind(total, 'game.total', { value: sum(), quota });
+    if (msg) ctx.bind(note, msg.key, msg.params); else ctx.bind(note, 'game.hint');
+    ctx.hud('hud.fair', `${round + 1}/${ROUNDS.length}`); ctx.hud('hud.value', sum()); ctx.hud('hud.quota', quota); ctx.hud('hud.badLocks', STRIKES - strikes);
   }
   function newRound(): void {
     const R = ROUNDS[round];
@@ -73,14 +75,14 @@ export default function fairCalendar(ctx: Ctx): Instance {
       [...list].sort((a, c) => a.s - c.s).forEach((e) => { let l = ends.findIndex((x) => x <= e.s); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = e.e; e.lane = l; });
       evs = list; quota = q; optMask = b.mask; break;
     }
-    picked = new Set(); msg = ''; render();
+    picked = new Set(); msg = null; render();
   }
   function toggle(id: number): void {
     if (ctx.finished) return;
     const e = evs[id];
     if (picked.has(id)) picked.delete(id);
-    else { const b = blocker(e); if (b) { msg = `${letter(id)} collides with ${letter(b.id)}. Drop ${letter(b.id)} first.`; ctx.sfx('bad'); render(); return; } picked.add(id); }
-    msg = ''; ctx.sfx('tap'); render();
+    else { const b = blocker(e); if (b) { msg = { key: 'game.collides', params: { a: letter(id), b: letter(b.id) } }; ctx.sfx('bad'); render(); return; } picked.add(id); }
+    msg = null; ctx.sfx('tap'); render();
   }
   /** The one scoring action: lock the schedule in. */
   function lockIn(): void {
@@ -88,12 +90,12 @@ export default function fairCalendar(ctx: Ctx): Instance {
     const v = sum();
     if (v >= quota) {
       score += v; ctx.sfx('good');
-      if (round >= ROUNDS.length - 1) { render(); ctx.finish({ result: 'win', score: score - strikes * 50, title: 'The fair runs smoothly', detail: `You met every quota with ${STRIKES - strikes} bad locks to spare.` }); return; }
+      if (round >= ROUNDS.length - 1) { render(); ctx.finish({ result: 'win', score: score - strikes * 50, title: 'game.winTitle', detail: 'game.winDetail', params: { count: STRIKES - strikes } }); return; }
       round++; newRound(); return;
     }
-    strikes++; ctx.sfx('bad'); msg = `Only ${v} of ${quota}. Swap events for more value without overlap.`;
+    strikes++; ctx.sfx('bad'); msg = { key: 'game.short', params: { value: v, quota } };
     render();
-    if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'The fair falls flat', detail: `Fair ${round + 1}: the best schedule was worth ${best(evs).val}; you reached ${v}.` });
+    if (strikes >= STRIKES) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { fair: round + 1, best: best(evs).val, value: v } });
   }
   ctx.on(lock, 'click', () => lockIn());
 

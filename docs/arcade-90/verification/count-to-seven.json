@@ -3,8 +3,8 @@
   "title": "Count to Seven",
   "batch": 8,
   "ok": true,
-  "at": "2026-11-19T18:33:25.624Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:52.991Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/count-to-seven/"
+      "detail": "http://localhost:5407/games/count-to-seven/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"phase\":\"idle\",\"tries\":0,\"t\":0} -> {\"phase\":\"run\",\"tries\":0,\"t\":0.12}"
+      "detail": "{\"phase\":\"idle\",\"tries\":0,\"t\":0} -> {\"phase\":\"run\",\"tries\":0,\"t\":0.75}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"Born with a watch\",\"detail\":\"Average miss 0.00 s over 10 tries; the pass mark is 0.4 s.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1000,\"title\":\"game.winTitle\",\"detail\":\"game.summary\",\"params\":{\"avg\":\"0.00\",\"count\":10,\"pass\":\"0.4\"}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Time slipped by\",\"detail\":\"Average miss 4.50 s over 10 tries; the pass mark is 0.4 s.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.summary\",\"params\":{\"avg\":\"4.50\",\"count\":10,\"pass\":\"0.4\"}}"
     },
     {
       "name": "mobile first screen fits",

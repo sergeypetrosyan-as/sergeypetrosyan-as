@@ -1,0 +1,36 @@
+{
+  "how": "Hortumu yönlendir ve büyümek için senden küçük her şeyi yut. Kırmızı dikenli kayalardan kaç: onlar daha büyüktür ve seni parçalar. Rüzgâr dinmeden fırtına boyuna ulaş.",
+  "controls": [
+    {
+      "keys": [
+        "Sürükle",
+        "Dokun"
+      ],
+      "action": "Hortumu yönlendir"
+    },
+    {
+      "keys": [
+        "Ok tuşları",
+        "WASD"
+      ],
+      "action": "Yönlendir"
+    }
+  ],
+  "hud": {
+    "size": "Boyut",
+    "windLeft": "Kalan rüzgâr",
+    "seconds": "{n} sn",
+    "eaten": "Yutulan"
+  },
+  "game": {
+    "winTitle": "Bir fırtına doğdu",
+    "winSummary": {
+      "one": "{count} nesne yuttun ve fırtınaya dönüştün.",
+      "other": "{count} nesne yuttun ve fırtınaya dönüştün."
+    },
+    "tornTitle": "Rüzgâr söndü",
+    "tornSummary": "Daha büyük kayalar ve arabalar hortumu parçaladı.",
+    "calmTitle": "Rüzgâr dindi",
+    "calmSummary": "Fırtına boyuna ulaşamadan durgunluk geldi ({size}/{goal})."
+  }
+}

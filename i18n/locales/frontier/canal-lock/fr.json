@@ -1,0 +1,36 @@
+{
+  "how": "Touchez une vanne pour envoyer une unité d’eau vers le sas le moins rempli. La péniche ne peut passer que dans un sas voisin au même niveau d’eau. Menez-la jusqu’au dernier sas.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Ouvrir une vanne ou faire avancer la péniche"
+    }
+  ],
+  "hud": {
+    "canal": "Canal",
+    "movesLeft": "Coups restants"
+  },
+  "game": {
+    "chamber": "Sas {n}, eau {water} sur {cap}",
+    "chamberBarge": "Sas {n}, eau {water} sur {cap}, la péniche est ici",
+    "chamberSail": "Sas {n}, eau {water} sur {cap}, touchez pour y naviguer",
+    "goal": "arrivée",
+    "barge": "PÉNICHE",
+    "sail": "Avancer",
+    "valveEqual": "Vanne {n} : niveaux égaux",
+    "valveRight": "Vanne {n} : laisser l’eau couler à droite",
+    "valveLeft": "Vanne {n} : laisser l’eau couler à gauche",
+    "hint": "Les vannes envoient une unité d’eau vers le sas le moins rempli. La péniche ne passe qu’entre deux sas au même niveau.",
+    "winTitle": "La péniche est passée",
+    "winDetail": {
+      "one": "{count} canal franchi.",
+      "many": "Les {count} canaux sont franchis.",
+      "other": "Les {count} canaux sont franchis."
+    },
+    "loseTitle": "La péniche est bloquée",
+    "loseDetail": "Canal {canal} : vous êtes à court de coups."
+  }
+}

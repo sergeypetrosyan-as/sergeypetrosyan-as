@@ -1,0 +1,42 @@
+{
+  "how": "Balayez une corde, ou appuyez sur son numéro, pour la couper. La lanterne se balance sur celles qui restent. Calez votre dernière coupe pour qu’elle tombe dans la coupe de la lampe. Trois lanternes pour trois cours ; les étoiles rapportent des points bonus.",
+  "controls": [
+    {
+      "keys": [
+        "Balayer",
+        "Toucher la corde"
+      ],
+      "action": "Couper une corde"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Couper la corde par son numéro"
+    }
+  ],
+  "hud": {
+    "yard": "Cour",
+    "lanterns": "Lanternes"
+  },
+  "game": {
+    "lamp": "LAMPE",
+    "lit": "Allumée !",
+    "lost": "Une de perdue",
+    "winTitle": "La lampe est allumée",
+    "winDetail": {
+      "one": "Les {yards} cours terminées, avec {count} lanterne en réserve.",
+      "many": "Les {yards} cours terminées, avec {count} lanternes en réserve.",
+      "other": "Les {yards} cours terminées, avec {count} lanternes en réserve."
+    },
+    "loseTitle": "Plus de lanternes",
+    "loseDetail": "La dernière lanterne a été perdue dans la cour {yard}."
+  },
+  "pad": {
+    "cut1": "Couper 1",
+    "cut2": "Couper 2",
+    "cut3": "Couper 3"
+  }
+}

@@ -1,0 +1,1433 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — Le registre du long jusant",
+    "description": "TIDEWRIT — Le registre du long jusant. Un drame économique en 3D et en monde ouvert sur un plateau de marées où la mer est l'horloge, la carte et l'argent."
+  },
+  "units": {
+    "metres": "{n} m",
+    "metresPerHour": "{n} m/h"
+  },
+  "time": {
+    "when": "jour {day}, {clock}",
+    "notSoon": "pas de sitôt",
+    "spanHours": "{h} h {m}",
+    "spanMinutes": "{m} minutes"
+  },
+  "goods": {
+    "salt": {
+      "name": "Sel de saumure",
+      "unit": "sac",
+      "blurb": "Ratissé dans les œillets au jusant. La plus vieille exportation du Plateau.",
+      "amount": {
+        "one": "{count} sac de sel de saumure",
+        "many": "{count} de sacs de sel de saumure",
+        "other": "{count} sacs de sel de saumure"
+      },
+      "units": {
+        "one": "{count} sac",
+        "many": "{count} de sacs",
+        "other": "{count} sacs"
+      }
+    },
+    "kelp": {
+      "name": "Varech de Greenline",
+      "unit": "balle",
+      "blurb": "Coupé sur les bancs bas. Farine, combustible et cendre à verre.",
+      "amount": {
+        "one": "{count} balle de varech",
+        "many": "{count} de balles de varech",
+        "other": "{count} balles de varech"
+      },
+      "units": {
+        "one": "{count} balle",
+        "many": "{count} de balles",
+        "other": "{count} balles"
+      }
+    },
+    "fish": {
+      "name": "Poisson de dérive",
+      "unit": "caisse",
+      "blurb": "Pris au filet sur le flot. Ça ne coupe l'appétit de personne.",
+      "amount": {
+        "one": "{count} caisse de poisson de dérive",
+        "many": "{count} de caisses de poisson de dérive",
+        "other": "{count} caisses de poisson de dérive"
+      },
+      "units": {
+        "one": "{count} caisse",
+        "many": "{count} de caisses",
+        "other": "{count} caisses"
+      }
+    },
+    "bread": {
+      "name": "Miche de varech",
+      "unit": "miche",
+      "blurb": "Ce que mangent vraiment les Basses Rangées.",
+      "amount": {
+        "one": "{count} miche de varech",
+        "many": "{count} de miches de varech",
+        "other": "{count} miches de varech"
+      },
+      "units": {
+        "one": "{count} miche",
+        "many": "{count} de miches",
+        "other": "{count} miches"
+      }
+    },
+    "oil": {
+      "name": "Huile à lampe",
+      "unit": "flasque",
+      "blurb": "Fondue à partir de la pêche. Les nuits sont longues sur l'eau.",
+      "amount": {
+        "one": "{count} flasque d'huile à lampe",
+        "many": "{count} de flasques d'huile à lampe",
+        "other": "{count} flasques d'huile à lampe"
+      },
+      "units": {
+        "one": "{count} flasque",
+        "many": "{count} de flasques",
+        "other": "{count} flasques"
+      }
+    },
+    "timber": {
+      "name": "Bois de pilotis",
+      "unit": "poutre",
+      "blurb": "Rien ne pousse ici. Chaque poteau arrive par bateau.",
+      "amount": {
+        "one": "{count} poutre de bois de pilotis",
+        "many": "{count} de poutres de bois de pilotis",
+        "other": "{count} poutres de bois de pilotis"
+      },
+      "units": {
+        "one": "{count} poutre",
+        "many": "{count} de poutres",
+        "other": "{count} poutres"
+      }
+    },
+    "glass": {
+      "name": "Verre de saumure",
+      "unit": "plaque",
+      "blurb": "Sel et cendre de varech, cuits jusqu'au vert. Les navires viennent exprès.",
+      "amount": {
+        "one": "{count} plaque de verre de saumure",
+        "many": "{count} de plaques de verre de saumure",
+        "other": "{count} plaques de verre de saumure"
+      },
+      "units": {
+        "one": "{count} plaque",
+        "many": "{count} de plaques",
+        "other": "{count} plaques"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Bourse de Sluicegate",
+    "cellar": "Cave de la Bourse",
+    "bank": "La Banque de l'Écluse",
+    "reevehall": "Hôtel du Prévôt des marées",
+    "glassworks": "Verrerie d'Emberwell",
+    "emberwellKilns": "Fours d'Emberwell",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "Cour des Porteurs",
+    "town1": "Maison Halloran",
+    "town2": "Kiln Row",
+    "town3": "Logis des Commis",
+    "town4": "Maison du Prévôt",
+    "deepdock": "Quai Halloran",
+    "tavern": "The Slack Water",
+    "row1": "Basses Rangées, nº 1",
+    "row2": "Basses Rangées, nº 2",
+    "row3": "Basses Rangées, nº 3",
+    "row4": "Basses Rangées, nº 4",
+    "row5": "Basses Rangées, nº 5",
+    "row6": "Basses Rangées, nº 6",
+    "row7": "Basses Rangées, nº 7",
+    "row8": "Basses Rangées, nº 8",
+    "emptySuffix": "(vide)",
+    "vask": "La maison Vask",
+    "quay": "Quai des Basses Rangées",
+    "quayshed": "Hangar du Quai",
+    "driftquay": "Quai de dérive",
+    "kelpbeds": "Hangars de Greenline",
+    "yard": "Cour des Sauniers",
+    "yardshed": "Grenier à sel de la Cour",
+    "cot1": "Cabane de sauniers est",
+    "cot2": "Cabane de sauniers ouest",
+    "saltworks": "Œillets de la Coopérative",
+    "mottpans": "Œillets Mott",
+    "manor": "Manoir Mott",
+    "light": "Le phare de Drycrown",
+    "hulk": "Le Ponton"
+  },
+  "firms": {
+    "combine": {
+      "name": "Coopérative des Sauniers",
+      "blurb": "Une coopérative de sauniers qui possèdent leurs œillets en commun."
+    },
+    "mott": {
+      "name": "Œillets Mott",
+      "blurb": "Les salines de la banque elle-même, louées œillet par œillet."
+    },
+    "kelpers": {
+      "name": "Coupeurs de Greenline",
+      "blurb": "Ils partent à pied avec le jusant et coupent jusqu'à ce que l'eau leur prenne les genoux."
+    },
+    "drifters": {
+      "name": "Flottille de dérive des Basses Rangées",
+      "blurb": "Des bateaux plats posés sur la vase jusqu'à ce que la mer vienne les chercher."
+    },
+    "halloran": {
+      "name": "Halloran Hauturier",
+      "blurb": "Un bateau de famille avec une quille, autrement dit des ambitions."
+    },
+    "glass": {
+      "name": "Verrerie d'Emberwell",
+      "blurb": "Les fours qui changent le sel du Plateau en quelque chose que le monde veut bien payer."
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "Des miches à la farine de varech, sorties du four avant la première cloche."
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "Huile à lampe, suif, et l'odeur qui va avec."
+    },
+    "carriers": {
+      "name": "Porteurs de la Chaussée",
+      "blurb": "Ils achètent là où c'est bon marché et arrivent là où c'est cher, si la marée le permet."
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "Nommée d'après le quart d'heure où la mer ne fait absolument rien."
+    },
+    "bank": {
+      "name": "La Banque de l'Écluse",
+      "blurb": "Gardienne du Barrage, émettrice des bons, propriétaire de la moitié des Basses Rangées."
+    },
+    "reeve": {
+      "name": "L'Hôtel du Prévôt des marées",
+      "blurb": "Dîmes, tables des marées et entretien de la digue."
+    },
+    "undertow": {
+      "name": "Le Ressac",
+      "blurb": "Pas de dîme, pas de questions, pas de reçus. Joignable quand la mer le permet."
+    }
+  },
+  "owners": {
+    "player": "Vous",
+    "bank": "La Banque de l'Écluse",
+    "reeve": "Le Prévôt des marées",
+    "public": "Petits porteurs"
+  },
+  "roles": {
+    "combineForeman": "Contremaître de la Coopérative",
+    "raker": "Saunier",
+    "panBoiler": "Bouilleur de sel",
+    "panOverseer": "Surveillant des œillets",
+    "kelpMaster": "Maître varechier",
+    "cutter": "Coupeur",
+    "fleetSkipper": "Patron de flottille",
+    "netter": "Ramendeur",
+    "deckhand": "Matelot",
+    "boatOwner": "Armateur",
+    "mate": "Second",
+    "glassmaster": "Maître verrier",
+    "blower": "Souffleur",
+    "kilnHand": "Fournier",
+    "ashBurner": "Brûleur de cendre",
+    "baker": "Boulanger",
+    "ovenHand": "Mitron",
+    "deliveryBoy": "Garçon livreur",
+    "chandler": "Chandelier",
+    "renderer": "Fondeur de suif",
+    "headCarrier": "Chef porteur",
+    "carrier": "Porteur",
+    "tavernKeeper": "Tavernier",
+    "potGirl": "Servante",
+    "governor": "Gouverneur de la Banque",
+    "ledgerClerk": "Commis aux registres",
+    "teller": "Caissier",
+    "tideReeve": "Prévôt des marées",
+    "lightkeeper": "Gardien de phare",
+    "broker": "Courtier du Ponton",
+    "lookout": "Guetteur"
+  },
+  "goals": {
+    "buyHouse": "racheter la maison sous le nez du propriétaire",
+    "keelBoat": "un bateau à quille, un jour",
+    "daughter": "voir sa fille apprentie à la verrerie",
+    "oweNobody": "ne rien devoir à personne d'ici la prochaine longue lune",
+    "stall": "un étal à la Bourse",
+    "dryFloor": "un plancher sec, la plupart du temps",
+    "leave": "quitter le Plateau avant que les genoux lâchent",
+    "outEarn": "gagner plus que les voisins, et qu'ils le sachent",
+    "quietWinter": "un hiver tranquille",
+    "payBoat": "finir de payer le bateau",
+    "brother": "sortir son frère des livres de la banque"
+  },
+  "traits": {
+    "frugal": "économe",
+    "proud": "fier",
+    "warm": "chaleureux",
+    "sly": "rusé",
+    "anxious": "inquiet"
+  },
+  "memory": {
+    "honouredOldNote": "a honoré un vieux billet",
+    "honoured": "a honoré un billet",
+    "dishonoured": "a laissé protester un billet",
+    "delivered": "a livré",
+    "letDown": "les a laissés tomber",
+    "lentMoney": "a prêté de l'argent",
+    "repaid": "a remboursé",
+    "gift": "un cadeau",
+    "raisedRent": "a augmenté le loyer",
+    "easedRent": "a baissé le loyer",
+    "mendedRoof": "a réparé le toit",
+    "damp": "l'humidité",
+    "raisedWages": "a augmenté les salaires",
+    "cutWages": "a baissé les salaires",
+    "gaveWork": "a donné du travail",
+    "heardWell": "a entendu du bien de vous",
+    "boughtDeed": "a acheté le titre"
+  },
+  "results": {
+    "noDeal": "{place} ne fait pas commerce de {goodLower}.",
+    "satchelFull": "Votre besace est pleine.",
+    "nothingLeft": "Plus rien sur les étals.",
+    "notEnoughCoin": "Pas assez d'espèces.",
+    "bought": "Acheté {units} pour {cost} marcs.",
+    "notEnoughScrip": "Pas assez de bons au cours du jour.",
+    "paperRefused": "Le marchand ne prendra pas autant de votre papier.",
+    "boughtScrip": "Acheté {units} pour {scrip} bons (valeur {worth}).",
+    "boughtPaper": "Acheté {units} contre un billet de {face} marcs, à trois jours.",
+    "noneToSell": "Vous n'avez rien à vendre.",
+    "dealerBroke": "Le marchand n'a plus d'espèces.",
+    "sold": "Vendu {units} pour {revenue} marcs.",
+    "harvested": "+{amount}",
+    "notLending": "La Banque ne prête pas tant qu'il y a la queue au guichet.",
+    "overLimit": "La Banque vous avancera {limit} au plus.",
+    "tooSmall": "Trop peu pour valoir l'encre.",
+    "borrowed": {
+      "one": "Le commis vous compte {amount} en bons de l'Écluse, à rendre dans {count} jour.",
+      "many": "Le commis vous compte {amount} en bons de l'Écluse, à rendre dans {count} de jours.",
+      "other": "Le commis vous compte {amount} en bons de l'Écluse, à rendre dans {count} jours."
+    },
+    "noLoan": "Aucun prêt de ce genre.",
+    "repayInScrip": "Les prêts se remboursent en bons. Achetez-en d'abord au guichet.",
+    "loanCleared": "Prêt soldé. Le commis raye votre nom de la page.",
+    "repaid": "Remboursé {scrip} bons.",
+    "noScrip": "Vous n'avez aucun bon.",
+    "windowShutToday": "« Le guichet est fermé pour aujourd'hui. » La nouvelle va circuler.",
+    "scripToCoin": "{scrip} bons → {coin} marcs.",
+    "noCoin": "Vous n'avez pas d'espèces.",
+    "coinToScrip": "{coin} marcs → {scrip} bons.",
+    "noCoinDeposit": "Vous n'avez pas d'espèces à déposer.",
+    "windowShut": "Le guichet est fermé.",
+    "deposited": "Déposé {amount} marcs.",
+    "nothingDeposited": "Rien en dépôt.",
+    "cannotPayOut": "La Banque ne peut pas vous payer aujourd'hui.",
+    "withdrew": "Retiré {amount} marcs.",
+    "lienAlreadyCleared": "L'hypothèque est déjà levée.",
+    "lienNeedCoin": "Il vous faut {amount} marcs en espèces. Pour cela, la Banque ne prend pas ses propres bons.",
+    "lienCleared": "L'hypothèque est levée.",
+    "noHouse": "Aucune maison de ce nom.",
+    "nobodySelling": "Personne n'en vend autant.",
+    "needMarks": "Il vous faut {amount} marcs.",
+    "sharesHeld": "Vous détenez maintenant {pct} % de {place}.",
+    "notThatMany": "Vous n'en détenez pas autant.",
+    "noBuyers": "Aucun acheteur à la corbeille aujourd'hui.",
+    "sharesSold": "Vendu {pct} % pour {amount} marcs.",
+    "needMajority": "Il faut la majorité pour fixer le salaire.",
+    "wageLean": "{place} paie désormais des salaires maigres.",
+    "wageFair": "{place} paie désormais des salaires corrects.",
+    "wageGenerous": "{place} paie désormais des salaires généreux.",
+    "stillTrading": "Cette maison est toujours en activité.",
+    "reopenCost": "Rouvrir {place} demande {amount} marcs de fonds de roulement.",
+    "reopened": "Vous possédez 70 % de {place}.",
+    "notForSale": "Pas à vendre.",
+    "neverForSale": "Ce n'est à vendre à aucun prix que vous puissiez nommer.",
+    "deedCost": "Le titre coûte {amount} marcs en espèces.",
+    "deedSigned": "Titre signé : {place}.",
+    "notYourDeed": "Ce titre n'est pas à vous.",
+    "lienFirst": "La Banque a une hypothèque sur cette maison. Levez-la d'abord.",
+    "bankNotBuying": "La Banque n'achète pas de biens aujourd'hui.",
+    "plotSold": "{place} vendu à la Banque pour {amount} marcs.",
+    "alreadySound": "Solide comme au jour où on l'a dressée.",
+    "waitForWater": "Attendez que l'eau se retire.",
+    "repairTimber": "Les réparations demandent {amount} dans votre besace.",
+    "repairLabour": "La main-d'œuvre coûtera {amount} marcs.",
+    "repaired": "{place} est de nouveau solide.",
+    "noCoverWet": "La Banque n'assure pas une maison déjà sous l'eau.",
+    "noCover": "La Banque ne souscrit aucune assurance.",
+    "coverWritten": "Assurance inondation souscrite : {premium} marcs par jour à la cote actuelle.",
+    "coverCancelled": "Assurance résiliée.",
+    "noRentThere": "Vous ne pouvez pas fixer le loyer ici.",
+    "rentSet": "Le loyer de {place} est désormais de {rent} par jour.",
+    "noStore": "Vous n'avez pas de réserve ici.",
+    "loftFull": "Rien à ranger, ou le grenier est plein.",
+    "stored": "Rangé : {amount}.",
+    "nothingToTake": "Rien à prendre, ou votre besace est pleine.",
+    "took": "Pris : {amount}.",
+    "noVaskPaper": "Ils n'ont aucun papier Vask.",
+    "noteTooDear": "Le billet est de {amount} marcs. Vous ne les avez pas.",
+    "oldNotePaid": "Le billet est payé. On le plie une fois et on vous le rend.",
+    "noNote": "Aucun billet de ce genre.",
+    "noteRedeemed": "Billet remboursé avant terme. Ça se remarque.",
+    "notThatMuchCoin": "Vous n'avez pas autant d'espèces.",
+    "lent": "Prêté {amount} marcs à {name} ; {owed} à rendre dans trois jours.",
+    "noneToGive": "Vous n'avez rien à donner.",
+    "gifted": "{name} accepte : {goodLower}.",
+    "jobGone": "Ce travail n'est plus disponible.",
+    "needGoods": "Il vous faut {amount}.",
+    "delivered": "Livré. {name} paie {amount} marcs.",
+    "jobTaken": "Accepté : {amount} pour {place}.",
+    "noBed": "Il n'y a nulle part où s'allonger ici.",
+    "roomCost": "Une chambre coûte {amount} marcs.",
+    "wokeMaking": "Vous vous réveillez à {clock} le jour {day}. La mer est à {level} et elle monte.",
+    "wokeFalling": "Vous vous réveillez à {clock} le jour {day}. La mer est à {level} et elle descend.",
+    "saveUnreadable": "Cette sauvegarde est illisible."
+  },
+  "news": {
+    "weatherBreaking": "Le temps se lève. La surcote quitte l'eau.",
+    "stormWarning": "Le baromètre chute. Le Prévôt annonce une surcote de {surge} m par-dessus la marée.",
+    "overSill": "La mer a passé le seuil à {place}.",
+    "coverPays": "L'assurance inondation de {place} verse {amount} marcs.",
+    "bankQueue": "Il y a la queue au guichet de la Banque de l'Écluse. Les gens veulent des espèces contre leurs bons.",
+    "queueGone": "La queue à la Banque est rentrée chez elle. Les bons circulent de nouveau.",
+    "bankShut": "La Banque de l'Écluse a fermé son guichet. Les dépôts sont amputés.",
+    "bankShutLoss": "La Banque de l'Écluse a fermé son guichet. Les dépôts sont amputés ; vous perdez {amount} marcs.",
+    "bankReopens": "La Banque de l'Écluse rouvre sous le sceau du Prévôt.",
+    "shipTrades": "Un navire marchand franchit le Barrage : bois débarqué, {amount} marcs de verre et de sel embarqués.",
+    "shipTooDear": "Un navire marchand débarque du bois mais trouve les prix du Plateau trop chers et repart à moitié vide.",
+    "letGo": "{place} congédie {name}.",
+    "hired": "{name} prend une place chez {place}.",
+    "poached": "{name} quitte {from} pour un meilleur salaire chez {place}.",
+    "shoal": "Un banc de poissons entre dans la baie. Le Quai a du poisson jusqu'aux genoux.",
+    "strike": "La Coopérative des Sauniers pose les râteaux. Pas de sel des œillets communs avant demain soir.",
+    "fair": "Foire des vives-eaux : des lampes sur chaque passerelle, et personne ne compte les miches.",
+    "bankrupt": "{place} fait faillite. La Banque garde ce qui reste.",
+    "titheUp": "Le Prévôt emprunte à la Banque et porte la dîme à {pct} %.",
+    "titheDown": "L'Hôtel du Prévôt est à flot. La dîme redescend à {pct} %.",
+    "loanPastDue": "Un de vos prêts est échu. La Banque ajoute sa pénalité et prend note de vous.",
+    "noteDishonoured": "Un billet portant votre nom a été présenté et n'a pas été payé. Les gens l'apprendront.",
+    "partPaid": "{name} n'a pu vous payer que {amount} de sa dette et demande deux jours de plus.",
+    "paidBack": "{name} vous a remboursé intégralement.",
+    "coverLapses": "L'assurance inondation de {place} expire : la prime n'a pas été payée.",
+    "lienForeclosed": "L'hypothèque est échue et impayée. La maison Vask appartient désormais à la Banque, et vous en êtes la locataire.",
+    "missedDelivery": "Vous avez manqué la livraison pour {name}.",
+    "lienPaid": "L'hypothèque sur la maison Vask est entièrement payée. Le titre est à vous, net.",
+    "reopens": "{place} rouvre sous une nouvelle direction : la vôtre.",
+    "deedHeld": "Vous détenez le titre de {place}.",
+    "oldNoteHonoured": "Vous avez honoré un billet Vask mort que détenait {name}. On en parle.",
+    "movedIn": "{names} emménagent au nº 8 des Basses Rangées. Il y a une lampe à la fenêtre pour la première fois depuis un an.",
+    "drownedSeen": "Le bruit court sur le Quai qu'on a vu une Vask dans le Quartier noyé, au plus bas du jusant.",
+    "gatesOpen": "Les vannes du Barrage sont ouvertes au flot. Les Basses Rangées ne seront pas noyées à ces vives-eaux, et le papier gagé sur des maisons noyées ne vaut soudain plus grand-chose.",
+    "weirHeld": "Une Vask tient le Barrage. Les vannes suivent l'ancien règlement, les péages sont dus au détenteur et le papier Vask circule comme des espèces.",
+    "gatesSold": "La Banque annonce des « améliorations du régime des vannes ». L'assurance inondation dans les Basses Rangées coûtera plus cher à ces vives-eaux."
+  },
+  "story": {
+    "pageFound": "Page du registre trouvée : {title}",
+    "newChapter": "Nouveau chapitre : {title}",
+    "favourAsked": "Un service demandé : {title}",
+    "chapterClosed": "Chapitre clos : {title}",
+    "favourDone": "Service rendu : {title}"
+  },
+  "map": {
+    "deliver": "Livrer {amount}",
+    "home": "Chez soi",
+    "mudskate": "Votre luge à vase",
+    "weir": "Le Barrage",
+    "lowRows": "Les Basses Rangées",
+    "flats": "Les Vasières",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "seuil {sill}",
+    "legend": {
+      "sea": "Mer aujourd'hui à {level}",
+      "tidal": "Terrain que prend la marée",
+      "mine": "Vos titres",
+      "wet": "Inondé en ce moment",
+      "mark": "Le registre indique ici",
+      "north": "Le nord en haut. Les routes en pointillés sont submersibles."
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "Une maison sur pilotis",
+      "summary": "Votre mère, Tamsin Vask, est morte. Elle vous a laissé une maison au-dessus de la vase dans les Basses Rangées, et la dette qui pèse dessus.",
+      "objectives": [
+        "Trouver la maison Vask au bout est de la passerelle des Basses Rangées",
+        "Lire l'avis sur le poteau du titre, au pied de sa passerelle",
+        "Parler à la commis aux registres de la Banque de l'Écluse, en ville (de jour)"
+      ]
+    },
+    "m2": {
+      "title": "Premier jusant",
+      "summary": "Ici, tout se gagne à basse mer. La Coopérative des Sauniers laisse les étrangers glaner les œillets communs, à condition de traverser la Chaussée avant que la mer ne la ferme.",
+      "objectives": [
+        "Traverser la Chaussée et parler à Harrow Tem à la Cour des Sauniers",
+        "Ratisser 6 sacs de sel dans les œillets tant qu'ils sont à sec",
+        "Vendre du sel sur n'importe quel marché",
+        "Raconter à Harrow comment ça s'est passé"
+      ]
+    },
+    "m3": {
+      "title": "Un nom qui vaille quelque chose",
+      "summary": "Sur le Plateau, n'importe qui peut émettre des billets comme une banque, si quelqu'un veut bien les prendre. Les vôtres s'échangent pour trois sous, parce que ceux de votre mère n'ont pas été payés. Cela peut changer, un billet à la fois.",
+      "objectives": [
+        "Honorer un des vieux billets de votre mère (demandez à ceux qui l'ont connue)",
+        "Acheter quelque chose au marché avec un billet à votre nom (paiement : papier)",
+        "Voir un de vos billets payé, à l'échéance ou plus tôt à la Banque",
+        "Reparler à Odalys Brenn"
+      ]
+    },
+    "m4": {
+      "title": "Ce que montre la basse mer",
+      "summary": "La mer a pris un quartier de la vieille ville. Il ne sort de l'eau qu'au plus bas d'un jusant de vives-eaux : un court moment, deux fois par jour, deux ou trois jours sur sept. Votre mère y gardait ses vrais livres.",
+      "objectives": [
+        "Attendre un jusant de vives-eaux (l'Almanach les indique) et atteindre le Quartier noyé",
+        "Trouver l'ancien comptoir Vask et ouvrir le coffre"
+      ]
+    },
+    "m5": {
+      "title": "Le registre des vannes",
+      "summary": "Un tiers du Barrage est à vous par acte. Quoi que la Banque ait fait des vannes, elle l'a noté : les banques le font toujours. La galerie traverse le cœur de la digue.",
+      "objectives": [
+        "Entrer dans la galerie du Barrage par la porte au bout ouest de la digue",
+        "Lire le registre des vannes à côté du pupitre",
+        "Décider à qui le dire : Harrow Tem, le Prévôt Pell Arrow, Sabe Quill, ou le gouverneur Mott en personne"
+      ]
+    },
+    "m6": {
+      "title": "À qui la marée",
+      "summary": "Trois leviers, six vannes et un acte qui dit que vous le pouvez. Quoi que vous fassiez au pupitre, tout le Plateau l'aura intégré dans ses prix au matin.",
+      "objectives": [
+        "Aller au pupitre des vannes dans la galerie du Barrage et choisir"
+      ]
+    },
+    "s1": {
+      "title": "De l'huile pour le phare",
+      "summary": "Wren Dask fait tourner le phare de Drycrown avec trois flasques par semaine quand il lui en faut quatre. Il a connu votre mère.",
+      "objectives": [
+        "Apporter 4 flasques d'huile à lampe à Wren Dask (il garde le phare du crépuscule au matin)"
+      ]
+    },
+    "s2": {
+      "title": "La farine de Maud",
+      "summary": "Le varech, c'est la farine des Basses Rangées, et la boulangerie en manque.",
+      "objectives": [
+        "Apporter 8 balles de varech à Maud Kettering"
+      ]
+    },
+    "s3": {
+      "title": "La maison vide",
+      "summary": "Le nº 8 des Basses Rangées est vide depuis que la Banque a mis dehors la dernière famille. Tobin Kettering connaît deux coupeurs qui loueraient un plancher sec.",
+      "objectives": [
+        "Acheter le titre du nº 8 des Basses Rangées",
+        "La réparer (bois et main-d'œuvre) jusqu'à ce qu'elle soit solide"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "Dernière écriture",
+      "where": "Dans la maison Vask",
+      "text": "Ione, si tu lis ceci, la maison est à toi, et ce qui pèse dessus aussi. N'aie pas honte des billets. Chacun d'eux était bon quand je l'ai écrit. Demande-toi qui y a gagné quand ils ont mal tourné. — T. V."
+    },
+    "p2": {
+      "title": "Les Pierres du Compte",
+      "where": "Sur la haute lande",
+      "text": "Neuf pierres, une pour chaque mètre de la plus haute marée qu'un vivant ait vue. Je les ai mesurées à l'échelle du Barrage. La neuvième pierre est neuve. Quelqu'un est très sûr que la mer va monter plus haut, et il en est sûr depuis six ans."
+    },
+    "p3": {
+      "title": "La citerne haute",
+      "where": "À la citerne de la lande",
+      "text": "La vieille jauge d'ici lit la vraie marée : aucune vanne entre cette eau et la lune. Je la relève à chaque vive-eau depuis deux ans. Les Basses Rangées sont inondées d'une main plus haut que cette jauge ne le dit. Une main, c'est la différence entre un plancher mouillé et une maison perdue."
+    },
+    "p4": {
+      "title": "Ce dont Wren se souvient",
+      "where": "Du gardien de phare",
+      "text": "« Ils peuvent saisir une maison, Wren. Ils ne peuvent pas saisir une marée. » Elle l'a dit la veille de sa mort, puis elle a dit : si ma fille vient un jour, dis-lui que j'ai gardé les vrais livres là où la Banque ne peut pas marcher."
+    },
+    "p5": {
+      "title": "Une miche à toute marée",
+      "where": "De Maud Kettering",
+      "text": "Un des billets de Tamsin, conservé à plat dans un livre de recettes. Pas en marcs : « Bon pour une miche à toute marée, en toute année. » Maud dit que la moitié des Rangées a mangé grâce à eux l'hiver où les œillets ont failli. La Banque a appelé ça une émission sans licence. Maud appelle ça le seul argent qui ait jamais voulu dire ce qu'il disait."
+    },
+    "p6": {
+      "title": "L'acte",
+      "where": "Le coffre du Quartier noyé",
+      "text": "« Sachent tous par les présentes qu'un tiers du Barrage, ses vannes, sa galerie et ses péages, revient au porteur Vask et aux héritiers de Vask, comme depuis que la pierre fut posée. » La Banque ne possède pas le Barrage. Elle le garde. Ce ne sont pas les mêmes mots."
+    },
+    "p7": {
+      "title": "Le registre des vannes",
+      "where": "La galerie du Barrage",
+      "text": "Six ans de vives-eaux. À chacune : VANNES FERMÉES AU FLOT, là où le règlement dit ouvertes. À côté de chacune : un numéro de maison des Basses Rangées, et « hypothèque exigée ». L'écriture est petite et exacte. C'est l'écriture qui vous a recopié la dette de votre mère le premier matin."
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "Laisser couler",
+      "text": "Vous abaissez les trois leviers. Sous vos pieds, les vannes remontent en grinçant dans la pierre et le port, pour la première fois en six ans, boit tout le flot.\n\nLes Basses Rangées auront encore les pieds mouillés. Elles ne perdront plus leurs planchers. Au matin, la queue au guichet de la Banque s'étire jusqu'aux marches de la Bourse : le papier gagé sur des maisons noyées ne vaut plus grand-chose quand les maisons cessent de se noyer.\n\nCe soir, la marée n'appartient à personne. Le registre reste ouvert : le Plateau est à vous, pour y vivre."
+    },
+    "hold": {
+      "title": "Garder la barre",
+      "text": "Vous réglez les vannes selon le règlement, verrouillez le pupitre et passez la clé à un cordon autour du cou, là où était celle de votre mère.\n\nUn tiers du Barrage est à vous par acte, et la main sur les leviers est la vôtre de fait. Les navires paieront leurs péages à une Vask. Vos billets passeront sur le Quai comme des espèces, parce que la mer elle-même se tient derrière eux.\n\nC'est exactement ce qu'aurait fait Aurel Mott. Il vous faudra décider, à chaque vive-eau, si vous êtes différente."
+    },
+    "sell": {
+      "title": "Le prix de Mott",
+      "text": "Vous posez l'acte sur le bureau du Gouverneur et il pose quinze cents marcs à côté, en espèces, comptés deux fois.\n\nLe registre des vannes part dans sa cheminée. Les vannes restent fermées au flot. Depuis ce matin, vous êtes l'une des personnes les plus riches du Plateau, et vous savez à la main près jusqu'où l'eau montera dans chaque maison des Basses Rangées.\n\nLes billets de votre mère étaient bons quand elle les a écrits. Vous découvrez qu'il vous en reste un, dans votre manteau."
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount} marcs",
+      "plusMarks": "+{amount} marcs",
+      "backIn3Days": "{amount} rendus sous 3 jours"
+    },
+    "common": {
+      "payNote": "Vous avez un des billets de ma mère. Je veux le payer.",
+      "payNoteThanks": "« Tamsin l'a écrit pour le pain d'un hiver. Je n'aurais jamais cru le voir honoré. »",
+      "haveYour": "J'ai vos {amount}.",
+      "onTheDay": "« Et le jour dit, en plus. »",
+      "lend": "Vous avez l'air à court. Je pourrais vous prêter {amount} marcs.",
+      "lendThanks": "« Je ne l'oublierai pas. Trois jours. »",
+      "work": "Et le travail ?",
+      "news": "Qu'est-ce qu'on raconte ?",
+      "giftBread": "Tenez, prenez une miche.",
+      "giftFish": "Tenez, prenez une caisse.",
+      "giftThanks": "« Je m'en souviendrai. »",
+      "bye": "Bonne marée.",
+      "stepBack": "Reculer.",
+      "leaveIt": "Laisser.",
+      "comeBackLower": "Revenir à un jusant plus bas.",
+      "closeIt": "Refermer.",
+      "notYet": "Pas encore.",
+      "leaveItThere": "Le laisser là."
+    },
+    "odalys": {
+      "askHouse": "Je suis Ione Vask. Je viens pour la maison de ma mère.",
+      "intro": "« La fille de Tamsin Vask. » Elle ne lève les yeux qu'une fois la ligne terminée. « Votre mère est morte en devant quatre cents marcs à cette Banque. La maison sur pilotis en est la garantie. L'hypothèque échoit à minuit le huitième jour, en espèces. Le Gouverneur ne prend pas ses propres bons pour les hypothèques. »\n\nElle tourne le registre pour que vous puissiez lire. L'écriture est petite et exacte.\n\n« Ses billets refont encore surface, vous savez. Du papier mort. Les gens les gardent dans un tiroir, comme on garde une dent. »",
+      "howFind": "Comment trouver quatre cents marcs en huit jours ?",
+      "howFindReply": "« Comme on trouve tout ici : à basse mer. Harrow Tem, à la Cour des Sauniers, laisse les étrangers glaner les œillets communs. Traversez la Chaussée tant qu'elle est à sec ; l'Almanach vous dira quand. Et, mademoiselle Vask : le sel est bon marché là où on le ratisse et cher là où on ne le ratisse pas. C'est la mer qui décide lequel est lequel. »",
+      "ifNot": "Et si je n'y arrive pas ?",
+      "ifNotReply": "« Alors la maison est à la Banque et vous en êtes la locataire, à quatre marcs par jour. Ce n'est pas le pire. La moitié des Basses Rangées vit ainsi. » Un silence. « C'est ainsi que vivra l'autre moitié aussi, tôt ou tard. »",
+      "paperAgain": "Les gens reprennent mon papier.",
+      "countingHouse": "« Je l'avais remarqué. Je remarque tout ce qui passe par ce guichet. » Elle rebouche sa plume. « Les billets de votre mère n'ont pas mal tourné par négligence, mademoiselle Vask. Ils ont mal tourné en une seule semaine, il y a six vives-eaux de printemps, et ensuite les livres qui auraient montré pourquoi sont restés introuvables.\n\nElle ne les gardait pas ici. Elle les gardait dans l'ancien comptoir Vask, dans le quartier que la mer a pris. Il émerge au plus bas d'un jusant de vives-eaux, et jamais autrement. Moi, je chercherais un coffre. Et je ne dirais pas au Gouverneur que j'ai cherché. »",
+      "why": "Pourquoi me dites-vous ça ?",
+      "whyReply": "« Parce que je suis commis aux registres, dit-elle, et que je ne supporte pas une comptabilité qui ne tombe pas juste. »",
+      "ledgerInHand": "J'ai le registre des vannes en main, Odalys.",
+      "confession": "Elle se tait le temps d'un souffle retenu.\n\n« Oui. J'ai tenu le faux livre parce qu'il me payait pour ça, et j'ai caché le vrai livre de votre mère parce que je n'ai pas pu me résoudre à le brûler. Et chaque printemps depuis, quand le papier Vask se vendait pour trois sous, je l'ai acheté. Tout ce que j'ai pu trouver. » Elle déverrouille un tiroir. Il est plein de billets de la main de votre mère. « Deux cents marcs de valeur faciale. Si le Barrage est à vous, ils valent plus que cette Banque. Je les ai toujours gardés pour vous. J'ai aussi toujours voulu être riche. À vous de décider lequel des deux j'obtiens. »",
+      "debt": "Alors c'est une dette que j'ai envers vous, comme une autre.",
+      "debtReply": "« Voilà qui parle en émettrice. » Elle sourit presque. « Payez-moi quand vous pourrez. Ou ne le faites pas, et voyez ce que les Rangées pensent d'une Vask qui fait défaut deux fois. »",
+      "watched": "Vous avez regardé ces maisons se noyer.",
+      "watchedReply": "« Je les ai comptées, dit-elle. C'est la seule chose que je sache faire. »",
+      "whoToTell": "Que ferez-vous quand je montrerai ceci à quelqu'un ?",
+      "whoToTellReply": "« Ce que les livres exigeront. Je commencerais par le Prévôt si vous voulez la loi, par Harrow Tem si vous voulez la justice, et par Sabe Quill si vous voulez de l'argent. Je ne commencerais pas par le Gouverneur, à moins d'avoir déjà décidé ce que vous valez. »"
+    },
+    "harrow": {
+      "glean": "La commis de la Banque dit que vous laissez glaner les étrangers.",
+      "gleanCustom": "« La commis de la Banque. » Il crache, proprement, par-dessus le bord des planches. « Ouais. Coutume des œillets communs : un étranger peut prendre dix sacs par jusant dans le coin est, et pas un de plus. On surveille, et on sait tous compter jusqu'à dix.\n\nAttends que les œillets soient à sec : les jalons là-bas sont gradués au mètre ; les œillets sèchent à peu près un demi-trait sous le rouge. Ensuite, ratisse. Garde la main dessus ; le sel ne saute pas tout seul dans le sac. Vends ici, ou porte-le en ville si la Chaussée est fermée depuis un moment : ils paient mieux ce qu'ils n'ont pas pu avoir. »",
+      "understood": "Dix sacs par jusant. Compris.",
+      "understoodReply": "« Ta mère avait une part dans ces œillets, autrefois. Avant. » Il retourne à son râteau. « Fais gaffe à l'eau derrière toi. Elle revient plus vite qu'elle n'est partie. »",
+      "raked": "J'ai ratissé. J'ai vendu. J'ai du sel dans les bottes.",
+      "rakedReply": "« Tu ratisses comme un commis. Mais tu ratisses. » Il désigne l'est du menton. « La vieille luge à vase de Tamsin pourrit sous ta maison depuis six ans. J'ai fait mettre un patin neuf par les gars ce matin. Elle glisse sur l'eau et sur la vase mouillée, et sur rien d'autre : pose-la sur du sec et tu la porteras. Elle est sur la grève sous ta passerelle. »",
+      "ledger": "Harrow. Regarde ça. Six ans de vives-eaux.",
+      "ledgerReply": "Il le lit deux fois, lentement, en remuant les lèvres. Puis il le referme tout doucement, comme quelque chose qui pourrait exploser. « Vingt-deux maisons. J'ai sorti les meubles de neuf d'entre elles. » Il regarde le Barrage. « Alors on les ouvre. Toutes. Que le port boive ce qu'il a été bâti pour boire. La Coopérative sera sur cette digue avec toi, petite. Va abaisser les leviers. »"
+    },
+    "pell": {
+      "ledger": "Prévôt. La Banque règle les vannes contre les Basses Rangées.",
+      "ledgerReply": "Il devient gris. « J'ai signé ces saisies. Chacune venait avec une table des marées en annexe, et la table était… Dieu. Elle était juste. Elle était juste parce qu'ils la rendaient juste. » Il redresse son manteau. « Je peux mettre les livres de la Banque sous scellés d'ici midi. Mais le règlement des vannes, c'est au détenteur du Barrage de le fixer, pas à moi. Si cet acte est valable, il vous revient. Réglez-les selon le règlement et tenez-les, et l'Hôtel vous soutiendra. »",
+      "whatDo": "Que fait vraiment un Prévôt des marées ?",
+      "whatDoReply": "« Il perçoit la dîme, {tithe} pour cent cette semaine, entretient la digue, verse l'aumône, et publie la table des marées sur laquelle s'écrivent tous les loyers, salaires et hypothèques. Si la table est fausse, tout est faux. Donc la table n'est jamais fausse. » Il le dit comme une prière."
+    },
+    "sabe": {
+      "ledger": "Combien ça vaut pour le Ressac ?",
+      "ledgerReply": "Sabe lit comme d'autres mangent. « Oh, c'est ravissant. C'est le cou du Gouverneur, d'une écriture soignée. » Une bourse tombe sur la planche entre vous. « Ça, c'est pour m'avoir laissé le lire en premier. Maintenant : un tiers du Barrage. Je connais des capitaines qui préféreraient payer leurs péages à une Vask plutôt qu'à une banque, et je sais lesquels transportent des cargaisons que le Prévôt ne voit jamais. Garde ce pupitre, Ione. Ouvre-le et tu seras une héroïne pendant une semaine. Garde-le et tu seras une maison. »",
+      "place": "Qu'est-ce que c'est, cet endroit ?",
+      "placeReply": "« Un navire qui s'est arrêté. On achète ce que la dîme rend cher et on vend ce que le Prévôt n'a pas besoin de savoir. Pas de bons, je ne garde pas les promesses des autres, et pas d'autre papier que le nôtre. Tu peux venir à pied par le haut-fond à un bon jusant, ou en bateau à toute heure. Ne te fais pas voir arrivant tout droit de l'Hôtel. »"
+    },
+    "aurel": {
+      "ledger": "Gouverneur. J'ai lu le registre des vannes. Et je détiens le tiers Vask.",
+      "ledgerReply": "Il vous fait la politesse de ne pas feindre. « Alors vous savez ce que sont les Basses Rangées, mademoiselle Vask. Une garantie. Elles l'ont toujours été ; j'ai simplement cessé d'attendre la météo. » Il écrit un chiffre et le tourne vers vous. « Quinze cents marcs, en espèces, pour l'acte et le livre. Vous pourriez acheter la Bourse. Ou bien allez jouer avec les leviers, et découvrez ce que cette ville fait à ceux qui rendent son argent sans valeur. Venez au pupitre quand vous aurez décidé qui vous êtes. »",
+      "daughter": "Je suis la fille de Tamsin Vask.",
+      "daughterReply": "« Je sais qui vous êtes. Votre mère croyait qu'une promesse vaut ce que vaut la personne. Je crois qu'elle vaut ce qui se tient derrière. L'un de nous est mort en devant quatre cents marcs. » Il le dit sans méchanceté. « Payez l'hypothèque, mademoiselle Vask, et nous n'aurons plus jamais à nous parler. »"
+    },
+    "wren": {
+      "knew": "Tu as connu ma mère.",
+      "knewReply": "« Tamsin ? Elle m'apportait de l'huile quand l'allocation de l'Hôtel ne suffisait pas. Le phare mange quatre flasques par semaine et on m'en paie trois. » Il regarde la lanterne comme on regarde un enfant qui tousse. « Apporte-moi quatre flasques, Ione, et je te dirai ce qu'elle m'a dit la veille de sa mort. Je le garde depuis onze ans. C'est lourd. »",
+      "oil": "Quatre flasques d'huile à lampe, Wren.",
+      "oilReply": "Il remplit le réservoir avant de dire un mot. Puis : « Elle a dit : ils peuvent saisir une maison, Wren, ils ne peuvent pas saisir une marée. Et elle a dit que si sa fille venait un jour, je devais l'envoyer là où l'eau tient ses propres comptes : les Pierres du Compte sur la lande, et la citerne haute après les moulins. Je n'ai jamais compris. Je crois que tu es sur le point de comprendre. »"
+    },
+    "maud": {
+      "short": "Tu as l'air de quelqu'un à qui il manque quelque chose.",
+      "shortReply": "« Du varech. Toujours du varech. Il est à {price} la balle à la Bourse et les coupeurs ne travaillent que quand les bancs sont à sec. Apporte-m'en huit balles et je te paie au-dessus du prix des étals. Et j'ai quelque chose de ta mère que tu devrais voir. »",
+      "kelp": "Huit balles de varech pour les fours.",
+      "kelpReply": "« Bénis soient tes pieds mouillés. » Elle compte les pièces dans ta main, puis descend un livre de recettes et l'ouvre sur un billet pressé. « Lis ça. Voilà à quoi ressemblait l'argent avant que la Banque nous explique ce qu'était l'argent. »",
+      "kelpHint": "{amount} → {pay} marcs"
+    },
+    "tobin": {
+      "no8": "Qui habite au nº 8 ?",
+      "no8Reply": "« Personne. Plus depuis que la Banque a mis les Arleck dehors après la crue de printemps. Elle pourrit, et la Banque en demande {price} marcs aujourd'hui ; moins après la prochaine crue, si tu as le cran d'attendre. Répare-la et je connais deux coupeurs qui dorment à quatre par chambre et paieraient un loyer pour un plancher sec. »"
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "Les Pierres du Compte",
+      "text": "Neuf pierres dressées en cercle, chacune un peu plus haute que la précédente, chacune gravée d'une année. La coutume veut une pierre pour chaque mètre de la plus haute marée qu'un vivant ait vue.\n\nHuit sont couvertes de lichen. La neuvième est propre, pâle, et a six ans."
+    },
+    "cistern": {
+      "title": "La citerne haute",
+      "text": "Une jauge de laiton, plus vieille que la Banque, alimentée par un conduit venu tout droit du large : aucune vanne entre cette eau et la lune. Aujourd'hui elle indique un marnage de {range} de part et d'autre du niveau moyen.\n\nQuelqu'un a gravé une colonne de petits chiffres dans la pierre à côté, vive-eau après vive-eau. Les dernières lignes sont de la main de votre mère."
+    },
+    "strongbox": {
+      "title": "Le coffre",
+      "empty": "Vide désormais, et ouvert à la mer. Les balanes auront les charnières d'ici l'été.",
+      "underWater": "Il est sous l'eau. Vous sentez le couvercle du pied. Impossible de forcer le moraillon sans vous noyer.",
+      "seized": "Une caisse en fer, boulonnée aux dalles d'une pièce sans toit. Le moraillon est grippé par six ans de sel. Il faudrait savoir qu'il y a une raison de le briser.",
+      "open": "Le moraillon cède au troisième coup.\n\nÀ l'intérieur, enveloppé de toile cirée et sec comme au jour où on l'a plié : un registre de la main de votre mère, chaque billet Vask jamais émis et ce qui le garantissait ; et sous le registre, une seule feuille avec un sceau grand comme votre paume.\n\n« Un tiers du Barrage, ses vannes, sa galerie et ses péages, au porteur Vask. »\n\nDerrière vous, tout doucement, la marée s'inverse.",
+      "take": "Prendre l'acte et le registre. Partir : l'eau arrive."
+    },
+    "gateLedger": {
+      "lockedTitle": "Un registre sur un bureau",
+      "locked": "Un livre lourd, enchaîné à son bureau et fermé par un fermoir de laiton frappé BANQUE DE L'ÉCLUSE. Quoi qu'il contienne, ce n'est pas pour le public.",
+      "title": "Le registre des vannes",
+      "known": "Vous savez ce qu'il dit. Vous pourriez réciter les numéros des maisons.",
+      "read": "L'acte ouvre le fermoir : un détenteur peut consulter le livre des vannes.\n\nSix ans de vives-eaux. Le règlement, encadré au mur au-dessus de vous, dit OUVERTES AU FLOT, pour que le port reçoive la surcote. Le registre dit, d'une écriture petite et exacte, vive-eau après vive-eau : VANNES FERMÉES AU FLOT.\n\nVannes fermées, le mascaret n'a nulle part où aller sinon le long du rivage et dans les Basses Rangées. À côté de chaque entrée : un numéro de maison, et deux mots. « Hypothèque exigée. »\n\nVous connaissez cette écriture. Elle vous a recopié la dette de votre mère le premier matin.",
+      "take": "Prendre le registre."
+    },
+    "bell": {
+      "title": "La cloche des marées",
+      "text": "Bronze, vert sur la lèvre, suspendue là où tout le Plateau peut l'entendre. On la sonne à chaque pleine mer et à chaque basse mer : le seul son d'ici sur lequel s'écrivent tous les salaires, loyers et prêts.",
+      "nextHigh": "Prochaine pleine mer à {t1} ({l1}) ; puis basse mer à {t2}.",
+      "nextLow": "Prochaine basse mer à {t1} ({l1}) ; puis pleine mer à {t2}."
+    },
+    "console": {
+      "title": "Le pupitre des vannes",
+      "after": "Trois leviers de laiton, tels que vous les avez laissés. Les vannes sont {state}.",
+      "setOpen": "ouvertes au flot",
+      "setHold": "selon le règlement, sous votre clé",
+      "setSold": "de nouveau à la Banque",
+      "chained": "Trois leviers de laiton, enchaînés par les poignées. Une plaque : PAR ACTE DES DÉTENTEURS SEULEMENT.",
+      "nobodyTold": "L'acte ouvrirait la chaîne. Votre main est dessus.\n\nMais quoi que vous fassiez ici, tout le Plateau se réveillera avec, et vous n'avez dit à personne ce que vous avez trouvé. Quelqu'un devrait savoir pourquoi, avant que l'eau ne change.",
+      "allyHarrow": "Harrow Tem et quarante sauniers se tiennent sur la digue au-dessus de vous.",
+      "allyReeve": "Le sceau du Prévôt est déjà sur la porte de la Banque.",
+      "allySabe": "Les bateaux de Sabe Quill attendent au large des vannes, lanternes masquées.",
+      "allyMott": "Le gouverneur Mott attend au fond de la galerie avec un coffre et deux porteurs.",
+      "ready": "La chaîne tombe. Trois leviers ; six vannes ; la mer qui pèse de l'autre côté de la pierre. {who}\n\nLe règlement est encadré au mur : OUVERTES AU FLOT. En dessous, le faux livre. Dans votre manteau, l'acte.",
+      "open": "Abaisser les trois. Ouvrir toutes les vannes et laisser couler.",
+      "openHint": "Moins de crues. Le papier de la Banque brûle.",
+      "hold": "Régler les vannes selon le règlement, et garder la clé.",
+      "holdHint": "Vous devenez détentrice du Barrage.",
+      "sell": "Prendre les quinze cents de Mott et partir.",
+      "sellHint": "+{amount} marcs. Les Rangées continuent de se noyer."
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}. {first}, ça suffira. Et tu es la fille Vask : ça se voit à la mâchoire.",
+      "warm": "Tu dois être la fille de Tamsin Vask. Moi, c'est {first}. Attention aux planches, elles glissent après le jusant.",
+      "frugal": "{name}. Si c'est pour de l'argent, je n'en ai pas ; si c'est pour du travail, demande à la marée.",
+      "sly": "Tiens donc. Une Vask qui se promène en plein jour. {first}. J'entends des choses, si un jour tu as besoin qu'on entende des choses.",
+      "anxious": "Oh… c'est vous. La fille. Je suis {first}. C'est vrai, pour l'hypothèque ? Non. Ça ne me regarde pas."
+    },
+    "memory": {
+      "honouredOldNote": [
+        "J'ai gardé ce billet de ta mère onze ans. Tu l'as payé à sa valeur. Je l'ai raconté à tout le monde.",
+        "Le papier de Tamsin, payé par la fille de Tamsin. Je ne pensais pas vivre assez pour voir ça."
+      ],
+      "honoured": [
+        "Ton billet est arrivé à échéance et l'argent était là. C'est plus rare qu'on ne croit."
+      ],
+      "dishonoured": [
+        "Mon billet. Ton nom dessus. Impayé. Je n'ai pas oublié et je n'oublierai pas.",
+        "J'ai pris ton papier de bonne foi. Ne me demande pas de le reprendre."
+      ],
+      "delivered": [
+        "Cette livraison est arrivée quand il le fallait. Je me souviens de qui l'a apportée."
+      ],
+      "letDown": [
+        "Tu avais dit que tu l'apporterais. Tu ne l'as pas apporté."
+      ],
+      "lentMoney": [
+        "Je n'ai pas oublié le prêt. Ni son échéance."
+      ],
+      "repaid": [
+        "On est quittes, toi et moi. J'aime être quitte."
+      ],
+      "gift": [
+        "Tu n'étais pas obligée. J'ai remarqué que tu l'as fait."
+      ],
+      "raisedRent": [
+        "Le loyer a augmenté. On a vu quel nom figure sur le titre."
+      ],
+      "easedRent": [
+        "Tu as baissé le loyer. Il y a une bougie à la fenêtre pour toi, si tu veux."
+      ],
+      "mendedRoof": [
+        "Le toit tient et le plancher est sec. Pour la première fois en trois hivers."
+      ],
+      "damp": [
+        "Le plancher est mouillé depuis la dernière vive-eau. Les propriétaires, c'est tous le même propriétaire."
+      ],
+      "raisedWages": [
+        "Le salaire a augmenté quand tu as repris la maison. On ne travaille pas pareil, pour ça."
+      ],
+      "cutWages": [
+        "Tu as baissé le salaire. Je connais la somme au demi-marc près."
+      ],
+      "gaveWork": [
+        "Je n'avais de place nulle part avant que tu rouvres les portes."
+      ],
+      "heardWell": [
+        "Les miens disent du bien de toi. Sur le Plateau, c'est presque tout ce qu'il y a."
+      ],
+      "boughtDeed": [
+        "Tu as payé un prix honnête pour le titre. Je ne me plains pas."
+      ]
+    },
+    "greet": {
+      "fond1": "Ione. Bien. Assieds-toi un moment, la mer ne va nulle part où elle n'est pas déjà allée.",
+      "fond2": "La voilà. Une Vask qui paie. Dis-le tout bas, sinon tout le monde en voudra une.",
+      "cold1": "Je n'ai rien pour toi.",
+      "cold2": "Vask. Passe ton chemin.",
+      "thin1": "Tu tombes un jour de vaches maigres. Dis ce qu'il te faut.",
+      "thin2": "J'ai déjà mieux mangé. Qu'est-ce qu'il y a ?",
+      "rising1": "L'eau monte. Dis-le vite, ou dis-le en marchant.",
+      "rising2": "Le flot arrive. De quoi as-tu besoin ?",
+      "falling1": "Le jusant court. Bonne heure pour causer.",
+      "falling2": "Basse mer bientôt. Que puis-je pour toi ?"
+    },
+    "work": {
+      "noPlace": "Pas de place nulle part. L'Hôtel donne {dole} par jour et une miche coûte {loaf}. Fais le calcul.",
+      "strike": "Râteaux posés. Personne ne touche aux œillets communs tant que la Coopérative ne l'a pas dit.",
+      "bareGround": "Le terrain est à sec et on est dessus. {units} pour l'instant aujourd'hui.",
+      "boatsOut": {
+        "one": "L'eau est là et les bateaux sont sortis. {count} caisse débarquée.",
+        "many": "L'eau est là et les bateaux sont sortis. {count} de caisses débarquées.",
+        "other": "L'eau est là et les bateaux sont sortis. {count} caisses débarquées."
+      },
+      "waitEbb": "Rien à faire avant que l'eau s'en aille",
+      "waitFlood": "Rien à faire avant que l'eau arrive",
+      "lowAt": " ; basse mer à {time}",
+      "highAt": " ; pleine mer à {time}",
+      "idle": "{wait}{when}. On est payés à la journée et c'est la mer qui nous fait travailler.",
+      "idleFor": "On reste les bras croisés faute de {good}. La Chaussée a beaucoup à se reprocher.",
+      "turningOut": "{place} sort {units} aujourd'hui.",
+      "hauling": "La Chaussée est à sec, alors on charrie. Acheter à la Cour, vendre en ville, rentrer avant l'eau.",
+      "causewayUnder": "La Chaussée est sous l'eau. Le sel reste à la Cour et la ville paie le privilège.",
+      "bank": "Les bons sont à {scrip} pour un marc et l'argent coûte {rate} pour cent par semaine.",
+      "reeveKept": "La dîme est à {tithe} pour cent et l'Hôtel détient {chest} marcs. La digue est entretenue.",
+      "reeveNotKept": "La dîme est à {tithe} pour cent et l'Hôtel détient {chest} marcs. La digue n'est pas entretenue, et je ne dormirais pas en bas à ces vives-eaux.",
+      "living": "Ça fait vivre. La plupart des jours.",
+      "wage": "Le salaire est de {wage} par jour ; une miche coûte {loaf}.",
+      "red": "Les comptes sont dans le rouge depuis une semaine. Quelqu'un va être congédié, et on sait tous compter.",
+      "doingWell": "La maison marche bien. Pas que ça nous arrive vite."
+    },
+    "gossip": {
+      "bankShut": "Le guichet de la Banque est fermé. Ma sœur avait quarante marcs là-dedans. Avait.",
+      "bankRun": "Il y a la queue à la Banque et je compte bien y être. Les espèces, c'est des espèces ; les bons, c'est une promesse d'Aurel Mott.",
+      "scripFalling": "Plus personne ne prend les bons au pair. {rate} pour un marc à la Bourse ce matin, et ça baisse.",
+      "paperGood": "On reprend le papier Vask sur le Quai. Ta mère aurait ri.",
+      "paperBad": "Il paraît qu'un marchand a pris un de tes billets. J'espère qu'il l'aime ; il va le garder longtemps.",
+      "wetHouse": "À {place}, la mer a encore passé le seuil. Ce sont toujours les mêmes maisons, et toujours celles de la Banque.",
+      "storm": "Le baromètre chute. Une surcote sur une vive-eau, c'est comme ça qu'on perd son plancher.",
+      "causewayShut": "La Chaussée est fermée. Le sel est à {town} en ville et à {yard} à la Cour, pour qui a un bateau et du cran.",
+      "friendJobless": "{name} n'a plus de place depuis son renvoi. Fier, quand même. Refuse une miche de ma part.",
+      "friendHungry": "{name} ne mange pas comme il faut. Le salaire ne s'étire plus comme avant.",
+      "friendLikes": "{name} dit du bien de toi. Je me fais ma propre idée.",
+      "friendDislikes": "{name} dit qu'on ne peut pas te faire confiance. Je me fais ma propre idée.",
+      "heard": "Tu es au courant ? {news}",
+      "deadHouse": "{place} est fermé et la Banque a les clés. Quelqu'un avec des espèces pourrait le rouvrir. Pas moi.",
+      "want": "Ce que je veux ? {goal}. J'ai {amount} marcs de côté pour ça."
+    }
+  },
+  "loading": {
+    "almanac": "Lecture de l'almanach",
+    "sounding": "Sondage des vasières",
+    "raising": "Érection des Basses Rangées",
+    "seaIn": "La mer entre",
+    "sowing": "Semis de roseaux et de varech",
+    "waking": "Réveil des Basses Rangées",
+    "lowWater": "Basse mer"
+  },
+  "cine": {
+    "intro1": "Sur le Plateau, la mer se retire deux fois par jour. Tout ce qu'on possède, c'est ce qu'elle laisse.",
+    "intro2": "Les maisons sont sur pilotis. Le loyer dépend de la fréquence où le plancher est mouillé.",
+    "intro3": "La Banque de l'Écluse garde le Barrage, émet les bons et détient les hypothèques.",
+    "intro4": "Votre mère est morte en devant quatre cents marcs. Elle vous a laissé la maison, la dette et son nom, qui est ici une sorte de monnaie."
+  },
+  "districts": {
+    "weir": "Le Barrage",
+    "sluicegate": "Sluicegate",
+    "lowRows": "Basses Rangées",
+    "yard": "Cour des Sauniers",
+    "pans": "Les Salines",
+    "drowned": "Quartier noyé",
+    "drycrown": "Drycrown",
+    "hulk": "Le Ponton",
+    "flats": "Les Vasières",
+    "moor": "La Haute Lande",
+    "strand": "La Grève"
+  },
+  "toasts": {
+    "highWater": "Pleine mer : {level}. La marée s'est inversée.",
+    "lowWater": "Basse mer : {level}. La marée s'est inversée.",
+    "flooding": "{place} est inondé.",
+    "runStarted": "Une ruée sur la Banque de l'Écluse a commencé.",
+    "runOver": "La ruée sur la Banque est terminée.",
+    "notePaid": "Votre billet de {amount} marcs a été présenté et payé.",
+    "noteUnpaid": "Un de vos billets a été présenté, et vous n'avez pas pu le payer.",
+    "welcome": "Tab ouvre votre registre. E pour utiliser, F pour monter. Surveillez la jauge de marée.",
+    "saveFailed": "Impossible d'enregistrer : le stockage du navigateur est plein ou bloqué.",
+    "mudskate": "La luge à vase est à vous : sur la grève sous la maison Vask. F pour monter.",
+    "tideBehind": "L'eau monte derrière vous. Gagnez les hauteurs.",
+    "rescued": "La flottille de dérive vous a repêchée au large du Quai. Trois heures perdues.",
+    "rescuedLost": {
+      "one": "La flottille de dérive vous a repêchée au large du Quai, sans votre {count} unité de cargaison. Trois heures perdues.",
+      "many": "La flottille de dérive vous a repêchée au large du Quai, sans vos {count} d'unités de cargaison. Trois heures perdues.",
+      "other": "La flottille de dérive vous a repêchée au large du Quai, sans vos {count} unités de cargaison. Trois heures perdues."
+    },
+    "gleaned": "+{amount} ({load}/{cap})"
+  },
+  "prompts": {
+    "stepOff": "Descendre de la luge",
+    "board": "Monter sur la luge à vase",
+    "talk": "Parler à {who}",
+    "trade": "Commercer : {place}",
+    "bank": "Le guichet de la Banque",
+    "deed": "Poteau du titre : {place}",
+    "notices": "Lire les avis",
+    "rakeSalt": "Maintenir pour ratisser le sel",
+    "cutKelp": "Maintenir pour couper le varech",
+    "priseGlass": "Maintenir pour extraire du vieux verre",
+    "gleanLeft": {
+      "one": "{action} · encore {count} ce jusant",
+      "many": "{action} · encore {count} ce jusant",
+      "other": "{action} · encore {count} ce jusant"
+    },
+    "custom": "Coutume de la Coopérative : plus rien ce jusant",
+    "points": {
+      "vask": "Votre lit",
+      "tavern": "Prendre une chambre au Slack Water",
+      "weir": "Le pupitre des vannes",
+      "gateledger": "Le registre des vannes",
+      "bell": "La cloche des marées",
+      "strongbox": "Un coffre boulonné au sol",
+      "stones": "Les Pierres du Compte",
+      "cistern": "La citerne haute"
+    }
+  },
+  "ui": {
+    "nothingToShow": "Rien à afficher.",
+    "unreadable": "Cette page du livre est illisible.",
+    "unreadableLedger": "Cette page du registre est illisible."
+  },
+  "hud": {
+    "groundTitle": "Le sol sous vos pieds",
+    "sea": "La mer",
+    "ledger": "Registre",
+    "compass": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SO",
+      "w": "O",
+      "nw": "NO"
+    },
+    "markTitle": "Là où pointe le registre",
+    "coin": "Espèces",
+    "scrip": "Bons",
+    "yourName": "Votre nom",
+    "satchel": "Besace",
+    "breath": "Souffle",
+    "hintBook": " livre · ",
+    "hintMap": " carte · ",
+    "hintJournal": " journal · ",
+    "hintLedger": " registre",
+    "holdToSkip": " maintenir pour passer",
+    "slack": "étale",
+    "flooding": "▲ flot {rate}",
+    "ebbing": "▼ jusant {rate}",
+    "hw": "PM",
+    "lw": "BM",
+    "afloat": "À flot sur la luge.",
+    "outOfDepth": "Vous n'avez plus pied.",
+    "highGround": "Terrain haut. La mer ne vient pas ici.",
+    "driesIn": "Ce terrain découvre dans {span}",
+    "floodsIn": "Ce terrain est submergé dans {span}",
+    "underForDays": "Sous l'eau pour des jours.",
+    "dryForDays": "Au sec pour des jours.",
+    "day": "Jour {day}",
+    "onTheMark": "{rate} pour un marc",
+    "glean": {
+      "one": "glaner {count}",
+      "many": "glaner {count}",
+      "other": "glaner {count}"
+    }
+  },
+  "moon": {
+    "springs": "Vives-eaux",
+    "neaps": "Mortes-eaux",
+    "making": "Vers les vives-eaux",
+    "takingOff": "Vers les mortes-eaux"
+  },
+  "weather": {
+    "stormSurge": "Tempête · surcote {surge}",
+    "storm": "Tempête",
+    "rain": "Pluie",
+    "mist": "Brume de mer",
+    "blowing": "Grand vent",
+    "fair": "Beau temps"
+  },
+  "menu": {
+    "subtitle": "Le registre du long jusant",
+    "tagline": "La mer est l'horloge, la carte et l'argent.",
+    "newGame": "Nouvelle partie",
+    "load": "Charger",
+    "howPlayed": "Comment on joue",
+    "autosave": "Sauvegarde auto",
+    "slot": "Emplacement {n}",
+    "slotInfo": "jour {day}, {clock} · valeur {worth}",
+    "empty": "Vide",
+    "overwrite": "Écraser",
+    "saveHere": "Sauvegarder ici",
+    "onTheShelf": "Sur le Plateau",
+    "afterWeir": "Après le Barrage",
+    "freeTide": "Marée libre"
+  },
+  "pause": {
+    "title": "Étale",
+    "subtitle": "Le monde retient son souffle.",
+    "save": "Sauvegarder",
+    "quit": "Quitter vers le menu"
+  },
+  "ending": {
+    "closes": "Le registre se referme",
+    "goOn": "Continuer à vivre sur le Plateau"
+  },
+  "settings": {
+    "qualityAria": "Qualité graphique",
+    "quality_low": "basse",
+    "quality_medium": "moyenne",
+    "quality_high": "haute",
+    "picture": "Image",
+    "quality": "Qualité",
+    "fov": "Champ de vision",
+    "sound": "Son",
+    "master": "Général",
+    "music": "Musique",
+    "effects": "Effets",
+    "handPace": "Main et rythme",
+    "sensitivity": "Sensibilité de la souris",
+    "invertY": "Inverser l'axe vertical",
+    "timeScale": "Vitesse de la journée",
+    "hints": "Afficher les touches"
+  },
+  "controls": {
+    "mouse": "Souris",
+    "walk": "marcher",
+    "run": "courir",
+    "jump": "sauter",
+    "look": "regarder",
+    "use": "utiliser / parler / ratisser",
+    "board": "monter sur la luge",
+    "book": "le livre",
+    "panels": "carte · journal · registre",
+    "pause": "pause"
+  },
+  "about": {
+    "intro": "Vous êtes Ione Vask, revenue dans une maison sur pilotis grevée d'une hypothèque, avec un nom que personne n'accepte au comptoir. Sur le Plateau, la mer décide de ce qui est terre, de ce qui est travail et de ce que vaut une promesse. Lisez la marée. Tenez parole, ou apprenez exactement ce qu'il en coûte de ne pas le faire.",
+    "credits": "Un jeu original. Monde, simulation, son et interface générés par le code, sans aucune ressource empruntée."
+  },
+  "book": {
+    "title": "Le livre d'Ione Vask",
+    "stamp": "jour {day} · {clock} · mer {sea}",
+    "tabs": {
+      "ledger": "Registre",
+      "almanac": "Almanach",
+      "markets": "Marchés",
+      "houses": "Maisons",
+      "people": "Gens",
+      "map": "Carte",
+      "journal": "Journal",
+      "satchel": "Besace"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "Espèces",
+      "scrip": "Bons de l'Écluse",
+      "deposit": "En dépôt",
+      "goods": "Marchandises",
+      "deeds": "Titres",
+      "shares": "Parts",
+      "owedToYou": "Ce qu'on vous doit",
+      "bankLoans": "Prêts de la Banque (bons)",
+      "notesOut": "Vos billets en circulation",
+      "lien": "Hypothèque sur la maison Vask"
+    },
+    "total": "Somme",
+    "netWorth": "Valeur nette",
+    "namePasses": "Votre nom passe à",
+    "dealersTake": "Les marchands prendront",
+    "more": "{amount} de plus",
+    "bankLend": "La Banque prêterait",
+    "standing": "Réputation",
+    "standingLine": "Banque {bank} · Coopérative {combine} · Prévôt {reeve} · Ressac {undertow}",
+    "have": "Ce que vous avez",
+    "owe": "Ce que vous devez",
+    "netWorthChart": "Valeur nette, jour par jour",
+    "lienBanner": "Hypothèque sur la maison Vask : {amount} marcs en espèces, échéance {due} ({left}). Payez-la à la Banque.",
+    "left": "reste {span}",
+    "pastDue": "échue",
+    "bankLoans": "Prêts de la Banque",
+    "loanNo": "Nº {n}",
+    "none": "Aucun.",
+    "notes": "Billets à votre nom",
+    "dishonoured": "protesté",
+    "redeem": "Rembourser",
+    "noPaper": "Aucun papier à votre nom en circulation.",
+    "owedToYou": "Ce qu'on vous doit",
+    "nobodyOwes": "Personne ne vous doit rien.",
+    "shares": "Parts",
+    "noShares": "Vous n'avez aucune part. Voir Maisons.",
+    "deeds": "Titres",
+    "flooded": " — inondée",
+    "perDay": "{amount}/j",
+    "noDeeds": "Vous n'avez aucun titre.",
+    "col": {
+      "loan": "Prêt",
+      "owedScrip": "Dû (bons)",
+      "ratePerWeek": "Taux /sem",
+      "due": "Échéance",
+      "heldBy": "Détenu par",
+      "face": "Nominal",
+      "by": "Débiteur",
+      "lent": "Prêté",
+      "toComeBack": "À rendre",
+      "house": "Maison",
+      "youHold": "Votre part",
+      "worth": "Valeur",
+      "itsProfit": "Son bénéfice /j",
+      "yourCut": "Votre part /j",
+      "property": "Bien",
+      "sill": "Seuil",
+      "value": "Valeur",
+      "rentPerDay": "Loyer /j",
+      "condition": "État",
+      "cover": "Assurance"
+    }
+  },
+  "almanac": {
+    "now": "maintenant",
+    "beyond": "au-delà",
+    "seaNow": "Mer actuelle",
+    "longMoon": "Longue lune",
+    "weather": "Météo",
+    "surge": "Surcote sur la marée",
+    "wind": "Vent",
+    "gates": "Vannes du Barrage",
+    "gatesBank": "réglées par la Banque",
+    "gatesOpened": "ouvertes",
+    "coming": "Les trois jours à venir",
+    "highLow": "Pleines et basses mers",
+    "col": {
+      "when": "Quand",
+      "height": "Hauteur"
+    },
+    "highWater": "Pleine mer",
+    "lowWater": "Basse mer",
+    "causeway": "Chaussée vers la Cour",
+    "underTwoDays": "Sous l'eau pour les deux prochains jours.",
+    "overSill": "Au-dessus du seuil au prochain pic ({peak})",
+    "sillBy": " · seuil {sill} · de {by}",
+    "allDry": "Rien. Tous les seuils restent secs pendant la journée à venir.",
+    "forecastNote": "La prévision suppose que le temps actuel se maintient. Un baromètre en chute ajoute sa surcote à chaque chiffre ici."
+  },
+  "markets": {
+    "costOfLiving": "Coût de la vie",
+    "money": "L'argent sur le Plateau",
+    "tithe": "Dîme",
+    "chest": "Coffre du Prévôt",
+    "outOfWork": "Sans travail",
+    "causeway": "Chaussée",
+    "open": "ouverte",
+    "underWater": "sous l'eau",
+    "midPrices": "Prix moyens, les quatre marchés",
+    "col": {
+      "good": "Marchandise",
+      "gap": "Écart",
+      "youHold": "Vous avez"
+    },
+    "legend": "Le vert marque le marché le moins cher, le rouge le plus cher. Le Ponton ne paie pas de dîme et ne pose pas de questions.",
+    "dayByDay": "Le Plateau, jour après jour",
+    "scripRate": "Cours des bons",
+    "outOfWorkPct": "% sans travail",
+    "gini": "Inégalité (Gini)",
+    "bankRate": "Taux de la Banque % /sem",
+    "yourName": "Votre nom"
+  },
+  "houses": {
+    "intro": "Chaque maison du Plateau tient ses livres. La moitié du bénéfice du jour est versée à ses propriétaires ; la majorité fixe le salaire.",
+    "makes": {
+      "carriers": "transport entre marchés",
+      "tavern": "à boire et à causer",
+      "bank": "du crédit",
+      "reeve": "de l'ordre, en quelque sorte",
+      "undertow": "ce qui échappe à la dîme"
+    },
+    "lean": "maigre",
+    "generous": "généreux",
+    "yours": "à vous",
+    "bankrupt": "en faillite",
+    "makesLabel": "Produit",
+    "hands": "Bras",
+    "wage": "Salaire",
+    "profit": "Bénéfice /j",
+    "coin": "Espèces",
+    "owesBank": "Doit à la Banque",
+    "worksEbb": "Travaille au jusant",
+    "worksFlood": "Travaille au flot",
+    "reopen": "La rouvrir · {amount} marcs",
+    "buy": "Acheter {pct}",
+    "sell": "Vendre {pct}",
+    "policyLean": "Maigre",
+    "policyFair": "Correct",
+    "policyGenerous": "Généreux"
+  },
+  "people": {
+    "nobody": "Vous n'avez encore rencontré personne. Arpentez les passerelles ; ici, les gens parlent à ceux qui s'arrêtent.",
+    "known": "{met} des {count} habitants du Plateau connaissent votre visage. Ce que l'un pense de vous se répand, lentement, chez ses amis et sa famille.",
+    "oldNoteTitle": "Détient encore un des billets morts de votre mère",
+    "oldNote": "Billet Vask {amount}",
+    "owesYou": "vous doit {amount}",
+    "line": "{role} · {house} · {trait} · veut {goal}",
+    "outOfWorkLower": "sans travail",
+    "outOfWork": "Sans travail",
+    "thinksOfYou": "Son avis sur vous",
+    "opinionOf": "{value} sur ±100",
+    "gettingBy": "S'en sort",
+    "dayShort": "j{day}",
+    "remembers": "se souvient : {what}",
+    "noMemory": "N'a rien de particulier à retenir de vous."
+  },
+  "journal": {
+    "inHand": "En cours",
+    "theLedger": "le registre",
+    "aFavour": "un service",
+    "state_done": "fait",
+    "state_failed": "échoué",
+    "nothing": "Rien d'écrit ici pour l'instant.",
+    "pages": "Pages du registre Vask · {found} sur {count}",
+    "pagesHint": "Le registre de votre mère vous est parvenu avec des pages arrachées. Elles sont quelque part sur le Plateau, certaines seulement quand la mer le permet."
+  },
+  "satchel": {
+    "carrying": "Charge",
+    "worth": "Valeur à la Bourse",
+    "gleanLeft": "Glanage restant ce jusant",
+    "harvested": "Ratissé et coupé, au total",
+    "inSatchel": "Dans la besace",
+    "col": {
+      "count": "Nombre",
+      "exchangePays": "La Bourse paie",
+      "worth": "Valeur",
+      "loft": "Grenier",
+      "holding": "Contenu",
+      "sill": "Seuil",
+      "state": "État"
+    },
+    "empty": "Vide. Les vasières sont à qui sait lire une table des marées.",
+    "lofts": "Dans vos greniers",
+    "loftEmpty": "vide",
+    "spoiling": "inondé, ça se gâte",
+    "dry": "sec"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "Bourse",
+      "yard": "Cour",
+      "quay": "Quai",
+      "hulk": "Ponton"
+    },
+    "tender": {
+      "coin": "Espèces",
+      "coinNote": "{amount} marcs",
+      "scrip": "Bons de l'Écluse",
+      "paper": "Votre propre billet",
+      "paperNote": "{rate} pour un marc · jusqu'à {limit}",
+      "coinShort": "espèces",
+      "scripShort": "bons",
+      "paperShort": "papier"
+    },
+    "market": {
+      "tithed": "Dîme de {tithe} au Prévôt sur chaque achat · marge du marchand {turn}",
+      "untithed": "Ni dîme ni reçus · marge du marchand {turn}",
+      "payWith": "Payer en",
+      "stockTitle": "{stock} sur les étals, {usual} d'habitude",
+      "buy": "Acheter",
+      "max": "Max.",
+      "sell": "Vendre",
+      "all": "Tout",
+      "quote": "{n} pour {price} {tender}",
+      "satchel": "Besace",
+      "dealerCoin": "Espèces du marchand",
+      "sea": "Mer",
+      "cwOpen": "ouverte · ferme dans {span}",
+      "cwUnder": "sous l'eau · {span}",
+      "col": {
+        "onBoards": "Sur les étals",
+        "trend": "Tendance",
+        "theyPay": "Ils paient",
+        "theyAsk": "Ils demandent",
+        "elsewhere": "Ailleurs"
+      },
+      "nothing": "Rien ne s'échange ici aujourd'hui.",
+      "note": "Les prix bougent à chaque sac acheté ou vendu. Vert ailleurs signifie plus cher là-bas : transportez-le. Un billet à votre nom échoit en trois jours, en espèces."
+    },
+    "bank": {
+      "sub": "Gardienne du Barrage, émettrice des bons. Les prêts sont consentis et remboursés en bons ; les hypothèques se paient en espèces.",
+      "failed": "Le guichet est fermé. La Banque a fait faillite ; les dépôts sont amputés et rien n'est versé.",
+      "run": "Il y a la queue au guichet. Les porteurs changent leurs bons en espèces et la Banque ne prête plus.",
+      "scripPasses": "Les bons passent à",
+      "reserves": "Réserves",
+      "confidence": "Confiance",
+      "lendingRate": "Taux de prêt",
+      "perWeek": "{rate} /sem",
+      "yourCoin": "Vos espèces",
+      "yourScrip": "Vos bons",
+      "onDeposit": "En dépôt",
+      "lienTitle": "L'hypothèque sur la maison Vask",
+      "owedInCoin": "Dû en espèces :",
+      "due": "échéance {when}",
+      "payLien": "Payer l'hypothèque",
+      "days": {
+        "one": "{count} jour",
+        "many": "{count} de jours",
+        "other": "{count} jours"
+      },
+      "toRepay": "≈ {amount} bons à rembourser",
+      "borrow": "Emprunter",
+      "advance": "La Banque vous avancera jusqu'à {limit} en bons à {rate} par semaine, gagés sur vos titres, parts, dépôt et réputation.",
+      "amount": "Montant",
+      "takeLoan": "Prendre le prêt",
+      "owe": "Ce que vous devez à la Banque",
+      "inMarks": "En marcs aujourd'hui",
+      "repaySome": "Rembourser {amount}",
+      "repayAll": "Tout rembourser",
+      "oweNothing": "Vous ne devez rien à la Banque.",
+      "window": "Au guichet",
+      "deposit": "Déposer des espèces",
+      "depositTitle": "Rapporte {rate} par semaine, tant que la Banque tient",
+      "withdraw": "Retirer",
+      "coinToScrip": "Espèces → bons",
+      "coinToScripTitle": "1 marc achète {amount} bons",
+      "scripToCoin": "Bons → espèces",
+      "scripToCoinTitle": "1 bon paie {amount} marcs, pris sur les réserves de la Banque",
+      "drainNote": "Chaque bon que vous encaissez vide les réserves de la Banque. Assez de gens qui font pareil, et c'est la ruée.",
+      "dishonouredGrowing": "protesté, la dette grossit",
+      "redeemNow": "Rembourser maintenant",
+      "nameNote": "Votre nom passe à {rate} pour un marc. Les billets honorés, surtout en avance, le font monter. Un seul protesté efface cinq payés."
+    },
+    "plot": {
+      "post": "Poteau du titre",
+      "bare": "Le poteau est nu. Aucun titre n'est enregistré ici.",
+      "sub": "{kind} · titre détenu par {owner}",
+      "kind": {
+        "home": "Logement",
+        "shop": "Boutique",
+        "works": "Atelier",
+        "store": "Grenier"
+      },
+      "sill": "Le seuil est à",
+      "peak": "Pic sous 24 h",
+      "dry": "Au sec, 3 prochains jours",
+      "waterLeaves": "L'eau se retire dans",
+      "nextFlood": "Prochaine inondation",
+      "notThisMoon": "pas cette lune",
+      "timesFlooded": "Fois inondée",
+      "cover": "Assurance inondation",
+      "coverWritten": "souscrite",
+      "coverNone": "aucune",
+      "wetBanner": "La mer a passé le seuil. Chaque heure ainsi coûte à la maison.",
+      "livesHere": "Qui habite ici",
+      "worksHere": "Qui travaille ici",
+      "hands": {
+        "one": "{count} bras",
+        "many": "{count} de bras",
+        "other": "{count} bras"
+      },
+      "notMet": "Quelqu'un que vous n'avez pas rencontré",
+      "behindRent": ", en retard de loyer",
+      "nobody": "Personne. Les planches gonflent.",
+      "asking": "Prix demandé",
+      "marksInCoin": "marcs en espèces",
+      "buyDeed": "Acheter le titre",
+      "sound": "Solide",
+      "repair": "Réparer · {timber} bois + {marks} marcs",
+      "cancelCover": "Résilier l'assurance",
+      "writeCover": "Souscrire une assurance · {amount} /j",
+      "coverTitle": "Tarifée chaque minuit sur la cote du lendemain. Paie les réparations quand l'eau se retire.",
+      "sellBank": "Vendre à la Banque · {amount}",
+      "rent": "Loyer",
+      "deed": "Le titre",
+      "lienNote": "La Banque détient une hypothèque de {amount} sur cette maison, échéance {due}."
+    },
+    "loft": {
+      "store1": "Ranger 1",
+      "storeAll": "Tout ranger",
+      "take1": "Prendre 1",
+      "takeAll": "Tout prendre",
+      "title": "Le grenier · {used} / {cap}",
+      "inLoft": "Au grenier",
+      "empty": "Grenier vide, besace vide.",
+      "note": "Les marchandises d'un grenier inondé se gâtent d'heure en heure. Achetez quand les étals sont pleins, vendez quand la chaussée est fermée."
+    },
+    "rest": {
+      "title": "Repos",
+      "bedCost": "{amount} marcs pour le lit",
+      "wake": "Réveil",
+      "seaThen": "La mer alors",
+      "slack": "étale",
+      "light": "Lumière",
+      "day": "jour",
+      "dark": "nuit",
+      "hoursShort": "{h} h",
+      "intro": "Le monde n'attend pas pendant que vous dormez. Les marées tournent, les salaires sont versés, les billets échoient.",
+      "hours": "Heures",
+      "sleep": "Dormir"
+    },
+    "notices": {
+      "title": "Le tableau d'affichage",
+      "sub": "Du transport à faire, selon la marée. Et ce qui se dit sur le Plateau.",
+      "for": "pour {who}",
+      "someone": "quelqu'un",
+      "handOver": "Remettre",
+      "need": "Manque {n}",
+      "take": "Prendre le travail",
+      "work": "Transports à faire",
+      "col": {
+        "wanted": "Demandé",
+        "deliverTo": "Livrer à",
+        "by": "Avant",
+        "pays": "Paie"
+      },
+      "noWork": "Aucun travail affiché. Revenez après minuit.",
+      "missed": "Un travail accepté puis manqué, celui qui l'a affiché s'en souvient.",
+      "heard": "Entendu sur le Plateau",
+      "quiet": "Calme. Laissez passer un jour."
+    }
+  },
+  "charts": {
+    "firstFigures": "premiers chiffres à minuit",
+    "day": "jour {day}",
+    "metresShort": "{n} m",
+    "causeway": "chaussée",
+    "lowRowsSills": "seuils Basses Rangées",
+    "whereYouStand": "votre position"
+  }
+}

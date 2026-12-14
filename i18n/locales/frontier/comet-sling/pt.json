@@ -1,0 +1,38 @@
+{
+  "how": "Arraste para trás a partir do cometa e solte para lançá-lo. Os planetas curvam a trajetória; leve-a até a estrela-alvo antes que os lançamentos acabem.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastar para trás"
+      ],
+      "action": "Mirar e definir a força"
+    },
+    {
+      "keys": [
+        "Soltar"
+      ],
+      "action": "Lançar"
+    }
+  ],
+  "hud": {
+    "sling": "Céu",
+    "launchesLeft": "Lançamentos",
+    "par": "Par"
+  },
+  "game": {
+    "aimHint": "Arraste para trás a partir do cometa e solte",
+    "legend": "anéis tracejados: poços de gravidade",
+    "underPar": "Abaixo do par!",
+    "hit": "Acertou!",
+    "burned": "Queimou num planeta.",
+    "lost": "Perdido na escuridão.",
+    "winTitle": "Na mosca, três vezes",
+    "winDetail": "Você lançou o cometa pelos três céus.",
+    "loseTitle": "Sem cometas",
+    "loseDetail": {
+      "one": "{count} lançamento gasto no céu {sling}. Deixe um planeta curvar a trajetória.",
+      "many": "Todos os {count} lançamentos gastos no céu {sling}. Deixe um planeta curvar a trajetória.",
+      "other": "Todos os {count} lançamentos gastos no céu {sling}. Deixe um planeta curvar a trajetória."
+    }
+  }
+}

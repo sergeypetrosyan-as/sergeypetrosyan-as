@@ -1,0 +1,57 @@
+{
+  "how": "从托盘里选一个齿轮，再点一根销钉，把它装在电机和目标齿轮之间。相互啮合的齿轮会反转方向，并按齿数改变转速；开动列车来检验。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "选一个齿轮，再选安装它的销钉"
+    },
+    {
+      "keys": [
+        "开动"
+      ],
+      "action": "试运行列车（每台机器三次）"
+    }
+  ],
+  "hud": {
+    "machine": "机器",
+    "runsLeft": "剩余试运行"
+  },
+  "game": {
+    "trayAria": "齿轮托盘",
+    "run": "开动列车",
+    "goal": {
+      "other": "目标齿轮（{count} 齿）须以电机的 {rate} 转动"
+    },
+    "motorAria": {
+      "other": "电机，{count} 齿"
+    },
+    "goalAria": {
+      "other": "目标齿轮，{count} 齿"
+    },
+    "pegGear": {
+      "other": "齿轮，{count} 齿，点击取下"
+    },
+    "pegCompound": "齿轮：输入 {a}，输出 {b}，点击取下",
+    "emptyPeg": "空销钉",
+    "motorTag": "电机",
+    "goalTag": "目标",
+    "trayGear": {
+      "other": "齿轮，{count} 齿"
+    },
+    "trayCompound": "复合齿轮：输入 {a} 齿，输出 {b} 齿",
+    "intro": "从托盘里选一个齿轮，再选一根销钉。点击已装的齿轮可以取回。",
+    "runsTrue": "目标齿轮转动 {rate}。第 {level} 台机器运转正常。",
+    "jam": "齿轮卡死了：有个齿轮同时碰到两个主动轮。每个齿轮只能有一个输入。",
+    "wrongRate": "目标齿轮转动 {rate}，但需要 {target}。",
+    "noReach": "电机的动力始终传不到目标齿轮。",
+    "winTitle": "列车运转如意",
+    "winDetail": {
+      "other": "全部 {count} 台机器都输出了正确的转速和方向。"
+    },
+    "loseTitle": "列车卡死了",
+    "loseDetail": "第 {level} 台机器：目标齿轮还没转到 {rate}，试运行次数就用完了。"
+  }
+}

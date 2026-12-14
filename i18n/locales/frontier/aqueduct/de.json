@@ -1,0 +1,44 @@
+{
+  "how": "Tippe eine Steinrinne an, um sie um eine Vierteldrehung zu drehen. Das Wasser der Quelle fließt nur durch verbundene Rinnen: Verbinde die Quelle mit jeder Tränke, bevor dir die Drehungen ausgehen.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Rinne drehen"
+    },
+    {
+      "keys": [
+        "Pfeiltasten",
+        "Enter"
+      ],
+      "action": "Cursor, drehen"
+    }
+  ],
+  "hud": {
+    "level": "Stufe",
+    "turnsLeft": "Drehungen",
+    "troughs": "Tränken"
+  },
+  "tile": {
+    "spring": "Quelle, Reihe {row}, Spalte {col}",
+    "fullTrough": "Volle Tränke, Reihe {row}, Spalte {col}",
+    "emptyTrough": "Leere Tränke, Reihe {row}, Spalte {col}",
+    "channel": "Rinne, Reihe {row}, Spalte {col}"
+  },
+  "game": {
+    "hint": "Tippe eine Rinne an, um sie zu drehen. Der leuchtende Strom zeigt, wo das Wasser schon fließt.",
+    "nextTown": "Tränken gefüllt. Als Nächstes eine größere Stadt.",
+    "winTitle": "Wasser überall",
+    "winDetail": {
+      "one": "Alle Tränken sind voll, {count} Drehung bleibt übrig.",
+      "other": "Alle Tränken sind voll, {count} Drehungen bleiben übrig."
+    },
+    "loseTitle": "Die Quelle versiegt",
+    "loseDetail": {
+      "one": "Keine Drehungen mehr auf Stufe {level}. Volle Tränken: {full} von {count}.",
+      "other": "Keine Drehungen mehr auf Stufe {level}. Volle Tränken: {full} von {count}."
+    }
+  }
+}

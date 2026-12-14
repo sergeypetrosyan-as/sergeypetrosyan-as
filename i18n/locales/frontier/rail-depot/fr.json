@@ -1,0 +1,65 @@
+{
+  "how": "Les caisses s’entassent dans la cour. Choisissez le train que remplit l’unique chargeur, puis expédiez les trains pleins. Si la cour déborde, le service est perdu. Tenez trois services.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher Charger",
+        "1 2 3"
+      ],
+      "action": "Diriger le chargeur vers un train"
+    },
+    {
+      "keys": [
+        "Toucher Envoyer",
+        "Q W E"
+      ],
+      "action": "Expédier ce train"
+    }
+  ],
+  "hud": {
+    "shift": "Service",
+    "sent": "Envoyées"
+  },
+  "pad": {
+    "load1": "Charger 1",
+    "load2": "Charger 2",
+    "load3": "Charger 3",
+    "send1": "Envoyer 1",
+    "send2": "Envoyer 2",
+    "send3": "Envoyer 3"
+  },
+  "cargo": {
+    "silver": "Argent",
+    "cattle": "Bétail",
+    "grain": "Blé",
+    "timber": "Bois"
+  },
+  "train": {
+    "silver": "{g} Train d’argent",
+    "cattle": "{g} Train de bétail",
+    "grain": "{g} Train de blé",
+    "timber": "{g} Train de bois"
+  },
+  "game": {
+    "yard": "Cour",
+    "fullSoon": "BIENTÔT PLEINE",
+    "load": "Charger",
+    "send": "Envoyer",
+    "loadAria": "Charger au quai {n}",
+    "sendAria": "Envoyer le train du quai {n}",
+    "nextTrain": "Prochain train dans {sec} s",
+    "intro": "Chargez un train dont la marchandise s’entasse, puis envoyez-le. Les quais vides reçoivent bientôt un nouveau train.",
+    "loseTitle": "Cour débordée",
+    "loseSummary": {
+      "one": "La cargaison s’est répandue sur la voie principale au service {shift}. {count} caisse envoyée.",
+      "many": "La cargaison s’est répandue sur la voie principale au service {shift}. {count} caisses envoyées.",
+      "other": "La cargaison s’est répandue sur la voie principale au service {shift}. {count} caisses envoyées."
+    },
+    "winTitle": "Le dépôt a tenu bon",
+    "winSummary": {
+      "one": "Trois services sans débordement ; {count} caisse envoyée.",
+      "many": "Trois services sans débordement ; {count} caisses envoyées.",
+      "other": "Trois services sans débordement ; {count} caisses envoyées."
+    }
+  }
+}

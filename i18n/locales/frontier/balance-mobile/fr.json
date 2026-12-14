@@ -1,0 +1,46 @@
+{
+  "how": "Touchez un poids, puis une encoche de la barre pour l’y suspendre. Chaque poids tire selon son nombre multiplié par sa distance au centre, et les deux côtés doivent tirer autant. Suspendez tous les poids avant la fin du temps.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher un poids"
+      ],
+      "action": "Le prendre"
+    },
+    {
+      "keys": [
+        "Toucher une encoche"
+      ],
+      "action": "L’y suspendre"
+    },
+    {
+      "keys": [
+        "Toucher un poids suspendu"
+      ],
+      "action": "Le reprendre"
+    }
+  ],
+  "hud": {
+    "mobile": "Mobile",
+    "time": "Temps"
+  },
+  "game": {
+    "mobileAria": "Mobile suspendu",
+    "slotLeft": "Encoche gauche {d}",
+    "slotRight": "Encoche droite {d}",
+    "slotLeftHung": "Encoche gauche {d}, poids {w}",
+    "slotRightHung": "Encoche droite {d}, poids {w}",
+    "weightAria": "Poids {w}",
+    "intro": "Touchez un poids, puis une encoche. Poids × distance à gauche doit égaler la droite.",
+    "pickFirst": "Prenez d’abord un poids sur le plateau.",
+    "level": "À niveau ! Le mobile ne bouge plus.",
+    "winTitle": "Parfaitement à niveau",
+    "winDetail": {
+      "one": "{count} mobile équilibré.",
+      "many": "Les {count} mobiles sont équilibrés.",
+      "other": "Les {count} mobiles sont équilibrés."
+    },
+    "loseTitle": "Écrasé au sol",
+    "loseDetail": "Le mobile {n} n’a pas été équilibré à temps."
+  }
+}

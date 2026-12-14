@@ -1,0 +1,46 @@
+{
+  "how": "Estude o fora da lei do cartaz: chapéu, olhos, boca, barba e qualquer marca. Quando o cartaz sair, toque no mesmo homem entre os sósias enfileirados.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Apontar o fora da lei"
+    },
+    {
+      "keys": [
+        "Pronto"
+      ],
+      "action": "Tirar o cartaz antes"
+    }
+  ],
+  "hud": {
+    "poster": "Cartaz",
+    "caught": "Pegos",
+    "mistakesLeft": "Erros restantes"
+  },
+  "game": {
+    "ready": "Já decorei",
+    "wanted": "PROCURA-SE",
+    "reward": "Recompensa: ${amount}",
+    "suspect": "Suspeito {n}",
+    "him": "É ele",
+    "study": "Estude o rosto. O cartaz sai em {sec} s.",
+    "which": "Qual deles estava no cartaz?",
+    "right": "Esse é o fora da lei.",
+    "wrong": "Homem errado. O fora da lei está marcado com uma estrela.",
+    "winTitle": "Olho afiado, xerife",
+    "winDetail": {
+      "one": "Você apontou {right} de {count} fora da lei na fila.",
+      "many": "Você apontou {right} de {count} foras da lei na fila.",
+      "other": "Você apontou {right} de {count} foras da lei na fila."
+    },
+    "loseTitle": "O fora da lei escapa",
+    "loseDetail": {
+      "one": "Você identificou {count} fora da lei antes do segundo erro.",
+      "many": "Você identificou {count} foras da lei antes do segundo erro.",
+      "other": "Você identificou {count} foras da lei antes do segundo erro."
+    }
+  }
+}

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
-import { ACTIVITY_TRIGGERS } from '../missions/Activities';
-import { CAST, castDef } from '../npc/Cast';
+import { activityLabel, ACTIVITY_TRIGGERS } from '../missions/Activities';
+import { missionReward, missionSummary, missionTitle } from '../missions/text';
+import { CAST, castDef, castRole, smallTalkKey } from '../npc/Cast';
+import { money, t, t as tr } from '../i18n';
 import { greeting, line } from '../npc/Lines';
 import type { DialogueView } from '../ui/UiApi';
 import { ANCHORS } from '../world/WorldMap';
@@ -28,6 +30,8 @@ const _v = new THREE.Vector3();
 export class Social {
   private shop: ShopId | null = null;
   private pending: ((choice: string) => void) | null = null;
+  /** Rebuilds the open dialogue in the active language. */
+  private view: (() => DialogueView) | null = null;
   private readonly castItems = new Map<string, Interactable>();
   private readonly scratch: Interactable[] = [];
 
@@ -74,9 +78,9 @@ export class Social {
         it.x = npc.position.x;
         it.z = npc.position.z;
         it.priority = wants ? 3 : offer ? 2 : 1;
-        it.label = wants ? `Talk to ${def.name}` : offer ? `${def.name} — "${offer.title}"` : SHOP_OF[def.id] ? `Trade with ${def.name}` : `Talk to ${def.name}`;
+        it.label = wants ? t('prompts.talkTo', { name: def.name }) : offer ? t('prompts.offer', { name: def.name, title: missionTitle(offer) }) : SHOP_OF[def.id] ? t('prompts.tradeWith', { name: def.name }) : t('prompts.talkTo', { name: def.name });
         it.marker = wants || offer ? 'talk' : SHOP_OF[def.id] ? 'shop' : undefined;
-        it.markerLabel = offer ? offer.title : def.name;
+        it.markerLabel = offer ? missionTitle(offer) : def.name;
         it.markerY = 2.35;
         out.push(it);
       }
@@ -87,7 +91,7 @@ export class Social {
         it.z = stranger.position.z;
         it.radius = 2.2;
         it.priority = -1;
-        it.label = 'Greet';
+        it.label = t('prompts.greet');
         it.use = () => {
           stranger.greetCooldown = 25;
           stranger.barkCooldown = 3;
@@ -103,7 +107,7 @@ export class Social {
         const it = this.item(n++);
         it.x = px;
         it.z = pz;
-        it.label = v ? `Drive ${v.name}` : 'Steal this car';
+        it.label = v ? t('prompts.drive', { name: v.name }) : t('prompts.steal');
         it.use = () => { c.fleet.toggle(); };
         out.push(it);
       }
@@ -112,9 +116,9 @@ export class Social {
         bed.x = ANCHORS.roomBed.x; bed.z = ANCHORS.roomBed.z;
         bed.radius = 2.4;
         bed.priority = 1;
-        bed.label = 'Rest (save game)';
+        bed.label = t('prompts.rest');
         bed.marker = 'enter';
-        bed.markerLabel = 'Bed';
+        bed.markerLabel = t('prompts.bed');
         bed.markerY = 1.3;
         bed.use = () => this.restMenu();
         out.push(bed);
@@ -122,7 +126,7 @@ export class Social {
         robe.x = ANCHORS.roomWardrobe.x; robe.z = ANCHORS.roomWardrobe.z;
         robe.radius = 2.2;
         robe.priority = 1;
-        robe.label = 'Open wardrobe';
+        robe.label = t('prompts.wardrobe');
         robe.use = () => this.openShop('wardrobe');
         out.push(robe);
       }
@@ -133,7 +137,7 @@ export class Social {
         const it = this.item(n++);
         it.x = px; it.z = pz;
         it.priority = 2;
-        it.label = 'Coyote Customs — repair, paint, tuning';
+        it.label = t('prompts.garage');
         it.use = () => this.openShop('garage');
         out.push(it);
         serviced = true;
@@ -143,7 +147,7 @@ export class Social {
         it.x = px; it.z = pz;
         it.priority = -2;
         it.silent = true;
-        it.label = 'Get out';
+        it.label = t('prompts.getOut');
         it.use = () => { c.fleet.toggle(); };
         out.push(it);
       }
@@ -158,14 +162,14 @@ export class Social {
         it.x = t.x; it.z = t.z;
         it.radius = t.vehicle ? 8 : 2.6;
         it.priority = 2;
-        it.label = t.label;
+        it.label = activityLabel(t);
         it.marker = 'activity';
-        it.markerLabel = c.missions.byId(t.id).title;
+        it.markerLabel = missionTitle(c.missions.byId(t.id));
         it.markerY = 2;
         it.use = () => {
-          if (c.progress.cash < t.stake) { c.hud.toast(`You need $${t.stake} to put up.`, 'warn'); c.audio.deny(); return; }
-          if (c.progress.shards.size < t.shards) { c.hud.toast(`The stones stay cold. Bring ${t.shards} moon shards.`, 'warn'); c.audio.deny(); return; }
-          if (c.wanted.level > 0) { c.hud.toast('Not while the marshals are after you.', 'warn'); c.audio.deny(); return; }
+          if (c.progress.cash < t.stake) { c.hud.toast(tr('toasts.needStake', { cash: money(t.stake) }), 'warn'); c.audio.deny(); return; }
+          if (c.progress.shards.size < t.shards) { c.hud.toast(tr('toasts.needShards', { count: t.shards }), 'warn'); c.audio.deny(); return; }
+          if (c.wanted.level > 0) { c.hud.toast(tr('toasts.notWhileWanted'), 'warn'); c.audio.deny(); return; }
           c.missions.start(c.missions.byId(t.id));
         };
         out.push(it);
@@ -180,7 +184,7 @@ export class Social {
     const npc = c.npcs.castById(castId);
     if (c.director.busy) return;
     if (npc.state === 'cower') {
-      c.hud.bark(npc.headWorld(_v), 'Not now — are you mad?', true);
+      c.hud.bark(npc.headWorld(_v), t('npc.cowerTalk'), true);
       return;
     }
     npc.facing = Math.atan2(c.player.position.x - npc.position.x, c.player.position.z - npc.position.z);
@@ -193,7 +197,7 @@ export class Social {
       c.player.frozen = true;
       c.director.say(offer.pitch, () => {
         this.dialogue(
-          { speaker: def.name, role: def.role, text: offer.summary, choices: [{ id: 'yes', label: 'Take the job', hint: offer.rewardText }, { id: 'no', label: 'Not now' }] },
+          () => ({ speaker: def.name, role: castRole(def), text: missionSummary(offer), choices: [{ id: 'yes', label: t('dialogue.takeJob'), hint: missionReward(offer) }, { id: 'no', label: t('dialogue.notNow') }] }),
           (choice) => { if (choice === 'yes') c.missions.start(offer); },
         );
       });
@@ -209,16 +213,24 @@ export class Social {
       return;
     }
     const blocked = c.missions.blockedFrom(castId);
-    const text = blocked ? `I have work for you, but not now. ${blocked.reason}.` : def.smallTalk[Math.floor(Math.random() * def.smallTalk.length)];
-    c.director.say([{ speaker: def.name, text, cast: castId }]);
+    if (blocked) c.director.say([{ speaker: def.name, text: 'npc.busyLater', params: { reason: blocked.reason }, cast: castId }]);
+    else c.director.say([{ speaker: def.name, text: smallTalkKey(def, Math.floor(Math.random() * def.smallTalk.length)), cast: castId }]);
   }
 
   // -------------------------------------------------------------- overlays
-  dialogue(view: DialogueView, onChoice: (id: string) => void): void {
+  /** Opens a dialogue; pass a builder so the text can be rebuilt if the language changes while it is open. */
+  dialogue(view: DialogueView | (() => DialogueView), onChoice: (id: string) => void): void {
     this.pending = onChoice;
+    this.view = typeof view === 'function' ? view : () => view;
     this.c.player.frozen = true;
     this.host.enterOverlay();
-    this.c.menus.openDialogue(view);
+    this.c.menus.openDialogue(this.view());
+  }
+
+  /** Re-renders an open shop or dialogue in the active language. */
+  relocalize(): void {
+    if (this.shop) this.c.menus.updateShop(shopView(this.c, this.shop));
+    else if (this.pending && this.view) this.c.menus.updateDialogue(this.view());
   }
 
   /** The player picked a dialogue option ('' when they dismissed it). */
@@ -226,6 +238,7 @@ export class Social {
     const fn = this.pending;
     if (!fn) return;
     this.pending = null;
+    this.view = null;
     this.c.player.frozen = false;
     this.host.exitOverlay();
     fn(id);
@@ -262,28 +275,28 @@ export class Social {
   private restMenu(): void {
     const c = this.c;
     this.dialogue(
-      {
-        speaker: 'Moonglow Room 1', role: 'Your safehouse', text: 'The bed is hard and the sheets are clean. Nobody knocks here.',
+      () => ({
+        speaker: t('places.moonglowRoom'), role: t('rest.role'), text: t('rest.text'),
         choices: [
-          { id: 'morning', label: 'Sleep until morning', hint: '07:00 · heals and saves' },
-          { id: 'dusk', label: 'Sleep until dusk', hint: '19:00 · heals and saves' },
-          { id: 'save', label: 'Just save the game' },
-          { id: 'no', label: 'Leave' },
+          { id: 'morning', label: t('rest.morning'), hint: t('rest.hint', { time: '07:00' }) },
+          { id: 'dusk', label: t('rest.dusk'), hint: t('rest.hint', { time: '19:00' }) },
+          { id: 'save', label: t('rest.save') },
+          { id: 'no', label: t('rest.leave') },
         ],
-      },
+      }),
       (choice) => {
         if (choice === 'save') {
-          if (!c.save('Game saved')) c.audio.deny();
+          if (!c.save(t('toasts.gameSaved'))) c.audio.deny();
           return;
         }
         if (choice !== 'morning' && choice !== 'dusk') return;
         if (c.wanted.level > 0 && !c.wanted.cooling) {
-          c.hud.toast('Not with the marshals outside.', 'warn');
+          c.hud.toast(t('toasts.marshalsOutside'), 'warn');
           c.audio.deny();
           return;
         }
         if (c.missions.active) {
-          c.hud.toast('Finish what you started first.', 'warn');
+          c.hud.toast(t('toasts.finishFirst'), 'warn');
           c.audio.deny();
           return;
         }
@@ -295,7 +308,7 @@ export class Social {
           c.player.health = c.player.maxHealth;
           c.wanted.clear(true);
           c.progress.count('nightsSlept');
-          c.save('Rested and saved');
+          c.save(t('toasts.rested'));
         }, 1);
       },
     );
@@ -304,5 +317,6 @@ export class Social {
   reset(): void {
     this.shop = null;
     this.pending = null;
+    this.view = null;
   }
 }

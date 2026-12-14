@@ -1,0 +1,55 @@
+{
+  "how": "Las cartas pasan una a una. Lleva la cuenta de cabeza: del 2 al 6 suman uno, del 7 al 9 nada, del 10 al as restan uno. Cuando acabe el mazo, introduce tu total. Tres rondas, cada una más rápida; dos totales errados pierden.",
+  "controls": [
+    {
+      "keys": [
+        "Toca Repartir",
+        "Espacio"
+      ],
+      "action": "Empezar el mazo"
+    },
+    {
+      "keys": [
+        "+",
+        "−",
+        "↑ ↓"
+      ],
+      "action": "Ajustar tu total"
+    },
+    {
+      "keys": [
+        "Enter"
+      ],
+      "action": "Confirmar"
+    }
+  ],
+  "hud": {
+    "round": "Ronda",
+    "misses": "Fallos"
+  },
+  "game": {
+    "roundInfo": {
+      "one": "Ronda {round} de {rounds}: {count} carta, una cada {gap} s",
+      "many": "Ronda {round} de {rounds}: {count} cartas, una cada {gap} s",
+      "other": "Ronda {round} de {rounds}: {count} cartas, una cada {gap} s"
+    },
+    "deal": "Repartir",
+    "intro": "Empieza en 0. Suma según la tabla. Sin notas ni dedos.",
+    "ask": "¿Cuál es tu total?",
+    "minusOne": "Menos uno",
+    "plusOne": "Más uno",
+    "lock": "Confirmar",
+    "deckDone": "Se acabó el mazo. Introduce el total que llevabas.",
+    "cardOf": "Carta {n} de {total}",
+    "correct": "Correcto: el total era {total}.",
+    "wrong": "Casi: el total era {total} y dijiste {guess}.",
+    "loseTitle": "Cuenta perdida",
+    "loseDetail": "Casi: el total era {total} y dijiste {guess}. Dos totales errados terminan la partida.",
+    "winTitle": "Cabeza fría",
+    "winDetail": {
+      "one": "Los tres mazos contados, {count} fallo.",
+      "many": "Los tres mazos contados, {count} fallos.",
+      "other": "Los tres mazos contados, {count} fallos."
+    }
+  }
+}

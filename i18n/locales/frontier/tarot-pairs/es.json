@@ -1,0 +1,51 @@
+{
+  "how": "Voltea dos cartas de arcanos boca abajo cada vez. Si coinciden, quedan boca arriba; si no, recuerda dónde estaban. Encuentra las ocho parejas antes del décimo fallo.",
+  "controls": [
+    {
+      "keys": [
+        "Toque"
+      ],
+      "action": "Voltear una carta"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Voltear con el teclado"
+    }
+  ],
+  "hud": {
+    "pairs": "Parejas",
+    "misses": "Fallos"
+  },
+  "arcana": {
+    "star": "Estrella",
+    "moon": "Luna",
+    "sun": "Sol",
+    "tower": "Torre",
+    "cup": "Copa",
+    "sword": "Espada",
+    "wheel": "Rueda",
+    "eye": "Ojo"
+  },
+  "rank": {
+    "magician": "Rango: Mago",
+    "hermit": "Rango: Ermitaño",
+    "fool": "Rango: Loco"
+  },
+  "game": {
+    "cardDown": "Carta boca abajo {n}",
+    "cardMatched": "{name}, emparejada",
+    "pair": "{name}: ¡pareja!",
+    "noMatch": "No coinciden. Recuerda dónde estaban.",
+    "intro": "Voltea dos cartas. Los arcanos iguales quedan boca arriba.",
+    "winDetail": {
+      "one": "Las ocho parejas, con {count} fallo en {turns} turnos.",
+      "many": "Las ocho parejas, con {count} fallos en {turns} turnos.",
+      "other": "Las ocho parejas, con {count} fallos en {turns} turnos."
+    },
+    "loseTitle": "La tirada está perdida",
+    "loseDetail": "Diez fallos. Emparejaste {pairs} de 8."
+  }
+}

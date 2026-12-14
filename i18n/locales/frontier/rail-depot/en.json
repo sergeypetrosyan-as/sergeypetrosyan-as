@@ -1,0 +1,63 @@
+{
+  "how": "Crates pile up in the yard. Pick which train the single loader fills, then send full trains away. If the yard overflows, the shift is lost. Survive three shifts.",
+  "controls": [
+    {
+      "keys": [
+        "Tap Load",
+        "1 2 3"
+      ],
+      "action": "Point the loader at a train"
+    },
+    {
+      "keys": [
+        "Tap Send",
+        "Q W E"
+      ],
+      "action": "Dispatch that train"
+    }
+  ],
+  "hud": {
+    "shift": "Shift",
+    "sent": "Sent"
+  },
+  "pad": {
+    "load1": "Load 1",
+    "load2": "Load 2",
+    "load3": "Load 3",
+    "send1": "Send 1",
+    "send2": "Send 2",
+    "send3": "Send 3"
+  },
+  "cargo": {
+    "silver": "Silver",
+    "cattle": "Cattle",
+    "grain": "Grain",
+    "timber": "Timber"
+  },
+  "train": {
+    "silver": "{g} Silver train",
+    "cattle": "{g} Cattle train",
+    "grain": "{g} Grain train",
+    "timber": "{g} Timber train"
+  },
+  "game": {
+    "yard": "Yard",
+    "fullSoon": "FULL SOON",
+    "load": "Load",
+    "send": "Send",
+    "loadAria": "Load platform {n}",
+    "sendAria": "Send platform {n}",
+    "nextTrain": "Next train in {sec} s",
+    "intro": "Load a train whose cargo is piling up, then Send it. Empty platforms get a new train soon.",
+    "loseTitle": "Yard overflowing",
+    "loseSummary": {
+      "one": "Cargo spilled onto the main line in shift {shift}. {count} crate was sent.",
+      "other": "Cargo spilled onto the main line in shift {shift}. {count} crates were sent."
+    },
+    "winTitle": "Depot kept moving",
+    "winSummary": {
+      "one": "Three shifts without an overflow; {count} crate sent.",
+      "other": "Three shifts without an overflow; {count} crates sent."
+    }
+  }
+}

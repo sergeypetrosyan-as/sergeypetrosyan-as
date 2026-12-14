@@ -1,0 +1,54 @@
+{
+  "how": "Tap a patch of sky to uncover it. A number tells how many hidden stars touch that cell, so use the numbers to find safe cells and mark the stars you are sure of.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Uncover a cell"
+    },
+    {
+      "keys": [
+        "Hold",
+        "Right-click",
+        "Mode"
+      ],
+      "action": "Mark a star"
+    },
+    {
+      "keys": [
+        "Tap a number"
+      ],
+      "action": "Clear around it once its stars are marked"
+    }
+  ],
+  "hud": {
+    "sky": "Sky",
+    "starsLeft": "Stars left",
+    "time": "Time",
+    "seconds": "{n} s"
+  },
+  "game": {
+    "skyAria": "Night sky",
+    "modeReveal": "Mode: Reveal",
+    "modeMark": "Mode: Mark stars",
+    "intro": "Tap a cell to uncover it. A number counts the stars touching it. Hold, or use Mode, to mark a star.",
+    "cell": {
+      "open": {
+        "one": "Cell {x},{y}: {count} neighbouring star",
+        "other": "Cell {x},{y}: {count} neighbouring stars"
+      },
+      "star": "Cell {x},{y}: star",
+      "marked": "Cell {x},{y}: marked",
+      "hidden": "Cell {x},{y}: hidden"
+    },
+    "loseTitle": "A star burned you",
+    "loseDetail": "You touched a hidden star on sky {sky}. Clue numbers tell where they are not.",
+    "winTitle": "The sky is clear",
+    "winDetail": {
+      "one": "{count} sky swept without a burn.",
+      "other": "All {count} skies swept without a burn."
+    }
+  }
+}

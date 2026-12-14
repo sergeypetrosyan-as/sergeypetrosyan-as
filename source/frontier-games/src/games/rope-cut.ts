@@ -1,4 +1,5 @@
 import type { Ctx, Instance } from '../core/types';
+import { canvasFont } from '../../../../i18n/src';
 
 /** Rope Cut: a lantern hangs from ropes. Cut them in the right order and moment so it drops into the lamp bowl. */
 interface Level { anchors: [number, number][]; start: [number, number]; lamp: { x: number; y: number; r: number }; stars: [number, number][] }
@@ -37,7 +38,7 @@ export default function ropeCut(ctx: Ctx): Instance {
     lens = LEVELS[i].anchors.map((p) => Math.hypot(s.x - p[0], s.y - p[1]));
     hud(); draw();
   }
-  function hud(): void { ctx.hud('Yard', `${li + 1}/${LEVELS.length}`); ctx.hud('Lanterns', lives); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.yard', `${li + 1}/${LEVELS.length}`); ctx.hud('hud.lanterns', lives); ctx.hud('common:score', score); }
   /** The one player action: cut a rope. */
   function cutRope(i: number): boolean {
     if (ctx.finished || wait > 0 || s.status || i < 0 || i >= s.cut.length || s.cut[i]) return false;
@@ -49,11 +50,11 @@ export default function ropeCut(ctx: Ctx): Instance {
     phys(s);
     if (s.status === 1) {
       const gain = 100 + 50 * s.got.filter(Boolean).length; score += gain; ctx.sfx('good'); hud(); draw();
-      if (li + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'The lamp is lit', detail: `All ${LEVELS.length} yards done with ${lives} lanterns to spare.` }); }
+      if (li + 1 >= LEVELS.length) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { yards: LEVELS.length, count: lives } }); }
       else { wait = 50; next = 'next'; }
     } else if (s.status === 2) {
       lives--; ctx.sfx('bad'); hud(); draw();
-      if (lives <= 0) ctx.finish({ result: 'lose', score, title: 'Out of lanterns', detail: `The last lantern was lost in yard ${li + 1}.` });
+      if (lives <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { yard: li + 1 } });
       else { wait = 40; next = 'retry'; }
     }
   }
@@ -64,7 +65,7 @@ export default function ropeCut(ctx: Ctx): Instance {
     L.stars.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.lineTo(L.lamp.x, L.lamp.y - 12); g.stroke(); g.setLineDash([]);
     L.stars.forEach((p, i) => { g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 6 : 14; g.lineTo(p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r); } g.closePath(); g.fillStyle = s.got[i] ? c.dusk : c.rose; g.strokeStyle = c.bone; g.lineWidth = 1.5; g.fill(); g.stroke(); });
     const lp = L.lamp; g.fillStyle = c.saddle; g.strokeStyle = c.bone; g.lineWidth = 2.5; g.beginPath(); g.moveTo(lp.x - lp.r, lp.y); g.lineTo(lp.x + lp.r, lp.y); g.lineTo(lp.x + lp.r * 0.7, lp.y + 34); g.lineTo(lp.x - lp.r * 0.7, lp.y + 34); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = c.bone; g.font = '700 14px sans-serif'; g.textAlign = 'center'; g.fillText('LAMP', lp.x, lp.y + 22);
+    g.fillStyle = c.bone; g.font = canvasFont('700 14px sans-serif'); g.textAlign = 'center'; g.fillText(ctx.t('game.lamp'), lp.x, lp.y + 22, lp.r * 1.4);
     g.fillStyle = c.rose; g.beginPath(); g.moveTo(lp.x - 7, lp.y - 26); g.lineTo(lp.x + 7, lp.y - 26); g.lineTo(lp.x, lp.y - 14); g.fill();
     L.anchors.forEach((p, i) => {
       if (!s.cut[i]) {
@@ -78,7 +79,7 @@ export default function ropeCut(ctx: Ctx): Instance {
     g.fillStyle = c.rose; g.globalAlpha = 0.25; g.beginPath(); g.arc(s.x, s.y, 26, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = c.bone; g.strokeStyle = c.ember; g.lineWidth = 2.5; g.beginPath(); g.arc(s.x, s.y, 12, 0, 7); g.fill(); g.stroke();
     g.fillStyle = c.red; g.beginPath(); g.arc(s.x, s.y, 5, 0, 7); g.fill();
-    if (wait > 0) { g.fillStyle = c.bone; g.font = '700 22px sans-serif'; g.fillText(s.status === 1 ? 'Lit!' : 'Lost one', W / 2, H / 2); }
+    if (wait > 0) { g.fillStyle = c.bone; g.font = canvasFont('700 22px sans-serif'); g.fillText(ctx.t(s.status === 1 ? 'game.lit' : 'game.lost'), W / 2, H / 2, W - 24); }
   }
   // swipe / tap to cut
   let last: { x: number; y: number } | null = null;
@@ -91,7 +92,7 @@ export default function ropeCut(ctx: Ctx): Instance {
   ctx.on(cv.el, 'pointerup', () => { last = null; });
   ctx.on(cv.el, 'pointercancel', () => { last = null; });
   ctx.keys({ '1': (d) => d && cutRope(0), '2': (d) => d && cutRope(1), '3': (d) => d && cutRope(2) });
-  ctx.pad([{ key: '1', label: 'Cut 1' }, { key: '2', label: 'Cut 2' }, { key: '3', label: 'Cut 3' }]);
+  ctx.pad([{ key: '1', label: 'pad.cut1' }, { key: '2', label: 'pad.cut2' }, { key: '3', label: 'pad.cut3' }]);
   ctx.loop(update, draw);
 
   /** Bot: search cut moments on a copy of the physics, then play them through cutRope. */

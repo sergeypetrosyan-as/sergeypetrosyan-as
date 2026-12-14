@@ -3,8 +3,8 @@
   "title": "Fuse Walk",
   "batch": 7,
   "ok": true,
-  "at": "2026-11-19T18:33:21.204Z",
-  "base": "built output",
+  "at": "2026-12-13T17:50:55.981Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/fuse-walk/"
+      "detail": "http://localhost:5406/games/fuse-walk/"
     },
     {
       "name": "first screen teaches the action",
@@ -34,7 +34,7 @@
     {
       "name": "defining input changes the state",
       "ok": true,
-      "detail": "{\"round\":1,\"score\":0,\"cut\":0,\"t\":[3,3]} -> {\"round\":1,\"score\":11,\"cut\":1,\"t\":[4,7]}"
+      "detail": "{\"round\":1,\"score\":0,\"cut\":0,\"t\":[4,4]} -> {\"round\":1,\"score\":90,\"cut\":1,\"t\":[27,32]}"
     },
     {
       "name": "reset(seed) is deterministic",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":1280,\"title\":\"Keg saved\",\"detail\":\"You snuffed every fuse for 1280 points.\"}"
+      "detail": "{\"result\":\"win\",\"score\":1280,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"count\":1280,\"goal\":850}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The keg blew\",\"detail\":\"A fuse burnt out in round 1. You banked 0 points first.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.blewTitle\",\"detail\":\"game.blewDetail\",\"params\":{\"round\":1,\"count\":0}}"
     },
     {
       "name": "mobile first screen fits",

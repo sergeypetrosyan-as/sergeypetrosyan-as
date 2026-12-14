@@ -1,0 +1,83 @@
+{
+  "how": "Chaque matin, choisissez l’allure du troupeau : Pas, Trot ou Forcé. Plus vite, on couvre plus de milles, mais on use force et eau, et orages et chaleur aggravent les choses. Atteignez la borne du marché en dix jours avec 70 têtes ou plus.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Choisir l’allure du jour"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Pas / Trot / Forcé"
+    }
+  ],
+  "hud": {
+    "day": "Jour",
+    "herd": "Troupeau"
+  },
+  "game": {
+    "day": "Jour {day}",
+    "gain": {
+      "one": "+{count} mille",
+      "many": "+{count} milles",
+      "other": "+{count} milles"
+    },
+    "cost": "force {str}, eau {water}",
+    "intro": "Atteignez le mille {goal} avec {keep}+ têtes. Les chiffres ci-dessous montrent le résultat du jour pour chaque allure.",
+    "log": {
+      "one": "Jour {day} : {pace}. {count} mille.",
+      "many": "Jour {day} : {pace}. {count} milles.",
+      "other": "Jour {day} : {pace}. {count} milles."
+    },
+    "winTitle": "Au marché avant le couchant",
+    "winDetail": {
+      "one": "{miles} milles avec {count} tête.",
+      "many": "{miles} milles avec {count} têtes.",
+      "other": "{miles} milles avec {count} têtes."
+    },
+    "loseTitle": "Le troupeau n’est pas arrivé",
+    "tooFew": {
+      "one": "Seule {count} tête a survécu ; il en fallait {keep}.",
+      "many": "Seules {count} têtes ont survécu ; il en fallait {keep}.",
+      "other": "Seules {count} têtes ont survécu ; il en fallait {keep}."
+    },
+    "tooSlow": {
+      "one": "{miles} milles sur {count} ; les acheteurs sont partis.",
+      "many": "{miles} milles sur {count} ; les acheteurs sont partis.",
+      "other": "{miles} milles sur {count} ; les acheteurs sont partis."
+    }
+  },
+  "pace": {
+    "walk": "Pas",
+    "trot": "Trot",
+    "push": "Forcé"
+  },
+  "ground": {
+    "river": "Rivière",
+    "dry": "Sec",
+    "pass": "Col"
+  },
+  "weather": {
+    "fair": "Beau",
+    "heat": "Chaleur",
+    "storm": "Orage"
+  },
+  "meter": {
+    "miles": "Milles /{goal}",
+    "herd": "Troupeau",
+    "strength": "Force",
+    "water": "Eau"
+  },
+  "note": {
+    "stampede": "Débandade -8.",
+    "tired": "Troupeau épuisé -3.",
+    "collapse": "Effondrement -6.",
+    "thirst": "Soif -10."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "how": "Tippe oder ziehe, um den Hund zu schicken. Das Vieh flieht vor ihm – geh also hinter die Herde und treib die Rinder durchs Tor in den Pferch, bevor die Zeit abläuft.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Ziehen"
+      ],
+      "action": "Hund dorthin schicken"
+    }
+  ],
+  "hud": {
+    "herd": "Herde",
+    "penned": "Im Pferch",
+    "time": "Zeit"
+  },
+  "game": {
+    "pen": "PFERCH",
+    "hint": "Tippe oder ziehe: Der Hund läuft dorthin",
+    "winTitle": "Alle Rinder im Pferch",
+    "winSummary": {
+      "one": "Du hast {count} Herde eingepfercht.",
+      "other": "Du hast alle {count} Herden eingepfercht."
+    },
+    "loseTitle": "Die Zeit ist um",
+    "loseSummary": {
+      "one": "Herde {herd}: {penned} von {count} Rind im Pferch.",
+      "other": "Herde {herd}: {penned} von {count} Rindern im Pferch."
+    }
+  }
+}

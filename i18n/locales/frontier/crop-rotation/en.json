@@ -1,0 +1,66 @@
+{
+  "how": "Tap a square to choose what each plot grows in each season. Wheat and corn drain the soil, beans and rest restore it, and every season has a market order to fill.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Change a crop"
+    },
+    {
+      "keys": [
+        "Market"
+      ],
+      "action": "Send the harvest"
+    }
+  ],
+  "hud": {
+    "year": "Year",
+    "markets": "Markets left"
+  },
+  "game": {
+    "market": "Take the harvest to market",
+    "soilAria": "Soil {n} of 3",
+    "plotSoil": "Plot soil",
+    "noOrder": "No order",
+    "sep": ", ",
+    "plot": "Plot {n}",
+    "cellAria": "Plot {plot}, {season}: {crop}. Tap to change crop.",
+    "cellAriaStarved": "Plot {plot}, {season}: {crop}, starved. Tap to change crop.",
+    "delivered": "Delivered",
+    "crops": {
+      "rest": "Rest",
+      "wheat": "Wheat",
+      "beans": "Beans",
+      "corn": "Corn"
+    },
+    "cropShort": {
+      "wheat": "W",
+      "beans": "B",
+      "corn": "C"
+    },
+    "seasons": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "rules": "Tap a square to cycle Rest, Wheat, Beans, Corn. Wheat needs 1 soil, corn needs 2, beans add 1, rest adds 2. Starved crops are struck out.",
+    "allFilled": "Every order filled!",
+    "unfilled": {
+      "spring": "The spring order went unfilled. Markets left: {count}.",
+      "summer": "The summer order went unfilled. Markets left: {count}.",
+      "autumn": "The autumn order went unfilled. Markets left: {count}.",
+      "winter": "The winter order went unfilled. Markets left: {count}."
+    },
+    "loseTitle": "The market turned you away",
+    "loseSummary": {
+      "spring": "Spring orders were never met in year {year}. Plan the soil before you plant.",
+      "summer": "Summer orders were never met in year {year}. Plan the soil before you plant.",
+      "autumn": "Autumn orders were never met in year {year}. Plan the soil before you plant.",
+      "winter": "Winter orders were never met in year {year}. Plan the soil before you plant."
+    },
+    "winTitle": "Fields and market fed",
+    "winSummary": "Three years of orders filled."
+  }
+}

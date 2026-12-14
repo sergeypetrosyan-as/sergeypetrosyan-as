@@ -1,0 +1,56 @@
+{
+  "how": "Usa los botones + y − para repartir la batería entre la lámpara, el motor y la refrigeración. Mantén la luz, la puntería y el calor dentro de sus franjas rayadas hasta el alba, mientras la batería se agota y el tiempo empeora.",
+  "controls": [
+    {
+      "keys": [
+        "+",
+        "−"
+      ],
+      "action": "Sumar o quitar un nivel de energía a una carga"
+    }
+  ],
+  "hud": {
+    "untilDawn": "Hasta el alba",
+    "strain": "Tensión"
+  },
+  "game": {
+    "gauge": {
+      "light": "Luz",
+      "aim": "Puntería",
+      "heat": "Calor"
+    },
+    "load": {
+      "lamp": "Lámpara",
+      "motor": "Motor",
+      "cooling": "Refrigeración"
+    },
+    "less": {
+      "lamp": "Menos energía a la lámpara",
+      "motor": "Menos energía al motor",
+      "cooling": "Menos energía a la refrigeración"
+    },
+    "more": {
+      "lamp": "Más energía a la lámpara",
+      "motor": "Más energía al motor",
+      "cooling": "Más energía a la refrigeración"
+    },
+    "now": "Ahora:",
+    "incoming": "Se acerca:",
+    "event": {
+      "cloud": "Banco de nubes: la lámpara debe brillar más.",
+      "wind": "Vendaval: la cúpula necesita un motor más fuerte.",
+      "heat": "Ola de calor: la sala se calienta."
+    },
+    "brownout": "Bajón: la batería se debilita y se recortó una carga.",
+    "calm": "Cielo en calma. Mantén cada indicador en su franja rayada.",
+    "tooLow": "▼ MUY BAJO",
+    "tooHigh": "▲ MUY ALTO",
+    "inBand": "En su franja",
+    "battery": "Salida de la batería {used} / {supply}",
+    "seconds": "{s} s",
+    "loseTitle": "Ganó la noche",
+    "loseDetail": "Un indicador pasó demasiado tiempo fuera de su franja, a los {time} s de {night}.",
+    "winTitle": "Amanece en el observatorio",
+    "winDetail": "La lámpara, el motor y la refrigeración aguantaron toda la noche."
+  }
+}

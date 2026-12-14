@@ -1,0 +1,63 @@
+{
+  "how": "손패에서 카드를 내면 딜러가 비밀 규칙에 따라 수락 또는 거절이라고 말합니다. 시험은 모두 8번이니 신중하게 고른 뒤 목록에서 규칙을 맞히세요. 두 번까지는 틀려도 되지만 세 번째에는 패배합니다.",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "카드를 내고 규칙 맞히기"
+    },
+    {
+      "keys": [
+        "1",
+        "6"
+      ],
+      "action": "1~6번 카드 내기"
+    }
+  ],
+  "hud": {
+    "testsLeft": "남은 시험",
+    "guessesLeft": "남은 기회"
+  },
+  "game": {
+    "hand": "손패: 카드를 탭해서 내기",
+    "accepted": "수락",
+    "rejected": "거절",
+    "nameRule": "규칙 맞히기",
+    "intro": "카드를 내서 딜러가 무엇을 받아들이는지 알아내세요.",
+    "isAccepted": "{card}: 수락.",
+    "isRejected": "{card}: 거절.",
+    "noTestsLeft": "시험 기회가 없습니다. 규칙을 맞히세요.",
+    "offer": "{card} 내기",
+    "wrongGuess": {
+      "other": "‘{rule}’ 아님. 남은 기회 {count}번."
+    },
+    "winTitle": "규칙 발견",
+    "winDetail": {
+      "other": "딜러의 규칙은 ‘{rule}’였습니다. 시험 {count}번 만에 찾았습니다."
+    },
+    "loseTitle": "딜러가 미소 짓는다",
+    "loseDetail": "규칙은 ‘{rule}’였습니다."
+  },
+  "suits": {
+    "spades": "스페이드 {rank}",
+    "hearts": "하트 {rank}",
+    "diamonds": "다이아몬드 {rank}",
+    "clubs": "클로버 {rank}"
+  },
+  "rules": {
+    "redSuits": "빨간 무늬",
+    "blackSuits": "검은 무늬",
+    "evenRanks": "짝수",
+    "oddRanks": "홀수",
+    "rank6Up": "6 이상",
+    "rank5Down": "5 이하",
+    "heartsSpades": "하트 또는 스페이드",
+    "diamondsClubs": "다이아몬드 또는 클로버",
+    "primeRanks": "소수 (2 3 5 7)",
+    "redEven": "빨간 짝수",
+    "black8Up": "검은 무늬 또는 8 이상",
+    "rank3To8": "3~8"
+  }
+}

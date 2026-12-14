@@ -1,0 +1,71 @@
+{
+  "how": "Adicione cartas de instrução ao programa: Avançar, Virar à esquerda, Virar à direita ou De novo. Aperte Executar e o mensageiro segue suas cartas para recolher cada encomenda e terminar na agência dos correios.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Adicionar uma carta; toque numa carta para removê-la"
+    },
+    {
+      "keys": [
+        "↑",
+        "←",
+        "→",
+        "A",
+        "Enter"
+      ],
+      "action": "Avançar, esquerda, direita, de novo, executar"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "cards": "Cartas",
+    "runs": "Tentativas"
+  },
+  "game": {
+    "card": {
+      "forward": "Avançar",
+      "left": "Esquerda",
+      "right": "Direita",
+      "again": "De novo"
+    },
+    "mapAria": "Mapa",
+    "run": "Executar",
+    "clear": "Limpar",
+    "removeCard": "Remover carta {n}: {card}",
+    "intro": {
+      "one": "Recolha a encomenda ★ e termine o programa na agência dos correios. Anel tracejado: partida.",
+      "many": "Recolha as {count} encomendas ★ e termine o programa na agência dos correios. Anel tracejado: partida.",
+      "other": "Recolha as {count} encomendas ★ e termine o programa na agência dos correios. Anel tracejado: partida."
+    },
+    "running": "Executando…",
+    "delivered": {
+      "one": "Entregue com {count} carta.",
+      "many": "Entregue com {count} cartas.",
+      "other": "Entregue com {count} cartas."
+    },
+    "deliveredGold": {
+      "one": "Entregue com {count} carta: medalha de ouro.",
+      "many": "Entregue com {count} cartas: medalha de ouro.",
+      "other": "Entregue com {count} cartas: medalha de ouro."
+    },
+    "failOffice": "O programa terminou longe da agência dos correios.",
+    "failParcels": "O programa terminou com encomendas ainda no mapa.",
+    "failRock": "O mensageiro bateu numa rocha ou na borda do mapa.",
+    "runsLeft": {
+      "one": "Resta {count} tentativa. Ajuste as cartas e tente de novo.",
+      "many": "Restam {count} tentativas. Ajuste as cartas e tente de novo.",
+      "other": "Restam {count} tentativas. Ajuste as cartas e tente de novo."
+    },
+    "winTitle": "Correio entregue",
+    "winDetail": {
+      "one": "Os {maps} mapas concluídos com {count} medalha de ouro.",
+      "many": "Os {maps} mapas concluídos com {count} medalhas de ouro.",
+      "other": "Os {maps} mapas concluídos com {count} medalhas de ouro."
+    },
+    "loseTitle": "O correio atrasou",
+    "loseDetail": "Sem tentativas no mapa {map}."
+  }
+}

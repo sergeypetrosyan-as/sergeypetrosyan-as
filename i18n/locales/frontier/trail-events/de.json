@@ -1,0 +1,62 @@
+{
+  "how": "Wähle an jeder Gabelung eine von drei Straßen. Jede zeigt ihre sicheren Kosten an Proviant, Wasser und Moral, dazu die Gefahren, die sie bergen kann. Erreiche den neunten Halt, ohne dass einer der drei Werte auf null fällt.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Eine Straße nehmen"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Linke / mittlere / rechte Straße"
+    }
+  ],
+  "hud": {
+    "stop": "Halt",
+    "supplies": "Vorräte"
+  },
+  "game": {
+    "intro": "Wähle eine Straße. Die sicheren Kosten siehst du; der Trail hat vielleicht eine Überraschung parat.",
+    "chance": "Mögliche Folgen:",
+    "percent": "{n} %",
+    "quiet": "Eine ereignislose Etappe.",
+    "loseTitle": "Die Wagen bleiben stecken",
+    "winTitle": "Am Ziel der Reise",
+    "winDetail": "Du hast den letzten Halt erreicht: Proviant {food}, Wasser {water}, Moral {morale}."
+  },
+  "road": {
+    "plains": "Prärie",
+    "river": "Fluss",
+    "mountain": "Gebirge",
+    "town": "Stadt",
+    "camp": "Lager"
+  },
+  "event": {
+    "antelope": "Deine Jäger bringen eine Antilope mit.",
+    "dustStorm": "Ein Staubsturm fegt über die Wagen.",
+    "fish": "Der Fluss wimmelt von Fischen.",
+    "flood": "Ein Hochwasser durchnässt das Mehl.",
+    "spring": "Eine kalte Quelle füllt jedes Fass.",
+    "rockslide": "Ein Steinschlag begräbt einen Vorratswagen.",
+    "view": "Der Blick vom Pass hebt die Stimmung.",
+    "thieves": "Diebe treiben sich in der vollen Straße herum.",
+    "feast": "Festmahl und Fiedel im Saloon.",
+    "bandits": "Banditen überfallen nachts das Lager."
+  },
+  "res": {
+    "food": "Proviant",
+    "water": "Wasser",
+    "morale": "Moral"
+  },
+  "out": {
+    "food": "Der Proviant ging am {stop}. Halt aus. {log}",
+    "water": "Das Wasser ging am {stop}. Halt aus. {log}",
+    "morale": "Die Moral brach am {stop}. Halt. {log}"
+  }
+}

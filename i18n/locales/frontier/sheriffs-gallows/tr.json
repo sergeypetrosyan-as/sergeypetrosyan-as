@@ -1,0 +1,96 @@
+{
+  "how": "Her tanık ipucunu oku ve ipucunun dışarıda bıraktığı her şüpheliyi Akla. Yalnızca biri uyduğunda onu Suçla. İki yanlış suçlamada tetikçi kaçıp gider.",
+  "controls": [
+    {
+      "keys": [
+        "Dokun"
+      ],
+      "action": "Şüpheliyi akla ya da suçla"
+    },
+    {
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "action": "Düğmeler arasında gez ve bas"
+    }
+  ],
+  "hud": {
+    "clues": "İpuçları",
+    "accusations": "Suçlamalar"
+  },
+  "trait": {
+    "tallHat": "Uzun şapka",
+    "wideHat": "Geniş şapka",
+    "bareHead": "Şapkasız",
+    "duster": "Toz pardösüsü",
+    "vest": "Yelek",
+    "poncho": "Panço",
+    "rope": "İp",
+    "knife": "Bıçak",
+    "pistol": "Tabanca"
+  },
+  "clue": {
+    "tallHat": {
+      "yes": "Tetikçi uzun bir şapka takıyordu.",
+      "no": "Tetikçi uzun şapka takmıyordu."
+    },
+    "wideHat": {
+      "yes": "Tetikçi geniş kenarlı bir şapka takıyordu.",
+      "no": "Tetikçi geniş kenarlı şapka takmıyordu."
+    },
+    "bareHead": {
+      "yes": "Tetikçi şapka takmıyordu.",
+      "no": "Tetikçi şapka takıyordu."
+    },
+    "duster": {
+      "yes": "Tetikçinin üstünde toz pardösüsü vardı.",
+      "no": "Tetikçinin üstünde toz pardösüsü yoktu."
+    },
+    "vest": {
+      "yes": "Tetikçinin üstünde yelek vardı.",
+      "no": "Tetikçinin üstünde yelek yoktu."
+    },
+    "poncho": {
+      "yes": "Tetikçinin üstünde panço vardı.",
+      "no": "Tetikçinin üstünde panço yoktu."
+    },
+    "rope": {
+      "yes": "Tetikçinin yanında ip vardı.",
+      "no": "Tetikçinin yanında ip yoktu."
+    },
+    "knife": {
+      "yes": "Tetikçinin yanında bıçak vardı.",
+      "no": "Tetikçinin yanında bıçak yoktu."
+    },
+    "pistol": {
+      "yes": "Tetikçinin yanında tabanca vardı.",
+      "no": "Tetikçinin yanında tabanca yoktu."
+    }
+  },
+  "game": {
+    "fit": {
+      "one": "Salonda bir silah sesi. Elindeki ipuçlarına hâlâ {total} kişiden {count} kişi uyuyor.",
+      "other": "Salonda bir silah sesi. Elindeki ipuçlarına hâlâ {total} kişiden {count} kişi uyuyor."
+    },
+    "nextClue": "Sonraki ipucu ({shown}/{total})",
+    "allClues": "Tüm ipuçları geldi",
+    "cleared": "AKLANDI",
+    "clear": "Akla",
+    "undoClear": "Geri al",
+    "accuse": "Suçla",
+    "intro": "İpuçlarının dışarıda bıraktığı şüphelileri akla, kalanı suçla. Her yanlış suçlama sana bir ilmeğe mal olur.",
+    "newWitness": "Yeni bir tanık öne çıktı. Kimi aklayabilirsin?",
+    "innocent": {
+      "one": "{name} masum. {count} suçlama hakkın kaldı.",
+      "other": "{name} masum. {count} suçlama hakkın kaldı."
+    },
+    "winTitle": "Dava kapandı",
+    "winDetail": {
+      "one": "Ateş eden {name}. {total} ipucundan {shown} tanesini kullandın, {count} yanlış suçlama yaptın.",
+      "other": "Ateş eden {name}. {total} ipucundan {shown} tanesini kullandın, {count} yanlış suçlama yaptın."
+    },
+    "loseTitle": "Gerçek tetikçi elini kolunu sallayarak gitti",
+    "loseDetail": "Yanlış kişileri suçladın. Ateş eden {name} idi."
+  }
+}

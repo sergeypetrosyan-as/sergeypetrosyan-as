@@ -1,0 +1,38 @@
+{
+  "how": "번갈아 말뚝을 박습니다. 내 말뚝이 라이벌보다 많습니다. 말뚝이 다 떨어지면 내 울타리에만 닿은 빈 땅은 내 것, 양쪽에 닿은 땅은 누구의 것도 아닙니다. 라이벌과 최소한 동점으로 끝내세요(동점은 내 승리).",
+  "controls": [
+    {
+      "keys": [
+        "탭",
+        "클릭"
+      ],
+      "action": "말뚝 박기"
+    }
+  ],
+  "hud": {
+    "board": "판",
+    "stakesLeft": "남은 말뚝",
+    "yourLand": "내 땅",
+    "rivalLand": "라이벌 땅"
+  },
+  "cell": {
+    "yourStake": "{row}행 {col}열: 내 말뚝",
+    "rivalStake": "{row}행 {col}열: 라이벌 말뚝",
+    "yourLand": "{row}행 {col}열: 내 땅",
+    "rivalLand": "{row}행 {col}열: 라이벌 땅",
+    "open": "{row}행 {col}열: 빈 땅"
+  },
+  "game": {
+    "pass": "패스 (말뚝 하나 소모)",
+    "intro": {
+      "other": "{board}번째 판: 내 말뚝 {count}개, 라이벌 {rival}개. 빈 땅이 내 말뚝에만 닿도록 울타리를 치세요. 동점이면 내가 이깁니다."
+    },
+    "thinking": "라이벌이 생각 중…",
+    "yourTurn": "내 차례입니다.",
+    "boardWon": "{you} 대 {rival}로 판을 이겼습니다. 다음은 더 넓은 땅과 더 영리한 라이벌입니다.",
+    "winTitle": "군에서 가장 큰 목장",
+    "winDetail": "마지막 판을 {you} 대 {rival}로 이겼습니다.",
+    "loseTitle": "라이벌이 나를 울타리 밖으로 몰아냈습니다",
+    "loseDetail": "{board}번째 판이 {you} 대 {rival}로 끝났습니다."
+  }
+}

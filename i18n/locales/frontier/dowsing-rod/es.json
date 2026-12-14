@@ -1,0 +1,34 @@
+{
+  "how": "Hay un manantial enterrado en algún lugar del campo. Toca una casilla para sondearla: un anillo muestra a qué distancia está el manantial de esa casilla. Cruza dos o tres anillos para dar con él.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Sondear una casilla"
+    }
+  ],
+  "hud": {
+    "probesLeft": "Sondeos"
+  },
+  "game": {
+    "probeCell": "Sondear columna {col}, fila {row}",
+    "warmth": {
+      "scorching": "Ardiendo",
+      "warm": "Caliente",
+      "cool": "Tibio",
+      "cold": "Frío"
+    },
+    "noteStart": "Toca una casilla para sondearla. Un anillo muestra a qué distancia está el manantial de esa casilla.",
+    "noteCross": "El manantial está sobre cada anillo. ¿Dónde se cruzan los anillos?",
+    "winTitle": "¡Agua!",
+    "winDetail": {
+      "one": "Encontraste el manantial con {count} sondeo.",
+      "many": "Encontraste el manantial con {count} sondeos.",
+      "other": "Encontraste el manantial con {count} sondeos."
+    },
+    "loseTitle": "El pozo se seca",
+    "loseDetail": "El manantial estaba en la columna {col}, fila {row}."
+  }
+}

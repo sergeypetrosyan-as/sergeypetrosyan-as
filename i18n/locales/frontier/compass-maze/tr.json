@@ -1,0 +1,46 @@
+{
+  "how": "Labirent karanlık. Ok tuşlarıyla ya da işaretinin yanına dokunarak yürü; bir hücrede durduğunda duvarları görünür. Pusula iğnesi çıkışı gösterir. Adımların bitmeden üç labirentten kaç.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Adım at"
+    },
+    {
+      "keys": [
+        "Yanına dokun"
+      ],
+      "action": "O yöne adım at"
+    }
+  ],
+  "hud": {
+    "maze": "Labirent",
+    "stepsLeft": "Kalan adım"
+  },
+  "dir": {
+    "n": "kuzeyde",
+    "ne": "kuzeydoğuda",
+    "e": "doğuda",
+    "se": "güneydoğuda",
+    "s": "güneyde",
+    "sw": "güneybatıda",
+    "w": "batıda",
+    "nw": "kuzeybatıda"
+  },
+  "game": {
+    "exit": "ÇIKIŞ ▶",
+    "exitLies": "Çıkış {dir}",
+    "steps": "Adım {steps} / {budget}. Duvarlar, durduğun yerlerde görünür.",
+    "winTitle": "Karanlıktan çıktın",
+    "winDetail": {
+      "one": "{total} labirentin hepsinden kaçtın. Sonuncusu {count} adım sürdü.",
+      "other": "{total} labirentin hepsinden kaçtın. Sonuncusu {count} adım sürdü."
+    },
+    "loseTitle": "Karanlıkta kayboldun",
+    "loseDetail": "{n}. labirentte adımların bitti."
+  }
+}

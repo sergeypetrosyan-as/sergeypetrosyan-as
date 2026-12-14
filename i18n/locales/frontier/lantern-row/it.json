@@ -1,0 +1,36 @@
+{
+  "how": "Tocca una lanterna per accenderla o spegnerla insieme alle sue quattro vicine. Accendi tutte le lanterne prima di finire i clic. Annullare è gratis.",
+  "controls": [
+    {
+      "keys": [
+        "Tocca lanterna"
+      ],
+      "action": "Cambia lei e le vicine"
+    },
+    {
+      "keys": [
+        "Annulla"
+      ],
+      "action": "Riprendi l’ultimo clic"
+    }
+  ],
+  "hud": {
+    "level": "Livello",
+    "clicksLeft": "Clic rimasti",
+    "lit": "Accese"
+  },
+  "game": {
+    "undo": "Annulla l’ultimo clic",
+    "note": "Un clic cambia quella lanterna e quelle sopra, sotto e ai lati. L’obiettivo: tutte accese ✦.",
+    "lanternLit": "Lanterna {col},{row}, accesa",
+    "lanternDark": "Lanterna {col},{row}, spenta",
+    "winTitle": "Tutte le lanterne accese",
+    "winSummary": {
+      "one": "Fila completata con {count} clic d’avanzo sull’ultimo schema.",
+      "many": "Fila completata con {count} di clic d’avanzo sull’ultimo schema.",
+      "other": "Fila completata con {count} clic d’avanzo sull’ultimo schema."
+    },
+    "loseTitle": "Clic finiti",
+    "loseSummary": "Le lanterne sono rimaste spente. Annulla e prova un’altra combinazione di clic."
+  }
+}

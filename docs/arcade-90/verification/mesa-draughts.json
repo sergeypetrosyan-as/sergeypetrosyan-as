@@ -3,8 +3,8 @@
   "title": "Mesa Draughts",
   "batch": 2,
   "ok": true,
-  "at": "2026-11-19T18:38:24.729Z",
-  "base": "built output",
+  "at": "2026-12-13T17:52:44.289Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/mesa-draughts/"
+      "detail": "http://localhost:5401/games/mesa-draughts/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":875,\"title\":\"Mesa champion\",\"detail\":\"All three rivals beaten. The rival has no moves left.\"}"
+      "detail": "{\"result\":\"win\",\"score\":875,\"title\":\"game.winTitle\",\"detail\":\"game.winNoMoves\"}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"Rival holds the mesa\",\"detail\":\"Tin Sheriff won. You have no moves left.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.lostNoMoves.tinSheriff\"}"
     },
     {
       "name": "mobile first screen fits",

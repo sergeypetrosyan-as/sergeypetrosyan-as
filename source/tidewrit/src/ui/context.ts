@@ -1,6 +1,7 @@
 import type { ContextPanel, GameApi } from '../game/api.ts';
 import * as act from '../sim/actions.ts';
-import { CAUSEWAY_ELEV, GOOD_INFO } from '../sim/data.ts';
+import { CAUSEWAY_ELEV } from '../sim/data.ts';
+import { bindText, goodBlurb, goodName, goodUnit, firmName, newsText, num, onLangChange, ownerName, placeName, roleName, siteName, t } from '../i18n.ts';
 import { dryFraction, hoursUntilCrossing, peakLevel, tideLevel, tideRate } from '../sim/tide.ts';
 import { GOODS } from '../sim/types.ts';
 import type { Good, MarketId, PayMethod, Result } from '../sim/types.ts';
@@ -15,13 +16,16 @@ export interface Context {
   close(): void;
 }
 
-const SHORT: Record<MarketId, string> = { exchange: 'Exch.', yard: 'Yard', quay: 'Quay', hulk: 'Hulk' };
+/** Short board names for the narrow "elsewhere" column: `ctx.short.<market>`. */
+const short = (m: MarketId): string => t(`ctx.short.${m}`);
+/** `t` is shadowed by a time variable in the rest panel. */
+const tr = (k: string, p?: Record<string, string | number>): string => t(k, p);
 
 export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () => void): Context {
   const title = h('h2');
   const sub = h('p', { class: 'ctx-sub muted' });
   const body = h('div', { class: 'ctx-body' });
-  const sheet = h('div', { class: 'sheet ctx-sheet', role: 'dialog', 'aria-modal': 'true' }, h('header', { class: 'sheet-head' }, h('div', null, title, sub), btn('Close', () => close(), { cls: 'ghost', quiet: true })), body);
+  const sheet = h('div', { class: 'sheet ctx-sheet', role: 'dialog', 'aria-modal': 'true' }, h('header', { class: 'sheet-head' }, h('div', null, title, sub), bindText(btn('', () => close(), { cls: 'ghost', quiet: true }), 'common:actions.close')), body);
   const overlay = h('div', { class: 'overlay ctx' }, sheet);
   overlay.addEventListener('mousedown', (e) => {
     if (e.target === overlay) close();
@@ -54,15 +58,15 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const s = sim.s;
     const m = s.markets[mid];
     const p = s.player;
-    title.textContent = m.name;
-    sub.textContent = m.tithed ? `Tithe ${pct(s.gov.tithe, 1)} to the Reeve on every purchase · dealer's turn ${pct(m.spread, 0)}` : `No tithe, no receipts · dealer's turn ${pct(m.spread, 0)}`;
+    title.textContent = placeName(m.name);
+    sub.textContent = m.tithed ? t('ctx.market.tithed', { tithe: pct(s.gov.tithe, 1), turn: pct(m.spread, 0) }) : t('ctx.market.untithed', { turn: pct(m.spread, 0) });
 
     const tenders: [PayMethod, string, string][] = [
-      ['coin', 'Coin', `${mk(p.cash)} marks`],
-      ['scrip', 'Sluice scrip', `${mk(p.scrip)} @ ${s.bank.scripRate.toFixed(2)}`],
-      ['paper', 'Your own note', `${sim.paperRate().toFixed(2)} on the mark · up to ${mk(sim.paperLimit())}`],
+      ['coin', t('ctx.tender.coin'), t('ctx.tender.coinNote', { amount: mk(p.cash) })],
+      ['scrip', t('ctx.tender.scrip'), `${mk(p.scrip)} @ ${num(s.bank.scripRate, 2)}`],
+      ['paper', t('ctx.tender.paper'), t('ctx.tender.paperNote', { rate: num(sim.paperRate(), 2), limit: mk(sim.paperLimit()) })],
     ];
-    const tenderSeg = h('div', { class: 'seg tender', role: 'group', 'aria-label': 'Pay with' }, tenders.map(([id, label, note]) =>
+    const tenderSeg = h('div', { class: 'seg tender', role: 'group', 'aria-label': t('ctx.market.payWith') }, tenders.map(([id, label, note]) =>
       h('button', { type: 'button', class: 'seg-b' + (tender === id ? ' on' : ''), onclick: () => { sfx('ui_tab'); tender = id; render(); } }, h('strong', { text: label }), h('span', { class: 'num', text: note }))));
 
     const others = (Object.keys(s.markets) as MarketId[]).filter((k) => k !== mid);
@@ -74,27 +78,27 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
       const elsewhere = h('span', { class: 'else' }, others.filter((k) => sim.trades(k, g)).map((k) => {
         const pr = sim.price(k, g);
         const tone = pr > here * 1.1 ? 'is-good' : pr < here * 0.9 ? 'is-bad' : '';
-        return h('span', { class: 'else-i ' + tone, title: `${s.markets[k].name}: ${pr.toFixed(1)}` }, h('em', { text: SHORT[k] }), ' ', pr.toFixed(1));
+        return h('span', { class: 'else-i ' + tone, title: `${placeName(s.markets[k].name)}: ${num(pr, 1)}` }, h('em', { text: short(k) }), ' ', num(pr, 1));
       }));
       const q1 = act.quoteBuy(sim, mid, g, 1, tender);
       const room = p.cap - sim.invCount();
       const canBuy = m.stock[g] >= 1 && room > 0;
       rows.push([
-        h('span', { class: 'good', title: GOOD_INFO[g].blurb }, h('strong', { text: GOOD_INFO[g].name }), h('span', { class: 'muted', text: ' / ' + GOOD_INFO[g].unit })),
-        h('span', { class: 'stockcell', title: `${m.stock[g].toFixed(0)} on the boards, ${m.target[g]} is usual` }, meter(Math.min(1, stockRatio / 2), { tone: stockRatio < 0.5 ? 'is-bad' : stockRatio > 1.4 ? 'is-good' : '' }), h('span', { class: 'num', text: m.stock[g].toFixed(0) })),
+        h('span', { class: 'good', title: goodBlurb(g) }, h('strong', { text: goodName(g) }), h('span', { class: 'muted', text: ' / ' + goodUnit(g) })),
+        h('span', { class: 'stockcell', title: t('ctx.market.stockTitle', { stock: num(m.stock[g]), usual: num(m.target[g]) }) }, meter(Math.min(1, stockRatio / 2), { tone: stockRatio < 0.5 ? 'is-bad' : stockRatio > 1.4 ? 'is-good' : '' }), h('span', { class: 'num', text: num(m.stock[g]) })),
         sparkline(m.hist[g] ?? []),
-        sim.bid(mid, g).toFixed(1),
-        sim.ask(mid, g).toFixed(1),
+        num(sim.bid(mid, g), 1),
+        num(sim.ask(mid, g), 1),
         elsewhere,
-        String(p.inv[g]),
+        num(p.inv[g]),
         h('span', { class: 'acts' },
-          btn('Buy', () => run(act.buy(sim, mid, g, 1, tender)), { cls: 'sm', disabled: !canBuy, title: `1 for ${q1.toFixed(1)} ${tender}` }),
-          btn('5', () => run(act.buy(sim, mid, g, 5, tender)), { cls: 'sm', disabled: !canBuy, title: `5 for ${act.quoteBuy(sim, mid, g, 5, tender).toFixed(1)} ${tender}` }),
-          btn('Max', () => run(act.buy(sim, mid, g, 99, tender)), { cls: 'sm', disabled: !canBuy }),
+          btn(t('ctx.market.buy'), () => run(act.buy(sim, mid, g, 1, tender)), { cls: 'sm', disabled: !canBuy, title: t('ctx.market.quote', { n: 1, price: num(q1, 1), tender: t(`ctx.tender.${tender}Short`) }) }),
+          btn(num(5), () => run(act.buy(sim, mid, g, 5, tender)), { cls: 'sm', disabled: !canBuy, title: t('ctx.market.quote', { n: 5, price: num(act.quoteBuy(sim, mid, g, 5, tender), 1), tender: t(`ctx.tender.${tender}Short`) }) }),
+          btn(t('ctx.market.max'), () => run(act.buy(sim, mid, g, 99, tender)), { cls: 'sm', disabled: !canBuy }),
           h('i', { class: 'gap' }),
-          btn('Sell', () => run(act.sell(sim, mid, g, 1)), { cls: 'sm alt', disabled: p.inv[g] < 1 }),
-          btn('5', () => run(act.sell(sim, mid, g, 5)), { cls: 'sm alt', disabled: p.inv[g] < 1 }),
-          btn('All', () => run(act.sell(sim, mid, g, p.inv[g])), { cls: 'sm alt', disabled: p.inv[g] < 1 })),
+          btn(t('ctx.market.sell'), () => run(act.sell(sim, mid, g, 1)), { cls: 'sm alt', disabled: p.inv[g] < 1 }),
+          btn(num(5), () => run(act.sell(sim, mid, g, 5)), { cls: 'sm alt', disabled: p.inv[g] < 1 }),
+          btn(t('ctx.market.all'), () => run(act.sell(sim, mid, g, p.inv[g])), { cls: 'sm alt', disabled: p.inv[g] < 1 })),
       ]);
     }
     const lvl = sim.level();
@@ -102,13 +106,13 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const cwDt = hoursUntilCrossing(s.t, CAUSEWAY_ELEV - 0.1, sim.mods);
     body.append(
       h('div', { class: 'statrow' },
-        stat('Satchel', `${sim.invCount()} / ${p.cap}`, sim.invCount() >= p.cap ? 'warn' : undefined),
-        stat('Dealer\'s coin', mk(m.cash), m.cash < 80 ? 'bad' : undefined),
-        stat('Sea', metres(lvl)),
-        stat('Causeway', cw ? `open · shuts in ${span(cwDt)}` : `under water · ${span(cwDt)}`, cw ? 'good' : 'bad')),
-      h('div', { class: 'tender-row' }, h('span', { class: 'cap', text: 'Pay with' }), tenderSeg),
-      table(['Good', 'On the boards', 'Trend', 'They pay', 'They ask', 'Elsewhere', 'You hold', ''], rows, { cls: 'market', numericFrom: 3, empty: 'Nothing is traded here today.' }),
-      h('p', { class: 'muted fine', text: 'Prices move with every sack bought or sold. Green elsewhere means dearer there — carry it. A note in your own name falls due in three days, in coin.' }),
+        stat(t('ctx.market.satchel'), `${num(sim.invCount())} / ${num(p.cap)}`, sim.invCount() >= p.cap ? 'warn' : undefined),
+        stat(t('ctx.market.dealerCoin'), mk(m.cash), m.cash < 80 ? 'bad' : undefined),
+        stat(t('ctx.market.sea'), metres(lvl)),
+        stat(t('markets.causeway'), cw ? t('ctx.market.cwOpen', { span: span(cwDt) }) : t('ctx.market.cwUnder', { span: span(cwDt) }), cw ? 'good' : 'bad')),
+      h('div', { class: 'tender-row' }, h('span', { class: 'cap', text: t('ctx.market.payWith') }), tenderSeg),
+      table([t('markets.col.good'), t('ctx.market.col.onBoards'), t('ctx.market.col.trend'), t('ctx.market.col.theyPay'), t('ctx.market.col.theyAsk'), t('ctx.market.col.elsewhere'), t('markets.col.youHold'), ''], rows, { cls: 'market', numericFrom: 3, empty: t('ctx.market.nothing') }),
+      h('p', { class: 'muted fine', text: t('ctx.market.note') }),
     );
   };
 
@@ -132,72 +136,72 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const s = sim.s;
     const b = s.bank;
     const p = s.player;
-    title.textContent = 'The Sluice Bank';
-    sub.textContent = 'Keeper of the Weir, issuer of scrip. Loans are written and repaid in scrip; liens are paid in coin.';
-    if (b.failed) body.append(h('div', { class: 'banner bad', text: 'The window is shut. The Bank has failed; deposits are cut and nothing is being paid out.' }));
-    else if (b.run) body.append(h('div', { class: 'banner warn', text: 'There is a queue at the window. Holders are turning scrip into coin and the Bank is not lending.' }));
+    title.textContent = t('places.bank');
+    sub.textContent = t('ctx.bank.sub');
+    if (b.failed) body.append(h('div', { class: 'banner bad', text: t('ctx.bank.failed') }));
+    else if (b.run) body.append(h('div', { class: 'banner warn', text: t('ctx.bank.run') }));
     const ratio = sim.reserveRatio();
     body.append(h('div', { class: 'statrow' },
-      stat('Scrip passes at', b.scripRate.toFixed(2), b.scripRate < 0.7 ? 'bad' : b.scripRate > 0.95 ? 'good' : undefined),
-      stat('Reserves', pct(ratio, 0), ratio < 0.15 ? 'bad' : undefined),
-      stat('Confidence', pct(b.confidence, 0), b.confidence < 0.45 ? 'bad' : undefined),
-      stat('Lending rate', pct(b.rate, 1) + ' /wk'),
-      stat('Your coin', mk(p.cash)), stat('Your scrip', mk(p.scrip)), stat('On deposit', mk(p.deposit))));
+      stat(t('ctx.bank.scripPasses'), num(b.scripRate, 2), b.scripRate < 0.7 ? 'bad' : b.scripRate > 0.95 ? 'good' : undefined),
+      stat(t('ctx.bank.reserves'), pct(ratio, 0), ratio < 0.15 ? 'bad' : undefined),
+      stat(t('ctx.bank.confidence'), pct(b.confidence, 0), b.confidence < 0.45 ? 'bad' : undefined),
+      stat(t('ctx.bank.lendingRate'), t('ctx.bank.perWeek', { rate: pct(b.rate, 1) })),
+      stat(t('ctx.bank.yourCoin'), mk(p.cash)), stat(t('ctx.bank.yourScrip'), mk(p.scrip)), stat(t('ctx.bank.onDeposit'), mk(p.deposit))));
 
     // Lien
     if (p.lien > 0) {
       const left = p.lienDue - s.t;
-      body.append(section('The lien on the Vask house',
+      body.append(section(t('ctx.bank.lienTitle'),
         h('div', { class: 'line' },
-          h('span', null, 'Owed in coin: ', h('strong', { class: 'num', text: mk(p.lien) }), ` · due ${when(p.lienDue)} `, h('span', { class: left < 24 ? 'is-bad' : 'muted', text: left > 0 ? `(${span(left)} left)` : '(past due)' })),
-          btn('Pay the lien', () => run(act.payLien(sim)), { cls: 'primary', disabled: p.cash < p.lien }))));
+          h('span', null, t('ctx.bank.owedInCoin') + ' ', h('strong', { class: 'num', text: mk(p.lien) }), ` · ${t('ctx.bank.due', { when: when(p.lienDue) })} `, h('span', { class: left < 24 ? 'is-bad' : 'muted', text: `(${left > 0 ? t('ledger.left', { span: span(left) }) : t('ledger.pastDue')})` })),
+          btn(t('ctx.bank.payLien'), () => run(act.payLien(sim)), { cls: 'primary', disabled: p.cash < p.lien }))));
     }
 
     // Borrow
     const limit = sim.creditLimit();
     borrowAmt = Math.min(borrowAmt, Math.floor(limit));
     const rate = act.loanRate(sim);
-    const daySeg = h('div', { class: 'seg' }, [3, 5, 7].map((d) => h('button', { type: 'button', class: 'seg-b' + (borrowDays === d ? ' on' : ''), text: `${d} days`, onclick: () => { sfx('ui_tab'); borrowDays = d; render(); } })));
+    const daySeg = h('div', { class: 'seg' }, [3, 5, 7].map((d) => h('button', { type: 'button', class: 'seg-b' + (borrowDays === d ? ' on' : ''), text: t('ctx.bank.days', { count: d }), onclick: () => { sfx('ui_tab'); borrowDays = d; render(); } })));
     const quote = h('span', { class: 'num muted' });
     const setQuote = (): void => {
-      quote.textContent = borrowAmt >= 5 ? `≈ ${mk(borrowAmt * Math.pow(1 + rate / 7, borrowDays))} scrip to repay` : '';
+      quote.textContent = borrowAmt >= 5 ? t('ctx.bank.toRepay', { amount: mk(borrowAmt * Math.pow(1 + rate / 7, borrowDays)) }) : '';
     };
     setQuote();
-    body.append(section('Borrow',
-      h('p', { class: 'muted', text: `The Bank will advance you up to ${mk(limit)} in scrip at ${pct(rate, 1)} a week, against your deeds, shares, deposit and standing.` }),
-      slider('Amount', borrowAmt, limit, (v) => { borrowAmt = v; setQuote(); }),
-      h('div', { class: 'line' }, daySeg, quote, btn('Take the loan', () => run(act.borrow(sim, borrowAmt, borrowDays)), { cls: 'primary', disabled: limit < 5 || b.run || b.failed }))));
+    body.append(section(t('ctx.bank.borrow'),
+      h('p', { class: 'muted', text: t('ctx.bank.advance', { limit: mk(limit), rate: pct(rate, 1) }) }),
+      slider(t('ctx.bank.amount'), borrowAmt, limit, (v) => { borrowAmt = v; setQuote(); }),
+      h('div', { class: 'line' }, daySeg, quote, btn(t('ctx.bank.takeLoan'), () => run(act.borrow(sim, borrowAmt, borrowDays)), { cls: 'primary', disabled: limit < 5 || b.run || b.failed }))));
 
     // Loans
-    body.append(section('What you owe the Bank', table(['Loan', 'Owed (scrip)', 'In marks today', 'Rate /wk', 'Due', ''],
+    body.append(section(t('ctx.bank.owe'), table([t('ledger.col.loan'), t('ledger.col.owedScrip'), t('ctx.bank.inMarks'), t('ledger.col.ratePerWeek'), t('ledger.col.due'), ''],
       p.loans.map((l) => [
-        `No. ${l.id}`, mk(l.principal), mk(l.principal * b.scripRate), pct(l.rate, 1),
+        t('ledger.loanNo', { n: l.id }), mk(l.principal), mk(l.principal * b.scripRate), pct(l.rate, 1),
         h('span', { class: s.t > l.due ? 'is-bad' : '', text: when(l.due) }),
         h('span', { class: 'acts' },
-          btn('Repay 20', () => run(act.repay(sim, l.id, 20)), { cls: 'sm', disabled: p.scrip < 1 }),
-          btn('Repay all', () => run(act.repay(sim, l.id, l.principal)), { cls: 'sm', disabled: p.scrip < 1 })),
-      ]), { empty: 'You owe the Bank nothing.' })));
+          btn(t('ctx.bank.repaySome', { amount: num(20) }), () => run(act.repay(sim, l.id, 20)), { cls: 'sm', disabled: p.scrip < 1 }),
+          btn(t('ctx.bank.repayAll'), () => run(act.repay(sim, l.id, l.principal)), { cls: 'sm', disabled: p.scrip < 1 })),
+      ]), { empty: t('ctx.bank.oweNothing') })));
 
     // Window: deposit, withdraw, exchange
     moveAmt = Math.max(5, moveAmt);
-    body.append(section('At the window',
-      slider('Amount', moveAmt, Math.max(p.cash, p.deposit, p.scrip, 10), (v) => { moveAmt = v; }),
+    body.append(section(t('ctx.bank.window'),
+      slider(t('ctx.bank.amount'), moveAmt, Math.max(p.cash, p.deposit, p.scrip, 10), (v) => { moveAmt = v; }),
       h('div', { class: 'line wrap' },
-        btn('Deposit coin', () => run(act.deposit(sim, moveAmt)), { disabled: p.cash < 1 || b.failed, title: `Earns ${pct(b.rate * 0.35, 1)} a week — while the Bank stands` }),
-        btn('Withdraw', () => run(act.withdraw(sim, moveAmt)), { disabled: p.deposit < 1 }),
+        btn(t('ctx.bank.deposit'), () => run(act.deposit(sim, moveAmt)), { disabled: p.cash < 1 || b.failed, title: t('ctx.bank.depositTitle', { rate: pct(b.rate * 0.35, 1) }) }),
+        btn(t('ctx.bank.withdraw'), () => run(act.withdraw(sim, moveAmt)), { disabled: p.deposit < 1 }),
         h('i', { class: 'gap' }),
-        btn('Coin → scrip', () => run(act.exchangeScrip(sim, false, moveAmt)), { disabled: p.cash < 1, title: `1 mark buys ${(0.99 / b.scripRate).toFixed(2)} scrip` }),
-        btn('Scrip → coin', () => run(act.exchangeScrip(sim, true, moveAmt)), { disabled: p.scrip < 1, title: `1 scrip pays ${(0.99 * b.scripRate).toFixed(2)} marks — out of the Bank's reserves` })),
-      h('p', { class: 'muted fine', text: 'Every scrip you cash drains the Bank\'s reserves. Enough of that, from enough people, is a run.' })));
+        btn(t('ctx.bank.coinToScrip'), () => run(act.exchangeScrip(sim, false, moveAmt)), { disabled: p.cash < 1, title: t('ctx.bank.coinToScripTitle', { amount: num(0.99 / b.scripRate, 2) }) }),
+        btn(t('ctx.bank.scripToCoin'), () => run(act.exchangeScrip(sim, true, moveAmt)), { disabled: p.scrip < 1, title: t('ctx.bank.scripToCoinTitle', { amount: num(0.99 * b.scripRate, 2) }) })),
+      h('p', { class: 'muted fine', text: t('ctx.bank.drainNote') })));
 
     // Paper
-    body.append(section('Notes in your name', table(['Held by', 'Face', 'Due', ''],
+    body.append(section(t('ledger.notes'), table([t('ledger.col.heldBy'), t('ledger.col.face'), t('ledger.col.due'), ''],
       p.paper.map((n) => [
-        sim.ownerName(n.holder), mk(n.amount),
-        h('span', { class: n.defaulted ? 'is-bad' : '', text: n.defaulted ? 'dishonoured — growing' : when(n.due) }),
-        btn('Redeem now', () => run(act.redeemPaper(sim, n.id)), { cls: 'sm', disabled: p.cash < n.amount }),
-      ]), { empty: 'No paper of yours is out.' }),
-      h('p', { class: 'muted fine', text: `Your name passes at ${sim.paperRate().toFixed(2)} on the mark. Notes honoured — early, especially — raise it. One dishonoured undoes five paid.` })));
+        ownerName(sim, n.holder), mk(n.amount),
+        h('span', { class: n.defaulted ? 'is-bad' : '', text: n.defaulted ? t('ctx.bank.dishonouredGrowing') : when(n.due) }),
+        btn(t('ctx.bank.redeemNow'), () => run(act.redeemPaper(sim, n.id)), { cls: 'sm', disabled: p.cash < n.amount }),
+      ]), { empty: t('ledger.noPaper') }),
+      h('p', { class: 'muted fine', text: t('ctx.bank.nameNote', { rate: num(sim.paperRate(), 2) }) })));
   };
 
   // ───────────── plot ─────────────
@@ -207,14 +211,14 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const pl = sim.plot(pid);
     const p = s.player;
     if (!pl) {
-      title.textContent = 'Deed post';
+      title.textContent = t('ctx.plot.post');
       sub.textContent = '';
-      body.append(h('p', { class: 'muted', text: 'The post is bare. No deed is registered here.' }));
+      body.append(h('p', { class: 'muted', text: t('ctx.plot.bare') }));
       return;
     }
-    title.textContent = pl.name;
+    title.textContent = placeName(pl.name);
     const mine = pl.owner === 'player';
-    sub.textContent = `${{ home: 'Dwelling', shop: 'Shop', works: 'Works', store: 'Store-loft' }[pl.kind]} · deed held by ${sim.ownerName(pl.owner)}`;
+    sub.textContent = t('ctx.plot.sub', { kind: t(`ctx.plot.kind.${pl.kind}`), owner: ownerName(sim, pl.owner) });
     const mods = sim.mods;
     const dry = dryFraction(s.t, pl.elev, mods, 72);
     const cross = hoursUntilCrossing(s.t, pl.elev, mods);
@@ -224,58 +228,58 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const firm = s.firms.find((f) => f.site === pl.site);
     body.append(
       h('div', { class: 'statrow' },
-        stat('Sill stands at', metres(pl.elev)),
-        stat('Sea now', metres(sim.level())),
-        stat('Peak in 24 h', metres(peak), peak > pl.elev ? 'bad' : peak > pl.elev - 0.5 ? 'warn' : 'good'),
-        stat('Dry, next 3 days', pct(dry, 0), dry < 0.9 ? 'warn' : undefined),
-        stat(pl.wet ? 'Water leaves in' : 'Next flood', Number.isFinite(cross) ? span(cross) : 'not this moon', pl.wet ? 'bad' : undefined)),
+        stat(t('ctx.plot.sill'), metres(pl.elev)),
+        stat(t('almanac.seaNow'), metres(sim.level())),
+        stat(t('ctx.plot.peak'), metres(peak), peak > pl.elev ? 'bad' : peak > pl.elev - 0.5 ? 'warn' : 'good'),
+        stat(t('ctx.plot.dry'), pct(dry, 0), dry < 0.9 ? 'warn' : undefined),
+        stat(t(pl.wet ? 'ctx.plot.waterLeaves' : 'ctx.plot.nextFlood'), Number.isFinite(cross) ? span(cross) : t('ctx.plot.notThisMoon'), pl.wet ? 'bad' : undefined)),
       h('div', { class: 'statrow' },
-        stat('Condition', pct(pl.condition, 0), pl.condition < 0.5 ? 'bad' : pl.condition < 0.8 ? 'warn' : 'good'),
-        stat('Value', mk(value)),
-        stat('Rent / day', pl.rent > 0 ? pl.rent.toFixed(1) : '—'),
-        stat('Times flooded', String(pl.floodCount)),
-        stat('Flood cover', pl.insured ? 'written' : 'none', pl.insured ? 'good' : undefined)),
+        stat(t('ledger.col.condition'), pct(pl.condition, 0), pl.condition < 0.5 ? 'bad' : pl.condition < 0.8 ? 'warn' : 'good'),
+        stat(t('ledger.col.value'), mk(value)),
+        stat(t('ledger.col.rentPerDay'), pl.rent > 0 ? num(pl.rent, 1) : '—'),
+        stat(t('ctx.plot.timesFlooded'), num(pl.floodCount)),
+        stat(t('ctx.plot.cover'), t(pl.insured ? 'ctx.plot.coverWritten' : 'ctx.plot.coverNone'), pl.insured ? 'good' : undefined)),
     );
-    if (pl.wet) body.append(h('div', { class: 'banner bad', text: 'The sea is over the sill. Every hour of this costs the house.' }));
-    body.append(section(pl.kind === 'home' ? 'Who lives here' : 'Who works here',
+    if (pl.wet) body.append(h('div', { class: 'banner bad', text: t('ctx.plot.wetBanner') }));
+    body.append(section(t(pl.kind === 'home' ? 'ctx.plot.livesHere' : 'ctx.plot.worksHere'),
       tenants.length || firm
-        ? h('ul', { class: 'plain' }, firm ? h('li', null, h('strong', { text: firm.name }), firm.alive ? ` — ${firm.workers.length} hands` : ' — bankrupt') : null,
-            tenants.map((a) => h('li', null, a.met ? a.name : 'Someone you have not met', h('span', { class: 'muted', text: a.met ? ` — ${a.role}${a.arrears > 1 ? ', behind on rent' : ''}` : '' }))))
-        : h('p', { class: 'muted', text: 'Nobody. The boards are swelling.' })));
+        ? h('ul', { class: 'plain' }, firm ? h('li', null, h('strong', { text: firmName(firm) }), ' — ' + (firm.alive ? t('ctx.plot.hands', { count: firm.workers.length }) : t('houses.bankrupt'))) : null,
+            tenants.map((a) => h('li', null, a.met ? a.name : t('ctx.plot.notMet'), h('span', { class: 'muted', text: a.met ? ` — ${roleName(a.role)}${a.arrears > 1 ? t('ctx.plot.behindRent') : ''}` : '' }))))
+        : h('p', { class: 'muted', text: t('ctx.plot.nobody') })));
 
     const acts = h('div', { class: 'line wrap' });
     if (!mine) {
       const price = act.plotPrice(sim, pid);
-      acts.append(h('span', null, 'Asking ', h('strong', { class: 'num', text: mk(price) }), ' marks in coin'), btn('Buy the deed', () => run(act.buyPlot(sim, pid)), { cls: 'primary', disabled: p.cash < price }));
+      acts.append(h('span', null, t('ctx.plot.asking') + ' ', h('strong', { class: 'num', text: mk(price) }), ' ' + t('ctx.plot.marksInCoin')), btn(t('ctx.plot.buyDeed'), () => run(act.buyPlot(sim, pid)), { cls: 'primary', disabled: p.cash < price }));
     } else {
       const rc = sim.repairCost(pl);
       acts.append(
-        btn(pl.condition > 0.97 ? 'Sound' : `Repair · ${rc.timber} timber + ${rc.marks} marks`, () => run(act.repair(sim, pid)), { disabled: pl.condition > 0.97 || pl.wet }),
-        btn(pl.insured ? 'Cancel flood cover' : `Write flood cover · ${sim.premium(pl).toFixed(1)} /day`, () => run(act.setInsured(sim, pid, !pl.insured)), { title: 'Priced each midnight on the coming day\'s odds. Pays for repairs when the water leaves.' }),
-        btn(`Sell to the Bank · ${mk(value * 0.9)}`, () => run(act.sellPlot(sim, pid)), { cls: 'danger' }));
+        btn(pl.condition > 0.97 ? t('ctx.plot.sound') : t('ctx.plot.repair', { timber: num(rc.timber), marks: num(rc.marks) }), () => run(act.repair(sim, pid)), { disabled: pl.condition > 0.97 || pl.wet }),
+        btn(pl.insured ? t('ctx.plot.cancelCover') : t('ctx.plot.writeCover', { amount: num(sim.premium(pl), 1) }), () => run(act.setInsured(sim, pid, !pl.insured)), { title: t('ctx.plot.coverTitle') }),
+        btn(t('ctx.plot.sellBank', { amount: mk(value * 0.9) }), () => run(act.sellPlot(sim, pid)), { cls: 'danger' }));
       if (pl.kind !== 'store') {
-        acts.append(h('span', { class: 'rentctl' }, h('span', { class: 'cap', text: 'Rent' }),
+        acts.append(h('span', { class: 'rentctl' }, h('span', { class: 'cap', text: t('ctx.plot.rent') }),
           btn('−', () => run(act.setRent(sim, pid, pl.rent - 0.5)), { cls: 'sm', disabled: pl.rent <= 0 }),
-          h('span', { class: 'num', text: pl.rent.toFixed(1) }),
+          h('span', { class: 'num', text: num(pl.rent, 1) }),
           btn('+', () => run(act.setRent(sim, pid, pl.rent + 0.5)), { cls: 'sm', disabled: pl.rent >= 12 })));
       }
     }
-    body.append(section('The deed', acts, mine && pl.id === 'vask' && p.lien > 0 ? h('p', { class: 'is-bad fine', text: `The Bank holds a lien of ${mk(p.lien)} on this house, due ${when(p.lienDue)}.` }) : null));
+    body.append(section(t('ctx.plot.deed'), acts, mine && pl.id === 'vask' && p.lien > 0 ? h('p', { class: 'is-bad fine', text: t('ctx.plot.lienNote', { amount: mk(p.lien), due: when(p.lienDue) }) }) : null));
 
     const store = p.store[pid];
     if (mine && store) {
       const used = GOODS.reduce((x, g) => x + store[g], 0);
       const rows = GOODS.filter((g) => store[g] > 0 || p.inv[g] > 0).map((g): (Node | string | number)[] => [
-        GOOD_INFO[g].name, String(p.inv[g]), String(store[g]),
+        goodName(g), num(p.inv[g]), num(store[g]),
         h('span', { class: 'acts' },
-          btn('Store 1', () => run(act.storeMove(sim, pid, g, 1)), { cls: 'sm', disabled: p.inv[g] < 1 }),
-          btn('Store all', () => run(act.storeMove(sim, pid, g, p.inv[g])), { cls: 'sm', disabled: p.inv[g] < 1 }),
+          btn(t('ctx.loft.store1'), () => run(act.storeMove(sim, pid, g, 1)), { cls: 'sm', disabled: p.inv[g] < 1 }),
+          btn(t('ctx.loft.storeAll'), () => run(act.storeMove(sim, pid, g, p.inv[g])), { cls: 'sm', disabled: p.inv[g] < 1 }),
           h('i', { class: 'gap' }),
-          btn('Take 1', () => run(act.storeMove(sim, pid, g, -1)), { cls: 'sm alt', disabled: store[g] < 1 }),
-          btn('Take all', () => run(act.storeMove(sim, pid, g, -store[g])), { cls: 'sm alt', disabled: store[g] < 1 })),
+          btn(t('ctx.loft.take1'), () => run(act.storeMove(sim, pid, g, -1)), { cls: 'sm alt', disabled: store[g] < 1 }),
+          btn(t('ctx.loft.takeAll'), () => run(act.storeMove(sim, pid, g, -store[g])), { cls: 'sm alt', disabled: store[g] < 1 })),
       ]);
-      body.append(section(`The loft · ${used} / ${pl.storage}`, table(['Good', 'Satchel', 'In the loft', ''], rows, { empty: 'Empty loft, empty satchel.' }),
-        h('p', { class: 'muted fine', text: 'Goods in a flooded loft spoil by the hour. Buy when the boards are full, sell when the causeway is shut.' })));
+      body.append(section(t('ctx.loft.title', { used: num(used), cap: num(pl.storage) }), table([t('markets.col.good'), t('ctx.market.satchel'), t('ctx.loft.inLoft'), ''], rows, { empty: t('ctx.loft.empty') }),
+        h('p', { class: 'muted fine', text: t('ctx.loft.note') })));
     }
   };
 
@@ -283,8 +287,8 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
   const rest = (where: string, cost: number): void => {
     const sim = api.sim;
     const s = sim.s;
-    title.textContent = 'Rest';
-    sub.textContent = `${where}${cost > 0 ? ` · ${mk(cost)} marks for the bed` : ''}`;
+    title.textContent = tr('ctx.rest.title');
+    sub.textContent = siteName(where, where) + (cost > 0 ? ' · ' + tr('ctx.rest.bedCost', { amount: mk(cost) }) : '');
     const preview = h('div', { class: 'statrow' });
     const paint = (): void => {
       clear(preview);
@@ -293,25 +297,25 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
       const lvl = tideLevel(t, mods);
       const r = tideRate(t, mods);
       preview.append(
-        stat('You wake', when(t)),
-        stat('The sea then', `${metres(lvl)} ${Math.abs(r) < 0.25 ? 'slack' : r > 0 ? '▲' : '▼'}`),
-        stat('Causeway', lvl < CAUSEWAY_ELEV - 0.1 ? 'open' : 'under water', lvl < CAUSEWAY_ELEV - 0.1 ? 'good' : 'bad'),
-        stat('Light', (t % 24) >= 6 && (t % 24) < 19 ? 'day' : 'dark'));
+        stat(tr('ctx.rest.wake'), when(t)),
+        stat(tr('ctx.rest.seaThen'), `${metres(lvl)} ${Math.abs(r) < 0.25 ? tr('ctx.rest.slack') : r > 0 ? '▲' : '▼'}`),
+        stat(tr('markets.causeway'), tr(lvl < CAUSEWAY_ELEV - 0.1 ? 'markets.open' : 'markets.underWater'), lvl < CAUSEWAY_ELEV - 0.1 ? 'good' : 'bad'),
+        stat(tr('ctx.rest.light'), tr((t % 24) >= 6 && (t % 24) < 19 ? 'ctx.rest.day' : 'ctx.rest.dark')));
     };
     paint();
-    const out = h('span', { class: 'num set-v', text: `${restHours} h` });
+    const out = h('span', { class: 'num set-v', text: tr('ctx.rest.hoursShort', { h: restHours }) });
     body.append(
-      h('p', { text: 'The world does not wait while you sleep. Tides turn, wages are paid, notes fall due.' }),
-      h('label', { class: 'set-row' }, h('span', { class: 'set-l', text: 'Hours' }), h('input', {
+      h('p', { text: tr('ctx.rest.intro') }),
+      h('label', { class: 'set-row' }, h('span', { class: 'set-l', text: tr('ctx.rest.hours') }), h('input', {
         type: 'range', min: 1, max: 12, step: 1, value: String(restHours),
         oninput: (e: Event) => {
           restHours = Number((e.target as HTMLInputElement).value);
-          out.textContent = `${restHours} h`;
+          out.textContent = tr('ctx.rest.hoursShort', { h: restHours });
           paint();
         },
       }), out),
       preview,
-      h('div', { class: 'line' }, btn('Sleep', () => {
+      h('div', { class: 'line' }, btn(tr('ctx.rest.sleep'), () => {
         const r = api.rest(restHours);
         api.report(r);
         if (r.ok) close();
@@ -325,28 +329,32 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     const sim = api.sim;
     const s = sim.s;
     const p = s.player;
-    title.textContent = 'The Notice Board';
-    sub.textContent = 'Carrying work, by the tide. And what the Shelf is saying.';
+    title.textContent = t('ctx.notices.title');
+    sub.textContent = t('ctx.notices.sub');
     const rows = s.contracts.map((c): (Node | string | number)[] => {
       const a = s.agents[c.agent];
       const left = c.deadline - s.t;
       const have = p.inv[c.good] >= c.qty;
       return [
-        h('span', null, h('strong', { text: `${c.qty} × ${GOOD_INFO[c.good as Good].name}` }), h('span', { class: 'muted', text: ` for ${a?.name ?? 'someone'}` })),
-        SITE[c.site]?.label ?? c.site,
+        h('span', null, h('strong', { text: `${num(c.qty)} × ${goodName(c.good as Good)}` }), h('span', { class: 'muted', text: ' ' + t('ctx.notices.for', { who: a?.name ?? t('ctx.notices.someone') }) })),
+        siteName(c.site, SITE[c.site]?.label ?? c.site),
         h('span', { class: left < 6 ? 'is-bad' : '', text: `${when(c.deadline)} (${span(left)})` }),
         mk(c.pay),
         c.taken
-          ? btn(have ? 'Hand over' : `Need ${c.qty}`, () => run(act.deliverContract(sim, c.id)), { cls: 'sm primary', disabled: !have })
-          : btn('Take the job', () => { c.taken = true; run({ ok: true, msg: `Taken: ${c.qty} ${GOOD_INFO[c.good as Good].name.toLowerCase()} to ${SITE[c.site]?.label ?? c.site}.` }); }, { cls: 'sm' }),
+          ? btn(have ? t('ctx.notices.handOver') : t('ctx.notices.need', { n: num(c.qty) }), () => run(act.deliverContract(sim, c.id)), { cls: 'sm primary', disabled: !have })
+          : btn(t('ctx.notices.take'), () => {
+            c.taken = true;
+            const place = SITE[c.site]?.label ?? c.site;
+            run({ ok: true, msg: `Taken: ${c.qty} ${c.good} to ${place}.`, key: 'jobTaken', params: { good: c.good, qty: c.qty, place } });
+          }, { cls: 'sm' }),
       ];
     });
     body.append(
-      section('Carrying work', table(['Wanted', 'Deliver to', 'By', 'Pays', ''], rows, { numericFrom: 3, empty: 'No work posted. Come back after midnight.' }),
-        h('p', { class: 'muted fine', text: 'A job taken and missed is remembered by the one who posted it.' })),
-      section('Heard on the Shelf', s.news.length
-        ? h('ul', { class: 'news' }, [...s.news].reverse().slice(0, 24).map((n) => h('li', { class: 'n-' + n.kind }, h('span', { class: 'num muted', text: `d${Math.floor(n.t / 24) + 1} ${clock(n.t)}` }), h('span', { text: n.text }))))
-        : h('p', { class: 'muted', text: 'Quiet. Give it a day.' })),
+      section(t('ctx.notices.work'), table([t('ctx.notices.col.wanted'), t('ctx.notices.col.deliverTo'), t('ctx.notices.col.by'), t('ctx.notices.col.pays'), ''], rows, { numericFrom: 3, empty: t('ctx.notices.noWork') }),
+        h('p', { class: 'muted fine', text: t('ctx.notices.missed') })),
+      section(t('ctx.notices.heard'), s.news.length
+        ? h('ul', { class: 'news' }, [...s.news].reverse().slice(0, 24).map((n) => h('li', { class: 'n-' + n.kind }, h('span', { class: 'num muted', text: `${t('people.dayShort', { day: Math.floor(n.t / 24) + 1 })} ${clock(n.t)}` }), h('span', { text: newsText(n.text) }))))
+        : h('p', { class: 'muted', text: t('ctx.notices.quiet') })),
     );
   };
 
@@ -361,7 +369,7 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
       else if (panel.kind === 'rest') rest(panel.where, panel.cost);
       else notices();
     } catch (err) {
-      body.append(h('p', { class: 'is-bad', text: 'This page of the ledger could not be read.' }));
+      body.append(h('p', { class: 'is-bad', text: t('ui.unreadableLedger') }));
       console.error(err);
     }
     body.scrollTop = top;
@@ -382,6 +390,8 @@ export function createContext(api: GameApi, root: HTMLElement, onOpenChange: () 
     if (!was) onOpenChange();
   });
   api.events.on('simReplaced', () => close());
+  // A language switch repaints the open panel in place.
+  onLangChange(() => render());
 
   return {
     get open(): boolean {

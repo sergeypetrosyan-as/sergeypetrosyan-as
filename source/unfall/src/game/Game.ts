@@ -1,12 +1,16 @@
+import { onLangChange, scoped, type Params } from '../../../../i18n/src';
 import { Audio } from '../audio/Audio';
 import { LEVELS } from '../levels/levels';
 import { Renderer } from '../render/Renderer';
 import { LENS_SIZES, LIGHT_PER_SECOND, World, type WorldEvents } from '../sim/World';
-import { Ui } from '../ui/Ui';
+import { secs, Ui } from '../ui/Ui';
 import { Input } from './Input';
 import { loadSave, writeSave, type SaveData } from './Save';
 
 const STEP = 1 / 60;
+/** Spare seconds a spark gives back (display only; the simulation owns the real value in World). */
+const SPARK_BONUS = 2.5;
+const t = scoped('unfall');
 type State = 'title' | 'intro' | 'play' | 'paused' | 'failed' | 'complete' | 'ending' | 'menu';
 
 /**
@@ -28,7 +32,8 @@ export class Game {
   private acc = 0;
   private last = 0;
   private raf = 0;
-  private message: { text: string; until: number } | null = null;
+  /** Flash message as an i18n key, translated when drawn so it follows language changes. */
+  private message: { key: string; params?: Params; until: number } | null = null;
   private seenDeathTip = false;
   private endingT = 0;
   private attract = false;
@@ -60,6 +65,11 @@ export class Game {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause(); });
     window.addEventListener('blur', () => this.pause());
     window.addEventListener('keydown', (e) => this.onKey(e));
+    // Language switches never touch game state: re-bake painted lettering and refresh the HUD in place.
+    onLangChange(() => {
+      this.renderer.bakeLettering();
+      if (this.state === 'play' || this.state === 'intro' || this.state === 'paused' || this.state === 'failed' || this.state === 'complete') this.updateHud();
+    });
     const unlockOnce = () => { this.audio.unlock(); this.audio.startMusic(); };
     window.addEventListener('pointerdown', unlockOnce, { once: true });
     window.addEventListener('keydown', unlockOnce, { once: true });
@@ -89,20 +99,20 @@ export class Game {
         const p = pan(x);
         if (Math.abs(p) < 1.2) { this.audio.slam(p); this.shake = Math.max(this.shake, 0.4); }
       },
-      spark: (x) => { this.audio.spark(pan(x)); this.flash('A lost second, found: +2.5 s to spare.', 1.8); },
+      spark: (x) => { this.audio.spark(pan(x)); this.flash('messages.spark', 1.8, { seconds: secs(SPARK_BONUS) }); },
       death: () => {
         this.audio.death();
-        if (!this.attract) this.flash(this.seenDeathTip ? 'Rewind her!' : 'Ilo is coming apart. Hold the circle over her to undo it.', 2.2);
+        if (!this.attract) this.flash(this.seenDeathTip ? 'messages.rewindHer' : 'messages.deathTip', 2.2);
         this.seenDeathTip = true;
       },
       revive: () => { this.audio.revive(); this.message = null; },
       win: () => this.audio.win(),
-      budgetEmpty: () => { this.audio.empty(); if (!this.attract) this.flash('No time left to spare. Sparks give some back.', 2.5); },
+      budgetEmpty: () => { this.audio.empty(); if (!this.attract) this.flash('messages.budgetEmpty', 2.5); },
     };
   }
 
-  private flash(text: string, seconds: number): void {
-    this.message = { text, until: performance.now() + seconds * 1000 };
+  private flash(key: string, seconds: number, params?: Params): void {
+    this.message = { key, params, until: performance.now() + seconds * 1000 };
   }
 
   private load(index: number, attract = false): void {
@@ -123,7 +133,7 @@ export class Game {
     this.input.releaseAll();
     this.load(0, true);
     const u = this.save.unlocked;
-    this.ui.setTitle(u > 0 ? `Continue: ${LEVELS[u].name}` : null, this.save.bestLight);
+    this.ui.setTitle(u > 0 ? LEVELS[u].name : null, this.save.bestLight);
     this.ui.show('title');
   }
 
@@ -143,7 +153,7 @@ export class Game {
     this.load(Math.min(i, this.save.unlocked));
     this.state = 'intro';
     this.input.enabled = false;
-    this.ui.intro(this.levelIndex, LEVELS.length, this.world.def.name, `“${this.world.def.line}”`);
+    this.ui.intro(this.levelIndex, LEVELS.length, this.world.def.name, this.world.def.line);
     window.setTimeout(() => { if (this.state === 'intro' && this.world.def === LEVELS[this.levelIndex]) this.play(); }, 3200);
   }
 
@@ -305,14 +315,19 @@ export class Game {
     }, dt);
 
     if (this.state === 'play' || this.state === 'intro') {
-      const hint = (w.def.hints ?? []).find((h) => w.courier.x >= h.atX && (h.untilX === undefined || w.courier.x < h.untilX));
       if (this.message && performance.now() > this.message.until) this.message = null;
-      this.ui.hud({
-        name: w.def.name, index: this.levelIndex, total: LEVELS.length, light: this.light(), budget: w.budget, maxBudget: w.def.budget,
-        hint: hint ? hint.text : null, message: this.message?.text ?? null, lensSize: this.input.sizeIndex,
-      });
+      this.updateHud();
     }
     this.input.endFrame();
+  }
+
+  private updateHud(): void {
+    const w = this.world;
+    const hint = (w.def.hints ?? []).find((h) => w.courier.x >= h.atX && (h.untilX === undefined || w.courier.x < h.untilX));
+    this.ui.hud({
+      name: t(w.def.name), index: this.levelIndex, total: LEVELS.length, light: this.light(), budget: w.budget, maxBudget: w.def.budget,
+      hint: hint ? t(hint.text) : null, message: this.message ? t(this.message.key, this.message.params) : null, lensSize: this.input.sizeIndex,
+    });
   }
 
   /** The finale: the lens swells over the whole city and everything un-falls. */

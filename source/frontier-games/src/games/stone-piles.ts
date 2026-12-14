@@ -11,12 +11,12 @@ export default function stonePiles(ctx: Ctx): Instance {
   let phase: 'me' | 'rival' | 'result' = 'me', t = 0, sel: { p: number; n: number } | null = null, hint: { p: number; n: number } | null = null, moves = 0;
 
   const board = h('div', { class: 'sp-board' });
-  const act = h('button', { class: 'mw-btn primary', type: 'button', 'data-take': '', disabled: true }, 'Take stones');
-  const hintBtn = h('button', { class: 'mw-btn', type: 'button', 'data-hint': '' }, 'Hint');
+  const act = h('button', { class: 'mw-btn primary', type: 'button', 'data-take': '', disabled: true });
+  const hintBtn = h('button', { class: 'mw-btn', type: 'button', 'data-hint': '' }, ctx.text('game.hint'));
   const say = h('p', { class: 'mw-note sp-say', role: 'status' });
   const style = h('style', null, `
     .sp-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px;margin:auto}
-    .sp-board{display:flex;flex-direction:column;gap:10px;width:100%;padding:10px;border:2px solid var(--mw-ember);border-radius:10px;background:var(--mw-role-surface-raised)}
+    .sp-board{direction:ltr;display:flex;flex-direction:column;gap:10px;width:100%;padding:10px;border:2px solid var(--mw-ember);border-radius:10px;background:var(--mw-role-surface-raised)}
     .sp-row{display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:4px solid var(--mw-umber)}
     .sp-lab{width:26px;font:700 1rem var(--mw-font-slab);color:var(--mw-smoke)}
     .sp-stones{display:flex;gap:6px;flex-wrap:wrap}
@@ -38,21 +38,23 @@ export default function stonePiles(ctx: Ctx): Instance {
     p.forEach((v, i) => { for (let n = 1; n <= v; n++) { const q = p.slice(); q[i] -= n; if (isP(q)) out.push({ p: i, n }); } });
     return out;
   }
-  function hud(): void { ctx.hud('Game', `${game + 1}/${GAMES}`); ctx.hud('You', `${wins} won`); ctx.hud('Rival', `${losses} won`); ctx.hud('Hints', hints); }
+  function hud(): void { ctx.hud('hud.game', `${game + 1}/${GAMES}`); ctx.hud('hud.you', wins); ctx.hud('hud.rival', losses); ctx.hud('hud.hints', hints); }
+  const pileName = (p: number): string => 'ABC'[p]; // pile letters are board symbols, not words
 
   function draw(): void {
     board.replaceChildren(...piles.map((n, p) => h('div', { class: 'sp-row' },
       h('span', { class: 'sp-lab', 'aria-hidden': 'true' }, 'ABC'[p]),
-      h('div', { class: 'sp-stones', role: 'group', 'aria-label': `Pile ${'ABC'[p]}, ${n} stones` },
+      ctx.bindAttr(h('div', { class: 'sp-stones', role: 'group' },
         ...Array.from({ length: n }, (_, j) => {
           const taken = n - j;
           const on = sel?.p === p && taken <= sel.n, hl = hint?.p === p && taken <= hint.n;
-          const b = h('button', { class: 'sp-s' + (on ? ' sel' : '') + (hl && !on ? ' hint' : ''), type: 'button', 'data-stone': '', 'aria-label': `Pile ${'ABC'[p]}: take ${taken} stone${taken > 1 ? 's' : ''}`, disabled: phase !== 'me' ? true : null }, on ? '✕' : '');
+          const b = h('button', { class: 'sp-s' + (on ? ' sel' : '') + (hl && !on ? ' hint' : ''), type: 'button', 'data-stone': '', disabled: phase !== 'me' ? true : null }, on ? '✕' : '');
+          ctx.bindAttr(b, 'aria-label', 'game.stoneAria', { pile: pileName(p), count: taken });
           b.addEventListener('click', () => choose(p, taken));
           return b;
-        })))));
+        })), 'aria-label', 'game.pileAria', { pile: pileName(p), count: n }))));
     (act as HTMLButtonElement).disabled = !sel || phase !== 'me';
-    act.textContent = sel ? `Take ${sel.n} from pile ${'ABC'[sel.p]}` : 'Take stones';
+    if (sel) ctx.bind(act, 'game.takeFrom', { count: sel.n, pile: pileName(sel.p) }); else ctx.bind(act, 'game.take');
     (hintBtn as HTMLButtonElement).disabled = hints <= 0 || phase !== 'me';
     hud();
   }
@@ -62,7 +64,7 @@ export default function stonePiles(ctx: Ctx): Instance {
       if (!isP(piles) && good(piles).length) break;
     }
     phase = 'me'; sel = null; hint = null; t = 0;
-    say.textContent = 'Tap a stone to mark it and every stone to its right, then press Take. Take the last stone and you lose.';
+    ctx.bind(say, 'game.intro');
     draw();
   }
   function choose(p: number, n: number): void {
@@ -78,13 +80,13 @@ export default function stonePiles(ctx: Ctx): Instance {
   function remove(p: number, n: number, who: 'You' | 'Rival'): void {
     piles[p] -= n; sel = null; hint = null; moves++; ctx.sfx('tap');
     if (piles.every((v) => v === 0)) { endGame(who === 'Rival'); return; }
-    if (who === 'You') { phase = 'rival'; t = 0; say.textContent = 'The rival ponders…'; } else { phase = 'me'; say.textContent = `Rival took ${n} from pile ${'ABC'[p]}. Your move.`; }
+    if (who === 'You') { phase = 'rival'; t = 0; ctx.bind(say, 'game.pondering'); } else { phase = 'me'; ctx.bind(say, 'game.rivalTook', { count: n, pile: pileName(p) }); }
     draw();
   }
   function endGame(youWon: boolean): void {
     phase = 'result'; t = 0;
     if (youWon) { wins++; score += 400 + hints * 50; ctx.sfx('good'); } else { losses++; ctx.sfx('bad'); }
-    say.textContent = youWon ? 'The rival took the last stone. Game to you.' : 'You took the last stone. Game to the rival.';
+    ctx.bind(say, youWon ? 'game.rivalLast' : 'game.youLast');
     draw();
   }
   function rivalMove(): void {
@@ -99,8 +101,8 @@ export default function stonePiles(ctx: Ctx): Instance {
     t += dt;
     if (phase === 'rival' && t > 0.9) rivalMove();
     else if (phase === 'result' && t > 1.5) {
-      if (wins >= 2) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'The rival is beaten', detail: `You won ${wins} of ${game + 1} games without taking the last stone.` }); }
-      else if (losses >= 2) ctx.finish({ result: 'lose', score, title: 'Outplayed', detail: 'Leave the rival an even count of single stones when only singles remain.' });
+      if (wins >= 2) { ctx.sfx('win'); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { wins, count: game + 1 } }); }
+      else if (losses >= 2) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary' });
       else { game++; startGame(); }
     }
   }
@@ -108,7 +110,7 @@ export default function stonePiles(ctx: Ctx): Instance {
   hintBtn.addEventListener('click', () => {
     if (phase !== 'me' || hints <= 0) return;
     const g = good(piles)[0]; if (!g) return;
-    hints--; hint = g; sel = null; say.textContent = `Hint: take ${g.n} from pile ${'ABC'[g.p]}.`; draw();
+    hints--; hint = g; sel = null; ctx.bind(say, 'game.hintSay', { count: g.n, pile: pileName(g.p) }); draw();
   });
   ctx.loop(update, () => {});
 

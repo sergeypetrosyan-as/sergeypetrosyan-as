@@ -1,6 +1,7 @@
 import { clamp } from '../core/util.ts';
 import type { GameApi } from '../game/api.ts';
 import { hoursUntilCrossing, nextExtremes, springness, tideRate } from '../sim/tide.ts';
+import { N, bindAttr, bindText, newsText, num, onLangChange, t } from '../i18n.ts';
 import { clock, h, metres, mk, span } from './dom.ts';
 
 /**
@@ -19,12 +20,12 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   const gNow = h('div', { class: 'g-now' }, h('span', { class: 'num' }));
   const gHigh = h('div', { class: 'g-mark g-high' }, h('i'), h('span', { class: 'num' }));
   const gLow = h('div', { class: 'g-mark g-low' }, h('i'), h('span', { class: 'num' }));
-  const gGround = h('div', { class: 'g-ground', title: 'The ground you stand on' }, h('i'));
+  const gGround = bindAttr(h('div', { class: 'g-ground' }, h('i')), 'title', 'tidewrit:hud.groundTitle');
   const ticks: HTMLElement[] = [];
   const nums: HTMLElement[] = [];
   for (let m = -5; m <= 5; m++) {
     ticks.push(h('div', { class: 'g-tick' + (m === 0 ? ' g-zero' : ''), style: `top:${gy(m)}` }));
-    if (m % 2 === 0) nums.push(h('span', { class: 'g-num num', style: `top:${gy(m)}`, text: (m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m) }));
+    if (m % 2 === 0) nums.push(h('span', { class: 'g-num num', style: `top:${gy(m)}`, text: (m > 0 ? '+' : m < 0 ? '−' : '') + num(Math.abs(m)) }));
   }
   const gLevel = h('span', { class: 'num g-level' });
   const gTrend = h('span', { class: 'g-trend' });
@@ -32,7 +33,7 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   const gauge = h(
     'div',
     { class: 'gauge-wrap plate' },
-    h('div', { class: 'g-head' }, h('span', { class: 'cap', text: 'The Sea' }), gLevel, gTrend),
+    h('div', { class: 'g-head' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.sea'), gLevel, gTrend),
     h('div', { class: 'gauge' }, h('div', { class: 'g-track' }, gFill, ...ticks), ...nums, gHigh, gLow, gNow, gGround),
     gNote,
   );
@@ -40,11 +41,11 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   // ── mission tracker ──
   const mTitle = h('div', { class: 'ms-title' });
   const mObj = h('div', { class: 'ms-obj' });
-  const mission = h('div', { class: 'mission plate' }, h('span', { class: 'cap', text: 'Ledger' }), mTitle, mObj);
+  const mission = h('div', { class: 'mission plate' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.ledger'), mTitle, mObj);
 
   // ── compass ──
-  const cLabels = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((t, i) => ({ el: h('span', { class: 'c-l' + (i % 2 ? ' c-minor' : ''), text: t }), deg: i * 45 }));
-  const cMark = h('span', { class: 'c-mark', title: 'Where the ledger points' });
+  const cLabels = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'].map((d, i) => ({ el: bindText(h('span', { class: 'c-l' + (i % 2 ? ' c-minor' : '') }), `tidewrit:hud.compass.${d}`), deg: i * 45 }));
+  const cMark = bindAttr(h('span', { class: 'c-mark' }), 'title', 'tidewrit:hud.markTitle');
   const cStrip = h('div', { class: 'c-strip' });
   const compass = h('div', { class: 'compass' }, cStrip, ...cLabels.map((l) => l.el), cMark, h('i', { class: 'c-needle' }));
 
@@ -67,10 +68,10 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   const purse = h(
     'div',
     { class: 'purse plate' },
-    h('div', { class: 'p-row p-main' }, h('span', { class: 'cap', text: 'Coin' }), pCoin),
-    h('div', { class: 'p-row' }, h('span', { class: 'cap', text: 'Scrip' }), h('span', null, pScrip, ' ', pScripRate)),
-    h('div', { class: 'p-row' }, h('span', { class: 'cap', text: 'Your name' }), pPaper),
-    h('div', { class: 'p-row' }, h('span', { class: 'cap', text: 'Satchel' }), h('span', null, pLoad, ' ', pGlean)),
+    h('div', { class: 'p-row p-main' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.coin'), pCoin),
+    h('div', { class: 'p-row' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.scrip'), h('span', null, pScrip, ' ', pScripRate)),
+    h('div', { class: 'p-row' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.yourName'), pPaper),
+    h('div', { class: 'p-row' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.satchel'), h('span', null, pLoad, ' ', pGlean)),
   );
 
   // ── prompt, breath, news, toasts ──
@@ -78,10 +79,10 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   const prText = h('span');
   const prompt = h('div', { class: 'prompt' }, prKey, prText);
   const brFill = h('i');
-  const breath = h('div', { class: 'breath' }, h('span', { class: 'cap', text: 'Breath' }), h('span', { class: 'meter' }, brFill));
+  const breath = h('div', { class: 'breath' }, bindText(h('span', { class: 'cap' }), 'tidewrit:hud.breath'), h('span', { class: 'meter' }, brFill));
   const news = h('div', { class: 'ticker' });
   const toasts = h('div', { class: 'toasts', 'aria-live': 'polite' });
-  const hints = h('div', { class: 'keys-hint' }, 'Tab', h('span', { text: ' book · ' }), 'M', h('span', { text: ' map · ' }), 'J', h('span', { text: ' journal · ' }), 'L', h('span', { text: ' ledger' }));
+  const hints = h('div', { class: 'keys-hint' }, 'Tab', bindText(h('span'), 'tidewrit:hud.hintBook'), 'M', bindText(h('span'), 'tidewrit:hud.hintMap'), 'J', bindText(h('span'), 'tidewrit:hud.hintJournal'), 'L', bindText(h('span'), 'tidewrit:hud.hintLedger'));
 
   const hud = h('div', { class: 'hud' }, h('div', { class: 'hud-left' }, gauge, mission), compass, clockBox, purse, h('div', { class: 'hud-low' }, breath, prompt), news, hints);
 
@@ -89,7 +90,7 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   const cineTitle = h('div', { class: 'cine-title' });
   const cineCap = h('div', { class: 'cine-cap' });
   const skipFill = h('i');
-  const cine = h('div', { class: 'cine' }, h('div', { class: 'bar bar-t' }), h('div', { class: 'bar bar-b' }), cineTitle, cineCap, h('div', { class: 'cine-skip' }, h('kbd', { class: 'key', text: 'Space' }), ' hold to skip', h('span', { class: 'meter' }, skipFill)));
+  const cine = h('div', { class: 'cine' }, h('div', { class: 'bar bar-t' }), h('div', { class: 'bar bar-b' }), cineTitle, cineCap, h('div', { class: 'cine-skip' }, h('kbd', { class: 'key', text: 'Space' }), bindText(h('span'), 'tidewrit:hud.holdToSkip'), h('span', { class: 'meter' }, skipFill)));
 
   root.append(hud, toasts, cine);
 
@@ -114,12 +115,14 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   });
 
   let cineOn = false;
+  let capKey = '';
   api.events.on('cinematic', ({ active, title, caption }) => {
     cineOn = active;
     cine.classList.toggle('on', active);
     cineTitle.textContent = title ?? '';
     cineTitle.classList.toggle('on', !!title);
-    cineCap.textContent = caption ?? '';
+    capKey = caption ?? '';
+    cineCap.textContent = capKey ? t(capKey) : '';
     cineCap.classList.toggle('on', !!caption);
   });
 
@@ -144,11 +147,19 @@ export function createHud(api: GameApi, root: HTMLElement): void {
   });
 
   let newsTimer = 0;
+  let lastNews = '';
+  // Live parts that are not repainted by the loop below.
+  onLangChange(() => {
+    if (capKey) cineCap.textContent = t(capKey);
+    if (lastNews) news.textContent = newsText(lastNews);
+    if (api.mode === 'playing') slow();
+  });
   let offNews: (() => void) | null = null;
   const bindSim = (): void => {
     offNews?.();
     offNews = api.sim.events.on('news', (n) => {
-      news.textContent = n.text;
+      lastNews = n.text;
+      news.textContent = newsText(n.text);
       news.className = 'ticker on n-' + n.kind;
       window.clearTimeout(newsTimer);
       newsTimer = window.setTimeout(() => news.classList.remove('on'), 9000);
@@ -180,45 +191,45 @@ export function createHud(api: GameApi, root: HTMLElement): void {
     (gNow.firstElementChild as HTMLElement).textContent = metres(lvl);
     gLevel.textContent = metres(lvl);
     const slack = Math.abs(rate) < 0.25;
-    gTrend.textContent = slack ? 'slack' : `${rate > 0 ? '▲ flooding' : '▼ ebbing'} ${Math.abs(rate).toFixed(1)} m/h`;
+    gTrend.textContent = slack ? t('hud.slack') : t(rate > 0 ? 'hud.flooding' : 'hud.ebbing', { rate: t('units.metresPerHour', { n: N(Math.abs(rate), 1)() }) });
     gTrend.className = 'g-trend ' + (slack ? '' : rate > 0 ? 'is-flood' : 'is-ebb');
     const ex = nextExtremes(s.t, mods, 2);
     for (const e of ex) {
       const el = e.high ? gHigh : gLow;
       el.style.top = gy(e.level);
-      (el.lastElementChild as HTMLElement).textContent = `${e.high ? 'HW' : 'LW'} ${clock(e.t)}`;
+      (el.lastElementChild as HTMLElement).textContent = `${t(e.high ? 'hud.hw' : 'hud.lw')} ${clock(e.t)}`;
     }
     const onScale = p.ground > G_MIN && p.ground < G_MAX;
     gGround.style.display = onScale ? '' : 'none';
     gGround.style.top = gy(p.ground);
-    if (p.onSkimmer) gNote.textContent = 'Afloat on the skimmer.';
-    else if (p.swimming) gNote.textContent = 'Out of your depth.';
-    else if (!onScale || p.ground > 5.4) gNote.textContent = 'High ground. The sea does not come here.';
+    if (p.onSkimmer) gNote.textContent = t('hud.afloat');
+    else if (p.swimming) gNote.textContent = t('hud.outOfDepth');
+    else if (!onScale || p.ground > 5.4) gNote.textContent = t('hud.highGround');
     else {
       const wet = lvl >= p.ground;
       const dt = hoursUntilCrossing(s.t, p.ground, mods);
-      gNote.textContent = Number.isFinite(dt) ? (wet ? `This ground dries in ${span(dt)}` : `This ground floods in ${span(dt)}`) : wet ? 'Under water for days.' : 'Dry for days.';
+      gNote.textContent = Number.isFinite(dt) ? t(wet ? 'hud.driesIn' : 'hud.floodsIn', { span: span(dt) }) : t(wet ? 'hud.underForDays' : 'hud.dryForDays');
       gNote.classList.toggle('is-bad', !wet && dt < 0.75);
     }
 
-    kDay.textContent = `Day ${sim.day}`;
+    kDay.textContent = t('hud.day', { day: sim.day });
     kClock.textContent = clock(s.t);
     const sp = springness(s.t);
     kMoon.style.boxShadow = `inset ${((1 - sp) * 0.95).toFixed(2)}em 0 0 0 rgba(20,17,15,0.85)`;
-    kPhase.textContent = sp > 0.8 ? 'Springs' : sp < 0.2 ? 'Neaps' : springness(s.t + 6) > sp ? 'Making' : 'Taking off';
+    kPhase.textContent = t(sp > 0.8 ? 'moon.springs' : sp < 0.2 ? 'moon.neaps' : springness(s.t + 6) > sp ? 'moon.making' : 'moon.takingOff');
     const w = s.weather;
-    kWx.textContent = w.storm > 0.3 ? `Storm · surge ${metres(w.storm * 1.1)}` : w.rain > 0.3 ? 'Rain' : w.fog > 0.5 ? 'Sea mist' : w.wind > 0.55 ? 'Blowing' : 'Fair';
+    kWx.textContent = w.storm > 0.3 ? t('weather.stormSurge', { surge: metres(w.storm * 1.1) }) : t(w.rain > 0.3 ? 'weather.rain' : w.fog > 0.5 ? 'weather.mist' : w.wind > 0.55 ? 'weather.blowing' : 'weather.fair');
     kWx.classList.toggle('is-bad', w.storm > 0.3);
-    kPlace.textContent = p.district;
+    kPlace.textContent = t(`districts.${p.district}`);
 
     const pl = s.player;
     pCoin.textContent = mk(pl.cash);
     pScrip.textContent = mk(pl.scrip);
-    pScripRate.textContent = `@${s.bank.scripRate.toFixed(2)}`;
+    pScripRate.textContent = `@${num(s.bank.scripRate, 2)}`;
     pScripRate.classList.toggle('is-bad', s.bank.scripRate < 0.7);
-    pPaper.textContent = `${sim.paperRate().toFixed(2)} on the mark`;
-    pLoad.textContent = `${sim.invCount()}/${pl.cap}`;
-    pGlean.textContent = p.gleanLeft > 0 ? `glean ${p.gleanLeft}` : '';
+    pPaper.textContent = t('hud.onTheMark', { rate: num(sim.paperRate(), 2) });
+    pLoad.textContent = `${num(sim.invCount())}/${num(pl.cap)}`;
+    pGlean.textContent = p.gleanLeft > 0 ? t('hud.glean', { count: p.gleanLeft }) : '';
 
     breath.classList.toggle('on', p.swimming || p.breath < 0.99);
     brFill.style.width = `${clamp(p.breath, 0, 1) * 100}%`;

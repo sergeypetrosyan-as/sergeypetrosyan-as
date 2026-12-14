@@ -6,6 +6,8 @@ body { overflow-y: auto; }
 .cat-sky { position: absolute; inset: auto 0 0 0; width: 100%; height: 120px; opacity: 0.9; pointer-events: none; }
 .cat-back { position: relative; display: inline-flex; align-items: center; min-height: 44px; font: 600 0.95rem/1 var(--mw-font-slab); color: var(--mw-tan); text-decoration: none; }
 .cat-back:hover { color: var(--mw-bone); }
+.cat-topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cat-lang { --lsw-font: var(--mw-font-sans); }
 .cat-h1 { position: relative; margin: 14px 0 6px; font: 400 clamp(2rem, 8vw, 3.4rem)/1.05 var(--mw-font-title); text-shadow: 0 3px 0 var(--mw-wine); max-width: 14ch; }
 .cat-lead { position: relative; margin: 0; max-width: 52ch; color: var(--mw-ash); }
 .cat-main { padding-top: 20px; }
@@ -22,6 +24,10 @@ body { overflow-y: auto; }
 .cat-card { display: flex; flex-direction: column; gap: 6px; height: 100%; text-decoration: none; color: inherit; border-radius: 12px; }
 .cat-art { width: 100%; height: auto; aspect-ratio: 3 / 5; border-radius: 10px; background: var(--mw-umber); object-fit: cover; transition: transform 0.15s; }
 .cat-card:hover .cat-art, .cat-card:focus-visible .cat-art { transform: translateY(-3px); }
+/* A cover with a suit label lifts as one piece, so the label stays on its plate. */
+.mw-suitcover:has(> .cat-art) { transition: transform 0.15s; }
+.cat-card:hover .mw-suitcover, .cat-card:focus-visible .mw-suitcover { transform: translateY(-3px); }
+.cat-card:hover .mw-suitcover > .cat-art, .cat-card:focus-visible .mw-suitcover > .cat-art { transform: none; }
 .cat-title { font: 400 1.05rem/1.2 var(--mw-font-title); color: var(--mw-bone); overflow-wrap: anywhere; }
 .cat-line { font-size: 0.88rem; line-height: 1.4; color: var(--mw-ash); }
 .cat-kind { margin-top: auto; font: 600 0.8rem/1 var(--mw-font-slab); color: var(--mw-rose); }

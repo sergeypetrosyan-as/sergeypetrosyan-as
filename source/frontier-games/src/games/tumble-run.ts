@@ -1,3 +1,4 @@
+import { canvasFont } from '../../../../i18n/src';
 import { makeRng } from '../core/rng';
 import type { Ctx, Instance, Result } from '../core/types';
 
@@ -14,7 +15,7 @@ export default function tumbleRun(ctx: Ctx): Instance {
 
   const speed = () => 280 + Math.min(1, dist / GOAL) * 300; // px per second
   const air = () => jt > 0.12 && jt < JUMP - 0.12;
-  function hud(): void { ctx.hud('Distance', `${Math.floor(dist)} / ${GOAL} m`); ctx.hud('Hearts', '♥'.repeat(hearts) || '0'); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.distance', ctx.t('game.distValue', { dist: Math.floor(dist), goal: GOAL })); ctx.hud('hud.hearts', '♥'.repeat(hearts) || '0'); ctx.hud('common:score', score); }
   function row(): void {
     const r = rand();
     const lanes = [0, 1, 2];
@@ -44,8 +45,8 @@ export default function tumbleRun(ctx: Ctx): Instance {
     hz = hz.filter((o) => o.y < 700 && !(o.hit && o.kind === 'star'));
     score += Math.round(v / 10);
     hud();
-    if (hearts <= 0) { ctx.finish({ result: 'lose', score, title: 'Trampled by tumbleweeds', detail: `You made it ${Math.floor(dist)} m of ${GOAL} m.` }); return; }
-    if (dist >= GOAL) ctx.finish({ result: 'win', score: score + hearts * 200, title: 'Town in sight', detail: `Ran ${GOAL} m with ${hearts} ${hearts === 1 ? 'heart' : 'hearts'} left and ${stars} stars.` });
+    if (hearts <= 0) { ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { dist: Math.floor(dist), goal: GOAL } }); return; }
+    if (dist >= GOAL) ctx.finish({ result: 'win', score: score + hearts * 200, title: 'game.winTitle', detail: 'game.winDetail', params: { goal: GOAL, count: hearts, stars } });
   }
   function draw(): void {
     g.fillStyle = C.bg; g.fillRect(0, 0, 480, 640);
@@ -54,7 +55,7 @@ export default function tumbleRun(ctx: Ctx): Instance {
     g.fillStyle = C.umber; g.fillRect(0, 70, 480, 570);
     g.strokeStyle = C.bone; g.lineWidth = 3; g.beginPath(); g.moveTo(14, 62); g.lineTo(466, 62); g.stroke();
     g.fillStyle = C.player; g.beginPath(); g.arc(14 + (dist / GOAL) * 452, 62, 7, 0, 6.3); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
-    g.fillStyle = C.bone; g.font = '700 13px "Zilla Slab", serif'; g.textAlign = 'right'; g.fillText('TOWN', 470, 14); g.textAlign = 'center';
+    g.fillStyle = C.bone; g.font = canvasFont('700 13px "Zilla Slab"'); g.textAlign = 'right'; g.fillText(ctx.t('game.town'), 470, 14, 120); g.textAlign = 'center';
     // lanes
     g.strokeStyle = C.saddle; g.lineWidth = 3; g.setLineDash([22, 38]); g.lineDashOffset = -sy;
     for (const x of [175, 305]) { g.beginPath(); g.moveTo(x, 70); g.lineTo(x, 640); g.stroke(); } g.setLineDash([]);
@@ -63,10 +64,10 @@ export default function tumbleRun(ctx: Ctx): Instance {
       if (o.kind === 'weed') {
         g.save(); g.translate(x, o.y); g.rotate(spin); g.strokeStyle = C.red; g.fillStyle = C.wine; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 30, 0, 6.3); g.fill(); g.stroke();
         g.strokeStyle = C.rose; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-26, -8 + k * 6); g.lineTo(26, 8 - k * 6); g.stroke(); } g.restore();
-        g.fillStyle = C.white; g.font = '700 18px "Zilla Slab", serif'; g.fillText('✕', x, o.y + 6);
+        g.fillStyle = C.white; g.font = canvasFont('700 18px "Zilla Slab"'); g.fillText('✕', x, o.y + 6);
       } else if (o.kind === 'rock') {
         g.fillStyle = C.ash; g.strokeStyle = C.ink; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 36, o.y + 14); g.lineTo(x - 26, o.y - 12); g.lineTo(x + 20, o.y - 16); g.lineTo(x + 36, o.y + 14); g.closePath(); g.fill(); g.stroke();
-        g.fillStyle = C.ink; g.font = '700 15px "Zilla Slab", serif'; g.fillText('▲ HOP', x, o.y + 6);
+        g.fillStyle = C.ink; g.font = canvasFont('700 15px "Zilla Slab"'); g.fillText('▲ ' + ctx.t('game.hopMark'), x, o.y + 6, 66);
       } else { g.fillStyle = C.collectible; g.strokeStyle = C.bone; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 8 : 20; g.lineTo(x + Math.cos(a) * r, o.y + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }
     }
     // player
@@ -88,7 +89,8 @@ export default function tumbleRun(ctx: Ctx): Instance {
     if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? 1 : -1); else hop();
   });
   ctx.keys({ ArrowLeft: (d) => d && steer(-1), ArrowRight: (d) => d && steer(1), a: (d) => d && steer(-1), d: (d) => d && steer(1), ArrowUp: (d) => d && hop(), ' ': (d) => d && hop() });
-  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: ' ', label: 'Hop' }, { key: 'ArrowRight', label: '▶' }]);
+  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: ' ', label: 'game.hop' }, { key: 'ArrowRight', label: '▶' }]);
+  ctx.onLang(hud); // the distance value carries a translated unit
   ctx.loop(update, draw);
 
   return {

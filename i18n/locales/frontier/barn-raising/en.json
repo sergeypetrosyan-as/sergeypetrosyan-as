@@ -1,0 +1,71 @@
+{
+  "how": "Tap jobs in the order they should be built. A job needs its listed prerequisites done first and must finish by its due day. Three barns, four mistakes allowed.",
+  "controls": [
+    {
+      "keys": [
+        "Tap a job"
+      ],
+      "action": "Build it next"
+    },
+    {
+      "keys": [
+        "Tap a built job"
+      ],
+      "action": "Take it and later jobs back"
+    }
+  ],
+  "hud": {
+    "barn": "Barn",
+    "built": "Built",
+    "mistakes": "Mistakes"
+  },
+  "job": {
+    "footing": "Footing",
+    "posts": "Posts",
+    "frame": "Frame",
+    "floor": "Floor",
+    "walls": "Walls",
+    "rafters": "Rafters",
+    "roof": "Roof",
+    "doors": "Doors",
+    "loft": "Loft",
+    "paint": "Paint"
+  },
+  "jobShort": {
+    "footing": "Foot",
+    "posts": "Post",
+    "frame": "Frame",
+    "floor": "Floor",
+    "walls": "Wall",
+    "rafters": "Raft",
+    "roof": "Roof",
+    "doors": "Door",
+    "loft": "Loft",
+    "paint": "Paint"
+  },
+  "game": {
+    "intro": "Day ruler: tap a job below to build it next. Tap a built job to take it and later jobs back.",
+    "segAria": "{job}, day {from} to {to}. Remove",
+    "day": "Day {n}",
+    "dayOf": "Day {n} of {total}",
+    "dur": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "due": "due day {n}",
+    "after": "after {jobs}",
+    "noPre": "no prerequisite",
+    "start": "Start with a job that needs nothing before it.",
+    "rejectedNeeds": "Rejected: {job} needs {pre} first.",
+    "rejectedLate": "Rejected: {job} would finish on day {day}, after its due day {due}.",
+    "built": "{job} built, day {day}.",
+    "next": "Barn {n} raised. A bigger one is next.",
+    "loseTitle": "The barn collapsed",
+    "loseDetail": "Too many jobs built out of order or past their due day.",
+    "winTitle": "Barn standing",
+    "winDetail": {
+      "one": "All {total} barns raised with {count} mistake.",
+      "other": "All {total} barns raised with {count} mistakes."
+    }
+  }
+}

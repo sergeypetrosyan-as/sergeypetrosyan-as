@@ -39,10 +39,10 @@ export default function corralFit(ctx: Ctx): Instance {
     .cf-p em{position:absolute;top:1px;left:4px;font:700 .72rem var(--mw-font-slab);font-style:normal;color:var(--mw-bone)}
   `);
   const con = h('svg', { class: 'cf-con', viewBox: '0 0 300 30', 'aria-hidden': 'true' });
-  const grid = h('div', { class: 'mw-grid cf-board', role: 'grid', 'aria-label': 'Corral' });
+  const grid = ctx.bindAttr(h('div', { class: 'mw-grid cf-board', role: 'grid' }), 'aria-label', 'game.corral');
   const tray = h('div', { class: 'cf-tray' });
-  const rotBtn = h('button', { class: 'mw-btn', type: 'button', 'data-rot': '', style: { minHeight: '48px' } }, 'Rotate (R)');
-  const note = h('p', { class: 'mw-note' }, 'Pick a piece, rotate it, then tap the corral. Tap a placed piece to lift it.');
+  const rotBtn = h('button', { class: 'mw-btn', type: 'button', 'data-rot': '', style: { minHeight: '48px' } }, ctx.text('game.rotate'));
+  const note = h('p', { class: 'mw-note' }, ctx.text('game.note'));
   ctx.root.append(style, h('div', { class: 'cf' }, con, grid, tray, rotBtn, note));
   rotBtn.addEventListener('click', () => rotate());
 
@@ -57,14 +57,14 @@ export default function corralFit(ctx: Ctx): Instance {
     grid.replaceChildren(...board.flatMap((row, r) => row.map((v, c) => {
       const prev = hint ? pv(hint[0], hint[1]) : null;
       const inPv = prev?.cells.some(([a, b]) => a === r && b === c);
-      const cell = h('div', { class: 'mw-cell' + (inPv ? (prev!.ok ? ' pv' : ' pv bad') : ''), role: 'gridcell', 'data-r': r, 'data-c': c, 'aria-label': v >= 0 ? `Piece ${LETTERS[v]}` : 'Empty', style: v >= 0 ? { background: `var(${BG[v]})`, color: `var(--mw-${FG[v]})` } : {} }, v >= 0 ? LETTERS[v] : '');
+      const cell = h('div', { class: 'mw-cell' + (inPv ? (prev!.ok ? ' pv' : ' pv bad') : ''), role: 'gridcell', 'data-r': r, 'data-c': c, 'aria-label': v >= 0 ? ctx.t('game.piece', { letter: LETTERS[v] }) : ctx.t('game.empty'), style: v >= 0 ? { background: `var(${BG[v]})`, color: `var(--mw-${FG[v]})` } : {} }, v >= 0 ? LETTERS[v] : '');
       cell.addEventListener('click', () => tap(r, c));
       cell.addEventListener('pointerenter', () => { hint = [r, c]; if (shown !== r * 100 + c) { shown = r * 100 + c; render(); } });
       return cell;
     })));
     tray.replaceChildren(...pieces.map((p, i) => {
       const hh = Math.max(...p.cells.map((c) => c[0])) + 1, ww = Math.max(...p.cells.map((c) => c[1])) + 1;
-      const b = h('button', { class: 'cf-p' + (p.placed ? ' done' : ''), type: 'button', 'aria-pressed': String(i === sel), 'aria-label': `Piece ${LETTERS[p.id]}`, 'data-piece': i, style: { gridTemplateColumns: `repeat(${ww},13px)` } },
+      const b = h('button', { class: 'cf-p' + (p.placed ? ' done' : ''), type: 'button', 'aria-pressed': String(i === sel), 'aria-label': ctx.t('game.piece', { letter: LETTERS[p.id] }), 'data-piece': i, style: { gridTemplateColumns: `repeat(${ww},13px)` } },
         h('em', null, LETTERS[p.id]),
         ...Array.from({ length: hh * ww }, (_, k) => { const on = p.cells.some((c) => c[0] === Math.floor(k / ww) && c[1] === k % ww); return h('i', { style: { background: on ? `var(${BG[p.id]})` : 'transparent' } }); }));
       b.addEventListener('click', () => select(i));
@@ -75,7 +75,7 @@ export default function corralFit(ctx: Ctx): Instance {
       const x = 20 + (260 * i) / Math.max(1, n - 1);
       return [(i < n - 1 ? h('line', { x1: x, y1: 15, x2: 20 + (260 * (i + 1)) / (n - 1), y2: 15, stroke: 'var(--mw-ash)', 'stroke-dasharray': '2 5', 'stroke-width': 1.5 }) : h('g')), h('circle', { cx: x, cy: 15, r: 7, fill: p.placed ? 'var(--mw-rose)' : 'var(--mw-night)', stroke: 'var(--mw-bone)', 'stroke-width': 1.5 })];
     }));
-    ctx.hud('Corral', `${round + 1}/${SIZES.length}`); ctx.hud('Left', left); ctx.hud('Time', Math.ceil(time));
+    ctx.hud('hud.corral', `${round + 1}/${SIZES.length}`); ctx.hud('hud.left', left); ctx.hud('hud.time', Math.ceil(time));
   }
   function build(): void {
     [H, W] = SIZES[round]; board = Array.from({ length: H }, () => Array(W).fill(-1)); pieces = []; sel = 0; hint = null; shown = -1;
@@ -113,16 +113,17 @@ export default function corralFit(ctx: Ctx): Instance {
     t.cells.forEach(([a, b]) => (board[a][b] = sel)); pieces[sel].placed = true; ctx.sfx('good');
     const next = pieces.findIndex((p) => !p.placed);
     if (next < 0) {
-      if (round + 1 >= SIZES.length) { render(); ctx.finish({ result: 'win', score: 300 + Math.round(time) * 5, title: 'Every corral sealed', detail: `All three corrals filled with ${Math.round(time)} seconds to spare.` }); return; }
+      if (round + 1 >= SIZES.length) { render(); ctx.finish({ result: 'win', score: 300 + Math.round(time) * 5, title: 'game.winTitle', detail: 'game.winDetail', params: { count: Math.round(time) } }); return; }
       round++; build();
     } else sel = next;
     render();
   }
+  ctx.onLang(render); // aria-labels of cells and pieces are composed at render time
   ctx.keys({ r: (d) => d && rotate(), ' ': (d) => d && rotate() });
   ctx.loop((dt) => {
     if (ctx.finished) return; time -= dt;
-    if (time <= 0) { time = 0; ctx.finish({ result: 'lose', score: round * 100, title: 'Time ran out', detail: `You sealed ${round} of ${SIZES.length} corrals.` }); return; }
-    if (Math.ceil(time) !== Math.ceil(time + dt)) ctx.hud('Time', Math.ceil(time));
+    if (time <= 0) { time = 0; ctx.finish({ result: 'lose', score: round * 100, title: 'game.loseTitle', detail: 'game.loseDetail', params: { sealed: round, count: SIZES.length } }); return; }
+    if (Math.ceil(time) !== Math.ceil(time + dt)) ctx.hud('hud.time', Math.ceil(time));
   }, () => {});
 
   return {
@@ -130,7 +131,7 @@ export default function corralFit(ctx: Ctx): Instance {
     reset(seed) { rand = makeRng(seed); round = 0; time = TIME; build(); render(); },
     probe: () => ({ round, sel, board: board.map((r) => r.join('')).join('|'), rot: pieces.map((p) => key(p.cells)).join('/') }),
     play(kind: Result) {
-      if (kind === 'lose') { for (let g = 0; g < 20000 && !ctx.finished; g++) { time -= 1 / 60; if (time <= 0) { time = 0; ctx.finish({ result: 'lose', score: round * 100, title: 'Time ran out', detail: `You sealed ${round} of ${SIZES.length} corrals.` }); } } return; }
+      if (kind === 'lose') { for (let g = 0; g < 20000 && !ctx.finished; g++) { time -= 1 / 60; if (time <= 0) { time = 0; ctx.finish({ result: 'lose', score: round * 100, title: 'game.loseTitle', detail: 'game.loseDetail', params: { sealed: round, count: SIZES.length } }); } } return; }
       while (!ctx.finished) {
         const rnd = round, p = pieces.findIndex((x) => !x.placed);
         if (p < 0) break;

@@ -1,0 +1,43 @@
+{
+  "how": "Observa el pueblito, míralo parpadear y toca el lugar donde algo cambió. Los cambios empiezan siendo obvios y se vuelven más sutiles. Tres fallos acaban la partida.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar un lugar"
+      ],
+      "action": "Señalar el cambio"
+    },
+    {
+      "keys": [
+        "Listo: parpadeo"
+      ],
+      "action": "Saltar el tiempo de observación"
+    }
+  ],
+  "hud": {
+    "round": "Ronda",
+    "strikes": "Fallos"
+  },
+  "game": {
+    "sceneAria": "Vista del pueblo",
+    "ready": "Listo: parpadeo",
+    "blink": "parpadeo",
+    "spotAria": "Lugar {row}, {col}",
+    "study": "Observa el pueblo. Parpadeará y cambiará.",
+    "pick": "¿Qué cambió? Toca ese lugar (un hueco vacío cuenta si apareció algo).",
+    "right": "Sí, eso es lo que cambió.",
+    "wrong": "No: lo que cambió es el lugar resaltado.",
+    "loseTitle": "Ojos demasiado lentos",
+    "loseDetail": {
+      "one": "Viste {right} de {count} cambio antes del tercer fallo.",
+      "many": "Viste {right} de {count} cambios antes del tercer fallo.",
+      "other": "Viste {right} de {count} cambios antes del tercer fallo."
+    },
+    "winTitle": "Ojo de lince",
+    "winDetail": {
+      "one": "{right} de {count} cambio detectado.",
+      "many": "{right} de {count} cambios detectados.",
+      "other": "{right} de {count} cambios detectados."
+    }
+  }
+}

@@ -28,18 +28,18 @@
       </symbol>
     </defs>
   </svg>
-  <canvas id="view" aria-label="Mystical Western Overdrive race view"></canvas>
+  <canvas id="view" aria-label="Mystical Western Overdrive race view" data-i18n-attr="aria-label:a11y.view"></canvas>
 
   <!-- Head-up display -->
   <div id="hud" class="hud hidden" aria-hidden="true">
     <div class="scrim scrim-top"></div>
     <div class="scrim scrim-bottom"></div>
     <div class="tower">
-      <p class="pos"><span id="hPos" class="pos-n">4</span><span class="pos-of">/4</span></p>
+      <p class="pos"><span id="hPos" class="pos-n">4</span><span id="hPosOf" class="pos-of">/4</span></p>
       <ol id="hTower" class="tower-rows"></ol>
     </div>
     <div class="lapbox">
-      <p class="lap">Lap <b id="hLap">1</b> of 3</p>
+      <p class="lap" id="hLapLine">Lap <b>1</b> of 3</p>
       <div class="prog" id="hProg"><div class="prog-line"></div></div>
     </div>
     <div class="clock">
@@ -55,10 +55,10 @@
       <span id="hSpineText">Spine sealed</span><span id="hSpineDist" class="dist"></span>
     </p>
     <div class="cluster">
-      <p class="speed"><span id="hSpeed">0</span><span class="unit">km/h</span></p>
+      <p class="speed"><span id="hSpeed">0</span><span class="unit" data-i18n="hud.unitKmh">km/h</span></p>
       <div class="gauge">
         <div class="gauge-track"><i id="hResBar"></i><b id="hThr" class="thr"></b></div>
-        <div class="gauge-legend"><span>Reserve <b id="hRes">30</b> %</span><span id="hBoost" class="boost">Boost</span></div>
+        <div class="gauge-legend"><span><span data-i18n="hud.reserve">Reserve</span> <b id="hRes">30 %</b></span><span id="hBoost" class="boost" data-i18n="hud.boost">Boost</span></div>
       </div>
     </div>
   </div>
@@ -66,12 +66,12 @@
   <div id="live" class="sr-only" aria-live="polite"></div>
   <div id="notice" class="notice" role="status" hidden>
     <p id="noticeText"></p>
-    <button type="button" class="link" id="noticeClose">Dismiss</button>
+    <button type="button" class="link" id="noticeClose" data-i18n="notice.dismiss">Dismiss</button>
   </div>
 
   <div id="touch" class="touch">
-    <div class="touch-l"><button data-touch="left" aria-label="Steer left">&#9664;</button><button data-touch="right" aria-label="Steer right">&#9654;</button></div>
-    <div class="touch-r"><button data-touch="drift">Drift</button><button data-touch="boost">Boost</button><button data-touch="brake">Brake</button><button data-touch="gas" class="gas">Gas</button></div>
+    <div class="touch-l"><button data-touch="left" aria-label="Steer left" data-i18n-attr="aria-label:touch.steerLeft">&#9664;</button><button data-touch="right" aria-label="Steer right" data-i18n-attr="aria-label:touch.steerRight">&#9654;</button></div>
+    <div class="touch-r"><button data-touch="drift" data-i18n="touch.drift">Drift</button><button data-touch="boost" data-i18n="touch.boost">Boost</button><button data-touch="brake" data-i18n="touch.brake">Brake</button><button data-touch="gas" class="gas" data-i18n="touch.gas">Gas</button></div>
   </div>
 
   <main id="screens">
@@ -80,14 +80,15 @@
       <div class="title-col">
         <h1 id="titleH" class="wordmark"><span>Mystical Western</span><span>Overdrive</span></h1>
         <div class="moonrule" aria-hidden="true"><svg viewBox="0 0 120 14"><use href="#moonrow"/></svg></div>
-        <p class="tagline">Burn the reserve. Cut the Spine.</p>
-        <nav class="menu" aria-label="Main menu">
-          <button type="button" class="item primary" data-go="setup">Start a race</button>
-          <button type="button" class="item" data-go="guide">How to drive</button>
-          <button type="button" class="item" data-go="records">Personal bests</button>
-          <button type="button" class="item" data-go="settings">Settings</button>
+        <p class="tagline" data-i18n="title.tagline">Burn the reserve. Cut the Spine.</p>
+        <nav class="menu" aria-label="Main menu" data-i18n-attr="aria-label:a11y.mainMenu">
+          <button type="button" class="item primary" data-go="setup" data-i18n="menu.start">Start a race</button>
+          <button type="button" class="item" data-go="guide" data-i18n="menu.guide">How to drive</button>
+          <button type="button" class="item" data-go="records" data-i18n="menu.records">Personal bests</button>
+          <button type="button" class="item" data-go="settings" data-i18n="common:actions.settings">Settings</button>
         </nav>
-        <p class="hint">Drive with W A S D or the arrow keys. Hold Shift to drift, B to boost.</p>
+        <p class="hint" data-i18n="title.hint">Drive with W A S D or the arrow keys. Hold Shift to drift, B to boost.</p>
+        <div class="lang-slot" id="langTitle"></div>
       </div>
     </section>
 
@@ -95,21 +96,21 @@
     <section id="s-setup" class="screen console" hidden aria-labelledby="setupH">
       <div class="sheet">
         <header class="sheet-head">
-          <h2 id="setupH">Choose a track</h2>
-          <button type="button" class="link" data-go="title">Back to menu</button>
+          <h2 id="setupH" data-i18n="setup.heading">Choose a track</h2>
+          <button type="button" class="link" data-go="title" data-i18n="nav.backToMenu">Back to menu</button>
         </header>
         <div class="brief">
-          <div id="trackList" class="track-list" role="radiogroup" aria-label="Track"></div>
+          <div id="trackList" class="track-list" role="radiogroup" aria-label="Track" data-i18n-attr="aria-label:a11y.trackList"></div>
           <div class="detail">
             <h3 id="tdName" class="detail-name"></h3>
             <p id="tdBlurb" class="detail-blurb"></p>
             <figure class="profile">
-              <svg id="tdProfile" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Elevation profile of one lap"></svg>
-              <figcaption>Elevation over one lap. Shaded bands are the Spine zones.</figcaption>
+              <svg id="tdProfile" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Elevation profile of one lap" data-i18n-attr="aria-label:a11y.profile"></svg>
+              <figcaption data-i18n="setup.profileCaption">Elevation over one lap. Shaded bands are the Spine zones.</figcaption>
             </figure>
             <dl id="tdFacts" class="facts"></dl>
             <div class="diff">
-              <p class="label" id="diffLabel">Difficulty</p>
+              <p class="label" id="diffLabel" data-i18n="setup.difficulty">Difficulty</p>
               <div id="diffRow" class="segmented" role="radiogroup" aria-labelledby="diffLabel"></div>
               <p id="diffBlurb" class="muted"></p>
             </div>
@@ -123,68 +124,72 @@
     <!-- How to drive -->
     <section id="s-guide" class="screen console" hidden aria-labelledby="guideH">
       <div class="sheet">
-        <header class="sheet-head"><h2 id="guideH">How to drive</h2></header>
+        <header class="sheet-head"><h2 id="guideH" data-i18n="menu.guide">How to drive</h2></header>
         <div class="guide-grid">
           <table class="keys">
-            <caption class="sr-only">Controls</caption>
-            <tr><th scope="row">Accelerate</th><td><kbd>W</kbd> <kbd>&uarr;</kbd></td></tr>
-            <tr><th scope="row">Brake and reverse</th><td><kbd>S</kbd> <kbd>&darr;</kbd></td></tr>
-            <tr><th scope="row">Steer</th><td><kbd>A</kbd> <kbd>D</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td></tr>
-            <tr><th scope="row">Drift</th><td><kbd>Shift</kbd> <kbd>Space</kbd></td></tr>
-            <tr><th scope="row">Boost</th><td><kbd>B</kbd> <kbd>Enter</kbd> <kbd>Q</kbd></td></tr>
-            <tr><th scope="row">Restart</th><td><kbd>R</kbd></td></tr>
-            <tr><th scope="row">Pause</th><td><kbd>P</kbd> <kbd>Esc</kbd></td></tr>
-            <tr><th scope="row">Sound on or off</th><td><kbd>M</kbd></td></tr>
+            <caption class="sr-only" data-i18n="guide.controls">Controls</caption>
+            <tr><th scope="row" data-i18n="guide.keys.accelerate">Accelerate</th><td><kbd>W</kbd> <kbd>&uarr;</kbd></td></tr>
+            <tr><th scope="row" data-i18n="guide.keys.brake">Brake and reverse</th><td><kbd>S</kbd> <kbd>&darr;</kbd></td></tr>
+            <tr><th scope="row" data-i18n="guide.keys.steer">Steer</th><td><kbd>A</kbd> <kbd>D</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td></tr>
+            <tr><th scope="row" data-i18n="guide.keys.drift">Drift</th><td><kbd>Shift</kbd> <kbd>Space</kbd></td></tr>
+            <tr><th scope="row" data-i18n="guide.keys.boost">Boost</th><td><kbd>B</kbd> <kbd>Enter</kbd> <kbd>Q</kbd></td></tr>
+            <tr><th scope="row" data-i18n="common:actions.restart">Restart</th><td><kbd>R</kbd></td></tr>
+            <tr><th scope="row" data-i18n="common:actions.pause">Pause</th><td><kbd>P</kbd> <kbd>Esc</kbd></td></tr>
+            <tr><th scope="row" data-i18n="guide.keys.sound">Sound on or off</th><td><kbd>M</kbd></td></tr>
           </table>
           <div class="tips">
-            <p><b>Drift to charge.</b> Hold Shift while you steer at speed. Sliding, and driving cleanly, fill the reserve gauge under the speed.</p>
-            <p><b>Boost spends it.</b> Hold B on straights and to overtake. The gauge drains fast.</p>
-            <p><b>Cut the Spine.</b> The lit channel down the middle is shorter and faster. Its gate only opens if your reserve is past the notch on the gauge as you reach it; a sealed gate throws you out and costs most of your speed.</p>
-            <p><b>Stay off the barriers.</b> The shoulder slows you and walls hurt. Three laps, four checkpoints a lap.</p>
+            <p data-i18n-html="guide.tips.charge"><b>Drift to charge.</b> Hold Shift while you steer at speed. Sliding, and driving cleanly, fill the reserve gauge under the speed.</p>
+            <p data-i18n-html="guide.tips.boost"><b>Boost spends it.</b> Hold B on straights and to overtake. The gauge drains fast.</p>
+            <p data-i18n-html="guide.tips.spine"><b>Cut the Spine.</b> The lit channel down the middle is shorter and faster. Its gate only opens if your reserve is past the notch on the gauge as you reach it; a sealed gate throws you out and costs most of your speed.</p>
+            <p data-i18n-html="guide.tips.barriers"><b>Stay off the barriers.</b> The shoulder slows you and walls hurt. Three laps, four checkpoints a lap.</p>
           </div>
         </div>
-        <div class="actions"><button type="button" class="btn primary" id="guideBack">Done</button></div>
+        <div class="actions"><button type="button" class="btn primary" id="guideBack" data-i18n="common:actions.done">Done</button></div>
       </div>
     </section>
 
     <!-- Settings -->
     <section id="s-settings" class="screen console" hidden aria-labelledby="setH">
       <div class="sheet narrow">
-        <header class="sheet-head"><h2 id="setH">Settings</h2></header>
+        <header class="sheet-head"><h2 id="setH" data-i18n="common:actions.settings">Settings</h2></header>
         <div class="set-group">
-          <h3>Sound</h3>
-          <label class="field"><span>Master volume <output id="volOut">70 %</output></span><input id="optVol" type="range" min="0" max="100" step="5" /></label>
-          <label class="check"><input id="optMute" type="checkbox" /><span>Mute all sound (M)</span></label>
-          <label class="check"><input id="optMusic" type="checkbox" /><span>Music</span></label>
+          <h3 data-i18n="common:sound.label">Sound</h3>
+          <label class="field"><span><span data-i18n="settings.volume">Master volume</span> <output id="volOut">70 %</output></span><input id="optVol" type="range" min="0" max="100" step="5" /></label>
+          <label class="check"><input id="optMute" type="checkbox" /><span data-i18n="settings.mute">Mute all sound (M)</span></label>
+          <label class="check"><input id="optMusic" type="checkbox" /><span data-i18n="settings.music">Music</span></label>
         </div>
         <div class="set-group">
-          <h3>Comfort</h3>
-          <label class="check"><input id="optShake" type="checkbox" /><span>Camera shake on impacts</span></label>
-          <label class="check"><input id="optLines" type="checkbox" /><span>Speed streaks</span></label>
-          <label class="check"><input id="optFlash" type="checkbox" /><span>Reduce flashing</span></label>
-          <label class="check"><input id="optHc" type="checkbox" /><span>High contrast road and HUD</span></label>
+          <h3 data-i18n="settings.comfort">Comfort</h3>
+          <label class="check"><input id="optShake" type="checkbox" /><span data-i18n="settings.shake">Camera shake on impacts</span></label>
+          <label class="check"><input id="optLines" type="checkbox" /><span data-i18n="settings.streaks">Speed streaks</span></label>
+          <label class="check"><input id="optFlash" type="checkbox" /><span data-i18n="settings.reduceFlash">Reduce flashing</span></label>
+          <label class="check"><input id="optHc" type="checkbox" /><span data-i18n="settings.highContrast">High contrast road and HUD</span></label>
         </div>
         <div class="set-group">
-          <h3 id="qLabel">Graphics quality</h3>
+          <h3 id="qLabel" data-i18n="settings.graphics">Graphics quality</h3>
           <div id="qRow" class="segmented" role="radiogroup" aria-labelledby="qLabel"></div>
           <p id="gfxStatus" class="muted"></p>
         </div>
-        <div class="actions"><button type="button" class="btn primary" id="setBack">Done</button></div>
+        <div class="set-group">
+          <h3 data-i18n="common:language.label">Language</h3>
+          <div class="lang-slot" id="langSettings"></div>
+        </div>
+        <div class="actions"><button type="button" class="btn primary" id="setBack" data-i18n="common:actions.done">Done</button></div>
       </div>
     </section>
 
     <!-- Personal bests -->
     <section id="s-records" class="screen console" hidden aria-labelledby="recH">
       <div class="sheet">
-        <header class="sheet-head"><h2 id="recH">Personal bests</h2><button type="button" class="link" data-go="title">Back to menu</button></header>
+        <header class="sheet-head"><h2 id="recH" data-i18n="menu.records">Personal bests</h2><button type="button" class="link" data-go="title" data-i18n="nav.backToMenu">Back to menu</button></header>
         <div class="table-wrap"><table class="sheet-table" id="recTable"></table></div>
         <div class="actions">
-          <button type="button" class="btn danger" id="recReset">Erase personal bests</button>
+          <button type="button" class="btn danger" id="recReset" data-i18n="records.erase">Erase personal bests</button>
         </div>
         <div id="recConfirm" class="confirm" hidden>
-          <p>Erase every personal best on this device? This cannot be undone.</p>
-          <button type="button" class="btn danger" id="recYes">Erase</button>
-          <button type="button" class="btn" id="recNo">Keep them</button>
+          <p data-i18n="records.confirm">Erase every personal best on this device? This cannot be undone.</p>
+          <button type="button" class="btn danger" id="recYes" data-i18n="records.confirmYes">Erase</button>
+          <button type="button" class="btn" id="recNo" data-i18n="records.confirmNo">Keep them</button>
         </div>
       </div>
     </section>
@@ -192,15 +197,16 @@
     <!-- Pause -->
     <section id="s-pause" class="screen dim" hidden aria-labelledby="pauseH">
       <div class="title-col pause-col">
-        <h2 id="pauseH" class="pause-h">Paused</h2>
+        <h2 id="pauseH" class="pause-h" data-i18n="pause.heading">Paused</h2>
         <div class="moonrule" aria-hidden="true"><svg viewBox="0 0 120 14"><use href="#moonrow"/></svg></div>
-        <nav class="menu" aria-label="Pause menu">
-          <button type="button" class="item primary" id="pResume">Resume</button>
-          <button type="button" class="item" id="pRestart">Restart race</button>
-          <button type="button" class="item" id="pGuide">How to drive</button>
-          <button type="button" class="item" id="pSettings">Settings</button>
-          <button type="button" class="item" id="pQuit">Quit to menu</button>
+        <nav class="menu" aria-label="Pause menu" data-i18n-attr="aria-label:a11y.pauseMenu">
+          <button type="button" class="item primary" id="pResume" data-i18n="common:actions.resume">Resume</button>
+          <button type="button" class="item" id="pRestart" data-i18n="pause.restart">Restart race</button>
+          <button type="button" class="item" id="pGuide" data-i18n="menu.guide">How to drive</button>
+          <button type="button" class="item" id="pSettings" data-i18n="common:actions.settings">Settings</button>
+          <button type="button" class="item" id="pQuit" data-i18n="pause.quit">Quit to menu</button>
         </nav>
+        <div class="lang-slot" id="langPause"></div>
       </div>
     </section>
 
@@ -217,7 +223,7 @@
         <div class="results-grid">
           <table class="sheet-table classif" id="resTable"></table>
           <div class="laps-col">
-            <h3>Your laps</h3>
+            <h3 data-i18n="results.yourLaps">Your laps</h3>
             <ol class="lapbars" id="resLaps"></ol>
             <p class="best" id="resBest"></p>
           </div>
@@ -225,7 +231,7 @@
         <div class="actions">
           <button type="button" class="btn primary" id="rAgain">Race again</button>
           <button type="button" class="btn" id="rNext">Next track</button>
-          <button type="button" class="btn" id="rMenu">Back to menu</button>
+          <button type="button" class="btn" id="rMenu" data-i18n="nav.backToMenu">Back to menu</button>
         </div>
       </div>
     </section>
@@ -233,19 +239,19 @@
     <!-- First launch -->
     <section id="s-tutorial" class="screen console" hidden role="dialog" aria-modal="true" aria-labelledby="tutH">
       <div class="sheet narrow">
-        <header class="sheet-head"><h2 id="tutH">Your first night, Juno</h2></header>
+        <header class="sheet-head"><h2 id="tutH" data-i18n="tutorial.heading">Your first night, Juno</h2></header>
         <ul class="tips plain">
-          <li><kbd>W</kbd> or <kbd>&uarr;</kbd> to accelerate, <kbd>S</kbd> or <kbd>&darr;</kbd> to brake, <kbd>A</kbd> <kbd>D</kbd> or the arrows to steer.</li>
-          <li>Hold <kbd>Shift</kbd> while turning to drift. Drifting fills the reserve gauge.</li>
-          <li>Hold <kbd>B</kbd> to boost. It spends the reserve.</li>
-          <li>The lit centre channel is the <b>Spine</b>. Its gate opens only when your reserve is past the notch on the gauge.</li>
+          <li data-i18n-html="tutorial.steps.drive"><kbd>W</kbd> or <kbd>&uarr;</kbd> to accelerate, <kbd>S</kbd> or <kbd>&darr;</kbd> to brake, <kbd>A</kbd> <kbd>D</kbd> or the arrows to steer.</li>
+          <li data-i18n-html="tutorial.steps.drift">Hold <kbd>Shift</kbd> while turning to drift. Drifting fills the reserve gauge.</li>
+          <li data-i18n-html="tutorial.steps.boost">Hold <kbd>B</kbd> to boost. It spends the reserve.</li>
+          <li data-i18n-html="tutorial.steps.spine">The lit centre channel is the <b>Spine</b>. Its gate opens only when your reserve is past the notch on the gauge.</li>
         </ul>
-        <div class="actions"><button type="button" class="btn primary" id="tutOk">Go to the menu</button></div>
+        <div class="actions"><button type="button" class="btn primary" id="tutOk" data-i18n="tutorial.ok">Go to the menu</button></div>
       </div>
     </section>
 
     <section id="s-fatal" class="screen console" hidden role="alert">
-      <div class="sheet narrow"><h2>The game cannot start</h2><p id="fatalText"></p></div>
+      <div class="sheet narrow"><h2 data-i18n="fatal.heading">The game cannot start</h2><p id="fatalText"></p></div>
     </section>
   </main>
 
@@ -253,7 +259,7 @@
   <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
   <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
   <style>
-    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
+    #arcade-back{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:max(10px,env(safe-area-inset-left));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(233,107,116,.55);border-radius:999px;background:rgba(21,6,7,.78);color:#F1EDE7;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s,border-color .15s}
     #arcade-back:hover,#arcade-back:focus-visible{opacity:1;background:rgba(114,21,29,.92);border-color:#E96B74}
     #arcade-back:focus-visible{outline:2px solid #E96B74;outline-offset:2px}
   </style>

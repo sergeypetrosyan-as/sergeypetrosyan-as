@@ -1,0 +1,1391 @@
+{
+  "meta": {
+    "title": "TIDEWRIT — 长落潮账本",
+    "description": "TIDEWRIT — 长落潮账本。一部发生在潮汐陆架上的3D开放世界经济剧：在这里，大海既是时钟，也是地图，更是钱。"
+  },
+  "units": {
+    "metres": "{n}米",
+    "metresPerHour": "每小时{n}米"
+  },
+  "time": {
+    "when": "第{day}天，{clock}",
+    "notSoon": "暂时不会",
+    "spanHours": "{h}小时{m}分",
+    "spanMinutes": "{m}分钟"
+  },
+  "goods": {
+    "salt": {
+      "name": "卤盐",
+      "unit": "袋",
+      "blurb": "退潮时从盐田里耙出来。陆架最古老的出口货。",
+      "amount": {
+        "other": "{count}袋卤盐"
+      },
+      "units": {
+        "other": "{count}袋"
+      }
+    },
+    "kelp": {
+      "name": "Greenline海带",
+      "unit": "捆",
+      "blurb": "在低处的海带床上割下。能做面粉、燃料和玻璃灰。",
+      "amount": {
+        "other": "{count}捆海带"
+      },
+      "units": {
+        "other": "{count}捆"
+      }
+    },
+    "fish": {
+      "name": "流网鱼",
+      "unit": "箱",
+      "blurb": "涨潮时网上来的。谁的胃口也不嫌弃。",
+      "amount": {
+        "other": "{count}箱流网鱼"
+      },
+      "units": {
+        "other": "{count}箱"
+      }
+    },
+    "bread": {
+      "name": "海带面包",
+      "unit": "条",
+      "blurb": "下排的人真正吃的东西。",
+      "amount": {
+        "other": "{count}条海带面包"
+      },
+      "units": {
+        "other": "{count}条"
+      }
+    },
+    "oil": {
+      "name": "灯油",
+      "unit": "瓶",
+      "blurb": "从渔获里熬出来。水上的夜很长。",
+      "amount": {
+        "other": "{count}瓶灯油"
+      },
+      "units": {
+        "other": "{count}瓶"
+      }
+    },
+    "timber": {
+      "name": "桩木",
+      "unit": "根",
+      "blurb": "这里什么都不长。每一根桩子都是船运来的。",
+      "amount": {
+        "other": "{count}根桩木"
+      },
+      "units": {
+        "other": "{count}根"
+      }
+    },
+    "glass": {
+      "name": "卤玻璃",
+      "unit": "块",
+      "blurb": "盐加海带灰，烧成绿色。船专程为它而来。",
+      "amount": {
+        "other": "{count}块卤玻璃"
+      },
+      "units": {
+        "other": "{count}块"
+      }
+    }
+  },
+  "places": {
+    "exchange": "Sluicegate交易所",
+    "cellar": "交易所地窖",
+    "bank": "水闸银行",
+    "reevehall": "潮务厅",
+    "glassworks": "Emberwell玻璃坊",
+    "emberwellKilns": "Emberwell窑场",
+    "bakery": "Tallow & Crumb",
+    "chandlery": "Wick & Render",
+    "carriers": "脚夫院",
+    "town1": "Halloran宅",
+    "town2": "Kiln Row",
+    "town3": "文书宿舍",
+    "town4": "潮务官宅",
+    "deepdock": "Halloran码头",
+    "tavern": "The Slack Water",
+    "row1": "下排1号",
+    "row2": "下排2号",
+    "row3": "下排3号",
+    "row4": "下排4号",
+    "row5": "下排5号",
+    "row6": "下排6号",
+    "row7": "下排7号",
+    "row8": "下排8号",
+    "emptySuffix": "（空置）",
+    "vask": "Vask家宅",
+    "quay": "下排码头",
+    "quayshed": "码头棚屋",
+    "driftquay": "流网码头",
+    "kelpbeds": "Greenline棚屋",
+    "yard": "耙盐场",
+    "yardshed": "耙盐场盐仓",
+    "cot1": "耙盐工东屋",
+    "cot2": "耙盐工西屋",
+    "saltworks": "公社盐田",
+    "mottpans": "Mott盐田",
+    "manor": "Mott庄园",
+    "light": "Drycrown灯塔",
+    "hulk": "废船"
+  },
+  "firms": {
+    "combine": {
+      "name": "耙盐工公社",
+      "blurb": "耙盐工的合作社，盐田归大家共有。"
+    },
+    "mott": {
+      "name": "Mott盐田",
+      "blurb": "银行自己的盐场，一块一块往外租。"
+    },
+    "kelpers": {
+      "name": "Greenline割草队",
+      "blurb": "跟着退潮走出去，一直割到海水没过膝盖。"
+    },
+    "drifters": {
+      "name": "下排流网船队",
+      "blurb": "平底船，搁在泥上，等大海来接。"
+    },
+    "halloran": {
+      "name": "Halloran深水船行",
+      "blurb": "一条有龙骨的家族船——也就是说，有野心。"
+    },
+    "glass": {
+      "name": "Emberwell玻璃坊",
+      "blurb": "这些窑把陆架的盐变成外面世界肯付钱的东西。"
+    },
+    "bakery": {
+      "name": "Tallow & Crumb",
+      "blurb": "海带粉面包，头一声钟响前就出炉。"
+    },
+    "chandlery": {
+      "name": "Wick & Render",
+      "blurb": "灯油、油脂，以及随之而来的气味。"
+    },
+    "carriers": {
+      "name": "堤道脚夫行",
+      "blurb": "哪里便宜就在哪里买，哪里贵就往哪里送——只要潮水允许。"
+    },
+    "tavern": {
+      "name": "The Slack Water",
+      "blurb": "得名于大海一动不动的那一刻钟。"
+    },
+    "bank": {
+      "name": "水闸银行",
+      "blurb": "大堰的看守者，纸钞的发行者，半个下排的房东。"
+    },
+    "reeve": {
+      "name": "潮务厅",
+      "blurb": "什一税、潮汐表，以及海堤的维护。"
+    },
+    "undertow": {
+      "name": "暗流",
+      "blurb": "不收什一税，不问问题，不开收据。大海允许时才找得到。"
+    }
+  },
+  "owners": {
+    "player": "你",
+    "bank": "水闸银行",
+    "reeve": "潮务官",
+    "public": "小股东"
+  },
+  "roles": {
+    "combineForeman": "公社工头",
+    "raker": "耙盐工",
+    "panBoiler": "煮盐工",
+    "panOverseer": "盐田监工",
+    "kelpMaster": "海带把头",
+    "cutter": "割海带工",
+    "fleetSkipper": "船队船长",
+    "netter": "网工",
+    "deckhand": "水手",
+    "boatOwner": "船主",
+    "mate": "大副",
+    "glassmaster": "玻璃匠师",
+    "blower": "吹玻璃工",
+    "kilnHand": "窑工",
+    "ashBurner": "烧灰工",
+    "baker": "面包师",
+    "ovenHand": "炉工",
+    "deliveryBoy": "送货小子",
+    "chandler": "杂货商",
+    "renderer": "熬油工",
+    "headCarrier": "脚夫头",
+    "carrier": "脚夫",
+    "tavernKeeper": "酒馆老板",
+    "potGirl": "跑堂姑娘",
+    "governor": "银行行长",
+    "ledgerClerk": "账房文书",
+    "teller": "柜员",
+    "tideReeve": "潮务官",
+    "lightkeeper": "守灯人",
+    "broker": "废船掮客",
+    "lookout": "瞭望手"
+  },
+  "goals": {
+    "buyHouse": "从房东手里把房子买下来",
+    "keelBoat": "总有一天有条龙骨船",
+    "daughter": "让女儿去玻璃坊当学徒",
+    "oweNobody": "下个长月之前谁也不欠",
+    "stall": "在交易所有个摊位",
+    "dryFloor": "地板大多时候是干的",
+    "leave": "趁膝盖还没坏离开陆架",
+    "outEarn": "挣得比邻居多，还要让他们知道",
+    "quietWinter": "一个安生的冬天",
+    "payBoat": "还清船钱",
+    "brother": "把兄弟从银行的账上弄下来"
+  },
+  "traits": {
+    "frugal": "节俭",
+    "proud": "高傲",
+    "warm": "热心",
+    "sly": "狡猾",
+    "anxious": "焦虑"
+  },
+  "memory": {
+    "honouredOldNote": "兑付了一张旧期票",
+    "honoured": "兑付了期票",
+    "dishonoured": "期票拒付",
+    "delivered": "送到了货",
+    "letDown": "让人失望",
+    "lentMoney": "借过钱",
+    "repaid": "还清了",
+    "gift": "一份礼物",
+    "raisedRent": "涨了房租",
+    "easedRent": "减了房租",
+    "mendedRoof": "修了屋顶",
+    "damp": "屋里的潮气",
+    "raisedWages": "涨了工钱",
+    "cutWages": "扣了工钱",
+    "gaveWork": "给了活干",
+    "heardWell": "听人说你好话",
+    "boughtDeed": "买下了地契"
+  },
+  "results": {
+    "noDeal": "{place}不做{goodLower}的买卖。",
+    "satchelFull": "挎包满了。",
+    "nothingLeft": "货摊上什么都不剩了。",
+    "notEnoughCoin": "硬币不够。",
+    "bought": "花{cost}马克买下{units}。",
+    "notEnoughScrip": "按今天的兑价，纸钞不够。",
+    "paperRefused": "商人不肯收你这么多期票。",
+    "boughtScrip": "花{scrip}纸钞买下{units}（值{worth}）。",
+    "boughtPaper": "以一张面额{face}马克、三天后到期的期票买下{units}。",
+    "noneToSell": "你没有可卖的。",
+    "dealerBroke": "商人手里没硬币了。",
+    "sold": "以{revenue}马克卖出{units}。",
+    "harvested": "+{amount}",
+    "notLending": "窗口前排着长队，银行暂停放贷。",
+    "overLimit": "银行最多借给你{limit}。",
+    "tooSmall": "数目太小，不值得浪费墨水。",
+    "borrowed": {
+      "other": "文书数出{amount}水闸纸钞，{count}天后到期。"
+    },
+    "noLoan": "没有这笔贷款。",
+    "repayInScrip": "贷款要用纸钞还。先去窗口买一些。",
+    "loanCleared": "贷款还清。文书把你的名字从账页上划掉。",
+    "repaid": "还了{scrip}纸钞。",
+    "noScrip": "你手里没有纸钞。",
+    "windowShutToday": "“今天窗口关了。”这话会传开的。",
+    "scripToCoin": "{scrip}纸钞 → {coin}马克。",
+    "noCoin": "你没有硬币。",
+    "coinToScrip": "{coin}马克 → {scrip}纸钞。",
+    "noCoinDeposit": "你没有硬币可存。",
+    "windowShut": "窗口关了。",
+    "deposited": "存入{amount}马克。",
+    "nothingDeposited": "没有存款。",
+    "cannotPayOut": "银行今天付不出钱。",
+    "withdrew": "取出{amount}马克。",
+    "lienAlreadyCleared": "抵押已经清偿了。",
+    "lienNeedCoin": "你需要{amount}马克硬币。这笔账银行不收它自己的纸钞。",
+    "lienCleared": "抵押已清偿。",
+    "noHouse": "没有这家商号。",
+    "nobodySelling": "没人卖那么多。",
+    "needMarks": "你需要{amount}马克。",
+    "sharesHeld": "你现在持有{place}{pct}%的股份。",
+    "notThatMany": "你手里没有那么多。",
+    "noBuyers": "今天场上没有买家。",
+    "sharesSold": "以{amount}马克卖出{pct}%。",
+    "needMajority": "要定工钱，你得占多数股份。",
+    "wageLean": "{place}现在付微薄的工钱。",
+    "wageFair": "{place}现在付公道的工钱。",
+    "wageGenerous": "{place}现在付丰厚的工钱。",
+    "stillTrading": "那家商号还在营业。",
+    "reopenCost": "重开{place}需要{amount}马克的周转资金。",
+    "reopened": "你拥有{place}的70%。",
+    "notForSale": "非卖品。",
+    "neverForSale": "你开得出的任何价钱都买不下它。",
+    "deedCost": "地契要价{amount}马克硬币。",
+    "deedSigned": "地契已签：{place}。",
+    "notYourDeed": "这张地契不是你的。",
+    "lienFirst": "银行对这座房子有抵押权。先清偿抵押。",
+    "bankNotBuying": "银行今天不收房产。",
+    "plotSold": "以{amount}马克把{place}卖给了银行。",
+    "alreadySound": "跟刚盖好那天一样结实。",
+    "waitForWater": "等水退了再说。",
+    "repairTimber": "修缮需要挎包里有{amount}。",
+    "repairLabour": "人工要{amount}马克。",
+    "repaired": "{place}又结实了。",
+    "noCoverWet": "已经泡在水里的房子，银行不保。",
+    "noCover": "银行现在不承保。",
+    "coverWritten": "洪水险已签：按眼下的赔率每天{premium}马克。",
+    "coverCancelled": "保险已取消。",
+    "noRentThere": "你不能给那里定房租。",
+    "rentSet": "{place}的房租现在是每天{rent}。",
+    "noStore": "你在那里没有仓房。",
+    "loftFull": "没东西可放，或者仓房满了。",
+    "stored": "存入{amount}。",
+    "nothingToTake": "没东西可取，或者挎包满了。",
+    "took": "取出{amount}。",
+    "noVaskPaper": "他们手里没有Vask的期票。",
+    "noteTooDear": "这张期票是{amount}马克。你拿不出来。",
+    "oldNotePaid": "期票兑付了。对方把它对折一下，递还给你。",
+    "noNote": "没有这张期票。",
+    "noteRedeemed": "期票提前赎回。这种事会有人注意到。",
+    "notThatMuchCoin": "你没有那么多硬币。",
+    "lent": "借给{name}{amount}马克；三天后应还{owed}。",
+    "noneToGive": "你没有可送的。",
+    "gifted": "{name}收下了{goodLower}。",
+    "jobGone": "那份活已经没了。",
+    "needGoods": "你需要{amount}。",
+    "delivered": "送到了。{name}付了{amount}马克。",
+    "jobTaken": "接下了：把{amount}送到{place}。",
+    "noBed": "这里没地方躺。",
+    "roomCost": "一间房{amount}马克。",
+    "wokeMaking": "你在第{day}天{clock}醒来。海面在{level}，正在涨。",
+    "wokeFalling": "你在第{day}天{clock}醒来。海面在{level}，正在落。",
+    "saveUnreadable": "这个存档读不出来。"
+  },
+  "news": {
+    "weatherBreaking": "天要转晴了。风暴潮正从水里退去。",
+    "stormWarning": "风暴镜在下降。潮务官警告：潮水之上还会再加{surge}米的风暴潮。",
+    "overSill": "海水漫过了{place}的门槛。",
+    "coverPays": "{place}的洪水险赔付{amount}马克。",
+    "bankQueue": "水闸银行窗口前排起了长队。人们要把纸钞换成硬币。",
+    "queueGone": "银行前的队伍散了。纸钞又能用了。",
+    "bankShut": "水闸银行关了窗口。存款被打了折扣。",
+    "bankShutLoss": "水闸银行关了窗口。存款被打了折扣；你损失了{amount}马克。",
+    "bankReopens": "水闸银行在潮务官的封印下重新开门。",
+    "shipTrades": "一艘商船通过大堰：卸下木材，装走价值{amount}马克的玻璃和盐。",
+    "shipTooDear": "一艘商船卸下了木材，却嫌陆架的价钱太高，半空着船走了。",
+    "letGo": "{place}辞退了{name}。",
+    "hired": "{name}在{place}找到了差事。",
+    "poached": "{name}为了更高的工钱离开{from}，去了{place}。",
+    "shoal": "一群鱼游进了海湾。码头上的鱼没过膝盖。",
+    "strike": "耙盐工公社放下了耙子。明晚之前，公共盐田不出盐。",
+    "fair": "大潮集市：每条栈道都挂上了灯，没人数面包。",
+    "bankrupt": "{place}破产了。剩下的归银行。",
+    "titheUp": "潮务官向银行借钱，把什一税提到{pct}%。",
+    "titheDown": "潮务厅手头宽裕。什一税降到{pct}%。",
+    "loanPastDue": "你有一笔贷款逾期了。银行加了罚息，还记下了你的名字。",
+    "noteDishonoured": "一张写着你名字的期票被提示付款，却没能兑付。大家会听说的。",
+    "partPaid": "{name}只还得上欠你的{amount}，请求再宽限两天。",
+    "paidBack": "{name}把欠你的钱全数还清了。",
+    "coverLapses": "{place}的洪水险失效了：保费没交。",
+    "lienForeclosed": "抵押到期未偿。Vask家宅现在归银行了，你成了它的租客。",
+    "missedDelivery": "你没能按时给{name}送货。",
+    "lienPaid": "Vask家宅的抵押已全数还清。地契是你的了，干干净净。",
+    "reopens": "{place}在新东家手下重新开张：新东家是你。",
+    "deedHeld": "你持有{place}的地契。",
+    "oldNoteHonoured": "你兑付了{name}手里一张作废的Vask期票。人们都在议论这件事。",
+    "movedIn": "{names}搬进了下排8号。一年来，窗口头一回亮起了灯。",
+    "drownedSeen": "码头上传开了：落潮到底时，有人在沉没区看见了一个Vask。",
+    "gatesOpen": "大堰的闸门在涨潮时打开了。今年大潮下排不会被淹——而以被淹房屋作抵押的票据，一下子不值什么了。",
+    "weirHeld": "一个Vask掌握了大堰。闸门按旧令运作，通行费交给持有人，Vask期票像硬币一样流通。",
+    "gatesSold": "银行宣布“改进闸门制度”。今年大潮，下排的洪水险要涨价。"
+  },
+  "story": {
+    "pageFound": "找到账页：{title}",
+    "newChapter": "新章节：{title}",
+    "favourAsked": "受人之托：{title}",
+    "chapterClosed": "章节结束：{title}",
+    "favourDone": "托付完成：{title}"
+  },
+  "map": {
+    "deliver": "送去{amount}",
+    "home": "家",
+    "mudskate": "你的泥橇",
+    "weir": "大堰",
+    "lowRows": "下排",
+    "flats": "泥滩",
+    "drycrown": "Drycrown",
+    "sluicegate": "Sluicegate",
+    "sill": "门槛{sill}",
+    "legend": {
+      "sea": "今日海面{level}",
+      "tidal": "潮水会淹的地",
+      "mine": "你的地契",
+      "wet": "眼下被淹",
+      "mark": "账本指向这里",
+      "north": "上方为北。虚线道路会被淹。"
+    }
+  },
+  "missions": {
+    "m1": {
+      "title": "高脚屋",
+      "summary": "你的母亲Tamsin Vask死了。她留给你下排泥滩上的一座房子，以及压在房子上的债。",
+      "objectives": [
+        "找到下排栈道东头的Vask家宅",
+        "读一读舷梯下地契桩上的告示",
+        "去镇上的水闸银行找账房文书谈谈（白天）"
+      ]
+    },
+    "m2": {
+      "title": "第一次落潮",
+      "summary": "这里的一切都是在低潮时挣来的。耙盐工公社允许外人在公共盐田拾采——前提是能赶在海水封住堤道之前走过去。",
+      "objectives": [
+        "穿过堤道，到耙盐场找Harrow Tem谈谈",
+        "趁盐田露出来，耙6袋盐",
+        "在任意市场卖掉盐",
+        "告诉Harrow你干得怎么样"
+      ]
+    },
+    "m3": {
+      "title": "值钱的名字",
+      "summary": "在陆架上，人人都能像银行一样开期票——只要有人肯收。你的期票一文不值，因为你母亲的没兑付。这可以改变，一张一张来。",
+      "objectives": [
+        "兑付一张你母亲的旧期票（问问认识她的人）",
+        "在市场上用你自己的期票买点东西（支付方式：期票）",
+        "让你的一张期票兑付——到期时，或提前在银行赎回",
+        "再去找Odalys Brenn谈谈"
+      ]
+    },
+    "m4": {
+      "title": "低潮显露之物",
+      "summary": "旧城有一片街区被大海吞了。只有大潮落到底时它才露出水面——每天两次，每次一小会儿，七天里只有两三天。你母亲真正的账本就放在那里。",
+      "objectives": [
+        "等到大潮落潮（潮历上有标注），前往沉没区",
+        "找到Vask家的旧账房，打开保险箱"
+      ]
+    },
+    "m5": {
+      "title": "闸门账簿",
+      "summary": "按令状，大堰的三分之一归你。不管银行拿闸门做了什么，它都记了下来：银行向来如此。廊道贯穿大坝的心脏。",
+      "objectives": [
+        "从大坝西端的门洞进入大堰廊道",
+        "读一读操纵台旁的闸门账簿",
+        "决定告诉谁：Harrow Tem、潮务官Pell Arrow、Sabe Quill——还是Mott行长本人"
+      ]
+    },
+    "m6": {
+      "title": "谁的潮水",
+      "summary": "三根拉杆，六扇闸门，还有一纸说你有权这么做的令状。不管你在操纵台上做什么，到早上整个陆架都会把它算进价钱里。",
+      "objectives": [
+        "前往大堰廊道里的闸门操纵台，做出选择"
+      ]
+    },
+    "s1": {
+      "title": "灯塔的油",
+      "summary": "Wren Dask守着Drycrown灯塔，一周只有三瓶油，可它需要四瓶。他认识你母亲。",
+      "objectives": [
+        "给Wren Dask带4瓶灯油（他从黄昏守灯到天亮）"
+      ]
+    },
+    "s2": {
+      "title": "Maud的面粉",
+      "summary": "海带就是下排的面粉，而面包房缺货。",
+      "objectives": [
+        "给Maud Kettering带8捆海带"
+      ]
+    },
+    "s3": {
+      "title": "空房子",
+      "summary": "自从银行把最后一户人家赶走，下排8号就一直空着。Tobin Kettering认识两个割海带工，愿意租一块干地板。",
+      "objectives": [
+        "买下下排8号的地契",
+        "修缮它（木材加人工），直到结实为止"
+      ]
+    }
+  },
+  "pages": {
+    "p1": {
+      "title": "最后一笔",
+      "where": "在Vask家宅",
+      "text": "Ione——如果你在读这个，房子就是你的了，压在它上面的东西也是。别为那些期票感到羞耻。我写下每一张的时候，它都是好的。问问你自己：它们作废的时候，谁得了好处。——T.V."
+    },
+    "p2": {
+      "title": "清算石",
+      "where": "在高沼上",
+      "text": "九块石头，在世的人见过的最高潮水有几米，就立几块。我对照大堰的标尺量过。第九块石头是新的。有人非常确定海水还会更高，而且已经确定了六年。"
+    },
+    "p3": {
+      "title": "高处的蓄水池",
+      "where": "在沼地蓄水池旁",
+      "text": "这里的老水尺读的是真实潮位：这片水和月亮之间没有闸门。两年来每逢大潮我都记了下来。下排被淹的高度，比这把水尺说的要高出一掌。一掌，就是湿地板和失去房子的差别。"
+    },
+    "p4": {
+      "title": "Wren记得的话",
+      "where": "守灯人所述",
+      "text": "“他们能收走一座房子，Wren。他们收不走潮水。”她在死前那晚这么说，然后又说：要是我女儿来了，告诉她，我把真账本放在银行走不进去的地方。"
+    },
+    "p5": {
+      "title": "任何潮水下的一条面包",
+      "where": "Maud Kettering所述",
+      "text": "Tamsin的一张期票，平平整整夹在一本菜谱里。上面写的不是马克：“凭此在任何潮水、任何年份兑一条面包。”Maud说，盐田歉收的那个冬天，下排有一半人靠这些吃饭。银行管这叫无照发行。Maud说这是唯一一种说话算话的钱。"
+    },
+    "p6": {
+      "title": "令状",
+      "where": "沉没区的保险箱",
+      "text": "“兹昭告诸位：大堰之三分之一，连同其闸门、廊道与通行费，归持状人Vask及Vask之继承人所有，自奠基之日起即如此。”银行并不拥有大堰。它只是看守。这是两个不同的词。"
+    },
+    "p7": {
+      "title": "闸门账簿",
+      "where": "大堰廊道",
+      "text": "六年的大潮。每一次都写着：涨潮时关闸——而常令写的是开闸。每一条旁边：一个下排的门牌号，和“收回抵押”。字迹小而工整。正是你来的第一个早上，替你写出母亲欠债的那只手。"
+    }
+  },
+  "endings": {
+    "open": {
+      "title": "放它流",
+      "text": "你拉下全部三根拉杆。脚下，闸门轧轧地升进石头里，六年来头一回，港湾喝下了整股涨潮。\n\n下排的地板还是会湿。但他们不会再失去它们。到早上，银行窗口前的队伍一直排到交易所的台阶：房子不再被淹，以被淹房屋作抵押的票据也就不值什么了。\n\n今晚没人拥有潮水。账本仍然敞开——陆架是你安身立命的地方。"
+    },
+    "hold": {
+      "title": "握住舵轮",
+      "text": "你按常令设好闸门，锁上操纵台，把钥匙穿上绳子挂在脖子上，就挂在你母亲当年挂钥匙的地方。\n\n按令状，大堰的三分之一是你的；而事实上，握着拉杆的那只手也是你的。船只会向一个Vask交通行费。你的期票在码头上会像硬币一样流通，因为大海本身就站在它们背后。\n\n这正是Aurel Mott会做的事。每一个大潮，你都得重新决定自己是不是不一样。"
+    },
+    "sell": {
+      "title": "Mott的价钱",
+      "text": "你把令状放在行长桌上，他在旁边放下一千五百马克硬币，数了两遍。\n\n闸门账簿被扔进了他的壁炉。涨潮时闸门依旧关着。从今天早上起，你是陆架上最富的人之一，而且你精确到一掌地知道，下排每一座房子里的水会涨多高。\n\n你母亲写下那些期票时，它们是好的。你发现你的大衣里还留着一张。"
+    }
+  },
+  "dlg": {
+    "hints": {
+      "marks": "{amount}马克",
+      "plusMarks": "+{amount}马克",
+      "backIn3Days": "3天后收回{amount}"
+    },
+    "common": {
+      "payNote": "你手里有一张我母亲的期票。我想兑付它。",
+      "payNoteThanks": "“那是Tamsin为一冬的面包写的。我从没想过还能看到它兑现。”",
+      "haveYour": "我带来了你的{amount}。",
+      "onTheDay": "“还是准时的。”",
+      "lend": "你看着手头紧。我可以借你{amount}马克。",
+      "lendThanks": "“我不会忘的。三天。”",
+      "work": "活儿怎么样？",
+      "news": "听到什么消息了？",
+      "giftBread": "给——拿条面包。",
+      "giftFish": "给——拿一箱。",
+      "giftThanks": "“我会记住的。”",
+      "bye": "愿潮水待你好。",
+      "stepBack": "退后。",
+      "leaveIt": "算了。",
+      "comeBackLower": "等潮落得更低再来。",
+      "closeIt": "合上。",
+      "notYet": "还不是时候。",
+      "leaveItThere": "就放在那儿吧。"
+    },
+    "odalys": {
+      "askHouse": "我是Ione Vask。我为我母亲的房子而来。",
+      "intro": "“Tamsin Vask的女儿。”她写完手上这一行才抬起头。“你母亲死的时候欠本行四百马克。那座高脚屋就是担保。抵押在第八天午夜到期——要付硬币。行长不收他自己的纸钞来还抵押。”\n\n她把账本转过来让你看。字迹小而工整。\n\n“她的期票到现在还时不时冒出来。死纸。人们把它们放在抽屉里，就像留着一颗掉了的牙。”",
+      "howFind": "八天里我上哪儿去弄四百马克？",
+      "howFindReply": "“这里的人找什么都一样：在低潮的时候找。耙盐场的Harrow Tem允许外人在公共盐田拾采。趁堤道干的时候过去——潮历会告诉你什么时候。还有，Vask小姐：盐在耙出来的地方便宜，在不出盐的地方贵。哪里是哪里，由大海决定。”",
+      "ifNot": "要是我做不到呢？",
+      "ifNotReply": "“那房子就归银行，你当租客，每天四马克。这不是最糟的。下排有一半人就是这么过的。”她顿了顿。“另一半人迟早也会这么过。”",
+      "paperAgain": "人们又开始收我的期票了。",
+      "countingHouse": "“我注意到了。经过这扇窗口的一切我都会注意到。”她盖上笔帽。“Vask小姐，你母亲的期票作废，不是因为她粗心。它们是在六个大潮之前的某一个星期里一下子作废的，之后，能说明原因的账本就找不到了。\n\n她没把账本放在这里。她放在Vask家的旧账房里——在被大海吞掉的那片街区。只有大潮落到底时它才露出来，别的时候都不会。换了我，会去找一个保险箱。换了我，不会告诉行长我去找过。”",
+      "why": "你为什么告诉我这些？",
+      "whyReply": "“因为我是账房文书，”她说，“我受不了一本不平的账。”",
+      "ledgerInHand": "闸门账簿就在你手里，Odalys。",
+      "confession": "她沉默了一口气那么久。\n\n“是的。我记假账，因为他付钱让我记；我藏起你母亲的真账，因为我下不了手烧掉它。此后每个大潮，Vask的期票贱得只值几个铜板的时候，我就买进。能找到的全买了。”她打开一个抽屉。里面装满了你母亲亲笔写的期票。“按面额共两百马克。如果大堰归你，这些比这家银行还值钱。我一直打算把它们留给你。我也一直打算发财。这两样我能得到哪一样，由你决定。”",
+      "debt": "那它们就是我欠你的一笔债，跟别的债一样。",
+      "debtReply": "“说得像个发票人。”她几乎笑了。“等你还得起再还我。或者别还，看看下排怎么看一个违约两次的Vask。”",
+      "watched": "你眼看着那些房子被淹。",
+      "watchedReply": "“我数过它们，”她说，“这是我唯一会做的事。”",
+      "whoToTell": "等我把这个给别人看，你会怎么做？",
+      "whoToTellReply": "“账本要求什么，我就做什么。如果你要法，就从潮务官开始；要公道，找Harrow Tem；要钱，找Sabe Quill。除非你已经想好自己值多少，否则别从行长开始。”"
+    },
+    "harrow": {
+      "glean": "银行的文书说你允许外人拾采。",
+      "gleanCustom": "“银行的文书。”他利落地往栈板边上啐了一口。“没错。公共盐田的规矩：外人每次落潮可以从东角拿十袋，多一袋都不行。我们都看着呢，我们都数得到十。\n\n等盐田露出来——那边的标杆按米画了色环；大约在红环下半格的地方，盐田就干了。然后耙。手别停；盐不会自己跳进袋子里。在这儿卖，或者如果堤道封了一阵子，就运到镇上去：他们弄不到的东西，出价更高。”",
+      "understood": "每次落潮十袋。明白了。",
+      "understoodReply": "“你母亲以前在这些盐田里有一份股。那是从前。”他回去干活了。“留神身后的水。它回来得比走得快。”",
+      "raked": "我耙了。我卖了。我靴子里全是盐。",
+      "rakedReply": "“你耙起来像个文书。不过总算耙了。”他朝东一扬下巴。“Tamsin那架旧泥橇在你房子底下烂了六年。今天早上我让小伙子们给它换了根新滑板。它在水上和湿泥上能滑，别的都不行——放到干地上，你就得扛着它走。它就在你舷梯下面的滩上。”",
+      "ledger": "Harrow。你看看这个。六年的大潮。",
+      "ledgerReply": "他读了两遍，慢慢地，嘴唇跟着动。然后非常轻地合上，像合上什么会炸的东西。“二十二座房子。其中九座的家具是我搬出来的。”他望向大堰。“那就把它们打开。全打开。让港湾喝下它本来就该喝的水。公社会跟你一起站在坝上，姑娘。去拉那些拉杆吧。”"
+    },
+    "pell": {
+      "ledger": "潮务官。银行一直在设置闸门对付下排。",
+      "ledgerReply": "他脸色发灰。“那些收房令是我签的。每一张都附着潮汐表，而那张表——天哪。它是对的。它对，是因为他们让它变对了。”他理了理外套。“中午之前我能封了银行的账。但闸门的常令该由大堰持有人来定，不是我。如果那份令状是真的，这就是你的事。按常令设好闸门，守住它们，潮务厅会支持你。”",
+      "whatDo": "潮务官到底是做什么的？",
+      "whatDoReply": "“收什一税——这周是每百抽{tithe}——维护海堤，发救济，还有公布潮汐表，每个人的房租、工钱和抵押都以它为准。表要是错了，一切就都错了。所以表从来不会错。”他说这话像在祷告。"
+    },
+    "sabe": {
+      "ledger": "这东西对暗流来说值多少？",
+      "ledgerReply": "Sabe读东西的样子，就像别人吃东西。“哦，真漂亮。这是行长的脖子，用工整的字写成的。”一个钱袋落在你们之间的木板上。“这是让我先读的钱。现在——大堰的三分之一。我认识一些船长，宁愿把通行费交给一个Vask也不交给银行，我还知道他们当中谁运的货潮务官从来没见过。守住那个操纵台，Ione。打开它，你当一个星期的英雄。守住它，你就是一家商号。”",
+      "place": "这是什么地方？",
+      "placeReply": "“一条停下来的船。什一税弄贵的东西我们买，潮务官不需要听说的东西我们卖。不收纸钞——我不替别人保管承诺——除了我们自己的票，也不收别的票据。低潮时你可以从浅滩走过来，或者随时开船来。别让人看见你直接从潮务厅过来。”"
+    },
+    "aurel": {
+      "ledger": "行长。我读过闸门账簿了。而且我持有Vask的三分之一。",
+      "ledgerReply": "他倒是赏脸，没有装糊涂。“那你就知道下排是什么了，Vask小姐。是抵押品。一直都是；我只是不再等天气罢了。”他写下一个数字，转过来给你看。“一千五百马克，硬币，换那份令状和那本账。你能买下交易所。或者你也可以去玩那些拉杆，看看这座镇子怎么对待让它的钱变得一文不值的人。等你决定了自己是谁，再到操纵台来。”",
+      "daughter": "我是Tamsin Vask的女儿。",
+      "daughterReply": "“我知道你是谁。你母亲相信一个承诺的价值等于许诺人的价值。我相信它的价值等于它背后的东西。我们当中有一个人死的时候欠着四百马克。”他说得并不刻薄。“把抵押还了，Vask小姐，我们就再也不必说话了。”"
+    },
+    "wren": {
+      "knew": "你认识我母亲。",
+      "knewReply": "“Tamsin？潮务厅的配给不够的时候，她常给我送油。这盏灯一周要吃四瓶，他们只付我三瓶的钱。”他看着灯室，就像看着一个咳嗽的孩子。“给我带四瓶油来，Ione，我就告诉你她死前那晚跟我说了什么。我揣着这话十一年了。很沉。”",
+      "oil": "四瓶灯油，Wren。",
+      "oilReply": "他一言不发，先把油槽灌满。然后说：“她说：他们能收走一座房子，Wren，他们收不走潮水。她还说，要是她女儿来了，就让她去水自己记账的地方——沼地上的清算石，还有磨坊那边高处的蓄水池。我一直没弄懂。我想你快要懂了。”"
+    },
+    "maud": {
+      "short": "你看起来像是缺了点什么。",
+      "shortReply": "“海带。永远是海带。交易所一捆要{price}，割海带的只在海带床露出来时才干活。给我带八捆来，我付的比牌价高——而且我有你母亲的一样东西，你该看看。”",
+      "kelp": "八捆海带，给你的炉子。",
+      "kelpReply": "“愿你湿漉漉的脚有福。”她把硬币数进你手里，然后从架上取下一本菜谱，翻到夹着一张期票的那页。“读读这个。在银行给我们解释什么是钱之前，钱就是这个样子。”",
+      "kelpHint": "{amount} → {pay}马克"
+    },
+    "tobin": {
+      "no8": "8号住着谁？",
+      "no8Reply": "“没人。自从大潮之后银行把Arleck一家赶出去，就没人了。房子在烂，银行今天要{price}马克——下次涨水之后会更便宜，如果你沉得住气的话。把它修好，我认识两个割海带工，四个人挤一间屋，他们愿意为一块干地板付房租。”"
+    }
+  },
+  "lore": {
+    "stones": {
+      "title": "清算石",
+      "text": "九块立石围成一圈，一块比一块略高，每块都刻着一个年份。规矩是：在世的人见过的最高潮水有几米，就立几块石头。\n\n八块长满了地衣。第九块干干净净，颜色发白，立了六年。"
+    },
+    "cistern": {
+      "title": "高处的蓄水池",
+      "text": "一把比银行还老的黄铜水尺，由一条暗渠直接引来外海的水：这片水和月亮之间没有闸门。今天它显示的潮差是平均潮位上下各{range}。\n\n有人在旁边的石头上刻了一列小小的数字，一个大潮接一个大潮。最后几行是你母亲的笔迹。"
+    },
+    "strongbox": {
+      "title": "保险箱",
+      "empty": "现在空了，对着大海敞开。到夏天，藤壶就会长满合页。",
+      "underWater": "它在水下。你能用脚碰到箱盖。不淹死自己就打不开搭扣。",
+      "seized": "一只铁箱，用螺栓钉在一间没有屋顶的房子的石板地上。搭扣被六年的盐锈死了。除非你知道有理由，否则不会去砸开它。",
+      "open": "第三下，搭扣开了。\n\n里面用油布裹着，干得像折起来那天一样：一本你母亲亲笔写的账本，记着Vask发出的每一张期票以及它背后的担保——账本下面，是一张单页，盖着一枚手掌大的印章。\n\n“大堰之三分之一，连同其闸门、廊道与通行费，归持状人Vask。”\n\n在你身后，很轻地，潮水转向了。",
+      "take": "拿上令状和账本。快走——水要来了。"
+    },
+    "gateLedger": {
+      "lockedTitle": "桌上的账簿",
+      "locked": "一本厚重的书，用链子拴在桌上，扣着一枚刻有“水闸银行”字样的黄铜锁扣。不管它记了什么，都不是给公众看的。",
+      "title": "闸门账簿",
+      "known": "你知道里面写了什么。你能背出那些门牌号。",
+      "read": "令状打开了锁扣：持有人有权查看闸门的账簿。\n\n六年的大潮。常令——就装裱在你头顶的墙上——写着“涨潮时开闸”，好让港湾吞下风暴潮。账簿上却用小而工整的字迹，一个大潮接一个大潮地写着：涨潮时关闸。\n\n闸门一关，涌潮无处可去，只能沿着海岸冲进下排。每一条旁边：一个门牌号，和几个字：“收回抵押”。\n\n你认得这笔迹。你来的第一个早上，就是它替你写出了母亲欠的债。",
+      "take": "拿走账簿。"
+    },
+    "bell": {
+      "title": "潮钟",
+      "text": "青铜铸的，钟口泛绿，挂在整个陆架都听得见的地方。每逢高潮和低潮都会敲响：这里每一份工钱、房租和贷款，都以这个声音为准。",
+      "nextHigh": "下一次高潮在{t1}（{l1}）；然后是低潮，在{t2}。",
+      "nextLow": "下一次低潮在{t1}（{l1}）；然后是高潮，在{t2}。"
+    },
+    "console": {
+      "title": "闸门操纵台",
+      "after": "三根黄铜拉杆，保持着你离开时的样子。闸门{state}。",
+      "setOpen": "对涨潮敞开",
+      "setHold": "按常令设置，由你的钥匙锁着",
+      "setSold": "又归银行了",
+      "chained": "三根黄铜拉杆，把手上穿着铁链。一块铭牌：唯持状人凭令状操作。",
+      "nobodyTold": "令状能打开这条链子。你的手已经放在上面了。\n\n但不管你在这里做什么，整个陆架醒来都会知道——而你还没告诉任何人你发现了什么。在水变之前，应该有人知道为什么。",
+      "allyHarrow": "Harrow Tem和四十个耙盐工正站在你头顶的坝上。",
+      "allyReeve": "潮务官的封印已经贴在银行门上了。",
+      "allySabe": "Sabe Quill的船停在闸门外，灯都遮着。",
+      "allyMott": "Mott行长带着一只保险箱和两个脚夫，在廊道另一头等着。",
+      "ready": "链子落了下来。三根拉杆；六扇闸门；大海倚在石头的另一边。{who}\n\n常令装裱着挂在墙上：涨潮时开闸。下面是那本假账。你的大衣里，是令状。",
+      "open": "三根全拉下。打开每一扇闸门，放它流。",
+      "openHint": "涨水更低。银行的票据化为灰烬。",
+      "hold": "按常令设好闸门——并留着钥匙。",
+      "holdHint": "你成为大堰持有人。",
+      "sell": "拿走Mott的一千五百，一走了之。",
+      "sellHint": "+{amount}马克。下排继续被淹。"
+    }
+  },
+  "social": {
+    "intro": {
+      "proud": "{role}。叫我{first}就行。你就是那个Vask家的姑娘——看下巴就知道。",
+      "warm": "你一定是Tamsin Vask的女儿。我是{first}。当心栈板，落潮后很滑。",
+      "frugal": "{name}。要是为了钱，我没有；要是为了活儿，去问潮水。",
+      "sly": "哟。一个Vask，大白天的到处走。我是{first}。我消息灵通，要是你哪天需要打听什么的话。",
+      "anxious": "哦——是你。那个女儿。我是{first}。抵押的事是真的吗？不。不关我的事。"
+    },
+    "memory": {
+      "honouredOldNote": [
+        "你母亲那张期票我留了十一年。你按面额兑付了。我跟所有人都说了。",
+        "Tamsin的期票，由Tamsin的女儿兑付。我没想到能活着看到这一天。"
+      ],
+      "honoured": [
+        "你的期票到期了，硬币也到了。这比你想的要少见。"
+      ],
+      "dishonoured": [
+        "我的期票。上面是你的名字。没兑付。我没忘，也不会忘。",
+        "我是诚心收你的期票的。别指望我再收。"
+      ],
+      "delivered": [
+        "那批货送来得正是时候。我记得是谁送来的。"
+      ],
+      "letDown": [
+        "你说过会送来。你没送来。"
+      ],
+      "lentMoney": [
+        "那笔借款我没忘。也没忘它什么时候到期。"
+      ],
+      "repaid": [
+        "我们两清了，你和我。我喜欢两清。"
+      ],
+      "gift": [
+        "你本不必那么做。我注意到你做了。"
+      ],
+      "raisedRent": [
+        "房租涨了。我们注意到地契上写的是谁的名字。"
+      ],
+      "easedRent": [
+        "你减了房租。窗台上为你点着一支蜡烛，如果你需要的话。"
+      ],
+      "mendedRoof": [
+        "屋顶结实了，地板是干的。三个冬天来头一回。"
+      ],
+      "damp": [
+        "从上次大潮起地板就一直是湿的。房东都是一个样。"
+      ],
+      "raisedWages": [
+        "你接手商号之后工钱涨了。人们为这个干活就不一样。"
+      ],
+      "cutWages": [
+        "你扣了工钱。我知道扣了多少，精确到半马克。"
+      ],
+      "gaveWork": [
+        "在你重新开门之前，我哪儿都找不到差事。"
+      ],
+      "heardWell": [
+        "我的人说你的好话。在陆架上，这几乎就是全部了。"
+      ],
+      "boughtDeed": [
+        "你为地契付了公道价。我没什么可抱怨的。"
+      ]
+    },
+    "greet": {
+      "fond1": "Ione。好。坐一会儿，大海不会去它没去过的地方。",
+      "fond2": "她来了。一个会还钱的Vask。小声点说，不然人人都想要一个。",
+      "cold1": "我没什么给你的。",
+      "cold2": "Vask。接着走吧。",
+      "thin1": "你赶上我不宽裕的日子了。说吧，要什么。",
+      "thin2": "我吃过更好的。什么事？",
+      "rising1": "水在涨。要说快说，要么边走边说。",
+      "rising2": "涨潮快到了。你需要什么？",
+      "falling1": "正在退潮。说话的好时候。",
+      "falling2": "快低潮了。有什么能帮你的？"
+    },
+    "work": {
+      "noPlace": "哪儿都没差事。潮务厅每天发{dole}，一条面包要{loaf}。你自己算算。",
+      "strike": "耙子放下了。公社不发话，谁也不准碰公共盐田。",
+      "bareGround": "地露出来了，我们就在上面。今天到现在{units}。",
+      "boatsOut": {
+        "other": "水来了，船都出去了。上岸了{count}箱。"
+      },
+      "waitEbb": "水不退就没活干",
+      "waitFlood": "水不来就没活干",
+      "lowAt": "——低潮在{time}",
+      "highAt": "——高潮在{time}",
+      "idle": "{wait}{when}。我们按天拿钱，听大海干活。",
+      "idleFor": "我们缺{good}，只能闲着。这都得怪堤道。",
+      "turningOut": "{place}今天出了{units}。",
+      "hauling": "堤道是干的，所以我们在运货。在盐场买，到镇上卖，赶在水来之前回来。",
+      "causewayUnder": "堤道淹了。盐留在盐场，镇上为此多掏钱。",
+      "bank": "纸钞每马克兑{scrip}，借钱每周每百要{rate}。",
+      "reeveKept": "什一税是每百抽{tithe}，潮务厅存着{chest}马克。海堤有人维护。",
+      "reeveNotKept": "什一税是每百抽{tithe}，潮务厅存着{chest}马克。海堤没人维护，今年大潮我可不敢睡在低处。",
+      "living": "混口饭吃。大多数日子是。",
+      "wage": "工钱每天{wage}；一条面包{loaf}。",
+      "red": "账本一整周都是赤字。总会有人被辞退，我们都会算账。",
+      "doingWell": "商号生意不错。只是好处没那么快轮到我们。"
+    },
+    "gossip": {
+      "bankShut": "银行窗口关了。我姐姐在里面存了四十马克。存过。",
+      "bankRun": "银行门口在排队，我也打算去排。硬币就是硬币；纸钞只是Aurel Mott的一句承诺。",
+      "scripFalling": "再没人按面值收纸钞了。今早交易所每马克兑{rate}，还在跌。",
+      "paperGood": "码头上又开始收Vask的期票了。你母亲要是知道会笑的。",
+      "paperBad": "我听说有个商人收了你一张期票。希望他喜欢；他得攥着它很久。",
+      "wetHouse": "海水又漫过了{place}的门槛。总是那几座房子，总是银行的。",
+      "storm": "风暴镜在下降。大潮叠上风暴潮，人就是这么丢了地板的。",
+      "causewayShut": "堤道封了。盐在镇上卖{town}，在盐场卖{yard}，谁有船有胆谁去。",
+      "friendJobless": "{name}被辞退之后就没了差事。不过很要强。连我给的面包都不肯要。",
+      "friendHungry": "{name}吃得不好。工钱不像以前那么经花了。",
+      "friendLikes": "{name}说你的好话。我自己会拿主意。",
+      "friendDislikes": "{name}说你信不过。我自己会拿主意。",
+      "heard": "你听说了吗？{news}",
+      "deadHouse": "{place}关门了，钥匙在银行手里。有硬币的人能让它重新开张。我不行。",
+      "want": "我想要什么？{goal}。为这个我已经攒了{amount}马克。"
+    }
+  },
+  "loading": {
+    "almanac": "翻阅潮历",
+    "sounding": "测量泥滩",
+    "raising": "竖起下排",
+    "seaIn": "放海水进来",
+    "sowing": "种下芦苇和海带",
+    "waking": "唤醒下排",
+    "lowWater": "低潮"
+  },
+  "cine": {
+    "intro1": "在陆架上，大海每天离开两次。人们拥有的一切，就是它留下的东西。",
+    "intro2": "房子立在高脚上。房租取决于地板多久湿一次。",
+    "intro3": "水闸银行看守大堰，发行纸钞，握着抵押。",
+    "intro4": "你母亲死时欠着四百马克。她留给你房子、债，还有她的名字——在这里，名字也是一种钱。"
+  },
+  "districts": {
+    "weir": "大堰",
+    "sluicegate": "Sluicegate",
+    "lowRows": "下排",
+    "yard": "耙盐场",
+    "pans": "盐田",
+    "drowned": "沉没区",
+    "drycrown": "Drycrown",
+    "hulk": "废船",
+    "flats": "泥滩",
+    "moor": "高沼",
+    "strand": "海滩"
+  },
+  "toasts": {
+    "highWater": "高潮——{level}。潮水转向了。",
+    "lowWater": "低潮——{level}。潮水转向了。",
+    "flooding": "{place}正在被淹。",
+    "runStarted": "水闸银行发生了挤兑。",
+    "runOver": "银行挤兑结束了。",
+    "notePaid": "你那张{amount}马克的期票被提示付款，已兑付。",
+    "noteUnpaid": "你的一张期票被提示付款——你没能兑付。",
+    "welcome": "按Tab打开账本。E使用，F登上泥橇。留意潮位尺。",
+    "saveFailed": "无法写入存档：浏览器存储已满或被阻止。",
+    "mudskate": "泥橇归你了：就在Vask家宅下面的海滩上。按F登上。",
+    "tideBehind": "水在你身后涨起来了。去高处。",
+    "rescued": "流网船队在码头外把你捞了上来。三个小时过去了。",
+    "rescuedLost": {
+      "other": "流网船队在码头外把你捞了上来——你的{count}件货没了。三个小时过去了。"
+    },
+    "gleaned": "+{amount}（{load}/{cap}）"
+  },
+  "prompts": {
+    "stepOff": "下泥橇",
+    "board": "登上泥橇",
+    "talk": "与{who}交谈",
+    "trade": "在{place}交易",
+    "bank": "银行窗口",
+    "deed": "地契桩——{place}",
+    "notices": "阅读告示",
+    "rakeSalt": "按住耙盐",
+    "cutKelp": "按住割海带",
+    "priseGlass": "按住撬出旧卤玻璃",
+    "gleanLeft": {
+      "other": "{action} · 本次落潮还剩{count}"
+    },
+    "custom": "公社的规矩：本次落潮不能再拿了",
+    "points": {
+      "vask": "你的床",
+      "tavern": "在The Slack Water租个房间",
+      "weir": "闸门操纵台",
+      "gateledger": "闸门账簿",
+      "bell": "潮钟",
+      "strongbox": "钉在地上的保险箱",
+      "stones": "清算石",
+      "cistern": "高处的蓄水池"
+    }
+  },
+  "ui": {
+    "nothingToShow": "没有可显示的内容。",
+    "unreadable": "手记的这一页读不出来。",
+    "unreadableLedger": "账本的这一页读不出来。"
+  },
+  "hud": {
+    "groundTitle": "你脚下的地",
+    "sea": "海面",
+    "ledger": "账本",
+    "compass": {
+      "n": "北",
+      "ne": "东北",
+      "e": "东",
+      "se": "东南",
+      "s": "南",
+      "sw": "西南",
+      "w": "西",
+      "nw": "西北"
+    },
+    "markTitle": "账本指向的地方",
+    "coin": "硬币",
+    "scrip": "纸钞",
+    "yourName": "你的名声",
+    "satchel": "挎包",
+    "breath": "气息",
+    "hintBook": " 手记 · ",
+    "hintMap": " 地图 · ",
+    "hintJournal": " 日志 · ",
+    "hintLedger": " 账本",
+    "holdToSkip": " 按住跳过",
+    "slack": "平潮",
+    "flooding": "▲ 涨潮 {rate}",
+    "ebbing": "▼ 落潮 {rate}",
+    "hw": "高潮",
+    "lw": "低潮",
+    "afloat": "乘着泥橇浮在水上。",
+    "outOfDepth": "水太深了。",
+    "highGround": "高地。海水不会到这里。",
+    "driesIn": "这块地{span}后露出",
+    "floodsIn": "这块地{span}后被淹",
+    "underForDays": "要在水下泡好几天。",
+    "dryForDays": "好几天都是干的。",
+    "day": "第{day}天",
+    "onTheMark": "每马克{rate}",
+    "glean": {
+      "other": "可拾{count}"
+    }
+  },
+  "moon": {
+    "springs": "大潮",
+    "neaps": "小潮",
+    "making": "渐大",
+    "takingOff": "渐小"
+  },
+  "weather": {
+    "stormSurge": "风暴 · 风暴潮{surge}",
+    "storm": "风暴",
+    "rain": "雨",
+    "mist": "海雾",
+    "blowing": "起风",
+    "fair": "晴"
+  },
+  "menu": {
+    "subtitle": "长落潮账本",
+    "tagline": "大海既是时钟，也是地图，更是钱。",
+    "newGame": "新游戏",
+    "load": "读取",
+    "howPlayed": "玩法",
+    "autosave": "自动存档",
+    "slot": "存档{n}",
+    "slotInfo": "第{day}天，{clock} · 身家{worth}",
+    "empty": "空",
+    "overwrite": "覆盖",
+    "saveHere": "存在这里",
+    "onTheShelf": "在陆架上",
+    "afterWeir": "大堰之后",
+    "freeTide": "自由潮汐"
+  },
+  "pause": {
+    "title": "平潮",
+    "subtitle": "世界屏住了呼吸。",
+    "save": "保存",
+    "quit": "退回菜单"
+  },
+  "ending": {
+    "closes": "账本合上了",
+    "goOn": "继续在陆架上生活"
+  },
+  "settings": {
+    "qualityAria": "画面质量",
+    "quality_low": "低",
+    "quality_medium": "中",
+    "quality_high": "高",
+    "picture": "画面",
+    "quality": "质量",
+    "fov": "视野",
+    "sound": "声音",
+    "master": "总音量",
+    "music": "音乐",
+    "effects": "音效",
+    "handPace": "手感与节奏",
+    "sensitivity": "鼠标灵敏度",
+    "invertY": "反转垂直视角",
+    "timeScale": "一天的速度",
+    "hints": "显示按键提示"
+  },
+  "controls": {
+    "mouse": "鼠标",
+    "walk": "行走",
+    "run": "奔跑",
+    "jump": "跳跃",
+    "look": "环顾",
+    "use": "使用 / 交谈 / 耙",
+    "board": "登上泥橇",
+    "book": "手记",
+    "panels": "地图 · 日志 · 账本",
+    "pause": "暂停"
+  },
+  "about": {
+    "intro": "你是Ione Vask，回到一座背着抵押的高脚屋，带着一个柜台上没人肯收的名字。在陆架上，大海决定什么是陆地，什么是活计，一句承诺值多少。读懂潮水。守住你的承诺，或者弄清楚食言究竟要付出什么代价。",
+    "credits": "一款原创游戏。世界、模拟、声音和界面均由代码生成——没有借用任何素材。"
+  },
+  "book": {
+    "title": "Ione Vask手记",
+    "stamp": "第{day}天 · {clock} · 海面{sea}",
+    "tabs": {
+      "ledger": "账本",
+      "almanac": "潮历",
+      "markets": "市场",
+      "houses": "商号",
+      "people": "人物",
+      "map": "地图",
+      "journal": "日志",
+      "satchel": "挎包"
+    }
+  },
+  "ledger": {
+    "lines": {
+      "coin": "硬币",
+      "scrip": "水闸纸钞",
+      "deposit": "存款",
+      "goods": "货物",
+      "deeds": "地契",
+      "shares": "股份",
+      "owedToYou": "别人欠你的",
+      "bankLoans": "银行贷款（纸钞）",
+      "notesOut": "你未兑付的期票",
+      "lien": "Vask家宅的抵押"
+    },
+    "total": "合计",
+    "netWorth": "净身家",
+    "namePasses": "你的名字通行价",
+    "dealersTake": "商人肯收",
+    "more": "还可{amount}",
+    "bankLend": "银行肯借",
+    "standing": "声望",
+    "standingLine": "银行{bank} · 公社{combine} · 潮务官{reeve} · 暗流{undertow}",
+    "have": "你拥有的",
+    "owe": "你欠下的",
+    "netWorthChart": "净身家，按天",
+    "lienBanner": "Vask家宅的抵押：{amount}马克硬币，{due}到期（{left}）。到银行偿付。",
+    "left": "还剩{span}",
+    "pastDue": "已逾期",
+    "bankLoans": "银行贷款",
+    "loanNo": "第{n}号",
+    "none": "无。",
+    "notes": "你名下的期票",
+    "dishonoured": "已拒付",
+    "redeem": "赎回",
+    "noPaper": "你没有在外流通的期票。",
+    "owedToYou": "别人欠你的",
+    "nobodyOwes": "没人欠你钱。",
+    "shares": "股份",
+    "noShares": "你没有股份。去看看“商号”。",
+    "deeds": "地契",
+    "flooded": " — 被淹",
+    "perDay": "{amount}/天",
+    "noDeeds": "你没有地契。",
+    "col": {
+      "loan": "贷款",
+      "owedScrip": "欠款（纸钞）",
+      "ratePerWeek": "周利率",
+      "due": "到期",
+      "heldBy": "持有人",
+      "face": "面额",
+      "by": "借款人",
+      "lent": "借出",
+      "toComeBack": "应收回",
+      "house": "商号",
+      "youHold": "你持有",
+      "worth": "价值",
+      "itsProfit": "其日利润",
+      "yourCut": "你的日分成",
+      "property": "房产",
+      "sill": "门槛",
+      "value": "价值",
+      "rentPerDay": "日租",
+      "condition": "状况",
+      "cover": "保险"
+    }
+  },
+  "almanac": {
+    "now": "现在",
+    "beyond": "以后",
+    "seaNow": "当前海面",
+    "longMoon": "长月",
+    "weather": "天气",
+    "surge": "潮上风暴潮",
+    "wind": "风",
+    "gates": "大堰闸门",
+    "gatesBank": "按银行的设置",
+    "gatesOpened": "已打开",
+    "coming": "未来三天",
+    "highLow": "高潮与低潮",
+    "col": {
+      "when": "时间",
+      "height": "高度"
+    },
+    "highWater": "高潮",
+    "lowWater": "低潮",
+    "causeway": "通往盐场的堤道",
+    "underTwoDays": "未来两天都在水下。",
+    "overSill": "下一个潮峰（{peak}）时漫过门槛",
+    "sillBy": " · 门槛{sill} · 超出{by}",
+    "allDry": "没有。接下来一天所有门槛都是干的。",
+    "forecastNote": "预报假定当前天气不变。风暴镜下降时，这里每个数字都要加上风暴潮。"
+  },
+  "markets": {
+    "costOfLiving": "生活成本",
+    "money": "陆架上的钱",
+    "tithe": "什一税",
+    "chest": "潮务厅库银",
+    "outOfWork": "失业",
+    "causeway": "堤道",
+    "open": "畅通",
+    "underWater": "被淹",
+    "midPrices": "中间价，全部四个市场",
+    "col": {
+      "good": "货物",
+      "gap": "差价",
+      "youHold": "你持有"
+    },
+    "legend": "绿色是最便宜的市场，红色是最贵的。废船不交什一税，也不问问题。",
+    "dayByDay": "陆架，逐日",
+    "scripRate": "纸钞兑价",
+    "outOfWorkPct": "失业率%",
+    "gini": "不平等（基尼）",
+    "bankRate": "银行利率%/周",
+    "yourName": "你的名字"
+  },
+  "houses": {
+    "intro": "陆架上每家商号都记账。每天利润的一半分给股东；多数股东决定工钱。",
+    "makes": {
+      "carriers": "在各市场间运货",
+      "tavern": "酒与闲谈",
+      "bank": "信贷",
+      "reeve": "某种秩序",
+      "undertow": "什一税漏掉的东西"
+    },
+    "lean": "微薄",
+    "generous": "丰厚",
+    "yours": "你的",
+    "bankrupt": "已破产",
+    "makesLabel": "产出",
+    "hands": "人手",
+    "wage": "工钱",
+    "profit": "日利润",
+    "coin": "硬币",
+    "owesBank": "欠银行",
+    "worksEbb": "落潮时干活",
+    "worksFlood": "涨潮时干活",
+    "reopen": "重新开张 · {amount}马克",
+    "buy": "买入{pct}",
+    "sell": "卖出{pct}",
+    "policyLean": "微薄",
+    "policyFair": "公道",
+    "policyGenerous": "丰厚"
+  },
+  "people": {
+    "nobody": "你还谁都没见过。去栈道上走走；这里的人愿意跟停下脚步的人说话。",
+    "known": "陆架上{count}人中有{met}人认得你。一个人对你的看法，会慢慢传给他的朋友和亲戚。",
+    "oldNoteTitle": "手里还有一张你母亲的作废期票",
+    "oldNote": "Vask期票{amount}",
+    "owesYou": "欠你{amount}",
+    "line": "{role} · {house} · {trait} · 想要{goal}",
+    "outOfWorkLower": "失业",
+    "outOfWork": "失业",
+    "thinksOfYou": "对你的看法",
+    "opinionOf": "{value}（±100）",
+    "gettingBy": "生计",
+    "dayShort": "{day}日",
+    "remembers": "记得：{what}",
+    "noMemory": "对你没什么特别的印象。"
+  },
+  "journal": {
+    "inHand": "手头的事",
+    "theLedger": "账本",
+    "aFavour": "托付",
+    "state_done": "完成",
+    "state_failed": "失败",
+    "nothing": "这里还什么都没写。",
+    "pages": "Vask账本的书页 · {found}/{count}",
+    "pagesHint": "你母亲的账本到你手里时，有些页被裁掉了。它们散落在陆架各处——有些只在大海允许时才找得到。"
+  },
+  "satchel": {
+    "carrying": "携带",
+    "worth": "交易所估价",
+    "gleanLeft": "本次落潮剩余拾采量",
+    "harvested": "耙的和割的，总计",
+    "inSatchel": "挎包里",
+    "col": {
+      "count": "数量",
+      "exchangePays": "交易所收价",
+      "worth": "价值",
+      "loft": "仓房",
+      "holding": "存量",
+      "sill": "门槛",
+      "state": "状态"
+    },
+    "empty": "空的。泥滩对任何会看潮汐表的人都是免费的。",
+    "lofts": "你的仓房里",
+    "loftEmpty": "空",
+    "spoiling": "被淹——正在变质",
+    "dry": "干燥"
+  },
+  "ctx": {
+    "short": {
+      "exchange": "交易所",
+      "yard": "盐场",
+      "quay": "码头",
+      "hulk": "废船"
+    },
+    "tender": {
+      "coin": "硬币",
+      "coinNote": "{amount}马克",
+      "scrip": "水闸纸钞",
+      "paper": "你自己的期票",
+      "paperNote": "每马克{rate} · 上限{limit}",
+      "coinShort": "硬币",
+      "scripShort": "纸钞",
+      "paperShort": "期票"
+    },
+    "market": {
+      "tithed": "每笔购买向潮务官交{tithe}什一税 · 商人加价{turn}",
+      "untithed": "不交什一税，不开收据 · 商人加价{turn}",
+      "payWith": "支付方式",
+      "stockTitle": "货摊上有{stock}，通常是{usual}",
+      "buy": "买",
+      "max": "最多",
+      "sell": "卖",
+      "all": "全部",
+      "quote": "{n}个，{price}{tender}",
+      "satchel": "挎包",
+      "dealerCoin": "商人的硬币",
+      "sea": "海面",
+      "cwOpen": "畅通 · {span}后封闭",
+      "cwUnder": "被淹 · {span}",
+      "col": {
+        "onBoards": "货摊上",
+        "trend": "走势",
+        "theyPay": "收价",
+        "theyAsk": "要价",
+        "elsewhere": "别处"
+      },
+      "nothing": "今天这里没有交易。",
+      "note": "每买卖一袋，价格都会变动。“别处”为绿色，表示那里更贵——运过去。以你自己名义开的期票三天后到期，须付硬币。"
+    },
+    "bank": {
+      "sub": "大堰的看守者，纸钞的发行者。贷款以纸钞放出和偿还；抵押须以硬币偿付。",
+      "failed": "窗口关了。银行倒闭了；存款被打了折扣，什么都不兑付。",
+      "run": "窗口前排着长队。持有人在把纸钞换成硬币，银行暂停放贷。",
+      "scripPasses": "纸钞通行价",
+      "reserves": "储备",
+      "confidence": "信心",
+      "lendingRate": "贷款利率",
+      "perWeek": "{rate}/周",
+      "yourCoin": "你的硬币",
+      "yourScrip": "你的纸钞",
+      "onDeposit": "存款",
+      "lienTitle": "Vask家宅的抵押",
+      "owedInCoin": "应付硬币：",
+      "due": "{when}到期",
+      "payLien": "偿付抵押",
+      "days": {
+        "other": "{count}天"
+      },
+      "toRepay": "≈ 需偿还{amount}纸钞",
+      "borrow": "借款",
+      "advance": "以你的地契、股份、存款和声望为担保，银行最多可借给你{limit}纸钞，周利率{rate}。",
+      "amount": "金额",
+      "takeLoan": "借贷",
+      "owe": "你欠银行的",
+      "inMarks": "按今天折合马克",
+      "repaySome": "偿还{amount}",
+      "repayAll": "全部偿还",
+      "oweNothing": "你不欠银行任何东西。",
+      "window": "在窗口",
+      "deposit": "存入硬币",
+      "depositTitle": "每周赚{rate}——只要银行不倒",
+      "withdraw": "取出",
+      "coinToScrip": "硬币 → 纸钞",
+      "coinToScripTitle": "1马克可买{amount}纸钞",
+      "scripToCoin": "纸钞 → 硬币",
+      "scripToCoinTitle": "1纸钞兑{amount}马克——从银行储备中支付",
+      "drainNote": "你每兑现一张纸钞，都在抽干银行的储备。足够多的人这么做，就是挤兑。",
+      "dishonouredGrowing": "已拒付——在增长",
+      "redeemNow": "立即赎回",
+      "nameNote": "你的名字以每马克{rate}的价通行。兑付期票——尤其是提前兑付——会抬高它。一次拒付抵消五次兑付。"
+    },
+    "plot": {
+      "post": "地契桩",
+      "bare": "桩上空空的。这里没有登记地契。",
+      "sub": "{kind} · 地契持有人：{owner}",
+      "kind": {
+        "home": "住宅",
+        "shop": "店铺",
+        "works": "作坊",
+        "store": "仓房"
+      },
+      "sill": "门槛高度",
+      "peak": "24小时内潮峰",
+      "dry": "未来3天干燥",
+      "waterLeaves": "水退还需",
+      "nextFlood": "下次被淹",
+      "notThisMoon": "本月不会",
+      "timesFlooded": "被淹次数",
+      "cover": "洪水险",
+      "coverWritten": "已投保",
+      "coverNone": "无",
+      "wetBanner": "海水漫过了门槛。每多泡一小时，房子都要受损。",
+      "livesHere": "住在这里的人",
+      "worksHere": "在这里干活的人",
+      "hands": {
+        "other": "{count}人"
+      },
+      "notMet": "一个你没见过的人",
+      "behindRent": "，拖欠房租",
+      "nobody": "没人。木板正在发胀。",
+      "asking": "要价",
+      "marksInCoin": "马克硬币",
+      "buyDeed": "买下地契",
+      "sound": "结实",
+      "repair": "修缮 · {timber}木材 + {marks}马克",
+      "cancelCover": "取消洪水险",
+      "writeCover": "投保洪水险 · {amount}/天",
+      "coverTitle": "每天午夜按次日的风险定价。水退后支付修缮费用。",
+      "sellBank": "卖给银行 · {amount}",
+      "rent": "房租",
+      "deed": "地契",
+      "lienNote": "银行对这座房子有{amount}的抵押，{due}到期。"
+    },
+    "loft": {
+      "store1": "存1件",
+      "storeAll": "全部存入",
+      "take1": "取1件",
+      "takeAll": "全部取出",
+      "title": "仓房 · {used}/{cap}",
+      "inLoft": "仓房里",
+      "empty": "仓房是空的，挎包也是空的。",
+      "note": "被淹的仓房里，货物每小时都在变质。货摊满的时候买，堤道封了的时候卖。"
+    },
+    "rest": {
+      "title": "休息",
+      "bedCost": "床位{amount}马克",
+      "wake": "醒来时间",
+      "seaThen": "那时的海面",
+      "slack": "平潮",
+      "light": "光线",
+      "day": "白天",
+      "dark": "黑夜",
+      "hoursShort": "{h}小时",
+      "intro": "你睡觉的时候世界不会等你。潮水转向，工钱发放，期票到期。",
+      "hours": "小时",
+      "sleep": "睡觉"
+    },
+    "notices": {
+      "title": "告示板",
+      "sub": "随潮水而定的运货活计。还有陆架上的传言。",
+      "for": "给{who}",
+      "someone": "某人",
+      "handOver": "交货",
+      "need": "需要{n}",
+      "take": "接活",
+      "work": "运货活计",
+      "col": {
+        "wanted": "所需",
+        "deliverTo": "送往",
+        "by": "期限",
+        "pays": "报酬"
+      },
+      "noWork": "没有活计。午夜过后再来。",
+      "missed": "接了活却没送到，发布的人会记住的。",
+      "heard": "陆架上的传闻",
+      "quiet": "很安静。过一天再看。"
+    }
+  },
+  "charts": {
+    "firstFigures": "午夜出首批数据",
+    "day": "第{day}天",
+    "metresShort": "{n}米",
+    "causeway": "堤道",
+    "lowRowsSills": "下排门槛",
+    "whereYouStand": "你所在处"
+  }
+}

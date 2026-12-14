@@ -1,0 +1,91 @@
+{
+  "how": "Apri una porta, osserva la stanza e prendi o lascia ciò che contiene. Le chiavi corrispondono alle serrature per simbolo e si spezzano quando le usi. Concatena le chiavi giuste fino alla cassaforte della banca prima del tramonto ed evita le stanze fredde.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco",
+        "Clic"
+      ],
+      "action": "Apri una porta, prendi o lascia un oggetto"
+    }
+  ],
+  "hud": {
+    "town": "Città",
+    "hours": "Ore",
+    "nerve": "Sangue freddo"
+  },
+  "game": {
+    "keyItem": {
+      "iron": "Chiave di ferro",
+      "brass": "Chiave d’ottone",
+      "copper": "Chiave di rame",
+      "tin": "Chiave di stagno",
+      "vault": "Chiave del caveau"
+    },
+    "place": {
+      "barber": "Barbiere",
+      "dryGoods": "Emporio",
+      "chapel": "Cappella",
+      "stables": "Stalla",
+      "telegraph": "Telegrafo",
+      "jail": "Prigione",
+      "hotel": "Atrio dell’hotel",
+      "smithy": "Fucina",
+      "undertaker": "Becchino"
+    },
+    "junk": {
+      "tinCup": "Tazza di latta",
+      "spurs": "Speroni arrugginiti",
+      "letter": "Lettera strappata",
+      "lantern": "Lanterna spenta",
+      "spoon": "Cucchiaio piegato",
+      "cards": "Carte da gioco",
+      "bible": "Bibbia impolverata",
+      "clock": "Orologio rotto"
+    },
+    "hint": {
+      "draft": "Uno spiffero gelido filtra sotto la porta.",
+      "whisper": "Deboli sussurri all’interno.",
+      "frost": "La brina ricopre la maniglia.",
+      "dust": "Polvere e un cardine che cigola.",
+      "boards": "Assi sbiadite dal sole, silenzio.",
+      "bell": "In alto pende un campanello arrugginito."
+    },
+    "salt": "Barattolo di sale",
+    "opened": "Aperta ✓",
+    "locked": "Chiusa {sym}",
+    "unlocked": "Non chiusa",
+    "safe": "Cassaforte della banca: chiusa ✚",
+    "safeHaveKey": "Cassaforte della banca: chiusa ✚ (hai la chiave del caveau)",
+    "inside": "Dentro: {room}",
+    "pickDoor": "Scegli una porta",
+    "saltNote": "{item} (protegge da una stanza fredda)",
+    "take": "Prendi",
+    "nothingHere": "Non c’è altro qui.",
+    "readDoors": "Leggi ogni porta: il simbolo della serratura e la sensazione della stanza.",
+    "pack": "Bisaccia {n}/{max}",
+    "leave": "Lascia",
+    "packEmpty": "Vuota. Una chiave si spezza quando apre la sua porta.",
+    "intro": "Apri una porta. Le stanze fredde costano sangue freddo. Ogni chiave apre solo la porta con il suo simbolo.",
+    "needKey": "{room}: chiusa. Serve una chiave {sym}.",
+    "keySnaps": "{item}: gira e si spezza nella serratura.",
+    "saltHolds": "Una forma gelida si alza, ma il sale la trattiene.",
+    "coldHand": "Una mano gelida ti afferra: sangue freddo −1.",
+    "quiet": "La stanza è tranquilla.",
+    "packFull": "La bisaccia è piena. Lascia prima qualcosa.",
+    "took": "Preso: {item}.",
+    "left": "Lasciato: {item} ({room}).",
+    "safeNeedsKey": "La cassaforte richiede la chiave del caveau ✚.",
+    "safeOpen": "Cassaforte aperta. Avanti verso la prossima città morta.",
+    "nerveTitle": "Perdi il sangue freddo",
+    "nerveDetail": "Le stanze fredde hanno avuto la meglio su di te nella città {town}.",
+    "duskTitle": "Cala il crepuscolo",
+    "duskDetail": "La luce è finita prima che raggiungessi la cassaforte nella città {town}.",
+    "winTitle": "Cassaforte scassinata",
+    "winDetail": {
+      "one": "Hai aperto tutte le {safes} casseforti. Sangue freddo nell’ultima città: {count}.",
+      "many": "Hai aperto tutte le {safes} casseforti. Sangue freddo nell’ultima città: {count}.",
+      "other": "Hai aperto tutte le {safes} casseforti. Sangue freddo nell’ultima città: {count}."
+    }
+  }
+}

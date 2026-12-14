@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "VOID SURVIVOR",
+    "description": "VOID SURVIVOR: un roguelite d'azione e sopravvivenza in 3D. Nutri il vuoto di Essenza, alza un Campo Baluardo e fallo detonare in mezzo allo sciame. Si gioca offline nel browser."
+  },
+  "a11y": {
+    "gameView": "Area di gioco di VOID SURVIVOR"
+  },
+  "touch": {
+    "hold": "Trattieni",
+    "release": "Rilascio"
+  },
+  "menu": {
+    "tagline": "Nutri il vuoto. Spezza lo sciame.",
+    "shardsInLocker": { "one": "Frammento nell'armadietto", "many": "Frammenti nell'armadietto", "other": "Frammenti nell'armadietto" },
+    "bestRun": {
+      "one": "Partita più lunga: {time}, {count} uccisione all'ondata {wave}.",
+      "many": "Partita più lunga: {time}, {count} uccisioni all'ondata {wave}.",
+      "other": "Partita più lunga: {time}, {count} uccisioni all'ondata {wave}."
+    },
+    "runsLogged": { "one": "{count} partita registrata.", "many": "{count} partite registrate.", "other": "{count} partite registrate." },
+    "noRuns": "Ancora nessuna partita registrata. Qui comparirà la tua migliore.",
+    "arena": "Arena",
+    "arenaLocked": "Sblocca nel Caveau",
+    "start": "Inizia partita",
+    "openVault": "Apri il Caveau",
+    "howToPlay": "Come si gioca",
+    "hint": "Muoviti con WASD o le frecce. Wick spara da solo. E rilascia la Riserva, Q la trattiene, P mette in pausa."
+  },
+  "arenas": {
+    "hollow": "La Conca",
+    "foundry": "Fonderia ad Anello"
+  },
+  "vault": {
+    "title": "Il Caveau",
+    "sub": "L'armadietto della gilda dei recuperatori. Ciò che compri qui resta con te in ogni partita.",
+    "shards": { "one": "Frammento", "many": "Frammenti", "other": "Frammenti" },
+    "tiersOwned": "{owned} di {total} acquistati",
+    "maxed": "Al massimo",
+    "owned": "Acquistato",
+    "buy": { "one": "Compra per {count} Frammento", "many": "Compra per {count} di Frammenti", "other": "Compra per {count} Frammenti" },
+    "needMore": { "one": "Ti manca ancora {count} Frammento", "many": "Ti mancano ancora {count} di Frammenti", "other": "Ti mancano ancora {count} Frammenti" },
+    "items": {
+      "w_homing": { "name": "Sciame Cercatore", "desc": "Aggiunge i missili a ricerca ai potenziamenti. Si abbina a Raggio Lancia e Detonazione." },
+      "w_pierce": { "name": "Raggio Lancia", "desc": "Sblocca il raggio perforante. Si abbina a Sciame Cercatore." },
+      "w_chain": { "name": "Arco a Catena", "desc": "Sblocca un fulmine che salta da un nemico all'altro. Si abbina a Sifone." },
+      "b_hp": { "name": "Corazza dello Scafo", "desc": "Inizia ogni partita con +{hp} PS massimi per livello." },
+      "b_speed": { "name": "Messa a punto dei propulsori", "desc": "Inizia ogni partita con +{pct}% di velocità di movimento per livello." },
+      "b_luck": { "name": "Portafortuna", "desc": "Inizia ogni partita con +{luck} di fortuna per livello." },
+      "b_reroll": { "name": "Circuito di scorta", "desc": "Un cambio di carte potenziamento in più in ogni partita." },
+      "s_siphon": { "name": "Sifone Innescato", "desc": "Inizia ogni partita con il Sifone di livello {level} già installato." },
+      "a_foundry": { "name": "Arena: Fonderia ad Anello", "desc": "Un'arena circolare attraversata a intervalli da corsie di fulmini." }
+    }
+  },
+  "settings": {
+    "quality": "Qualità grafica",
+    "autoUsing": "Su questo dispositivo Auto usa «{level}».",
+    "volume": "Volume",
+    "mute": "Muto (M)",
+    "shake": "Scossa dello schermo",
+    "reducedFlash": "Lampi ridotti",
+    "outline": "Contorno dei proiettili nemici",
+    "damageNumbers": "Numeri del danno",
+    "aim": "Mira",
+    "aimNearest": "Nemico più vicino",
+    "aimMouse": "Cursore del mouse",
+    "aimMove": "Direzione di marcia"
+  },
+  "quality": {
+    "auto": "Auto",
+    "low": "Bassa",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "howto": {
+    "move": "<b>Muoviti</b> con WASD o le frecce (touch: trascina a sinistra). Wick spara da solo.",
+    "essence": "<b>Raccogli l'Essenza</b> per salire di livello, poi installa uno di tre moduli (tasti da 1 a 3, il 4 cambia il set).",
+    "siphon": "<b>Sifone</b> trasforma le uccisioni in Riserva. <b>Campo Baluardo</b> la spende in una cupola che divora i colpi e brucia i nemici.",
+    "detonation": "<b>Detonazione</b> scatta quando il Campo cede o quando premi E o Space. Premi Q per trattenere la Riserva e caricare un'esplosione più grossa.",
+    "floor": "Leggi il terreno: le linee rosse sono colpi, i chevron pallidi sono cariche, le corsie a strisce e gli anelli rossi sono pericoli. Aggira le piastre-scudo color sabbia.",
+    "win": "Sopravvivi {minutes} minuti o abbatti il Guardiano Finale. Con i Frammenti guadagnati compri potenziamenti permanenti nel Caveau."
+  },
+  "pause": {
+    "title": "In pausa",
+    "restart": "Ricomincia partita (R)",
+    "quit": "Esci al menu"
+  },
+  "levelup": {
+    "title": "Livello {level}",
+    "chestTitle": "Bottino del forziere",
+    "sub": "Wick ha Essenza da vendere. Installa un modulo.",
+    "chestSub": "Un deposito sigillato, pieno di pezzi rari. Installa un modulo.",
+    "reroll": { "one": "Cambia set (4), ne resta {count}", "many": "Cambia set (4), ne restano {count}", "other": "Cambia set (4), ne restano {count}" },
+    "noRerolls": "Nessun cambio rimasto",
+    "announceLevel": "Livello superiore",
+    "announce": "{title}. Scegli uno dei tre moduli."
+  },
+  "card": {
+    "aria": "Installa {name}, {state}. {desc} Tasto {key}.",
+    "stateSingle": "monouso",
+    "stateNew": "nuovo, livello 1 di {max}",
+    "stateLevel": "livello {level} di {max}",
+    "newModule": "Nuovo modulo",
+    "upgradeTo": "Potenzia al livello {level}",
+    "completes": "Completa {synergy}"
+  },
+  "cardKind": {
+    "weapon": "Arma",
+    "signature": "Nucleo speciale",
+    "passive": "Passivo",
+    "filler": "Aiuto immediato"
+  },
+  "upgrades": {
+    "pulse": {
+      "name": "Amplificatore a impulsi",
+      "desc": {
+        "one": "Cannone a impulsi: {dmg} danni, {count} colpo per raffica.",
+        "many": "Cannone a impulsi: {dmg} danni, {count} di colpi per raffica.",
+        "other": "Cannone a impulsi: {dmg} danni, {count} colpi per raffica."
+      }
+    },
+    "orbit": {
+      "name": "Lame Orbitali",
+      "desc": {
+        "one": "{count} lama ti gira intorno: {dmg} danni a colpo.",
+        "many": "{count} di lame ti girano intorno: {dmg} danni a colpo.",
+        "other": "{count} lame ti girano intorno: {dmg} danni a colpo."
+      }
+    },
+    "homing": {
+      "name": "Sciame Cercatore",
+      "desc": {
+        "one": "Lancia {count} missile a ricerca: {dmg} danni.",
+        "many": "Lancia {count} di missili a ricerca: {dmg} danni.",
+        "other": "Lancia {count} missili a ricerca: {dmg} danni."
+      }
+    },
+    "pierce": {
+      "name": "Raggio Lancia",
+      "desc": "Un raggio trafigge ogni nemico in linea: {dmg} danni.",
+      "descTwin": "Un raggio trafigge ogni nemico in linea: {dmg} danni, raggi gemelli."
+    },
+    "chain": {
+      "name": "Arco a Catena",
+      "desc": {
+        "one": "Il fulmine salta {count} volta: {dmg} danni, ignora gli scudi.",
+        "many": "Il fulmine salta {count} di volte: {dmg} danni, ignora gli scudi.",
+        "other": "Il fulmine salta {count} volte: {dmg} danni, ignora gli scudi."
+      }
+    },
+    "vitality": { "name": "Vitalità", "desc": "+{hp} PS massimi e cura {heal}." },
+    "regen": { "name": "Rigenerazione", "desc": "Rigenera {hp} PS al secondo." },
+    "swift": { "name": "Propulsori Rapidi", "desc": "+{pct}% di velocità di movimento." },
+    "magnet": { "name": "Nucleo Magnetico", "desc": "+{pct}% di raggio di raccolta." },
+    "overclock": { "name": "Overclock", "desc": "Le armi si ricaricano il {pct}% più in fretta." },
+    "fortune": { "name": "Buona Stella", "desc": "Fortuna {luck}: carte più rare, più forzieri e frammenti." },
+    "plating": { "name": "Corazzatura", "desc": "Subisci il {pct}% di danni in meno." },
+    "siphon": { "name": "Sifone", "desc": "Le uccisioni riempiono la Riserva ×{mul} (limite {cap})." },
+    "bulwark": { "name": "Campo Baluardo", "desc": "La Riserva diventa un anello-scudo che divora i proiettili e brucia i nemici (+{pct}% di bruciatura)." },
+    "detonation": { "name": "Detonazione", "desc": "Il cedimento del Campo o il rilascio (E) esplode in base alla Riserva spesa (+{pct}% di potenza)." },
+    "overcharge": { "name": "Sovraccarico", "desc": "+{pct}% di danni a tutto." },
+    "repair": { "name": "Kit di riparazione", "desc": "Cura subito il {pct}% dei PS massimi." },
+    "cache": {
+      "name": "Scorta di Frammenti",
+      "desc": {
+        "one": "Ottieni subito {count} Frammento.",
+        "many": "Ottieni subito {count} di Frammenti.",
+        "other": "Ottieni subito {count} Frammenti."
+      }
+    }
+  },
+  "synergies": {
+    "seekerLance": "Lancia Cercatrice",
+    "leechArc": "Arco Sanguisuga",
+    "bladedField": "Campo di Lame",
+    "clusterBurst": "Esplosione a Grappolo",
+    "voidReactor": "Reattore del Vuoto"
+  },
+  "enemies": {
+    "swarm": "Vagante",
+    "spitter": "Sputatore",
+    "rammer": "Ariete",
+    "cleaver": "Mannaia",
+    "splitlet": "Scheggia",
+    "aegis": "Egida",
+    "caster": "Evocavuoto",
+    "warden": "Guardiano del Nucleo"
+  },
+  "hud": {
+    "hull": "Scafo",
+    "essence": "Essenza",
+    "level": "Liv {level}",
+    "reserve": "Riserva",
+    "fieldUp": "Campo attivo",
+    "holding": "Trattenuta",
+    "charging": "Carica",
+    "release": "Rilascio",
+    "releaseCooling": "Rilascio in ricarica",
+    "hold": "Trattieni",
+    "stopHolding": "Smetti",
+    "wave": "Ondata {wave}",
+    "finalWarden": "Guardiano Finale",
+    "coreWarden": "Guardiano del Nucleo, grado {tier}",
+    "armourOpen": "Corazza aperta",
+    "kills": { "one": "uccisione", "many": "uccisioni", "other": "uccisioni" },
+    "chain": { "one": "Serie ×{count}", "many": "Serie ×{count}", "other": "Serie ×{count}" }
+  },
+  "fx": {
+    "shard": { "one": "+{count} frammento", "many": "+{count} di frammenti", "other": "+{count} frammenti" },
+    "chestOpened": "Forziere aperto",
+    "coreWardenWarn": "Attenzione: arriva il Guardiano del Nucleo",
+    "finalWardenWarn": "Attenzione: il Guardiano Finale",
+    "wardenOpens": "Il Guardiano si scopre",
+    "wardenDown": "Guardiano abbattuto",
+    "victory": "Vittoria"
+  },
+  "summary": {
+    "titleWon": "Wick recuperato",
+    "titleLost": "Segnale perso",
+    "lineWon": {
+      "one": "Il drone recuperatore è tornato dall'arena «{arena}» dopo {time} con {count} uccisione.",
+      "many": "Il drone recuperatore è tornato dall'arena «{arena}» dopo {time} con {count} di uccisioni.",
+      "other": "Il drone recuperatore è tornato dall'arena «{arena}» dopo {time} con {count} uccisioni."
+    },
+    "lineLost": "Wick si è spento nell'arena «{arena}» a {time}, all'ondata {wave}.",
+    "ratingAria": "Valutazione {rating}",
+    "time": "Tempo",
+    "wave": "Ondata",
+    "kills": "Uccisioni",
+    "damage": "Danni inflitti",
+    "level": "Livello",
+    "wardens": "Guardiani abbattuti",
+    "bestChain": "Serie migliore",
+    "detonations": "Detonazioni",
+    "newBest": "Nuovo record",
+    "killsByType": "Uccisioni per tipo",
+    "picks": "Moduli, in ordine di scelta",
+    "shardsEarned": "Frammenti guadagnati",
+    "noKills": "Niente, stavolta.",
+    "noPicks": "Nessun modulo scelto.",
+    "shardsCollected": "Cristalli raccolti",
+    "shardsTime": "Tempo di sopravvivenza",
+    "shardsKills": "Uccisioni",
+    "shardsWardens": "Guardiani",
+    "shardsWin": "Bonus vittoria",
+    "total": "Totale",
+    "again": "Gioca ancora (R)",
+    "menu": "Torna al menu"
+  },
+  "announce": {
+    "runStarted": "Partita iniziata. Sopravvivi.",
+    "runEnd": {
+      "one": "{outcome}. Valutazione {rating}. {count} uccisione in {time}.",
+      "many": "{outcome}. Valutazione {rating}. {count} di uccisioni in {time}.",
+      "other": "{outcome}. Valutazione {rating}. {count} uccisioni in {time}."
+    },
+    "victory": "Vittoria",
+    "runOver": "Partita finita",
+    "purchased": "Acquistato.",
+    "bossWarn": "Attenzione: il Guardiano del Nucleo si avvicina.",
+    "viewRestored": "Vista 3D ripristinata.",
+    "qualityLowered": "Grafica abbassata a «{level}» per mantenere il gioco fluido."
+  },
+  "notices": {
+    "contextLost": "La scheda grafica si è riavviata e la vista 3D è andata persa. La partita è in pausa: tornerà da sola tra un attimo.",
+    "no3d": "La grafica 3D non è partita perché WebGL non è disponibile o è bloccato in questo browser, quindi stai giocando con la vista 2D piatta. Di solito basta attivare l'accelerazione hardware.",
+    "dismiss": "Chiudi"
+  },
+  "errors": {
+    "noCanvas": "Questo browser non riesce a disegnare il gioco: non sono disponibili né WebGL né Canvas 2D.",
+    "crashed": "Qualcosa è andato storto e il gioco si è fermato. Ricarica la pagina per continuare."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "how": "La luna lanza un rayo desde la izquierda. Toca un espejo para invertir su inclinación y mira cómo el rayo cambia de rumbo; enciende todos los faroles antes de quedarte sin turnos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic",
+        "Enter"
+      ],
+      "action": "Girar un espejo"
+    }
+  ],
+  "hud": {
+    "night": "Noche",
+    "turns": "Turnos"
+  },
+  "game": {
+    "board": "Tablero de espejos",
+    "intro": "Toca un espejo para invertir su inclinación. Enciende todos los faroles antes de que se acaben los turnos.",
+    "mirrorRising": "Espejo {x},{y}, inclinación ascendente",
+    "mirrorFalling": "Espejo {x},{y}, inclinación descendente",
+    "winTitle": "Arden todos los faroles",
+    "winSummary": {
+      "one": "El rayo de luna alcanzó todos los faroles en {count} noche.",
+      "many": "El rayo de luna alcanzó todos los faroles en las {count} noches.",
+      "other": "El rayo de luna alcanzó todos los faroles en las {count} noches."
+    },
+    "loseTitle": "La luna se pone",
+    "loseSummary": {
+      "one": "Sin turnos en la noche {night}, con {count} farol aún apagado.",
+      "many": "Sin turnos en la noche {night}, con {count} faroles aún apagados.",
+      "other": "Sin turnos en la noche {night}, con {count} faroles aún apagados."
+    }
+  }
+}

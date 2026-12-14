@@ -1,0 +1,61 @@
+{
+  "how": "Regardez les cloches sonner, puis faites-les sonner dans le même ordre. Chaque manche ajoute une cloche. Sonnez un carillon de huit pour gagner ; deux fêlures sont permises.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Sonner une cloche"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "action": "Sonner cette cloche"
+    }
+  ],
+  "hud": {
+    "peal": "Carillon",
+    "cracks": "Fêlures restantes"
+  },
+  "game": {
+    "bellAria": "Cloche {n}",
+    "listen": "Écoutez…",
+    "listenNote": {
+      "one": "Regardez {count} cloche sonner. Les carrés comptent le carillon, les cercles votre écho.",
+      "many": "Regardez {count} cloches sonner. Les carrés comptent le carillon, les cercles votre écho.",
+      "other": "Regardez {count} cloches sonner. Les carrés comptent le carillon, les cercles votre écho."
+    },
+    "wellRung": "Bien sonné",
+    "wellRungNote": "Une cloche de plus rejoint le carillon.",
+    "wrongBell": "Mauvaise cloche",
+    "wrongBellNote": {
+      "one": "Une fêlure apparaît. Il en reste {count}. Écoutez encore.",
+      "many": "Une fêlure apparaît. Il en reste {count}. Écoutez encore.",
+      "other": "Une fêlure apparaît. Il en reste {count}. Écoutez encore."
+    },
+    "yourTurn": "À vous",
+    "yourTurnNote": {
+      "one": "Sonnez la {count} cloche dans le même ordre.",
+      "many": "Sonnez les {count} cloches dans le même ordre.",
+      "other": "Sonnez les {count} cloches dans le même ordre."
+    },
+    "winTitle": "Un carillon complet",
+    "winDetail": {
+      "one": "Vous avez répété les {goal} cloches avec {count} fêlure en réserve.",
+      "many": "Vous avez répété les {goal} cloches avec {count} fêlures en réserve.",
+      "other": "Vous avez répété les {goal} cloches avec {count} fêlures en réserve."
+    },
+    "loseTitle": "La cloche se fêle",
+    "loseDetail": {
+      "one": "Vous avez tenu un carillon de {count} cloche avant l’erreur.",
+      "many": "Vous avez tenu un carillon de {count} cloches avant l’erreur.",
+      "other": "Vous avez tenu un carillon de {count} cloches avant l’erreur."
+    }
+  }
+}

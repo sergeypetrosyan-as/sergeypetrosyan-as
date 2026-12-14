@@ -1,0 +1,47 @@
+{
+  "how": "O labirinto está escuro. Ande com as setas ou tocando ao lado do seu marcador; as paredes aparecem depois que você pisa numa casa. A agulha da bússola aponta para a saída. Escape de três labirintos antes que os passos acabem.",
+  "controls": [
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Dar um passo"
+    },
+    {
+      "keys": [
+        "Tocar ao seu lado"
+      ],
+      "action": "Dar um passo para lá"
+    }
+  ],
+  "hud": {
+    "maze": "Labirinto",
+    "stepsLeft": "Passos restantes"
+  },
+  "dir": {
+    "n": "ao norte",
+    "ne": "a nordeste",
+    "e": "a leste",
+    "se": "a sudeste",
+    "s": "ao sul",
+    "sw": "a sudoeste",
+    "w": "a oeste",
+    "nw": "a noroeste"
+  },
+  "game": {
+    "exit": "SAÍDA ▶",
+    "exitLies": "A saída fica {dir}",
+    "steps": "Passos {steps} / {budget}. As paredes aparecem onde você já esteve.",
+    "winTitle": "Fora da escuridão",
+    "winDetail": {
+      "one": "Você escapou dos {total} labirintos. O último levou {count} passo.",
+      "many": "Você escapou dos {total} labirintos. O último levou {count} passos.",
+      "other": "Você escapou dos {total} labirintos. O último levou {count} passos."
+    },
+    "loseTitle": "Perdido no escuro",
+    "loseDetail": "Seus passos acabaram no labirinto {n}."
+  }
+}

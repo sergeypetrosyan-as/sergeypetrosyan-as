@@ -1,0 +1,40 @@
+{
+  "how": "Toque na borda para colocar suas peças entre a primeira e o sino, depois empurre a primeira. Cada peça precisa ficar a no máximo a própria altura da seguinte, inclusive sobre os vãos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clique"
+      ],
+      "action": "Colocar ou tirar uma peça"
+    },
+    {
+      "keys": [
+        "Empurrar a primeira peça",
+        "Enter"
+      ],
+      "action": "Iniciar a corrente"
+    }
+  ],
+  "hud": {
+    "level": "Fase",
+    "dominoesLeft": "Peças restantes",
+    "tries": "Tentativas"
+  },
+  "game": {
+    "tip": "Empurrar a primeira peça",
+    "clear": "Tirar todas",
+    "intro": "Toque na borda para colocar uma peça. Deixe cada uma a no máximo a própria altura da seguinte e atravesse os vãos.",
+    "falling": "Lá vai…",
+    "rang": "O sino toca. A corrente inteira caiu.",
+    "broke": "A corrente quebrou na marca vermelha. Aproxime as peças ali e empurre de novo.",
+    "winTitle": "O sino tocou",
+    "winDetail": {
+      "one": "As três correntes caíram, com {count} tentativa de sobra.",
+      "many": "As três correntes caíram, com {count} de tentativas de sobra.",
+      "other": "As três correntes caíram, com {count} tentativas de sobra."
+    },
+    "loseTitle": "A corrente quebrou",
+    "loseDetail": "Um vão era largo demais na fase {level}; cada peça precisa ficar a no máximo a própria altura da seguinte."
+  }
+}

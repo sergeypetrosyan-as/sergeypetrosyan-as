@@ -1,17 +1,20 @@
 import { makeRng, rint } from '../core/rng';
-import type { Ctx, Instance, Result } from '../core/types';
+import { canvasFont } from '../../../../i18n/src';
+import type { Ctx, I18nParams, Instance, Result } from '../core/types';
 
 /** Cave Echo: a dark cave you can only map by pinging. Air is the clock: steps cost 1, bumps cost 1, pings cost 2. Reach the star exit on three bigger caves. */
 const SIZES = [6, 8, 10];
 const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]]; // N E S W
-const NAME = ['up', 'right', 'down', 'left'];
+const NAME = ['up', 'right', 'down', 'left']; // ids; shown as dir.<id> and thud.<id>
 const PING = 2;
 
 export default function caveEcho(ctx: Ctx): Instance {
   const cv = ctx.canvas(480, 500);
   const g = cv.g, C = ctx.c;
   let rand = makeRng(1);
-  let lvl = 0, n = 6, pr = 0, pc = 0, air = 0, score = 0, pulse = 0, shake = 0, msg = '';
+  let lvl = 0, n = 6, pr = 0, pc = 0, air = 0, score = 0, pulse = 0, shake = 0;
+  /** The status line as a translation key + params; echoes are composed at draw time so they stay live. */
+  let msg: { key: string; params?: I18nParams } | null = null;
   let wall: boolean[][][] = [], seen: boolean[][] = [], known: boolean[][][] = [], dist: number[][] = [], echo: { d: number; len: number }[] = [];
 
   const open = (r: number, c: number, d: number) => !wall[r][c][d];
@@ -38,36 +41,36 @@ export default function caveEcho(ctx: Ctx): Instance {
     known = Array.from({ length: n }, () => Array.from({ length: n }, () => [false, false, false, false]));
     pr = 0; pc = 0; seen[0][0] = true; echo = []; pulse = 0; shake = 0;
     air = Math.round(dist[0][0] * 1.7) + 6 + (PING * 2);
-    msg = `Cave ${lvl + 1}: find the star exit in the dark.`;
+    msg = { key: 'game.caveIntro', params: { n: lvl + 1 } };
   }
   const mark = (r: number, c: number, d: number) => { known[r][c][d] = true; const r2 = r + DIRS[d][0], c2 = c + DIRS[d][1]; if (inb(r2, c2)) known[r2][c2][(d + 2) % 4] = true; };
-  function hud(): void { ctx.hud('Cave', `${lvl + 1}/${SIZES.length}`); ctx.hud('Air', air); ctx.hud('Score', score); }
+  function hud(): void { ctx.hud('hud.cave', `${lvl + 1}/${SIZES.length}`); ctx.hud('hud.air', air); ctx.hud('common:score', score); }
   function end(): void {
     if (pr === n - 1 && pc === n - 1) {
       score += 100 + air * 10; ctx.sfx('good');
-      if (lvl + 1 >= SIZES.length) { hud(); ctx.finish({ result: 'win', score, title: 'Out into the starlight', detail: `All three caves crossed with ${air} air left.` }); return; }
+      if (lvl + 1 >= SIZES.length) { hud(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { air } }); return; }
       lvl++; build(); hud(); return;
     }
-    if (air <= 0) { hud(); ctx.finish({ result: 'lose', score, title: 'The air ran out', detail: `You were ${dist[pr][pc]} steps from the exit in cave ${lvl + 1}.` }); return; }
+    if (air <= 0) { hud(); ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary', params: { count: dist[pr][pc], cave: lvl + 1 } }); return; }
     hud();
   }
   /** Ping: every direction rings back the distance to its wall. Costs air. */
   function ping(): void {
-    if (ctx.finished || air < PING) { if (!ctx.finished && air < PING) msg = 'Not enough air to ping.'; return; }
+    if (ctx.finished || air < PING) { if (!ctx.finished && air < PING) msg = { key: 'game.noAir' }; return; }
     air -= PING; pulse = 1; ctx.sfx('tick');
     echo = DIRS.map((_, d) => {
       let r = pr, c = pc, len = 0;
       while (open(r, c, d)) { r += DIRS[d][0]; c += DIRS[d][1]; len++; seen[r][c] = true; mark(r - DIRS[d][0], c - DIRS[d][1], d); }
       mark(r, c, d); return { d, len };
     });
-    msg = 'Echoes: ' + echo.map((e) => `${NAME[e.d]} ${e.len}`).join(', ');
+    msg = { key: 'game.echoes' };
     end();
   }
   function move(d: number): void {
     if (ctx.finished) return;
     air--;
-    if (!open(pr, pc, d)) { mark(pr, pc, d); shake = 0.25; ctx.sfx('bad'); msg = `Thud. A wall to the ${NAME[d]}.`; end(); return; }
-    pr += DIRS[d][0]; pc += DIRS[d][1]; seen[pr][pc] = true; ctx.sfx('tap'); msg = '';
+    if (!open(pr, pc, d)) { mark(pr, pc, d); shake = 0.25; ctx.sfx('bad'); msg = { key: `thud.${NAME[d]}` }; end(); return; }
+    pr += DIRS[d][0]; pc += DIRS[d][1]; seen[pr][pc] = true; ctx.sfx('tap'); msg = null;
     end();
   }
   function update(dt: number): void { if (pulse > 0) pulse = Math.max(0, pulse - dt * 1.5); if (shake > 0) shake -= dt; }
@@ -93,14 +96,17 @@ export default function caveEcho(ctx: Ctx): Instance {
     if (pulse > 0) { g.strokeStyle = C.accent; g.lineWidth = 3; g.globalAlpha = pulse; g.beginPath(); g.arc(px, py, S * (1 - pulse) * n * 0.9 + 6, 0, 6.3); g.stroke(); g.globalAlpha = 1; }
     g.fillStyle = C.player; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(px, py, S * 0.26, 0, 6.3); g.fill(); g.stroke();
     g.fillStyle = C.ink; g.fillRect(px - 2, py - 2, 4, 4);
-    g.fillStyle = C.bone; g.font = '700 16px "Zilla Slab", serif'; g.textAlign = 'center';
-    g.fillText(msg || 'Arrows move. Space pings (2 air).', 240, 478);
+    g.fillStyle = C.bone; g.font = canvasFont('700 16px "Zilla Slab", serif'); g.textAlign = 'center';
+    const line = !msg ? ctx.t('game.hint', { cost: PING })
+      : msg.key === 'game.echoes' ? ctx.t('game.echoes', { list: echo.map((e) => ctx.t('game.echoDir', { d: ctx.t(`dir.${NAME[e.d]}`), n: e.len })).join(ctx.t('game.listSep')) })
+      : ctx.t(msg.key, msg.params);
+    g.fillText(line, 240, 478, 460);
     g.textAlign = 'left';
     for (const e of echo) if (pulse < 0.7) { const [dr, dc] = DIRS[e.d]; g.fillStyle = C.bone; g.font = '700 18px "Zilla Slab", serif'; g.fillText(String(e.len), px + dc * S * 0.55 - 4, py + dr * S * 0.55 + 5); }
   }
   const mv = (d: number) => (down: boolean) => down && move(d);
   ctx.keys({ ArrowUp: mv(0), ArrowRight: mv(1), ArrowDown: mv(2), ArrowLeft: mv(3), w: mv(0), d: mv(1), s: mv(2), a: mv(3), ' ': (d) => d && ping() });
-  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }, { key: ' ', label: 'Ping', wide: true }]);
+  ctx.pad([{ key: 'ArrowLeft', label: '◀' }, { key: 'ArrowUp', label: '▲' }, { key: 'ArrowDown', label: '▼' }, { key: 'ArrowRight', label: '▶' }, { key: ' ', label: 'game.ping', wide: true }]);
   ctx.loop(update, draw);
 
   return {

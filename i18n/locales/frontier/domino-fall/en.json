@@ -1,0 +1,39 @@
+{
+  "how": "Tap the ledge to stand your dominoes between the first one and the bell, then tip the first. Each domino must stand within one tip-length of the next, including across the gaps.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click"
+      ],
+      "action": "Stand or lift a domino"
+    },
+    {
+      "keys": [
+        "Tip the first domino",
+        "Enter"
+      ],
+      "action": "Start the chain"
+    }
+  ],
+  "hud": {
+    "level": "Level",
+    "dominoesLeft": "Dominoes left",
+    "tries": "Tries"
+  },
+  "game": {
+    "tip": "Tip the first domino",
+    "clear": "Clear",
+    "intro": "Tap the ledge to stand a domino. Keep each one within a tip-length of the next, and bridge the gaps.",
+    "falling": "Down it goes…",
+    "rang": "The bell rings. The whole chain fell.",
+    "broke": "The chain broke at the red mark. Move dominoes closer there and tip again.",
+    "winTitle": "The bell rang",
+    "winDetail": {
+      "one": "All three chains fell, with {count} try to spare.",
+      "other": "All three chains fell, with {count} tries to spare."
+    },
+    "loseTitle": "The chain broke",
+    "loseDetail": "A gap was too wide on level {level}; each domino must stand within one tip-length of the next."
+  }
+}

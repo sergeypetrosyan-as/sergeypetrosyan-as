@@ -1,0 +1,40 @@
+{
+  "how": "Touchez la corniche pour dresser vos dominos entre le premier et la cloche, puis poussez le premier. Chaque domino doit se tenir à moins de sa hauteur du suivant, y compris au-dessus des failles.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Clic"
+      ],
+      "action": "Dresser ou retirer un domino"
+    },
+    {
+      "keys": [
+        "Pousser le premier domino",
+        "Enter"
+      ],
+      "action": "Lancer la chaîne"
+    }
+  ],
+  "hud": {
+    "level": "Niveau",
+    "dominoesLeft": "Dominos restants",
+    "tries": "Essais"
+  },
+  "game": {
+    "tip": "Pousser le premier domino",
+    "clear": "Tout retirer",
+    "intro": "Touchez la corniche pour dresser un domino. Gardez chacun à moins de sa hauteur du suivant, et franchissez les failles.",
+    "falling": "Et ça tombe…",
+    "rang": "La cloche sonne. Toute la chaîne est tombée.",
+    "broke": "La chaîne s’est rompue à la marque rouge. Rapprochez-y les dominos et poussez à nouveau.",
+    "winTitle": "La cloche a sonné",
+    "winDetail": {
+      "one": "Les trois chaînes sont tombées, avec {count} essai d’avance.",
+      "many": "Les trois chaînes sont tombées, avec {count} d’essais d’avance.",
+      "other": "Les trois chaînes sont tombées, avec {count} essais d’avance."
+    },
+    "loseTitle": "La chaîne s’est rompue",
+    "loseDetail": "Un écart était trop grand au niveau {level} ; chaque domino doit se tenir à moins de sa hauteur du suivant."
+  }
+}

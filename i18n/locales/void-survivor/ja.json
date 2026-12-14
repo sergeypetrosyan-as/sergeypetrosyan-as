@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "title": "VOID SURVIVOR",
+    "description": "VOID SURVIVOR：3Dローグライト・サバイバルアクション。エッセンスで虚空を満たし、防壁フィールドを張って、群れのただ中で起爆せよ。ブラウザでオフラインでも遊べます。"
+  },
+  "a11y": {
+    "gameView": "VOID SURVIVOR のゲーム画面"
+  },
+  "touch": {
+    "hold": "保持",
+    "release": "解放"
+  },
+  "menu": {
+    "tagline": "虚空を満たせ。群れを砕け。",
+    "shardsInLocker": { "other": "個のシャードを保管中" },
+    "bestRun": {
+      "other": "最長ラン {time}、ウェーブ {wave} で {count} 体撃破。"
+    },
+    "runsLogged": { "other": "ラン記録：{count} 回。" },
+    "noRuns": "まだランの記録はありません。ベストランがここに表示されます。",
+    "arena": "アリーナ",
+    "arenaLocked": "保管庫で解放",
+    "start": "ラン開始",
+    "openVault": "保管庫を開く",
+    "howToPlay": "遊び方",
+    "hint": "WASD または矢印キーで移動。Wick は自動で射撃します。E でリザーブを解放、Q で保持、P で一時停止。"
+  },
+  "arenas": {
+    "hollow": "窪地",
+    "foundry": "環状鋳造所"
+  },
+  "vault": {
+    "title": "保管庫",
+    "sub": "サルベージギルドのロッカー。ここで買ったものは、すべてのランで引き継がれます。",
+    "shards": { "other": "個のシャード" },
+    "tiersOwned": "{total} 段階中 {owned} 段階を所持",
+    "maxed": "最大",
+    "owned": "購入済み",
+    "buy": { "other": "{count} シャードで購入" },
+    "needMore": { "other": "シャードがあと {count} 個必要" },
+    "items": {
+      "w_homing": { "name": "シーカースウォーム", "desc": "強化の候補にホーミングミサイルを追加。「ランスビーム」「起爆」と好相性。" },
+      "w_pierce": { "name": "ランスビーム", "desc": "貫通ビームを解放。「シーカースウォーム」と好相性。" },
+      "w_chain": { "name": "チェインアーク", "desc": "敵から敵へ跳ぶ稲妻を解放。「サイフォン」と好相性。" },
+      "b_hp": { "name": "船体装甲", "desc": "段階ごとに、各ランを最大HP +{hp} で開始。" },
+      "b_speed": { "name": "スラスター調整", "desc": "段階ごとに、各ランを移動速度 +{pct}% で開始。" },
+      "b_luck": { "name": "幸運のお守り", "desc": "段階ごとに、各ランを運 +{luck} で開始。" },
+      "b_reroll": { "name": "予備回路", "desc": "各ランで強化カードの引き直しが1回増える。" },
+      "s_siphon": { "name": "起動済みサイフォン", "desc": "各ランをレベル {level} のサイフォン装備済みで開始。" },
+      "a_foundry": { "name": "アリーナ：環状鋳造所", "desc": "周期的に稲妻のレーンが走る円形アリーナ。" }
+    }
+  },
+  "settings": {
+    "quality": "グラフィック品質",
+    "autoUsing": "このデバイスでは自動で「{level}」を使用中。",
+    "volume": "音量",
+    "mute": "ミュート（M）",
+    "shake": "画面の揺れ",
+    "reducedFlash": "フラッシュを抑える",
+    "outline": "敵弾の輪郭を表示",
+    "damageNumbers": "ダメージ表示",
+    "aim": "照準",
+    "aimNearest": "最も近い敵",
+    "aimMouse": "マウスカーソル",
+    "aimMove": "進行方向"
+  },
+  "quality": {
+    "auto": "自動",
+    "low": "低",
+    "medium": "中",
+    "high": "高"
+  },
+  "howto": {
+    "move": "WASD または矢印キーで<b>移動</b>（タッチ：左側をドラッグ）。Wick は自動で射撃します。",
+    "essence": "<b>エッセンスを集めて</b>レベルアップし、3つのモジュールから1つを装着（キー1〜3、4で引き直し）。",
+    "siphon": "<b>サイフォン</b>は撃破をリザーブに変える。<b>防壁フィールド</b>はそれを消費して、弾を呑み敵を焼くドームを張る。",
+    "detonation": "フィールドが破れるか、E か Space を押すと<b>起爆</b>する。Q でリザーブを保持すれば、より大きな爆発をチャージできる。",
+    "floor": "地面を読め。赤い線は射撃、淡い山形は突進、縞模様のレーンと赤い輪は危険地帯。砂色の盾プレートは側面から回り込め。",
+    "win": "{minutes} 分間生き延びるか、最後の番人を倒せ。稼いだシャードで保管庫の永続サルベージを購入できる。"
+  },
+  "pause": {
+    "title": "一時停止",
+    "restart": "ランをやり直す（R）",
+    "quit": "メニューに戻る"
+  },
+  "levelup": {
+    "title": "レベル {level}",
+    "chestTitle": "チェストの戦利品",
+    "sub": "Wick のエッセンスは十分だ。モジュールを1つ装着しよう。",
+    "chestSub": "希少パーツが詰まった封印済みの隠し箱。モジュールを1つ装着しよう。",
+    "reroll": { "other": "引き直し（4）、残り {count} 回" },
+    "noRerolls": "引き直しの残りなし",
+    "announceLevel": "レベルアップ",
+    "announce": "{title}。3つのモジュールから1つを選んでください。"
+  },
+  "card": {
+    "aria": "「{name}」を装着、{state}。{desc} キー {key}。",
+    "stateSingle": "使い切り",
+    "stateNew": "新規、レベル 1/{max}",
+    "stateLevel": "レベル {level}/{max}",
+    "newModule": "新モジュール",
+    "upgradeTo": "レベル {level} に強化",
+    "completes": "「{synergy}」が完成"
+  },
+  "cardKind": {
+    "weapon": "武器",
+    "signature": "特殊コア",
+    "passive": "パッシブ",
+    "filler": "一回限りの補給"
+  },
+  "upgrades": {
+    "pulse": {
+      "name": "パルスアンプ",
+      "desc": { "other": "パルスキャノン：{dmg} ダメージ、一斉射撃ごとに {count} 発。" }
+    },
+    "orbit": {
+      "name": "オービットブレード",
+      "desc": { "other": "{count} 枚の刃が周囲を回り、命中ごとに {dmg} ダメージ。" }
+    },
+    "homing": {
+      "name": "シーカースウォーム",
+      "desc": { "other": "ホーミングミサイルを {count} 発発射、{dmg} ダメージ。" }
+    },
+    "pierce": {
+      "name": "ランスビーム",
+      "desc": "直線上のすべての敵を貫くビーム：{dmg} ダメージ。",
+      "descTwin": "直線上のすべての敵を貫くビーム：{dmg} ダメージ、ツインビーム。"
+    },
+    "chain": {
+      "name": "チェインアーク",
+      "desc": { "other": "稲妻が {count} 回跳ねて {dmg} ダメージ、シールド無視。" }
+    },
+    "vitality": { "name": "バイタリティ", "desc": "最大HP +{hp}、{heal} 回復。" },
+    "regen": { "name": "リジェネ", "desc": "毎秒 HP を {hp} 回復。" },
+    "swift": { "name": "スウィフトスラスター", "desc": "移動速度 +{pct}%。" },
+    "magnet": { "name": "マグネットコア", "desc": "回収範囲 +{pct}%。" },
+    "overclock": { "name": "オーバークロック", "desc": "武器のクールダウンが {pct}% 短縮。" },
+    "fortune": { "name": "フォーチュン", "desc": "運 {luck}：レアカード、チェスト、シャードが出やすくなる。" },
+    "plating": { "name": "装甲板", "desc": "受けるダメージを {pct}% 軽減。" },
+    "siphon": { "name": "サイフォン", "desc": "撃破でリザーブが ×{mul} たまる（上限 {cap}）。" },
+    "bulwark": { "name": "防壁フィールド", "desc": "リザーブが弾を呑み敵を焼くシールドリングになる（燃焼 +{pct}%）。" },
+    "detonation": { "name": "起爆", "desc": "フィールド破壊か解放（E）で、消費したリザーブに応じて爆発（威力 +{pct}%）。" },
+    "overcharge": { "name": "オーバーチャージ", "desc": "すべてへのダメージ +{pct}%。" },
+    "repair": { "name": "修理キット", "desc": "最大HPの {pct}% を即座に回復。" },
+    "cache": {
+      "name": "シャードの隠し箱",
+      "desc": { "other": "シャードを即座に {count} 個獲得。" }
+    }
+  },
+  "synergies": {
+    "seekerLance": "シーカーランス",
+    "leechArc": "リーチアーク",
+    "bladedField": "刃のフィールド",
+    "clusterBurst": "クラスターバースト",
+    "voidReactor": "虚空リアクター"
+  },
+  "enemies": {
+    "swarm": "ドリフター",
+    "spitter": "スピッター",
+    "rammer": "ラマー",
+    "cleaver": "クリーバー",
+    "splitlet": "スプリットレット",
+    "aegis": "イージス",
+    "caster": "ヴォイドキャスター",
+    "warden": "コアの番人"
+  },
+  "hud": {
+    "hull": "船体",
+    "essence": "エッセンス",
+    "level": "Lv.{level}",
+    "reserve": "リザーブ",
+    "fieldUp": "フィールド展開",
+    "holding": "保持中",
+    "charging": "チャージ中",
+    "release": "解放",
+    "releaseCooling": "解放クールダウン",
+    "hold": "保持",
+    "stopHolding": "保持解除",
+    "wave": "ウェーブ {wave}",
+    "finalWarden": "最後の番人",
+    "coreWarden": "コアの番人・ランク {tier}",
+    "armourOpen": "装甲開放",
+    "kills": { "other": "撃破" },
+    "chain": { "other": "チェイン ×{count}" }
+  },
+  "fx": {
+    "shard": { "other": "+{count} シャード" },
+    "chestOpened": "チェスト開封",
+    "coreWardenWarn": "警告：コアの番人が接近中",
+    "finalWardenWarn": "警告：最後の番人",
+    "wardenOpens": "番人の装甲が開いた",
+    "wardenDown": "番人撃破",
+    "victory": "勝利"
+  },
+  "summary": {
+    "titleWon": "Wick 回収",
+    "titleLost": "信号途絶",
+    "lineWon": {
+      "other": "サルベージドローンは「{arena}」から {time} 後に帰還。撃破数 {count}。"
+    },
+    "lineLost": "Wick は「{arena}」で {time}、ウェーブ {wave} にて沈黙した。",
+    "ratingAria": "評価 {rating}",
+    "time": "タイム",
+    "wave": "ウェーブ",
+    "kills": "撃破数",
+    "damage": "与ダメージ",
+    "level": "レベル",
+    "wardens": "番人撃破",
+    "bestChain": "最高チェイン",
+    "detonations": "起爆回数",
+    "newBest": "新記録",
+    "killsByType": "種類別の撃破数",
+    "picks": "モジュール（取得順）",
+    "shardsEarned": "獲得シャード",
+    "noKills": "今回は収穫なし。",
+    "noPicks": "モジュールなし。",
+    "shardsCollected": "回収したクリスタル",
+    "shardsTime": "生存時間",
+    "shardsKills": "撃破",
+    "shardsWardens": "番人",
+    "shardsWin": "勝利ボーナス",
+    "total": "合計",
+    "again": "もう一度（R）",
+    "menu": "メニューに戻る"
+  },
+  "announce": {
+    "runStarted": "ラン開始。生き延びろ。",
+    "runEnd": {
+      "other": "{outcome}。評価 {rating}。{time} で {count} 体撃破。"
+    },
+    "victory": "勝利",
+    "runOver": "ラン終了",
+    "purchased": "購入しました。",
+    "bossWarn": "警告：コアの番人が接近しています。",
+    "viewRestored": "3D表示が復旧しました。",
+    "qualityLowered": "動作を滑らかに保つため、グラフィックを「{level}」に下げました。"
+  },
+  "notices": {
+    "contextLost": "グラフィックカードがリセットされ、3D表示が失われました。ランは一時停止中です。まもなく自動で復帰します。",
+    "no3d": "このブラウザでは WebGL が使えないかブロックされているため、3Dグラフィックを開始できず、平面の2D表示でプレイしています。ハードウェアアクセラレーションを有効にすると、たいてい解決します。",
+    "dismiss": "閉じる"
+  },
+  "errors": {
+    "noCanvas": "このブラウザではゲームを描画できません。WebGL も Canvas 2D も利用できません。",
+    "crashed": "問題が発生し、ゲームが停止しました。続けるにはページを再読み込みしてください。"
+  }
+}

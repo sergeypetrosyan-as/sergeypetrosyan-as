@@ -1,0 +1,33 @@
+{
+  "how": "Touchez ou faites glisser pour envoyer le chien. Le bétail le fuit : placez-vous derrière le troupeau et poussez les bouvillons par la barrière jusque dans l’enclos avant la fin du temps.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher",
+        "Glisser"
+      ],
+      "action": "Envoyer le chien là"
+    }
+  ],
+  "hud": {
+    "herd": "Troupeau",
+    "penned": "Dans l’enclos",
+    "time": "Temps"
+  },
+  "game": {
+    "pen": "ENCLOS",
+    "hint": "Touchez ou glissez : le chien y court",
+    "winTitle": "Tous les bouvillons dans l’enclos",
+    "winSummary": {
+      "one": "Vous avez rentré {count} troupeau.",
+      "many": "Vous avez rentré les {count} troupeaux.",
+      "other": "Vous avez rentré les {count} troupeaux."
+    },
+    "loseTitle": "Temps écoulé",
+    "loseSummary": {
+      "one": "Troupeau {herd} : {penned} sur {count} bouvillon dans l’enclos.",
+      "many": "Troupeau {herd} : {penned} sur {count} bouvillons dans l’enclos.",
+      "other": "Troupeau {herd} : {penned} sur {count} bouvillons dans l’enclos."
+    }
+  }
+}

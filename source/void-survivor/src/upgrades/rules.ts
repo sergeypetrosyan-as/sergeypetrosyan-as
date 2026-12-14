@@ -180,3 +180,10 @@ export function describeSynergyHint(id: UpgradeId, lv: Levels): string | null {
   const s = SYNERGIES.find((x) => x.needs.includes(id) && x.needs.every((n) => n === id || lv[n] > 0));
   return s ? `Synergy: ${s.name}` : null;
 }
+
+/** Id of the synergy that taking `id` would complete (for the translated card hint), or null. */
+export function synergyHintId(id: UpgradeId, lv: Levels): string | null {
+  if (!UPGRADE_BY_ID[id] || lv[id] > 0) return null;
+  const s = SYNERGIES.find((x) => x.needs.includes(id) && x.needs.every((n) => n === id || lv[n] > 0));
+  return s ? s.id : null;
+}

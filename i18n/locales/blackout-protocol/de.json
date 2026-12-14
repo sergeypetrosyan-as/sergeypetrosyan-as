@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "title": "BLACKOUT PROTOCOL",
+    "description": "BLACKOUT PROTOCOL: ein 3D-Stealth- und Hacking-Spiel in der Draufsicht. Lies Taschenlampen und Sichtkegel, setz deine Energie für Kameraschleifen, Köder und Laserabschaltungen ein und verschwinde ungesehen."
+  },
+  "a11y": {
+    "view": "Spielansicht von BLACKOUT PROTOCOL",
+    "view3d": "3D-Spielansicht von BLACKOUT PROTOCOL",
+    "objectives": "Ziele",
+    "kit": "Einbruchsausrüstung",
+    "facilityAlert": "Anlagenalarm",
+    "energy": "Energie",
+    "visibility": "Sichtbarkeit",
+    "touchControls": "Touch-Steuerung",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "moveLeft": "Nach links",
+    "moveRight": "Nach rechts",
+    "terminalDialog": "Terminal-Einbruch",
+    "ratingValue": "Wertung {rating}",
+    "objectiveDone": "{label}, erledigt",
+    "objectiveUpdated": "Ziel aktualisiert",
+    "missionButton": "{name}, {status}. Briefing öffnen.",
+    "missionButtonBest": "{name}, {status}, beste Wertung {rating}. Briefing öffnen.",
+    "missionLocked": "gesperrt"
+  },
+  "title": {
+    "tagline": "Licht aus. Die Dunkelheit gehört dir.",
+    "continue": "Mission fortsetzen",
+    "continueFrom": "„{mission}“ ab dem Checkpoint fortsetzen",
+    "missions": "Missionsauswahl",
+    "help": "Spielanleitung",
+    "controls": "Bewegen mit WASD oder den Pfeiltasten, Shift halten zum Schleichen, E zum Interagieren, Space zum Hacken. Esc pausiert, M schaltet stumm."
+  },
+  "missionSelect": {
+    "title": "Akten",
+    "back": "Zurück zum Titel",
+    "file": "Akte {n}",
+    "locked": "Gesperrt. Schließ zuerst Akte {n} ab.",
+    "notCleared": "Noch nicht abgeschlossen",
+    "best": "{score} Pkt., {time}"
+  },
+  "briefing": {
+    "fileOf": "Akte {n} von {total}, {place}",
+    "handler": "Führungsoffizier Marrow, Agent",
+    "nameWithheld": "Name geschwärzt",
+    "par": "Sollzeit {time}",
+    "objectives": "Ziele",
+    "fieldNotes": "Feldnotizen",
+    "start": "Mission starten",
+    "back": "Zurück zu den Missionen"
+  },
+  "hud": {
+    "file": "Akte {n}",
+    "par": "Soll",
+    "facility": "Anlage",
+    "alert": {
+      "calm": "Ruhig",
+      "caution": "Vorsicht",
+      "danger": "Gefahr",
+      "lockdown": "Abriegelung"
+    },
+    "cell": "Ladung",
+    "light": "Licht",
+    "link": "Ziel",
+    "lightHidden": "Verdeckt",
+    "lightShadow": "Schatten",
+    "lightLit": "Hell",
+    "vis": {
+      "inLocker": "Im Spind",
+      "litWalking": "Im Licht, gehend",
+      "litSneaking": "Im Licht, schleichend",
+      "shadowWalking": "Im Schatten, gehend",
+      "shadowSneaking": "Im Schatten, schleichend"
+    },
+    "noDevice": "Kein Gerät in Reichweite",
+    "distance": {
+      "one": "{dist} Feld",
+      "other": "{dist} Felder"
+    },
+    "moreDevices": "{count} weitere",
+    "need": "Nötig: {cost}",
+    "actionCost": "{action}: {cost}",
+    "decoyCost": "Köder: {cost}",
+    "keys": "<kbd>Tab</kbd> nächstes Gerät <kbd>Space</kbd> hacken <kbd>F</kbd> Köder <kbd>Z</kbd> halten zum Planen",
+    "liftCloses": "Aufzug schließt in"
+  },
+  "devices": {
+    "camera": "Kamera",
+    "door": "Tür",
+    "laserGrid": "Lasergitter"
+  },
+  "hacks": {
+    "loopCamera": "Kamera-Schleife",
+    "unlockDoor": "Tür entriegeln",
+    "lockDoor": "Tür verriegeln",
+    "cutGrid": "Gitter abschalten"
+  },
+  "touch": {
+    "use": "Nutzen",
+    "hack": "Hacken",
+    "nextDevice": "Nächstes",
+    "decoy": "Köder",
+    "sneak": "Schleichen"
+  },
+  "puzzle": {
+    "title": "Terminal {id}: {label}",
+    "plateTitle": "Terminal {id}",
+    "memorise": "Merk dir die Sequenz",
+    "repeat": "Wiederhole sie: {done} von {total}",
+    "granted": "Zugriff gewährt",
+    "intrusion": "Einbruch erkannt",
+    "hint": "Wiederhole sie mit den Pfeiltasten oder WASD. Esc oder E verlässt das Terminal ohne Strafe. Eine falsche Taste sperrt das Terminal und löst Alarm aus.",
+    "hiddenCell": "verdeckt",
+    "dir": {
+      "up": "Hoch",
+      "right": "Rechts",
+      "down": "Runter",
+      "left": "Links"
+    },
+    "plate": {
+      "complete": "Abgeschlossen",
+      "locked": "Gesperrt {secs} s",
+      "open": "Sitzung offen",
+      "standby": "Bereit"
+    }
+  },
+  "terminals": {
+    "manifestDownload": "Manifest-Download",
+    "westDoorOverride": "Westtür überbrücken",
+    "auditLogCopy": "Audit-Log-Kopie",
+    "relay": "Relais {id}",
+    "corePurge": "Kernsäuberung"
+  },
+  "items": {
+    "energyCell": "Energiezelle",
+    "keycardRed": "Rote Schlüsselkarte",
+    "keycardBlue": "Blaue Schlüsselkarte",
+    "keycardYellow": "Gelbe Schlüsselkarte",
+    "shardAlpha": "Splitter ALPHA",
+    "shardBeta": "Splitter BETA",
+    "rootKey": "Root-Schlüssel",
+    "data": "Daten"
+  },
+  "world": {
+    "loopTimer": "SCHLEIFE {secs}",
+    "offline": "AUS",
+    "looped": "Schleife {secs} s",
+    "offlineLabel": "Ausgefallen"
+  },
+  "toasts": {
+    "infiltrate": "Dring ein. Bleib im Dunkeln.",
+    "restarted": "Neustart ab dem Checkpoint",
+    "retryPenalty": "Neuer Versuch: Strafe angerechnet",
+    "objectiveDone": "Ziel erledigt: {label}",
+    "notEnoughEnergy": "Zu wenig Energie (benötigt {cost})",
+    "noDevice": "Kein Gerät in Reichweite",
+    "outOfRange": "Ziel außer Reichweite",
+    "feedAlreadyLooped": "Bild läuft schon in Schleife",
+    "cameraLooped": {
+      "one": "Kamera in Schleife: {count} Sekunde blind",
+      "other": "Kamera in Schleife: {count} Sekunden blind"
+    },
+    "doorObstructed": "Tür blockiert",
+    "doorLocked": "Tür verriegelt",
+    "doorUnlocked": "Tür entriegelt",
+    "gridAlreadyDown": "Gitter schon abgeschaltet",
+    "gridCut": {
+      "one": "Gitter {count} Sekunde abgeschaltet. Alarmecho gesendet",
+      "other": "Gitter {count} Sekunden abgeschaltet. Alarmecho gesendet"
+    },
+    "decoyActive": "Köder schon aktiv",
+    "decoyDeployed": {
+      "one": "Köder ausgelegt: {count} Sekunde",
+      "other": "Köder ausgelegt: {count} Sekunden"
+    },
+    "hiddenInLocker": "Im Spind versteckt",
+    "terminalDone": "Terminal bereits erledigt",
+    "terminalLockedOut": {
+      "one": "Terminal gesperrt ({count} Sekunde)",
+      "other": "Terminal gesperrt ({count} Sekunden)"
+    },
+    "accessDenied": "Zugriff verweigert. Noch nötig: {list}",
+    "nothingHere": "Hier gibt es nichts zu tun",
+    "purgeRunning": "Säuberung läuft, Licht aus. Ab zum Aufzug",
+    "doorUnlockedByTerminal": "Tür vom Terminal entriegelt",
+    "terminalComplete": "{label}: erledigt",
+    "intrusionLockedOut": "Einbruch erkannt. Terminal gesperrt",
+    "needsKeycard": {
+      "red": "Verriegelt. Rote Schlüsselkarte oder Hack nötig",
+      "blue": "Verriegelt. Blaue Schlüsselkarte oder Hack nötig",
+      "yellow": "Verriegelt. Gelbe Schlüsselkarte oder Hack nötig"
+    },
+    "lockedNoCard": "Verriegelt. Hack sie oder such einen anderen Weg",
+    "laserTripped": "Laser ausgelöst. Alarm",
+    "energyCell": "Energiezelle +{amount}",
+    "itemAcquired": "Erhalten: {item}",
+    "itemSecured": "Gesichert: {item}",
+    "checkpointSaved": "Checkpoint gespeichert",
+    "cameraSpotted": "Eine Kamera hat dich entdeckt"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "volume": "Lautstärke",
+    "mute": "Ton aus (M)",
+    "colorblind": "Farbenblind-sichere Entdeckungsfarben",
+    "colorblindNote": "Knochenweiß, Rosa und Rot in klar getrennter Helligkeit, immer mit Mustern",
+    "cones": "Sichtkegel anzeigen",
+    "conesNote": "Taschenlampen, Symbole und Verdachtsbalken bleiben sichtbar",
+    "reduceMotion": "Bewegung und Flackern reduzieren",
+    "difficulty": "Schwierigkeit",
+    "diffEasy": "Leicht: langsamere Entdeckung, schnellere Energie",
+    "diffNormal": "Mittel",
+    "diffHard": "Schwer: schnellere Entdeckung, längere Rätsel",
+    "quality": "Grafikqualität",
+    "qualityAuto": "Automatisch",
+    "qualityAutoDetected": "Automatisch (erkannt: {tier})",
+    "qualityLow": "Niedrig",
+    "qualityMedium": "Mittel",
+    "qualityHigh": "Hoch",
+    "qualityNote": "Auflösung, Schatten, Bloom und Dunst",
+    "quality2d": "Die taktische 2D-Ansicht ist aktiv, daher hat dies keine Wirkung",
+    "language": "Sprache"
+  },
+  "help": {
+    "title": "Spielanleitung",
+    "controls": "Steuerung",
+    "keyMove": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> oder Pfeiltasten",
+    "move": "Bewegen",
+    "keySneak": "<kbd>Shift</kbd> oder <kbd>C</kbd> halten",
+    "sneak": "Schleichen: langsamer, fast lautlos, man sieht dich auf kürzere Distanz",
+    "interact": "Interagieren: Terminal, Spind (hinein und hinaus)",
+    "keyNext": "<kbd>Tab</kbd> oder <kbd>Q</kbd>",
+    "next": "Nächstes hackbares Gerät in Reichweite",
+    "keyHack": "<kbd>Space</kbd>, <kbd>H</kbd> oder <kbd>Enter</kbd>",
+    "hack": "Ausgewähltes Gerät hacken",
+    "decoy": "Einen Köder vor dir ablegen",
+    "keyZoom": "<kbd>Z</kbd> halten",
+    "zoom": "Herauszoomen, um eine Route zu planen",
+    "keyPause": "<kbd>Esc</kbd> oder <kbd>P</kbd>",
+    "pause": "Pause (Esc verlässt ein Terminal-Rätsel)",
+    "mute": "Ton aus",
+    "rulesTitle": "Regeln der Dunkelheit",
+    "rules": [
+      "Wachen sehen dich nur im Kegel ihrer Taschenlampe und bei freier Sichtlinie. Wände, Spinde und geschlossene Türen blockieren sie. Kameras funktionieren genauso.",
+      "Unbeleuchteter Boden (Riffelblech, keine Deckenlampe) senkt die Sichtweite auf 40 Prozent; Schleichen senkt sie um ein weiteres Viertel. Spinde verbergen dich vollständig, außer eine Wache sieht dich hineinklettern.",
+      "Der Balken über einer Wache füllt sich, solange sie dich sieht; die weiße Markierung zeigt, ab wann sie misstrauisch wird. Dreieck mit Fragezeichen: misstrauisch. Raute mit Ausrufezeichen: Alarm und Verfolgung. Ring mit drei Punkten: 15 Sekunden Suche.",
+      "Der Ring zu deinen Füßen zeigt, wie sichtbar du bist: durchgehend mit Strahlen, wenn du im Licht stehst, gestrichelt, wenn du im Dunkeln bist.",
+      "Energie speist die Hacks: Kamera in Schleife schalten (35), Tür ver- oder entriegeln (15), Köder ablegen (20), Lasergitter abschalten (30). Sie lädt sich nach einer Sekunde ohne Hack wieder auf.",
+      "Terminals verlangen, dass du eine Sequenz aus dem Gedächtnis wiederholst. Eine falsche Taste sperrt das Terminal und löst Alarm aus. Erfülle alle Ziele und erreiche dann die Extraktionsplatte."
+    ],
+    "back": "Zurück zum Titel"
+  },
+  "pause": {
+    "title": "Pausiert",
+    "checkpoint": "Ab Checkpoint neu starten",
+    "restart": "Mission neu starten",
+    "quit": "Zur Missionsauswahl"
+  },
+  "compromised": {
+    "title": "Enttarnt",
+    "caught": "Eine Wache hat dich erwischt. Neustart ab dem letzten Checkpoint.",
+    "lockdown": "Der Anlagenalarm hat 100 erreicht und das Gebäude wurde abgeriegelt. Neustart ab dem letzten Checkpoint.",
+    "timeout": "Die Abriegelung war abgeschlossen, bevor du den Aufzug erreicht hast. Neustart ab dem letzten Checkpoint."
+  },
+  "results": {
+    "report": "Einsatzbericht",
+    "time": "Zeit",
+    "timeValue": "{time}  (Soll {par})",
+    "peakAlert": "Höchster Alarm",
+    "spotted": "Mal entdeckt",
+    "alarms": "Alarme",
+    "hacks": "Hacks eingesetzt",
+    "retries": "Neue Versuche",
+    "score": "Punkte",
+    "bestOnFile": "Bestwert",
+    "approach": "Vorgehen:",
+    "next": "Nächste Mission",
+    "closingNote": "Schlussnotiz lesen",
+    "replay": "Mission wiederholen",
+    "missionSelect": "Missionsauswahl",
+    "tags": {
+      "ghost": "Geist",
+      "hacker": "Hacker",
+      "decoyArtist": "Köderkünstler",
+      "lockpicker": "Schlossknacker",
+      "shadowWalker": "Schattengänger",
+      "loud": "Laut",
+      "improviser": "Improvisator"
+    }
+  },
+  "epilogue": {
+    "stamp": "Carrow Reach, 03:12",
+    "closingNote": "Schlussnotiz",
+    "title": "Das Netz ist blind",
+    "body": "Jedes Licht im Bezirk ist aus, und WARDEN schweigt. Für eine Nacht liegt Carrow Reach im Dunkeln. Marrow schickt ein einziges Wort über den Kanal: „Lauf.“",
+    "complete": "Kampagne abgeschlossen. Spiel Missionen erneut, um deine Wertungen zu verbessern, oder versuch es auf Schwer."
+  },
+  "error": {
+    "title": "Signal verloren",
+    "body": "In der Simulation ist etwas schiefgelaufen. Dein Fortschritt ist gespeichert.",
+    "back": "Zurück zum Titel"
+  },
+  "notices": {
+    "contextLost": "Grafikkontext verloren. Versuche, die 3D-Ansicht wiederherzustellen.",
+    "fallback2d": "Die 3D-Ansicht ließ sich nach dem Zurücksetzen des Grafiktreibers nicht wiederherstellen, daher wurde zur taktischen 2D-Ansicht gewechselt.",
+    "noWebgl": "WebGL ist in diesem Browser nicht verfügbar, daher zeigt das Spiel die taktische 2D-Ansicht. Die Regeln sind dieselben."
+  },
+  "missions": {
+    "coldEntry": {
+      "name": "Kalter Einstieg",
+      "subtitle": "Halcyon-Frachtannex",
+      "briefing": [
+        "Marrow: „Willkommen im Dunkeln, Null. Der Annex liefert Unterdrückungstechnik an die Bezirke und erfasst jede Kiste in einem einzigen Manifest.“",
+        "Das Manifest liegt auf einem Terminal im Tresorraum. Die Tresortür ist nur mit einer roten Schlüsselkarte zu öffnen. Zwei Wachen, eine Kamera. Hier hat dich noch niemand gesehen. Das bleibt so."
+      ],
+      "hints": [
+        "Schattenfelder senken die Sichtweite einer Wache auf 40 Prozent. Schleichen senkt sie noch weiter.",
+        "Die Tresortür lässt sich mit der roten Schlüsselkarte aus dem Büro entriegeln oder für 15 Energie aufhacken.",
+        "Die Flurkamera lässt sich in Schleife schalten (35 Energie) oder umgehen, indem du durch den Schattenabschnitt schleichst."
+      ],
+      "objectives": {
+        "manifest": "Frachtmanifest herunterladen (Terminal im Tresorraum)",
+        "extract": "Das Extraktionsdock erreichen"
+      }
+    },
+    "lattice": {
+      "name": "Gitterwerk",
+      "subtitle": "Vantage Tower, Serveretage",
+      "briefing": [
+        "Marrow: „WARDEN speichert seine Patrouillenpläne auf zwei Speichersplittern. Alpha liegt im Osten, Beta im zentralen Serverraum. Beide Räume liegen hinter Lasergittern.“",
+        "Das östliche Gitter pulsiert. Das zentrale nicht. Schalt ein Gitter ab, und das Alarmecho lockt die Wachen in den Kontrollkorridor. Plane deine Energie."
+      ],
+      "hints": [
+        "Ein pulsierendes Gitter kannst du in der Aus-Phase kostenlos durchqueren. Der Strahl löst nur aus, wenn du auf einem Strahlenfeld stehst.",
+        "Das Terminal im westlichen Serverraum öffnet die verriegelte Tür zum zentralen Raum: ein alternativer Weg hinein oder hinaus.",
+        "Eine Gitterabschaltung hält 5 Sekunden und alarmiert den Korridor. Schalt die Kamera im zentralen Raum in Schleife, bevor du hineingehst."
+      ],
+      "objectives": {
+        "shardA": "Splitter ALPHA bergen (östlicher Serverraum)",
+        "shardB": "Splitter BETA bergen (zentraler Serverraum)",
+        "extract": "Den westlichen Extraktionsaufzug erreichen"
+      }
+    },
+    "glassArchive": {
+      "name": "Gläsernes Archiv",
+      "subtitle": "Archiv Meridian Records",
+      "briefing": [
+        "Marrow: „Das Audit-Log, das Halcyon mit den Blackouts verbindet, liegt im Archivflügel. Du brauchst zwei Schlüsselkarten: Rot aus dem Verwaltungsbüro, Blau aus der Sicherheitszentrale.“",
+        "Die Zentrale wird von einem pulsierenden Laserband geteilt. Das Atrium bewacht ein Mann, der seinen Posten nie verlässt. Nimm den Wartungskorridor oder gib ihm etwas zum Hinsehen."
+      ],
+      "hints": [
+        "Die rote Karte öffnet die Tür der Sicherheitszentrale. Die blaue liegt hinter dem pulsierenden Laserband, nördlich der Wache in der Zentrale.",
+        "Eine hinter dir verriegelte Tür sperrt eine Patrouille aus. Spinde verbergen dich vollständig, aber nicht, wenn eine Wache dich hineinklettern sieht.",
+        "Das Audit-Terminal hat einen knapperen Timer. Beobachte das Muster und wiederhole es ohne Zögern."
+      ],
+      "objectives": {
+        "card_red": "Rote Schlüsselkarte nehmen (Verwaltungsbüro)",
+        "card_blue": "Blaue Schlüsselkarte nehmen (Sicherheitszentrale)",
+        "audit": "Audit-Log kopieren (Archivterminal)",
+        "extract": "Den Dockaufzug erreichen"
+      }
+    },
+    "blackout": {
+      "name": "Lichter aus",
+      "subtitle": "Der Prometheus-Kern",
+      "briefing": [
+        "Marrow: „Jetzt gilt’s. WARDENs Geist lebt im Prometheus-Kern. Hol den Root-Schlüssel aus dem Nordtresor, weck drei Relais-Terminals und säubere dann den Kern.“",
+        "Die Säuberung löscht jedes Licht im Bezirk und startet eine 40-sekündige Abriegelung. Jede Wache rennt zum Kern. Zwischen Kern und Aufzug liegt nur eine Tür. Verriegel sie hinter dir."
+      ],
+      "hints": [
+        "Relais R1 im Nordwestflügel öffnet eine Seitentür zum Tresor, so umgehst du den Lasereingang.",
+        "Das Kernterminal weist dich ab, bis du den Schlüssel hast und alle drei Relais aktiv sind.",
+        "Nach der Säuberung geh normal, schleich nicht: Jedes Feld liegt im Schatten, und die Kameras sind tot. Verriegel die Aufzugstür hinter dir (15 Energie)."
+      ],
+      "objectives": {
+        "key": "Root-Schlüssel nehmen (Nordtresor)",
+        "r1": "Relais R1 aktivieren (Nordwestflügel)",
+        "r2": "Relais R2 aktivieren (Nordostflügel)",
+        "r3": "Relais R3 aktivieren (Südwestflügel)",
+        "purge": "Kern säubern (zentrales Terminal)",
+        "extract": "Den Dachaufzug vor Ende der Abriegelung erreichen"
+      }
+    }
+  }
+}

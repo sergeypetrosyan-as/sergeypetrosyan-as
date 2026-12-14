@@ -1,0 +1,40 @@
+{
+  "how": "Watch the lanterns light a route one tile at a time. When they go dark, tap the same tiles in the same order, starting from the star.",
+  "controls": [
+    {
+      "keys": [
+        "Tap"
+      ],
+      "action": "Walk to the next tile"
+    },
+    {
+      "keys": [
+        "Show again"
+      ],
+      "action": "Replay the route (costs a lantern)"
+    }
+  ],
+  "hud": {
+    "route": "Route",
+    "lanterns": "Lanterns"
+  },
+  "game": {
+    "lanternsLeft": "Lanterns left",
+    "lanternsLabel": "Lanterns:",
+    "tileAria": "Tile {x}, {y}",
+    "skip": "Skip preview",
+    "showAgain": "Show the route again (-1 lantern)",
+    "watch": "Watch the lanterns: they light the route one tile at a time.",
+    "walked": "Route walked!",
+    "wrongTile": "Wrong tile. The route lights again.",
+    "walkNow": "Now walk the route from the start tile (★).",
+    "loseTitle": "The lanterns went out",
+    "loseSummary": "You lost the route on path {route} of {total}.",
+    "loseLook": "You spent your last lantern on a second look.",
+    "winTitle": "Every route remembered",
+    "winSummary": {
+      "one": "You walked all {total} routes with {count} lantern to spare.",
+      "other": "You walked all {total} routes with {count} lanterns to spare."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "how": "Bardağa doldurmak için basılı tut, kesikli çizgide bırak. Bardak doldukça çizgi silinir, akışı iyi kestir. Beş bardak boyunca toplam taşanı sınırın altında tut.",
+  "controls": [
+    {
+      "keys": [
+        "Basılı tut",
+        "Boşluk"
+      ],
+      "action": "Doldur"
+    },
+    {
+      "keys": [
+        "Bırak"
+      ],
+      "action": "Durdur"
+    }
+  ],
+  "hud": {
+    "glass": "Bardak",
+    "spill": "Taşan"
+  },
+  "game": {
+    "holdToPour": "Doldurmak için basılı tut",
+    "ready": "Çizgiyi aklında tut, sonra basılı tutup doldur",
+    "pouring": "Çizgiye gelince bırak",
+    "overflow": "Taştı: {amount} fazla",
+    "overLine": "Çizginin {amount} üstünde",
+    "shortLine": "Çizginin {amount} altında",
+    "winTitle": "Sağlam el",
+    "loseTitle": "Tezgâh sırılsıklam",
+    "summary": "Toplam taşan: {spill}, sınır: {limit}."
+  }
+}

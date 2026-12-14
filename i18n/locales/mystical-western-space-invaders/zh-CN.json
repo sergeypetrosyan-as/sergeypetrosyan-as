@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Mystical Western Space Invaders | Sergey Petrosyan",
+    "description": "Sergey Petrosyan 制作的边疆天文台风格 Space Invaders 小游戏。"
+  },
+  "topbar": {
+    "status": "系统在线",
+    "soundToggle": "开关声音"
+  },
+  "intro": {
+    "miniGame": "小游戏 {number}",
+    "subtitle": "守住防线。冲击高分。让信号永不熄灭。"
+  },
+  "layout": {
+    "gameArea": "游戏区域与排行榜"
+  },
+  "hud": {
+    "wave": "波次",
+    "lives": "生命"
+  },
+  "canvas": {
+    "label": "Space Invaders 游戏。用左右方向键移动，空格键射击。"
+  },
+  "overlay": {
+    "ready": {
+      "eyebrow": "收到传讯",
+      "title": "准备好了吗，飞行员？",
+      "text": "驾驶你的飞船，躲开入侵者，尽可能坚持下去。",
+      "button": "开始任务"
+    },
+    "won": {
+      "eyebrow": "任务完成",
+      "title": "击退一波！",
+      "text": "第 {wave} 波已击退。敌方舰队正在撤退——准备好再来一局了吗？"
+    },
+    "lost": {
+      "eyebrow": "任务失败",
+      "title": "信号丢失",
+      "text": "最终得分：{score}。防线需要你，飞行员。"
+    },
+    "keyHint": "移动 <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>A</kbd> <kbd>D</kbd> · 射击 <kbd>空格</kbd>"
+  },
+  "legend": {
+    "ship": "你的飞船",
+    "invaders": "入侵者",
+    "note": "别让它们抵达防线"
+  },
+  "controls": {
+    "label": "触屏操作",
+    "left": "向左移动",
+    "right": "向右移动",
+    "fire": "射击"
+  },
+  "brief": {
+    "title": "任务简报",
+    "text": "一支未知舰队正在逼近。接管拦截机，在入侵者突破防线之前击退每一波攻势。",
+    "objective": "目标",
+    "objectiveValue": "击退所有波次",
+    "threat": "威胁等级",
+    "threatValue": "危急",
+    "controls": "操作",
+    "controlsValue": "键盘 / 触屏"
+  },
+  "leaderboard": {
+    "title": "本机排行榜",
+    "note": "你在本设备上的最佳战绩。",
+    "empty": "还没有战绩。去创造历史吧。",
+    "pilot": "飞行员",
+    "clear": "清除本地成绩",
+    "confirmClear": "要清除本设备上的本地排行榜吗？"
+  },
+  "tip": {
+    "title": "飞行员提示",
+    "text": "保持移动。静止的目标就是活靶子。"
+  },
+  "footer": {
+    "tagline": "为热爱整洁代码而作。"
+  }
+}

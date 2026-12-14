@@ -21,10 +21,10 @@ export default function lanternRow(ctx: Ctx): Instance {
   `);
   const grid = h('div', { class: 'lr-grid' });
   const lines = h('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  const undo = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '' }, 'Undo last click');
+  const undo = h('button', { class: 'mw-btn', type: 'button', 'data-undo': '' }, ctx.text('game.undo'));
   const bar = h('div', { class: 'mw-meter' }, h('i'));
   ctx.root.append(style, h('div', { class: 'lr' }, h('div', { class: 'lr-field' }, lines, grid), bar, undo,
-    h('p', { class: 'mw-note' }, 'A click flips that lantern and the ones above, below and beside it. Lit ✦ is the goal.')));
+    h('p', { class: 'mw-note' }, ctx.text('game.note'))));
   undo.addEventListener('click', () => undoLast());
 
   const N = () => LEVELS[lv].n;
@@ -38,7 +38,8 @@ export default function lanternRow(ctx: Ctx): Instance {
   function render(): void {
     const n = N();
     grid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
-    grid.replaceChildren(...board.map((on, i) => h('button', { class: 'lr-c' + (on ? ' on' : '') + (last.includes(i) ? ' pop' : ''), type: 'button', 'data-c': i, 'aria-label': `Lantern ${i % n + 1},${Math.floor(i / n) + 1}, ${on ? 'lit' : 'dark'}`, onclick: () => press(i) }, on ? '✦' : '')));
+    grid.replaceChildren(...board.map((on, i) => ctx.bindAttr(h('button', { class: 'lr-c' + (on ? ' on' : '') + (last.includes(i) ? ' pop' : ''), type: 'button', 'data-c': i, onclick: () => press(i) }, on ? '✦' : ''),
+      'aria-label', on ? 'game.lanternLit' : 'game.lanternDark', { col: i % n + 1, row: Math.floor(i / n) + 1 })));
     // constellation: faint lines show which lanterns are neighbours
     const p = (k: number) => 4 + ((k + 0.5) * 92) / n;
     lines.replaceChildren(...Array.from({ length: n }, (_, k) => [
@@ -46,7 +47,7 @@ export default function lanternRow(ctx: Ctx): Instance {
       h('line', { x1: p(k), y1: p(0), x2: p(k), y2: p(n - 1), stroke: 'var(--mw-rose)', 'stroke-width': 0.8, 'stroke-dasharray': '1.5 2.5', opacity: 0.55 })]).flat());
     (undo as HTMLButtonElement).disabled = !stack.length;
     (bar.firstChild as HTMLElement).style.width = `${((budget - stack.length) / budget) * 100}%`;
-    ctx.hud('Level', `${lv + 1}/${LEVELS.length}`); ctx.hud('Clicks left', budget - stack.length); ctx.hud('Lit', `${board.filter(Boolean).length}/${board.length}`);
+    ctx.hud('hud.level', `${lv + 1}/${LEVELS.length}`); ctx.hud('hud.clicksLeft', budget - stack.length); ctx.hud('hud.lit', `${board.filter(Boolean).length}/${board.length}`);
   }
   function start(): void {
     const { n, k, spare } = LEVELS[lv];
@@ -63,9 +64,9 @@ export default function lanternRow(ctx: Ctx): Instance {
     board = flipped(board, i); stack.push(i); last = neigh(i); ctx.sfx('tap'); render();
     if (solved(board)) {
       score += 300 + (budget - stack.length) * 50; ctx.sfx('good');
-      if (lv + 1 >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'Every lantern lit', detail: `Row cleared with ${budget - stack.length} clicks to spare on the last board.` }); return; }
+      if (lv + 1 >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winSummary', params: { count: budget - stack.length } }); return; }
       lv++; start(); render();
-    } else if (stack.length >= budget) ctx.finish({ result: 'lose', score, title: 'Out of clicks', detail: 'The lanterns stayed dark. Undo and try a different set of clicks.' });
+    } else if (stack.length >= budget) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseSummary' });
   }
   function undoLast(): void { if (ctx.finished || !stack.length) return; board = flipped(board, stack.pop()!); last = []; render(); }
 

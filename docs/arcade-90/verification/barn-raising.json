@@ -3,8 +3,8 @@
   "title": "Barn Raising",
   "batch": 5,
   "ok": true,
-  "at": "2026-11-19T18:35:16.581Z",
-  "base": "built output",
+  "at": "2026-12-13T17:57:47.405Z",
+  "base": "dev server",
   "checks": [
     {
       "name": "catalog cover loads",
@@ -19,7 +19,7 @@
     {
       "name": "opened from catalog",
       "ok": true,
-      "detail": "http://127.0.0.1:14349/games/barn-raising/"
+      "detail": "http://localhost:5413/games/barn-raising/"
     },
     {
       "name": "first screen teaches the action",
@@ -44,7 +44,7 @@
     {
       "name": "bot reaches a win",
       "ok": true,
-      "detail": "{\"result\":\"win\",\"score\":2700,\"title\":\"Barn standing\",\"detail\":\"All 3 barns raised with 0 mistakes.\"}"
+      "detail": "{\"result\":\"win\",\"score\":2700,\"title\":\"game.winTitle\",\"detail\":\"game.winDetail\",\"params\":{\"total\":3,\"count\":0}}"
     },
     {
       "name": "play again resets cleanly",
@@ -54,7 +54,7 @@
     {
       "name": "bot reaches a loss",
       "ok": true,
-      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"The barn collapsed\",\"detail\":\"Too many jobs built out of order or past their due day.\"}"
+      "detail": "{\"result\":\"lose\",\"score\":0,\"title\":\"game.loseTitle\",\"detail\":\"game.loseDetail\"}"
     },
     {
       "name": "mobile first screen fits",

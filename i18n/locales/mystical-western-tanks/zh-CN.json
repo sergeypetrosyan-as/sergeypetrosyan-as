@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "title": "MYSTICAL WESTERN TANKS: OVERDRIVE",
+    "description": "MYSTICAL WESTERN TANKS: OVERDRIVE —— 一款 3D 竞技场坦克射击游戏。驾驶车体、操控独立炮塔，在两座竞技场中以团队死斗、个人混战和据点争夺模式迎战机器人坦克，再到车库升级你的配置。"
+  },
+  "a11y": {
+    "gameView": "MYSTICAL WESTERN TANKS 游戏画面",
+    "mainMenu": "主菜单",
+    "graphicsQuality": "画质"
+  },
+  "teams": {
+    "riders": "骑手",
+    "outlaws": "亡命徒"
+  },
+  "hud": {
+    "modeTag": "{mode} · {limit}",
+    "you": "你",
+    "leader": "领先",
+    "botTag": "BOT",
+    "fps": "{fps} 帧",
+    "fight": "开战！",
+    "hull": "车体",
+    "boost": "加速",
+    "armor": "装甲 {value}",
+    "fireKey": "左键"
+  },
+  "controlPoint": {
+    "neutral": "中立",
+    "contested": "争夺中",
+    "capturing": "占领中",
+    "ridersHold": "骑手控制",
+    "outlawsHold": "亡命徒控制"
+  },
+  "weaponState": {
+    "ready": "就绪",
+    "reloading": "装填中",
+    "overheated": "过热",
+    "venting": "散热中",
+    "heatCritical": "热量临界",
+    "heat": "热量",
+    "charging": "充能中",
+    "cycling": "上膛中"
+  },
+  "abilityState": {
+    "active": "生效中",
+    "ready": "就绪",
+    "charging": "充能中"
+  },
+  "chips": {
+    "overdrive": "超载 {seconds} 秒",
+    "nitro": "氮气 {seconds} 秒",
+    "aegis": "神盾 {seconds} 秒",
+    "spawnShield": "重生护盾",
+    "jolted": "被电击",
+    "turretJammed": "炮塔卡死",
+    "selfRepair": "自我修复"
+  },
+  "streak": {
+    "rampage": "大杀特杀",
+    "quadKill": "四连杀",
+    "tripleKill": "三连杀",
+    "doubleKill": "双杀",
+    "enemyDestroyed": "击毁敌人"
+  },
+  "respawn": {
+    "destroyed": "已被击毁",
+    "selfDestructed": "自毁",
+    "destroyedBy": "你被 {name} 击毁",
+    "hint": "正在重生 —— 按 <kbd>Tab</kbd> 查看计分板"
+  },
+  "banner": {
+    "controlPoint": "据点",
+    "captured": "已占领",
+    "lost": "已失守",
+    "neutralised": "已中立化",
+    "pickup": "道具",
+    "hullRepaired": "车体已修复",
+    "overdrive": "超载：伤害 ×1.5",
+    "nitroCharged": "氮气已充满",
+    "overheated": "过热"
+  },
+  "scoreboard": {
+    "tank": "坦克",
+    "kills": "杀",
+    "killsFull": "击毁",
+    "deaths": "死",
+    "deathsFull": "阵亡",
+    "assists": "助",
+    "assistsFull": "助攻",
+    "damage": "伤害",
+    "score": "得分",
+    "teamTitle": "{team} · {score}",
+    "ffaTitle": "个人混战 · 先到 {limit} 分获胜"
+  },
+  "tutorial": {
+    "skip": "跳过教程",
+    "step": "{step} / {total}",
+    "steps": [
+      "用 <kbd>W</kbd> <kbd>S</kbd> 前进后退，用 <kbd>A</kbd> <kbd>D</kbd> 转动车体。",
+      "移动鼠标瞄准——炮塔会自行转动，与车体互不影响。",
+      "<b>单击左键</b>开火。小圆环显示炮管此刻指向的位置。",
+      "向前行驶时按住 <kbd>Shift</kbd> 即可加速。",
+      "圆环充满后，按 <kbd>Space</kbd> 发动<b>{ability}</b>。",
+      "<kbd>R</kbd> 装填或散热，<kbd>Tab</kbd> 查看比分，<kbd>Esc</kbd> 暂停。祝你狩猎顺利！"
+    ]
+  },
+  "menu": {
+    "eyebrow": "3D 坦克对战",
+    "deploy": "出击",
+    "modesArenas": "模式与竞技场",
+    "garage": "车库",
+    "controls": "操作说明",
+    "deviceNote": "离线对战机器人（标记为 BOT）。电脑 · 键盘和鼠标。"
+  },
+  "profile": {
+    "defaultCallsign": "驾驶员",
+    "levelShort": "等级",
+    "creditsShort": "点",
+    "xp": "{xp} / {need} 经验"
+  },
+  "career": {
+    "title": "生涯",
+    "matches": "对局",
+    "wins": "胜利",
+    "killsDeaths": "击毁 / 阵亡",
+    "bestStreak": "最高连杀",
+    "damageDealt": "造成伤害",
+    "timeInCombat": "战斗时长",
+    "currentBuild": "当前配置",
+    "upgrades": "升级 {damage}/{armor}/{speed}/{reload}"
+  },
+  "setup": {
+    "title": "对局设置",
+    "mode": "模式",
+    "arena": "竞技场",
+    "difficulty": "机器人难度",
+    "scoreLimit": "分数上限",
+    "timeLimit": "时间上限",
+    "deploy": "出击 ↗",
+    "teamTag": "4 对 4 · 机器人",
+    "ffaTag": "8 辆坦克 · 机器人",
+    "minutes": {
+      "other": "{count} 分钟"
+    }
+  },
+  "garage": {
+    "tabs": {
+      "hulls": "车体",
+      "turrets": "炮塔",
+      "paint": "涂装",
+      "upgrades": "升级"
+    },
+    "equipped": "已装备",
+    "owned": "已拥有",
+    "locked": "未解锁 · 等级 {level}",
+    "equip": "装备",
+    "buy": "购买 · ◆ {cost}",
+    "needMore": "还差 ◆ {amount}",
+    "reachLevel": "需达到 {level} 级",
+    "abilityLine": "技能：{ability}。",
+    "paintDesc": "车身涂装，搭配同色系发光饰条（团队模式中仍显示队伍颜色）。",
+    "upgradeLevel": "等级 {level}/{max}",
+    "upgradeDesc": "每级{effect}。对所有车体和炮塔生效。",
+    "maxed": "已满级",
+    "upgradeButton": "升级 · ◆ {cost}"
+  },
+  "stats": {
+    "hull": "车体",
+    "armor": "装甲",
+    "topSpeed": "最高速度",
+    "turning": "转向",
+    "damagePerShot": "单发伤害",
+    "fireRate": "射速",
+    "sustained": "持续伤害",
+    "range": "射程",
+    "turret": "炮塔",
+    "abilityRecharge": "{seconds} 秒后充能完毕（造成伤害时更快）。"
+  },
+  "units": {
+    "kmh": "{value} 公里/时",
+    "degPerSec": "{value}°/秒",
+    "perSec": "{value}/秒",
+    "dps": "每秒 {value} 伤害",
+    "meters": "{value} 米",
+    "degrees": "{value}°"
+  },
+  "settings": {
+    "title": "设置",
+    "audio": "音频",
+    "masterVolume": "主音量",
+    "effectsVolume": "音效音量",
+    "musicVolume": "音乐音量",
+    "muteAll": "全部静音 <kbd>M</kbd>",
+    "controlsCamera": "操作与镜头",
+    "sensitivity": "鼠标灵敏度",
+    "fov": "视野",
+    "smoothing": "镜头平滑",
+    "cameraDistance": "默认镜头距离",
+    "invertY": "反转鼠标 Y 轴",
+    "shake": "镜头震动",
+    "graphics": "图形",
+    "quality": "画质",
+    "qualityLevels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "qualityNote": {
+      "low": "低：无阴影、泛光和动态光源。下一局起生效。",
+      "medium": "中：柔和阴影、泛光、少量动态光源。下一局起生效。",
+      "high": "高：更清晰的阴影、全部竞技场灯光、更高分辨率。下一局起生效。"
+    },
+    "showFps": "显示帧率",
+    "resetProgress": "重置进度",
+    "resetConfirm": "要重置等级、点数、解锁内容和升级吗？此操作无法撤销。"
+  },
+  "controls": {
+    "driveForwardReverse": "前进 / 倒车",
+    "turnHull": "转动车体",
+    "mouse": "鼠标",
+    "orbitAim": "环绕镜头并瞄准炮塔",
+    "leftClick": "左键单击",
+    "fire": "开火",
+    "wheel": "滚轮",
+    "zoom": "缩放镜头",
+    "boost": "加速（消耗加速槽）",
+    "ability": "充能完毕时发动车体技能",
+    "reload": "装填 / 散热",
+    "scoreboard": "计分板（按住）",
+    "pause": "暂停并释放鼠标",
+    "mute": "静音",
+    "tips": [
+      "车体和炮塔相互独立：可以朝一个方向开，朝另一个方向打。小圆圈显示炮管<i>此刻</i>的指向，准星则是它正在转向的位置。",
+      "脱离交火 6 秒后，车体会缓慢自我修复。玫瑰星维修站能立刻帮你修好。",
+      "<b class=\"c-amber\">“NOVA”火箭</b>沿弧线飞行——瞄准掩体后目标的上方。<b class=\"c-cyan\">轨道炮</b>开火前需要短暂充能。",
+      "技能：<b>HORNET</b> 相位冲刺，<b>VANGUARD</b> 神盾护盾，<b>BASTION</b> 冲击波重击。"
+    ],
+    "gotIt": "知道了"
+  },
+  "pause": {
+    "title": "已暂停",
+    "restartMatch": "重新开始",
+    "quitToMenu": "返回菜单"
+  },
+  "results": {
+    "victory": "胜利",
+    "defeat": "失败",
+    "draw": "平局",
+    "ridersScore": "骑手 {score}",
+    "outlawsScore": "{score} 亡命徒",
+    "placed": "第 {rank} 名 / 共 {total} 名",
+    "levelUp": "升级 · 等级 {level}",
+    "nowAvailable": "现已解锁",
+    "rewards": "奖励",
+    "kda": "击毁 / 阵亡 / 助攻",
+    "damageDealt": "造成伤害",
+    "bestStreak": "最高连杀",
+    "experience": "经验",
+    "credits": "点数",
+    "xpGain": "+{xp} 经验",
+    "creditsGain": "+◆ {credits}",
+    "mainMenu": "主菜单"
+  },
+  "lock": {
+    "engage": "点击开战",
+    "hint": "炮塔需要你的鼠标。按 <kbd>Esc</kbd> 暂停并释放鼠标。"
+  },
+  "loading": {
+    "init": "初始化中…",
+    "deploying": "正在部署至 {arena}…",
+    "contextLost": "图形上下文丢失——正在恢复…"
+  },
+  "fatal": {
+    "title": "信号丢失",
+    "noWebgl": "你的浏览器无法启动本游戏所需的 WebGL。",
+    "noWebgl2": "你的浏览器无法启动 WebGL 2，MYSTICAL WESTERN TANKS 需要它来渲染竞技场。",
+    "startFailed": "游戏无法在此设备上启动。详情请查看浏览器控制台。",
+    "browserHint": "请尝试开启硬件加速的新版 Chrome、Edge 或 Firefox。",
+    "backToArcade": "返回游戏厅"
+  },
+  "signs": {
+    "containment": "隔离区",
+    "dock": "{number} 号码头",
+    "lab": "{number} 号实验室 · VOID"
+  },
+  "modeNames": {
+    "tdm": "团队死斗",
+    "ffa": "个人混战",
+    "cp": "据点争夺"
+  },
+  "modeBlurbs": {
+    "tdm": "骑手对阵亡命徒，每方四辆坦克。每击毁一名敌人，你的队伍就得一分。",
+    "ffa": "八辆坦克，没有朋友。最先达到击毁上限——或终场时击毁最多——的玩家获胜。",
+    "cp": "占领中央通讯站并守住它。控制方每秒获得一分。"
+  },
+  "arenaSubtitles": {
+    "docks": "集装箱港口 · 高架通道 · 中央码头",
+    "void": "研究设施 · 反应堆核心 · 能量屏障"
+  },
+  "difficultyNames": {
+    "rookie": "新兵",
+    "veteran": "老兵",
+    "elite": "精英"
+  },
+  "hullRoles": {
+    "hornet": "轻型突袭",
+    "vanguard": "主战坦克",
+    "bastion": "重型攻坚"
+  },
+  "hullBlurbs": {
+    "hornet": "低矮、迅捷、灵活。侧翼包抄极快，但扛不住集火。",
+    "vanguard": "全能选手。速度与装甲均衡，配有战术护盾。",
+    "bastion": "移动堡垒。转向迟缓，但凭冲击波在近战中极其凶猛。"
+  },
+  "weaponNames": {
+    "plasma": "等离子炮",
+    "rail": "轨道炮",
+    "volt": "伏特发射器",
+    "nova": "“NOVA”火箭"
+  },
+  "weaponRoles": {
+    "plasma": "均衡",
+    "rail": "狙击",
+    "volt": "近战",
+    "nova": "炮击"
+  },
+  "weaponBlurbs": {
+    "plasma": "弹匣容量八发的炽热等离子弹，附带小范围溅射。任何距离都很可靠。",
+    "rail": "短暂充能后射出弹丸，无视 50% 装甲。冷却很长——务必打中。",
+    "volt": "短程电弧流。每次命中都会电击目标。注意热量——按 R 可提前散热。",
+    "nova": "四联装火箭巢。弧线射击，6 米爆炸能把坦克炸飞。可越过掩体抛射。"
+  },
+  "abilityNames": {
+    "dash": "相位冲刺",
+    "aegis": "神盾护盾",
+    "shockwave": "冲击波"
+  },
+  "abilityBlurbs": {
+    "dash": "一阵猛烈推进，持续期间受到的伤害减半。",
+    "aegis": "硬光穹顶，5 秒内抵挡 60% 的伤害。",
+    "shockwave": "重击地面：对 12 米内造成重创并击退，还会卡死炮塔。"
+  },
+  "paintNames": {
+    "graphite": "月光",
+    "arctic": "骨与鞍",
+    "ultraviolet": "酒窖",
+    "ember": "台地黄昏",
+    "chrome": "尘卷风",
+    "midnight": "雕月"
+  },
+  "upgradeNames": {
+    "damage": "伤害核心",
+    "armor": "复合装甲",
+    "speed": "驱动线圈",
+    "reload": "装填伺服"
+  },
+  "upgradeEffects": {
+    "damage": "武器伤害 +6%",
+    "armor": "装甲 +7",
+    "speed": "最高速度 +4%",
+    "reload": "冷却与装填时间 −6%"
+  }
+}

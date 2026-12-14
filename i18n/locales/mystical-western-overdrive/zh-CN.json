@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "title": "Mystical Western Overdrive",
+    "description": "Mystical Western Overdrive：一款夜间 3D 街机竞速游戏。漂移积攒储能，加速甩开三名对手，再抄近路驶入“脊道”——一条更快的内侧通道，闸门只为储能充足的赛车打开。"
+  },
+  "a11y": {
+    "view": "Mystical Western Overdrive 比赛画面",
+    "mainMenu": "主菜单",
+    "pauseMenu": "暂停菜单",
+    "trackList": "赛道",
+    "profile": "单圈海拔剖面"
+  },
+  "title": {
+    "tagline": "燃尽储能，切入脊道。",
+    "hint": "用 W A S D 或方向键驾驶。按住 Shift 漂移，按住 B 加速。"
+  },
+  "menu": {
+    "start": "开始比赛",
+    "guide": "驾驶指南",
+    "records": "个人纪录"
+  },
+  "nav": {
+    "backToMenu": "返回菜单"
+  },
+  "hud": {
+    "lapOf": "第 {lap}/{total} 圈",
+    "unitKmh": "km/h",
+    "reserve": "储能",
+    "boost": "加速",
+    "spineIn": "脊道中",
+    "spineOpen": "脊道开启",
+    "spineSealedBelow": "储能低于 {pct} 时脊道关闭",
+    "nextGate": "距下个闸门 {dist} 米",
+    "leader": "领先",
+    "split": "分段 {n}",
+    "lapTime": "第 {n} 圈",
+    "go": "冲！"
+  },
+  "messages": {
+    "spineHint": "中央发光的通道就是脊道。储能达到 {pct} 时闸门开启。",
+    "checkpoint": "检查点 {n}",
+    "lap": "第 {n} 圈",
+    "finalLap": "最后一圈",
+    "finish": "终点",
+    "spineSealed": "脊道已关闭。先积攒储能。"
+  },
+  "announce": {
+    "start": {
+      "other": "{track}。共 {count} 圈。准备。"
+    },
+    "checkpoint": {
+      "other": "检查点 {n}，{seconds} 秒"
+    },
+    "lap": {
+      "other": "第 {done} 圈完成，用时 {seconds} 秒。第 {next} 圈。"
+    },
+    "finish": "比赛结束，第 {pos} 名。",
+    "position": "第 {pos} 名，共 {total} 名",
+    "gateOpen": "脊道闸门已开启。",
+    "gateSealed": "脊道闸门已关闭。储能不足。",
+    "results": "比赛结果。第 {pos} 名。总用时 {time}。"
+  },
+  "notice": {
+    "dismiss": "关闭",
+    "glLost": "浏览器中断了图形渲染，正在等待恢复。如果没有反应，请刷新页面。",
+    "glRestored": "图形已恢复。",
+    "no3d": "此设备无法启动 3D 画面。",
+    "noWebgl": "此浏览器不支持 WebGL。",
+    "fallback2d": "{reason}当前显示的是简化 2D 画面。如需完整 3D 图形，请在浏览器设置中开启硬件加速，更新浏览器后刷新页面。"
+  },
+  "touch": {
+    "steerLeft": "左转",
+    "steerRight": "右转",
+    "drift": "漂移",
+    "boost": "加速",
+    "brake": "刹车",
+    "gas": "油门"
+  },
+  "setup": {
+    "heading": "选择赛道",
+    "trackMeta": "{km} 公里，{tagline}",
+    "profileCaption": "单圈海拔变化。阴影区域为脊道路段。",
+    "facts": {
+      "lapLength": "单圈长度",
+      "climb": "单圈爬升",
+      "gates": "脊道闸门",
+      "sharpest": "最急弯道"
+    },
+    "bend": {
+      "hairpin": "发夹弯",
+      "tight": "急弯",
+      "medium": "中弯",
+      "open": "缓弯"
+    },
+    "difficulty": "难度",
+    "gateThreshold": "储能达到 {pct} 时脊道闸门开启。",
+    "noBest": "此赛道和难度下还没有个人纪录。",
+    "best": "你的纪录：比赛 {race}，单圈 {lap}，最佳名次：{place}。",
+    "startOn": "在 {track} 开始比赛"
+  },
+  "units": {
+    "km": "公里",
+    "m": "米"
+  },
+  "ordinals": ["第一名", "第二名", "第三名", "第四名"],
+  "tracks": {
+    "tagline": {
+      "halogen": "滨水热身赛",
+      "violet": "山城俯冲",
+      "meridian": "金融峡谷冲刺"
+    },
+    "blurb": {
+      "halogen": "宽阔的大道、平缓的长弯和一条发光的长码头。脊道从港口灯火下穿过。",
+      "violet": "道路爬上老旧梯台，又陡然下坠。坡顶会挡住下一个闸门，留意你的储能。",
+      "meridian": "玻璃峭壁间是全油门的长直道，接着是凶猛的连续弯。脊道是唯一正当的捷径。"
+    }
+  },
+  "difficulty": {
+    "name": {
+      "cruise": "巡航",
+      "velocity": "疾速",
+      "redline": "红线"
+    },
+    "blurb": {
+      "cruise": "抓地宽容，储能积攒快，对手温和。",
+      "velocity": "标准比赛。对手全力施压。",
+      "redline": "抓地湿滑，储能积攒慢，对手全速出击。"
+    }
+  },
+  "guide": {
+    "controls": "操作",
+    "keys": {
+      "accelerate": "加油",
+      "brake": "刹车与倒车",
+      "steer": "转向",
+      "drift": "漂移",
+      "boost": "加速",
+      "sound": "开关声音"
+    },
+    "tips": {
+      "charge": "<b>漂移积攒储能。</b>高速转向时按住 Shift。侧滑和干净的驾驶都会填满速度表下方的储能槽。",
+      "boost": "<b>加速消耗储能。</b>在直道和超车时按住 B。储能槽会迅速见底。",
+      "spine": "<b>切入脊道。</b>中央的发光通道更短也更快。只有抵达时储能越过槽上的刻度线，闸门才会打开；闸门关闭会把你弹出去，速度损失大半。",
+      "barriers": "<b>远离护栏。</b>路肩会拖慢你，撞墙代价惨重。比赛三圈，每圈四个检查点。"
+    }
+  },
+  "settings": {
+    "volume": "主音量",
+    "mute": "全部静音（M）",
+    "music": "音乐",
+    "comfort": "舒适",
+    "shake": "碰撞时镜头震动",
+    "streaks": "速度线",
+    "reduceFlash": "减少闪烁",
+    "highContrast": "高对比度道路与 HUD",
+    "graphics": "画质"
+  },
+  "quality": {
+    "name": {
+      "auto": "自动",
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "status": {
+      "low": "低：无泛光和阴影，城市更稀疏。适合较旧或省电模式的笔记本。",
+      "medium": "中：泛光、车辆阴影和大部分城市。适合大多数笔记本。",
+      "high": "高：画面更清晰，柔和阴影，完整城市和更多路灯。"
+    },
+    "autoChose": "已为此设备自动选择“{level}”。帧率下降时会自动降档。",
+    "fallback2d": "WebGL 不可用，当前运行简化 2D 画面。画质选项需要 3D 画面。"
+  },
+  "records": {
+    "erase": "清除个人纪录",
+    "confirm": "清除此设备上的所有个人纪录？此操作无法撤销。",
+    "confirmYes": "清除",
+    "confirmNo": "保留",
+    "table": {
+      "track": "赛道",
+      "difficulty": "难度",
+      "bestRace": "最佳比赛",
+      "bestLap": "最佳单圈",
+      "bestPlace": "最佳名次",
+      "races": "比赛次数"
+    }
+  },
+  "pause": {
+    "heading": "已暂停",
+    "restart": "重新开始比赛",
+    "quit": "退出到菜单"
+  },
+  "results": {
+    "placeBadge": "第{place}名",
+    "finished": ["你获得第一名", "你获得第二名", "你获得第三名", "你获得第四名"],
+    "trackLine": "{track}，难度：{difficulty}，总用时 {total}",
+    "table": {
+      "pos": "名次",
+      "driver": "车手",
+      "time": "用时",
+      "gap": "差距"
+    },
+    "you": "{name}（你）",
+    "winner": "冠军",
+    "yourLaps": "你的单圈",
+    "lap": "第 {n} 圈",
+    "bestTags": {
+      "race": "比赛用时",
+      "lap": "单圈用时",
+      "place": "完赛名次"
+    },
+    "newBest": "新个人纪录：{list}。你的最快单圈已高亮显示。",
+    "noNewBest": "这次没有新的个人纪录。你的最快单圈已高亮显示。",
+    "raceAgain": "再跑一次 {track}",
+    "nextTrack": "下一条赛道：{track}"
+  },
+  "tutorial": {
+    "heading": "Juno，你的第一夜",
+    "steps": {
+      "drive": "<kbd>W</kbd> 或 <kbd>↑</kbd> 加速，<kbd>S</kbd> 或 <kbd>↓</kbd> 刹车，<kbd>A</kbd> <kbd>D</kbd> 或方向键转向。",
+      "drift": "转弯时按住 <kbd>Shift</kbd> 漂移。漂移会填满储能槽。",
+      "boost": "按住 <kbd>B</kbd> 加速，会消耗储能。",
+      "spine": "中央发光的通道就是<b>脊道</b>。只有储能越过槽上的刻度线，闸门才会打开。"
+    },
+    "ok": "前往菜单"
+  },
+  "fatal": {
+    "heading": "游戏无法启动",
+    "noView": "页面中缺少游戏画面。请刷新重试。",
+    "noCanvas": "此浏览器无法绘制游戏：WebGL 和 Canvas 2D 均不可用。请尝试新版 Chrome、Edge、Firefox 或 Safari。",
+    "failed": "Mystical Western Overdrive 启动失败。请刷新页面；如果问题持续出现，详情见浏览器控制台。"
+  },
+  "world": {
+    "spineOpen": "脊道开启",
+    "spineExit": "脊道出口",
+    "sealedBelow": "储能低于 {pct} 时脊道关闭",
+    "gateSealed": "已关闭，需要 {pct}",
+    "checkpoint": "检查点 {n}",
+    "transitLine": "{name} 轨道交通线",
+    "signWords": {
+      "motel": "汽车旅馆",
+      "diner": "小餐馆",
+      "depot": "车站",
+      "oasis": "绿洲",
+      "assay": "化验所",
+      "livery": "马厩",
+      "saloon": "酒馆",
+      "star": "星辰",
+      "comet": "彗星",
+      "orbit": "轨道",
+      "mesa": "台地",
+      "fuel": "加油",
+      "inn": "客栈"
+    },
+    "signLines": ["通宵营业", "月下客房", "供水加油", "西行末站", "台地线"]
+  }
+}

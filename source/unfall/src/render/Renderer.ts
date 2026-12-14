@@ -1,6 +1,7 @@
 import { COURIER } from '../sim/Courier';
 import type { Billboard, LevelDef, Rect } from '../sim/types';
 import { GROUND_Y, type World } from '../sim/World';
+import { canvasFont, scoped } from '../../../../i18n/src';
 import { PALETTE, cactus as drawCactus, disc, hatchClip, mesa, mix as mixHex, rgba, starfield, stampBorder, stampStar } from '../../../../design/19_mystical-western/primitives.mjs';
 
 export const VIEW_H = 540;
@@ -24,6 +25,7 @@ export const COLORS = {
 };
 
 const SLAB = '"Zilla Slab", Georgia, serif';
+const t = scoped('unfall');
 const reducedMQ = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 
 function rng(seed: number) {
@@ -39,17 +41,20 @@ function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContex
 }
 
 /**
- * Painted sign lettering baked once: slab capitals with a short warm halo (no
+ * Painted sign lettering, baked per district and per language: slab capitals with a short warm halo (no
  * mystical western bloom). `plate` draws a weathered board with a restrained leather-stamp border.
  */
-function mysticalWesternText(text: string, size: number, color: string, plate = false): HTMLCanvasElement {
-  const font = `700 ${size}px ${SLAB}`;
+function mysticalWesternText(text: string, size: number, color: string, plate = false, maxAspect = Infinity): HTMLCanvasElement {
+  const font = `700 ${size}px ${canvasFont(SLAB)}`;
   const [, mg] = canvas(4, 4);
   mg.font = font;
   const spacing = Math.round(size * 0.08);
   const tw = mg.measureText(text).width + spacing * text.length;
   const pad = size * 0.9;
-  const [c, g] = canvas(tw + pad * 2, size + pad * 2);
+  // Translated lettering can be longer than the board it hangs on: grow the plate's height
+  // instead of letting the fixed-size sign squash the letters (the English boards never need it).
+  const cw = tw + pad * 2;
+  const [c, g] = canvas(cw, Math.max(size + pad * 2, cw / maxAspect));
   if (plate) {
     const x = pad * 0.55, y = pad * 0.55, w = c.width - pad * 1.1, h = c.height - pad * 1.1;
     g.fillStyle = PALETTE.umber;
@@ -155,10 +160,17 @@ export class Renderer {
     this.level = def;
     this.far = this.mesaLayer(def.seed);
     this.mid = this.town(def.seed * 7 + 3, 2400);
+    this.bakeLettering();
+  }
+
+  /** Bakes the painted lettering of the current district in the active language (re-run on language change). */
+  bakeLettering(): void {
+    const def = this.level;
+    if (!def) return;
     const tone = (c: Billboard['color']) => (c === 'coral' ? COLORS.coral : c === 'ice' ? COLORS.ice : COLORS.amber);
-    this.billboards = (def.billboards ?? []).map((b) => ({ b, img: mysticalWesternText(b.text, b.size ?? 28, tone(b.color)) }));
-    this.signImgs = (def.signs ?? []).map((s) => mysticalWesternText(s.text, Math.min(s.h * 0.62, 30), PALETTE.blush, true));
-    this.goalImg = mysticalWesternText(def.final ? 'LIGHTHOUSE' : 'ONWARD', def.final ? 26 : 18, COLORS.amber);
+    this.billboards = (def.billboards ?? []).map((b) => ({ b, img: mysticalWesternText(b.literal ? b.text : t(b.text), b.size ?? 28, tone(b.color)) }));
+    this.signImgs = (def.signs ?? []).map((s) => mysticalWesternText(t(s.text), Math.min(s.h * 0.62, 30), PALETTE.blush, true, ((s.w + 12) / (s.h + 12)) * 1.25));
+    this.goalImg = mysticalWesternText(t(def.final ? 'world.goalFinal' : 'world.goalOnward'), def.final ? 26 : 18, COLORS.amber);
   }
 
   /** Far layer: a low engraved mesa horizon with one or two saguaros for scale. */
@@ -653,7 +665,7 @@ export class Renderer {
     if (c.waiting && !c.won) {
       const a = 0.5 + 0.5 * Math.sin(world.time * 5);
       g.fillStyle = rgba(PALETTE.bone, 0.5 + 0.5 * a);
-      g.font = `700 13px ${SLAB}`;
+      g.font = `700 13px ${canvasFont(SLAB)}`;
       g.textAlign = 'center';
       g.fillText('…', x, y - 42);
     }

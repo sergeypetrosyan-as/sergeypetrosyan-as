@@ -1,0 +1,49 @@
+{
+  "how": "Toca bajo el tramo para poner o quitar pilares y luego envía la carreta. Ningún tramo de tablones puede superar el límite de su carga, y los pilares son pocos. Las marcas de roca prohíben algunos puntos.",
+  "controls": [
+    {
+      "keys": [
+        "Tocar punto",
+        "← →",
+        "Espacio"
+      ],
+      "action": "Poner o quitar un pilar"
+    },
+    {
+      "keys": [
+        "Botón",
+        "Intro"
+      ],
+      "action": "Enviar la carreta"
+    }
+  ],
+  "hud": {
+    "span": "Tramo",
+    "pillars": "Pilares",
+    "collapses": "Derrumbes"
+  },
+  "game": {
+    "pillar": "Pilar",
+    "send": "Enviar la carreta",
+    "gapLimit": "Límite de hueco {max}: ningún tramo de tablones puede ser más largo.",
+    "rock": "Ahí hay roca maciza: no cabe ningún pilar.",
+    "noPillars": {
+      "one": "Solo tienes {count} pilar. Quita uno primero.",
+      "many": "Solo tienes {count} de pilares. Quita uno primero.",
+      "other": "Solo tienes {count} pilares. Quita uno primero."
+    },
+    "rolls": "La carreta avanza…",
+    "snap": "¡Crac! Un tramo de {run} supera el límite de {max}.",
+    "crossed": "¡Cruzado! Un tramo más ancho con una carga más pesada.",
+    "tons": "{w} t",
+    "wagonLoad": "Carga de la carreta: {w} t",
+    "winTitle": "Todos los tramos cruzados",
+    "winSummary": {
+      "one": "Cuatro puentes aguantaron con {count} derrumbe.",
+      "many": "Cuatro puentes aguantaron con {count} de derrumbes.",
+      "other": "Cuatro puentes aguantaron con {count} derrumbes."
+    },
+    "loseTitle": "Gana el desfiladero",
+    "loseSummary": "Tres derrumbes en el tramo {span}."
+  }
+}

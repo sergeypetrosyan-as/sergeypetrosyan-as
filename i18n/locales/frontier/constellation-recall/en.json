@@ -1,0 +1,42 @@
+{
+  "how": "A figure glows among the stars for a few seconds, its stars numbered in order. When it fades, tap those same stars in the same order. Three wrong taps end the night.",
+  "controls": [
+    {
+      "keys": [
+        "Tap",
+        "Click",
+        "Enter"
+      ],
+      "action": "Pick a star"
+    },
+    {
+      "keys": [
+        "I remember it"
+      ],
+      "action": "End the preview early"
+    }
+  ],
+  "hud": {
+    "night": "Night",
+    "lives": "Lives"
+  },
+  "game": {
+    "fieldAria": "Star field",
+    "ready": "I remember it",
+    "memorise": "Memorise the glowing figure and the order of its stars.",
+    "recall": {
+      "one": "Tap the {count} star in the same order.",
+      "other": "Tap the {count} stars in the same order."
+    },
+    "whole": "The figure is whole.",
+    "wrong": "That is not star {n} of the figure.",
+    "starAria": "Star {n}",
+    "loseTitle": "The figure fades",
+    "loseDetail": "You lost the shape on night {night}.",
+    "winTitle": "Every figure recalled",
+    "winDetail": {
+      "one": "All {rounds} constellations redrawn with {count} life left.",
+      "other": "All {rounds} constellations redrawn with {count} lives left."
+    }
+  }
+}

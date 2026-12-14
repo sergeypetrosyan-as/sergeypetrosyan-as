@@ -1,0 +1,35 @@
+{
+  "how": "Bir feneri ve dört komşusunu sönük ile yanık arasında değiştirmek için fenere dokun. Tıklamaların bitmeden bütün fenerleri yak. Geri almak ücretsiz.",
+  "controls": [
+    {
+      "keys": [
+        "Fenere dokun"
+      ],
+      "action": "Onu ve komşularını değiştir"
+    },
+    {
+      "keys": [
+        "Geri al"
+      ],
+      "action": "Son tıklamayı geri al"
+    }
+  ],
+  "hud": {
+    "level": "Seviye",
+    "clicksLeft": "Kalan tıklama",
+    "lit": "Yanan"
+  },
+  "game": {
+    "undo": "Son tıklamayı geri al",
+    "note": "Bir tıklama o feneri ve üstündeki, altındaki ve yanlarındaki fenerleri değiştirir. Hedef: hepsi yanık ✦.",
+    "lanternLit": "Fener {col},{row}, yanık",
+    "lanternDark": "Fener {col},{row}, sönük",
+    "winTitle": "Bütün fenerler yandı",
+    "winSummary": {
+      "one": "Sıra tamam, son tahtada {count} tıklama arttı.",
+      "other": "Sıra tamam, son tahtada {count} tıklama arttı."
+    },
+    "loseTitle": "Tıklama kalmadı",
+    "loseSummary": "Fenerler karanlık kaldı. Geri al ve başka bir tıklama dizisi dene."
+  }
+}

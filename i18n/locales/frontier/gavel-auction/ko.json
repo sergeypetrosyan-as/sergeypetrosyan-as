@@ -1,0 +1,54 @@
+{
+  "how": "각 경매품에는 당신에게 얼마의 가치가 있는지 표시됩니다. 비공개 입찰가를 정해 제출하세요. 최고 입찰가가 경매품을 가져가고, 당신은 가치에서 입찰가를 뺀 만큼을 챙깁니다. 경쟁자들은 저마다 숨은 배짱대로 입찰하니 공개될 때마다 배우세요. 여덟 개의 경매품을 가장 큰 이익으로 마치세요.",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "입찰가를 5 또는 10씩 조정"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "Enter"
+      ],
+      "action": "올리기 / 내리기, 입찰하기"
+    }
+  ],
+  "hud": {
+    "lot": "경매품",
+    "profit": "내 이익",
+    "cash": "현금"
+  },
+  "lots": {
+    "spurs": "은 박차",
+    "lantern": "놋쇠 랜턴",
+    "saddle": "고급 안장",
+    "rifle": "Winchester 소총",
+    "watch": "금시계",
+    "cloth": "옷감 한 필",
+    "mule": "품평회 우승 노새",
+    "piano": "응접실 피아노"
+  },
+  "game": {
+    "place": "입찰하기",
+    "bidUp": "입찰가 +{n}",
+    "bidDown": "입찰가 −{n}",
+    "lotOf": "경매품 {n}/{total}",
+    "worth": "당신에게 ${worth}의 가치",
+    "paddle": "{n}번 패들",
+    "lotsWon": "낙찰: {n}개",
+    "rivalProfit": "이익: ${n}",
+    "lastBidNone": "최근 입찰: -",
+    "lastBid": "최근 입찰: ${n}",
+    "intro": "가진 돈은 ${cash}. 경매품 가치보다 낮게, 하지만 경쟁자가 낼 금액보다는 높게 입찰하세요.",
+    "youWon": "“{lot}”을(를) ${bid}에 낙찰: +${gain}. 경쟁자 입찰가: ${a}, ${b}, ${c}.",
+    "rivalWon": "{paddle}번 패들이 “{lot}”을(를) ${top}에 가져갔습니다(내 입찰가 ${bid}).",
+    "noSale": "“{lot}”은(는) 유찰되었습니다.",
+    "winTitle": "최고 입찰자",
+    "winSummary": "이익 ${profit}. 최고의 경쟁자는 ${best}.",
+    "loseTitle": "입찰에 밀렸다",
+    "loseMin": "이익 ${profit}. 최소 기준은 ${need}였습니다.",
+    "loseRival": "이익 ${profit}. 하지만 한 경쟁자는 ${best}."
+  }
+}

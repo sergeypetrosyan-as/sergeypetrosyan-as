@@ -33,12 +33,14 @@ export default function balanceMobile(ctx: Ctx): Instance {
     .bm-w{min-width:56px;min-height:52px;border-radius:8px;border:3px solid var(--mw-bone);background:var(--mw-tan);color:var(--mw-ink);font:700 1.3rem var(--mw-font-slab);cursor:pointer}
     .bm-w.sel{border-color:var(--mw-red);box-shadow:0 0 0 3px var(--mw-rose)}
   `);
-  const svg = h('svg', { viewBox: '0 0 360 300', role: 'img', 'aria-label': 'Mobile' });
+  const svg = ctx.bindAttr(h('svg', { viewBox: '0 0 360 300', role: 'img' }), 'aria-label', 'game.mobileAria');
   const tray = h('div', { class: 'bm-tray' });
   const bar = h('div', { class: 'mw-meter' }, h('i'));
   const note = h('p', { class: 'mw-note', role: 'status' });
   ctx.root.append(style, h('div', { class: 'bm' }, svg, tray, bar, note));
 
+  /** Slot label key: side of the pivot, and whether a weight hangs there. */
+  const slotKey = (d: number, hung: boolean) => (d < 0 ? (hung ? 'game.slotLeftHung' : 'game.slotLeft') : hung ? 'game.slotRightHung' : 'game.slotRight');
   function build(): void {
     const counter = (b: number, _a: number, ...kids: unknown[]) => { const e = h('g', null, ...(kids as never[])) as unknown as SVGElement; counters.push([e, b]); return e; };
     counters = [];
@@ -52,7 +54,8 @@ export default function balanceMobile(ctx: Ctx): Instance {
           w == null
             ? h('circle', { cx: 0, cy: 30, r: 20, fill: 'none', stroke: 'var(--mw-rose)', 'stroke-width': 2, 'stroke-dasharray': '4 4' })
             : [h('line', { x1: 0, y1: 0, x2: 0, y2: 18, stroke: 'var(--mw-bone)', 'stroke-width': 2 }), h('rect', { x: -17, y: 18, width: 34, height: 34, rx: 6, fill: 'var(--mw-tan)', stroke: 'var(--mw-bone)', 'stroke-width': 2 }), h('text', { x: 0, y: 42, 'text-anchor': 'middle', fill: 'var(--mw-ink)', 'font-size': 20, 'font-weight': 700 }, weights[w])]),
-        h('circle', { cx: 0, cy: w == null ? 30 : 34, r: 22, fill: 'transparent', 'data-slot': key(b, d), role: 'button', 'aria-label': `Slot ${d < 0 ? 'left' : 'right'} ${Math.abs(d)}${w != null ? `, weight ${weights[w]}` : ''}`, style: 'cursor:pointer', onclick: () => put(b, d) }));
+        ctx.bindAttr(h('circle', { cx: 0, cy: w == null ? 30 : 34, r: 22, fill: 'transparent', 'data-slot': key(b, d), role: 'button', style: 'cursor:pointer', onclick: () => put(b, d) }),
+          'aria-label', slotKey(d, w != null), { d: Math.abs(d), w: w != null ? weights[w] : '' }));
     });
     const barLine = (half: number) => h('line', { x1: -half, y1: 0, x2: half, y2: 0, stroke: 'var(--mw-bone)', 'stroke-width': 6, 'stroke-linecap': 'round' });
     g1 = null; hang = null;
@@ -65,9 +68,10 @@ export default function balanceMobile(ctx: Ctx): Instance {
     }
     svg.replaceChildren(...parts);
     pose();
-    tray.replaceChildren(...weights.flatMap((w, i) => (Object.values(placed).includes(i) ? [] : [h('button', { class: 'bm-w' + (sel === i ? ' sel' : ''), type: 'button', 'data-w': i, 'aria-label': `Weight ${w}`, onclick: () => choose(i) }, w)])));
-    note.textContent = msg;
-    ctx.hud('Mobile', `${lv + 1}/${LEVELS.length}`); ctx.hud('Time', Math.ceil(timeLeft)); ctx.hud('Score', score);
+    tray.replaceChildren(...weights.flatMap((w, i) => (Object.values(placed).includes(i) ? [] : [ctx.bindAttr(h('button', { class: 'bm-w' + (sel === i ? ' sel' : ''), type: 'button', 'data-w': i, onclick: () => choose(i) }, w), 'aria-label', 'game.weightAria', { w })])));
+    // msg is a key ('' = no line); a live text node keeps it translated
+    note.replaceChildren(...(msg ? [ctx.text(msg)] : []));
+    ctx.hud('hud.mobile', `${lv + 1}/${LEVELS.length}`); ctx.hud('hud.time', Math.ceil(timeLeft)); ctx.hud('common:score', score);
   }
   const target = (b: number) => Math.max(-22, Math.min(22, torque(b) * 4));
   function pose(): void {
@@ -85,7 +89,7 @@ export default function balanceMobile(ctx: Ctx): Instance {
       weights = ws; placed = p;
       if (level() && (!sub || sl.some((k) => k.startsWith('1:'))) && (n > 3 || sl.some((k) => Math.abs(+k.split(':')[1]) > 1))) break;
     }
-    solution = placed; placed = {}; sel = -1; lock = 0; angle = [0, 0]; timeLeft = LEVELS[lv].time; msg = 'Tap a weight, then tap a slot. Weight × distance on the left must equal the right.';
+    solution = placed; placed = {}; sel = -1; lock = 0; angle = [0, 0]; timeLeft = LEVELS[lv].time; msg = 'game.intro';
     build();
   }
   function choose(i: number): void { if (ctx.finished || lock) return; sel = sel === i ? -1 : i; ctx.sfx('tap'); build(); }
@@ -95,9 +99,9 @@ export default function balanceMobile(ctx: Ctx): Instance {
     const k = key(b, d);
     if (placed[k] != null) { delete placed[k]; ctx.sfx('tap'); }
     else if (sel >= 0) { placed[k] = sel; sel = -1; ctx.sfx('good'); }
-    else { msg = 'Pick a weight from the tray first.'; build(); return; }
+    else { msg = 'game.pickFirst'; build(); return; }
     msg = ''; build();
-    if (level()) { lock = 1.1; msg = 'Level! The mobile hangs still.'; ctx.sfx('win'); build(); }
+    if (level()) { lock = 1.1; msg = 'game.level'; ctx.sfx('win'); build(); }
   }
   function update(dt: number): void {
     if (ctx.finished) return;
@@ -107,15 +111,15 @@ export default function balanceMobile(ctx: Ctx): Instance {
       lock -= dt;
       if (lock <= 0) {
         score += 300 + Math.round(timeLeft) * 5;
-        if (lv + 1 >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'Hangs level', detail: `All ${LEVELS.length} mobiles balanced.` }); return; }
+        if (lv + 1 >= LEVELS.length) { ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
         lv++; start();
       }
       return;
     }
     const before = Math.ceil(timeLeft); timeLeft -= dt;
-    if (Math.ceil(timeLeft) !== before) ctx.hud('Time', Math.max(0, Math.ceil(timeLeft)));
+    if (Math.ceil(timeLeft) !== before) ctx.hud('hud.time', Math.max(0, Math.ceil(timeLeft)));
     (bar.firstChild as HTMLElement).style.width = `${Math.max(0, (timeLeft / LEVELS[lv].time) * 100)}%`;
-    if (timeLeft <= 0) ctx.finish({ result: 'lose', score, title: 'Crashed to the ground', detail: `Mobile ${lv + 1} was not balanced in time.` });
+    if (timeLeft <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { n: lv + 1 } });
   }
 
   ctx.loop(update, () => {});

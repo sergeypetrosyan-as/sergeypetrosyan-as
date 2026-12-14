@@ -1,0 +1,36 @@
+{
+  "language": {
+    "label": "Язык",
+    "change": "Сменить язык"
+  },
+  "nav": {
+    "arcadeShort": "← Аркада",
+    "backToArcade": "Вернуться в MYSTICAL WESTERN ARCADE",
+    "catalog": "Каталог",
+    "backToCatalog": "Вернуться в каталог"
+  },
+  "actions": {
+    "play": "Играть",
+    "playAgain": "Сыграть ещё",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "restart": "Заново",
+    "settings": "Настройки",
+    "back": "Назад",
+    "close": "Закрыть",
+    "continue": "Продолжить",
+    "done": "Готово",
+    "retry": "Попробовать снова",
+    "next": "Далее"
+  },
+  "sound": {
+    "label": "Звук",
+    "on": "Звук включён",
+    "off": "Звук выключен"
+  },
+  "status": {
+    "loading": "Загрузка…"
+  },
+  "score": "Счёт",
+  "best": "Рекорд"
+}

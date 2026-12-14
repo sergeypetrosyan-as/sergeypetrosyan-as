@@ -1,0 +1,34 @@
+{
+  "how": "点击让秃鹫振翅上升，然后任它下落。从峡谷石针之间的缝隙穿过。穿过十二道缝隙即可通关。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "空格键",
+        "↑"
+      ],
+      "action": "振翅"
+    }
+  ],
+  "hud": {
+    "gaps": "已穿缝隙"
+  },
+  "game": {
+    "flap": "振翅",
+    "tapToFlap": "点击振翅",
+    "crashFloor": {
+      "other": "秃鹫穿过 {count} 道缝隙后撞上了谷底。"
+    },
+    "crashSky": {
+      "other": "秃鹫穿过 {count} 道缝隙后撞上了上方的岩檐。"
+    },
+    "crashNeedle": {
+      "other": "秃鹫穿过 {count} 道缝隙后撞上了石针。"
+    },
+    "winTitle": "穿越峡谷",
+    "winSummary": {
+      "other": "穿过了 {count} 道石针缝隙。"
+    },
+    "loseTitle": "坠落"
+  }
+}

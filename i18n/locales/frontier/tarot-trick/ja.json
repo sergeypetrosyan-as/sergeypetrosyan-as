@@ -1,0 +1,39 @@
+{
+  "how": "各トリックで相手が表向きにカードを出します。手札の1枚で応じ、数字が大きい方が賞品の星を獲得（1は15に勝つ）。9個の星のうち5個取ればそのハンドの勝ち、2ハンド勝てば勝利です。",
+  "controls": [
+    {
+      "keys": [
+        "タップ",
+        "クリック"
+      ],
+      "action": "手札からカードを出す"
+    }
+  ],
+  "hud": {
+    "hand": "ハンド",
+    "stars": "星",
+    "handsWon": "勝ったハンド"
+  },
+  "game": {
+    "prizesAria": "各トリックの賞品",
+    "beats15": "15に勝つ",
+    "world": "世界",
+    "rivalLeads": "相手のリード",
+    "youAnswer": "あなたの応答",
+    "playCard": "{card}を出す",
+    "prompt": {
+      "other": "トリック{trick}：賞品は星{count}個。相手のカードに勝つか、低いカードを捨てて高いカードを温存しよう。"
+    },
+    "youTake": {
+      "other": "{mine}が{rival}に勝利：星{count}個を獲得。"
+    },
+    "rivalTakes": {
+      "other": "{rival}が{mine}に勝利：相手が星{count}個を獲得。"
+    },
+    "winTitle": "運命はあなたに微笑む",
+    "loseTitle": "相手はカードを読んでいた",
+    "summary": {
+      "other": "{count}ハンド中{wins}勝（最終ハンドの星 {me}対{foe}）。"
+    }
+  }
+}

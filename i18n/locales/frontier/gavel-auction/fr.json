@@ -1,0 +1,54 @@
+{
+  "how": "Chaque lot indique ce qu’il vaut pour vous. Fixez une offre sous pli et déposez-la : l’offre la plus haute emporte le lot et vous empochez la valeur moins l’offre. Les rivaux misent selon leur propre cran caché, alors tirez les leçons de chaque révélation. Bouclez les huit lots avec le plus gros bénéfice.",
+  "controls": [
+    {
+      "keys": [
+        "− − + +"
+      ],
+      "action": "Ajuster l’offre de 5 ou 10"
+    },
+    {
+      "keys": [
+        "↑ ↓",
+        "Entrée"
+      ],
+      "action": "Monter / baisser, déposer l’offre"
+    }
+  ],
+  "hud": {
+    "lot": "Lot",
+    "profit": "Votre bénéfice",
+    "cash": "Liquide"
+  },
+  "lots": {
+    "spurs": "Éperons d’argent",
+    "lantern": "Lanterne en laiton",
+    "saddle": "Selle de qualité",
+    "rifle": "Carabine Winchester",
+    "watch": "Montre en or",
+    "cloth": "Coupon de drap",
+    "mule": "Mule primée",
+    "piano": "Piano de salon"
+  },
+  "game": {
+    "place": "Déposer l’offre",
+    "bidUp": "Offre +{n}",
+    "bidDown": "Offre −{n}",
+    "lotOf": "Lot {n} sur {total}",
+    "worth": "Vaut ${worth} pour vous",
+    "paddle": "Pancarte {n}",
+    "lotsWon": "Lots remportés : {n}",
+    "rivalProfit": "Bénéfice : ${n}",
+    "lastBidNone": "Dernière offre : -",
+    "lastBid": "Dernière offre : ${n}",
+    "intro": "Vous avez ${cash}. Misez sous la valeur du lot, mais au-dessus de ce que paieront les rivaux.",
+    "youWon": "Vous remportez « {lot} » pour ${bid} : +${gain}. Offres des rivaux : ${a}, ${b}, ${c}.",
+    "rivalWon": "La pancarte {paddle} a emporté « {lot} » pour ${top} (votre offre : ${bid}).",
+    "noSale": "« {lot} » : pas de vente.",
+    "winTitle": "Meilleur enchérisseur",
+    "winSummary": "Vous avez gagné ${profit} ; le meilleur rival a fait ${best}.",
+    "loseTitle": "Surenchéri",
+    "loseMin": "Vous avez gagné ${profit} ; le minimum était ${need}.",
+    "loseRival": "Vous avez gagné ${profit}, mais un rival a fait ${best}."
+  }
+}

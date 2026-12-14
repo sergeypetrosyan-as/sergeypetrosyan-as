@@ -1,0 +1,39 @@
+{
+  "how": "Balayez ou appuyez à gauche et à droite pour changer de couloir et esquiver les virevoltants. Touchez ou appuyez sur ↑ pour sauter les rochers bas. Atteignez la ville à 2 400 m avec au moins un cœur.",
+  "controls": [
+    {
+      "keys": [
+        "Balayer",
+        "← →",
+        "A D"
+      ],
+      "action": "Changer de couloir"
+    },
+    {
+      "keys": [
+        "Toucher",
+        "↑",
+        "Espace"
+      ],
+      "action": "Sauter un rocher"
+    }
+  ],
+  "hud": {
+    "distance": "Parcours",
+    "hearts": "Cœurs"
+  },
+  "game": {
+    "distValue": "{dist} / {goal} m",
+    "town": "VILLE",
+    "hopMark": "SAUT",
+    "hop": "Sauter",
+    "loseTitle": "Balayé par les virevoltants",
+    "loseDetail": "Vous avez parcouru {dist} m sur {goal} m.",
+    "winTitle": "La ville en vue",
+    "winDetail": {
+      "one": "{goal} m parcourus avec {count} cœur restant. Étoiles : {stars}.",
+      "many": "{goal} m parcourus avec {count} cœurs restants. Étoiles : {stars}.",
+      "other": "{goal} m parcourus avec {count} cœurs restants. Étoiles : {stars}."
+    }
+  }
+}

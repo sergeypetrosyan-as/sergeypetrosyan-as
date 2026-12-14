@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "title": "BLACKOUT PROTOCOL",
+    "description": "BLACKOUT PROTOCOL: yukarıdan bakışlı 3D bir gizlilik ve hackleme oyunu. Fenerleri ve görüş konilerini oku, enerjini kamera döngülerine, yemlere ve lazer kesmeye harca, görünmeden tahliye ol."
+  },
+  "a11y": {
+    "view": "BLACKOUT PROTOCOL oyun alanı",
+    "view3d": "BLACKOUT PROTOCOL 3D oyun alanı",
+    "objectives": "Hedefler",
+    "kit": "Sızma kiti",
+    "facilityAlert": "Tesis alarmı",
+    "energy": "Enerji",
+    "visibility": "Görünürlük",
+    "touchControls": "Dokunmatik kontroller",
+    "moveUp": "Yukarı",
+    "moveDown": "Aşağı",
+    "moveLeft": "Sola",
+    "moveRight": "Sağa",
+    "terminalDialog": "Terminale sızma",
+    "ratingValue": "Derece {rating}",
+    "objectiveDone": "{label}, tamamlandı",
+    "objectiveUpdated": "Hedef güncellendi",
+    "missionButton": "{name}, {status}. Brifingi aç.",
+    "missionButtonBest": "{name}, {status}, en iyi derece {rating}. Brifingi aç.",
+    "missionLocked": "kilitli"
+  },
+  "title": {
+    "tagline": "Işıkları kes. Karanlık senin.",
+    "continue": "Göreve devam et",
+    "continueFrom": "“{mission}” görevine kontrol noktasından devam et",
+    "missions": "Görev seçimi",
+    "help": "Nasıl oynanır",
+    "controls": "WASD veya ok tuşlarıyla hareket et, sinsice ilerlemek için Shift'i basılı tut, etkileşim için E, hacklemek için Space. Esc duraklatır, M sesi kapatır."
+  },
+  "missionSelect": {
+    "title": "Dosyalar",
+    "back": "Ana ekrana dön",
+    "file": "Dosya {n}",
+    "locked": "Kilitli. Önce {n}. dosyayı bitir.",
+    "notCleared": "Henüz tamamlanmadı",
+    "best": "{score} puan, {time}"
+  },
+  "briefing": {
+    "fileOf": "Dosya {n} / {total}, {place}",
+    "handler": "Yönetici Marrow, ajan",
+    "nameWithheld": "isim gizli",
+    "par": "Hedef süre {time}",
+    "objectives": "Hedefler",
+    "fieldNotes": "Saha notları",
+    "start": "Göreve başla",
+    "back": "Görevlere dön"
+  },
+  "hud": {
+    "file": "Dosya {n}",
+    "par": "hedef",
+    "facility": "Tesis",
+    "alert": {
+      "calm": "Sakin",
+      "caution": "Dikkat",
+      "danger": "Tehlike",
+      "lockdown": "Kilitlenme"
+    },
+    "cell": "Şarj",
+    "light": "Işık",
+    "link": "Sinyal",
+    "lightHidden": "Gizli",
+    "lightShadow": "Gölge",
+    "lightLit": "Işıkta",
+    "vis": {
+      "inLocker": "Dolapta",
+      "litWalking": "Işıkta, yürüyor",
+      "litSneaking": "Işıkta, sinsice",
+      "shadowWalking": "Gölgede, yürüyor",
+      "shadowSneaking": "Gölgede, sinsice"
+    },
+    "noDevice": "Menzilde cihaz yok",
+    "distance": {
+      "one": "{dist} kare",
+      "other": "{dist} kare"
+    },
+    "moreDevices": "{count} tane daha",
+    "need": "Gereken {cost}",
+    "actionCost": "{action}: {cost}",
+    "decoyCost": "Yem: {cost}",
+    "keys": "<kbd>Tab</kbd> sonraki cihaz <kbd>Space</kbd> hackle <kbd>F</kbd> yem <kbd>Z</kbd> basılı tut: plan",
+    "liftCloses": "Asansör kapanıyor"
+  },
+  "devices": {
+    "camera": "Kamera",
+    "door": "Kapı",
+    "laserGrid": "Lazer ızgarası"
+  },
+  "hacks": {
+    "loopCamera": "Kamerayı döngüle",
+    "unlockDoor": "Kapıyı aç",
+    "lockDoor": "Kapıyı kilitle",
+    "cutGrid": "Izgarayı kes"
+  },
+  "touch": {
+    "use": "Kullan",
+    "hack": "Hackle",
+    "nextDevice": "Sonraki",
+    "decoy": "Yem",
+    "sneak": "Sinsice"
+  },
+  "puzzle": {
+    "title": "Terminal {id}: {label}",
+    "plateTitle": "Terminal {id}",
+    "memorise": "Diziyi ezberle",
+    "repeat": "Tekrarla: {done} / {total}",
+    "granted": "Erişim verildi",
+    "intrusion": "Sızma tespit edildi",
+    "hint": "Ok tuşları veya WASD ile tekrarla. Esc veya E cezasız çıkar. Yanlış tuş terminali kilitler ve alarmı tetikler.",
+    "hiddenCell": "gizli",
+    "dir": {
+      "up": "Yukarı",
+      "right": "Sağ",
+      "down": "Aşağı",
+      "left": "Sol"
+    },
+    "plate": {
+      "complete": "Tamamlandı",
+      "locked": "Kilitli {secs} sn",
+      "open": "Oturum açık",
+      "standby": "Beklemede"
+    }
+  },
+  "terminals": {
+    "manifestDownload": "Manifesto indirme",
+    "westDoorOverride": "Batı kapısı geçersiz kılma",
+    "auditLogCopy": "Denetim kaydı kopyası",
+    "relay": "Röle {id}",
+    "corePurge": "Çekirdek temizleme"
+  },
+  "items": {
+    "energyCell": "Enerji hücresi",
+    "keycardRed": "Kırmızı anahtar kart",
+    "keycardBlue": "Mavi anahtar kart",
+    "keycardYellow": "Sarı anahtar kart",
+    "shardAlpha": "ALPHA parçası",
+    "shardBeta": "BETA parçası",
+    "rootKey": "Kök anahtar",
+    "data": "Veri"
+  },
+  "world": {
+    "loopTimer": "DÖNGÜ {secs}",
+    "offline": "KAPALI",
+    "looped": "Döngüde {secs} sn",
+    "offlineLabel": "Kapalı"
+  },
+  "toasts": {
+    "infiltrate": "Sız. Karanlıkta kal.",
+    "restarted": "Kontrol noktasından yeniden başlatıldı",
+    "retryPenalty": "Yeniden deneme: ceza uygulandı",
+    "objectiveDone": "Hedef tamamlandı: {label}",
+    "notEnoughEnergy": "Yetersiz enerji (gereken {cost})",
+    "noDevice": "Menzilde cihaz yok",
+    "outOfRange": "Hedef menzil dışında",
+    "feedAlreadyLooped": "Görüntü zaten döngüde",
+    "cameraLooped": {
+      "one": "Kamera döngüde: {count} saniye kör",
+      "other": "Kamera döngüde: {count} saniye kör"
+    },
+    "doorObstructed": "Kapının önü kapalı",
+    "doorLocked": "Kapı kilitlendi",
+    "doorUnlocked": "Kapının kilidi açıldı",
+    "gridAlreadyDown": "Izgara zaten kapalı",
+    "gridCut": {
+      "one": "Izgara {count} saniyeliğine kesildi. Alarm yankısı gönderildi",
+      "other": "Izgara {count} saniyeliğine kesildi. Alarm yankısı gönderildi"
+    },
+    "decoyActive": "Yem zaten aktif",
+    "decoyDeployed": {
+      "one": "Yem atıldı: {count} saniye",
+      "other": "Yem atıldı: {count} saniye"
+    },
+    "hiddenInLocker": "Dolapta saklandın",
+    "terminalDone": "Terminal zaten tamamlandı",
+    "terminalLockedOut": {
+      "one": "Terminal kilitlendi ({count} saniye)",
+      "other": "Terminal kilitlendi ({count} saniye)"
+    },
+    "accessDenied": "Erişim reddedildi. Hâlâ gereken: {list}",
+    "nothingHere": "Etkileşime girilecek bir şey yok",
+    "purgeRunning": "Temizleme başladı, ışıklar söndü. Asansöre ulaş",
+    "doorUnlockedByTerminal": "Terminal kapının kilidini açtı",
+    "terminalComplete": "{label}: tamamlandı",
+    "intrusionLockedOut": "Sızma tespit edildi. Terminal kilitlendi",
+    "needsKeycard": {
+      "red": "Kilitli. Kırmızı anahtar kart ya da hack gerekli",
+      "blue": "Kilitli. Mavi anahtar kart ya da hack gerekli",
+      "yellow": "Kilitli. Sarı anahtar kart ya da hack gerekli"
+    },
+    "lockedNoCard": "Kilitli. Hackle ya da başka yol bul",
+    "laserTripped": "Lazer tetiklendi. Alarm",
+    "energyCell": "Enerji hücresi +{amount}",
+    "itemAcquired": "Alındı: {item}",
+    "itemSecured": "Ele geçirildi: {item}",
+    "checkpointSaved": "Kontrol noktası kaydedildi",
+    "cameraSpotted": "Bir kamera seni gördü"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "volume": "Ses düzeyi",
+    "mute": "Sesi kapat (M)",
+    "colorblind": "Renk körlüğüne uygun tespit renkleri",
+    "colorblindNote": "Kemik rengi, pembe ve kırmızı farklı parlaklıkta, her zaman desenli",
+    "cones": "Görüş konilerini göster",
+    "conesNote": "Fenerler, simgeler ve şüphe çubukları görünür kalır",
+    "reduceMotion": "Hareketi ve titremeyi azalt",
+    "difficulty": "Zorluk",
+    "diffEasy": "Kolay: daha yavaş tespit, daha hızlı enerji",
+    "diffNormal": "Normal",
+    "diffHard": "Zor: daha hızlı tespit, daha uzun bulmacalar",
+    "quality": "Grafik kalitesi",
+    "qualityAuto": "Otomatik",
+    "qualityAutoDetected": "Otomatik ({tier} algılandı)",
+    "qualityLow": "Düşük",
+    "qualityMedium": "Orta",
+    "qualityHigh": "Yüksek",
+    "qualityNote": "Çözünürlük, gölgeler, parlama ve pus",
+    "quality2d": "2D taktik görünüm kullanılıyor, bu ayarın etkisi yok",
+    "language": "Dil"
+  },
+  "help": {
+    "title": "Nasıl oynanır",
+    "controls": "Kontroller",
+    "keyMove": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> veya ok tuşları",
+    "move": "Hareket",
+    "keySneak": "<kbd>Shift</kbd> veya <kbd>C</kbd> basılı",
+    "sneak": "Sinsice ilerle: daha yavaş, neredeyse sessiz, seni daha kısa mesafeden görürler",
+    "interact": "Etkileşim: terminal, dolap (gir ve çık)",
+    "keyNext": "<kbd>Tab</kbd> veya <kbd>Q</kbd>",
+    "next": "Menzildeki sonraki hacklenebilir cihaz",
+    "keyHack": "<kbd>Space</kbd>, <kbd>H</kbd> veya <kbd>Enter</kbd>",
+    "hack": "Seçili cihazı hackle",
+    "decoy": "Önüne bir yem bırak",
+    "keyZoom": "<kbd>Z</kbd> basılı",
+    "zoom": "Rota planlamak için uzaklaştır",
+    "keyPause": "<kbd>Esc</kbd> veya <kbd>P</kbd>",
+    "pause": "Duraklat (Esc terminal bulmacasından çıkar)",
+    "mute": "Sesi kapat",
+    "rulesTitle": "Karanlığın kuralları",
+    "rules": [
+      "Muhafızlar seni yalnızca fener konilerinin içinde ve açık bir görüş hattında görür. Duvarlar, dolaplar ve kapalı kapılar görüşü keser. Kameralar da aynı şekilde çalışır.",
+      "Aydınlatılmamış zemin (kabartmalı sac, tavan ışığı yok) görüş mesafesini yüzde 40'a indirir; sinsice ilerlemek onu dörtte bir daha kısaltır. Dolaplar seni tamamen gizler, yeter ki bir muhafız içine girerken görmesin.",
+      "Muhafızın üstündeki çubuk seni gördükçe dolar; beyaz çentik şüphelendiği noktadır. Soru işaretli üçgen: şüpheleniyor. Ünlemli baklava: alarmda ve peşinde. Üç noktalı halka: 15 saniye boyunca arıyor.",
+      "Ayaklarının altındaki halka ne kadar görünür olduğunu gösterir: ışıktayken düz ve ışınlı, karanlıktayken kesik çizgili.",
+      "Enerji hackleri besler: kamerayı döngüle (35), kapıyı kilitle veya aç (15), yem bırak (20), lazer ızgarasını kes (30). Hacklemeden geçen bir saniyenin ardından dolmaya başlar.",
+      "Terminaller bir diziyi ezberden tekrarlamanı ister. Yanlış tuş terminali kilitler ve alarmı tetikler. Tüm hedefleri topla, sonra tahliye noktasına ulaş."
+    ],
+    "back": "Ana ekrana dön"
+  },
+  "pause": {
+    "title": "Duraklatıldı",
+    "checkpoint": "Kontrol noktasından başla",
+    "restart": "Görevi yeniden başlat",
+    "quit": "Görev seçimine çık"
+  },
+  "compromised": {
+    "title": "Deşifre oldun",
+    "caught": "Bir muhafız seni yakaladı. Son kontrol noktasından yeniden başlatılıyor.",
+    "lockdown": "Tesis alarmı 100'e ulaştı ve bina kilitlendi. Son kontrol noktasından yeniden başlatılıyor.",
+    "timeout": "Sen asansöre ulaşamadan kilitlenme tamamlandı. Son kontrol noktasından yeniden başlatılıyor."
+  },
+  "results": {
+    "report": "Görev sonrası rapor",
+    "time": "Süre",
+    "timeValue": "{time}  (hedef {par})",
+    "peakAlert": "En yüksek alarm",
+    "spotted": "Görülme sayısı",
+    "alarms": "Alarmlar",
+    "hacks": "Kullanılan hackler",
+    "retries": "Tekrar denemeler",
+    "score": "Puan",
+    "bestOnFile": "rekor",
+    "approach": "Tespit edilen tarz:",
+    "next": "Sonraki görev",
+    "closingNote": "Kapanış notunu oku",
+    "replay": "Görevi tekrar oyna",
+    "missionSelect": "Görev seçimi",
+    "tags": {
+      "ghost": "Hayalet",
+      "hacker": "Korsan",
+      "decoyArtist": "Yem ustası",
+      "lockpicker": "Kilit ustası",
+      "shadowWalker": "Gölge yürüyüşçüsü",
+      "loud": "Gürültücü",
+      "improviser": "Doğaçlamacı"
+    }
+  },
+  "epilogue": {
+    "stamp": "Carrow Reach, 03:12",
+    "closingNote": "Kapanış notu",
+    "title": "Şebeke kör",
+    "body": "Bölgedeki bütün ışıklar söndü ve WARDEN sustu. Bir geceliğine Carrow Reach karanlıkta. Marrow kanaldan tek bir kelime gönderiyor: “Kaç.”",
+    "complete": "Kampanya tamamlandı. Derecelerini yükseltmek için görevleri tekrar oyna ya da Zor seviyeyi dene."
+  },
+  "error": {
+    "title": "Sinyal kayboldu",
+    "body": "Simülasyonda bir şeyler ters gitti. İlerlemen kaydedildi.",
+    "back": "Ana ekrana dön"
+  },
+  "notices": {
+    "contextLost": "Grafik bağlamı kayboldu. 3D görünüm geri yüklenmeye çalışılıyor.",
+    "fallback2d": "Grafik sürücüsü sıfırlandıktan sonra 3D görünüm geri yüklenemedi, bu yüzden oyun 2D taktik görünüme geçti.",
+    "noWebgl": "Bu tarayıcıda WebGL kullanılamıyor, bu yüzden oyun 2D taktik görünümü gösteriyor. Kurallar aynı."
+  },
+  "missions": {
+    "coldEntry": {
+      "name": "Soğuk Giriş",
+      "subtitle": "Halcyon Yük Deposu",
+      "briefing": [
+        "Marrow: “Karanlığa hoş geldin, Null. Depo, bölgelere bastırma donanımı gönderiyor ve her sandığı tek bir manifestoya kaydediyor.”",
+        "Manifesto bir kasa dairesi terminalinde duruyor. Kasa kapısı kırmızı anahtar kartla kilitli. İki muhafız, bir kamera. Burada seni daha önce kimse görmedi. Öyle kalsın."
+      ],
+      "hints": [
+        "Gölgeli kareler muhafızın görüşünü yüzde 40'a indirir. Sinsice ilerlemek onu daha da kısaltır.",
+        "Kasa kapısı ofisteki kırmızı anahtar kartla açılabilir ya da 15 enerjiyle hacklenebilir.",
+        "Koridor kamerası döngülenebilir (35 enerji) ya da gölgeli bölümden sinsice geçerek atlatılabilir."
+      ],
+      "objectives": {
+        "manifest": "Sevkiyat manifestosunu indir (kasa terminali)",
+        "extract": "Tahliye iskelesine ulaş"
+      }
+    },
+    "lattice": {
+      "name": "Kafes",
+      "subtitle": "Vantage Kulesi, sunucu katı",
+      "briefing": [
+        "Marrow: “WARDEN devriye çizelgelerini iki bellek parçasında tutuyor. Alpha doğuda, Beta merkezi sunucu odasında. İki oda da lazer kafeslerin arkasında.”",
+        "Doğu kafesi titreşiyor. Merkezdeki titreşmiyor. Bir ızgarayı kesersen alarm yankısı muhafızları kontrol koridoruna çeker. Enerjini planla."
+      ],
+      "hints": [
+        "Titreşen bir ızgaradan kapalı olduğu anda bedavaya geçilebilir. Işın yalnızca bir ışın karesinin içinde durursan tetiklenir.",
+        "Batı sunucu odasındaki terminal, merkezi odaya açılan kilitli kapıyı açar: giriş ya da çıkış için alternatif bir yol.",
+        "Izgara kesmek 5 saniye sürer ve koridoru uyarır. İçeri girmeden önce merkezi odadaki kamerayı döngüle."
+      ],
+      "objectives": {
+        "shardA": "ALPHA parçasını al (doğu sunucu odası)",
+        "shardB": "BETA parçasını al (merkezi sunucu odası)",
+        "extract": "Batı tahliye asansörüne ulaş"
+      }
+    },
+    "glassArchive": {
+      "name": "Cam Arşiv",
+      "subtitle": "Meridian Records arşivi",
+      "briefing": [
+        "Marrow: “Halcyon'u kesintilere bağlayan denetim kaydı arşiv kanadında. İki anahtar karta ihtiyacın var: idari ofisten kırmızı, güvenlik merkezinden mavi.”",
+        "Güvenlik merkezi titreşen bir lazer şeridiyle bölünmüş. Atriyumu, yerinden hiç ayrılmayan bir adam bekliyor. Bakım koridorunu kullan ya da ona bakacak bir şey ver."
+      ],
+      "hints": [
+        "Kırmızı kart güvenlik merkezinin kapısını açar. Mavi kart, merkezdeki muhafızın kuzeyinde, titreşen lazer şeridinin ardında.",
+        "Arkandan bir kapıyı kilitlemek devriyeyi dışarıda bırakır. Dolaplar seni tamamen gizler, ama bir muhafız içine girerken görürse işe yaramaz.",
+        "Denetim terminalinin süresi daha kısa. Diziyi izle, sonra tereddüt etmeden tekrarla."
+      ],
+      "objectives": {
+        "card_red": "Kırmızı anahtar kartı al (idari ofis)",
+        "card_blue": "Mavi anahtar kartı al (güvenlik merkezi)",
+        "audit": "Denetim kaydını kopyala (arşiv terminali)",
+        "extract": "İskele asansörüne ulaş"
+      }
+    },
+    "blackout": {
+      "name": "Karartma",
+      "subtitle": "Prometheus Çekirdeği",
+      "briefing": [
+        "Marrow: “İşte geldik. WARDEN'ın zihni Prometheus Çekirdeği'nde yaşıyor. Kuzey kasasından kök anahtarı al, üç röle terminalini uyandır, sonra çekirdeği temizle.”",
+        "Temizleme bölgedeki bütün ışıkları söndürür ve 40 saniyelik bir kilitlenme başlatır. Bütün muhafızlar çekirdeğe koşacak. Çekirdekle asansör arasında tek bir kapı var. Arkandan kilitle."
+      ],
+      "hints": [
+        "Kuzeybatı kanadındaki R1 rölesi kasaya açılan bir yan kapıyı açar, böylece lazerli girişi atlayabilirsin.",
+        "Anahtar ve üç rölenin hepsi tamamlanana kadar çekirdek terminali seni reddeder.",
+        "Temizlemeden sonra yürü, sinsice ilerleme: her kare gölgede ve kameralar ölü. Asansör kapısını arkandan kilitle (15 enerji)."
+      ],
+      "objectives": {
+        "key": "Kök anahtarı al (kuzey kasası)",
+        "r1": "R1 rölesini etkinleştir (kuzeybatı kanadı)",
+        "r2": "R2 rölesini etkinleştir (kuzeydoğu kanadı)",
+        "r3": "R3 rölesini etkinleştir (güneybatı kanadı)",
+        "purge": "Çekirdeği temizle (merkezi terminal)",
+        "extract": "Kilitlenme bitmeden çatı asansörüne ulaş"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "how": "Trascina sulla mappa per disegnare qualche sporgenza, poi tocca Versa la sabbia. La sabbia scivola lungo i tuoi pendii: guida abbastanza granelli in ogni coppa per riempirne l’indicatore. Tre livelli.",
+  "controls": [
+    {
+      "keys": [
+        "Trascina"
+      ],
+      "action": "Disegna una sporgenza"
+    },
+    {
+      "keys": [
+        "Spazio"
+      ],
+      "action": "Versa la sabbia"
+    },
+    {
+      "keys": [
+        "Z"
+      ],
+      "action": "Annulla l’ultima sporgenza"
+    }
+  ],
+  "hud": {
+    "level": "Livello",
+    "ledgesLeft": "Sporgenze rimaste",
+    "perCup": "Per coppa"
+  },
+  "pad": {
+    "undo": "Annulla sporgenza",
+    "release": "Versa la sabbia"
+  },
+  "game": {
+    "drawHint": "Trascina sulla mappa per disegnare sporgenze, poi versa la sabbia.",
+    "running": "La sabbia scorre…",
+    "nextLevel": "Coppe piene. Livello successivo…",
+    "winTitle": "Tutte le coppe sono piene",
+    "winDetail": {
+      "one": "Tutti i {levels} livelli riempiti con {count} sporgenza avanzata.",
+      "many": "Tutti i {levels} livelli riempiti con {count} sporgenze avanzate.",
+      "other": "Tutti i {levels} livelli riempiti con {count} sporgenze avanzate."
+    },
+    "loseTitle": "La sabbia è scivolata via",
+    "loseDetail": "Livello {level}: le coppe avevano {counts} granelli su {quota} ciascuna."
+  }
+}

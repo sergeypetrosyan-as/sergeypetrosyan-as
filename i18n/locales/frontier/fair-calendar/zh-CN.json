@@ -1,0 +1,40 @@
+{
+  "how": "点击集市活动，把它们留在日程上。时间重叠的活动不能同时保留。达到价值指标后，确定你的日程。",
+  "controls": [
+    {
+      "keys": [
+        "点击",
+        "鼠标单击"
+      ],
+      "action": "保留或移除活动"
+    },
+    {
+      "keys": [
+        "确定"
+      ],
+      "action": "提交日程"
+    }
+  ],
+  "hud": {
+    "fair": "集市",
+    "value": "价值",
+    "quota": "指标",
+    "badLocks": "剩余失误"
+  },
+  "game": {
+    "lock": "确定日程",
+    "event": "活动 {ev}，第 {from} 至 {to} 天，价值 {value}",
+    "eventKept": "活动 {ev}，第 {from} 至 {to} 天，价值 {value}，已保留",
+    "eventClash": "活动 {ev}，第 {from} 至 {to} 天，价值 {value}，有冲突",
+    "total": "价值 {value} / 指标 {quota}",
+    "hint": "点击活动将其保留。时间重叠的活动不能同时保留。",
+    "collides": "{a} 与 {b} 时间冲突。请先移除 {b}。",
+    "short": "只有 {value}，指标是 {quota}。换掉一些活动，在不重叠的前提下提高价值。",
+    "winTitle": "集市办得顺风顺水",
+    "winDetail": {
+      "other": "你达成了全部指标，还剩 {count} 次失误机会。"
+    },
+    "loseTitle": "集市办砸了",
+    "loseDetail": "第 {fair} 场集市：最佳日程价值 {best}；你只达到 {value}。"
+  }
+}

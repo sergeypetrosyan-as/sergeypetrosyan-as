@@ -1,0 +1,46 @@
+{
+  "how": "Arrastra la palanca (o pulsa ↑ y ↓) para ajustar el caudal de la bomba y que el tanque se mantenga en la franja segura mientras la demanda del pueblo sube y baja. Vigila el pronóstico y aguanta tres días.",
+  "controls": [
+    {
+      "keys": [
+        "Arrastrar la palanca",
+        "↑ ↓"
+      ],
+      "action": "Bomba más rápida o más lenta"
+    }
+  ],
+  "hud": {
+    "day": "Día",
+    "tank": "Tanque"
+  },
+  "game": {
+    "full": "LLENO",
+    "safe": "SEGURO",
+    "empty": "VACÍO",
+    "pressure": "PRESIÓN",
+    "forecast": "DEMANDA DEL PUEBLO (próximos {secs} s)",
+    "now": "ahora",
+    "demand": "demanda",
+    "yourPump": "tu bomba",
+    "rate": "Caudal {rate}",
+    "leverHint": "Arrastra la palanca o pulsa ↑ ↓",
+    "dayN": "Día {day}",
+    "slower": "Más lento",
+    "faster": "Más rápido",
+    "dryTitle": "El tanque se secó",
+    "overflowTitle": "El tanque se desbordó",
+    "burstTitle": "La presión reventó una tubería",
+    "thirsty": {
+      "one": "El pueblo se quedó sin agua el día {day}, en el segundo {count}.",
+      "many": "El pueblo se quedó sin agua el día {day}, en el segundo {count}.",
+      "other": "El pueblo se quedó sin agua el día {day}, en el segundo {count}."
+    },
+    "flooded": {
+      "one": "El agua inundó el patio el día {day}, en el segundo {count}.",
+      "many": "El agua inundó el patio el día {day}, en el segundo {count}.",
+      "other": "El agua inundó el patio el día {day}, en el segundo {count}."
+    },
+    "winTitle": "Tres días aguantados",
+    "winDetail": "El tanque se mantuvo en la franja en cada vaivén."
+  }
+}

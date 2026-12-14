@@ -1,0 +1,53 @@
+{
+  "how": "Toca una casilla junto al dado para volcarlo hacia ella. Llega a las marcas numeradas en orden, con la cara superior mostrando los puntos que pide cada marca, antes de quedarte sin vuelcos.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Volcar el dado a una casilla vecina"
+    },
+    {
+      "keys": [
+        "←",
+        "↑",
+        "↓",
+        "→"
+      ],
+      "action": "Volcar el dado"
+    }
+  ],
+  "hud": {
+    "map": "Mapa",
+    "rollsLeft": "Vuelcos",
+    "marks": "Marcas"
+  },
+  "game": {
+    "undo": "Deshacer vuelco",
+    "rollUp": "Volcar arriba",
+    "rollDown": "Volcar abajo",
+    "rollRight": "Volcar a la derecha",
+    "rollLeft": "Volcar a la izquierda",
+    "cellAria": "Fila {row}, columna {col}",
+    "markTitle": "Marca {mark}: {face} arriba",
+    "dieAria": "Dado, {face} arriba",
+    "top": "Arriba {face}",
+    "north": "Norte {face}",
+    "east": "Este {face}",
+    "next": "Siguiente: la marca {mark} pide un {face} arriba. Las caras opuestas suman 7.",
+    "allMarks": "Todas las marcas alcanzadas.",
+    "winTitle": "Dado en su sitio",
+    "winDetail": {
+      "one": "{count} mapa superado.",
+      "many": "Los {count} de mapas superados.",
+      "other": "Los {count} mapas superados."
+    },
+    "loseTitle": "Sin vuelcos",
+    "loseDetail": {
+      "one": "Mapa {map}: {reached} de {count} marca alcanzada.",
+      "many": "Mapa {map}: {reached} de {count} de marcas alcanzadas.",
+      "other": "Mapa {map}: {reached} de {count} marcas alcanzadas."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "how": "Bir ipi kesmek için üzerinden kaydır ya da numarasına bas. Fener kalan iplerde sallanır. Son kesişi, fener kandil çanağına düşecek şekilde zamanla. Üç avlu için üç fener; yıldızlar bonus puan verir.",
+  "controls": [
+    {
+      "keys": [
+        "Kaydır",
+        "İpe dokun"
+      ],
+      "action": "Bir ipi kes"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "İpi numarasıyla kes"
+    }
+  ],
+  "hud": {
+    "yard": "Avlu",
+    "lanterns": "Fener"
+  },
+  "game": {
+    "lamp": "KANDİL",
+    "lit": "Yandı!",
+    "lost": "Biri gitti",
+    "winTitle": "Kandil yandı",
+    "winDetail": {
+      "one": "{yards} avlunun hepsi bitti, {count} fener arttı.",
+      "other": "{yards} avlunun hepsi bitti, {count} fener arttı."
+    },
+    "loseTitle": "Fener kalmadı",
+    "loseDetail": "Son fener {yard}. avluda kayboldu."
+  },
+  "pad": {
+    "cut1": "1. ipi kes",
+    "cut2": "2. ipi kes",
+    "cut3": "3. ipi kes"
+  }
+}

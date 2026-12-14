@@ -62,20 +62,24 @@ export default function canalLock(ctx: Ctx): Instance {
     tanks.style.gridTemplateColumns = `repeat(${n},1fr)`;
     tanks.replaceChildren(...st.lv.map((w, i) => {
       const can = !!sail(st, i);
-      return h('button', { class: 'cl-t' + (can ? ' can' : '') + (i === n - 1 ? ' goal' : ''), type: 'button', 'data-tank': i, 'aria-label': `Chamber ${i + 1}, water ${w} of ${L.cap}${i === st.b ? ', barge here' : ''}${can ? ', tap to sail here' : ''}`, onclick: () => sailTo(i) },
-        h('span', { class: 'cl-lab' }, i === n - 1 ? '★ goal' : `${i + 1}`),
+      // The barge chamber and a sailable chamber are never the same (sailing needs a neighbour), so one key fits each case.
+      const aria = i === st.b ? 'game.chamberBarge' : can ? 'game.chamberSail' : 'game.chamber';
+      return ctx.bindAttr(h('button', { class: 'cl-t' + (can ? ' can' : '') + (i === n - 1 ? ' goal' : ''), type: 'button', 'data-tank': i, onclick: () => sailTo(i) },
+        h('span', { class: 'cl-lab' }, ...(i === n - 1 ? ['★ ', ctx.text('game.goal')] : [`${i + 1}`])),
         h('span', { class: 'cl-box', style: { height: `${L.cap * CELL}px` } },
           Array.from({ length: L.cap - 1 }, (_, k) => h('i', { class: 'cl-g', style: { bottom: `${(k + 1) * CELL}px` } })),
           h('i', { class: 'cl-w', style: { height: `${w * CELL}px` } }),
-          i === st.b ? h('i', { class: 'cl-barge', style: { bottom: `${w * CELL - 2}px` } }, 'BARGE') : null),
-        h('span', { class: 'cl-lab' }, can ? 'Sail →' : `${w}/${L.cap}`));
+          i === st.b ? h('i', { class: 'cl-barge', style: { bottom: `${w * CELL - 2}px` } }, ctx.text('game.barge')) : null),
+        h('span', { class: 'cl-lab' }, ...(can ? [ctx.text('game.sail'), ' →'] : [`${w}/${L.cap}`]))),
+      'aria-label', aria, { n: i + 1, water: w, cap: L.cap });
     }));
     valves.replaceChildren(...Array.from({ length: n - 1 }, (_, i) => {
       const a = st.lv[i], c = st.lv[i + 1];
-      return h('button', { class: 'cl-v', type: 'button', 'data-valve': i, disabled: a === c || ctx.finished, 'aria-label': a === c ? `Valve ${i + 1}: levels equal` : `Valve ${i + 1}: let water flow ${a > c ? 'right' : 'left'}`, style: { left: `${((i + 1) / n) * 100}%` }, onclick: () => open(i) }, a === c ? '=' : a > c ? '▶' : '◀');
+      return ctx.bindAttr(h('button', { class: 'cl-v', type: 'button', 'data-valve': i, disabled: a === c || ctx.finished, style: { left: `${((i + 1) / n) * 100}%` }, onclick: () => open(i) }, a === c ? '=' : a > c ? '▶' : '◀'),
+        'aria-label', a === c ? 'game.valveEqual' : a > c ? 'game.valveRight' : 'game.valveLeft', { n: i + 1 });
     }));
-    ctx.hud('Canal', `${lvl + 1}/${LEVELS.length}`); ctx.hud('Moves left', left);
-    note.textContent = msg || 'Valves send one unit of water toward the emptier chamber. The barge sails only between chambers at equal level.';
+    ctx.hud('hud.canal', `${lvl + 1}/${LEVELS.length}`); ctx.hud('hud.movesLeft', left);
+    ctx.bind(note, msg || 'game.hint'); // msg holds a translation key when set
   }
   function newLevel(): void {
     const L = LEVELS[lvl];
@@ -98,11 +102,11 @@ export default function canalLock(ctx: Ctx): Instance {
     st = next; left--; msg = ''; ctx.sfx('tap');
     if (st.b === LEVELS[lvl].n - 1) {
       score += 300 + left * 40; ctx.sfx('win');
-      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'The barge is through', detail: `All ${LEVELS.length} canals cleared.` }); return; }
+      if (lvl >= LEVELS.length - 1) { render(); ctx.finish({ result: 'win', score, title: 'game.winTitle', detail: 'game.winDetail', params: { count: LEVELS.length } }); return; }
       lvl++; newLevel(); return;
     }
     render();
-    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'The barge is stuck', detail: `Canal ${lvl + 1}: you ran out of moves.` });
+    if (left <= 0) ctx.finish({ result: 'lose', score, title: 'game.loseTitle', detail: 'game.loseDetail', params: { canal: lvl + 1 } });
   }
   /** The one scoring action: open a valve. */
   function open(i: number): void { apply(flow(st, i)); }

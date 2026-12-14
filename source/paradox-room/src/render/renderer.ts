@@ -4,6 +4,8 @@ import { MATS } from '../core/rotations.ts';
 import { crystalsLeft, downOf, inBounds, isSolid, probeMove } from '../core/rules.ts';
 import * as P from './palette.ts';
 import type { Flags, Quality, QualitySetting, ViewRenderer } from './types.ts';
+import { canvasFont } from '../../../../i18n/src';
+import { roomName } from '../i18n.ts';
 
 // This is the fallback view, used when WebGL is unavailable or its context is lost for good.
 
@@ -164,7 +166,7 @@ export class Renderer implements ViewRenderer {
       this.pv = [after.x, after.y, after.z];
       this.snapCamera = true;
       this.wipe = 1;
-      this.setCaption(this.level.rooms[after.room].name);
+      this.setCaption(roomName(this.level, after.room));
     }
     for (const e of events) {
       if (e.k === 'fold' && !roomChanged) {
@@ -422,9 +424,11 @@ export class Renderer implements ViewRenderer {
     if (this.caption.t > 0) {
       ctx.globalAlpha = Math.min(1, this.caption.t);
       ctx.fillStyle = P.rgba(P.PAPER, 0.9);
-      ctx.font = '600 15px "Zilla Slab", Georgia, serif';
+      ctx.font = canvasFont('600 15px "Zilla Slab", Georgia, serif');
       ctx.textAlign = 'center';
-      ctx.fillText(this.caption.text.toUpperCase().split('').join(' '), this.W / 2, this.H - this.insetBottom - 12);
+      // letter-spaced capitals for alphabets; joined scripts (Arabic, Devanagari) and CJK are drawn as written
+      const cap = /[\u0600-\u06FF\u0900-\u097F\u3040-\u9FFF\uAC00-\uD7AF]/.test(this.caption.text) ? this.caption.text : this.caption.text.toUpperCase().split('').join(' ');
+      ctx.fillText(cap, this.W / 2, this.H - this.insetBottom - 12);
       ctx.globalAlpha = 1;
     }
     void f;

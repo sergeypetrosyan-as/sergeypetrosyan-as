@@ -1,0 +1,43 @@
+{
+  "how": "Les nombres de chaque ligne et colonne donnent la longueur des segments de fer. Déduisez quelles cases doivent être remplies, marquez-les au fer et signalez les cases vides certaines.",
+  "controls": [
+    {
+      "keys": [
+        "Toucher"
+      ],
+      "action": "Marquer ou signaler une case"
+    },
+    {
+      "keys": [
+        "Marquer",
+        "Signaler"
+      ],
+      "action": "Changer d’outil"
+    }
+  ],
+  "hud": {
+    "brand": "Fer",
+    "mistakes": "Erreurs",
+    "time": "Temps",
+    "seconds": "{s} s"
+  },
+  "game": {
+    "toolBrand": "Marquer",
+    "toolMark": "Signaler vide",
+    "cellOpen": "Ligne {row}, colonne {col} : libre",
+    "cellBranded": "Ligne {row}, colonne {col} : marquée",
+    "cellEmpty": "Ligne {row}, colonne {col} : signalée vide",
+    "rules": "Les nombres sont les longueurs des segments remplis de chaque ligne et colonne. Les nombres barrés sont terminés.",
+    "wasIron": "Cette case était en fer : révélée.",
+    "wasEmpty": "Cette case était vide : signalée.",
+    "branded": "Marqué !",
+    "loseTitle": "Le fer a refroidi",
+    "loseSummary": "Trois cases fausses sur le fer {brand}. Déduisez à partir des segments, ne devinez pas.",
+    "winTitle": "Tous les fers sont marqués",
+    "winSummary": {
+      "one": "Trois fers en {seconds} s avec {count} erreur.",
+      "many": "Trois fers en {seconds} s avec {count} d’erreurs.",
+      "other": "Trois fers en {seconds} s avec {count} erreurs."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "how": "Wähle jeden Morgen ein Tempo für die Herde: Schritt, Trab oder Treiben. Schneller bringt mehr Meilen, kostet aber Kraft und Wasser, und Sturm und Hitze machen es schlimmer. Erreiche die Marktmeile in zehn Tagen mit 70 oder mehr Rindern.",
+  "controls": [
+    {
+      "keys": [
+        "Tippen",
+        "Klicken"
+      ],
+      "action": "Tempo des Tages wählen"
+    },
+    {
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "action": "Schritt / Trab / Treiben"
+    }
+  ],
+  "hud": {
+    "day": "Tag",
+    "herd": "Herde"
+  },
+  "game": {
+    "day": "Tag {day}",
+    "gain": {
+      "one": "+{count} Meile",
+      "other": "+{count} Meilen"
+    },
+    "cost": "Kraft {str}, Wasser {water}",
+    "intro": "Erreiche Meile {goal} mit {keep}+ Rindern. Die Zahlen unten zeigen das heutige Ergebnis für jedes Tempo.",
+    "log": {
+      "one": "Tag {day}: {pace}. {count} Meile.",
+      "other": "Tag {day}: {pace}. {count} Meilen."
+    },
+    "winTitle": "Vor Sonnenuntergang am Markt",
+    "winDetail": {
+      "one": "{miles} Meilen mit {count} Rind.",
+      "other": "{miles} Meilen mit {count} Rindern."
+    },
+    "loseTitle": "Die Herde kam nicht an",
+    "tooFew": {
+      "one": "Nur {count} Rind hat überlebt; {keep} waren nötig.",
+      "other": "Nur {count} Rinder haben überlebt; {keep} waren nötig."
+    },
+    "tooSlow": {
+      "one": "{miles} von {count} Meilen; die Käufer sind weg.",
+      "other": "{miles} von {count} Meilen; die Käufer sind weg."
+    }
+  },
+  "pace": {
+    "walk": "Schritt",
+    "trot": "Trab",
+    "push": "Treiben"
+  },
+  "ground": {
+    "river": "Fluss",
+    "dry": "Dürre",
+    "pass": "Bergpass"
+  },
+  "weather": {
+    "fair": "Klar",
+    "heat": "Hitze",
+    "storm": "Sturm"
+  },
+  "meter": {
+    "miles": "Meilen /{goal}",
+    "herd": "Herde",
+    "strength": "Kraft",
+    "water": "Wasser"
+  },
+  "note": {
+    "stampede": "Massenpanik -8.",
+    "tired": "Müde Herde -3.",
+    "collapse": "Zusammenbruch -6.",
+    "thirst": "Durst -10."
+  }
+}

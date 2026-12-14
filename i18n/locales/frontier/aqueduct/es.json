@@ -1,0 +1,46 @@
+{
+  "how": "Toca un canal de piedra para girarlo un cuarto de vuelta. El agua del manantial solo corre por canales unidos: conecta el manantial con cada abrevadero antes de quedarte sin giros.",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Girar un canal"
+    },
+    {
+      "keys": [
+        "Flechas",
+        "Intro"
+      ],
+      "action": "Mover cursor, girar"
+    }
+  ],
+  "hud": {
+    "level": "Nivel",
+    "turnsLeft": "Giros",
+    "troughs": "Abrevaderos"
+  },
+  "tile": {
+    "spring": "Manantial, fila {row}, columna {col}",
+    "fullTrough": "Abrevadero lleno, fila {row}, columna {col}",
+    "emptyTrough": "Abrevadero vacío, fila {row}, columna {col}",
+    "channel": "Canal, fila {row}, columna {col}"
+  },
+  "game": {
+    "hint": "Toca un canal para girarlo. El chorro brillante muestra por dónde corre ya el agua.",
+    "nextTown": "Abrevaderos llenos. Ahora, un pueblo más grande.",
+    "winTitle": "Agua por todas partes",
+    "winDetail": {
+      "one": "Todos los abrevaderos llenos y te sobra {count} giro.",
+      "many": "Todos los abrevaderos llenos y te sobran {count} giros.",
+      "other": "Todos los abrevaderos llenos y te sobran {count} giros."
+    },
+    "loseTitle": "El manantial se seca",
+    "loseDetail": {
+      "one": "Sin giros en el nivel {level}. Abrevaderos llenos: {full} de {count}.",
+      "many": "Sin giros en el nivel {level}. Abrevaderos llenos: {full} de {count}.",
+      "other": "Sin giros en el nivel {level}. Abrevaderos llenos: {full} de {count}."
+    }
+  }
+}

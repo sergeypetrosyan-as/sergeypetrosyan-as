@@ -1,0 +1,62 @@
+{
+  "how": "Ogni avventore dice una sola cosa: gli onesti dicono sempre la verità, i bugiardi mentono sempre. Segna ognuno come Onesto o Bugiardo in modo che tutte le frasi tornino, poi verifica i tuoi segni.",
+  "controls": [
+    {
+      "keys": [
+        "Tocco"
+      ],
+      "action": "Segna Onesto o Bugiardo"
+    },
+    {
+      "keys": [
+        "Verifica"
+      ],
+      "action": "Metti alla prova i segni"
+    }
+  ],
+  "hud": {
+    "round": "Turno",
+    "strikes": "Errori"
+  },
+  "game": {
+    "check": "Verifica i segni",
+    "honest": "Onesto",
+    "liar": "Bugiardo",
+    "st": {
+      "isHonest": "«{a} dice la verità.»",
+      "isLying": "«{a} mente.»",
+      "bothHonest": "«{a} e {b} dicono la verità.»",
+      "bothLying": "«{a} e {b} mentono.»",
+      "one": "«Tra {a} e {b}, esattamente uno mente.»",
+      "same": "«{a} e {b} sono della stessa risma.»",
+      "atLeast": {
+        "one": "«Almeno {count} di noi mente.»",
+        "many": "«Almeno {count} di noi mentono.»",
+        "other": "«Almeno {count} di noi mentono.»"
+      }
+    },
+    "intro": {
+      "one": "{count} avventore. Gli onesti dicono sempre il vero, i bugiardi mentono sempre. Segnali tutti.",
+      "many": "{count} avventori. Gli onesti dicono sempre il vero, i bugiardi mentono sempre. Segnali tutti.",
+      "other": "{count} avventori. Gli onesti dicono sempre il vero, i bugiardi mentono sempre. Segnali tutti."
+    },
+    "correct": "Giusto. Più avventori, più grovigli.",
+    "wrong": {
+      "one": "{right} segno giusto su {count}. Queste frasi non tornano.",
+      "many": "{right} segni giusti su {count}. Queste frasi non tornano.",
+      "other": "{right} segni giusti su {count}. Queste frasi non tornano."
+    },
+    "winTitle": "Tutti i bugiardi smascherati",
+    "winDetail": {
+      "one": "Hai risolto tutti i {rounds} turni con {count} errore.",
+      "many": "Hai risolto tutti i {rounds} turni con {count} errori.",
+      "other": "Hai risolto tutti i {rounds} turni con {count} errori."
+    },
+    "loseTitle": "Lo sceriffo si arrende",
+    "loseDetail": {
+      "one": "Tre accuse sbagliate. Hai superato {cleared} turno su {count}.",
+      "many": "Tre accuse sbagliate. Hai superato {cleared} turni su {count}.",
+      "other": "Tre accuse sbagliate. Hai superato {cleared} turni su {count}."
+    }
+  }
+}

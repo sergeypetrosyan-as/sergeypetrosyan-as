@@ -1,0 +1,40 @@
+{
+  "how": "Clava estacas por turnos; tienes más que el rival. Cuando se acaben, la tierra libre que solo toque tu cerca cuenta para ti y la que toque ambas no es de nadie. Termina al menos empatado con el rival (el empate es tuyo).",
+  "controls": [
+    {
+      "keys": [
+        "Toque",
+        "Clic"
+      ],
+      "action": "Clavar una estaca"
+    }
+  ],
+  "hud": {
+    "board": "Tablero",
+    "stakesLeft": "Estacas",
+    "yourLand": "Tu tierra",
+    "rivalLand": "Tierra rival"
+  },
+  "cell": {
+    "yourStake": "Fila {row}, columna {col}: tu estaca",
+    "rivalStake": "Fila {row}, columna {col}: estaca rival",
+    "yourLand": "Fila {row}, columna {col}: tu tierra",
+    "rivalLand": "Fila {row}, columna {col}: tierra rival",
+    "open": "Fila {row}, columna {col}: libre"
+  },
+  "game": {
+    "pass": "Pasar (pierdes una estaca)",
+    "intro": {
+      "one": "Tablero {board}: tienes {count} estaca y el rival {rival}. Cerca la tierra libre para que solo toque tus estacas. El empate es tuyo.",
+      "many": "Tablero {board}: tienes {count} estacas y el rival {rival}. Cerca la tierra libre para que solo toque tus estacas. El empate es tuyo.",
+      "other": "Tablero {board}: tienes {count} estacas y el rival {rival}. Cerca la tierra libre para que solo toque tus estacas. El empate es tuyo."
+    },
+    "thinking": "El rival está pensando…",
+    "yourTurn": "Te toca.",
+    "boardWon": "Tablero ganado {you} a {rival}. Ahora, más terreno y un rival más astuto.",
+    "winTitle": "El rancho más grande del condado",
+    "winDetail": "Ganaste el último tablero {you} a {rival}.",
+    "loseTitle": "El rival te dejó fuera de la cerca",
+    "loseDetail": "El tablero {board} terminó {you} a {rival}."
+  }
+}
