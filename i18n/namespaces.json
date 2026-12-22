@@ -199,6 +199,29 @@
         "log.",
         "match.plays."
       ]
+    },
+    "brimstone-caucus": {
+      "entry": "source/brimstone-caucus/src",
+      "sources": [
+        "source/brimstone-caucus/src",
+        "source/brimstone-caucus/index.html"
+      ],
+      "scan": [
+        "source/brimstone-caucus/src"
+      ],
+      "dynamic": [
+        "fighters.",
+        "arenas.",
+        "difficulty.",
+        "ranks.",
+        "announce.",
+        "hud.",
+        "settings.quality_",
+        "training.",
+        "touch.",
+        "select.",
+        "moves."
+      ]
     }
   }
 }

@@ -723,6 +723,60 @@
           "action": "Pausar"
         }
       ]
+    },
+    "brimstone-caucus": {
+      "tagline": "Os votos são dados com sangue",
+      "description": "Um jogo de luta cinematográfico em 3D. No território amaldiçoado de Perdition Flats, toda eleição é decidida em combate ritual. Oito candidatos fictícios — um governador perpétuo, um magnata de mãos de ouro, um pregador populista e mais cinco —, cada um com sequências leves e pesadas, aparadas, lançadores, especiais, supremos e um argumento final. Uma campanha de sete debates, um modo versus para dois no mesmo teclado e uma sala de ensaio.",
+      "alt": "Carta XI, a Justiça: as silhuetas de dois candidatos se encaram sob uma lua de sangue enquanto uma balança torta pesa uma cédula contra um punhado de moedas",
+      "genre": [
+        "Luta",
+        "3D",
+        "Sátira política"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Mover e passo lateral"
+        },
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Ataque leve e pesado"
+        },
+        {
+          "keys": [
+            "L",
+            "U"
+          ],
+          "action": "Especial e supremo"
+        },
+        {
+          "keys": [
+            "I"
+          ],
+          "action": "Agarrar"
+        },
+        {
+          "keys": [
+            "Shift",
+            "Espaço"
+          ],
+          "action": "Bloquear e esquivar"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausar"
+        }
+      ]
     }
   }
 }

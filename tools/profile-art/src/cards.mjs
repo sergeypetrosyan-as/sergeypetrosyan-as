@@ -803,6 +803,73 @@ const scenes = {
     // the survivor
     disc(g, cx, cy, 16, { face: P.bone, rim: P.ember, rings: 1, hatch: false, glow: 0.3 });
   },
+  'brimstone-caucus'(g, w, h) {
+    sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.wine, P.red, 0.35) });
+    starfield(g, 0, 0, w, h * 0.45, { seed: 171, count: 40, alpha: 0.4, max: 1.2, color: P.ash });
+    grain(g, 0, 0, w, h, { seed: 173, density: 1.1, alpha: 0.07 });
+    // the blood moon that counts the votes
+    const hy = h * 0.76;
+    const glow = g.createRadialGradient(w * 0.5, h * 0.36, 0, w * 0.5, h * 0.36, w * 0.62);
+    glow.addColorStop(0, rgba(P.red, 0.5));
+    glow.addColorStop(1, rgba(P.red, 0));
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+    disc(g, w * 0.5, h * 0.36, 74, { face: P.rose, rim: P.red, rings: 2, hatch: true, glow: 0.2, shadow: P.wine, phase: 0 });
+    mesa(g, -10, w + 10, hy, { seed: 175, height: 34, fill: mix(P.dusk, P.wine, 0.5), plateaus: 2, strataAlpha: 0.2, bottom: hy + 4 });
+    ground(g, w, h, hy, { seed: 176 });
+    // the scales of the caucus: one pan holds a ballot, the other a fist of coin
+    g.strokeStyle = P.ink;
+    g.fillStyle = P.ink;
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(w * 0.5, h * 0.1);
+    g.lineTo(w * 0.5, h * 0.2);
+    g.moveTo(w * 0.2, h * 0.23);
+    g.lineTo(w * 0.8, h * 0.17);
+    g.stroke();
+    stampStar(g, w * 0.5, h * 0.2, 8, { fill: P.red, edge: P.bone });
+    g.lineWidth = 1.5;
+    for (const [px, py, drop] of [[0.2, 0.23, 0.2], [0.8, 0.17, 0.16]]) {
+      const x = w * px, y = h * py, by = y + h * drop;
+      g.beginPath();
+      g.moveTo(x, y); g.lineTo(x - 22, by);
+      g.moveTo(x, y); g.lineTo(x + 22, by);
+      g.stroke();
+      g.beginPath();
+      g.ellipse(x, by, 26, 7, 0, 0, Math.PI);
+      g.fill();
+    }
+    g.fillStyle = P.bone;
+    g.fillRect(w * 0.2 - 9, h * 0.43 - 15, 18, 13);
+    g.fillStyle = P.ember;
+    for (const dx of [-8, 0, 8]) { g.beginPath(); g.arc(w * 0.8 + dx, h * 0.33 - 4, 4.5, 0, TAU); g.fill(); }
+    // two candidates settle it the old way
+    const fighter = (x, dir, hat) => {
+      g.fillStyle = P.ink;
+      g.strokeStyle = P.ink;
+      g.lineCap = 'round';
+      g.lineWidth = 9;
+      g.beginPath();
+      g.moveTo(x, hy - 62); g.lineTo(x - dir * 4, hy - 30);
+      g.moveTo(x - dir * 4, hy - 30); g.lineTo(x - dir * 16, hy);
+      g.moveTo(x - dir * 4, hy - 30); g.lineTo(x + dir * 12, hy);
+      g.stroke();
+      g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(x, hy - 58); g.lineTo(x + dir * 16, hy - 50); g.lineTo(x + dir * 28, hy - 62);
+      g.moveTo(x, hy - 58); g.lineTo(x + dir * 10, hy - 42); g.lineTo(x + dir * 20, hy - 50);
+      g.stroke();
+      g.beginPath();
+      g.arc(x + dir * 2, hy - 74, 9, 0, TAU);
+      g.fill();
+      if (hat === 'top') { g.fillRect(x + dir * 2 - 13, hy - 84, 26, 3); g.fillRect(x + dir * 2 - 8, hy - 104, 16, 20); }
+      else { g.beginPath(); g.ellipse(x + dir * 2, hy - 82, 17, 3.5, 0, 0, TAU); g.fill(); g.fillRect(x + dir * 2 - 8, hy - 92, 16, 10); }
+      g.lineCap = 'butt';
+    };
+    fighter(w * 0.32, 1, 'top');
+    fighter(w * 0.68, -1, 'brim');
+    stampStar(g, w * 0.5, hy - 58, 9, { fill: P.bone, edge: P.red });
+  },
 };
 
 /** Same order as the hub catalogue (site/src/data/games.ts). */
@@ -820,6 +887,7 @@ export const CARDS = [
   // A still card: it has no hover loop in the hub, so the `cards` group skips it.
   { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance', still: true },
   { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement', still: true },
+  { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice', still: true },
 ];
 
 /* ------------------------------------------------------------- card frame */

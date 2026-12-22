@@ -723,6 +723,60 @@
           "action": "Pause"
         }
       ]
+    },
+    "brimstone-caucus": {
+      "tagline": "Les bulletins se déposent dans le sang",
+      "description": "Un jeu de combat cinématographique en 3D. Dans le territoire maudit de Perdition Flats, chaque élection se règle par un combat rituel. Huit candidats fictifs — un gouverneur perpétuel, un magnat aux mains d’or, un prédicateur populiste et cinq autres — avec chacun ses enchaînements légers et lourds, ses parades, ses projections en l’air, ses coups spéciaux, son attaque ultime et sa plaidoirie finale. Une campagne en sept débats, un mode versus à deux sur un même clavier et une salle de répétition.",
+      "alt": "Carte XI, la Justice : les silhouettes de deux candidats se font face sous une lune de sang tandis qu’une balance faussée pèse un bulletin de vote contre une poignée de pièces",
+      "genre": [
+        "Combat",
+        "3D",
+        "Satire politique"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Se déplacer et pas de côté"
+        },
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Attaque légère et lourde"
+        },
+        {
+          "keys": [
+            "L",
+            "U"
+          ],
+          "action": "Coup spécial et attaque ultime"
+        },
+        {
+          "keys": [
+            "I"
+          ],
+          "action": "Saisie"
+        },
+        {
+          "keys": [
+            "Shift",
+            "Espace"
+          ],
+          "action": "Garde et esquive"
+        },
+        {
+          "keys": [
+            "Échap"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

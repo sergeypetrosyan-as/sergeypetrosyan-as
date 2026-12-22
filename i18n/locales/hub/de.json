@@ -723,6 +723,60 @@
           "action": "Pause"
         }
       ]
+    },
+    "brimstone-caucus": {
+      "tagline": "Gewählt wird mit Blut",
+      "description": "Ein filmreifes 3D-Kampfspiel. Im verfluchten Territorium Perdition Flats wird jede Wahl im rituellen Zweikampf entschieden. Acht fiktive Kandidaten – ein ewiger Gouverneur, ein Magnat mit goldenen Händen, ein populistischer Prediger und fünf weitere – jeweils mit leichten und schweren Schlagfolgen, Paraden, Launchern, Spezialangriffen, Ultimates und einem Schlussplädoyer. Eine Kampagne aus sieben Debatten, Versus für zwei an einer Tastatur und ein Probenraum.",
+      "alt": "Karte XI, Gerechtigkeit: Die Silhouetten zweier Kandidaten stehen sich unter einem Blutmond gegenüber, während eine schiefe Waage einen Stimmzettel gegen eine Handvoll Münzen aufwiegt",
+      "genre": [
+        "Kampfspiel",
+        "3D",
+        "Politsatire"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Bewegen und Seitschritt"
+        },
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Leichter und schwerer Angriff"
+        },
+        {
+          "keys": [
+            "L",
+            "U"
+          ],
+          "action": "Spezialangriff und Ultimate"
+        },
+        {
+          "keys": [
+            "I"
+          ],
+          "action": "Griff"
+        },
+        {
+          "keys": [
+            "Umschalt",
+            "Leertaste"
+          ],
+          "action": "Blocken und Ausweichen"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

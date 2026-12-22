@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "title": "BRIMSTONE CAUCUS — Ballots Are Cast in Blood",
+    "description": "A cinematic 3D fighting game. In the cursed territory of Perdition Flats, elections are settled by ritual combat under a blood moon. Eight candidates, four arenas, one very old charter."
+  },
+  "title": {
+    "tagline": "Ballots are cast in blood",
+    "press": "Press any key",
+    "loading": "Raising the dead vote…",
+    "failed": "This game needs WebGL 2. Please try a current browser.",
+    "disclaimer": "A work of satire. Every candidate is fictional; any office they resemble deserved it."
+  },
+  "menu": {
+    "arcade": "Campaign Trail",
+    "arcadeSub": "Seven debates, one Kingmaker",
+    "vsai": "Debate",
+    "vsaiSub": "One match against the machine",
+    "versus": "Local Versus",
+    "versusSub": "Two candidates, one keyboard",
+    "training": "Rehearsal",
+    "trainingSub": "Practise your talking points",
+    "how": "Rules of Order",
+    "settings": "Settings",
+    "record": "Carried {wins} of {matches} · Closing arguments: {finishers}"
+  },
+  "select": {
+    "p1": "Choose your candidate",
+    "p2": "Player two, choose",
+    "opponent": "Choose the opposition",
+    "arena": "Choose the venue",
+    "locked": "Sealed",
+    "lockedHint": "Win the Campaign Trail to unseal",
+    "confirm": "Confirm",
+    "start": "Open the floor",
+    "back": "Back",
+    "power": "Power",
+    "speed": "Speed",
+    "reach": "Reach",
+    "guile": "Guile",
+    "special": "Specials",
+    "ultimate": "Ultimate",
+    "finisher": "Closing argument",
+    "difficulty": "Opposition"
+  },
+  "difficulty": {
+    "0": "Stump Speech",
+    "1": "Primary",
+    "2": "General Election",
+    "3": "Landslide"
+  },
+  "arenas": {
+    "saloon": {
+      "name": "The Last Ballot Saloon",
+      "blurb": "Every drink is a bribe. Every bribe is on the record."
+    },
+    "mesa": {
+      "name": "Blood Moon Mesa",
+      "blurb": "The stones count the votes. The stones cannot be bought. They have been rented."
+    },
+    "chapel": {
+      "name": "Chapel of the Unquiet Charter",
+      "blurb": "The founding document is buried under the altar. It is still amending itself."
+    },
+    "depot": {
+      "name": "Perdition Depot",
+      "blurb": "The last train out left before the territory was founded."
+    }
+  },
+  "fighters": {
+    "vane": {
+      "name": "Augustus Vane",
+      "title": "The Perpetual Governor",
+      "bio": "Elected once, in a year nobody alive remembers, and has been certifying his own results ever since. Carries a sabre for ceremony and uses it for everything else.",
+      "style": "Heavy sabre, long reach, slow to turn",
+      "sp1": "Decree — a shockwave along the ground",
+      "sp2": "Iron Mandate — an armoured charge",
+      "ult": "Martial Law",
+      "finisher": "Monument",
+      "intro": "I do not seek another term. It seeks me.",
+      "win": "The motion carries. It always carries.",
+      "ending": "The territory wakes to a new statue in every square. All of them are saluting. None of them volunteered."
+    },
+    "crowe": {
+      "name": "Barnaby Crowe",
+      "title": "The Golden Handshake",
+      "bio": "Railroad baron, saloon owner, part-time prophet of his own greatness. Sold the same gold mine eleven times and attended every funeral.",
+      "style": "Brawler, hits like a foreclosure",
+      "sp1": "Loose Change — a fan of coins",
+      "sp2": "Hostile Takeover — a running grab",
+      "ult": "Golden Parachute",
+      "finisher": "Liquidation",
+      "intro": "Everybody loves a winner. I checked. I paid them.",
+      "win": "Nothing personal. I never keep anything personal.",
+      "ending": "Perdition Flats is renamed, incorporated and listed. The sunrise now carries a small service charge."
+    },
+    "rook": {
+      "name": "Sister Calliope Rook",
+      "title": "Voice of the Multitude",
+      "bio": "A revival preacher whose congregation follows her from town to town. Several of them have been dead for years and still never miss a rally.",
+      "style": "Mid-range zealot with a very loud opinion",
+      "sp1": "Hallelujah — a blast of sound",
+      "sp2": "Rapture — a pillar of light under the opponent",
+      "ult": "The Great Awakening",
+      "finisher": "Carried by the Base",
+      "intro": "The people have spoken. I was louder.",
+      "win": "Can I get a witness? No? Good.",
+      "ending": "The whole territory sings from one hymnal. The hymnal has one page. The page is her face."
+    },
+    "thorne": {
+      "name": "Lucien Thorne",
+      "title": "The Quiet Treaty",
+      "bio": "Has negotiated the end of four wars and the start of nine. Reads every clause, writes most of them, and has never once been in the room.",
+      "style": "Fencer, longest reach, punishes mistakes",
+      "sp1": "Fine Print — a binding ribbon of paper",
+      "sp2": "Recess — vanish, then stab from behind",
+      "ult": "Filibuster",
+      "finisher": "Signed and Sealed",
+      "intro": "Let us agree in advance that you lost.",
+      "win": "A productive exchange of views.",
+      "ending": "Peace is declared. It runs to four hundred pages, and on page three hundred and one everybody agreed to obey him."
+    },
+    "ash": {
+      "name": "Mr. Ash",
+      "title": "The Listener",
+      "bio": "Nobody hired him. He was simply there when the first telegraph wire went up, and the ravens have been filing reports ever since.",
+      "style": "Fast knife work, strikes from where you are not looking",
+      "sp1": "Informant — a homing raven",
+      "sp2": "Dead Drop — appear behind the opponent",
+      "ult": "Black Site",
+      "finisher": "Redacted",
+      "intro": "I already know how this ends. I wrote it down.",
+      "win": "This conversation never happened.",
+      "ending": "The election records show a clear winner. The name has been blacked out. So has the election."
+    },
+    "vega": {
+      "name": "Marisol Vega",
+      "title": "La Chispa",
+      "bio": "Started a revolution over a water tax and kept going out of habit. Has overthrown six governments, two of them her own.",
+      "style": "Relentless rushdown with a machete and a short temper",
+      "sp1": "Short Fuse — lobbed dynamite",
+      "sp2": "¡Arriba! — a charging slash",
+      "ult": "Powder Keg",
+      "finisher": "Never Look Back",
+      "intro": "I did not come to debate.",
+      "win": "Tell the next one to bring friends.",
+      "ending": "The old order is rubble by morning. By noon there is a committee. By evening she is checking the fuses again."
+    },
+    "coil": {
+      "name": "Dr. Ezra Coil",
+      "title": "The Patent King",
+      "bio": "Inventor of the electric ballot box, which counts every vote instantly and always for the same man. Owns the lightning and is suing the thunder.",
+      "style": "Keep-away with lightning",
+      "sp1": "Alternating Current — an instant bolt",
+      "sp2": "Overclock — a burst that launches",
+      "ult": "Rolling Blackout",
+      "finisher": "Terms of Service",
+      "intro": "You are standing on my intellectual property.",
+      "win": "You agreed to this. Clause nine.",
+      "ending": "Every citizen receives a brass voting machine, free of charge. It follows them home. It hums."
+    },
+    "hollis": {
+      "name": "Mother Hollis",
+      "title": "The Kingmaker",
+      "bio": "She was old when the charter was signed, and she held the pen. Every governor the territory ever had danced on her strings; most never noticed the wires.",
+      "style": "Puppeteer: pulls you in, then hits from elsewhere",
+      "sp1": "Strings Attached — drag the opponent close",
+      "sp2": "Proxy — wooden hands clap shut on the opponent",
+      "ult": "Puppet Regime",
+      "finisher": "Puppet Government",
+      "intro": "Another candidate. How sweet. I knitted the last one.",
+      "win": "Hush now. Mother will pick someone nicer.",
+      "ending": "Nothing changes. Nothing ever does. Somewhere a new candidate feels a gentle tug at the wrist and calls it ambition."
+    }
+  },
+  "announce": {
+    "round": "Round {n}",
+    "fight": "Debate!",
+    "ko": "Motion carried",
+    "finish": "Make your closing argument",
+    "wins": "{name} wins",
+    "roundTo": "Round to {name}",
+    "time": "Time!",
+    "perfect": "Unanimous"
+  },
+  "hud": {
+    "hits": {
+      "one": "{count} hit",
+      "other": "{count} hits"
+    },
+    "damage": "{n} damage",
+    "counter": "Counter",
+    "parry": "Parry",
+    "armor": "Armour",
+    "ultReady": "Ultimate ready",
+    "finishPrompt": "Closing argument",
+    "skip": "Press any key to skip",
+    "versus": "versus",
+    "p1": "P1",
+    "p2": "P2",
+    "cpu": "CPU"
+  },
+  "results": {
+    "win": "Victory",
+    "lose": "Defeat",
+    "winner": "{name} carries the vote",
+    "damage": "Damage dealt",
+    "hits": "Blows landed",
+    "accuracy": "Accuracy",
+    "maxCombo": "Longest combo",
+    "parries": "Parries",
+    "time": "Floor time",
+    "perfect": "Unanimous round",
+    "finisher": "Closing argument",
+    "score": "Score",
+    "rematch": "Rematch",
+    "next": "Continue",
+    "retry": "Demand a recount",
+    "select": "Change candidates",
+    "menu": "Main menu"
+  },
+  "arcade": {
+    "title": "The Campaign Trail",
+    "stage": "Debate {n} of {total}",
+    "next": "Next: {name}",
+    "begin": "Take the stage",
+    "cleared": "Territory carried",
+    "total": "Total score",
+    "best": "Best: {score}",
+    "rank": "Standing",
+    "unlockHollis": "Mother Hollis is unsealed",
+    "unlockLandslide": "Landslide opposition unsealed"
+  },
+  "ranks": {
+    "0": "Dogcatcher",
+    "1": "Alderman",
+    "2": "Sheriff",
+    "3": "Senator",
+    "4": "Governor-for-Life"
+  },
+  "pause": {
+    "title": "Recess",
+    "resume": "Resume",
+    "moves": "Talking points",
+    "restart": "Restart match",
+    "quit": "Concede"
+  },
+  "moves": {
+    "title": "Talking points",
+    "light": "Light attack. Press three times for a string",
+    "heavy": "Heavy attack",
+    "fheavy": "Toward + heavy: lunge that knocks down",
+    "bheavy": "Away + heavy: launcher, then juggle",
+    "special": "Special",
+    "fspecial": "Toward + special: costs a quarter of the meter",
+    "grab": "Grab: beats a guard",
+    "block": "Hold to guard. Tap just before impact to parry",
+    "dodge": "Dodge with a direction; brief invulnerability",
+    "ult": "Ultimate: needs a full meter",
+    "finisher": "When the opponent staggers at the end: ultimate or special, up close",
+    "move": "Move. Up and down sidestep"
+  },
+  "controls": {
+    "title": "Rules of Order",
+    "p1": "Player one",
+    "p2": "Player two",
+    "pad": "Gamepad",
+    "padHint": "Stick to move · X light · Y heavy · B special · A dodge · RB grab · LB guard · RT ultimate",
+    "touchHint": "On a touch screen, a stick and buttons appear during a match."
+  },
+  "settings": {
+    "title": "Settings",
+    "master": "Master volume",
+    "music": "Music",
+    "sfx": "Effects",
+    "quality": "Graphics",
+    "quality_low": "Low",
+    "quality_medium": "Medium",
+    "quality_high": "High",
+    "language": "Language"
+  },
+  "training": {
+    "dummy": "Opponent",
+    "stand": "Stands",
+    "block": "Guards",
+    "cpu": "Fights back",
+    "hint": "Health and meter refill. Esc for the menu."
+  },
+  "touch": {
+    "light": "L",
+    "heavy": "H",
+    "special": "S",
+    "grab": "G",
+    "dodge": "D",
+    "block": "B",
+    "ult": "U"
+  }
+}

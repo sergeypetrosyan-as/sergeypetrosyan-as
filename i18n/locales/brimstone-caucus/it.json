@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "title": "BRIMSTONE CAUCUS — Si vota col sangue",
+    "description": "Un picchiaduro 3D dal taglio cinematografico. Nel territorio maledetto di Perdition Flats le elezioni si decidono in combattimento rituale sotto una luna di sangue. Otto candidati, quattro arene, uno statuto molto, molto antico."
+  },
+  "title": {
+    "tagline": "Si vota col sangue",
+    "press": "Premi un tasto qualsiasi",
+    "loading": "Mobilitazione dell'elettorato defunto…",
+    "failed": "Questo gioco richiede WebGL 2. Prova con un browser aggiornato.",
+    "disclaimer": "Opera di satira. Tutti i candidati sono immaginari; se qualche carica ci si riconosce, se l'è meritato."
+  },
+  "menu": {
+    "arcade": "Tour elettorale",
+    "arcadeSub": "Sette dibattiti, una Fabbricante di re",
+    "vsai": "Dibattito",
+    "vsaiSub": "Un incontro contro la macchina",
+    "versus": "Versus locale",
+    "versusSub": "Due candidati, una tastiera",
+    "training": "Prova generale",
+    "trainingSub": "Ripassa i punti del tuo discorso",
+    "how": "Regolamento d'aula",
+    "settings": "Impostazioni",
+    "record": "Vinti {wins} su {matches} · Arringhe finali: {finishers}"
+  },
+  "select": {
+    "p1": "Scegli il tuo candidato",
+    "p2": "Giocatore due, scegli",
+    "opponent": "Scegli l'opposizione",
+    "arena": "Scegli la sede",
+    "locked": "Sigillato",
+    "lockedHint": "Vinci il Tour elettorale per rompere il sigillo",
+    "confirm": "Conferma",
+    "start": "Apri la seduta",
+    "back": "Indietro",
+    "power": "Potenza",
+    "speed": "Velocità",
+    "reach": "Allungo",
+    "guile": "Astuzia",
+    "special": "Speciali",
+    "ultimate": "Suprema",
+    "finisher": "Arringa finale",
+    "difficulty": "Opposizione"
+  },
+  "difficulty": {
+    "0": "Comizio di paese",
+    "1": "Primarie",
+    "2": "Elezioni generali",
+    "3": "Vittoria a valanga"
+  },
+  "arenas": {
+    "saloon": {
+      "name": "Saloon dell'Ultima Scheda",
+      "blurb": "Ogni bicchiere è una bustarella. Ogni bustarella è messa a verbale."
+    },
+    "mesa": {
+      "name": "Mesa della Luna di Sangue",
+      "blurb": "Le pietre contano i voti. Le pietre non si possono comprare. Sono state prese in affitto."
+    },
+    "chapel": {
+      "name": "Cappella dello Statuto Inquieto",
+      "blurb": "L'atto di fondazione è sepolto sotto l'altare. Continua a emendarsi da solo."
+    },
+    "depot": {
+      "name": "Stazione di Perdition",
+      "blurb": "L'ultimo treno per andarsene è partito prima che il territorio venisse fondato."
+    }
+  },
+  "fighters": {
+    "vane": {
+      "name": "Augustus Vane",
+      "title": "Il Governatore Perpetuo",
+      "bio": "Eletto una volta sola, in un anno che nessun vivo ricorda, e da allora si convalida i risultati da sé. Porta una sciabola per le cerimonie e la usa per tutto il resto.",
+      "style": "Sciabola pesante, lungo allungo, lento a girarsi",
+      "sp1": "Decreto — un'onda d'urto rasoterra",
+      "sp2": "Mandato di Ferro — una carica corazzata",
+      "ult": "Legge Marziale",
+      "finisher": "Monumento",
+      "intro": "Non sono io a cercare un altro mandato. È lui che cerca me.",
+      "win": "La mozione è approvata. È sempre approvata.",
+      "ending": "Il territorio si sveglia con una statua nuova in ogni piazza. Fanno tutte il saluto. Nessuna si è offerta volontaria."
+    },
+    "crowe": {
+      "name": "Barnaby Crowe",
+      "title": "La Stretta di Mano d'Oro",
+      "bio": "Barone delle ferrovie, padrone di saloon, profeta part-time della propria grandezza. Ha venduto la stessa miniera d'oro undici volte e non è mancato a nessun funerale.",
+      "style": "Attaccabrighe, colpisce come un pignoramento",
+      "sp1": "Spiccioli — un ventaglio di monete",
+      "sp2": "Scalata Ostile — una presa in corsa",
+      "ult": "Paracadute d'Oro",
+      "finisher": "Liquidazione",
+      "intro": "Tutti amano i vincenti. Ho controllato. Li ho pagati.",
+      "win": "Niente di personale. Di personale non tengo mai niente.",
+      "ending": "Perdition Flats viene ribattezzata, trasformata in società e quotata in borsa. L'alba adesso prevede un piccolo costo di servizio."
+    },
+    "rook": {
+      "name": "Sorella Calliope Rook",
+      "title": "La Voce della Moltitudine",
+      "bio": "Una predicatrice itinerante con una congregazione che la segue di città in città. Parecchi fedeli sono morti da anni e non si perdono comunque un comizio.",
+      "style": "Fanatica da media distanza con un'opinione molto rumorosa",
+      "sp1": "Alleluia — una raffica di suono",
+      "sp2": "Rapimento — una colonna di luce sotto l'avversario",
+      "ult": "Il Grande Risveglio",
+      "finisher": "Portata in trionfo dalla base",
+      "intro": "Il popolo ha parlato. Io ho parlato più forte.",
+      "win": "C'è qualche testimone? No? Bene.",
+      "ending": "Tutto il territorio canta dallo stesso innario. L'innario ha una pagina sola. La pagina è la sua faccia."
+    },
+    "thorne": {
+      "name": "Lucien Thorne",
+      "title": "Il Trattato Silenzioso",
+      "bio": "Ha negoziato la fine di quattro guerre e l'inizio di nove. Legge ogni clausola, ne scrive la maggior parte e non è mai stato nella stanza, nemmeno una volta.",
+      "style": "Schermidore, l'allungo maggiore, punisce gli errori",
+      "sp1": "Clausole in Piccolo — un nastro di carta che lega",
+      "sp2": "Seduta Sospesa — sparisce, poi pugnala alle spalle",
+      "ult": "Ostruzionismo",
+      "finisher": "Firmato e Sigillato",
+      "intro": "Mettiamoci d'accordo in anticipo: lei ha perso.",
+      "win": "Un proficuo scambio di vedute.",
+      "ending": "Viene dichiarata la pace. Occupa quattrocento pagine, e a pagina trecentouno tutti hanno accettato di obbedirgli."
+    },
+    "ash": {
+      "name": "Sig. Ash",
+      "title": "L'Ascoltatore",
+      "bio": "Nessuno l'ha assunto. Era semplicemente lì quando tirarono il primo filo del telegrafo, e da allora i corvi consegnano i loro rapporti.",
+      "style": "Coltello rapido, colpisce da dove non stai guardando",
+      "sp1": "Informatore — un corvo a ricerca",
+      "sp2": "Casella Morta — compare alle spalle dell'avversario",
+      "ult": "Prigione Segreta",
+      "finisher": "Omissis",
+      "intro": "So già come va a finire. L'ho messo per iscritto.",
+      "win": "Questa conversazione non è mai avvenuta.",
+      "ending": "I registri elettorali indicano un vincitore netto. Il nome è stato annerito. Anche le elezioni."
+    },
+    "vega": {
+      "name": "Marisol Vega",
+      "title": "La Chispa",
+      "bio": "Ha cominciato una rivoluzione per una tassa sull'acqua e ha continuato per abitudine. Ha rovesciato sei governi, due dei quali suoi.",
+      "style": "Assalto senza tregua, con un machete e poca pazienza",
+      "sp1": "Miccia Corta — dinamite a parabola",
+      "sp2": "¡Arriba! — un fendente in carica",
+      "ult": "Polveriera",
+      "finisher": "Mai Voltarsi Indietro",
+      "intro": "Non sono venuta a dibattere.",
+      "win": "Di' al prossimo di portarsi degli amici.",
+      "ending": "Al mattino il vecchio ordine è un cumulo di macerie. A mezzogiorno c'è già un comitato. La sera lei sta di nuovo controllando le micce."
+    },
+    "coil": {
+      "name": "Dott. Ezra Coil",
+      "title": "Il Re dei Brevetti",
+      "bio": "Inventore dell'urna elettrica, che conta ogni voto all'istante e sempre per lo stesso uomo. Possiede il fulmine e ha fatto causa al tuono.",
+      "style": "Tiene a distanza a colpi di fulmine",
+      "sp1": "Corrente Alternata — una saetta istantanea",
+      "sp2": "Sovratensione — una scarica che scaglia in aria",
+      "ult": "Blackout Programmato",
+      "finisher": "Termini di Servizio",
+      "intro": "Lei sta calpestando la mia proprietà intellettuale.",
+      "win": "Lei ha accettato. Clausola nove.",
+      "ending": "Ogni cittadino riceve una macchina per votare in ottone, del tutto gratis. Lo segue fino a casa. Ronza."
+    },
+    "hollis": {
+      "name": "Madre Hollis",
+      "title": "La Fabbricante di re",
+      "bio": "Era già vecchia quando fu firmato lo statuto, e la penna la teneva lei. Ogni governatore che il territorio abbia mai avuto ha ballato appeso ai suoi fili; i più non se ne sono mai accorti.",
+      "style": "Burattinaia: ti tira a sé, poi colpisce da un'altra parte",
+      "sp1": "Fili Annessi — trascina vicino l'avversario",
+      "sp2": "Prestanome — mani di legno si chiudono sull'avversario",
+      "ult": "Regime Fantoccio",
+      "finisher": "Governo di Marionette",
+      "intro": "Un altro candidato. Che tesoro. L'ultimo l'avevo fatto io a maglia.",
+      "win": "Buono, adesso. Madre sceglierà qualcuno di più carino.",
+      "ending": "Non cambia niente. Non cambia mai niente. Da qualche parte un nuovo candidato sente un lieve strattone al polso e lo chiama ambizione."
+    }
+  },
+  "announce": {
+    "round": "Round {n}",
+    "fight": "Si dibatta!",
+    "ko": "Mozione approvata",
+    "finish": "Pronuncia la tua arringa finale",
+    "wins": "Vince {name}",
+    "roundTo": "Round a {name}",
+    "time": "Tempo!",
+    "perfect": "All'unanimità"
+  },
+  "hud": {
+    "hits": {
+      "one": "{count} colpo",
+      "many": "{count} di colpi",
+      "other": "{count} colpi"
+    },
+    "damage": "{n} danni",
+    "counter": "Contrattacco",
+    "parry": "Parata",
+    "armor": "Corazza",
+    "ultReady": "Suprema pronta",
+    "finishPrompt": "Arringa finale",
+    "skip": "Premi un tasto qualsiasi per saltare",
+    "versus": "contro",
+    "p1": "G1",
+    "p2": "G2",
+    "cpu": "CPU"
+  },
+  "results": {
+    "win": "Vittoria",
+    "lose": "Sconfitta",
+    "winner": "{name} si aggiudica il voto",
+    "damage": "Danni inflitti",
+    "hits": "Colpi a segno",
+    "accuracy": "Precisione",
+    "maxCombo": "Combo più lunga",
+    "parries": "Parate",
+    "time": "Tempo di parola",
+    "perfect": "Round all'unanimità",
+    "finisher": "Arringa finale",
+    "score": "Punteggio",
+    "rematch": "Rivincita",
+    "next": "Continua",
+    "retry": "Esigi il riconteggio",
+    "select": "Cambia candidati",
+    "menu": "Menu principale"
+  },
+  "arcade": {
+    "title": "Il Tour elettorale",
+    "stage": "Dibattito {n} di {total}",
+    "next": "Il prossimo: {name}",
+    "begin": "Sali sul palco",
+    "cleared": "Territorio conquistato",
+    "total": "Punteggio totale",
+    "best": "Record: {score}",
+    "rank": "Grado",
+    "unlockHollis": "Madre Hollis è libera dal sigillo",
+    "unlockLandslide": "Opposizione «Vittoria a valanga» sbloccata"
+  },
+  "ranks": {
+    "0": "Accalappiacani",
+    "1": "Consigliere comunale",
+    "2": "Sceriffo",
+    "3": "Senatore",
+    "4": "Governatore a vita"
+  },
+  "pause": {
+    "title": "Seduta sospesa",
+    "resume": "Riprendi",
+    "moves": "Punti del discorso",
+    "restart": "Ricomincia l'incontro",
+    "quit": "Ammetti la sconfitta"
+  },
+  "moves": {
+    "title": "Punti del discorso",
+    "light": "Attacco leggero. Premi tre volte per una serie",
+    "heavy": "Attacco pesante",
+    "fheavy": "Avanti + pesante: affondo che atterra",
+    "bheavy": "Indietro + pesante: lancia in aria, poi via col juggle",
+    "special": "Speciale",
+    "fspecial": "Avanti + speciale: costa un quarto della barra",
+    "grab": "Presa: batte la guardia",
+    "block": "Tieni premuto per parare. Tocca un attimo prima dell'impatto per deviare il colpo",
+    "dodge": "Schiva con una direzione; breve invulnerabilità",
+    "ult": "Suprema: richiede la barra piena",
+    "finisher": "Quando l'avversario barcolla alla fine: suprema o speciale, da vicino",
+    "move": "Muoviti. Su e giù per il passo laterale"
+  },
+  "controls": {
+    "title": "Regolamento d'aula",
+    "p1": "Giocatore uno",
+    "p2": "Giocatore due",
+    "pad": "Gamepad",
+    "padHint": "Levetta per muoverti · X leggero · Y pesante · B speciale · A schivata · RB presa · LB guardia · RT suprema",
+    "touchHint": "Su touch screen, durante l'incontro compaiono una levetta e dei pulsanti."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "master": "Volume generale",
+    "music": "Musica",
+    "sfx": "Effetti",
+    "quality": "Grafica",
+    "quality_low": "Bassa",
+    "quality_medium": "Media",
+    "quality_high": "Alta",
+    "language": "Lingua"
+  },
+  "training": {
+    "dummy": "Avversario",
+    "stand": "Sta fermo",
+    "block": "Si difende",
+    "cpu": "Reagisce",
+    "hint": "Salute e barra si ricaricano. Esc per il menu."
+  },
+  "touch": {
+    "light": "L",
+    "heavy": "P",
+    "special": "S",
+    "grab": "A",
+    "dodge": "V",
+    "block": "G",
+    "ult": "U"
+  }
+}

@@ -723,6 +723,60 @@
           "action": "Duraklat"
         }
       ]
+    },
+    "brimstone-caucus": {
+      "tagline": "Oylar Kanla Verilir",
+      "description": "Sinematik bir 3D dövüş oyunu. Lanetli Perdition Flats topraklarında her seçim ayinsel bir dövüşle sonuçlanır. Sekiz kurgusal aday — ebedî bir vali, altın elli bir patron, popülist bir vaiz ve beş kişi daha — her birinin hafif ve ağır kombo zincirleri, savuşturmaları, havaya kaldıran vuruşları, özel hareketleri, ulti saldırısı ve bir kapanış argümanı var. Yedi münazaralık bir kampanya, tek klavyede iki kişilik karşılaşma modu ve bir prova odası.",
+      "alt": "Kart XI, Adalet: kanlı ayın altında iki adayın silüeti karşı karşıya gelirken eğri bir terazi, bir oy pusulasını bir avuç bozuk parayla tartıyor",
+      "genre": [
+        "Dövüş",
+        "3D",
+        "Siyasi hiciv"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Hareket et ve yana adım at"
+        },
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Hafif ve ağır saldırı"
+        },
+        {
+          "keys": [
+            "L",
+            "U"
+          ],
+          "action": "Özel hareket ve ulti"
+        },
+        {
+          "keys": [
+            "I"
+          ],
+          "action": "Yakala"
+        },
+        {
+          "keys": [
+            "Shift",
+            "Boşluk"
+          ],
+          "action": "Blok ve kaçınma"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Duraklat"
+        }
+      ]
     }
   }
 }

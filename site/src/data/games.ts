@@ -299,6 +299,29 @@ export const GAMES: Game[] = [
     platforms: ['desktop', 'mobile'],
     tech: ['TypeScript', 'Web Audio', 'Web Workers', 'Vite'],
   },
+  {
+    id: 'brimstone-caucus',
+    title: 'BRIMSTONE CAUCUS',
+    tagline: 'Ballots Are Cast in Blood',
+    description:
+      'A cinematic 3D fighting game. In the cursed territory of Perdition Flats every election is settled by ritual combat. Eight fictional candidates — a perpetual governor, a golden-handed tycoon, a populist preacher and five more — with light and heavy strings, parries, launchers, specials, ultimates and a closing argument each. A seven-debate campaign, versus for two on one keyboard, and a rehearsal room.',
+    genre: ['Fighting', '3D', 'Political satire'],
+    thumbnail: './arcade/media/brimstone-caucus-card.webp',
+    thumbnailAlt: 'Card XI, Justice: two silhouetted candidates square up under a blood moon while a crooked pair of scales weighs a ballot against a handful of coin',
+    status: 'playable',
+    playUrl: './games/brimstone-caucus/',
+    sourceUrl: `${REPO}/tree/main/source/brimstone-caucus`,
+    controls: [
+      { keys: ['W', 'A', 'S', 'D'], action: 'Move and sidestep' },
+      { keys: ['J', 'K'], action: 'Light and heavy attack' },
+      { keys: ['L', 'U'], action: 'Special and ultimate' },
+      { keys: ['I'], action: 'Grab' },
+      { keys: ['Shift', 'Space'], action: 'Block and dodge' },
+      { keys: ['Esc'], action: 'Pause' },
+    ],
+    platforms: ['desktop', 'mobile'],
+    tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
+  },
 ];
 
 export const featuredGame = GAMES.find((g) => g.featured && g.status === 'playable') ?? GAMES.find((g) => g.status === 'playable');

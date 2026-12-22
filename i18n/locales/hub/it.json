@@ -723,6 +723,60 @@
           "action": "Pausa"
         }
       ]
+    },
+    "brimstone-caucus": {
+      "tagline": "I voti si esprimono col sangue",
+      "description": "Un picchiaduro cinematografico in 3D. Nel territorio maledetto di Perdition Flats ogni elezione si decide con un combattimento rituale. Otto candidati immaginari — un governatore perpetuo, un magnate dalle mani d’oro, un predicatore populista e altri cinque — ciascuno con serie di colpi leggeri e pesanti, parate, launcher, mosse speciali, mosse finali e un’arringa conclusiva. Una campagna in sette dibattiti, una modalità versus per due sulla stessa tastiera e una sala prove.",
+      "alt": "Carta XI, la Giustizia: le sagome di due candidati si fronteggiano sotto una luna di sangue mentre una bilancia storta pesa una scheda elettorale contro una manciata di monete",
+      "genre": [
+        "Picchiaduro",
+        "3D",
+        "Satira politica"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Muoviti e passo laterale"
+        },
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Attacco leggero e pesante"
+        },
+        {
+          "keys": [
+            "L",
+            "U"
+          ],
+          "action": "Mossa speciale e mossa finale"
+        },
+        {
+          "keys": [
+            "I"
+          ],
+          "action": "Presa"
+        },
+        {
+          "keys": [
+            "Shift",
+            "Spazio"
+          ],
+          "action": "Parata e schivata"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausa"
+        }
+      ]
     }
   }
 }

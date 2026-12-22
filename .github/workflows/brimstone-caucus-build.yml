@@ -1,0 +1,57 @@
+name: BRIMSTONE CAUCUS build check
+
+# Type-checks and builds BRIMSTONE CAUCUS. GitHub Pages serves this repository
+# straight from `main`, so this workflow never deploys — it only verifies that
+# the source compiles and that the committed `games/brimstone-caucus/` bundle is current.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'i18n/**'
+      - 'source/brimstone-caucus/**'
+      - 'games/brimstone-caucus/**'
+      - '.github/workflows/brimstone-caucus-build.yml'
+  pull_request:
+    paths:
+      - 'i18n/**'
+      - 'source/brimstone-caucus/**'
+      - 'games/brimstone-caucus/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/brimstone-caucus
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/brimstone-caucus/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Check committed bundle is up to date
+        working-directory: .
+        run: |
+          if git status --porcelain -- games/brimstone-caucus | grep -q .; then
+            echo "::warning::The committed games/brimstone-caucus/ bundle differs from a fresh build. Run 'npm run build' in source/brimstone-caucus and commit games/brimstone-caucus/."
+            git status --short -- games/brimstone-caucus
+          else
+            echo "games/brimstone-caucus/ matches a fresh build."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brimstone-caucus-dist
+          path: games/brimstone-caucus
+          retention-days: 7
