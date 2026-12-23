@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="CANCER CURE 3D — an interactive 3D educational journey through cancer biology and how modern treatments work." />
+    <meta name="theme-color" content="#04070c" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <title>CANCER CURE 3D — The Battle Inside the Human Body</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #04070c; overflow: hidden; }
+      #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+      #ui { position: fixed; inset: 0; pointer-events: none; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #04070c; color: #8fd8e8; font: 500 13px/1.4 ui-monospace, Consolas, monospace; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; padding: 24px; z-index: 50; }
+      #loading.failed { text-transform: none; letter-spacing: 0; }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1"></canvas>
+    <div id="ui"></div>
+    <div id="loading" data-i18n="app.loading">Calibrating instruments…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

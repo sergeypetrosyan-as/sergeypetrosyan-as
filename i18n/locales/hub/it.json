@@ -777,6 +777,51 @@
           "action": "Pausa"
         }
       ]
+    },
+    "cancer-cure-3d": {
+      "tagline": "La battaglia dentro il corpo umano",
+      "description": "Un viaggio educativo in 3D all’interno del corpo umano. Sette missioni guidate mostrano che cos’è il cancro, come crescono un tumore e il suo microambiente e come agiscono l’immunoterapia, la terapia mirata, la chemioterapia, la radioterapia e la medicina personalizzata, con verifiche delle conoscenze e obiettivi lungo il percorso. Visualizzazione educativa, non un consiglio medico.",
+      "alt": "Carta II, la Papessa: tra due colonne di DNA, una lente cerchiata regge una singola cellula dal nucleo scuro e irregolare sotto una stella a otto punte, circondata da piccole cellule immunitarie pallide",
+      "genre": [
+        "Educativo",
+        "3D",
+        "Scienza"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Trascina"
+          ],
+          "action": "Ruota la visuale"
+        },
+        {
+          "keys": [
+            "Rotellina"
+          ],
+          "action": "Ingrandisci / riduci"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Muoviti"
+        },
+        {
+          "keys": [
+            "Clic"
+          ],
+          "action": "Esamina una cellula o una molecola"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausa"
+        }
+      ]
     }
   }
 }

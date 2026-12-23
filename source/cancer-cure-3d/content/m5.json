@@ -1,0 +1,184 @@
+{
+  "summary": "Chemotherapy drugs travel in the blood and mainly kill cells that are dividing: they damage DNA, cut off the building blocks needed to copy it, or wreck the spindle that separates the chromosomes. That is why fast-renewing healthy tissues are hit too, why treatment comes in cycles with time to recover, and why resting or resistant cancer cells can survive and regrow.",
+  "steps": {
+    "cycle": {
+      "title": "The cell cycle",
+      "text": "Before a cell divides it passes through four phases. In G1 it grows; in S it copies all of its DNA; in G2 it prepares; in M (mitosis) a spindle of microtubules pulls the two copies apart and the cell splits in two. Checkpoints pause the cycle if something is wrong. Most chemotherapy works by breaking one of these steps.",
+      "goal": "Hold the cycle at different phases and inspect the DNA being copied, the spindle and a checkpoint."
+    },
+    "mechanisms": {
+      "title": "Three ways to break a division",
+      "text": "Chemotherapy drugs are cytotoxic: they kill cells, mainly those that are dividing. Alkylating and platinum drugs bond to DNA and cross-link it. Antimetabolites cut off the building blocks needed to copy DNA in S phase. Taxanes and vinca alkaloids disable the spindle in M phase. A cell that cannot finish dividing usually destroys itself by apoptosis.",
+      "goal": "Apply each of the three drug classes to a dividing cell and watch where its cycle breaks."
+    },
+    "systemic": {
+      "title": "A drug that goes everywhere",
+      "text": "Chemotherapy is usually a systemic treatment: the drug travels in the blood and reaches almost every tissue. It cannot tell a cancer cell from a healthy one; it mostly hits whichever cells are dividing. Here are a tumour, where many cells are cycling, bone marrow, which constantly makes new blood cells, and muscle, where cells rarely divide.",
+      "goal": "Give one infusion and compare what happens in the three tissues."
+    },
+    "cycles": {
+      "title": "Treatment in cycles",
+      "text": "Because healthy tissues are hit too, chemotherapy is given in cycles: a treatment, then a pause that lets bone marrow and other tissues recover. Healthy tissue usually recovers faster and more completely than the tumour, so each cycle can leave the tumour smaller. In this simplified model you decide when to give an infusion and when to wait. All numbers are arbitrary units, not real doses or schedules.",
+      "goal": "Combine infusions and waiting to bring the tumour below its target line. Try to keep the marrow above its safety line."
+    },
+    "limits": {
+      "title": "What survives",
+      "text": "Chemotherapy can cure some cancers, but often it does not kill every cancer cell. Cells that are resting rather than dividing are largely spared, and some cells are resistant, for example because they pump the drug out or repair the damage. Survivors can regrow the tumour. This is one reason doctors combine drugs that act in different ways and repeat the cycles, and why chemotherapy does not work equally well for every cancer.",
+      "goal": "Inspect a resting cell and a resistant cell, then let time pass and watch what grows back."
+    }
+  },
+  "info": {
+    "cycleCell": {
+      "name": "Dividing cell",
+      "body": "A cell on its way to dividing in two. It passes through G1 (growth), S (DNA copying), G2 (preparation) and M (mitosis) in a fixed order. In adult tissues most cells divide rarely or not at all; in a tumour many cells keep cycling."
+    },
+    "replication": {
+      "name": "DNA replication (S phase)",
+      "body": "During S phase the cell copies its entire DNA, billions of base pairs, so that each daughter cell receives a full set. The copying machinery needs a steady supply of nucleotides, the building blocks of DNA. Antimetabolites such as 5-fluorouracil and methotrexate block the making of these building blocks, and copying stalls."
+    },
+    "spindle": {
+      "name": "Mitotic spindle",
+      "body": "A machine built of microtubules, thin protein tubes that constantly grow and shrink. In mitosis the spindle attaches to the duplicated chromosomes and pulls one copy to each side. Taxanes such as paclitaxel freeze microtubules so that they cannot shrink; vinca alkaloids such as vincristine stop them from assembling. Either way the chromosomes cannot be separated."
+    },
+    "checkpoint": {
+      "name": "Cell-cycle checkpoint",
+      "body": "A control point where the cell checks its own state before moving on. Is the DNA undamaged? Is it fully copied? Is every chromosome attached to the spindle? If not, the cycle pauses for repair. If the problem cannot be fixed, the cell may trigger apoptosis, its built-in self-destruct programme."
+    },
+    "adduct": {
+      "name": "DNA cross-link",
+      "body": "Alkylating agents such as cyclophosphamide and platinum drugs such as cisplatin attach chemical groups to DNA bases. They can tie the two strands together or tie neighbouring bases on one strand, so the helix cannot be opened and copied properly. Topoisomerase inhibitors such as doxorubicin and etoposide harm DNA in another way: they jam an enzyme that cuts and rejoins DNA, leaving breaks."
+    },
+    "vessel": {
+      "name": "Drug in the bloodstream",
+      "body": "Most chemotherapy is given into a vein or as tablets and is then carried by the blood through the whole body. This is what systemic means. It lets the drug reach cancer cells wherever they are, including cells that have spread, but it also exposes healthy tissues."
+    },
+    "marrow": {
+      "name": "Bone marrow",
+      "body": "The soft tissue inside bones where blood cells are made. Its cells divide constantly, so chemotherapy often lowers blood counts for a while: fewer white cells mean a higher risk of infection, fewer red cells cause tiredness, fewer platelets make bleeding easier. Hair follicles and the lining of the mouth and gut renew quickly too, which is why hair loss, mouth sores and nausea are common side effects. These tissues usually recover after treatment."
+    },
+    "quietTissue": {
+      "name": "Slowly renewing tissue",
+      "body": "Mature muscle cells almost never divide, so a drug that strikes dividing cells leaves most of them unharmed. This is a general pattern, not a guarantee: some chemotherapy drugs can still damage particular organs, such as the heart or the nerves, in other ways."
+    },
+    "quiescent": {
+      "name": "Resting cancer cell",
+      "body": "Not every cell in a tumour is dividing at a given moment. Some sit in a resting state called G0, often in regions short of oxygen and nutrients. Drugs that strike DNA copying or mitosis largely miss them. If such a cell later re-enters the cycle it can seed regrowth, which is one reason treatment is repeated over several cycles."
+    },
+    "resistant": {
+      "name": "Resistant cancer cell",
+      "body": "Cancer cells differ from one another, and some carry changes that protect them from a drug: pumps in the membrane that push the drug out (drawn here as studs on the surface), stronger DNA repair, or a broken self-destruct programme. Treatment removes the sensitive cells and leaves these behind, so the regrown tumour may respond less well. Combining drugs with different mechanisms makes it less likely that one cell resists them all."
+    }
+  },
+  "quiz": {
+    "dividing": {
+      "q": "Why does chemotherapy affect bone marrow and hair follicles more than muscle?",
+      "a0": "Because the blood carries the drug only to those tissues.",
+      "a1": "Because their cells divide often, and the drugs mainly hit dividing cells.",
+      "a2": "Because those tissues contain hidden cancer cells.",
+      "why": "The drug reaches nearly every tissue. What decides the damage is how many cells are dividing, and marrow and hair follicles renew constantly."
+    },
+    "taxane": {
+      "q": "You applied a taxane or vinca drug to the dividing cell. Where did its cycle break?",
+      "a0": "In M phase: the spindle could not pull the chromosomes apart.",
+      "a1": "In S phase: there were no building blocks for new DNA.",
+      "a2": "In G1: the cell could not grow.",
+      "why": "Taxanes and vinca alkaloids act on microtubules, which form the mitotic spindle. Without a working spindle, mitosis cannot be completed."
+    },
+    "pauses": {
+      "q": "Why is chemotherapy given in cycles with pauses in between?",
+      "a0": "Because the drug only works on the first day.",
+      "a1": "Because tumour cells divide only during the pauses.",
+      "a2": "So that healthy tissues such as bone marrow can recover before the next treatment.",
+      "why": "Healthy fast-renewing tissues are damaged too. The pauses give them time to recover, and they usually recover better than the tumour does."
+    },
+    "survivors": {
+      "q": "After several cycles a few tumour cells were left. What explains this best?",
+      "a0": "The drug never reached the tumour.",
+      "a1": "They were resting or resistant, so the drug missed them or could not kill them.",
+      "a2": "Chemotherapy turns cancer cells into healthy cells.",
+      "why": "Cells that are not dividing are largely spared, and resistant cells withstand the drug. These survivors can regrow the tumour."
+    },
+    "antimetabolite": {
+      "q": "What does an antimetabolite such as 5-fluorouracil do?",
+      "a0": "It ties the two strands of DNA together.",
+      "a1": "It freezes the mitotic spindle.",
+      "a2": "It cuts off the supply of DNA building blocks, so copying stalls in S phase.",
+      "why": "Antimetabolites block the making of nucleotides or take their place. Either way the cell cannot copy its DNA properly."
+    }
+  },
+  "ui": {
+    "phase_g1": "G1: growth",
+    "phase_s": "S: DNA copying",
+    "phase_g2": "G2: preparation",
+    "phase_m": "M: mitosis",
+    "lens": "Inside the nucleus (magnified)",
+    "hold": "Cell cycle",
+    "hold_run": "Run",
+    "hold_g1": "G1",
+    "hold_s": "S",
+    "hold_g2": "G2",
+    "hold_m": "M",
+    "r_phase": "Phase",
+    "r_divisions": "Divisions completed",
+    "cap_cycle": "Hold the cycle at any phase to look closely. The view on the right is a magnified look inside the nucleus.",
+    "r_state": "Cell state",
+    "state_cycling": "Cycling",
+    "state_arrest": "Arrested",
+    "state_apoptosis": "Apoptosis",
+    "r_tried": "Drug classes tried",
+    "of": "{n} of {total}",
+    "cap_alkyl": "An alkylating or platinum drug bonds to the DNA and cross-links it. Watch what happens when the cell tries to copy it in S phase.",
+    "cap_antimet": "An antimetabolite cuts off the supply of DNA building blocks. Watch the copying in S phase.",
+    "cap_mitotic": "A taxane or vinca alkaloid acts on microtubules. Watch the spindle when the cell reaches M phase.",
+    "arrest_alkyl": "Stalled: DNA cross-linked",
+    "arrest_antimet": "Stalled: no DNA building blocks",
+    "arrest_mitotic": "Stalled: spindle disabled",
+    "toast_tried": "Mechanism observed.",
+    "lbl_tumour": "Tumour",
+    "lbl_marrow": "Bone marrow",
+    "lbl_muscle": "Muscle",
+    "lbl_vessel": "Blood vessel",
+    "infuse_once": "Give one infusion",
+    "reset_tissues": "Reset the tissues",
+    "r_tumour_cells": "Tumour cells",
+    "r_marrow_cells": "Marrow cells",
+    "r_muscle_cells": "Muscle cells",
+    "cap_legend": "Bright cells are dividing; dim cells are resting.",
+    "cap_systemic": "The drug reached all three tissues. The dividing cells are the ones that die, wherever they are.",
+    "chart_title": "Tumour and marrow over time",
+    "chart_tumour": "Tumour",
+    "chart_marrow": "Marrow reserve",
+    "chart_safe": "Marrow safety line",
+    "chart_target": "Tumour target",
+    "chart_note": "A teaching model in arbitrary units, not a real dose or schedule.",
+    "infuse": "Give an infusion",
+    "restart": "Restart the model",
+    "r_tumour": "Tumour",
+    "r_marrow": "Marrow reserve",
+    "r_status": "Status",
+    "status_ready": "Ready",
+    "status_crash": "Paused: marrow recovering",
+    "status_won": "Target reached",
+    "r_infusions": "Infusions given",
+    "r_time": "Model time",
+    "toast_unsafe": "The marrow fell below its safety line.",
+    "toast_recovered": "The marrow has recovered: treatment can continue.",
+    "cap_crash": "The marrow reserve has fallen dangerously low. In a person this would mean a high risk of infection. Treatment pauses until the marrow recovers.",
+    "cap_won": "The tumour is below its target, but the marrow fell under its safety line on the way. Restart the model to look for a gentler rhythm.",
+    "cap_won_safe": "The tumour is below its target and the marrow never fell under its safety line: each pause was long enough for healthy tissue to recover.",
+    "lbl_quiescent": "Resting cell",
+    "lbl_resistant": "Resistant cell",
+    "cmp_before": "Before treatment",
+    "cmp_after": "After several cycles",
+    "regrow": "Let time pass",
+    "r_resistant": "Resistant cells",
+    "cap_limits": "After several cycles a few tumour cells are left. Drag the slider to compare with the tumour before treatment.",
+    "cap_regrow": "The survivors divide again. Many of the new cells descend from resistant cells, so the same drug may now work less well.",
+    "apply_alkyl": "Apply an alkylating / platinum drug",
+    "apply_antimet": "Apply an antimetabolite",
+    "apply_mitotic": "Apply a taxane / vinca drug",
+    "wait": "Wait and let tissues recover",
+    "status_busy": "Time passing",
+    "cap_cycles": "Each infusion hits the tumour and the marrow. Waiting lets both recover, the marrow faster than the tumour."
+  }
+}

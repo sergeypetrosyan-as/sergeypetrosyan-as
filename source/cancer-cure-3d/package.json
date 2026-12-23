@@ -1,0 +1,24 @@
+{
+  "name": "cancer-cure-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CANCER CURE 3D — an interactive 3D educational journey through cancer biology and how modern treatments work.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "5.1.0",
+    "@fontsource/ibm-plex-sans": "5.1.0",
+    "@fontsource/space-grotesk": "5.1.0",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

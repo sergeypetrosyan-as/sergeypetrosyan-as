@@ -322,6 +322,28 @@ export const GAMES: Game[] = [
     platforms: ['desktop', 'mobile'],
     tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
   },
+  {
+    id: 'cancer-cure-3d',
+    title: 'CANCER CURE 3D',
+    tagline: 'The Battle Inside the Human Body',
+    description:
+      'An educational 3D journey inside the human body. Seven guided missions show what cancer is, how a tumour and its microenvironment grow, and how immunotherapy, targeted therapy, chemotherapy, radiotherapy and personalised medicine work, with knowledge checks and achievements along the way. Educational visualisation, not medical advice.',
+    genre: ['Educational', '3D', 'Science'],
+    thumbnail: './arcade/media/cancer-cure-3d-card.webp',
+    thumbnailAlt: 'Card II, The High Priestess: between two pillars of DNA a ringed lens holds a single cell with a dark, irregular nucleus under an eight-pointed star, circled by small pale immune cells',
+    status: 'playable',
+    playUrl: './games/cancer-cure-3d/',
+    sourceUrl: `${REPO}/tree/main/source/cancer-cure-3d`,
+    controls: [
+      { keys: ['Drag'], action: 'Orbit the camera' },
+      { keys: ['Wheel'], action: 'Zoom' },
+      { keys: ['W', 'A', 'S', 'D'], action: 'Move' },
+      { keys: ['Click'], action: 'Inspect a cell or molecule' },
+      { keys: ['Esc'], action: 'Pause' },
+    ],
+    platforms: ['desktop', 'mobile'],
+    tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
+  },
 ];
 
 export const featuredGame = GAMES.find((g) => g.featured && g.status === 'playable') ?? GAMES.find((g) => g.status === 'playable');

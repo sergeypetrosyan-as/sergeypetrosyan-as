@@ -777,6 +777,51 @@
           "action": "Duraklat"
         }
       ]
+    },
+    "cancer-cure-3d": {
+      "tagline": "İnsan Vücudunun İçindeki Savaş",
+      "description": "İnsan vücudunun içine eğitici bir 3D yolculuk. Yedi rehberli görev, kanserin ne olduğunu, bir tümörün ve mikroçevresinin nasıl büyüdüğünü ve immünoterapi, hedefe yönelik tedavi, kemoterapi, radyoterapi ile kişiselleştirilmiş tıbbın nasıl işlediğini bilgi testleri ve başarımlarla gösterir. Eğitim amaçlı görselleştirmedir, tıbbi tavsiye değildir.",
+      "alt": "Kart II, Başrahibe: iki DNA sütunu arasında halkalı bir mercek, sekiz köşeli bir yıldızın altında koyu ve düzensiz çekirdekli tek bir hücreyi tutuyor; çevresinde küçük, soluk bağışıklık hücreleri diziliyor",
+      "genre": [
+        "Eğitici",
+        "3D",
+        "Bilim"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Sürükle"
+          ],
+          "action": "Kamerayı döndür"
+        },
+        {
+          "keys": [
+            "Tekerlek"
+          ],
+          "action": "Yakınlaştır"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Hareket et"
+        },
+        {
+          "keys": [
+            "Tıkla"
+          ],
+          "action": "Bir hücreyi veya molekülü incele"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Duraklat"
+        }
+      ]
     }
   }
 }

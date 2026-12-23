@@ -1,0 +1,172 @@
+{
+  "summary": "Some cancers depend on one altered signalling molecule, such as a receptor that is stuck in the on position. Targeted drugs are built for that molecule: small inhibitors that occupy the kinase's ATP pocket inside the cell, or antibodies that bind the receptor outside. They only help when the tumour carries the target, and tumours can become resistant, which is why they are tested and re-tested.",
+  "steps": {
+    "signal": {
+      "title": "A growth signal",
+      "text": "Receptor tyrosine kinases such as EGFR span the cell membrane. When a growth factor binds outside, two receptors pair up and their inner kinase domains add phosphate groups to each other, using ATP. That starts a relay inside the cell, RAS to RAF to MEK to ERK, which carries the message to the nucleus: divide. In a healthy cell the signal then switches off again.",
+      "goal": "Inspect the receptor, the growth factor and the kinase domain, then release a growth factor."
+    },
+    "mutation": {
+      "title": "Stuck in the on position",
+      "text": "In some lung cancers the EGFR gene carries a mutation, such as an exon 19 deletion or the change called L858R, that keeps the kinase active with no growth factor bound. The relay then runs without pause and the cell keeps dividing. A tumour that depends on one such altered signal is said to be addicted to it, and that dependence is also a weakness.",
+      "goal": "Switch the receptor to its mutant form and inspect RAS, RAF, MEK and ERK."
+    },
+    "lockKey": {
+      "title": "Lock and key",
+      "text": "A targeted drug is shaped for one molecule. Three candidates are waiting outside the cell, each built for a different target. Only a drug whose target is actually present in this tumour can help, which is why tumours are tested for biomarkers before a targeted drug is chosen.",
+      "goal": "Inspect the candidates, then dock the one that fits this receptor's ATP pocket."
+    },
+    "antibody": {
+      "title": "Outside or inside",
+      "text": "This is a different tumour: its HER2 gene has been copied many times, so the membrane is crowded with HER2 receptors that pair up and signal without any growth factor. An antibody is too large to enter the cell: it binds the receptor from outside, weakens its signal and flags the cell for immune cells. A small kinase inhibitor instead slips inside and blocks the ATP pocket.",
+      "goal": "Try the antibody and the kinase inhibitor, and use the slider to compare signalling before and after."
+    },
+    "resistance": {
+      "title": "Resistance",
+      "text": "Back in the EGFR-mutant tumour, under continued treatment. A tumour is a population of billions of cells, and a few may carry, or acquire, a further change. One well-known example, T790M, alters the ATP pocket so that first-generation inhibitors no longer block it. Cells with it survive and regrow, so the tumour is tested again and the treatment may be changed. Resistance remains a central limit of targeted therapy.",
+      "goal": "Watch the resistant cells emerge, re-test the tumour, then switch to the next-generation inhibitor."
+    }
+  },
+  "info": {
+    "receptor": {
+      "name": "EGFR, a receptor tyrosine kinase",
+      "body": "The epidermal growth factor receptor has a part outside the cell that binds growth factors, a single segment crossing the membrane, and a kinase domain inside. On its own it is inactive. When two receptors pair up, their kinase domains switch each other on. HER2 is a close relative in the same family."
+    },
+    "ligand": {
+      "name": "Growth factor (ligand)",
+      "body": "A small signalling protein, such as epidermal growth factor, released by nearby cells. It fits the outer part of the receptor and changes its shape so that two receptors can pair. In healthy tissue growth factors are released only when new cells are needed, for instance to heal a wound."
+    },
+    "kinase": {
+      "name": "Kinase domain and ATP pocket",
+      "body": "A kinase is an enzyme that moves a phosphate group from ATP onto a protein, here onto tyrosine amino acids of the partner receptor. ATP sits in a cleft between the two lobes of the domain, the ATP pocket. Without ATP in the pocket the kinase cannot send its signal, which makes the pocket a drug target."
+    },
+    "ras": {
+      "name": "RAS",
+      "body": "A small switch protein attached to the inner face of the membrane. An active receptor, through adaptor proteins, flips RAS into its on state. RAS genes are themselves among the most frequently mutated genes in human cancers. Drawn here as a simple relay; the real network has many more members and branches."
+    },
+    "raf": {
+      "name": "RAF",
+      "body": "A kinase switched on by active RAS. RAF phosphorylates the next kinase in the chain, MEK. One member of the family, BRAF, is mutated in many melanomas, and BRAF inhibitors are an established targeted therapy for tumours that carry such a mutation."
+    },
+    "mek": {
+      "name": "MEK",
+      "body": "The kinase in the middle of the relay. It is activated by RAF and in turn phosphorylates ERK. Because each active kinase can activate many copies of the next one, the signal grows stronger as it travels."
+    },
+    "erk": {
+      "name": "ERK",
+      "body": "The last kinase of this relay. Active ERK moves into the nucleus and switches on proteins that control genes for growth and division. When the relay never stops, neither does the instruction to divide."
+    },
+    "tki": {
+      "name": "Candidate C: EGFR kinase inhibitor",
+      "body": "A small molecule that crosses the membrane and occupies the ATP pocket of the EGFR kinase, so ATP cannot bind and the signal stops. Gefitinib, erlotinib and the newer osimertinib are drugs of this kind, used for lung cancers that carry an activating EGFR mutation. Normal skin and gut cells also rely on EGFR, which is why a rash and diarrhoea are common side effects."
+    },
+    "wrongDrug": {
+      "name": "Candidate B: BCR-ABL kinase inhibitor",
+      "body": "A small molecule shaped for the ATP pocket of a different kinase, BCR-ABL, the fused protein that drives chronic myeloid leukaemia. Imatinib, the first drug of this kind, changed the treatment of that disease. It does not fit the EGFR kinase, so it does nothing useful for this tumour."
+    },
+    "antibody": {
+      "name": "Candidate A: antibody against HER2",
+      "body": "A manufactured antibody that binds the outer part of the HER2 receptor. Trastuzumab is the best-known example, used for breast and stomach cancers with many extra copies of HER2; a related antibody, pertuzumab, covers the part of HER2 used for pairing. Its stem also acts as a flag that immune cells such as natural killer cells can recognise. It has nothing to bind on a cell without HER2."
+    },
+    "her2": {
+      "name": "HER2 receptor",
+      "body": "A relative of EGFR with no growth factor of its own: it is always ready to pair. A normal cell carries few copies. In some breast and stomach cancers the HER2 gene is amplified, present in many extra copies, so the crowded receptors pair up and signal constantly. Tumours are tested for HER2 before a HER2-targeted drug is used."
+    },
+    "population": {
+      "name": "Tumour cell population",
+      "body": "Each dot stands for many tumour cells. Pale cells are sensitive to the first inhibitor; golden cells carry a change that makes them resistant. The numbers and speeds are a teaching model: in patients this process usually takes months or longer and varies widely."
+    }
+  },
+  "quiz": {
+    "q1": {
+      "q": "In a healthy cell, what switches the EGFR signal on?",
+      "a0": "A growth factor binds, and two receptors pair up",
+      "a1": "ATP binds to the outside of the receptor",
+      "a2": "The nucleus sends ERK to the membrane",
+      "why": "The growth factor lets two receptors pair, their kinase domains activate each other, and the relay RAS, RAF, MEK, ERK carries the signal inward."
+    },
+    "q2": {
+      "q": "Where does a small-molecule kinase inhibitor such as the one you docked act?",
+      "a0": "On the growth factor, before it reaches the cell",
+      "a1": "On the outer part of the receptor",
+      "a2": "In the ATP pocket of the kinase domain, inside the cell",
+      "why": "It is small enough to cross the membrane and takes the place of ATP, so the kinase can no longer pass on the signal."
+    },
+    "q3": {
+      "q": "Why did the HER2 antibody do nothing for the EGFR-mutant cell?",
+      "a0": "Antibodies are too weak to affect cancer cells",
+      "a1": "Its target, HER2, was not what drove that tumour",
+      "a2": "It could not find the nucleus",
+      "why": "A targeted drug helps only if the tumour carries its target. That is why biomarker testing comes before the choice of drug."
+    },
+    "q4": {
+      "q": "How does an antibody such as trastuzumab differ from a kinase inhibitor?",
+      "a0": "It enters the cell and cuts the DNA",
+      "a1": "It binds the receptor outside the cell and can flag the cell for immune attack",
+      "a2": "It occupies the ATP pocket more tightly",
+      "why": "Antibodies are large proteins that stay outside the cell. Small-molecule inhibitors act inside, at the kinase."
+    },
+    "q5": {
+      "q": "In the last step the first inhibitor stopped working. What happened?",
+      "a0": "The drug was used up",
+      "a1": "The healthy cells absorbed it",
+      "a2": "Cells with a changed ATP pocket survived and multiplied",
+      "why": "Treatment removes the sensitive cells, and cells carrying a resistance change, such as T790M, take over. Re-testing shows which drug, if any, still fits."
+    }
+  },
+  "ui": {
+    "roSignal": "Signal reaching the nucleus",
+    "roDivisions": "Cell divisions triggered",
+    "roSensitive": "Sensitive tumour cells (model)",
+    "roResistant": "Resistant tumour cells (model)",
+    "valPercent": "{n}%",
+    "btnLigand": "Release a growth factor",
+    "ctlReceptor": "EGFR gene",
+    "optNormal": "Normal",
+    "optMutant": "Mutant (always on)",
+    "btnDockA": "Dock candidate A",
+    "btnDockB": "Dock candidate B",
+    "btnDockC": "Dock candidate C",
+    "ctlTreatment": "Treatment",
+    "optNone": "None",
+    "optAntibody": "Antibody (outside)",
+    "optInhibitor": "Kinase inhibitor (inside)",
+    "cmpBefore": "Untreated",
+    "cmpAfter": "Treated",
+    "btnRetest": "Re-test the tumour",
+    "btnNextGen": "Switch to the next-generation inhibitor",
+    "toastBound": "Growth factor bound: the receptors pair up and the relay fires.",
+    "toastOff": "The growth factor has left and the signal has switched off.",
+    "toastMutant": "Mutant receptor: signalling with no growth factor bound.",
+    "toastNormal": "Normal receptor: silent until a growth factor arrives.",
+    "toastNoTarget": "No HER2 on this cell: the antibody finds nothing to bind.",
+    "toastNoFit": "Wrong shape: this inhibitor does not fit the EGFR pocket.",
+    "toastFit": "It fits. ATP is shut out of the pocket and the relay falls silent.",
+    "toastAntibody": "Antibodies bound outside: the signal weakens and the cell is flagged.",
+    "toastInhibitor": "Inhibitors in the ATP pockets: the kinases stop signalling.",
+    "toastUntreated": "Untreated: the crowded HER2 receptors signal constantly.",
+    "toastResistant": "The inhibitor no longer blocks the changed pocket. The signal is back.",
+    "toastRetest": "The new test finds a further change in the EGFR pocket: T790M.",
+    "toastNextGen": "The next-generation inhibitor holds on despite the changed pocket.",
+    "capSignal": "The outside of a cell, at the scale of single molecules.",
+    "capMutant": "No growth factor, yet the relay keeps firing.",
+    "capLock": "Three drugs, three different targets. Which one belongs to this tumour?",
+    "capHer2": "A different tumour: far too many HER2 receptors.",
+    "capResist": "Treatment continues. Watch the cell population on the right.",
+    "capEmerged": "A resistant sub-clone has taken over.",
+    "capResidual": "The tumour shrinks again, but a few cells persist, and new resistance can arise.",
+    "lblOutside": "Outside the cell",
+    "lblInside": "Inside the cell",
+    "lblNucleus": "Nucleus: divide",
+    "lblCell": "The whole cell",
+    "lblNoLigand": "No growth factor bound",
+    "lblAtp": "ATP in the pocket",
+    "lblA": "Candidate A",
+    "lblB": "Candidate B",
+    "lblC": "Candidate C",
+    "lblFlag": "Flag for immune cells",
+    "lblNk": "Natural killer cell",
+    "lblPocket": "Changed pocket (T790M)",
+    "lblPopulation": "Tumour cell population"
+  }
+}

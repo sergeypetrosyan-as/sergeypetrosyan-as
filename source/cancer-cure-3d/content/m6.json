@@ -1,0 +1,184 @@
+{
+  "summary": "Radiotherapy aims high-energy radiation at a tumour to break the DNA of its cells, mostly through free radicals made from water. It is a local treatment: beams from several directions overlap on the target, and the dose is split into many small fractions so that healthy tissue can repair in between. Oxygen-poor parts of a tumour are harder to kill, and side effects arise in the area that is treated.",
+  "steps": {
+    "photon": {
+      "title": "Radiation meets DNA",
+      "text": "Radiotherapy uses ionising radiation, most often high-energy X-ray photons from a machine called a linear accelerator. As the radiation passes through a cell it knocks electrons out of molecules. Sometimes this hits DNA directly; more often it splits water into highly reactive free radicals, which attack the DNA next to them. The result is breaks in one or both strands of the helix.",
+      "goal": "Fire at least three pulses, then inspect the beam, the water molecules and both kinds of strand break."
+    },
+    "repair": {
+      "title": "The repair race",
+      "text": "Cells repair DNA all the time. A single-strand break is usually mended quickly, using the intact strand as a template. A double-strand break is far more dangerous. Healthy cells generally repair better than many cancer cells, whose repair systems are often faulty. A cell left with unrepaired double-strand breaks dies when it next tries to divide, or destroys itself by apoptosis.",
+      "goal": "Fire the same dose at both cells, watch the repair, then let both cells try to divide."
+    },
+    "fractions": {
+      "title": "Many small doses",
+      "text": "The total radiation dose is usually not given at once. It is split into many small fractions spread over days or weeks. Between fractions healthy tissue repairs much of its damage, while many tumours recover less well, so the difference adds up with every fraction. In this simplified model the dose is in arbitrary units, and only the cells inside the beam are affected.",
+      "goal": "Deliver the same total dose as one large dose and as eight small fractions, and compare who survives."
+    },
+    "plan": {
+      "title": "Planning the beams",
+      "text": "Radiotherapy is planned on a 3D scan, usually CT. The team outlines the tumour with a safety margin and the sensitive organs nearby, called organs at risk. Beams are aimed from several angles so that they overlap on the tumour: the target adds up to a high dose while each path through healthy tissue receives only part of it. Techniques such as 3D-conformal radiotherapy and IMRT also shape each beam to the target. The dose here is in arbitrary units.",
+      "goal": "Set up to three beams so the tumour reaches its target dose while the organ at risk stays under its limit, then deliver the plan."
+    },
+    "oxygen": {
+      "title": "Limits: oxygen and place",
+      "text": "Oxygen makes radiation damage harder to undo: it reacts with the damaged DNA and makes the damage permanent. Parts of a tumour that are short of oxygen (hypoxic) are therefore more resistant. Radiotherapy is also a local treatment. It acts only where the beams go, so it cannot reach cancer cells elsewhere in the body, and its side effects, such as sore skin, depend on the area treated. Tiredness is common as well.",
+      "goal": "Deliver the course to a well-oxygenated tumour and to one with a hypoxic core, and compare the survivors."
+    }
+  },
+  "info": {
+    "beam": {
+      "name": "Photon beam",
+      "body": "A stream of high-energy X-ray photons made by a linear accelerator outside the body. Radiotherapy can also use protons or electrons, and in brachytherapy a small radioactive source is placed inside or next to the tumour. In every case the aim is the same: to deposit energy in the cells of the tumour. Real radiation cannot be seen or felt; the glow here is only a visual aid."
+    },
+    "radical": {
+      "name": "Water and free radicals",
+      "body": "Cells are mostly water. When radiation ionises a water molecule, the fragments include the hydroxyl radical, a molecule with an unpaired electron that reacts with almost anything it touches. It exists for a tiny fraction of a second and travels only a few nanometres, so only radicals formed right next to DNA can damage it. This indirect route causes most of the DNA damage done by X-rays."
+    },
+    "ssb": {
+      "name": "Single-strand break",
+      "body": "A cut in one of the two strands of the helix. The opposite strand still holds the molecule together and serves as a template, so repair enzymes usually fix the break quickly and accurately. Radiation causes many more single-strand breaks than double-strand breaks."
+    },
+    "dsb": {
+      "name": "Double-strand break",
+      "body": "Both strands are cut at nearly the same place, so the helix falls into two pieces. This is the most dangerous damage radiation does: repair is slower, can go wrong, and sometimes fails. A cell that enters division with broken chromosomes often cannot share them out correctly and dies, an outcome called mitotic catastrophe."
+    },
+    "repairEnzyme": {
+      "name": "DNA repair proteins",
+      "body": "Teams of proteins patrol the DNA, detect breaks, and rejoin or rebuild the damaged stretch. Healthy cells also pause their cycle at checkpoints to give repair more time. Many cancer cells have lost parts of this system. That helped them to collect mutations, but it also leaves them more vulnerable to radiation."
+    },
+    "target": {
+      "name": "Target volume",
+      "body": "The region planned to receive the full dose: the visible tumour plus a margin around it. The margin allows for cancer cells that may have spread just beyond what the scan shows, and for small movements of the body, such as breathing, between and during treatments."
+    },
+    "oar": {
+      "name": "Organ at risk",
+      "body": "A sensitive healthy structure close to the target, such as the spinal cord, a lung or the bowel, depending on where the tumour is. Each can tolerate only a certain dose before lasting damage becomes likely. Planners arrange the beams so that these limits are respected."
+    },
+    "linac": {
+      "name": "Linear accelerator",
+      "body": "The machine that makes the beam. It accelerates electrons and fires them into a metal target to produce high-energy X-rays. Its head rotates around the patient, so beams can enter from many angles, and movable metal leaves shape each beam to the outline of the tumour. The beam itself is not felt, though side effects can develop later."
+    },
+    "hypoxic": {
+      "name": "Hypoxic core",
+      "body": "Tumours often outgrow their blood supply, leaving regions with little oxygen. Without oxygen, more of the radical damage to DNA is chemically reversed before it becomes permanent, so these cells need a higher dose to be killed. Between fractions, as outer cells die, oxygen can reach deeper again. This reoxygenation is another benefit of splitting the dose into fractions."
+    }
+  },
+  "quiz": {
+    "indirect": {
+      "q": "How do X-rays most often damage a cell's DNA?",
+      "a0": "They heat the cell until it bursts.",
+      "a1": "They split water into free radicals, which attack the DNA.",
+      "a2": "They make the DNA radioactive.",
+      "why": "Cells are mostly water. Most of the damage is indirect: radiation ionises water, and the hydroxyl radicals formed next to the DNA break its strands."
+    },
+    "doublebreak": {
+      "q": "Why is a double-strand break more dangerous than a single-strand break?",
+      "a0": "No intact strand is left to hold the helix together and guide the repair, so repair is harder and can fail.",
+      "a1": "It gives off more radiation.",
+      "a2": "It can only happen in healthy cells.",
+      "why": "With one strand intact, repair is quick and accurate. When both are cut, the cell may be left with broken chromosomes and die when it tries to divide."
+    },
+    "fractions": {
+      "q": "Why is the total dose split into many small fractions?",
+      "a0": "The machine cannot produce the full dose in one session.",
+      "a1": "Tumour cells are sensitive only on certain days.",
+      "a2": "Healthy tissue repairs between fractions better than many tumours do.",
+      "why": "In the model, the same total dose spared far more healthy cells when it was fractionated, because they repaired between the small doses."
+    },
+    "crossing": {
+      "q": "In the planning step, why did crossing beams succeed where one strong beam could not?",
+      "a0": "Crossing beams cancel each other out in healthy tissue.",
+      "a1": "The doses add up where the beams overlap, on the tumour, while each path through healthy tissue gets a smaller share.",
+      "a2": "Several beams deliver the treatment faster.",
+      "why": "Every beam deposits dose along its whole path. Only where the beams overlap does the dose reach the target level, and that overlap is placed on the tumour."
+    },
+    "oxygen": {
+      "q": "More cells survived in the tumour with a hypoxic core. Why?",
+      "a0": "With little oxygen, radiation damage is more easily undone, so those cells are more resistant.",
+      "a1": "The beam cannot pass through tissue without oxygen.",
+      "a2": "Hypoxic cells have no DNA to damage.",
+      "why": "Oxygen makes the damage to DNA permanent. Where oxygen is scarce, more of the damage is reversed, and a higher dose is needed."
+    }
+  },
+  "ui": {
+    "none": "—",
+    "of": "{n} of {total}",
+    "off": "Off",
+    "deg": "{n}°",
+    "lbl_beam": "X-ray beam",
+    "lbl_water": "Water molecules",
+    "lbl_enzyme": "Repair protein",
+    "lbl_ssb": "Single-strand break",
+    "lbl_dsb": "Double-strand break",
+    "fire": "Fire a pulse",
+    "r_pulses": "Pulses fired",
+    "r_ssb": "Single-strand breaks",
+    "r_dsb": "Double-strand breaks",
+    "cap_photon": "Real radiation is invisible; the glow is a visual aid. Fire a pulse and watch the helix.",
+    "cap_direct": "Direct hit: the radiation ionised the DNA itself.",
+    "cap_indirect": "Indirect hit: the radiation split a water molecule, and the free radical it formed attacked the DNA.",
+    "lbl_healthy": "Healthy cell",
+    "lbl_tumourcell": "Tumour cell",
+    "lbl_repair_full": "Working repair team",
+    "lbl_repair_poor": "Faulty repair",
+    "fire_both": "Fire the same dose at both",
+    "divide": "Let both cells divide",
+    "reset": "Reset",
+    "r_healthy_breaks": "Healthy cell: open breaks",
+    "r_tumour_breaks": "Tumour cell: open breaks",
+    "r_tumour_dsb": "Tumour cell: double-strand breaks",
+    "cap_race": "The same dose, the same breaks. Now the repair proteins go to work.",
+    "cap_fate": "The healthy cell repaired its DNA and divided. The tumour cell entered division with broken chromosomes and died.",
+    "fate_ok": "Divides normally",
+    "fate_dead": "Mitotic catastrophe",
+    "lbl_tumour": "Tumour",
+    "lbl_inbeam": "Healthy tissue in the beam",
+    "lbl_outside": "Outside the beam: unaffected",
+    "r_fraction": "Fraction",
+    "r_tumour_left": "Tumour cells",
+    "r_healthy_left": "Healthy cells in the beam",
+    "r_res_single": "One large dose",
+    "r_res_fractions": "Eight small fractions",
+    "result": "tumour {tumour}, healthy {healthy}",
+    "cap_single_done": "One large dose delivered. Now deliver the same total as eight small fractions.",
+    "cap_fractions_done": "Eight small fractions delivered. Now compare with one large dose.",
+    "cap_fractions_both": "Both schedules destroyed almost all of the tumour cells in this model, but far more healthy cells in the beam survived the small fractions.",
+    "lbl_target": "Tumour and margin",
+    "lbl_oar": "Organ at risk",
+    "beam_pick": "Beam to adjust",
+    "beam1": "Beam 1",
+    "beam2": "Beam 2",
+    "beam3": "Beam 3",
+    "angle": "Beam angle",
+    "intensity": "Beam intensity",
+    "deliver": "Deliver the plan",
+    "suggest": "Show a plan that works",
+    "r_tumour_dose": "Tumour dose",
+    "r_oar_dose": "Organ at risk dose",
+    "r_path_dose": "Hottest healthy path",
+    "r_deliveries": "Deliveries",
+    "dose_min": "{n} (target {target})",
+    "dose_max": "{n} (limit {limit})",
+    "cap_plan": "One beam is set up, and it passes straight through the organ at risk. Change its angle, add more beams, and watch the dose map.",
+    "cap_plan_ok": "Plan delivered: the beams overlap on the tumour, and the organ at risk stays below its limit.",
+    "cap_plan_ok_hot": "Plan delivered. The targets are met, but one path through healthy tissue is quite hot: spreading the dose over more directions would lower it.",
+    "cap_hint": "Hint: a beam that passes through the organ at risk cannot be used. Try beams that enter from above and from below.",
+    "toast_low": "The tumour dose is below its target.",
+    "toast_oar": "The organ at risk is over its limit.",
+    "toast_suggest": "A workable plan: three beams that avoid the organ at risk and overlap on the tumour.",
+    "lbl_field": "Treated area: side effects arise here",
+    "lbl_core": "Hypoxic core",
+    "r_core_cells": "Hypoxic cells",
+    "r_res_oxic": "Survivors, oxygenated",
+    "r_res_hypoxic": "Survivors, hypoxic core",
+    "cap_oxygen": "Only cells inside the beam are affected: radiotherapy is a local treatment.",
+    "cap_oxic_done": "With oxygen throughout, the course destroyed almost all of the tumour cells in this model. Now give the tumour a hypoxic core.",
+    "cap_hypoxic_done": "Cells in the oxygen-poor core survived the same course. Hypoxia is one reason some tumours resist radiotherapy.",
+    "run_single": "Deliver 1 large dose",
+    "run_fractions": "Deliver 8 small fractions",
+    "run_oxic": "Treat a well-oxygenated tumour",
+    "run_hypoxic": "Treat a tumour with a hypoxic core"
+  }
+}

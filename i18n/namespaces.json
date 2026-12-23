@@ -222,6 +222,34 @@
         "select.",
         "moves."
       ]
+    },
+    "cancer-cure-3d": {
+      "entry": "source/cancer-cure-3d/src",
+      "sources": [
+        "source/cancer-cure-3d/src",
+        "source/cancer-cure-3d/index.html"
+      ],
+      "scan": [
+        "source/cancer-cure-3d/src"
+      ],
+      "dynamic": [
+        "m1.",
+        "m2.",
+        "m3.",
+        "m4.",
+        "m5.",
+        "m6.",
+        "m7.",
+        "missions.",
+        "evidence.",
+        "ach.",
+        "sources.",
+        "settings.quality_",
+        "film.",
+        "hud.",
+        "quiz.",
+        "complete."
+      ]
     }
   }
 }

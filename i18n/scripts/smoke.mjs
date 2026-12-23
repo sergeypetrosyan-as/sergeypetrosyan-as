@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 const opt = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
 const LANGS = opt('--langs')?.split(',') ?? LOCALES.map((l) => l.code);
 
-const BIG = ['unfall', 'mystical-western-tanks', 'mystical-western-vice', 'mystical-western-space-invaders', 'mystical-western-overdrive', 'paradox-room', 'ghost-signal', 'blackout-protocol', 'void-survivor', 'mystical-western-jump', 'tidewrit', 'skyhinge', 'brimstone-caucus'];
+const BIG = ['unfall', 'mystical-western-tanks', 'mystical-western-vice', 'mystical-western-space-invaders', 'mystical-western-overdrive', 'paradox-room', 'ghost-signal', 'blackout-protocol', 'void-survivor', 'mystical-western-jump', 'tidewrit', 'skyhinge', 'brimstone-caucus', 'cancer-cure-3d'];
 const FRONTIER = readdirSync(join(REPO, 'source/frontier-games/src/games')).map((f) => f.replace(/\.ts$/, ''));
 const sample = args.includes('--all-frontier') ? FRONTIER : FRONTIER.filter((_, i) => i % 9 === 0);
 const PAGES = opt('--pages')?.split(',') ?? ['', 'frontier/', ...BIG.map((g) => `games/${g}/`), ...sample.map((g) => `games/${g}/`)];

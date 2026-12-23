@@ -1,0 +1,250 @@
+{
+  "summary": "There is no single cure for cancer, because cancer is not a single disease. Treatment is chosen by a clinical team together with the patient, by matching the options to the cancer type, its stage, its biomarkers and the person's own health and goals, and by re-checking when the tumour changes. Progress comes from that matching, from clinical trials, from earlier detection and from prevention: the World Health Organization notes that a substantial share of cancers could be prevented by avoiding risk factors such as tobacco.",
+  "steps": {
+    "meet": {
+      "title": "A fictional case",
+      "text": "This is a teaching model of a tumour sample from an invented patient, shown as a floating specimen. A diagnosis starts with a biopsy: a small piece of tissue that a pathologist examines to name the cancer type and its grade. Scans then show how far it has spread, which gives the stage. Nothing here describes a real person.",
+      "goal": "Inspect the biopsy core, the pathology finding and the sub-clone."
+    },
+    "biomarkers": {
+      "title": "Run the biomarker panel",
+      "text": "Two tumours that look alike under the microscope can be driven by different molecular faults. Laboratories test the tumour tissue for biomarkers: features such as a gene mutation or a surface protein that help predict which treatments are likely to help. Each test answers one narrow question.",
+      "goal": "Run all three tests and read each result in the report."
+    },
+    "compare": {
+      "title": "Compare strategies",
+      "text": "A tumour board is a meeting of specialists who review a case together. Here are four kinds of strategy it might discuss. Selecting one plays an illustrative model on the specimen: it shows the idea behind each strategy and its limits, not a prediction for any person.",
+      "goal": "Try at least three strategies, and drag the before/after slider."
+    },
+    "fit": {
+      "title": "Fit to this person",
+      "text": "Biomarkers are only part of the picture. The team also weighs how fit the person is, their other illnesses, how well organs such as the kidneys and liver work, and above all what the person wants from treatment. In real care this decision is shared between the clinical team and the patient, following current guidelines and evidence.",
+      "goal": "Pick the strategy whose reasoning best fits these biomarkers and this person."
+    },
+    "second": {
+      "title": "A different tumour, a different answer",
+      "text": "A second invented case: a different cancer type with a different key biomarker. The list of strategies is the same, but the biology is not, so the reasoning changes. This is why no ranking of treatments is true for every cancer.",
+      "goal": "Read Patient B's report, then pick the strategy the biomarkers point to."
+    },
+    "progression": {
+      "title": "When the tumour changes",
+      "text": "Back to Patient A, some time after starting a matched targeted drug. A tumour is a mix of sub-clones, and treatment removes the sensitive ones first. If a sub-clone that can resist the drug survives, it may grow back, which is why tumours are often tested again when they progress.",
+      "goal": "Let time pass, run both re-tests and inspect the resistant sub-clone."
+    }
+  },
+  "info": {
+    "biopsy": {
+      "name": "Biopsy core",
+      "body": "A biopsy removes a small sample of the suspected tumour, often with a hollow needle guided by a scan. It is the standard way to confirm that a growth is cancer. The sample is small, so it may not capture every sub-clone in the tumour."
+    },
+    "pathology": {
+      "name": "Pathology finding",
+      "body": "A pathologist looks at thin, stained slices of the sample under a microscope. The shape and arrangement of the cells, such as large, irregular nuclei, show which tissue the cancer started in and its grade: how abnormal the cells look. The cancer type sets the starting point for every later decision."
+    },
+    "subclone": {
+      "name": "Sub-clone",
+      "body": "Cancer cells keep acquiring new mutations as they divide, so one tumour becomes a patchwork of related groups called sub-clones. This is tumour heterogeneity. The colours here are a teaching aid: real sub-clones look the same and are told apart by their DNA."
+    },
+    "vessel": {
+      "name": "Blood vessel",
+      "body": "Tumours need a blood supply, and blood is also how many drugs reach them. Dying tumour cells release fragments of their DNA into the blood, which is what a liquid biopsy looks for. Cancer cells that enter vessels can travel and seed metastases, which is the M in TNM staging."
+    },
+    "tcell": {
+      "name": "T cell",
+      "body": "T cells are immune cells that can recognise and kill cancer cells. Tumours often switch them off through checkpoint signals such as PD-L1 binding PD-1. How many T cells are present, and how visible the tumour is to them, helps explain why immunotherapy works well in some tumours and poorly in others."
+    },
+    "dna": {
+      "name": "Driver mutation",
+      "body": "Sequencing reads the tumour's DNA to find driver mutations: changes that push the cell to grow. In some non-small-cell lung cancers the EGFR gene is mutated so that its growth signal is stuck on. Such tumours often respond to EGFR inhibitors such as osimertinib, which is why this test is routine for this cancer type."
+    },
+    "pdl1": {
+      "name": "PD-L1 staining",
+      "body": "PD-L1 is a protein some tumour cells display to switch off T cells. A stain shows what fraction of the cells carry it. Higher PD-L1 makes benefit from PD-1 or PD-L1 inhibitors more likely in several cancers, but it is an imperfect guide: some people with low PD-L1 respond and some with high PD-L1 do not."
+    },
+    "healthy": {
+      "name": "Healthy tissue",
+      "body": "Every treatment also touches healthy cells, and each kind has its own typical side effects. Chemotherapy affects fast-dividing healthy cells, targeted drugs affect healthy cells that use the same signal, and checkpoint inhibitors can let the immune system inflame healthy organs. The glow here is a simple stress indicator, not a measurement."
+    },
+    "resistant": {
+      "name": "Resistant sub-clone",
+      "body": "These cells carry a change that lets them grow despite the drug. Known examples for EGFR inhibitors include a second mutation in EGFR that alters the drug's binding site, or extra copies of another receptor gene such as MET that provide a bypass signal. The drug does not create such cells so much as select them: the sensitive cells die and the resistant ones are left with room to grow."
+    },
+    "ctdna": {
+      "name": "Circulating tumour DNA",
+      "body": "A liquid biopsy is a blood test for fragments of tumour DNA. It is in established use for some purposes, such as looking for EGFR mutations in lung cancer when tissue is hard to obtain. Other uses, such as finding cancers early or tracking tiny amounts of remaining disease, are mostly still being studied. A negative result can miss a change, so a tissue biopsy may still be needed."
+    }
+  },
+  "quiz": {
+    "q1": {
+      "q": "Why is tumour tissue tested for biomarkers before a treatment is chosen?",
+      "a0": "To find out which patient deserves the newest drug.",
+      "a1": "Because a biomarker can show which treatments are likely, or unlikely, to help that tumour.",
+      "a2": "Because the tests themselves shrink the tumour.",
+      "why": "A biomarker such as an EGFR mutation or MSI-high status helps predict benefit from a specific treatment. It guides the choice; it does not guarantee the result."
+    },
+    "q2": {
+      "q": "The same checkpoint inhibitor strategy ranked low for Patient A and high for Patient B. Why?",
+      "a0": "The two tumours have different biology: one is driven by an EGFR mutation with low PD-L1, the other is MSI-high.",
+      "a1": "Patient B is younger, and immunotherapy only works in younger people.",
+      "a2": "Checkpoint inhibitors only work in the bowel.",
+      "why": "MSI-high tumours carry many mutations and tend to be more visible to T cells, while EGFR-driven lung cancers have generally responded less well to checkpoint inhibitors given alone. The biology, not a fixed ranking, drives the reasoning."
+    },
+    "q3": {
+      "q": "Patient B's bowel cancer has a KRAS mutation. What does that predict?",
+      "a0": "That chemotherapy cannot work.",
+      "a1": "That the cancer is not really cancer.",
+      "a2": "That antibodies blocking the EGFR receptor are not expected to help.",
+      "why": "KRAS sits below EGFR in the growth pathway. If KRAS is stuck on, blocking the receptor above it does not stop the signal, so the test spares the patient a treatment with side effects and no expected benefit."
+    },
+    "q4": {
+      "q": "Patient A's tumour grew back during targeted therapy. Why is it tested again?",
+      "a0": "The first test was probably a laboratory mistake.",
+      "a1": "A resistant sub-clone may now dominate, and its biology can point to different options.",
+      "a2": "Because re-testing makes the first drug work again.",
+      "why": "Tumours are mixtures of sub-clones and keep evolving. Treatment removes the sensitive cells, so the tumour that returns can differ from the one first tested."
+    },
+    "q5": {
+      "q": "Which statement about an experimental drug in a clinical trial is accurate?",
+      "a0": "It has not yet been proven to work; the trial exists to find out.",
+      "a1": "It is always better than standard treatment because it is newer.",
+      "a2": "It is only offered when nothing else can be done.",
+      "why": "Trials are how treatments are tested fairly and how today's standards were established. A drug under study may turn out better, the same or worse, and trials can be an option at many points in care."
+    }
+  },
+  "ui": {
+    "fictional": "Fictional case · teaching model",
+    "notAdvice": "Not medical advice. Real decisions are made by a clinical team together with the patient, following current guidelines and evidence.",
+    "patientA": "Patient A, 61",
+    "patientB": "Patient B, 47",
+    "rowType": "Cancer type",
+    "rowStage": "Stage",
+    "rowGoal": "Goal of care",
+    "typeA": "Non-small-cell lung cancer (adenocarcinoma)",
+    "stageA": "Stage IV: spread to a distant site",
+    "goalA": "Control the cancer and keep life as good as possible; palliative care for symptoms runs alongside. Palliative care is active care, not giving up.",
+    "typeB": "Bowel (colorectal) cancer",
+    "stageB": "Stage IV: spread to a distant site",
+    "goalB": "Control the cancer and relieve symptoms",
+    "tnmTitle": "How staging works",
+    "tnmT": "T: how large the main tumour is and how far it has grown into nearby tissue.",
+    "tnmN": "N: whether cancer has reached nearby lymph nodes.",
+    "tnmM": "M: whether it has spread (metastasised) to distant parts of the body.",
+    "tnmStage": "Together these give a stage from I (small, local) to IV (distant spread). The stage shapes the goal: cure, long-term control, or relief of symptoms.",
+    "reportTitle": "Biomarker report",
+    "pending": "Not tested yet",
+    "running": "Analysing…",
+    "testEgfr": "Sequence EGFR",
+    "testAlk": "Test for ALK rearrangement",
+    "testPdl1": "Stain for PD-L1",
+    "nameEgfr": "EGFR gene",
+    "nameAlk": "ALK gene",
+    "namePdl1": "PD-L1 protein",
+    "resEgfr": "Activating mutation found",
+    "resAlk": "No rearrangement found",
+    "resPdl1": "Low expression",
+    "meanEgfr": "The growth signal from EGFR is stuck on. EGFR inhibitors are designed for exactly this target.",
+    "meanAlk": "ALK inhibitors are matched to a rearranged ALK gene. Without it, they are not expected to help.",
+    "meanPdl1": "Few cells display PD-L1, so benefit from a PD-1 or PD-L1 inhibitor alone is less likely, though not ruled out.",
+    "nameMsi": "Mismatch repair",
+    "resMsi": "MSI-high",
+    "meanMsi": "The cell's DNA spell-checker is broken, so the tumour carries very many mutations and is more visible to T cells. Checkpoint inhibitors are established for MSI-high tumours of several types.",
+    "nameKras": "KRAS gene",
+    "resKras": "Mutation found",
+    "meanKras": "KRAS sits below EGFR in the growth pathway. With KRAS stuck on, antibodies that block EGFR are not expected to help.",
+    "capEgfr": "Sequencing reads the EGFR gene letter by letter and finds a driver mutation.",
+    "capAlk": "The ALK gene is intact: no rearrangement in this sample.",
+    "capPdl1": "The stain marks only a few cells: PD-L1 expression is low.",
+    "labelMutation": "EGFR mutation",
+    "labelPdl1": "PD-L1 positive cells",
+    "labelSubclone": "Sub-clone",
+    "labelBiopsy": "Biopsy core",
+    "labelResistant": "Resistant sub-clone",
+    "labelCtdna": "Tumour DNA in blood",
+    "labelHealthy": "Healthy tissue",
+    "strategiesTitle": "Candidate strategies",
+    "stratTargeted": "Matched targeted therapy",
+    "stratImmuno": "Checkpoint inhibitor",
+    "stratChemo": "Chemotherapy",
+    "stratTrial": "Clinical trial of an experimental drug",
+    "barBenefit": "Fit to this biology",
+    "barBurden": "Side-effect burden",
+    "barEvidence": "How well tested here",
+    "barUnknown": "Not yet known",
+    "barsNote": "Bars are qualitative teaching estimates, not measurements.",
+    "forLabel": "For",
+    "limitsLabel": "Limits",
+    "selectPrompt": "Select a strategy to see the model respond.",
+    "triedCount": "Strategies explored: {n} of {total}",
+    "A_targeted_for": "An EGFR inhibitor such as osimertinib blocks the mutated receptor that drives this tumour. Taken as a tablet, and tested in randomised trials in exactly this group.",
+    "A_targeted_limits": "Controls rather than cures at this stage. A resistant sub-clone usually emerges in time. Side effects such as rash and diarrhoea are common.",
+    "A_immuno_for": "PD-1 inhibitors such as pembrolizumab release the brakes on T cells and are a mainstay for many lung cancers without a targetable driver.",
+    "A_immuno_limits": "PD-L1 is low here, and lung cancers driven by an EGFR mutation have generally responded less well to checkpoint inhibitors given alone. The immune system can also inflame healthy organs.",
+    "A_chemo_for": "Chemotherapy does not depend on the mutation and acts on dividing cells of every sub-clone. A long-established option, often used at a later point for a tumour like this one.",
+    "A_chemo_limits": "Fast-dividing healthy cells in bone marrow, gut lining and hair follicles are hit too. Given by infusion at a clinic. Responses are usually partial and temporary at this stage.",
+    "A_trial_for": "Trials give access to new approaches and are how today's standard treatments were tested. A tumour board routinely asks whether a suitable trial is open.",
+    "A_trial_limits": "An experimental drug is, by definition, not yet proven: it may work better, the same or worse, and its side effects are less well known. The model cannot show a result that nobody knows.",
+    "B_targeted_for": "Antibodies that block EGFR, such as cetuximab, are an established option for bowel cancers in which the RAS genes are not mutated.",
+    "B_targeted_limits": "This tumour has a KRAS mutation, which predicts no benefit from blocking EGFR: the signal continues below the block. The patient would get the side effects without the expected gain.",
+    "B_immuno_for": "MSI-high tumours carry very many mutations, so T cells have much to recognise. PD-1 inhibitors such as pembrolizumab are established for MSI-high bowel cancer that has spread.",
+    "B_immuno_limits": "Not every MSI-high tumour responds, and immune side effects can affect healthy organs.",
+    "B_chemo_for": "Combination chemotherapy is a long-established treatment for bowel cancer and does not depend on these biomarkers.",
+    "B_chemo_limits": "It affects fast-dividing healthy cells too, and responses at this stage are usually partial.",
+    "B_trial_for": "A trial may offer a new approach, and asking about open trials is part of good care at any point.",
+    "B_trial_limits": "The drug under study is unproven. When a well-tested, matched option exists, a trial is usually weighed alongside it rather than in place of it.",
+    "compareBefore": "Before",
+    "compareAfter": "After (model)",
+    "readTumour": "Tumour cells (model)",
+    "readResistant": "Resistant sub-clone",
+    "readStress": "Healthy cells under stress",
+    "readTcells": "Active T cells",
+    "unknown": "unknown",
+    "capTargeted": "The drug blocks the mutated receptor: sensitive cells die, but a small sub-clone is untouched.",
+    "capImmuno": "T cells are released, yet few find a target in this tumour.",
+    "capChemo": "Dividing cells of every clone are hit, and so are fast-dividing healthy cells.",
+    "capTrial": "An experimental drug: the outcome is unknown until the trial is done.",
+    "capTargetedB": "The receptor is blocked, but mutated KRAS keeps signalling below it: little changes.",
+    "capImmunoB": "With the brakes released, T cells recognise this heavily mutated tumour.",
+    "factorsTitle": "The person",
+    "factorFitness": "Fitness",
+    "factorFitnessA": "Active and independent in daily life (a good performance status).",
+    "factorIllness": "Other illness",
+    "factorIllnessA": "Reduced kidney function, which matters for drugs the kidneys must clear.",
+    "factorAge": "Age",
+    "factorAgeA": "61. Age is one factor among others; fitness and organ function matter more than the number.",
+    "factorWishes": "Own priorities",
+    "factorWishesA": "Wants to keep working part-time and spend as few days in hospital as reasonably possible.",
+    "factorFitnessB": "Fit and active.",
+    "factorWishesB": "Wants the option with the best-supported chance of long-lasting control.",
+    "pickTitle": "What would the board weigh most?",
+    "pickPrompt": "Choose one. Every option gets an explanation, and you can open the others afterwards.",
+    "boardWeighs": "What a tumour board would weigh",
+    "A_targeted_fb": "The tumour carries the exact target this drug class was designed for, and trials in this group support it. A tablet at home also fits the wish to keep working, and reduced kidney function is less of an obstacle for it than for some chemotherapy drugs. A board would usually weigh this option most heavily, while planning for resistance later.",
+    "A_immuno_fb": "The biomarkers argue against leading with this: PD-L1 is low and the tumour is driven by EGFR. The same drug class would be weighed very differently in a lung cancer with high PD-L1 and no driver mutation.",
+    "A_chemo_fb": "A real option that works regardless of the mutation, and it may well be used later. Here the reduced kidney function limits some drugs, and clinic infusions fit the person's priorities less well, so a board would usually not start with it when a matched drug exists.",
+    "A_trial_fb": "Worth asking about, always. But with a well-tested matched option available, an unproven drug is usually weighed as an addition or a later step, and only if the person wants it once the unknowns are explained.",
+    "B_targeted_fb": "The KRAS mutation is a signal against this option: blocking EGFR is not expected to help when KRAS is stuck on below it. In a bowel cancer without RAS mutations, the same antibody would be weighed very differently.",
+    "B_immuno_fb": "MSI-high is a well-established predictor of benefit from checkpoint inhibitors, across tumour types. A board would usually weigh this option most heavily here, the reverse of Patient A.",
+    "B_chemo_fb": "An established option that does not depend on the biomarkers. With an MSI-high result, a board would usually weigh the checkpoint inhibitor ahead of it.",
+    "B_trial_fb": "A reasonable question to raise. With a matched, well-tested option available, an experimental drug would usually be weighed alongside it, not instead of it.",
+    "toastMatched": "That is the option the biomarkers point to.",
+    "toastOther": "A board would weigh this differently. Read why, then open the others.",
+    "toastSecond": "Same list, different biology, different reasoning.",
+    "toastThree": "Three strategies explored. Compare them with the slider.",
+    "toastTestDone": "Result added to the report.",
+    "advance": "Let time pass",
+    "liquid": "Liquid biopsy (blood test)",
+    "rebiopsy": "Repeat tissue biopsy",
+    "progressTitle": "Re-test at progression",
+    "nameLiquid": "Liquid biopsy",
+    "resLiquid": "New change detected in tumour DNA from the blood",
+    "meanLiquid": "A blood sample can reveal a resistance change without a needle in the tumour. If it finds nothing, a tissue biopsy may still be needed.",
+    "nameRebiopsy": "Repeat biopsy",
+    "resRebiopsy": "Extra copies of the MET gene in the regrowing cells",
+    "meanRebiopsy": "Extra MET receptors give these cells a bypass around the blocked EGFR signal. The board now reconsiders: the answer depends on the new biology, the person's health and wishes, and the evidence, including open trials.",
+    "capResponse": "At first the matched drug works: the sensitive clones shrink.",
+    "capRegrow": "Under the drug, the resistant sub-clone has room to grow.",
+    "capLiquid": "Fragments of tumour DNA in the blood carry the new change.",
+    "capRebiopsy": "The regrowing cells show many extra receptor copies: a bypass signal.",
+    "needTime": "Let time pass first: the change appears as the tumour regrows."
+  }
+}

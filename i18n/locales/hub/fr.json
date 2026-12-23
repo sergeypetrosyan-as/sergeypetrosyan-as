@@ -777,6 +777,51 @@
           "action": "Pause"
         }
       ]
+    },
+    "cancer-cure-3d": {
+      "tagline": "La bataille à l’intérieur du corps humain",
+      "description": "Un voyage éducatif en 3D à l’intérieur du corps humain. Sept missions guidées montrent ce qu’est le cancer, comment une tumeur et son microenvironnement se développent, et comment agissent l’immunothérapie, la thérapie ciblée, la chimiothérapie, la radiothérapie et la médecine personnalisée, avec des tests de connaissances et des succès en chemin. Visualisation éducative, pas un avis médical.",
+      "alt": "Carte II, la Grande Prêtresse : entre deux colonnes d’ADN, une lentille cerclée tient une cellule unique au noyau sombre et irrégulier sous une étoile à huit branches, entourée de petites cellules immunitaires pâles",
+      "genre": [
+        "Éducatif",
+        "3D",
+        "Sciences"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Glisser"
+          ],
+          "action": "Faire pivoter la caméra"
+        },
+        {
+          "keys": [
+            "Molette"
+          ],
+          "action": "Zoomer"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Se déplacer"
+        },
+        {
+          "keys": [
+            "Clic"
+          ],
+          "action": "Inspecter une cellule ou une molécule"
+        },
+        {
+          "keys": [
+            "Échap"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

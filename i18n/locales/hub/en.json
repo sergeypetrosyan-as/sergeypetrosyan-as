@@ -777,6 +777,51 @@
           "action": "Pause"
         }
       ]
+    },
+    "cancer-cure-3d": {
+      "tagline": "The Battle Inside the Human Body",
+      "description": "An educational 3D journey inside the human body. Seven guided missions show what cancer is, how a tumour and its microenvironment grow, and how immunotherapy, targeted therapy, chemotherapy, radiotherapy and personalised medicine work, with knowledge checks and achievements along the way. Educational visualisation, not medical advice.",
+      "alt": "Card II, The High Priestess: between two pillars of DNA a ringed lens holds a single cell with a dark, irregular nucleus under an eight-pointed star, circled by small pale immune cells",
+      "genre": [
+        "Educational",
+        "3D",
+        "Science"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Drag"
+          ],
+          "action": "Orbit the camera"
+        },
+        {
+          "keys": [
+            "Wheel"
+          ],
+          "action": "Zoom"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Move"
+        },
+        {
+          "keys": [
+            "Click"
+          ],
+          "action": "Inspect a cell or molecule"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

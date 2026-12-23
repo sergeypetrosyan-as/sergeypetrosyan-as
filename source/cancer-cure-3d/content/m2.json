@@ -1,0 +1,157 @@
+{
+  "summary": "A tumour is not just a ball of cancer cells. It is an ecosystem: cancer cells live among fibroblasts, immune cells, matrix fibres and blood vessels, and they change all of these to suit themselves. To grow beyond a millimetre or two a tumour has to recruit its own blood supply, and a malignant tumour can send cells through that supply to start new tumours elsewhere.",
+  "steps": {
+    "mass": {
+      "title": "A tumour in its tissue",
+      "text": "This mass of cancer cells grew from one altered cell. It sits inside normal tissue, held in a mesh of protein fibres called the extracellular matrix, among support cells called fibroblasts. Cancer cells, the normal cells they have recruited, the matrix and the blood vessels together are known as the tumour microenvironment.",
+      "goal": "Fly around the tumour and inspect a cancer cell at its rim, a fibroblast and the matrix fibres."
+    },
+    "oxygen": {
+      "title": "Oxygen runs out",
+      "text": "Oxygen from the nearest blood vessel can only travel about a tenth to a fifth of a millimetre through packed tissue before the cells along the way use it up. Cells at the rim are well supplied. Deeper in, the cells are short of oxygen (hypoxic), and at the centre many have died, leaving a necrotic core.",
+      "goal": "Switch on the oxygen map, cut the tumour open with the slider and inspect its core."
+    },
+    "angio": {
+      "title": "Calling for blood vessels",
+      "text": "Without its own blood supply a solid tumour generally cannot grow beyond a millimetre or two. Hypoxic cells respond by releasing signals such as VEGF. When VEGF reaches a nearby vessel, the vessel sprouts new capillaries that grow towards the source. This is angiogenesis. Tumour vessels are disorganised and leaky, so parts of the tumour stay hypoxic even after they arrive.",
+      "goal": "Release VEGF until new vessels reach the tumour, then inspect a new capillary."
+    },
+    "immune": {
+      "title": "The immune neighbourhood",
+      "text": "Immune cells are part of the microenvironment too. Killer T cells can recognise and destroy cancer cells, but in many tumours they are held at the edge or switched off. Regulatory T cells and some macrophages, which normally stop immune attacks from going too far, end up protecting the tumour.",
+      "goal": "Find and inspect a killer T cell, a macrophage and a regulatory T cell."
+    },
+    "meta": {
+      "title": "Invasion and metastasis",
+      "text": "A benign tumour stays in one place inside its boundary. A malignant tumour invades: its cells break through the basement membrane, and some enter a blood vessel, a step called intravasation. The bloodstream is a harsh place and most of these cells die. Occasionally one survives, leaves the vessel at a distant site and starts a new tumour, a metastasis.",
+      "goal": "Send cells into the bloodstream until one seeds a distant site, then inspect the new colony."
+    }
+  },
+  "info": {
+    "rimCell": {
+      "name": "Cancer cell at the rim",
+      "body": "Cells at the outer edge of the tumour are closest to the surrounding blood vessels, so they receive the most oxygen and nutrients and divide the fastest. The rim is also where the tumour meets normal tissue and where invasion begins."
+    },
+    "fibroblast": {
+      "name": "Fibroblast",
+      "body": "Fibroblasts are long, spindle-shaped cells that build and maintain the extracellular matrix and help wounds to heal. Tumours recruit them and change their behaviour. These cancer-associated fibroblasts can stiffen the matrix and release signals that help cancer cells grow and spread."
+    },
+    "matrix": {
+      "name": "Extracellular matrix",
+      "body": "A mesh of protein fibres, mainly collagen, that fills the space between cells and gives a tissue its structure. Around a tumour the matrix is often denser and stiffer than normal. Cancer cells can cut paths through it with enzymes and travel along its fibres."
+    },
+    "core": {
+      "name": "Hypoxic and necrotic core",
+      "body": "The centre of the tumour is too far from any blood vessel. Cells here are starved of oxygen and nutrients, and many die in a disorderly way called necrosis. The surviving hypoxic cells divide slowly and release signals that call for new blood vessels. Hypoxic regions also tend to respond less well to radiotherapy and to some drugs."
+    },
+    "vessel": {
+      "name": "Blood vessel",
+      "body": "A small vessel in the tissue next to the tumour. Its wall is a single layer of endothelial cells resting on a basement membrane. Red blood cells flowing through it deliver oxygen. Endothelial cells carry receptors for VEGF, and when the signal arrives they begin to divide and sprout."
+    },
+    "sprout": {
+      "name": "New tumour capillary",
+      "body": "A capillary grown in response to the tumour's signals. Unlike normal capillaries, tumour vessels are twisted, uneven in width and leaky, and blood flows through them irregularly. They supply enough for the tumour to grow, yet leave patches of it hypoxic. They also give cancer cells a route into the circulation."
+    },
+    "tcell": {
+      "name": "Killer T cell",
+      "body": "A cytotoxic T cell, also called a CD8 T cell. It checks the surface of other cells for abnormal protein fragments and can kill cells that display them, including cancer cells. In many tumours these T cells gather at the margin but do not get in, or arrive and are switched off by signals in the microenvironment."
+    },
+    "macrophage": {
+      "name": "Tumour-associated macrophage",
+      "body": "Macrophages are large immune cells that engulf debris and microbes and direct other immune cells. They can attack tumour cells, but inside a tumour many are pushed into a wound-healing mode instead: they dampen immune attack, encourage new blood vessels and help cancer cells to invade."
+    },
+    "treg": {
+      "name": "Regulatory T cell",
+      "body": "Regulatory T cells normally prevent the immune system from attacking the body's own tissues. Tumours attract them. Inside the microenvironment they release signals that quieten killer T cells, which helps the tumour to escape immune attack."
+    },
+    "metastasis": {
+      "name": "Micrometastasis",
+      "body": "A cancer cell that survived the journey has left the vessel and begun to divide in a new tissue. It may stay dormant for a long time or grow into a secondary tumour. The secondary tumour is made of the original kind of cancer cell: breast cancer that has spread to bone is still breast cancer. Metastasis is the cause of most deaths from cancer."
+    }
+  },
+  "quiz": {
+    "q1": {
+      "q": "Which list best describes what you found inside the tumour?",
+      "a0": "Only cancer cells, tightly packed together.",
+      "a1": "Cancer cells together with fibroblasts, immune cells, matrix fibres and blood vessels.",
+      "a2": "Cancer cells and bacteria.",
+      "why": "A tumour is an ecosystem. The cancer cells and the normal cells and structures around them form the tumour microenvironment."
+    },
+    "q2": {
+      "q": "When you cut the tumour open, why was the core hypoxic and partly dead?",
+      "a0": "It was too far from a blood vessel for oxygen to reach it.",
+      "a1": "The immune system had destroyed the centre first.",
+      "a2": "The oldest cells always die of old age.",
+      "why": "Oxygen only travels a short distance through packed tissue, so cells far from a vessel are starved and many die."
+    },
+    "q3": {
+      "q": "What happened after the hypoxic cells released VEGF?",
+      "a0": "The cancer cells started to move towards the blood vessel.",
+      "a1": "The blood vessel closed to cut the tumour off.",
+      "a2": "The nearby vessel sprouted new capillaries towards the tumour.",
+      "why": "VEGF is a signal that makes blood vessels sprout. This is angiogenesis, and it lets a tumour grow beyond a millimetre or two."
+    },
+    "q4": {
+      "q": "Killer T cells were present at the tumour's edge. Why were they not destroying it?",
+      "a0": "T cells cannot recognise cancer cells at all.",
+      "a1": "They were being held back by suppressing signals, including those from regulatory T cells and some macrophages.",
+      "a2": "They were waiting for the tumour to get bigger.",
+      "why": "T cells can kill cancer cells, but the microenvironment often keeps them out or switches them off. Immunotherapy, the next mission, aims to reverse this."
+    },
+    "q5": {
+      "q": "What happened to most of the cancer cells you sent into the bloodstream?",
+      "a0": "Every one of them started a new tumour.",
+      "a1": "They went back to the original tumour.",
+      "a2": "They died on the way; only a rare one seeded a distant site.",
+      "why": "Metastasis is inefficient for each single cell. But a tumour can shed very many cells over time, and it only takes a few survivors to spread the disease."
+    }
+  },
+  "ui": {
+    "pct": "{n}%",
+    "lblRim": "Well-supplied rim",
+    "lblFibro": "Fibroblast",
+    "lblMatrix": "Matrix fibres",
+    "lblNormal": "Normal tissue",
+    "ctlView": "View",
+    "optNatural": "Natural",
+    "optOxygen": "Oxygen map",
+    "ctlCut": "Cut-away depth",
+    "roRimO2": "Oxygen at the rim",
+    "roCoreO2": "Oxygen at the core",
+    "o2High": "High",
+    "o2Low": "Low",
+    "o2None": "Almost none",
+    "lblO2High": "Oxygen: high",
+    "lblO2Low": "Oxygen: low (hypoxic)",
+    "lblCore": "Necrotic core",
+    "capMap": "Oxygen map on. Bright red: well oxygenated. Blue: hypoxic. Grey: dead tissue.",
+    "capCut": "The near half of the tumour is hidden. The core is now in view.",
+    "btnVegf": "Release VEGF",
+    "roVessel": "New vessel growth",
+    "roTumour": "Living cells in this model tumour",
+    "roOxygen": "Cells short of oxygen",
+    "capVegf": "Hypoxic cells release VEGF. The signal spreads outwards through the tissue.",
+    "capSprout": "VEGF has reached the vessel. Endothelial cells divide and a sprout grows towards the signal.",
+    "capArrived": "The new capillaries have reached the tumour. With a blood supply, it starts to grow again.",
+    "lblVessel": "Blood vessel",
+    "lblVegf": "VEGF signal",
+    "lblSprout": "New, leaky capillaries",
+    "lblT": "Killer T cells held at the margin",
+    "lblMacro": "Macrophage",
+    "lblTreg": "Regulatory T cell",
+    "capHeld": "The T cells patrol the edge of the tumour, but few get in.",
+    "btnLaunch": "Follow a cell that breaks away",
+    "roEntered": "Cells that entered the blood",
+    "roDied": "Died in the bloodstream",
+    "roSeeded": "Seeded a distant site",
+    "capDetach": "A cancer cell lets go of its neighbours and cuts through the basement membrane.",
+    "capIntra": "Intravasation: the cell squeezes between the cells of the vessel wall and is swept away.",
+    "capDied": "The cell does not survive. Shear forces, loss of attachment and immune cells kill most cancer cells in the blood.",
+    "capSeeded": "This cell survives, lodges in a small vessel far away, crawls out and begins to divide.",
+    "lblBasement": "Basement membrane",
+    "lblSite": "Distant tissue",
+    "lblTraveller": "Circulating tumour cell",
+    "toastDied": "The cell died in the bloodstream.",
+    "toastSeeded": "A cell has seeded a distant site."
+  }
+}

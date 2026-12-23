@@ -1,0 +1,1471 @@
+{
+  "meta": {
+    "title": "CANCER CURE 3D — İnsan Vücudunun İçindeki Savaş",
+    "description": "Kanser biyolojisinde etkileşimli, eğitici bir 3D yolculuk: hücreleri ve tümörleri keşfedin; immünoterapinin, hedefe yönelik tedavinin, kemoterapinin ve radyoterapinin nasıl işlediğini görün."
+  },
+  "app": {
+    "name": "CANCER CURE 3D",
+    "tagline": "İnsan vücudunun içindeki savaş. Hücrelerin ve moleküllerin ölçeğine inin; kanserin nasıl başladığını ve modern tedavilerin ona karşı nasıl işlediğini görün.",
+    "loading": "Cihazlar ayarlanıyor…",
+    "failed": "WebGL 2 gerekli. Lütfen güncel bir tarayıcı deneyin.",
+    "disclaimer": "Bu, eğitim amaçlı bir görselleştirmedir; tıbbi tavsiye değildir. Gerçek biyolojiyi basitleştirir ve hiçbir kişinin tanısına ya da tedavisine yön veremez. Sağlıkla ilgili sorularınız için yetkin bir hekime danışın."
+  },
+  "menu": {
+    "eyebrow": "Etkileşimli onkoloji laboratuvarı",
+    "begin": "Yolculuğa başla",
+    "continue": "Devam et",
+    "missions": "Görevler",
+    "intro": "Açılışı izle",
+    "achievements": "Başarımlar",
+    "settings": "Ayarlar",
+    "about": "Bilim ve kaynaklar",
+    "back": "← Geri",
+    "progress": "Tamamlanan görevler: {done} / {total}",
+    "ready": "Hazır",
+    "locked": "Kilitli",
+    "scoreLine": "Tamamlandı · test %{score}",
+    "unlockHint": "Görevler sırayla açılır: her biri bir öncekinin biyolojisi üzerine kuruludur."
+  },
+  "film": {
+    "skip": "Geç",
+    "c1": "Bir insan vücudu: birlikte çalışan yaklaşık otuz yedi trilyon hücre.",
+    "c2": "Derinin altında kan, bu hücrelerin her birine oksijen ve besin taşır.",
+    "c3": "Her hücre, DNA'sında yazılı talimatları izler: ne zaman büyüyeceğini, ne zaman bölüneceğini, ne zaman öleceğini.",
+    "c4": "Bazen bu talimatlar hasar görür ve hücre onlara uymayı bırakır.",
+    "c5": "Kanser işte burada başlar."
+  },
+  "missions": {
+    "m1": {
+      "name": "Kanseri Anlamak",
+      "tagline": "Sağlıklı hücreler nasıl çalışır ve mutasyonlar kontrolsüz büyümeye nasıl yol açar."
+    },
+    "m2": {
+      "name": "Tümörü Keşfedin",
+      "tagline": "Bir tümörün içi: yeni kan damarları, oksijensiz kalan bölgeler ve çevredeki hücreler."
+    },
+    "m3": {
+      "name": "İmmünoterapi",
+      "tagline": "T hücreleri kanser hücrelerini nasıl bulur ve kontrol noktası inhibitörleri onların frenlerini nasıl çözer."
+    },
+    "m4": {
+      "name": "Hedefe Yönelik Tedavi",
+      "tagline": "Tek bir moleküler hedef için tasarlanmış ilaçlar: reseptörler, sinyaller ve direnç."
+    },
+    "m5": {
+      "name": "Kemoterapi",
+      "tagline": "Hücre bölünmesini durdurmak — ve hızlı bölünen sağlıklı hücrelerin de neden etkilendiği."
+    },
+    "m6": {
+      "name": "Radyoterapi",
+      "tagline": "Radyasyon, DNA hasarı ve sağlıklı dokuyu koruyan bir doz planlaması."
+    },
+    "m7": {
+      "name": "Kişiselleştirilmiş Tıp",
+      "tagline": "Kurgusal bir tümör profilini okuyun ve tedavi stratejilerini bir tümör konseyi gibi tartın."
+    }
+  },
+  "evidence": {
+    "established": "Yerleşik",
+    "establishedHint": "Ders kitaplarındaki standart biyoloji ya da rutin klinik kullanımdaki bir tedavi.",
+    "experimental": "Deneysel",
+    "experimentalHint": "Araştırmalarda veya klinik araştırmalarda inceleniyor; işe yaradığı kanıtlanmamıştır.",
+    "theoretical": "Kuramsal",
+    "theoreticalHint": "Öne sürülmüş ancak doğrulanmamış bir mekanizma.",
+    "simplified": "Basitleştirilmiş",
+    "simplifiedHint": "Gerçek bir şeyin öğretim amacıyla bilinçli olarak basitleştirilmiş hâli: şekiller, renkler, hızlar ve sayılar ölçekli değildir."
+  },
+  "hud": {
+    "step": "Adım {n} / {total}",
+    "next": "Devam →",
+    "toQuiz": "Bilgi kontrolü →",
+    "pause": "Menü",
+    "specimen": "Örnek",
+    "closeInfo": "Genel görünüme dön",
+    "inspect": "İncelemek için tıklayın: {name}",
+    "achievement": "Başarım kazanıldı"
+  },
+  "pause": {
+    "title": "Duraklatıldı",
+    "resume": "Sürdür",
+    "restart": "Görevi yeniden başlat",
+    "skip": "Bu adımı geç",
+    "quit": "Görevden çık"
+  },
+  "quiz": {
+    "heading": "Bilgi kontrolü {n} / {total}",
+    "next": "Sonraki soru",
+    "finish": "Sonuçları gör",
+    "correct": "Doğru.",
+    "incorrect": "Tam değil."
+  },
+  "complete": {
+    "eyebrow": "Görev tamamlandı",
+    "score": "Test puanı: %{score}",
+    "reminder": "Unutmayın: bu, öğrenme amaçlı basitleştirilmiş bir modeldir. Gerçek tedavi kararlarını klinik ekipler her hasta için ayrı ayrı verir.",
+    "next": "Sonraki görev →",
+    "replay": "Yeniden oyna",
+    "missions": "Tüm görevler",
+    "finale": "Bütün görevleri tamamladınız. Bu hastalığı anlamaya zaman ayırdığınız için teşekkür ederiz."
+  },
+  "settings": {
+    "quality": "Grafik kalitesi",
+    "quality_low": "Düşük",
+    "quality_medium": "Orta",
+    "quality_high": "Yüksek",
+    "volume": "Ana ses düzeyi",
+    "music": "Müzik",
+    "sfx": "Efektler",
+    "language": "Dil",
+    "reset": "Tüm ilerlemeyi sıfırla",
+    "resetConfirm": "Bu cihazdaki görev ilerlemesi ve başarımlar silinsin mi?",
+    "resetDone": "İlerleme silindi."
+  },
+  "about": {
+    "purpose": "CANCER CURE 3D, kanser biyolojisinin ve başlıca kanser tedavisi türlerinin hücre ve molekül düzeyinde nasıl işlediğinin eğitim amaçlı bir görselleştirmesidir.",
+    "notAdvice": "Tıbbi cihaz, tedavi simülatörü ya da tıbbi tavsiye değildir. Buradaki hiçbir şey gerçek bir kişinin tanısı veya tedavisi için kullanılamaz. Son görevdeki hasta kurgusaldır.",
+    "evidenceTitle": "Bilim ne kadar emin?",
+    "sourcesTitle": "Kaynaklar",
+    "sourcesIntro": "Açıklamalar, bu kuruluşların ve derlemelerin kamuya açık eğitim materyallerini izler. Eksiksiz ve güncel bilgi için bağlantıları takip edin.",
+    "limitsTitle": "Neler basitleştirildi",
+    "limits": "Hücrelerin ve moleküllerin boyutları, renkleri, hızları ve sayıları ölçekli değildir; gerçek moleküllerin rengi yoktur ve çok daha hızlı hareket ederler. Her sahne tek bir mekanizmayı yalıtılmış olarak gösterir; oysa gerçek tümörler kişiden kişiye değişir ve çoğu zaman farklı yanıt verir. Burada gösterilen hiçbir tedavi her kanserde işe yaramaz ve oyunun adı bir iddia değil, bir dilektir: kanserin tek bir çaresi yoktur.",
+    "controlsTitle": "Kontroller",
+    "controls": "Etrafa bakmak için sürükleyin · yakınlaştırmak için kaydırın veya parmaklarınızı kıstırın · hareket etmek için sağ tuşla sürükleyin veya W A S D · Q / E aşağı ve yukarı · incelemek için vurgulanan bir nesneye tıklayın · menü için Esc."
+  },
+  "sources": {
+    "nciWhat": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Nedir?",
+    "nciTypes": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Tedavisi Türleri",
+    "nciImmuno": "ABD Ulusal Kanser Enstitüsü (NCI) — Bağışıklık Kontrol Noktası İnhibitörleri",
+    "nciTargeted": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Tedavisinde Hedefe Yönelik Tedavi",
+    "nciChemo": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Tedavisinde Kemoterapi",
+    "nciRadiation": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Tedavisinde Radyoterapi",
+    "nciBiomarker": "ABD Ulusal Kanser Enstitüsü (NCI) — Kanser Tedavisi için Biyobelirteç Testleri",
+    "nciMetastasis": "ABD Ulusal Kanser Enstitüsü (NCI) — Metastatik Kanser",
+    "whoCancer": "Dünya Sağlık Örgütü (DSÖ) — Kanser bilgi notu",
+    "hallmarks": "Hanahan ve Weinberg — Kanserin Ayırt Edici Özellikleri: Yeni Nesil (Cell, 2011)"
+  },
+  "ach": {
+    "firstLook": {
+      "name": "İlk Bakış",
+      "desc": "İlk görevi tamamlayın."
+    },
+    "cartographer": {
+      "name": "Haritacı",
+      "desc": "Bir görevdeki bütün nesneleri inceleyin."
+    },
+    "perfectQuiz": {
+      "name": "Net Kavrayış",
+      "desc": "Bir bilgi kontrolündeki bütün soruları doğru yanıtlayın."
+    },
+    "m1_spotter": {
+      "name": "Keskin Göz",
+      "desc": "Sağlıklı dokudaki anormal hücreleri hata yapmadan bulun."
+    },
+    "m2_scout": {
+      "name": "Derin Keşif",
+      "desc": "Tümörün oksijensiz kalmış merkezine ulaşın."
+    },
+    "m3_brakesOff": {
+      "name": "Frenler Çözüldü",
+      "desc": "Tükenmiş bir T hücresini kontrol noktası inhibitörüyle serbest bırakın."
+    },
+    "m4_lockAndKey": {
+      "name": "Kilit ve Anahtar",
+      "desc": "Hedefe yönelik bir ilacı doğru moleküler hedefle eşleştirin."
+    },
+    "m5_balance": {
+      "name": "İnce Denge",
+      "desc": "Sağlıklı dokuyu güvenli sınırlar içinde tutarak tümörü küçültün."
+    },
+    "m6_planner": {
+      "name": "Tedavi Planlayıcı",
+      "desc": "Risk altındaki organı koruyarak tümöre tam dozu verin."
+    },
+    "m7_tumorBoard": {
+      "name": "Tümör Konseyi",
+      "desc": "Hastanın biyobelirteçlerine uyan stratejiyi seçin."
+    },
+    "scholar": {
+      "name": "Âlim",
+      "desc": "Her bilgi kontrolünde %100 alın."
+    },
+    "graduate": {
+      "name": "Mezun",
+      "desc": "Yedi görevin tamamını bitirin."
+    }
+  },
+  "m1": {
+    "summary": "Sağlıklı hücreler yalnızca kendilerine söylendiğinde bölünür, bölünmeden önce DNA'larını denetler ve hasar çok büyükse kendilerini yok eder. Kanser, aynı hücre ailesinde birkaç mutasyon biriktiğinde başlar: gaz pedalı görevi gören genler açık konumda takılı kalır, fren ve onarım genleri yitirilir ve hücreler dokuyu düzende tutan sinyallere uymayı bırakır.",
+    "steps": {
+      "tissue": {
+        "title": "Sağlıklı bir doku",
+        "text": "Bu, epitel hücrelerinden oluşan bir tabakadır; deriyi, bağırsağı ve solunum yollarını döşeyen hücre türü. Her hücrenin bir görevi, komşuları arasında sabit bir yeri ve aynı DNA talimatlarının bir kopyası vardır. Sağlıklı hücreler yalnızca dokunun yeni hücrelere ihtiyacı olduğunda bölünür ve komşularına değdiklerinde durur.",
+        "goal": "Sağlıklı hücreyi ve çekirdeğini, bir mitokondriyi ve hücre zarını inceleyin."
+      },
+      "dna": {
+        "title": "Çekirdeğin içinde: DNA",
+        "text": "DNA, basamakları baz adı verilen kimyasal harf çiftlerinden oluşan uzun bir çift sarmaldır. Gen, tek bir proteinin talimatlarını taşıyan bir DNA bölümüdür. Hasar ve kopyalama hataları her hücrede her gün olur ve onarım enzimleri bunların neredeyse tamamını düzeltir. Mutasyon, onarımdan kaçan ve kalıcı hâle gelen bir değişikliktir.",
+        "goal": "Bir değişiklik onarımdan kaçana kadar DNA'ya hasar verin, sonra mutasyona uğramış geni inceleyin."
+      },
+      "cycle": {
+        "title": "Gaz pedalı ve frenler",
+        "text": "Hücre, hücre döngüsünden geçerek bölünür ve yol boyunca kontrol noktaları, DNA'sı hasarlıysa onu durdurur. Proto-onkogenler döngüyü bir gaz pedalı gibi ileri iter. TP53 gibi tümör baskılayıcı genler ise fren işlevi görür: hücreyi onarım için bekletir ya da hücrenin düzenli biçimde kendini yok etmesi olan apoptozu başlatır. Her birini önce tek başına, sonra ikisini birlikte bozun ve koloninin ne yaptığını karşılaştırın.",
+        "goal": "Üç deneyi de yapın: gaz pedalı takılı, frenler yitirilmiş ve ikisi birden."
+      },
+      "compare": {
+        "title": "Sağlıklı hücre, kanser hücresi",
+        "text": "Birkaç mutasyondan sonra hücre farklı görünür ve farklı davranır. Patologlar kanser hücrelerini mikroskop altında şu gibi özelliklerle tanır: büyük ve düzensiz bir çekirdek, girintili çıkıntılı bir dış hat, boyutları birbirinden farklı ve artık düzenli dizilimini korumayan hücreler.",
+        "goal": "Kaydırıcıyı sağlıklıdan kansere doğru sürükleyin, sonra kanser hücresini ve çekirdeğini inceleyin."
+      },
+      "spot": {
+        "title": "Anormal hücreleri bulun",
+        "text": "Bu dokudaki birkaç hücre değişmeye başladı. Az önce gördüğünüz belirtileri arayın: büyümüş, koyu, düzensiz bir çekirdek ve düzgün olmayan bir şekil. Bu, bir patoloğun biyopsi incelerken yaptığı işin basitleştirilmiş bir hâlidir.",
+        "goal": "İşaretlemek için her anormal hücreye tıklayın. Sağlıklı olanları işaretlememeye çalışın."
+      }
+    },
+    "info": {
+      "healthyCell": {
+        "name": "Sağlıklı epitel hücresi",
+        "body": "Milimetrenin birkaç yüzde biri çapında, sıradan bir vücut hücresi. Besin alır, protein üretir, kendine özgü görevini yapar ve komşularına bağlı kalır. Yalnızca büyüme sinyalleri aldığında bölünür ve çevresindeki alan dolduğunda durur."
+      },
+      "nucleus": {
+        "name": "Çekirdek",
+        "body": "Hücrenin DNA'sını barındıran bölme. İnsan genomu yaklaşık üç milyar baz çifti uzunluğundadır ve protein kodlayan aşağı yukarı yirmi bin gen taşır; hemen her hücrede bunun iki kopyası bulunur. Sağlıklı bir hücrede çekirdek küçük, yuvarlak ve düzgündür. Hücre bölünmeden önce bu DNA'nın tamamının doğru biçimde kopyalanması gerekir."
+      },
+      "mitochondria": {
+        "name": "Mitokondri",
+        "body": "Mitokondriler besinleri ve oksijeni, hücrelerin enerji kaynağı olarak kullandığı molekül olan ATP'ye dönüştürür. Apoptozda da rol alırlar: bir hücre ağır hasar gördüğünde mitokondrilerinden salınan sinyaller, hücrenin kendini yok etmesinin başlamasına yardımcı olur."
+      },
+      "membrane": {
+        "name": "Hücre zarı",
+        "body": "İçine proteinler yerleşmiş, yağ moleküllerinden oluşan ince bir çift katman. Hücreye neyin girip çıkacağını denetler. Zardaki reseptör proteinler dışarıdan gelen sinyalleri alır; bunlar arasında hücreye bölünmesini söyleyen büyüme sinyalleri ve komşu hücrelerden gelip durmasını söyleyen temas sinyalleri vardır."
+      },
+      "dna": {
+        "name": "DNA çift sarmalı",
+        "body": "Birbirinin çevresine sarılmış, baz çiftleriyle birbirine bağlanan iki zincir: A her zaman T ile, G ise C ile eşleşir. Bazların sırası genetik koddur. Her zincir eşinden yeniden kurulabildiği için hücre DNA'sını kopyalayabilir ve çoğu zaman hasarlı bir zinciri, diğerini kalıp olarak kullanarak onarabilir."
+      },
+      "mutatedGene": {
+        "name": "Mutasyona uğramış gen",
+        "body": "Buradaki bir baz çifti kalıcı olarak değişmiştir; bu nedenle bu hücreden türeyen her hücre değişikliği devralır. Mutasyonların çoğunun etkisi azdır ya da hiç yoktur. Birkaçı büyümeyi, onarımı veya hücre ölümünü denetleyen genlere denk gelir; kanser açısından önemli olanlar bunlardır. DNA onarım genlerindeki mutasyonlar özellikle risklidir, çünkü yeni mutasyonların daha hızlı birikmesine yol açar."
+      },
+      "oncogene": {
+        "name": "Proto-onkogen: gaz pedalı",
+        "body": "Proto-onkogenler, proteinleri doğru sinyal geldiğinde hücreye büyümesini ve bölünmesini söyleyen normal genlerdir. RAS genleri iyi bilinen bir örnektir. Bir mutasyon böyle bir proteini sürekli açık bırakabilir; değişmiş gene o zaman onkogen denir. Bu etkinin ortaya çıkması için genellikle hücredeki iki kopyadan yalnızca birinin değişmesi yeterlidir."
+      },
+      "suppressor": {
+        "name": "Tümör baskılayıcı: frenler",
+        "body": "Tümör baskılayıcı genler hücre bölünmesini dizginler. p53 proteinini üreten TP53, insan kanserlerinde en sık mutasyona uğrayan gendir. DNA hasar gördüğünde p53, onarımın yapılabilmesi için hücre döngüsünü durdurur ve hasar çok ağırsa apoptozu başlatır. Frenin devre dışı kalması için genellikle bir tümör baskılayıcı genin her iki kopyasının da yitirilmesi gerekir."
+      },
+      "cancerCell": {
+        "name": "Kanser hücresi",
+        "body": "Büyümeyi denetleyen birkaç mutasyon biriktirmiş bir hücre. Büyüme sinyallerini beklemeden bölünür, komşularından gelen dur sinyallerini yok sayar, apoptozdan kaçınır ve normal sınırın çok ötesinde bölünmeyi sürdürebilir. Ondan türeyen hücreler mutasyona uğramaya devam eder; bu yüzden tek bir tümörün içindeki hücreler birbirinin aynısı değildir."
+      },
+      "cancerNucleus": {
+        "name": "Kanser hücresinin çekirdeği",
+        "body": "Kanser hücresinin çekirdeği çoğu zaman büyümüş, daha koyu ve düzensiz şekillidir; hücrede normalden çok daha fazla yer kaplar. İçeride kromozomlar sıklıkla yeniden düzenlenmiştir: bazı parçalar eksik, bazıları kopyalanmış ya da yanlış yerdedir. Gözle görülebilen bu değişiklikler, bir patoloğun ilk baktığı şeyler arasındadır."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "DNA deneyinde verdiğiniz hasarın çoğu mutasyona dönüşmedi. Neden?",
+        "a0": "Hasarlı DNA hücrenin dışına atılır.",
+        "a1": "Onarım enzimleri hasarı buldu ve düzeltti.",
+        "a2": "DNA'ya yalnızca kanserojenler hasar verebilir ve kopyalama her zaman kusursuzdur.",
+        "why": "Hücreler DNA hasarının neredeyse tamamını onarır. Mutasyon, onarımdan kaçıp kalıcı hâle gelen nadir değişikliktir."
+      },
+      "q2": {
+        "q": "Yalnızca gaz pedalı takılı kaldığında koloni kontrol altında kaldı. Onu ne tuttu?",
+        "a0": "Çalışan frenler: kontrol noktaları aşırı zorlanan hücreleri durdurdu ve birçoğu kendini yok etti.",
+        "a1": "Hücrelerin DNA'sı tükendi.",
+        "a2": "Onkogenler hücrelerin daha yavaş bölünmesine neden olur.",
+        "why": "Tek başına bir onkogen çoğu zaman hücrenin kendi güvenlik önlemlerini tetikler. p53 gibi tümör baskılayıcılar buna hücreyi durdurarak ya da apoptozu başlatarak yanıt verir."
+      },
+      "q3": {
+        "q": "TP53 geninin proteini olan p53, sağlıklı bir hücrede ne yapar?",
+        "a0": "Hücreye enerji sağlar.",
+        "a1": "Hücreye olabildiğince hızlı bölünmesini söyler.",
+        "a2": "DNA hasar gördüğünde hücre döngüsünü bekletir ve apoptozu başlatabilir.",
+        "why": "p53 bir tümör baskılayıcıdır, yani bir frendir. Yitirilmesi, DNA'sı hasarlı hücrelerin hayatta kalıp bölünmeyi sürdürmesine olanak verir."
+      },
+      "q4": {
+        "q": "Kanserin gelişmesi neden genellikle uzun yıllar alır?",
+        "a0": "Kanser hücreleri sağlıklı hücrelerden daha yavaş bölünür.",
+        "a1": "Aynı hücre ailesinde birkaç farklı mutasyonun birikmesi gerekir.",
+        "a2": "Tek bir mutasyonun etki göstermesi için uzun yıllar gerekir.",
+        "why": "Tek bir mutasyon nadiren yeterlidir. Dizginsiz büyüme için birkaç darbe gerekir; örneğin gaz pedalının takılı kalması ve frenlerin yitirilmesi. Bunların birikmesi zaman alır."
+      },
+      "q5": {
+        "q": "Dokudaki anormal hücreleri tanımanıza hangi özellik yardımcı oldu?",
+        "a0": "Daha küçük, kusursuz yuvarlak bir çekirdek.",
+        "a1": "Çekirdeğin hiç olmaması.",
+        "a2": "Düzgün şekilli olmayan bir hücrede büyümüş, koyu, düzensiz bir çekirdek.",
+        "why": "Kanser hücrelerinin tipik olarak hücrenin büyük bölümünü dolduran iri, düzensiz bir çekirdeği vardır; boyutları ve şekilleri de birbirinden farklıdır."
+      }
+    },
+    "ui": {
+      "ofTotal": "{n} / {total}",
+      "lblNucleus": "Çekirdek",
+      "lblMito": "Mitokondriler",
+      "lblMembrane": "Hücre zarı",
+      "btnCarcinogen": "Kanserojene maruz bırak",
+      "btnCopyError": "Kopyalama hatası oluştur",
+      "roDamage": "Hasar olayları",
+      "roRepaired": "Onarılan",
+      "roMutations": "Kalan mutasyonlar",
+      "capDamage": "Bir baz hasar gördü. Onarım enzimleri devreye giriyor.",
+      "capMismatch": "Kopyalama sırasında yanlış baz eklendi. Onarım enzimleri devreye giriyor.",
+      "capRepaired": "Onarıldı: hasarlı baz kesilip çıkarıldı ve diğer zincir kalıp olarak kullanılarak yenisiyle değiştirildi.",
+      "capEscaped": "Bu kez hasar, DNA kopyalanmadan önce onarılmadı. Değişiklik artık kalıcı: bir mutasyon.",
+      "lblRepair": "Onarım enzimleri",
+      "lblDamage": "Hasarlı baz çifti",
+      "lblMutation": "Mutasyon",
+      "ctlAccel": "Gaz pedalı (proto-onkogen)",
+      "optAccelNormal": "Normal",
+      "optAccelStuck": "Takılı",
+      "ctlBrakes": "Frenler (tümör baskılayıcı)",
+      "optBrakesOn": "Çalışıyor",
+      "optBrakesLost": "Yitirilmiş",
+      "btnDamage": "Bazı hücrelerin DNA'sına hasar ver",
+      "btnReset": "Koloniyi sıfırla",
+      "roCells": "Canlı hücreler",
+      "roMutated": "Hasar taşıyan hücreler",
+      "roApoptosis": "Apoptozla yitirilen hücreler",
+      "roState": "Büyüme",
+      "roTried": "Yapılan deneyler",
+      "stControlled": "Kontrol altında",
+      "stStressed": "Dizginleniyor",
+      "stRunaway": "Dizginsiz",
+      "capNormal": "Normal hücreler: boşluğu doldurmak için bölünür, sonra dururlar. Hasarlı hücreler bir kontrol noktasında bekler ve onarılır ya da ortadan kaldırılır.",
+      "capAccelOnly": "Gaz pedalı takılı, frenler çalışıyor: hücreler bölünmeye zorlanır, ama kontrol noktaları bu stresi yakalar ve birçok hücre kendini yok eder. Koloni dizginlenmiş kalır.",
+      "capBrakesOnly": "Frenler yitirilmiş, gaz pedalı normal: hasarlı hücreler artık durdurulmaz ve ortadan kaldırılmaz, bu yüzden hasar birikir. Yine de hücreler büyüme sinyallerini bekler ve kalabalıklaşınca durur.",
+      "capBoth": "Gaz pedalı takılı ve frenler yitirilmiş: hücrelere durmalarını söyleyen hiçbir şey yok, hasarlı olanları ortadan kaldıran da yok. Bölünme dizginsiz hâle gelir.",
+      "capCheckpoint": "DNA hasarı saptandı: bu hücreler bir kontrol noktasında duruyor.",
+      "capNoCheckpoint": "DNA hasarı var, ama çalışan fren yok: hasarlı hücreler bölünmeyi sürdürüyor.",
+      "lblOncogene": "Gaz pedalı geni",
+      "lblSuppressor": "Fren geni (TP53)",
+      "lblPaused": "Kontrol noktasında bekliyor",
+      "cmpBefore": "Sağlıklı",
+      "cmpAfter": "Kanser",
+      "lblBigNucleus": "Büyük, düzensiz çekirdek",
+      "lblOutline": "Düzensiz dış hat",
+      "lblNoStop": "Dur sinyallerini yok sayar",
+      "lblNoDeath": "Apoptozdan kaçınır",
+      "lblSmallNucleus": "Küçük, yuvarlak çekirdek",
+      "lblRegular": "Düzgün şekil",
+      "roFound": "Bulunan anormal hücreler",
+      "roMistakes": "İşaretlenen sağlıklı hücreler",
+      "btnHint": "İpucu göster",
+      "toastRight": "Doğru: anormal bir hücre.",
+      "toastWrong": "Bu hücre sağlıklı.",
+      "toastAll": "Bütün anormal hücreler bulundu.",
+      "toastPerfect": "Hepsi hatasız bulundu.",
+      "capHint": "Yanıp sönen hücreye bakın: çekirdeği komşularınınkinden daha büyük, daha koyu ve daha az yuvarlak."
+    }
+  },
+  "m2": {
+    "summary": "Tümör yalnızca bir kanser hücresi yumağı değildir. Bir ekosistemdir: kanser hücreleri fibroblastların, bağışıklık hücrelerinin, matriks liflerinin ve kan damarlarının arasında yaşar ve bunların hepsini kendine uyacak biçimde değiştirir. Bir tümörün bir iki milimetreden fazla büyüyebilmesi için kendi kan desteğini sağlaması gerekir; kötü huylu bir tümör ise bu yolla başka yerlerde yeni tümörler başlatacak hücreler gönderebilir.",
+    "steps": {
+      "mass": {
+        "title": "Dokusunun içinde bir tümör",
+        "text": "Bu kanser hücresi kitlesi, değişmiş tek bir hücreden büyüdü. Normal dokunun içinde, hücre dışı matriks adı verilen protein liflerinden bir ağın içinde ve fibroblast denen destek hücrelerinin arasında durur. Kanser hücreleri, onların kendine çektiği normal hücreler, matriks ve kan damarları birlikte tümör mikroçevresi olarak bilinir.",
+        "goal": "Tümörün çevresinde uçun; kenarındaki bir kanser hücresini, bir fibroblastı ve matriks liflerini inceleyin."
+      },
+      "oxygen": {
+        "title": "Oksijen tükeniyor",
+        "text": "En yakın kan damarından gelen oksijen, sıkışık dokunun içinde yol üzerindeki hücreler onu tüketmeden önce yalnızca milimetrenin yaklaşık onda biri ile beşte biri kadar ilerleyebilir. Kenardaki hücreler iyi beslenir. Daha derindeki hücreler oksijen sıkıntısı çeker (hipoksiktir); merkezde ise birçoğu ölmüş ve geriye nekrotik bir merkez kalmıştır.",
+        "goal": "Oksijen haritasını açın, kaydırıcıyla tümörü kesip açın ve merkezini inceleyin."
+      },
+      "angio": {
+        "title": "Kan damarlarını çağırmak",
+        "text": "Kendi kan desteği olmadan katı bir tümör genellikle bir iki milimetreden fazla büyüyemez. Hipoksik hücreler buna VEGF gibi sinyaller salarak yanıt verir. VEGF yakındaki bir damara ulaştığında damar, sinyalin kaynağına doğru büyüyen yeni kılcallar filizlendirir. Buna anjiyogenez denir. Tümör damarları düzensiz ve sızdırgandır; bu yüzden damarlar ulaştıktan sonra bile tümörün bazı kısımları hipoksik kalır.",
+        "goal": "Yeni damarlar tümöre ulaşana kadar VEGF salın, sonra yeni bir kılcalı inceleyin."
+      },
+      "immune": {
+        "title": "Bağışıklık komşuluğu",
+        "text": "Bağışıklık hücreleri de mikroçevrenin parçasıdır. Öldürücü T hücreleri kanser hücrelerini tanıyıp yok edebilir, ancak birçok tümörde kenarda tutulur ya da devre dışı bırakılır. Normalde bağışıklık saldırılarının aşırıya kaçmasını önleyen düzenleyici T hücreleri ve bazı makrofajlar, sonunda tümörü korur hâle gelir.",
+        "goal": "Bir öldürücü T hücresi, bir makrofaj ve bir düzenleyici T hücresi bulup inceleyin."
+      },
+      "meta": {
+        "title": "İnvazyon ve metastaz",
+        "text": "İyi huylu bir tümör sınırının içinde, tek bir yerde kalır. Kötü huylu bir tümör ise çevresine yayılır: hücreleri bazal membranı aşar ve bazıları bir kan damarına girer; bu adıma intravazasyon denir. Kan dolaşımı sert bir ortamdır ve bu hücrelerin çoğu ölür. Ara sıra biri hayatta kalır, uzak bir bölgede damardan çıkar ve yeni bir tümör, yani bir metastaz başlatır.",
+        "goal": "Biri uzak bir bölgeye yerleşene kadar kan dolaşımına hücre gönderin, sonra yeni koloniyi inceleyin."
+      }
+    },
+    "info": {
+      "rimCell": {
+        "name": "Kenardaki kanser hücresi",
+        "body": "Tümörün dış kenarındaki hücreler çevredeki kan damarlarına en yakın olanlardır; bu yüzden en çok oksijeni ve besini alır ve en hızlı bölünürler. Kenar aynı zamanda tümörün normal dokuyla buluştuğu ve invazyonun başladığı yerdir."
+      },
+      "fibroblast": {
+        "name": "Fibroblast",
+        "body": "Fibroblastlar, hücre dışı matriksi kuran ve koruyan, yaraların iyileşmesine yardım eden uzun, iğ biçimli hücrelerdir. Tümörler onları kendine çeker ve davranışlarını değiştirir. Kanserle ilişkili bu fibroblastlar matriksi sertleştirebilir ve kanser hücrelerinin büyümesine ve yayılmasına yardımcı olan sinyaller salabilir."
+      },
+      "matrix": {
+        "name": "Hücre dışı matriks",
+        "body": "Hücreler arasındaki boşluğu dolduran ve dokuya yapısını veren, başlıca kolajenden oluşan bir protein lifi ağı. Tümörün çevresinde matriks çoğu zaman normalden daha yoğun ve serttir. Kanser hücreleri enzimlerle bu ağda yol açabilir ve lifleri boyunca ilerleyebilir."
+      },
+      "core": {
+        "name": "Hipoksik ve nekrotik merkez",
+        "body": "Tümörün merkezi bütün kan damarlarına fazla uzaktır. Buradaki hücreler oksijensiz ve besinsiz kalır ve birçoğu nekroz denen düzensiz bir biçimde ölür. Hayatta kalan hipoksik hücreler yavaş bölünür ve yeni kan damarlarını çağıran sinyaller salar. Hipoksik bölgeler ayrıca radyoterapiye ve bazı ilaçlara daha az yanıt verme eğilimindedir."
+      },
+      "vessel": {
+        "name": "Kan damarı",
+        "body": "Tümörün yanındaki dokuda bulunan küçük bir damar. Duvarı, bazal membran üzerine oturan tek bir endotel hücresi katmanıdır. İçinden akan alyuvarlar oksijen taşır. Endotel hücrelerinde VEGF reseptörleri bulunur; sinyal ulaştığında bölünmeye ve filizlenmeye başlarlar."
+      },
+      "sprout": {
+        "name": "Yeni tümör kılcalı",
+        "body": "Tümörün sinyallerine yanıt olarak büyümüş bir kılcal damar. Normal kılcalların aksine tümör damarları kıvrımlı, genişliği düzensiz ve sızdırgandır; kan içlerinden düzensiz akar. Tümörün büyümesine yetecek kadar destek sağlar, ama bazı bölgelerini yine de hipoksik bırakırlar. Ayrıca kanser hücrelerine dolaşıma giden bir yol açarlar."
+      },
+      "tcell": {
+        "name": "Öldürücü T hücresi",
+        "body": "CD8 T hücresi olarak da adlandırılan sitotoksik bir T hücresi. Diğer hücrelerin yüzeyini anormal protein parçaları açısından denetler ve bunları sergileyen hücreleri, kanser hücreleri dahil, öldürebilir. Birçok tümörde bu T hücreleri kenarda toplanır ama içeri giremez ya da içeri girer ve mikroçevredeki sinyallerle devre dışı bırakılır."
+      },
+      "macrophage": {
+        "name": "Tümörle ilişkili makrofaj",
+        "body": "Makrofajlar, hücre artıklarını ve mikropları yutan ve diğer bağışıklık hücrelerini yönlendiren büyük bağışıklık hücreleridir. Tümör hücrelerine saldırabilirler, ancak tümörün içinde birçoğu bunun yerine yara iyileştirme moduna itilir: bağışıklık saldırısını zayıflatır, yeni kan damarlarını teşvik eder ve kanser hücrelerinin çevreye yayılmasına yardım ederler."
+      },
+      "treg": {
+        "name": "Düzenleyici T hücresi",
+        "body": "Düzenleyici T hücreleri normalde bağışıklık sisteminin vücudun kendi dokularına saldırmasını önler. Tümörler onları kendine çeker. Mikroçevrenin içinde öldürücü T hücrelerini yatıştıran sinyaller salarlar; bu da tümörün bağışıklık saldırısından kaçmasına yardımcı olur."
+      },
+      "metastasis": {
+        "name": "Mikrometastaz",
+        "body": "Yolculuktan sağ çıkan bir kanser hücresi damardan ayrılmış ve yeni bir dokuda bölünmeye başlamıştır. Uzun süre uykuda kalabilir ya da büyüyüp ikincil bir tümöre dönüşebilir. İkincil tümör, başlangıçtaki kanser hücresi türünden oluşur: kemiğe yayılmış meme kanseri hâlâ meme kanseridir. Kansere bağlı ölümlerin çoğunun nedeni metastazdır."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Tümörün içinde bulduklarınızı en iyi hangi liste anlatır?",
+        "a0": "Yalnızca sıkıca bir araya gelmiş kanser hücreleri.",
+        "a1": "Fibroblastlar, bağışıklık hücreleri, matriks lifleri ve kan damarlarıyla birlikte kanser hücreleri.",
+        "a2": "Kanser hücreleri ve bakteriler.",
+        "why": "Tümör bir ekosistemdir. Kanser hücreleri ile çevrelerindeki normal hücreler ve yapılar tümör mikroçevresini oluşturur."
+      },
+      "q2": {
+        "q": "Tümörü kesip açtığınızda merkez neden hipoksik ve kısmen ölüydü?",
+        "a0": "Oksijenin ulaşamayacağı kadar kan damarından uzaktaydı.",
+        "a1": "Bağışıklık sistemi önce merkezi yok etmişti.",
+        "a2": "En yaşlı hücreler her zaman yaşlılıktan ölür.",
+        "why": "Oksijen sıkışık dokuda yalnızca kısa bir mesafe ilerler; bu yüzden damardan uzaktaki hücreler oksijensiz kalır ve birçoğu ölür."
+      },
+      "q3": {
+        "q": "Hipoksik hücreler VEGF saldıktan sonra ne oldu?",
+        "a0": "Kanser hücreleri kan damarına doğru hareket etmeye başladı.",
+        "a1": "Kan damarı tümörün bağlantısını kesmek için kapandı.",
+        "a2": "Yakındaki damar tümöre doğru yeni kılcallar filizlendirdi.",
+        "why": "VEGF, kan damarlarının filizlenmesini sağlayan bir sinyaldir. Bu anjiyogenezdir ve tümörün bir iki milimetreden fazla büyümesine olanak verir."
+      },
+      "q4": {
+        "q": "Öldürücü T hücreleri tümörün kenarındaydı. Onu neden yok etmiyorlardı?",
+        "a0": "T hücreleri kanser hücrelerini hiç tanıyamaz.",
+        "a1": "Düzenleyici T hücrelerinden ve bazı makrofajlardan gelenler dahil, baskılayıcı sinyallerle engelleniyorlardı.",
+        "a2": "Tümörün büyümesini bekliyorlardı.",
+        "why": "T hücreleri kanser hücrelerini öldürebilir, ancak mikroçevre çoğu zaman onları dışarıda tutar ya da devre dışı bırakır. Bir sonraki görevin konusu olan immünoterapi bunu tersine çevirmeyi amaçlar."
+      },
+      "q5": {
+        "q": "Kan dolaşımına gönderdiğiniz kanser hücrelerinin çoğuna ne oldu?",
+        "a0": "Her biri yeni bir tümör başlattı.",
+        "a1": "İlk tümöre geri döndüler.",
+        "a2": "Yolda öldüler; yalnızca nadir bir hücre uzak bir bölgeye yerleşti.",
+        "why": "Metastaz, tek tek hücreler açısından verimsiz bir süreçtir. Ancak bir tümör zaman içinde çok sayıda hücre salabilir ve hastalığın yayılması için hayatta kalan birkaç hücre yeterlidir."
+      }
+    },
+    "ui": {
+      "pct": "%{n}",
+      "lblRim": "İyi beslenen kenar",
+      "lblFibro": "Fibroblast",
+      "lblMatrix": "Matriks lifleri",
+      "lblNormal": "Normal doku",
+      "ctlView": "Görünüm",
+      "optNatural": "Doğal",
+      "optOxygen": "Oksijen haritası",
+      "ctlCut": "Kesit derinliği",
+      "roRimO2": "Kenardaki oksijen",
+      "roCoreO2": "Merkezdeki oksijen",
+      "o2High": "Yüksek",
+      "o2Low": "Düşük",
+      "o2None": "Neredeyse yok",
+      "lblO2High": "Oksijen: yüksek",
+      "lblO2Low": "Oksijen: düşük (hipoksik)",
+      "lblCore": "Nekrotik merkez",
+      "capMap": "Oksijen haritası açık. Parlak kırmızı: iyi oksijenlenmiş. Mavi: hipoksik. Gri: ölü doku.",
+      "capCut": "Tümörün yakın yarısı gizlendi. Merkez artık görünüyor.",
+      "btnVegf": "VEGF sal",
+      "roVessel": "Yeni damar büyümesi",
+      "roTumour": "Bu model tümördeki canlı hücreler",
+      "roOxygen": "Oksijen sıkıntısı çeken hücreler",
+      "capVegf": "Hipoksik hücreler VEGF salıyor. Sinyal dokunun içinde dışa doğru yayılıyor.",
+      "capSprout": "VEGF damara ulaştı. Endotel hücreleri bölünüyor ve bir filiz sinyale doğru büyüyor.",
+      "capArrived": "Yeni kılcallar tümöre ulaştı. Kan desteğine kavuşan tümör yeniden büyümeye başlıyor.",
+      "lblVessel": "Kan damarı",
+      "lblVegf": "VEGF sinyali",
+      "lblSprout": "Yeni, sızdırgan kılcallar",
+      "lblT": "Kenarda tutulan öldürücü T hücreleri",
+      "lblMacro": "Makrofaj",
+      "lblTreg": "Düzenleyici T hücresi",
+      "capHeld": "T hücreleri tümörün kenarında devriye geziyor, ama çok azı içeri giriyor.",
+      "btnLaunch": "Kopan bir hücreyi izle",
+      "roEntered": "Kana giren hücreler",
+      "roDied": "Kan dolaşımında ölenler",
+      "roSeeded": "Uzak bölgeye yerleşenler",
+      "capDetach": "Bir kanser hücresi komşularını bırakıyor ve bazal membranı aşıyor.",
+      "capIntra": "İntravazasyon: hücre damar duvarındaki hücrelerin arasından sıkışarak geçiyor ve akıntıya kapılıyor.",
+      "capDied": "Hücre hayatta kalamıyor. Akışın yarattığı kuvvetler, tutunma kaybı ve bağışıklık hücreleri kandaki kanser hücrelerinin çoğunu öldürür.",
+      "capSeeded": "Bu hücre hayatta kalıyor, uzaktaki küçük bir damara takılıyor, dışarı çıkıyor ve bölünmeye başlıyor.",
+      "lblBasement": "Bazal membran",
+      "lblSite": "Uzak doku",
+      "lblTraveller": "Dolaşımdaki tümör hücresi",
+      "toastDied": "Hücre kan dolaşımında öldü.",
+      "toastSeeded": "Bir hücre uzak bir bölgeye yerleşti."
+    }
+  },
+  "m3": {
+    "summary": "Sitotoksik T hücreleri, her hücrenin MHC sınıf I üzerinde sergilediği parçaları denetler ve anormal parça gösteren hücreleri yok eder. Tümörler T hücresinin PD-1 gibi kendi güvenlik frenlerine basabilir; kontrol noktası inhibitörleri ise bu frenleri örten antikorlardır, böylece T hücreleri yeniden harekete geçebilir. Yalnızca bazı hastalara yardımcı olurlar, tümörler yine de saklanabilir ve serbest kalan T hücreleri sağlıklı dokuda iltihaba yol açabilir.",
+    "steps": {
+      "patrol": {
+        "title": "Devriye",
+        "text": "Sitotoksik T hücreleri dokuda dolaşarak diğer hücreleri denetler. Hemen her hücre, kendi proteinlerinin küçük parçalarını MHC sınıf I adı verilen yüzey tutucularında sergiler. T hücresi bu parçaları T hücresi reseptörüyle okur: normal parçaları yok sayar, değişmiş bir tümör proteininden gelen parçayı ise yabancı olarak tanıyabilir.",
+        "goal": "T hücresini ve reseptörünü, bir tümör hücresini ve antijenini, sağlıklı bir hücreyi ve öz peptidini inceleyin."
+      },
+      "recognise": {
+        "title": "Tanıma ve öldürme",
+        "text": "Reseptör bir tümör antijeniyle eşleştiğinde T hücresi hedefle sıkı bir temas kurar: bağışıklık sinapsı. Bu temas üzerinden T hücresi, hedefin zarında gözenekler açan perforini ve içeri girip apoptozu, yani hücrenin yerleşik kendini yok etme programını başlatan enzimler olan granzimleri salar. Sağlıklı bir hücrede eşleşme olmaz, bu yüzden T hücresi yoluna devam eder.",
+        "goal": "T hücresi göndermek için hücrelere tıklayın: üç tümör hücresini yok edin ve bir sağlıklı hücreyi denetleyin."
+      },
+      "brake": {
+        "title": "Fren",
+        "text": "T hücreleri, bağışıklık kontrol noktaları denen frenler taşır; bunlar normalde bağışıklık saldırılarının vücudun kendi dokusuna zarar vermesini önler. Frenlerden biri PD-1 reseptörüdür. Birçok tümör onun eşi olan PD-L1'i sergiler: PD-L1, PD-1'e bağlandığında T hücresi bir dur sinyali alır ve tümör hücresini tanımış olmasına rağmen devre dışı kalır.",
+        "goal": "Bir tümör hücresine T hücresi gönderin, sonra moleküler görünümü açıp PD-1 ve PD-L1'i inceleyin."
+      },
+      "inhibitor": {
+        "title": "Kontrol noktası inhibitörü",
+        "text": "Kontrol noktası inhibitörleri, PD-1'in ya da PD-L1'in üzerine oturan antikorlardır; böylece bu ikisi artık buluşamaz. İlaç tümör hücrelerini kendisi öldürmez: dur sinyalini ortadan kaldırır, işi T hücresi yapar. Buradaki miktar keyfî model birimleriyle verilmiştir ve bu modelde küçük bir miktar T hücrelerinin yalnızca bir kısmını serbest bırakır.",
+        "goal": "Bir hedef seçin, antikorları salın ve serbest kalan bir T hücresini bir tümör hücresini yok etmeye gönderin."
+      },
+      "limits": {
+        "title": "Sınırlar",
+        "text": "Kontrol noktası inhibitörleri yalnızca bazı hastalarda ve bazı tümör türlerinde yardımcı olur. MHC sınıf I sergilemeyi bırakan bir tümör hücresi antijen göstermez; bu yüzden ilaç olsa da olmasa da T hücreleri onu göremez. Ayrıca frenler sağlıklı dokuyu korumak için var olduğundan, onları çözmek T hücrelerinin bağırsak, deri veya tiroid gibi organlarda iltihaba yol açmasına olanak verebilir.",
+        "goal": "Her sınırı sırayla açın: gizlenmiş tümör hücresine bir T hücresi gönderin, sonra sağlıklı dokuyu izleyin."
+      }
+    },
+    "info": {
+      "tcell": {
+        "name": "Sitotoksik T hücresi",
+        "body": "Enfekte olmuş ya da anormal hücreleri tek tek öldüren bir akyuvar. Her T hücresi tek bir reseptörün çok sayıda kopyasını taşır ve bu nedenle belirli bir parçayı tanır. Bazı kan kanserleri için kullanılan farklı ve yerleşik bir tedavi olan CAR T hücre tedavisinde, hastanın T hücreleri toplanır, seçilmiş bir hedef için tasarlanmış bir reseptörle donatılır ve hastaya geri verilir."
+      },
+      "tcr": {
+        "name": "T hücresi reseptörü (TCR)",
+        "body": "T hücresinin diğer hücreleri okumak için kullandığı algılayıcı. Serbest dolaşan moleküllere bağlanmaz: yalnızca başka bir hücrenin yüzeyindeki bir MHC molekülünde tutulan protein parçasına uyar. Burada gerçeğinden çok daha büyük çizilmiştir; gerçek bir T hücresi bunlardan on binlercesini taşır."
+      },
+      "tumourAntigen": {
+        "name": "Tümör antijeni taşıyan MHC sınıf I",
+        "body": "MHC sınıf I molekülleri, hücrenin içinde üretilen proteinlerin kısa parçalarını yüzeyde tutar. Mutasyonlar değişmiş proteinler üretebilir ve tümör antijenleri ya da neoantijenler denen bu parçalar bir T hücresine yabancı görünebilir. Bağışıklık sisteminin bazı kanser hücrelerini sağlıklı hücrelerden ayırt edebilmesini sağlayan budur."
+      },
+      "selfPeptide": {
+        "name": "Öz peptit taşıyan MHC sınıf I",
+        "body": "Sağlıklı bir hücre de parçalar sergiler, ama bunlar normal proteinlerden gelir. Bu tür öz peptitlere güçlü tepki verecek T hücreleri, bağışıklık sistemi gelişirken ortadan kaldırılır ya da susturulur; bu yüzden sağlıklı bir hücre denetlenir ve kendi hâline bırakılır."
+      },
+      "tumourCell": {
+        "name": "Tümör hücresi",
+        "body": "Büyümüş, düzensiz bir çekirdeği olan bir kanser hücresi. Proteinlerinin parçalarını, mutasyona uğramış proteinlerin parçaları dahil, hâlâ MHC sınıf I üzerinde sergiler. Çok sayıda mutasyon taşıyan tümörler, T hücrelerine tanıyabilecekleri daha fazla antijen sunma eğilimindedir."
+      },
+      "healthyCell": {
+        "name": "Sağlıklı hücre",
+        "body": "Normal bir doku hücresi. Yalnızca öz peptitler gösterir; bu yüzden devriye gezen T hücresi eşleşme bulamaz ve yoluna devam eder. Bu dizginleme çok önemlidir: sağlıklı hücrelere saldıran bir bağışıklık sistemi otoimmün hastalığa yol açardı."
+      },
+      "pd1": {
+        "name": "PD-1 reseptörü",
+        "body": "Etkinleşmiş T hücrelerinde bulunan bir kontrol noktası reseptörü. Eşi olan PD-L1 bağlandığında PD-1, T hücresinin içine, T hücresi reseptöründen gelen etkinleştirici sinyali zayıflatan bir sinyal gönderir. Bir başka kontrol noktası olan CTLA-4 ise daha erken, T hücreleri lenf düğümlerinde ilk kez etkinleştirilirken devreye girer."
+      },
+      "pdl1": {
+        "name": "PD-L1",
+        "body": "PD-1'in eşi. Bazı sağlıklı hücreler bağışıklık tepkilerini yatıştırmak ve dokuyu korumak için onu sergiler. Birçok tümör de onu sergiler; çoğu zaman saldıran T hücrelerinin saldığı sinyallere yanıt olarak. Böylece bir güvenlik mekanizmasını kalkana dönüştürürler."
+      },
+      "antibody": {
+        "name": "Kontrol noktası inhibitörü antikor",
+        "body": "Tek bir kontrol noktası proteinine bağlanan ve onun eşiyle buluşmasını engelleyen, üretilmiş bir antikor. Pembrolizumab ve nivolumab PD-1'e, atezolizumab PD-L1'e, ipilimumab ise CTLA-4'e bağlanır. Bu ilaçlar çeşitli kanserlerde rutin olarak kullanılmaktadır, ancak her hastada ya da her tümör türünde işe yaramazlar."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "T hücresi reseptörü neyi tanır?",
+        "a0": "Hızlı bölünen herhangi bir hücreyi",
+        "a1": "Bir MHC molekülü üzerinde sergilenen protein parçasını",
+        "a2": "Tümör hücresindeki PD-L1 proteinini",
+        "why": "Reseptör, MHC üzerinde sunulan parçaları okur. Tanıdığı şey PD-L1 değildir: PD-L1, frenin yani PD-1'in eşidir."
+      },
+      "q2": {
+        "q": "T hücresi tümör hücresini nasıl yok etti?",
+        "a0": "Hedefte apoptozu başlatan perforin ve granzimler saldı",
+        "a1": "Hücrenin tamamını yutup sindirdi",
+        "a2": "Hücrenin kan desteğini kesti",
+        "why": "Perforin hedefin zarında gözenekler açar, granzimler de içeri girip hücrenin kendi kendini yok etme programını başlatır."
+      },
+      "q3": {
+        "q": "T hücrelerinde PD-1 gibi kontrol noktaları neden var?",
+        "a0": "Tümörlerin büyümesine yardım etmek için",
+        "a1": "T hücrelerinin daha hızlı bölünmesini sağlamak için",
+        "a2": "Vücudun kendi sağlıklı dokusuna yönelik bağışıklık saldırılarını önlemek için",
+        "why": "Kontrol noktaları, bağışıklık tepkilerini sınırlayan normal frenlerdir. Tümörler PD-L1 sergileyerek bunlardan yararlanır."
+      },
+      "q4": {
+        "q": "Kontrol noktası inhibitörü ne yapar?",
+        "a0": "Tümör hücrelerini doğrudan zehirler",
+        "a1": "T hücrelerinin artık devre dışı kalmaması için PD-1'i, PD-L1'i veya CTLA-4'ü engeller",
+        "a2": "T hücrelerine tümör için yeni bir reseptör verir",
+        "why": "Antikor yalnızca bir freni kaldırır; öldürme işini hastanın kendi T hücreleri yapar. T hücrelerine yeni bir reseptör vermek ise farklı bir yaklaşımdır: CAR T hücre tedavisi."
+      },
+      "q5": {
+        "q": "Son adımda, ilaç ortamda olmasına rağmen T hücreleri bir tümör hücresine karşı neden yine başarısız oldu?",
+        "a0": "Antikor miktarı çok azdı",
+        "a1": "T hücreleri tükenmişti",
+        "a2": "Tümör hücresi MHC sergilemeyi bırakmıştı, bu yüzden tanınacak antijen yoktu",
+        "why": "Kontrol noktası inhibitörleri bir freni çözer, ancak T hücrelerinin yine de MHC üzerinde bir antijen görmesi gerekir. MHC'yi yitirmek, tümörlerin kaçış yollarından biridir."
+      }
+    },
+    "ui": {
+      "roTumour": "Canlı tümör hücreleri",
+      "roKilled": "Yok edilen tümör hücreleri",
+      "roActive": "Etkin T hücreleri",
+      "roBlockade": "Kontrol noktası blokajı (model)",
+      "roInflammation": "Sağlıklı dokuda iltihap",
+      "valOfTotal": "{n} / {total}",
+      "valPercent": "%{n}",
+      "btnSendNext": "Denetlenmemiş sıradaki hücreye T hücresi gönder",
+      "btnMolView": "Moleküler görünüm",
+      "btnCellView": "Hücre görünümü",
+      "ctlTarget": "Antikor hedefi",
+      "optPd1": "PD-1 (T hücrelerinde)",
+      "optPdl1": "PD-L1 (tümör hücrelerinde)",
+      "ctlAmount": "Antikor miktarı (keyfî birim)",
+      "btnRelease": "Antikorları sal",
+      "ctlMhcLoss": "Sınır 1: bir tümör hücresi MHC'yi yitirir",
+      "ctlOveractive": "Sınır 2: aşırı etkin T hücreleri",
+      "optOff": "Kapalı",
+      "optOn": "Açık",
+      "cmpBefore": "Kontrol noktası devrede",
+      "cmpAfter": "Kontrol noktası engellendi",
+      "toastNoMatch": "Eşleşme yok: bu hücre yalnızca öz peptitler gösteriyor. T hücresi yoluna devam ediyor.",
+      "toastMatch": "Eşleşme: reseptör tümör antijenine uyuyor. Sinaps kuruldu.",
+      "toastKilled": "Tümör hücresi apoptoza gidiyor.",
+      "toastExhausted": "PD-L1, PD-1'e bağlandı: T hücresi devre dışı kaldı.",
+      "toastNoActive": "Kullanılabilir etkin T hücresi yok.",
+      "toastHidden": "MHC yok, antijen yok: T hücresi tanıyacak bir şey bulamıyor.",
+      "toastReactivated": "Dur sinyali engellendi: bir T hücresi yeniden etkin.",
+      "toastPartial": "Bazı T hücreleri hâlâ devre dışı: onlara yeterince antikor ulaşmadı.",
+      "toastReleased": "Antikorlar salındı.",
+      "toastInflamed": "Frenleri olmayan T hücreleri sağlıklı hücreleri tahriş ediyor.",
+      "toastCalm": "Frenler geri gelince iltihap yatışıyor.",
+      "capPatrol": "T hücreleri dokuda devriye gezerek her hücrenin sergilediği parçaları okuyor.",
+      "capBrake": "Hayatta kalan tümör hücreleri bölünmeyi sürdürdü ve artık PD-L1 sergiliyor.",
+      "capMol": "Binlerce kez büyütülmüş hâliyle: bir T hücresi ile bir tümör hücresi arasındaki temas.",
+      "capInhibitor": "Üç T hücresinin hepsi PD-L1 tarafından devre dışı bırakıldı.",
+      "capFreed": "Fren örtülünce T hücresinin reseptör sinyali yeniden iletiliyor.",
+      "capLimits": "Kontrol noktası inhibitörlerinin neden herkeste ya da bedelsiz işe yaramadığının iki nedeni.",
+      "lblTcell": "Sitotoksik T hücresi",
+      "lblTumour": "Tümör hücreleri",
+      "lblHealthy": "Sağlıklı hücreler",
+      "lblSynapse": "Bağışıklık sinapsı: perforin ve granzimler",
+      "lblExhausted": "Devre dışı",
+      "lblPdl1Cells": "PD-L1 sergiliyor",
+      "lblTMembrane": "T hücresi zarı",
+      "lblTumourMembrane": "Tümör hücresi zarı",
+      "lblPd1": "PD-1",
+      "lblPdl1": "PD-L1",
+      "lblTcrMhc": "TCR, MHC + antijeni okuyor",
+      "lblStop": "Dur sinyali",
+      "lblAntibody": "Antikor",
+      "lblHidden": "MHC yitirildi: T hücrelerine görünmez",
+      "lblInflamed": "İltihaplı sağlıklı doku"
+    }
+  },
+  "m4": {
+    "summary": "Bazı kanserler, açık konumda takılı kalmış bir reseptör gibi tek bir değişmiş sinyal molekülüne bağımlıdır. Hedefe yönelik ilaçlar o molekül için tasarlanır: hücrenin içinde kinazın ATP cebine yerleşen küçük inhibitörler ya da reseptöre dışarıdan bağlanan antikorlar. Yalnızca tümör hedefi taşıdığında yardımcı olurlar ve tümörler direnç geliştirebilir; bu yüzden tümörler test edilir ve yeniden test edilir.",
+    "steps": {
+      "signal": {
+        "title": "Bir büyüme sinyali",
+        "text": "EGFR gibi reseptör tirozin kinazlar hücre zarını boydan boya geçer. Dışarıda bir büyüme faktörü bağlandığında iki reseptör eşleşir ve iç kısımdaki kinaz bölgeleri ATP kullanarak birbirine fosfat grupları ekler. Bu, hücrenin içinde bir aktarım zincirini başlatır: RAS'tan RAF'a, MEK'e ve ERK'ye. Zincir mesajı çekirdeğe taşır: bölün. Sağlıklı bir hücrede sinyal sonra yeniden kapanır.",
+        "goal": "Reseptörü, büyüme faktörünü ve kinaz bölgesini inceleyin, sonra bir büyüme faktörü salın."
+      },
+      "mutation": {
+        "title": "Açık konumda takılı",
+        "text": "Bazı akciğer kanserlerinde EGFR geni, ekzon 19 delesyonu ya da L858R denen değişiklik gibi, büyüme faktörü bağlı olmadan kinazı etkin tutan bir mutasyon taşır. O zaman aktarım zinciri ara vermeden çalışır ve hücre bölünmeyi sürdürür. Böyle tek bir değişmiş sinyale bağımlı olan tümörün o sinyale bağımlılık geliştirdiği söylenir ve bu bağımlılık aynı zamanda bir zayıflıktır.",
+        "goal": "Reseptörü mutant biçimine getirin ve RAS, RAF, MEK ile ERK'yi inceleyin."
+      },
+      "lockKey": {
+        "title": "Kilit ve anahtar",
+        "text": "Hedefe yönelik bir ilaç tek bir moleküle göre biçimlendirilmiştir. Hücrenin dışında, her biri farklı bir hedef için tasarlanmış üç aday bekliyor. Yalnızca hedefi bu tümörde gerçekten bulunan bir ilaç yardımcı olabilir; hedefe yönelik bir ilaç seçilmeden önce tümörlerin biyobelirteçler açısından test edilmesinin nedeni budur.",
+        "goal": "Adayları inceleyin, sonra bu reseptörün ATP cebine uyanı yerleştirin."
+      },
+      "antibody": {
+        "title": "Dışarıdan mı, içeriden mi",
+        "text": "Bu farklı bir tümör: HER2 geni birçok kez kopyalanmış, bu yüzden zar, hiçbir büyüme faktörü olmadan eşleşip sinyal veren HER2 reseptörleriyle dolu. Antikor hücreye giremeyecek kadar büyüktür: reseptöre dışarıdan bağlanır, sinyalini zayıflatır ve hücreyi bağışıklık hücreleri için işaretler. Küçük bir kinaz inhibitörü ise içeri süzülür ve ATP cebini kapatır.",
+        "goal": "Antikoru ve kinaz inhibitörünü deneyin; kaydırıcıyla sinyali öncesi ve sonrasıyla karşılaştırın."
+      },
+      "resistance": {
+        "title": "Direnç",
+        "text": "Yeniden EGFR mutasyonlu tümördeyiz; tedavi sürüyor. Tümör milyarlarca hücreden oluşan bir topluluktur ve birkaçı ek bir değişiklik taşıyabilir ya da sonradan edinebilir. İyi bilinen bir örnek olan T790M, ATP cebini birinci kuşak inhibitörlerin artık onu kapatamayacağı biçimde değiştirir. Bu değişikliği taşıyan hücreler hayatta kalır ve yeniden çoğalır; bu yüzden tümör yeniden test edilir ve tedavi değiştirilebilir. Direnç, hedefe yönelik tedavinin başlıca sınırlarından biri olmayı sürdürüyor.",
+        "goal": "Dirençli hücrelerin ortaya çıkışını izleyin, tümörü yeniden test edin, sonra yeni kuşak inhibitöre geçin."
+      }
+    },
+    "info": {
+      "receptor": {
+        "name": "EGFR, bir reseptör tirozin kinaz",
+        "body": "Epidermal büyüme faktörü reseptörünün hücre dışında büyüme faktörlerine bağlanan bir kısmı, zarı geçen tek bir bölümü ve içeride bir kinaz bölgesi vardır. Tek başına etkin değildir. İki reseptör eşleştiğinde kinaz bölgeleri birbirini açar. HER2 aynı ailenin yakın bir üyesidir."
+      },
+      "ligand": {
+        "name": "Büyüme faktörü (ligand)",
+        "body": "Yakındaki hücrelerin saldığı, epidermal büyüme faktörü gibi küçük bir sinyal proteini. Reseptörün dış kısmına uyar ve şeklini, iki reseptörün eşleşebileceği biçimde değiştirir. Sağlıklı dokuda büyüme faktörleri yalnızca yeni hücrelere ihtiyaç olduğunda, örneğin bir yaranın iyileşmesi için salınır."
+      },
+      "kinase": {
+        "name": "Kinaz bölgesi ve ATP cebi",
+        "body": "Kinaz, ATP'den aldığı bir fosfat grubunu bir proteine, burada eş reseptörün tirozin amino asitlerine aktaran bir enzimdir. ATP, bölgenin iki lobu arasındaki bir yarığa, yani ATP cebine oturur. Cepte ATP olmadan kinaz sinyalini gönderemez; bu da cebi bir ilaç hedefi yapar."
+      },
+      "ras": {
+        "name": "RAS",
+        "body": "Zarın iç yüzüne tutunmuş küçük bir anahtar protein. Etkin bir reseptör, adaptör proteinler aracılığıyla RAS'ı açık konuma getirir. RAS genleri de insan kanserlerinde en sık mutasyona uğrayan genler arasındadır. Burada basit bir aktarım zinciri olarak çizilmiştir; gerçek ağın çok daha fazla üyesi ve dalı vardır."
+      },
+      "raf": {
+        "name": "RAF",
+        "body": "Etkin RAS tarafından açılan bir kinaz. RAF, zincirdeki bir sonraki kinaz olan MEK'i fosforiller. Ailenin bir üyesi olan BRAF birçok melanomda mutasyona uğramıştır ve BRAF inhibitörleri, böyle bir mutasyon taşıyan tümörler için yerleşik bir hedefe yönelik tedavidir."
+      },
+      "mek": {
+        "name": "MEK",
+        "body": "Aktarım zincirinin ortasındaki kinaz. RAF tarafından etkinleştirilir ve o da ERK'yi fosforiller. Her etkin kinaz bir sonrakinin birçok kopyasını etkinleştirebildiği için sinyal ilerledikçe güçlenir."
+      },
+      "erk": {
+        "name": "ERK",
+        "body": "Bu aktarım zincirinin son kinazı. Etkin ERK çekirdeğe geçer ve büyüme ile bölünme genlerini denetleyen proteinleri açar. Zincir hiç durmadığında bölünme talimatı da durmaz."
+      },
+      "tki": {
+        "name": "Aday C: EGFR kinaz inhibitörü",
+        "body": "Zarı geçen ve EGFR kinazının ATP cebine yerleşen küçük bir molekül; böylece ATP bağlanamaz ve sinyal durur. Gefitinib, erlotinib ve daha yeni olan osimertinib bu türden ilaçlardır; etkinleştirici EGFR mutasyonu taşıyan akciğer kanserlerinde kullanılırlar. Normal deri ve bağırsak hücreleri de EGFR'ye ihtiyaç duyar; döküntü ve ishalin sık görülen yan etkiler olmasının nedeni budur."
+      },
+      "wrongDrug": {
+        "name": "Aday B: BCR-ABL kinaz inhibitörü",
+        "body": "Farklı bir kinazın, kronik miyeloid lösemiyi yürüten füzyon proteini BCR-ABL'nin ATP cebine göre biçimlendirilmiş küçük bir molekül. Bu türün ilk ilacı olan imatinib o hastalığın tedavisini değiştirdi. EGFR kinazına uymaz, bu yüzden bu tümör için yararlı bir şey yapmaz."
+      },
+      "antibody": {
+        "name": "Aday A: HER2'ye karşı antikor",
+        "body": "HER2 reseptörünün dış kısmına bağlanan, üretilmiş bir antikor. En bilinen örneği trastuzumabdır; HER2'nin çok sayıda fazladan kopyasını taşıyan meme ve mide kanserlerinde kullanılır. Yakın bir antikor olan pertuzumab ise HER2'nin eşleşmede kullanılan kısmını örter. Antikorun sap kısmı ayrıca, doğal öldürücü hücreler gibi bağışıklık hücrelerinin tanıyabileceği bir işaret görevi görür. HER2 taşımayan bir hücrede bağlanacağı bir şey yoktur."
+      },
+      "her2": {
+        "name": "HER2 reseptörü",
+        "body": "EGFR'nin, kendine ait bir büyüme faktörü olmayan bir akrabası: eşleşmeye her zaman hazırdır. Normal bir hücrede az sayıda kopyası bulunur. Bazı meme ve mide kanserlerinde HER2 geni amplifiye olmuştur, yani çok sayıda fazladan kopya hâlinde bulunur; bu yüzden kalabalıklaşan reseptörler eşleşir ve sürekli sinyal verir. HER2'yi hedefleyen bir ilaç kullanılmadan önce tümörler HER2 açısından test edilir."
+      },
+      "population": {
+        "name": "Tümör hücresi topluluğu",
+        "body": "Her nokta birçok tümör hücresini temsil eder. Soluk hücreler ilk inhibitöre duyarlıdır; altın rengi hücreler onları dirençli kılan bir değişiklik taşır. Sayılar ve hızlar bir öğretim modelidir: hastalarda bu süreç genellikle aylar ya da daha uzun sürer ve büyük farklılıklar gösterir."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Sağlıklı bir hücrede EGFR sinyalini ne açar?",
+        "a0": "Bir büyüme faktörü bağlanır ve iki reseptör eşleşir",
+        "a1": "ATP reseptörün dış kısmına bağlanır",
+        "a2": "Çekirdek ERK'yi zara gönderir",
+        "why": "Büyüme faktörü iki reseptörün eşleşmesini sağlar, kinaz bölgeleri birbirini etkinleştirir ve RAS, RAF, MEK, ERK zinciri sinyali içeri taşır."
+      },
+      "q2": {
+        "q": "Yerleştirdiğiniz gibi küçük moleküllü bir kinaz inhibitörü nerede etki eder?",
+        "a0": "Büyüme faktörü üzerinde, hücreye ulaşmadan önce",
+        "a1": "Reseptörün dış kısmında",
+        "a2": "Hücrenin içinde, kinaz bölgesinin ATP cebinde",
+        "why": "Zarı geçecek kadar küçüktür ve ATP'nin yerini alır; böylece kinaz sinyali artık iletemez."
+      },
+      "q3": {
+        "q": "HER2 antikoru EGFR mutasyonlu hücrede neden hiçbir şey yapmadı?",
+        "a0": "Antikorlar kanser hücrelerini etkilemeyecek kadar zayıftır",
+        "a1": "Hedefi olan HER2, o tümörü yürüten şey değildi",
+        "a2": "Çekirdeği bulamadı",
+        "why": "Hedefe yönelik bir ilaç yalnızca tümör onun hedefini taşıyorsa yardımcı olur. Biyobelirteç testinin ilaç seçiminden önce yapılmasının nedeni budur."
+      },
+      "q4": {
+        "q": "Trastuzumab gibi bir antikor, bir kinaz inhibitöründen nasıl ayrılır?",
+        "a0": "Hücreye girer ve DNA'yı keser",
+        "a1": "Reseptöre hücrenin dışında bağlanır ve hücreyi bağışıklık saldırısı için işaretleyebilir",
+        "a2": "ATP cebine daha sıkı yerleşir",
+        "why": "Antikorlar hücrenin dışında kalan büyük proteinlerdir. Küçük moleküllü inhibitörler ise içeride, kinazda etki eder."
+      },
+      "q5": {
+        "q": "Son adımda ilk inhibitör işe yaramaz oldu. Ne oldu?",
+        "a0": "İlaç tükendi",
+        "a1": "Sağlıklı hücreler ilacı emdi",
+        "a2": "ATP cebi değişmiş hücreler hayatta kaldı ve çoğaldı",
+        "why": "Tedavi duyarlı hücreleri ortadan kaldırır ve T790M gibi bir direnç değişikliği taşıyan hücreler yerlerini alır. Yeniden test, varsa hangi ilacın hâlâ uyduğunu gösterir."
+      }
+    },
+    "ui": {
+      "roSignal": "Çekirdeğe ulaşan sinyal",
+      "roDivisions": "Tetiklenen hücre bölünmeleri",
+      "roSensitive": "Duyarlı tümör hücreleri (model)",
+      "roResistant": "Dirençli tümör hücreleri (model)",
+      "valPercent": "%{n}",
+      "btnLigand": "Büyüme faktörü sal",
+      "ctlReceptor": "EGFR geni",
+      "optNormal": "Normal",
+      "optMutant": "Mutant (hep açık)",
+      "btnDockA": "A adayını yerleştir",
+      "btnDockB": "B adayını yerleştir",
+      "btnDockC": "C adayını yerleştir",
+      "ctlTreatment": "Tedavi",
+      "optNone": "Yok",
+      "optAntibody": "Antikor (dışarıda)",
+      "optInhibitor": "Kinaz inhibitörü (içeride)",
+      "cmpBefore": "Tedavisiz",
+      "cmpAfter": "Tedavili",
+      "btnRetest": "Tümörü yeniden test et",
+      "btnNextGen": "Yeni kuşak inhibitöre geç",
+      "toastBound": "Büyüme faktörü bağlandı: reseptörler eşleşiyor ve aktarım zinciri çalışıyor.",
+      "toastOff": "Büyüme faktörü ayrıldı ve sinyal kapandı.",
+      "toastMutant": "Mutant reseptör: büyüme faktörü bağlı olmadan sinyal veriyor.",
+      "toastNormal": "Normal reseptör: büyüme faktörü gelene kadar sessiz.",
+      "toastNoTarget": "Bu hücrede HER2 yok: antikor bağlanacak bir şey bulamıyor.",
+      "toastNoFit": "Yanlış şekil: bu inhibitör EGFR cebine uymuyor.",
+      "toastFit": "Uyuyor. ATP cebe giremiyor ve aktarım zinciri susuyor.",
+      "toastAntibody": "Antikorlar dışarıdan bağlandı: sinyal zayıflıyor ve hücre işaretleniyor.",
+      "toastInhibitor": "İnhibitörler ATP ceplerinde: kinazlar sinyal vermeyi bırakıyor.",
+      "toastUntreated": "Tedavisiz: kalabalık HER2 reseptörleri sürekli sinyal veriyor.",
+      "toastResistant": "İnhibitör değişmiş cebi artık kapatamıyor. Sinyal geri döndü.",
+      "toastRetest": "Yeni test EGFR cebinde ek bir değişiklik buluyor: T790M.",
+      "toastNextGen": "Yeni kuşak inhibitör, değişmiş cebe rağmen tutunuyor.",
+      "capSignal": "Tek tek moleküllerin ölçeğinde, bir hücrenin dış yüzü.",
+      "capMutant": "Büyüme faktörü yok, ama aktarım zinciri çalışmayı sürdürüyor.",
+      "capLock": "Üç ilaç, üç farklı hedef. Hangisi bu tümöre ait?",
+      "capHer2": "Farklı bir tümör: çok fazla HER2 reseptörü.",
+      "capResist": "Tedavi sürüyor. Sağdaki hücre topluluğunu izleyin.",
+      "capEmerged": "Dirençli bir alt klon baskın hâle geldi.",
+      "capResidual": "Tümör yeniden küçülüyor, ama birkaç hücre varlığını sürdürüyor ve yeni direnç ortaya çıkabilir.",
+      "lblOutside": "Hücrenin dışı",
+      "lblInside": "Hücrenin içi",
+      "lblNucleus": "Çekirdek: bölün",
+      "lblCell": "Hücrenin tamamı",
+      "lblNoLigand": "Büyüme faktörü bağlı değil",
+      "lblAtp": "Cepteki ATP",
+      "lblA": "Aday A",
+      "lblB": "Aday B",
+      "lblC": "Aday C",
+      "lblFlag": "Bağışıklık hücreleri için işaret",
+      "lblNk": "Doğal öldürücü hücre",
+      "lblPocket": "Değişmiş cep (T790M)",
+      "lblPopulation": "Tümör hücresi topluluğu"
+    }
+  },
+  "m5": {
+    "summary": "Kemoterapi ilaçları kanla taşınır ve başlıca bölünmekte olan hücreleri öldürür: DNA'ya hasar verir, DNA'yı kopyalamak için gereken yapı taşlarını keser ya da kromozomları ayıran iğ ipliklerini bozarlar. Hızlı yenilenen sağlıklı dokuların da etkilenmesinin, tedavinin toparlanmaya zaman tanıyan kürler hâlinde verilmesinin ve dinlenme hâlindeki ya da dirençli kanser hücrelerinin hayatta kalıp yeniden çoğalabilmesinin nedeni budur.",
+    "steps": {
+      "cycle": {
+        "title": "Hücre döngüsü",
+        "text": "Hücre bölünmeden önce dört evreden geçer. G1'de büyür; S'de DNA'sının tamamını kopyalar; G2'de hazırlanır; M'de (mitoz) mikrotübüllerden oluşan iğ iplikleri iki kopyayı birbirinden ayırır ve hücre ikiye bölünür. Bir şeyler ters giderse kontrol noktaları döngüyü bekletir. Kemoterapilerin çoğu bu adımlardan birini bozarak etki eder.",
+        "goal": "Döngüyü farklı evrelerde durdurun; kopyalanmakta olan DNA'yı, iğ ipliklerini ve bir kontrol noktasını inceleyin."
+      },
+      "mechanisms": {
+        "title": "Bölünmeyi bozmanın üç yolu",
+        "text": "Kemoterapi ilaçları sitotoksiktir: hücreleri, başlıca bölünmekte olanları öldürürler. Alkilleyici ilaçlar ve platin ilaçları DNA'ya bağlanır ve onu çapraz bağlar. Antimetabolitler, S evresinde DNA'yı kopyalamak için gereken yapı taşlarını keser. Taksanlar ve vinka alkaloidleri M evresinde iğ ipliklerini devre dışı bırakır. Bölünmesini tamamlayamayan hücre genellikle apoptozla kendini yok eder.",
+        "goal": "Üç ilaç sınıfının her birini bölünen bir hücreye uygulayın ve döngüsünün nerede bozulduğunu izleyin."
+      },
+      "systemic": {
+        "title": "Her yere giden bir ilaç",
+        "text": "Kemoterapi genellikle sistemik bir tedavidir: ilaç kanla taşınır ve hemen her dokuya ulaşır. Kanser hücresini sağlıklı hücreden ayırt edemez; çoğunlukla o sırada bölünen hücreleri vurur. Burada birçok hücrenin döngüde olduğu bir tümör, sürekli yeni kan hücresi üreten kemik iliği ve hücrelerin nadiren bölündüğü kas görülüyor.",
+        "goal": "Bir infüzyon verin ve üç dokuda olanları karşılaştırın."
+      },
+      "cycles": {
+        "title": "Kürler hâlinde tedavi",
+        "text": "Sağlıklı dokular da etkilendiği için kemoterapi kürler hâlinde verilir: bir uygulama, ardından kemik iliğinin ve diğer dokuların toparlanmasına olanak veren bir ara. Sağlıklı doku genellikle tümörden daha hızlı ve daha tam toparlanır; bu yüzden her kür tümörü daha küçük bırakabilir. Bu basitleştirilmiş modelde ne zaman infüzyon verileceğine ve ne zaman bekleneceğine siz karar verirsiniz. Bütün sayılar keyfî birimlerdir; gerçek dozlar ya da tedavi şemaları değildir.",
+        "goal": "Tümörü hedef çizgisinin altına indirmek için infüzyonları ve beklemeyi birleştirin. Kemik iliğini güvenlik çizgisinin üzerinde tutmaya çalışın."
+      },
+      "limits": {
+        "title": "Hayatta kalanlar",
+        "text": "Kemoterapi bazı kanserleri iyileştirebilir, ancak çoğu zaman her kanser hücresini öldürmez. Bölünmek yerine dinlenme hâlinde olan hücreler büyük ölçüde etkilenmez; bazı hücreler de dirençlidir, örneğin ilacı dışarı pompaladıkları ya da hasarı onardıkları için. Hayatta kalanlar tümörü yeniden büyütebilir. Hekimlerin farklı yollarla etki eden ilaçları birleştirmesinin ve kürleri tekrarlamasının, kemoterapinin de her kanserde aynı ölçüde işe yaramamasının nedenlerinden biri budur.",
+        "goal": "Dinlenme hâlindeki bir hücreyi ve dirençli bir hücreyi inceleyin, sonra zamanın geçmesine izin verin ve neyin yeniden büyüdüğünü izleyin."
+      }
+    },
+    "info": {
+      "cycleCell": {
+        "name": "Bölünen hücre",
+        "body": "İkiye bölünme yolundaki bir hücre. G1 (büyüme), S (DNA kopyalama), G2 (hazırlık) ve M (mitoz) evrelerinden sabit bir sırayla geçer. Yetişkin dokularında hücrelerin çoğu nadiren bölünür ya da hiç bölünmez; bir tümörde ise birçok hücre döngüyü sürdürür."
+      },
+      "replication": {
+        "name": "DNA replikasyonu (S evresi)",
+        "body": "S evresinde hücre, her yavru hücre tam bir takım alsın diye DNA'sının tamamını, milyarlarca baz çiftini kopyalar. Kopyalama düzeneğinin, DNA'nın yapı taşları olan nükleotitlere kesintisiz olarak ihtiyacı vardır. 5-florourasil ve metotreksat gibi antimetabolitler bu yapı taşlarının üretimini engeller ve kopyalama takılır."
+      },
+      "spindle": {
+        "name": "Mitoz iği",
+        "body": "Sürekli uzayıp kısalan ince protein tüpleri olan mikrotübüllerden kurulu bir düzenek. Mitozda iğ, eşlenmiş kromozomlara tutunur ve birer kopyayı iki yana çeker. Paklitaksel gibi taksanlar mikrotübülleri dondurur, böylece kısalamazlar; vinkristin gibi vinka alkaloidleri ise bir araya gelmelerini engeller. Her iki durumda da kromozomlar ayrılamaz."
+      },
+      "checkpoint": {
+        "name": "Hücre döngüsü kontrol noktası",
+        "body": "Hücrenin ilerlemeden önce kendi durumunu denetlediği bir denetim noktası. DNA hasarsız mı? Tamamen kopyalandı mı? Her kromozom iğ ipliklerine tutundu mu? Değilse döngü onarım için bekler. Sorun giderilemiyorsa hücre apoptozu, yani yerleşik kendini yok etme programını başlatabilir."
+      },
+      "adduct": {
+        "name": "DNA çapraz bağı",
+        "body": "Siklofosfamid gibi alkilleyici ajanlar ve sisplatin gibi platin ilaçları DNA bazlarına kimyasal gruplar ekler. İki zinciri birbirine ya da aynı zincirdeki komşu bazları bağlayabilirler; böylece sarmal gerektiği gibi açılıp kopyalanamaz. Doksorubisin ve etoposid gibi topoizomeraz inhibitörleri DNA'ya başka bir yoldan zarar verir: DNA'yı kesip yeniden birleştiren bir enzimi kilitleyerek kırıklar bırakırlar."
+      },
+      "vessel": {
+        "name": "Kan dolaşımındaki ilaç",
+        "body": "Kemoterapilerin çoğu damar yoluyla ya da tablet olarak verilir ve ardından kanla bütün vücuda taşınır. Sistemik sözcüğünün anlamı budur. Bu sayede ilaç, yayılmış hücreler dahil, kanser hücrelerine nerede olurlarsa olsunlar ulaşır; ancak sağlıklı dokular da ilaca maruz kalır."
+      },
+      "marrow": {
+        "name": "Kemik iliği",
+        "body": "Kemiklerin içinde kan hücrelerinin üretildiği yumuşak doku. Hücreleri sürekli bölünür; bu yüzden kemoterapi çoğu zaman kan değerlerini bir süreliğine düşürür: akyuvarların azalması enfeksiyon riskinin artması demektir, alyuvarların azalması yorgunluğa yol açar, trombositlerin azalması kanamayı kolaylaştırır. Saç kökleri ile ağız ve bağırsak astarı da hızlı yenilenir; saç dökülmesi, ağız yaraları ve bulantının sık görülen yan etkiler olmasının nedeni budur. Bu dokular genellikle tedaviden sonra toparlanır."
+      },
+      "quietTissue": {
+        "name": "Yavaş yenilenen doku",
+        "body": "Olgun kas hücreleri neredeyse hiç bölünmez; bu yüzden bölünen hücreleri vuran bir ilaç onların çoğuna zarar vermez. Bu genel bir örüntüdür, güvence değildir: bazı kemoterapi ilaçları yine de kalp ya da sinirler gibi belirli organlara başka yollarla zarar verebilir."
+      },
+      "quiescent": {
+        "name": "Dinlenme hâlindeki kanser hücresi",
+        "body": "Bir tümördeki her hücre belirli bir anda bölünüyor değildir. Bazıları, çoğunlukla oksijenin ve besinin az olduğu bölgelerde, G0 denen bir dinlenme hâlinde bekler. DNA kopyalamasını ya da mitozu vuran ilaçlar bunları büyük ölçüde ıskalar. Böyle bir hücre sonradan döngüye yeniden girerse tümörün yeniden büyümesini başlatabilir; tedavinin birkaç kür boyunca tekrarlanmasının bir nedeni de budur."
+      },
+      "resistant": {
+        "name": "Dirençli kanser hücresi",
+        "body": "Kanser hücreleri birbirinden farklıdır ve bazıları onları bir ilaçtan koruyan değişiklikler taşır: ilacı dışarı iten zar pompaları (burada yüzeydeki çıkıntılar olarak çizilmiştir), daha güçlü DNA onarımı ya da bozulmuş bir kendini yok etme programı. Tedavi duyarlı hücreleri ortadan kaldırır ve bunları geride bırakır; bu yüzden yeniden büyüyen tümör daha zayıf yanıt verebilir. Farklı mekanizmaları olan ilaçları birleştirmek, tek bir hücrenin hepsine birden direnme olasılığını azaltır."
+      }
+    },
+    "quiz": {
+      "dividing": {
+        "q": "Kemoterapi neden kemik iliğini ve saç köklerini kastan daha çok etkiler?",
+        "a0": "Çünkü kan ilacı yalnızca o dokulara taşır.",
+        "a1": "Çünkü hücreleri sık bölünür ve ilaçlar başlıca bölünen hücreleri vurur.",
+        "a2": "Çünkü o dokularda gizli kanser hücreleri vardır.",
+        "why": "İlaç hemen her dokuya ulaşır. Hasarı belirleyen, kaç hücrenin bölünmekte olduğudur; kemik iliği ve saç kökleri de sürekli yenilenir."
+      },
+      "taxane": {
+        "q": "Bölünen hücreye bir taksan ya da vinka ilacı uyguladınız. Döngüsü nerede bozuldu?",
+        "a0": "M evresinde: iğ iplikleri kromozomları ayıramadı.",
+        "a1": "S evresinde: yeni DNA için yapı taşı yoktu.",
+        "a2": "G1'de: hücre büyüyemedi.",
+        "why": "Taksanlar ve vinka alkaloidleri, mitoz iğini oluşturan mikrotübüller üzerinde etki eder. Çalışan bir iğ olmadan mitoz tamamlanamaz."
+      },
+      "pauses": {
+        "q": "Kemoterapi neden aralarında boşluk bırakılan kürler hâlinde verilir?",
+        "a0": "Çünkü ilaç yalnızca ilk gün işe yarar.",
+        "a1": "Çünkü tümör hücreleri yalnızca aralarda bölünür.",
+        "a2": "Kemik iliği gibi sağlıklı dokuların bir sonraki uygulamadan önce toparlanabilmesi için.",
+        "why": "Hızlı yenilenen sağlıklı dokular da hasar görür. Aralar onlara toparlanma zamanı verir ve genellikle tümörden daha iyi toparlanırlar."
+      },
+      "survivors": {
+        "q": "Birkaç kürden sonra geriye birkaç tümör hücresi kaldı. Bunu en iyi ne açıklar?",
+        "a0": "İlaç tümöre hiç ulaşmadı.",
+        "a1": "Dinlenme hâlinde ya da dirençliydiler; bu yüzden ilaç onları ıskaladı ya da öldüremedi.",
+        "a2": "Kemoterapi kanser hücrelerini sağlıklı hücrelere dönüştürür.",
+        "why": "Bölünmeyen hücreler büyük ölçüde etkilenmez, dirençli hücreler de ilaca dayanır. Hayatta kalan bu hücreler tümörü yeniden büyütebilir."
+      },
+      "antimetabolite": {
+        "q": "5-florourasil gibi bir antimetabolit ne yapar?",
+        "a0": "DNA'nın iki zincirini birbirine bağlar.",
+        "a1": "Mitoz iğini dondurur.",
+        "a2": "DNA yapı taşlarının sağlanmasını keser, böylece kopyalama S evresinde takılır.",
+        "why": "Antimetabolitler nükleotitlerin üretimini engeller ya da onların yerini alır. Her iki durumda da hücre DNA'sını gerektiği gibi kopyalayamaz."
+      }
+    },
+    "ui": {
+      "phase_g1": "G1: büyüme",
+      "phase_s": "S: DNA kopyalama",
+      "phase_g2": "G2: hazırlık",
+      "phase_m": "M: mitoz",
+      "lens": "Çekirdeğin içi (büyütülmüş)",
+      "hold": "Hücre döngüsü",
+      "hold_run": "Çalıştır",
+      "hold_g1": "G1",
+      "hold_s": "S",
+      "hold_g2": "G2",
+      "hold_m": "M",
+      "r_phase": "Evre",
+      "r_divisions": "Tamamlanan bölünmeler",
+      "cap_cycle": "Yakından bakmak için döngüyü herhangi bir evrede durdurun. Sağdaki görünüm, çekirdeğin içinin büyütülmüş hâlidir.",
+      "r_state": "Hücrenin durumu",
+      "state_cycling": "Döngüde",
+      "state_arrest": "Durduruldu",
+      "state_apoptosis": "Apoptoz",
+      "r_tried": "Denenen ilaç sınıfları",
+      "of": "{n} / {total}",
+      "cap_alkyl": "Alkilleyici bir ilaç ya da platin ilacı DNA'ya bağlanır ve onu çapraz bağlar. Hücre S evresinde onu kopyalamaya çalıştığında ne olduğunu izleyin.",
+      "cap_antimet": "Bir antimetabolit, DNA yapı taşlarının sağlanmasını keser. S evresindeki kopyalamayı izleyin.",
+      "cap_mitotic": "Bir taksan ya da vinka alkaloidi mikrotübüller üzerinde etki eder. Hücre M evresine ulaştığında iğ ipliklerini izleyin.",
+      "arrest_alkyl": "Takıldı: DNA çapraz bağlı",
+      "arrest_antimet": "Takıldı: DNA yapı taşı yok",
+      "arrest_mitotic": "Takıldı: iğ devre dışı",
+      "toast_tried": "Mekanizma gözlendi.",
+      "lbl_tumour": "Tümör",
+      "lbl_marrow": "Kemik iliği",
+      "lbl_muscle": "Kas",
+      "lbl_vessel": "Kan damarı",
+      "infuse_once": "Bir infüzyon ver",
+      "reset_tissues": "Dokuları sıfırla",
+      "r_tumour_cells": "Tümör hücreleri",
+      "r_marrow_cells": "İlik hücreleri",
+      "r_muscle_cells": "Kas hücreleri",
+      "cap_legend": "Parlak hücreler bölünüyor; soluk hücreler dinleniyor.",
+      "cap_systemic": "İlaç üç dokuya da ulaştı. Nerede olurlarsa olsunlar, ölenler bölünen hücrelerdir.",
+      "chart_title": "Zaman içinde tümör ve kemik iliği",
+      "chart_tumour": "Tümör",
+      "chart_marrow": "İlik rezervi",
+      "chart_safe": "İlik güvenlik çizgisi",
+      "chart_target": "Tümör hedefi",
+      "chart_note": "Keyfî birimlerle bir öğretim modeli; gerçek bir doz ya da tedavi şeması değildir.",
+      "infuse": "İnfüzyon ver",
+      "restart": "Modeli yeniden başlat",
+      "r_tumour": "Tümör",
+      "r_marrow": "İlik rezervi",
+      "r_status": "Durum",
+      "status_ready": "Hazır",
+      "status_crash": "Ara verildi: ilik toparlanıyor",
+      "status_won": "Hedefe ulaşıldı",
+      "r_infusions": "Verilen infüzyonlar",
+      "r_time": "Model zamanı",
+      "toast_unsafe": "Kemik iliği güvenlik çizgisinin altına düştü.",
+      "toast_recovered": "Kemik iliği toparlandı: tedavi sürdürülebilir.",
+      "cap_crash": "İlik rezervi tehlikeli ölçüde düştü. Bir insanda bu, yüksek enfeksiyon riski anlamına gelirdi. İlik toparlanana kadar tedaviye ara veriliyor.",
+      "cap_won": "Tümör hedefinin altında, ama bu sırada kemik iliği güvenlik çizgisinin altına düştü. Daha yumuşak bir ritim aramak için modeli yeniden başlatın.",
+      "cap_won_safe": "Tümör hedefinin altında ve kemik iliği hiç güvenlik çizgisinin altına düşmedi: her ara, sağlıklı dokunun toparlanmasına yetecek kadar uzundu.",
+      "lbl_quiescent": "Dinlenen hücre",
+      "lbl_resistant": "Dirençli hücre",
+      "cmp_before": "Tedaviden önce",
+      "cmp_after": "Birkaç kürden sonra",
+      "regrow": "Zaman geçsin",
+      "r_resistant": "Dirençli hücreler",
+      "cap_limits": "Birkaç kürden sonra geriye birkaç tümör hücresi kaldı. Tedavi öncesindeki tümörle karşılaştırmak için kaydırıcıyı sürükleyin.",
+      "cap_regrow": "Hayatta kalanlar yeniden bölünüyor. Yeni hücrelerin birçoğu dirençli hücrelerden türüyor; bu yüzden aynı ilaç artık daha az işe yarayabilir.",
+      "apply_alkyl": "Alkilleyici / platin ilacı uygula",
+      "apply_antimet": "Antimetabolit uygula",
+      "apply_mitotic": "Taksan / vinka ilacı uygula",
+      "wait": "Bekle, dokular toparlansın",
+      "status_busy": "Zaman geçiyor",
+      "cap_cycles": "Her infüzyon tümörü de kemik iliğini de vurur. Beklemek ikisinin de toparlanmasını sağlar; kemik iliği tümörden daha hızlı toparlanır."
+    }
+  },
+  "m6": {
+    "summary": "Radyoterapi, hücrelerinin DNA'sını kırmak için tümöre yüksek enerjili radyasyon yöneltir; bu kırılma çoğunlukla sudan oluşan serbest radikaller aracılığıyla olur. Yerel bir tedavidir: birkaç yönden gelen ışınlar hedefte üst üste biner ve doz, sağlıklı doku aralarda kendini onarabilsin diye birçok küçük fraksiyona bölünür. Tümörün oksijeni az bölümlerini öldürmek daha zordur ve yan etkiler tedavi edilen bölgede ortaya çıkar.",
+    "steps": {
+      "photon": {
+        "title": "Radyasyon DNA ile karşılaşıyor",
+        "text": "Radyoterapide iyonlaştırıcı radyasyon kullanılır; çoğunlukla lineer hızlandırıcı denen bir cihazdan gelen yüksek enerjili X-ışını fotonları. Radyasyon hücrenin içinden geçerken moleküllerden elektron koparır. Bazen bu doğrudan DNA'ya isabet eder; daha sık olarak suyu, yanındaki DNA'ya saldıran çok tepkin serbest radikallere ayırır. Sonuç, sarmalın bir ya da iki zincirinde kırıklardır.",
+        "goal": "En az üç atım gönderin, sonra ışını, su moleküllerini ve iki tür zincir kırığını inceleyin."
+      },
+      "repair": {
+        "title": "Onarım yarışı",
+        "text": "Hücreler DNA'yı sürekli onarır. Tek zincir kırığı genellikle sağlam zincir kalıp olarak kullanılarak hızla giderilir. Çift zincir kırığı çok daha tehlikelidir. Sağlıklı hücreler genellikle, onarım sistemleri çoğu zaman kusurlu olan birçok kanser hücresinden daha iyi onarım yapar. Onarılmamış çift zincir kırıklarıyla kalan bir hücre, bir sonraki bölünme denemesinde ölür ya da apoptozla kendini yok eder.",
+        "goal": "İki hücreye de aynı dozu gönderin, onarımı izleyin, sonra iki hücrenin de bölünmeyi denemesine izin verin."
+      },
+      "fractions": {
+        "title": "Birçok küçük doz",
+        "text": "Toplam radyasyon dozu genellikle bir kerede verilmez. Günlere ya da haftalara yayılan birçok küçük fraksiyona bölünür. Fraksiyonlar arasında sağlıklı doku hasarının büyük bölümünü onarır, birçok tümör ise daha zayıf toparlanır; böylece fark her fraksiyonla birikir. Bu basitleştirilmiş modelde doz keyfî birimlerle verilmiştir ve yalnızca ışının içindeki hücreler etkilenir.",
+        "goal": "Aynı toplam dozu bir kez tek büyük doz, bir kez de sekiz küçük fraksiyon olarak verin ve hayatta kalanları karşılaştırın."
+      },
+      "plan": {
+        "title": "Işınları planlamak",
+        "text": "Radyoterapi, genellikle BT ile elde edilen üç boyutlu bir görüntü üzerinde planlanır. Ekip, tümörü bir güvenlik payıyla birlikte ve yakındaki, risk altındaki organlar denen hassas organları çizerek belirler. Işınlar tümörde üst üste binecek biçimde birkaç açıdan yöneltilir: hedefte dozlar toplanıp yüksek bir doza ulaşırken, sağlıklı dokudan geçen her yol bunun yalnızca bir kısmını alır. Üç boyutlu konformal radyoterapi ve IMRT gibi teknikler ayrıca her ışını hedefin şekline göre biçimlendirir. Buradaki doz keyfî birimlerle verilmiştir.",
+        "goal": "Tümör hedef dozuna ulaşırken risk altındaki organ sınırının altında kalacak biçimde en çok üç ışın ayarlayın, sonra planı uygulayın."
+      },
+      "oxygen": {
+        "title": "Sınırlar: oksijen ve yer",
+        "text": "Oksijen, radyasyon hasarının geri alınmasını zorlaştırır: hasarlı DNA ile tepkimeye girer ve hasarı kalıcı kılar. Bu nedenle tümörün oksijen sıkıntısı çeken (hipoksik) bölümleri daha dirençlidir. Radyoterapi aynı zamanda yerel bir tedavidir. Yalnızca ışınların geçtiği yerde etki eder; bu yüzden vücudun başka yerlerindeki kanser hücrelerine ulaşamaz ve ciltte hassasiyet gibi yan etkileri tedavi edilen bölgeye bağlıdır. Yorgunluk da sık görülür.",
+        "goal": "Tedavi kürünü iyi oksijenlenmiş bir tümöre ve hipoksik merkezi olan bir tümöre uygulayın, hayatta kalanları karşılaştırın."
+      }
+    },
+    "info": {
+      "beam": {
+        "name": "Foton ışını",
+        "body": "Vücudun dışındaki bir lineer hızlandırıcının ürettiği yüksek enerjili X-ışını fotonlarından oluşan bir demet. Radyoterapide protonlar ya da elektronlar da kullanılabilir; brakiterapide ise küçük bir radyoaktif kaynak tümörün içine ya da yanına yerleştirilir. Her durumda amaç aynıdır: tümör hücrelerine enerji bırakmak. Gerçek radyasyon görülemez ve hissedilemez; buradaki parıltı yalnızca görsel bir yardımcıdır."
+      },
+      "radical": {
+        "name": "Su ve serbest radikaller",
+        "body": "Hücreler büyük oranda sudan oluşur. Radyasyon bir su molekülünü iyonlaştırdığında ortaya çıkan parçalar arasında hidroksil radikali de bulunur; eşleşmemiş bir elektronu olan ve dokunduğu hemen her şeyle tepkimeye giren bir molekül. Saniyenin çok küçük bir bölümü kadar var olur ve yalnızca birkaç nanometre yol alır; bu yüzden yalnızca DNA'nın hemen yanında oluşan radikaller ona hasar verebilir. X-ışınlarının DNA'da yol açtığı hasarın çoğu bu dolaylı yoldan gelir."
+      },
+      "ssb": {
+        "name": "Tek zincir kırığı",
+        "body": "Sarmalın iki zincirinden birindeki bir kesik. Karşı zincir molekülü hâlâ bir arada tutar ve kalıp görevi görür; bu yüzden onarım enzimleri kırığı genellikle hızlı ve doğru biçimde giderir. Radyasyon, çift zincir kırıklarından çok daha fazla tek zincir kırığına yol açar."
+      },
+      "dsb": {
+        "name": "Çift zincir kırığı",
+        "body": "İki zincir de hemen hemen aynı yerden kesilmiştir; bu yüzden sarmal iki parçaya ayrılır. Radyasyonun verdiği en tehlikeli hasar budur: onarım daha yavaştır, hatalı olabilir ve bazen başarısız olur. Kırık kromozomlarla bölünmeye giren bir hücre çoğu zaman onları doğru paylaştıramaz ve ölür; bu sonuca mitotik katastrof denir."
+      },
+      "repairEnzyme": {
+        "name": "DNA onarım proteinleri",
+        "body": "Protein ekipleri DNA'da devriye gezer, kırıkları saptar ve hasarlı bölümü yeniden birleştirir ya da yeniden kurar. Sağlıklı hücreler ayrıca onarıma daha fazla zaman tanımak için döngülerini kontrol noktalarında bekletir. Birçok kanser hücresi bu sistemin bazı parçalarını yitirmiştir. Bu durum mutasyon biriktirmelerine yardım etmiştir, ama onları radyasyona karşı daha savunmasız da bırakır."
+      },
+      "target": {
+        "name": "Hedef hacim",
+        "body": "Tam dozu alması planlanan bölge: görünen tümör ve çevresindeki bir pay. Bu pay, görüntüde görünenin hemen ötesine yayılmış olabilecek kanser hücrelerini ve tedaviler arasında ve sırasında vücudun nefes alma gibi küçük hareketlerini hesaba katar."
+      },
+      "oar": {
+        "name": "Risk altındaki organ",
+        "body": "Hedefe yakın, hassas ve sağlıklı bir yapı; tümörün yerine göre omurilik, bir akciğer ya da bağırsak gibi. Her biri, kalıcı hasar olası hâle gelmeden önce yalnızca belirli bir doza dayanabilir. Planlamayı yapanlar ışınları bu sınırlara uyulacak biçimde yerleştirir."
+      },
+      "linac": {
+        "name": "Lineer hızlandırıcı",
+        "body": "Işını üreten cihaz. Elektronları hızlandırır ve yüksek enerjili X-ışınları üretmek üzere metal bir hedefe çarptırır. Başlığı hastanın çevresinde döner, böylece ışınlar birçok açıdan girebilir; hareketli metal yapraklar da her ışını tümörün dış hattına göre biçimlendirir. Işının kendisi hissedilmez, ancak yan etkiler sonradan gelişebilir."
+      },
+      "hypoxic": {
+        "name": "Hipoksik merkez",
+        "body": "Tümörler çoğu zaman kan desteklerinin yetebileceğinden fazla büyür ve geride oksijeni az bölgeler kalır. Oksijen olmadığında DNA'daki radikal hasarının daha büyük bir bölümü kalıcı hâle gelmeden kimyasal olarak geri alınır; bu yüzden bu hücrelerin öldürülmesi için daha yüksek doz gerekir. Fraksiyonlar arasında dış hücreler öldükçe oksijen yeniden daha derine ulaşabilir. Bu yeniden oksijenlenme, dozu fraksiyonlara bölmenin bir başka yararıdır."
+      }
+    },
+    "quiz": {
+      "indirect": {
+        "q": "X-ışınları bir hücrenin DNA'sına en sık nasıl hasar verir?",
+        "a0": "Hücreyi patlayana kadar ısıtırlar.",
+        "a1": "Suyu, DNA'ya saldıran serbest radikallere ayırırlar.",
+        "a2": "DNA'yı radyoaktif yaparlar.",
+        "why": "Hücreler büyük oranda sudan oluşur. Hasarın çoğu dolaylıdır: radyasyon suyu iyonlaştırır ve DNA'nın yanında oluşan hidroksil radikalleri zincirlerini kırar."
+      },
+      "doublebreak": {
+        "q": "Çift zincir kırığı neden tek zincir kırığından daha tehlikelidir?",
+        "a0": "Sarmalı bir arada tutacak ve onarıma kalıp olacak sağlam zincir kalmaz; bu yüzden onarım daha zordur ve başarısız olabilir.",
+        "a1": "Daha fazla radyasyon yayar.",
+        "a2": "Yalnızca sağlıklı hücrelerde olabilir.",
+        "why": "Bir zincir sağlamken onarım hızlı ve doğrudur. İkisi de kesildiğinde hücre kırık kromozomlarla kalabilir ve bölünmeye çalışırken ölebilir."
+      },
+      "fractions": {
+        "q": "Toplam doz neden birçok küçük fraksiyona bölünür?",
+        "a0": "Cihaz tam dozu tek seansta üretemez.",
+        "a1": "Tümör hücreleri yalnızca belirli günlerde duyarlıdır.",
+        "a2": "Sağlıklı doku fraksiyonlar arasında birçok tümörden daha iyi onarım yapar.",
+        "why": "Modelde aynı toplam doz, fraksiyonlara bölündüğünde çok daha fazla sağlıklı hücreyi korudu; çünkü bu hücreler küçük dozlar arasında kendilerini onardı."
+      },
+      "crossing": {
+        "q": "Planlama adımında, tek güçlü ışının başaramadığını kesişen ışınlar neden başardı?",
+        "a0": "Kesişen ışınlar sağlıklı dokuda birbirini yok eder.",
+        "a1": "Dozlar ışınların üst üste bindiği yerde, yani tümörde toplanır; sağlıklı dokudan geçen her yol ise daha küçük bir pay alır.",
+        "a2": "Birkaç ışın tedaviyi daha hızlı uygular.",
+        "why": "Her ışın, yolunun tamamı boyunca doz bırakır. Doz yalnızca ışınların üst üste bindiği yerde hedef düzeye ulaşır ve bu kesişim tümörün üzerine yerleştirilir."
+      },
+      "oxygen": {
+        "q": "Hipoksik merkezi olan tümörde daha fazla hücre hayatta kaldı. Neden?",
+        "a0": "Oksijen az olduğunda radyasyon hasarı daha kolay geri alınır; bu yüzden o hücreler daha dirençlidir.",
+        "a1": "Işın oksijensiz dokudan geçemez.",
+        "a2": "Hipoksik hücrelerin hasar görecek DNA'sı yoktur.",
+        "why": "Oksijen DNA'daki hasarı kalıcı kılar. Oksijenin az olduğu yerde hasarın daha büyük bölümü geri alınır ve daha yüksek doz gerekir."
+      }
+    },
+    "ui": {
+      "none": "—",
+      "of": "{n} / {total}",
+      "off": "Kapalı",
+      "deg": "{n}°",
+      "lbl_beam": "X-ışını demeti",
+      "lbl_water": "Su molekülleri",
+      "lbl_enzyme": "Onarım proteini",
+      "lbl_ssb": "Tek zincir kırığı",
+      "lbl_dsb": "Çift zincir kırığı",
+      "fire": "Atım gönder",
+      "r_pulses": "Gönderilen atımlar",
+      "r_ssb": "Tek zincir kırıkları",
+      "r_dsb": "Çift zincir kırıkları",
+      "cap_photon": "Gerçek radyasyon görünmezdir; parıltı görsel bir yardımcıdır. Bir atım gönderin ve sarmalı izleyin.",
+      "cap_direct": "Doğrudan isabet: radyasyon DNA'nın kendisini iyonlaştırdı.",
+      "cap_indirect": "Dolaylı isabet: radyasyon bir su molekülünü parçaladı ve oluşan serbest radikal DNA'ya saldırdı.",
+      "lbl_healthy": "Sağlıklı hücre",
+      "lbl_tumourcell": "Tümör hücresi",
+      "lbl_repair_full": "Çalışan onarım ekibi",
+      "lbl_repair_poor": "Kusurlu onarım",
+      "fire_both": "İkisine de aynı dozu gönder",
+      "divide": "İki hücre de bölünsün",
+      "reset": "Sıfırla",
+      "r_healthy_breaks": "Sağlıklı hücre: açık kırıklar",
+      "r_tumour_breaks": "Tümör hücresi: açık kırıklar",
+      "r_tumour_dsb": "Tümör hücresi: çift zincir kırıkları",
+      "cap_race": "Aynı doz, aynı kırıklar. Şimdi onarım proteinleri işe koyuluyor.",
+      "cap_fate": "Sağlıklı hücre DNA'sını onardı ve bölündü. Tümör hücresi kırık kromozomlarla bölünmeye girdi ve öldü.",
+      "fate_ok": "Normal bölünüyor",
+      "fate_dead": "Mitotik katastrof",
+      "lbl_tumour": "Tümör",
+      "lbl_inbeam": "Işının içindeki sağlıklı doku",
+      "lbl_outside": "Işının dışı: etkilenmiyor",
+      "r_fraction": "Fraksiyon",
+      "r_tumour_left": "Tümör hücreleri",
+      "r_healthy_left": "Işındaki sağlıklı hücreler",
+      "r_res_single": "Tek büyük doz",
+      "r_res_fractions": "Sekiz küçük fraksiyon",
+      "result": "tümör {tumour}, sağlıklı {healthy}",
+      "cap_single_done": "Tek büyük doz verildi. Şimdi aynı toplamı sekiz küçük fraksiyon olarak verin.",
+      "cap_fractions_done": "Sekiz küçük fraksiyon verildi. Şimdi tek büyük dozla karşılaştırın.",
+      "cap_fractions_both": "Bu modelde iki şema da tümör hücrelerinin neredeyse tamamını yok etti, ancak küçük fraksiyonlarda ışının içindeki sağlıklı hücrelerin çok daha fazlası hayatta kaldı.",
+      "lbl_target": "Tümör ve güvenlik payı",
+      "lbl_oar": "Risk altındaki organ",
+      "beam_pick": "Ayarlanacak ışın",
+      "beam1": "Işın 1",
+      "beam2": "Işın 2",
+      "beam3": "Işın 3",
+      "angle": "Işın açısı",
+      "intensity": "Işın şiddeti",
+      "deliver": "Planı uygula",
+      "suggest": "İşe yarayan bir plan göster",
+      "r_tumour_dose": "Tümör dozu",
+      "r_oar_dose": "Risk altındaki organın dozu",
+      "r_path_dose": "En yüksek dozlu sağlıklı yol",
+      "r_deliveries": "Uygulamalar",
+      "dose_min": "{n} (hedef {target})",
+      "dose_max": "{n} (sınır {limit})",
+      "cap_plan": "Bir ışın ayarlı ve doğrudan risk altındaki organın içinden geçiyor. Açısını değiştirin, başka ışınlar ekleyin ve doz haritasını izleyin.",
+      "cap_plan_ok": "Plan uygulandı: ışınlar tümörde üst üste biniyor ve risk altındaki organ sınırının altında kalıyor.",
+      "cap_plan_ok_hot": "Plan uygulandı. Hedefler tutturuldu, ancak sağlıklı dokudan geçen yollardan biri oldukça yüksek doz alıyor: dozu daha fazla yöne dağıtmak bunu düşürürdü.",
+      "cap_hint": "İpucu: risk altındaki organın içinden geçen bir ışın kullanılamaz. Yukarıdan ve aşağıdan giren ışınları deneyin.",
+      "toast_low": "Tümör dozu hedefin altında.",
+      "toast_oar": "Risk altındaki organ sınırını aştı.",
+      "toast_suggest": "İşe yarar bir plan: risk altındaki organdan kaçınan ve tümörde üst üste binen üç ışın.",
+      "lbl_field": "Tedavi edilen bölge: yan etkiler burada ortaya çıkar",
+      "lbl_core": "Hipoksik merkez",
+      "r_core_cells": "Hipoksik hücreler",
+      "r_res_oxic": "Hayatta kalanlar, oksijenli",
+      "r_res_hypoxic": "Hayatta kalanlar, hipoksik merkez",
+      "cap_oxygen": "Yalnızca ışının içindeki hücreler etkilenir: radyoterapi yerel bir tedavidir.",
+      "cap_oxic_done": "Her yerde oksijen varken tedavi kürü bu modelde tümör hücrelerinin neredeyse tamamını yok etti. Şimdi tümöre hipoksik bir merkez verin.",
+      "cap_hypoxic_done": "Oksijeni az merkezdeki hücreler aynı kürden sağ çıktı. Hipoksi, bazı tümörlerin radyoterapiye direnç göstermesinin nedenlerinden biridir.",
+      "run_single": "1 büyük doz ver",
+      "run_fractions": "8 küçük fraksiyon ver",
+      "run_oxic": "İyi oksijenlenmiş bir tümörü tedavi et",
+      "run_hypoxic": "Hipoksik merkezi olan bir tümörü tedavi et"
+    }
+  },
+  "m7": {
+    "summary": "Kanserin tek bir çaresi yoktur, çünkü kanser tek bir hastalık değildir. Tedaviyi klinik ekip hastayla birlikte seçer: seçenekleri kanserin türüyle, evresiyle, biyobelirteçleriyle ve kişinin kendi sağlığı ve hedefleriyle eşleştirerek, tümör değiştiğinde de yeniden değerlendirerek. İlerleme bu eşleştirmeden, klinik araştırmalardan, erken tanıdan ve korunmadan gelir: Dünya Sağlık Örgütü, tütün gibi risk etkenlerinden kaçınılarak kanserlerin önemli bir bölümünün önlenebileceğini belirtmektedir.",
+    "steps": {
+      "meet": {
+        "title": "Kurgusal bir olgu",
+        "text": "Bu, uydurma bir hastaya ait tümör örneğinin, havada süzülen bir örnek olarak gösterilen öğretim modelidir. Tanı biyopsiyle başlar: bir patoloğun kanserin türünü ve derecesini belirlemek için incelediği küçük bir doku parçası. Ardından görüntüleme tetkikleri hastalığın ne kadar yayıldığını gösterir; bu da evreyi verir. Buradaki hiçbir şey gerçek bir kişiyi anlatmaz.",
+        "goal": "Biyopsi örneğini, patoloji bulgusunu ve alt klonu inceleyin."
+      },
+      "biomarkers": {
+        "title": "Biyobelirteç panelini çalıştırın",
+        "text": "Mikroskop altında birbirine benzeyen iki tümörü farklı moleküler bozukluklar yürütüyor olabilir. Laboratuvarlar tümör dokusunu biyobelirteçler açısından test eder: hangi tedavilerin yardımcı olma olasılığının yüksek olduğunu öngörmeye yardım eden, bir gen mutasyonu ya da bir yüzey proteini gibi özellikler. Her test tek bir dar soruyu yanıtlar.",
+        "goal": "Üç testi de çalıştırın ve her sonucu raporda okuyun."
+      },
+      "compare": {
+        "title": "Stratejileri karşılaştırın",
+        "text": "Tümör konseyi, bir olguyu birlikte değerlendiren uzmanların toplantısıdır. İşte konseyin tartışabileceği dört tür strateji. Birini seçmek, örnek üzerinde açıklayıcı bir model oynatır: bu model her stratejinin ardındaki düşünceyi ve sınırlarını gösterir; herhangi bir kişi için bir öngörü değildir.",
+        "goal": "En az üç strateji deneyin ve öncesi/sonrası kaydırıcısını sürükleyin."
+      },
+      "fit": {
+        "title": "Bu kişiye uygunluk",
+        "text": "Biyobelirteçler resmin yalnızca bir parçasıdır. Ekip ayrıca kişinin genel durumunun ne kadar iyi olduğunu, diğer hastalıklarını, böbrek ve karaciğer gibi organların ne kadar iyi çalıştığını ve her şeyden önce kişinin tedaviden ne beklediğini tartar. Gerçek bakımda bu karar, güncel kılavuzlar ve kanıtlar izlenerek klinik ekip ile hasta arasında ortak verilir.",
+        "goal": "Gerekçesi bu biyobelirteçlere ve bu kişiye en iyi uyan stratejiyi seçin."
+      },
+      "second": {
+        "title": "Farklı bir tümör, farklı bir yanıt",
+        "text": "İkinci bir uydurma olgu: farklı bir kilit biyobelirteci olan farklı bir kanser türü. Strateji listesi aynı, ama biyoloji aynı değil; bu yüzden akıl yürütme değişiyor. Hiçbir tedavi sıralamasının her kanser için doğru olmamasının nedeni budur.",
+        "goal": "Hasta B'nin raporunu okuyun, sonra biyobelirteçlerin işaret ettiği stratejiyi seçin."
+      },
+      "progression": {
+        "title": "Tümör değiştiğinde",
+        "text": "Yeniden Hasta A'dayız; eşleştirilmiş bir hedefe yönelik ilaca başlanmasının üzerinden bir süre geçti. Tümör alt klonların bir karışımıdır ve tedavi önce duyarlı olanları ortadan kaldırır. İlaca direnebilen bir alt klon hayatta kalırsa yeniden büyüyebilir; tümörlerin ilerlediklerinde çoğu zaman yeniden test edilmesinin nedeni budur.",
+        "goal": "Zamanın geçmesine izin verin, iki yeniden testi de çalıştırın ve dirençli alt klonu inceleyin."
+      }
+    },
+    "info": {
+      "biopsy": {
+        "name": "Biyopsi örneği",
+        "body": "Biyopside, şüpheli tümörden çoğu zaman görüntüleme eşliğinde yönlendirilen içi boş bir iğneyle küçük bir örnek alınır. Bir kitlenin kanser olduğunu doğrulamanın standart yoludur. Örnek küçüktür; bu yüzden tümördeki her alt klonu yakalamayabilir."
+      },
+      "pathology": {
+        "name": "Patoloji bulgusu",
+        "body": "Patolog, örneğin ince ve boyanmış kesitlerine mikroskop altında bakar. Hücrelerin şekli ve dizilimi, örneğin büyük ve düzensiz çekirdekler, kanserin hangi dokuda başladığını ve derecesini, yani hücrelerin ne kadar anormal göründüğünü ortaya koyar. Kanser türü, sonraki her kararın başlangıç noktasını belirler."
+      },
+      "subclone": {
+        "name": "Alt klon",
+        "body": "Kanser hücreleri bölündükçe yeni mutasyonlar edinmeyi sürdürür; böylece tek bir tümör, alt klon denen akraba grupların bir yamalı örtüsüne dönüşür. Buna tümör heterojenliği denir. Buradaki renkler bir öğretim aracıdır: gerçek alt klonlar aynı görünür ve DNA'larıyla ayırt edilir."
+      },
+      "vessel": {
+        "name": "Kan damarı",
+        "body": "Tümörlerin kan desteğine ihtiyacı vardır; birçok ilaç da onlara kan yoluyla ulaşır. Ölen tümör hücreleri DNA'larının parçalarını kana salar; sıvı biyopsinin aradığı şey budur. Damarlara giren kanser hücreleri yol alıp metastazlar başlatabilir; TNM evrelemesindeki M budur."
+      },
+      "tcell": {
+        "name": "T hücresi",
+        "body": "T hücreleri, kanser hücrelerini tanıyıp öldürebilen bağışıklık hücreleridir. Tümörler onları çoğu zaman PD-L1'in PD-1'e bağlanması gibi kontrol noktası sinyalleriyle devre dışı bırakır. Kaç T hücresinin bulunduğu ve tümörün onlara ne kadar görünür olduğu, immünoterapinin bazı tümörlerde neden iyi, bazılarında neden zayıf işe yaradığını açıklamaya yardımcı olur."
+      },
+      "dna": {
+        "name": "Sürücü mutasyon",
+        "body": "Dizileme, sürücü mutasyonları bulmak için tümörün DNA'sını okur: hücreyi büyümeye iten değişiklikler. Bazı küçük hücreli dışı akciğer kanserlerinde EGFR geni, büyüme sinyali açık konumda takılı kalacak biçimde mutasyona uğramıştır. Bu tür tümörler çoğu zaman osimertinib gibi EGFR inhibitörlerine yanıt verir; bu testin bu kanser türünde rutin olmasının nedeni budur."
+      },
+      "pdl1": {
+        "name": "PD-L1 boyaması",
+        "body": "PD-L1, bazı tümör hücrelerinin T hücrelerini devre dışı bırakmak için sergilediği bir proteindir. Boyama, hücrelerin ne kadarının onu taşıdığını gösterir. Daha yüksek PD-L1, çeşitli kanserlerde PD-1 ya da PD-L1 inhibitörlerinden yarar görme olasılığını artırır, ama kusursuz bir kılavuz değildir: PD-L1'i düşük olan bazı kişiler yanıt verir, yüksek olan bazıları vermez."
+      },
+      "healthy": {
+        "name": "Sağlıklı doku",
+        "body": "Her tedavi sağlıklı hücrelere de dokunur ve her türün kendine özgü tipik yan etkileri vardır. Kemoterapi hızlı bölünen sağlıklı hücreleri, hedefe yönelik ilaçlar aynı sinyali kullanan sağlıklı hücreleri etkiler; kontrol noktası inhibitörleri ise bağışıklık sisteminin sağlıklı organlarda iltihaba yol açmasına olanak verebilir. Buradaki parıltı basit bir stres göstergesidir, bir ölçüm değildir."
+      },
+      "resistant": {
+        "name": "Dirençli alt klon",
+        "body": "Bu hücreler, ilaca rağmen büyümelerini sağlayan bir değişiklik taşır. EGFR inhibitörleri için bilinen örnekler arasında, EGFR'de ilacın bağlanma yerini değiştiren ikinci bir mutasyon ya da MET gibi başka bir reseptör geninin, yan yoldan sinyal sağlayan fazladan kopyaları vardır. İlaç bu hücreleri yaratmaktan çok seçer: duyarlı hücreler ölür ve dirençli olanlara büyüyecek yer kalır."
+      },
+      "ctdna": {
+        "name": "Dolaşımdaki tümör DNA'sı",
+        "body": "Sıvı biyopsi, tümör DNA'sı parçalarını arayan bir kan testidir. Bazı amaçlar için yerleşik biçimde kullanılmaktadır; örneğin doku elde etmenin zor olduğu durumlarda akciğer kanserinde EGFR mutasyonlarını aramak için. Kanserleri erken bulmak ya da kalan çok küçük hastalık miktarlarını izlemek gibi diğer kullanımlar ise çoğunlukla hâlâ araştırılmaktadır. Negatif bir sonuç bir değişikliği gözden kaçırabilir; bu yüzden doku biyopsisi yine de gerekebilir."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Tümör dokusu, tedavi seçilmeden önce neden biyobelirteçler açısından test edilir?",
+        "a0": "En yeni ilacı hangi hastanın hak ettiğini bulmak için.",
+        "a1": "Çünkü bir biyobelirteç, hangi tedavilerin o tümöre yardımcı olma olasılığının yüksek ya da düşük olduğunu gösterebilir.",
+        "a2": "Çünkü testlerin kendisi tümörü küçültür.",
+        "why": "EGFR mutasyonu ya da MSI-yüksek durumu gibi bir biyobelirteç, belirli bir tedaviden görülecek yararı öngörmeye yardımcı olur. Seçime yön verir; sonucu garanti etmez."
+      },
+      "q2": {
+        "q": "Aynı kontrol noktası inhibitörü stratejisi Hasta A için alt sırada, Hasta B için üst sırada yer aldı. Neden?",
+        "a0": "İki tümörün biyolojisi farklı: birini düşük PD-L1 ile birlikte bir EGFR mutasyonu yürütüyor, diğeri MSI-yüksek.",
+        "a1": "Hasta B daha genç ve immünoterapi yalnızca genç kişilerde işe yarar.",
+        "a2": "Kontrol noktası inhibitörleri yalnızca bağırsakta işe yarar.",
+        "why": "MSI-yüksek tümörler çok sayıda mutasyon taşır ve T hücrelerine daha görünür olma eğilimindedir; EGFR'nin yürüttüğü akciğer kanserleri ise tek başına verilen kontrol noktası inhibitörlerine genel olarak daha zayıf yanıt vermiştir. Akıl yürütmeyi sabit bir sıralama değil, biyoloji yönlendirir."
+      },
+      "q3": {
+        "q": "Hasta B'nin bağırsak kanserinde KRAS mutasyonu var. Bu neyi öngörür?",
+        "a0": "Kemoterapinin işe yaramayacağını.",
+        "a1": "Kanserin aslında kanser olmadığını.",
+        "a2": "EGFR reseptörünü engelleyen antikorların yardımcı olmasının beklenmediğini.",
+        "why": "KRAS, büyüme yolağında EGFR'nin alt basamağında yer alır. KRAS açık konumda takılı kalmışsa, üstündeki reseptörü engellemek sinyali durdurmaz; böylece test, hastayı yan etkileri olan ve yarar beklenmeyen bir tedaviden korur."
+      },
+      "q4": {
+        "q": "Hasta A'nın tümörü hedefe yönelik tedavi sırasında yeniden büyüdü. Neden yeniden test ediliyor?",
+        "a0": "İlk test büyük olasılıkla bir laboratuvar hatasıydı.",
+        "a1": "Artık dirençli bir alt klon baskın olabilir ve onun biyolojisi farklı seçeneklere işaret edebilir.",
+        "a2": "Çünkü yeniden test, ilk ilacın yeniden işe yaramasını sağlar.",
+        "why": "Tümörler alt klonların karışımıdır ve evrilmeyi sürdürür. Tedavi duyarlı hücreleri ortadan kaldırır; bu yüzden geri dönen tümör ilk test edilenden farklı olabilir."
+      },
+      "q5": {
+        "q": "Klinik araştırmadaki deneysel bir ilaçla ilgili hangi ifade doğrudur?",
+        "a0": "İşe yaradığı henüz kanıtlanmamıştır; araştırma bunu öğrenmek için yapılır.",
+        "a1": "Daha yeni olduğu için her zaman standart tedaviden daha iyidir.",
+        "a2": "Yalnızca yapılacak başka bir şey kalmadığında önerilir.",
+        "why": "Klinik araştırmalar, tedavilerin adil biçimde sınandığı yoldur ve bugünün standartları da böyle oluşmuştur. Araştırılan bir ilaç daha iyi, aynı ya da daha kötü çıkabilir; klinik araştırmalar bakımın birçok aşamasında bir seçenek olabilir."
+      }
+    },
+    "ui": {
+      "fictional": "Kurgusal olgu · öğretim modeli",
+      "notAdvice": "Tıbbi tavsiye değildir. Gerçek kararları, güncel kılavuzları ve kanıtları izleyerek klinik ekip hastayla birlikte verir.",
+      "patientA": "Hasta A, 61",
+      "patientB": "Hasta B, 47",
+      "rowType": "Kanser türü",
+      "rowStage": "Evre",
+      "rowGoal": "Bakımın hedefi",
+      "typeA": "Küçük hücreli dışı akciğer kanseri (adenokarsinom)",
+      "stageA": "Evre IV: uzak bir bölgeye yayılmış",
+      "goalA": "Kanseri kontrol altında tutmak ve yaşamı olabildiğince iyi sürdürmek; belirtilere yönelik palyatif bakım buna eşlik eder. Palyatif bakım etkin bir bakımdır, vazgeçmek değildir.",
+      "typeB": "Bağırsak (kolorektal) kanseri",
+      "stageB": "Evre IV: uzak bir bölgeye yayılmış",
+      "goalB": "Kanseri kontrol altında tutmak ve belirtileri hafifletmek",
+      "tnmTitle": "Evreleme nasıl yapılır",
+      "tnmT": "T: ana tümörün ne kadar büyük olduğu ve yakındaki dokuya ne kadar ilerlediği.",
+      "tnmN": "N: kanserin yakındaki lenf düğümlerine ulaşıp ulaşmadığı.",
+      "tnmM": "M: vücudun uzak bölgelerine yayılıp yayılmadığı (metastaz yapıp yapmadığı).",
+      "tnmStage": "Bunlar birlikte I'den (küçük, yerel) IV'e (uzak yayılım) kadar bir evre verir. Evre hedefi biçimlendirir: iyileşme, uzun süreli kontrol ya da belirtilerin hafifletilmesi.",
+      "reportTitle": "Biyobelirteç raporu",
+      "pending": "Henüz test edilmedi",
+      "running": "Analiz ediliyor…",
+      "testEgfr": "EGFR'yi dizile",
+      "testAlk": "ALK yeniden düzenlenmesi testi",
+      "testPdl1": "PD-L1 için boya",
+      "nameEgfr": "EGFR geni",
+      "nameAlk": "ALK geni",
+      "namePdl1": "PD-L1 proteini",
+      "resEgfr": "Etkinleştirici mutasyon bulundu",
+      "resAlk": "Yeniden düzenlenme bulunmadı",
+      "resPdl1": "Düşük ekspresyon",
+      "meanEgfr": "EGFR'den gelen büyüme sinyali açık konumda takılı. EGFR inhibitörleri tam da bu hedef için tasarlanmıştır.",
+      "meanAlk": "ALK inhibitörleri, yeniden düzenlenmiş bir ALK geniyle eşleştirilir. O olmadan yardımcı olmaları beklenmez.",
+      "meanPdl1": "PD-L1 sergileyen hücre az; bu yüzden tek başına bir PD-1 ya da PD-L1 inhibitöründen yarar görme olasılığı daha düşüktür, ancak dışlanmış değildir.",
+      "nameMsi": "Yanlış eşleşme onarımı",
+      "resMsi": "MSI-yüksek",
+      "meanMsi": "Hücrenin DNA yazım denetleyicisi bozuk; bu yüzden tümör çok fazla mutasyon taşır ve T hücrelerine daha görünürdür. Kontrol noktası inhibitörleri, çeşitli türlerdeki MSI-yüksek tümörler için yerleşik bir tedavidir.",
+      "nameKras": "KRAS geni",
+      "resKras": "Mutasyon bulundu",
+      "meanKras": "KRAS, büyüme yolağında EGFR'nin alt basamağında yer alır. KRAS açık konumda takılıyken EGFR'yi engelleyen antikorların yardımcı olması beklenmez.",
+      "capEgfr": "Dizileme EGFR genini harf harf okur ve bir sürücü mutasyon bulur.",
+      "capAlk": "ALK geni sağlam: bu örnekte yeniden düzenlenme yok.",
+      "capPdl1": "Boya yalnızca birkaç hücreyi işaretliyor: PD-L1 ekspresyonu düşük.",
+      "labelMutation": "EGFR mutasyonu",
+      "labelPdl1": "PD-L1 pozitif hücreler",
+      "labelSubclone": "Alt klon",
+      "labelBiopsy": "Biyopsi örneği",
+      "labelResistant": "Dirençli alt klon",
+      "labelCtdna": "Kandaki tümör DNA'sı",
+      "labelHealthy": "Sağlıklı doku",
+      "strategiesTitle": "Aday stratejiler",
+      "stratTargeted": "Eşleştirilmiş hedefe yönelik tedavi",
+      "stratImmuno": "Kontrol noktası inhibitörü",
+      "stratChemo": "Kemoterapi",
+      "stratTrial": "Deneysel bir ilacın klinik araştırması",
+      "barBenefit": "Bu biyolojiye uygunluk",
+      "barBurden": "Yan etki yükü",
+      "barEvidence": "Burada ne kadar iyi sınandığı",
+      "barUnknown": "Henüz bilinmiyor",
+      "barsNote": "Çubuklar niteliksel öğretim tahminleridir, ölçüm değildir.",
+      "forLabel": "Lehine",
+      "limitsLabel": "Sınırlar",
+      "selectPrompt": "Modelin yanıtını görmek için bir strateji seçin.",
+      "triedCount": "İncelenen stratejiler: {n} / {total}",
+      "A_targeted_for": "Osimertinib gibi bir EGFR inhibitörü, bu tümörü yürüten mutasyonlu reseptörü engeller. Tablet olarak alınır ve tam da bu grupta randomize araştırmalarda sınanmıştır.",
+      "A_targeted_limits": "Bu evrede hastalığı iyileştirmekten çok kontrol altında tutar. Zamanla genellikle dirençli bir alt klon ortaya çıkar. Döküntü ve ishal gibi yan etkiler sık görülür.",
+      "A_immuno_for": "Pembrolizumab gibi PD-1 inhibitörleri T hücrelerinin frenlerini çözer ve hedeflenebilir bir sürücüsü olmayan birçok akciğer kanserinde tedavinin temel dayanaklarındandır.",
+      "A_immuno_limits": "Burada PD-L1 düşük; EGFR mutasyonunun yürüttüğü akciğer kanserleri de tek başına verilen kontrol noktası inhibitörlerine genel olarak daha zayıf yanıt vermiştir. Bağışıklık sistemi ayrıca sağlıklı organlarda iltihaba yol açabilir.",
+      "A_chemo_for": "Kemoterapi mutasyona bağlı değildir ve her alt klonun bölünen hücrelerine etki eder. Uzun süredir yerleşik bir seçenektir; bunun gibi bir tümörde çoğu zaman daha sonraki bir aşamada kullanılır.",
+      "A_chemo_limits": "Kemik iliğindeki, bağırsak astarındaki ve saç köklerindeki hızlı bölünen sağlıklı hücreler de etkilenir. Klinikte infüzyonla verilir. Bu evrede yanıtlar genellikle kısmi ve geçicidir.",
+      "A_trial_for": "Klinik araştırmalar yeni yaklaşımlara erişim sağlar ve bugünün standart tedavileri de bu yolla sınanmıştır. Tümör konseyi, uygun bir araştırmanın açık olup olmadığını rutin olarak sorar.",
+      "A_trial_limits": "Deneysel bir ilaç, tanımı gereği henüz kanıtlanmamıştır: daha iyi, aynı ya da daha kötü işe yarayabilir ve yan etkileri daha az bilinir. Model, kimsenin bilmediği bir sonucu gösteremez.",
+      "B_targeted_for": "Setuksimab gibi EGFR'yi engelleyen antikorlar, RAS genlerinde mutasyon bulunmayan bağırsak kanserleri için yerleşik bir seçenektir.",
+      "B_targeted_limits": "Bu tümörde, EGFR'yi engellemekten yarar görülmeyeceğini öngören bir KRAS mutasyonu var: sinyal, engelin alt basamağında sürer. Hasta, beklenen kazanım olmadan yan etkilerle karşılaşırdı.",
+      "B_immuno_for": "MSI-yüksek tümörler çok fazla mutasyon taşır; bu yüzden T hücrelerinin tanıyacağı çok şey vardır. Pembrolizumab gibi PD-1 inhibitörleri, yayılmış MSI-yüksek bağırsak kanseri için yerleşik bir tedavidir.",
+      "B_immuno_limits": "Her MSI-yüksek tümör yanıt vermez ve bağışıklıkla ilgili yan etkiler sağlıklı organları etkileyebilir.",
+      "B_chemo_for": "Kombinasyon kemoterapisi bağırsak kanseri için uzun süredir yerleşik bir tedavidir ve bu biyobelirteçlere bağlı değildir.",
+      "B_chemo_limits": "Hızlı bölünen sağlıklı hücreleri de etkiler ve bu evrede yanıtlar genellikle kısmidir.",
+      "B_trial_for": "Bir klinik araştırma yeni bir yaklaşım sunabilir; açık araştırmaları sormak da her aşamada iyi bakımın bir parçasıdır.",
+      "B_trial_limits": "Araştırılan ilaç kanıtlanmamıştır. İyi sınanmış, eşleştirilmiş bir seçenek varken klinik araştırma genellikle onun yerine değil, onunla birlikte tartılır.",
+      "compareBefore": "Önce",
+      "compareAfter": "Sonra (model)",
+      "readTumour": "Tümör hücreleri (model)",
+      "readResistant": "Dirençli alt klon",
+      "readStress": "Stres altındaki sağlıklı hücreler",
+      "readTcells": "Etkin T hücreleri",
+      "unknown": "bilinmiyor",
+      "capTargeted": "İlaç mutasyonlu reseptörü engelliyor: duyarlı hücreler ölüyor, ama küçük bir alt klon etkilenmiyor.",
+      "capImmuno": "T hücreleri serbest bırakıldı, ancak bu tümörde çok azı hedef buluyor.",
+      "capChemo": "Her klonun bölünen hücreleri etkileniyor; hızlı bölünen sağlıklı hücreler de.",
+      "capTrial": "Deneysel bir ilaç: araştırma tamamlanana kadar sonuç bilinmez.",
+      "capTargetedB": "Reseptör engellendi, ama mutasyonlu KRAS onun alt basamağında sinyal vermeyi sürdürüyor: pek bir şey değişmiyor.",
+      "capImmunoB": "Frenler çözülünce T hücreleri, çok sayıda mutasyon taşıyan bu tümörü tanıyor.",
+      "factorsTitle": "Kişi",
+      "factorFitness": "Genel durum",
+      "factorFitnessA": "Günlük yaşamda etkin ve bağımsız (iyi bir performans durumu).",
+      "factorIllness": "Diğer hastalıklar",
+      "factorIllnessA": "Azalmış böbrek işlevi; bu, böbreklerin vücuttan atması gereken ilaçlar açısından önemlidir.",
+      "factorAge": "Yaş",
+      "factorAgeA": "61. Yaş, etkenlerden yalnızca biridir; genel durum ve organ işlevi sayıdan daha önemlidir.",
+      "factorWishes": "Kendi öncelikleri",
+      "factorWishesA": "Yarı zamanlı çalışmayı sürdürmek ve hastanede makul ölçüde olabildiğince az gün geçirmek istiyor.",
+      "factorFitnessB": "Genel durumu iyi ve etkin.",
+      "factorWishesB": "Uzun süreli kontrol şansı en iyi desteklenen seçeneği istiyor.",
+      "pickTitle": "Konsey en çok neye ağırlık verirdi?",
+      "pickPrompt": "Birini seçin. Her seçeneğin bir açıklaması var; diğerlerini sonradan açabilirsiniz.",
+      "boardWeighs": "Bir tümör konseyi neleri tartardı",
+      "A_targeted_fb": "Tümör, bu ilaç sınıfının tasarlandığı hedefin tam kendisini taşıyor ve bu gruptaki araştırmalar bunu destekliyor. Evde alınan bir tablet, çalışmayı sürdürme isteğine de uyuyor; azalmış böbrek işlevi de bu ilaç için bazı kemoterapi ilaçlarına kıyasla daha küçük bir engel. Bir konsey genellikle en çok bu seçeneğe ağırlık verir, bir yandan da ileride gelişebilecek dirence karşı plan yapardı.",
+      "A_immuno_fb": "Biyobelirteçler bununla başlamaya karşı konuşuyor: PD-L1 düşük ve tümörü EGFR yürütüyor. Aynı ilaç sınıfı, PD-L1'i yüksek ve sürücü mutasyonu olmayan bir akciğer kanserinde çok farklı tartılırdı.",
+      "A_chemo_fb": "Mutasyondan bağımsız olarak işe yarayan gerçek bir seçenek; ileride kullanılması da pekâlâ mümkün. Burada azalmış böbrek işlevi bazı ilaçları kısıtlıyor ve klinikteki infüzyonlar kişinin önceliklerine daha az uyuyor; bu yüzden eşleştirilmiş bir ilaç varken bir konsey genellikle bununla başlamazdı.",
+      "A_trial_fb": "Sormaya her zaman değer. Ancak iyi sınanmış, eşleştirilmiş bir seçenek mevcutken kanıtlanmamış bir ilaç genellikle ek bir seçenek ya da sonraki bir adım olarak tartılır; o da ancak bilinmeyenler açıklandıktan sonra kişi isterse.",
+      "B_targeted_fb": "KRAS mutasyonu bu seçeneğe karşı bir işarettir: KRAS alt basamakta açık konumda takılıyken EGFR'yi engellemenin yardımcı olması beklenmez. RAS mutasyonu olmayan bir bağırsak kanserinde aynı antikor çok farklı tartılırdı.",
+      "B_immuno_fb": "MSI-yüksek, tümör türlerinden bağımsız olarak kontrol noktası inhibitörlerinden yarar görmenin iyi yerleşmiş bir öngörücüsüdür. Bir konsey burada genellikle en çok bu seçeneğe ağırlık verirdi; Hasta A'dakinin tersi.",
+      "B_chemo_fb": "Biyobelirteçlere bağlı olmayan yerleşik bir seçenek. MSI-yüksek sonucu varken bir konsey genellikle kontrol noktası inhibitörünü bunun önüne koyardı.",
+      "B_trial_fb": "Gündeme getirilmesi yerinde bir soru. Eşleştirilmiş, iyi sınanmış bir seçenek mevcutken deneysel bir ilaç genellikle onun yerine değil, onunla birlikte tartılırdı.",
+      "toastMatched": "Biyobelirteçlerin işaret ettiği seçenek bu.",
+      "toastOther": "Bir konsey bunu farklı tartardı. Nedenini okuyun, sonra diğerlerini açın.",
+      "toastSecond": "Aynı liste, farklı biyoloji, farklı akıl yürütme.",
+      "toastThree": "Üç strateji incelendi. Kaydırıcıyla karşılaştırın.",
+      "toastTestDone": "Sonuç rapora eklendi.",
+      "advance": "Zaman geçsin",
+      "liquid": "Sıvı biyopsi (kan testi)",
+      "rebiopsy": "Doku biyopsisini yinele",
+      "progressTitle": "İlerleme anında yeniden test",
+      "nameLiquid": "Sıvı biyopsi",
+      "resLiquid": "Kandaki tümör DNA'sında yeni bir değişiklik saptandı",
+      "meanLiquid": "Bir kan örneği, tümöre iğne batırmadan bir direnç değişikliğini ortaya çıkarabilir. Bir şey bulamazsa doku biyopsisi yine de gerekebilir.",
+      "nameRebiopsy": "Yinelenen biyopsi",
+      "resRebiopsy": "Yeniden büyüyen hücrelerde MET geninin fazladan kopyaları",
+      "meanRebiopsy": "Fazladan MET reseptörleri bu hücrelere, engellenmiş EGFR sinyalinin çevresinden dolanan bir yan yol sağlar. Konsey şimdi yeniden değerlendiriyor: yanıt yeni biyolojiye, kişinin sağlığına ve isteklerine ve açık klinik araştırmalar dahil kanıtlara bağlıdır.",
+      "capResponse": "Başlangıçta eşleştirilmiş ilaç işe yarıyor: duyarlı klonlar küçülüyor.",
+      "capRegrow": "İlaç altında dirençli alt klona büyüyecek yer kalıyor.",
+      "capLiquid": "Kandaki tümör DNA'sı parçaları yeni değişikliği taşıyor.",
+      "capRebiopsy": "Yeniden büyüyen hücrelerde çok sayıda fazladan reseptör kopyası görülüyor: bir yan yol sinyali.",
+      "needTime": "Önce zamanın geçmesine izin verin: değişiklik, tümör yeniden büyürken ortaya çıkar."
+    }
+  }
+}

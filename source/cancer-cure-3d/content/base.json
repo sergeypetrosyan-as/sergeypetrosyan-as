@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "title": "CANCER CURE 3D — The Battle Inside the Human Body",
+    "description": "An interactive 3D educational journey through cancer biology: explore cells, tumours and how immunotherapy, targeted therapy, chemotherapy and radiotherapy work."
+  },
+  "app": {
+    "name": "CANCER CURE 3D",
+    "tagline": "The battle inside the human body. Travel to the scale of cells and molecules and see how cancer starts — and how modern treatments work against it.",
+    "loading": "Calibrating instruments…",
+    "failed": "This needs WebGL 2. Please try a current browser.",
+    "disclaimer": "An educational visualization, not medical advice. It simplifies real biology and cannot guide the diagnosis or treatment of any person. For health questions, talk to a qualified clinician."
+  },
+  "menu": {
+    "eyebrow": "Interactive oncology laboratory",
+    "begin": "Begin the journey",
+    "continue": "Continue",
+    "missions": "Missions",
+    "intro": "Watch the opening",
+    "achievements": "Achievements",
+    "settings": "Settings",
+    "about": "Science and sources",
+    "back": "← Back",
+    "progress": "Missions completed: {done} / {total}",
+    "ready": "Ready",
+    "locked": "Locked",
+    "scoreLine": "Complete · quiz {score}%",
+    "unlockHint": "Missions unlock in order: each one builds on the biology of the one before."
+  },
+  "film": {
+    "skip": "Skip",
+    "c1": "A human body: around thirty-seven trillion cells, working together.",
+    "c2": "Beneath the skin, blood carries oxygen and nutrients to every one of them.",
+    "c3": "Each cell follows instructions written in its DNA: when to grow, when to divide, when to die.",
+    "c4": "Sometimes those instructions are damaged, and a cell stops obeying them.",
+    "c5": "This is where cancer begins."
+  },
+  "missions": {
+    "m1": {
+      "name": "Understanding Cancer",
+      "tagline": "How healthy cells work, and how mutations lead to uncontrolled growth."
+    },
+    "m2": {
+      "name": "Discover the Tumour",
+      "tagline": "Inside a tumour: new blood vessels, starved regions and the cells around it."
+    },
+    "m3": {
+      "name": "Immunotherapy",
+      "tagline": "How T cells find cancer cells, and how checkpoint inhibitors release their brakes."
+    },
+    "m4": {
+      "name": "Targeted Therapy",
+      "tagline": "Drugs designed for one molecular target: receptors, signals and resistance."
+    },
+    "m5": {
+      "name": "Chemotherapy",
+      "tagline": "Stopping cell division — and why fast-dividing healthy cells are hit too."
+    },
+    "m6": {
+      "name": "Radiotherapy",
+      "tagline": "Radiation, DNA damage, and planning a dose that spares healthy tissue."
+    },
+    "m7": {
+      "name": "Personalized Medicine",
+      "tagline": "Read a fictional tumour profile and weigh treatment strategies like a tumour board."
+    }
+  },
+  "evidence": {
+    "established": "Established",
+    "establishedHint": "Standard textbook biology or a treatment in routine clinical use.",
+    "experimental": "Experimental",
+    "experimentalHint": "Under study in research or clinical trials; not proven to work.",
+    "theoretical": "Theoretical",
+    "theoreticalHint": "A proposed mechanism that has not been confirmed.",
+    "simplified": "Simplified",
+    "simplifiedHint": "A deliberate teaching simplification of something real: shapes, colours, speeds and numbers are not to scale."
+  },
+  "hud": {
+    "step": "Step {n} / {total}",
+    "next": "Continue →",
+    "toQuiz": "Knowledge check →",
+    "pause": "Menu",
+    "specimen": "Specimen",
+    "closeInfo": "Back to overview",
+    "inspect": "Click to inspect: {name}",
+    "achievement": "Achievement unlocked"
+  },
+  "pause": {
+    "title": "Paused",
+    "resume": "Resume",
+    "restart": "Restart mission",
+    "skip": "Skip this step",
+    "quit": "Leave mission"
+  },
+  "quiz": {
+    "heading": "Knowledge check {n} / {total}",
+    "next": "Next question",
+    "finish": "See results",
+    "correct": "Correct.",
+    "incorrect": "Not quite."
+  },
+  "complete": {
+    "eyebrow": "Mission complete",
+    "score": "Quiz score: {score}%",
+    "reminder": "Remember: this is a simplified model for learning. Real treatment decisions are made by clinical teams for individual patients.",
+    "next": "Next mission →",
+    "replay": "Replay",
+    "missions": "All missions",
+    "finale": "You have completed every mission. Thank you for taking the time to understand this disease."
+  },
+  "settings": {
+    "quality": "Graphics quality",
+    "quality_low": "Low",
+    "quality_medium": "Medium",
+    "quality_high": "High",
+    "volume": "Master volume",
+    "music": "Music",
+    "sfx": "Effects",
+    "language": "Language",
+    "reset": "Reset all progress",
+    "resetConfirm": "Erase mission progress and achievements on this device?",
+    "resetDone": "Progress erased."
+  },
+  "about": {
+    "purpose": "CANCER CURE 3D is an educational visualization of cancer biology and of how the main types of cancer treatment work at the level of cells and molecules.",
+    "notAdvice": "It is not a medical device, a treatment simulator or medical advice. Nothing here can be used to diagnose or treat a real person. The patient in the last mission is fictional.",
+    "evidenceTitle": "How sure is the science?",
+    "sourcesTitle": "Sources",
+    "sourcesIntro": "The explanations follow public educational material from these organizations and reviews. Follow the links for the full, current information.",
+    "limitsTitle": "What is simplified",
+    "limits": "Sizes, colours, speeds and numbers of cells and molecules are not to scale; real molecules have no colour and move far faster. Each scene shows one mechanism in isolation, while real tumours differ from person to person and often respond differently. No treatment shown here works for every cancer, and the title is an aspiration, not a claim: there is no single cure for cancer.",
+    "controlsTitle": "Controls",
+    "controls": "Drag to look around · scroll or pinch to zoom · right-drag or W A S D to move · Q / E down and up · click a highlighted object to inspect it · Esc for the menu."
+  },
+  "sources": {
+    "nciWhat": "National Cancer Institute — What Is Cancer?",
+    "nciTypes": "National Cancer Institute — Types of Cancer Treatment",
+    "nciImmuno": "National Cancer Institute — Immune Checkpoint Inhibitors",
+    "nciTargeted": "National Cancer Institute — Targeted Therapy to Treat Cancer",
+    "nciChemo": "National Cancer Institute — Chemotherapy to Treat Cancer",
+    "nciRadiation": "National Cancer Institute — Radiation Therapy to Treat Cancer",
+    "nciBiomarker": "National Cancer Institute — Biomarker Testing for Cancer Treatment",
+    "nciMetastasis": "National Cancer Institute — Metastatic Cancer",
+    "whoCancer": "World Health Organization — Cancer fact sheet",
+    "hallmarks": "Hanahan and Weinberg — Hallmarks of Cancer: The Next Generation (Cell, 2011)"
+  },
+  "ach": {
+    "firstLook": {
+      "name": "First Look",
+      "desc": "Complete the first mission."
+    },
+    "cartographer": {
+      "name": "Cartographer",
+      "desc": "Inspect every object in a mission."
+    },
+    "perfectQuiz": {
+      "name": "Clear Understanding",
+      "desc": "Answer every question of a knowledge check correctly."
+    },
+    "m1_spotter": {
+      "name": "Sharp Eye",
+      "desc": "Pick out the abnormal cells in healthy tissue without a mistake."
+    },
+    "m2_scout": {
+      "name": "Deep Scout",
+      "desc": "Reach the oxygen-starved core of the tumour."
+    },
+    "m3_brakesOff": {
+      "name": "Brakes Off",
+      "desc": "Free an exhausted T cell with a checkpoint inhibitor."
+    },
+    "m4_lockAndKey": {
+      "name": "Lock and Key",
+      "desc": "Match a targeted drug to the right molecular target."
+    },
+    "m5_balance": {
+      "name": "Fine Balance",
+      "desc": "Shrink the tumour while keeping healthy tissue within safe limits."
+    },
+    "m6_planner": {
+      "name": "Treatment Planner",
+      "desc": "Deliver the full dose to the tumour while sparing the organ at risk."
+    },
+    "m7_tumorBoard": {
+      "name": "Tumour Board",
+      "desc": "Choose the strategy that fits the patient's biomarkers."
+    },
+    "scholar": {
+      "name": "Scholar",
+      "desc": "Score 100% on every knowledge check."
+    },
+    "graduate": {
+      "name": "Graduate",
+      "desc": "Complete all seven missions."
+    }
+  }
+}

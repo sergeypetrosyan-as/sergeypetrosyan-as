@@ -1,0 +1,124 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vice-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/mystical-western-vice",
+        "run",
+        "dev"
+      ],
+      "port": 5199
+    },
+    {
+      "name": "vice-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/mystical-western-vice",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "5197",
+        "--strictPort"
+      ],
+      "port": 5197
+    },
+    {
+      "name": "tidewrit-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/tidewrit",
+        "run",
+        "dev"
+      ],
+      "port": 5210
+    },
+    {
+      "name": "pages-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5230",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5230
+    },
+    {
+      "name": "frontier-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/frontier-games",
+        "run",
+        "dev"
+      ],
+      "port": 5300
+    },
+    {
+      "name": "hub-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "site",
+        "run",
+        "dev"
+      ],
+      "port": 5210
+    },
+    {
+      "name": "skyhinge-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/skyhinge",
+        "run",
+        "dev"
+      ],
+      "port": 5220
+    },
+    {
+      "name": "caucus-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/brimstone-caucus",
+        "run",
+        "dev"
+      ],
+      "port": 5240
+    },
+    {
+      "name": "caucus-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/brimstone-caucus",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "5241",
+        "--strictPort"
+      ],
+      "port": 5241
+    },
+    {
+      "name": "cc3d-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/cancer-cure-3d",
+        "run",
+        "dev"
+      ],
+      "port": 5250
+    }
+  ]
+}

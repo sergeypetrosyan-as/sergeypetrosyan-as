@@ -1,0 +1,1471 @@
+{
+  "meta": {
+    "title": "CANCER CURE 3D — The Battle Inside the Human Body",
+    "description": "An interactive 3D educational journey through cancer biology: explore cells, tumours and how immunotherapy, targeted therapy, chemotherapy and radiotherapy work."
+  },
+  "app": {
+    "name": "CANCER CURE 3D",
+    "tagline": "The battle inside the human body. Travel to the scale of cells and molecules and see how cancer starts — and how modern treatments work against it.",
+    "loading": "Calibrating instruments…",
+    "failed": "This needs WebGL 2. Please try a current browser.",
+    "disclaimer": "An educational visualization, not medical advice. It simplifies real biology and cannot guide the diagnosis or treatment of any person. For health questions, talk to a qualified clinician."
+  },
+  "menu": {
+    "eyebrow": "Interactive oncology laboratory",
+    "begin": "Begin the journey",
+    "continue": "Continue",
+    "missions": "Missions",
+    "intro": "Watch the opening",
+    "achievements": "Achievements",
+    "settings": "Settings",
+    "about": "Science and sources",
+    "back": "← Back",
+    "progress": "Missions completed: {done} / {total}",
+    "ready": "Ready",
+    "locked": "Locked",
+    "scoreLine": "Complete · quiz {score}%",
+    "unlockHint": "Missions unlock in order: each one builds on the biology of the one before."
+  },
+  "film": {
+    "skip": "Skip",
+    "c1": "A human body: around thirty-seven trillion cells, working together.",
+    "c2": "Beneath the skin, blood carries oxygen and nutrients to every one of them.",
+    "c3": "Each cell follows instructions written in its DNA: when to grow, when to divide, when to die.",
+    "c4": "Sometimes those instructions are damaged, and a cell stops obeying them.",
+    "c5": "This is where cancer begins."
+  },
+  "missions": {
+    "m1": {
+      "name": "Understanding Cancer",
+      "tagline": "How healthy cells work, and how mutations lead to uncontrolled growth."
+    },
+    "m2": {
+      "name": "Discover the Tumour",
+      "tagline": "Inside a tumour: new blood vessels, starved regions and the cells around it."
+    },
+    "m3": {
+      "name": "Immunotherapy",
+      "tagline": "How T cells find cancer cells, and how checkpoint inhibitors release their brakes."
+    },
+    "m4": {
+      "name": "Targeted Therapy",
+      "tagline": "Drugs designed for one molecular target: receptors, signals and resistance."
+    },
+    "m5": {
+      "name": "Chemotherapy",
+      "tagline": "Stopping cell division — and why fast-dividing healthy cells are hit too."
+    },
+    "m6": {
+      "name": "Radiotherapy",
+      "tagline": "Radiation, DNA damage, and planning a dose that spares healthy tissue."
+    },
+    "m7": {
+      "name": "Personalized Medicine",
+      "tagline": "Read a fictional tumour profile and weigh treatment strategies like a tumour board."
+    }
+  },
+  "evidence": {
+    "established": "Established",
+    "establishedHint": "Standard textbook biology or a treatment in routine clinical use.",
+    "experimental": "Experimental",
+    "experimentalHint": "Under study in research or clinical trials; not proven to work.",
+    "theoretical": "Theoretical",
+    "theoreticalHint": "A proposed mechanism that has not been confirmed.",
+    "simplified": "Simplified",
+    "simplifiedHint": "A deliberate teaching simplification of something real: shapes, colours, speeds and numbers are not to scale."
+  },
+  "hud": {
+    "step": "Step {n} / {total}",
+    "next": "Continue →",
+    "toQuiz": "Knowledge check →",
+    "pause": "Menu",
+    "specimen": "Specimen",
+    "closeInfo": "Back to overview",
+    "inspect": "Click to inspect: {name}",
+    "achievement": "Achievement unlocked"
+  },
+  "pause": {
+    "title": "Paused",
+    "resume": "Resume",
+    "restart": "Restart mission",
+    "skip": "Skip this step",
+    "quit": "Leave mission"
+  },
+  "quiz": {
+    "heading": "Knowledge check {n} / {total}",
+    "next": "Next question",
+    "finish": "See results",
+    "correct": "Correct.",
+    "incorrect": "Not quite."
+  },
+  "complete": {
+    "eyebrow": "Mission complete",
+    "score": "Quiz score: {score}%",
+    "reminder": "Remember: this is a simplified model for learning. Real treatment decisions are made by clinical teams for individual patients.",
+    "next": "Next mission →",
+    "replay": "Replay",
+    "missions": "All missions",
+    "finale": "You have completed every mission. Thank you for taking the time to understand this disease."
+  },
+  "settings": {
+    "quality": "Graphics quality",
+    "quality_low": "Low",
+    "quality_medium": "Medium",
+    "quality_high": "High",
+    "volume": "Master volume",
+    "music": "Music",
+    "sfx": "Effects",
+    "language": "Language",
+    "reset": "Reset all progress",
+    "resetConfirm": "Erase mission progress and achievements on this device?",
+    "resetDone": "Progress erased."
+  },
+  "about": {
+    "purpose": "CANCER CURE 3D is an educational visualization of cancer biology and of how the main types of cancer treatment work at the level of cells and molecules.",
+    "notAdvice": "It is not a medical device, a treatment simulator or medical advice. Nothing here can be used to diagnose or treat a real person. The patient in the last mission is fictional.",
+    "evidenceTitle": "How sure is the science?",
+    "sourcesTitle": "Sources",
+    "sourcesIntro": "The explanations follow public educational material from these organizations and reviews. Follow the links for the full, current information.",
+    "limitsTitle": "What is simplified",
+    "limits": "Sizes, colours, speeds and numbers of cells and molecules are not to scale; real molecules have no colour and move far faster. Each scene shows one mechanism in isolation, while real tumours differ from person to person and often respond differently. No treatment shown here works for every cancer, and the title is an aspiration, not a claim: there is no single cure for cancer.",
+    "controlsTitle": "Controls",
+    "controls": "Drag to look around · scroll or pinch to zoom · right-drag or W A S D to move · Q / E down and up · click a highlighted object to inspect it · Esc for the menu."
+  },
+  "sources": {
+    "nciWhat": "National Cancer Institute — What Is Cancer?",
+    "nciTypes": "National Cancer Institute — Types of Cancer Treatment",
+    "nciImmuno": "National Cancer Institute — Immune Checkpoint Inhibitors",
+    "nciTargeted": "National Cancer Institute — Targeted Therapy to Treat Cancer",
+    "nciChemo": "National Cancer Institute — Chemotherapy to Treat Cancer",
+    "nciRadiation": "National Cancer Institute — Radiation Therapy to Treat Cancer",
+    "nciBiomarker": "National Cancer Institute — Biomarker Testing for Cancer Treatment",
+    "nciMetastasis": "National Cancer Institute — Metastatic Cancer",
+    "whoCancer": "World Health Organization — Cancer fact sheet",
+    "hallmarks": "Hanahan and Weinberg — Hallmarks of Cancer: The Next Generation (Cell, 2011)"
+  },
+  "ach": {
+    "firstLook": {
+      "name": "First Look",
+      "desc": "Complete the first mission."
+    },
+    "cartographer": {
+      "name": "Cartographer",
+      "desc": "Inspect every object in a mission."
+    },
+    "perfectQuiz": {
+      "name": "Clear Understanding",
+      "desc": "Answer every question of a knowledge check correctly."
+    },
+    "m1_spotter": {
+      "name": "Sharp Eye",
+      "desc": "Pick out the abnormal cells in healthy tissue without a mistake."
+    },
+    "m2_scout": {
+      "name": "Deep Scout",
+      "desc": "Reach the oxygen-starved core of the tumour."
+    },
+    "m3_brakesOff": {
+      "name": "Brakes Off",
+      "desc": "Free an exhausted T cell with a checkpoint inhibitor."
+    },
+    "m4_lockAndKey": {
+      "name": "Lock and Key",
+      "desc": "Match a targeted drug to the right molecular target."
+    },
+    "m5_balance": {
+      "name": "Fine Balance",
+      "desc": "Shrink the tumour while keeping healthy tissue within safe limits."
+    },
+    "m6_planner": {
+      "name": "Treatment Planner",
+      "desc": "Deliver the full dose to the tumour while sparing the organ at risk."
+    },
+    "m7_tumorBoard": {
+      "name": "Tumour Board",
+      "desc": "Choose the strategy that fits the patient's biomarkers."
+    },
+    "scholar": {
+      "name": "Scholar",
+      "desc": "Score 100% on every knowledge check."
+    },
+    "graduate": {
+      "name": "Graduate",
+      "desc": "Complete all seven missions."
+    }
+  },
+  "m1": {
+    "summary": "Healthy cells divide only when told to, check their DNA before they do, and destroy themselves if the damage is too great. Cancer begins when several mutations build up in one family of cells: accelerator genes get stuck on, brake and repair genes are lost, and the cells stop obeying the signals that keep a tissue in order.",
+    "steps": {
+      "tissue": {
+        "title": "A healthy tissue",
+        "text": "This is a sheet of epithelial cells, the kind that lines the skin, the gut and the airways. Each cell has a job, a fixed place among its neighbours, and a copy of the same DNA instructions. Healthy cells divide only when the tissue needs new ones, and stop when they touch their neighbours.",
+        "goal": "Inspect the healthy cell and its nucleus, a mitochondrion and the cell membrane."
+      },
+      "dna": {
+        "title": "Inside the nucleus: DNA",
+        "text": "DNA is a long double helix whose rungs are pairs of chemical letters called bases. A gene is a stretch of DNA that carries the instructions for one protein. Damage and copying errors happen in every cell every day, and repair enzymes correct almost all of them. A mutation is a change that escapes repair and becomes permanent.",
+        "goal": "Damage the DNA until one change escapes repair, then inspect the mutated gene."
+      },
+      "cycle": {
+        "title": "Accelerators and brakes",
+        "text": "A cell divides by passing through the cell cycle, and checkpoints along the way stop it if its DNA is damaged. Proto-oncogenes push the cycle forward like an accelerator. Tumour-suppressor genes such as TP53 act as brakes: they pause the cell for repair, or trigger apoptosis, the cell's orderly self-destruction. Break each one alone, then both together, and compare what the colony does.",
+        "goal": "Run all three experiments: accelerator stuck on, brakes lost, and both at once."
+      },
+      "compare": {
+        "title": "Healthy cell, cancer cell",
+        "text": "After several mutations a cell looks and behaves differently. Pathologists recognise cancer cells under the microscope by features like these: a large, irregular nucleus, an uneven outline, and cells that vary in size and no longer keep their orderly arrangement.",
+        "goal": "Drag the slider from healthy to cancer, then inspect the cancer cell and its nucleus."
+      },
+      "spot": {
+        "title": "Spot the abnormal cells",
+        "text": "A few cells in this tissue have started to change. Look for the signs you have just seen: an enlarged, dark, irregular nucleus and an uneven shape. This is a simplified version of what a pathologist does when examining a biopsy.",
+        "goal": "Click every abnormal cell to flag it. Try not to flag healthy ones."
+      }
+    },
+    "info": {
+      "healthyCell": {
+        "name": "Healthy epithelial cell",
+        "body": "An ordinary body cell, a few hundredths of a millimetre across. It takes in nutrients, makes proteins, does its specialised job and stays attached to its neighbours. It divides only when it receives growth signals, and stops when the space around it is full."
+      },
+      "nucleus": {
+        "name": "Nucleus",
+        "body": "The compartment that holds the cell's DNA. The human genome is about three billion base pairs long and carries roughly twenty thousand protein-coding genes, and almost every cell holds two copies of it. In a healthy cell the nucleus is small, round and regular. Before a cell divides, all of this DNA must be copied accurately."
+      },
+      "mitochondria": {
+        "name": "Mitochondrion",
+        "body": "Mitochondria turn nutrients and oxygen into ATP, the molecule cells use as their energy supply. They also take part in apoptosis: when a cell is badly damaged, signals released from its mitochondria help to start its self-destruction."
+      },
+      "membrane": {
+        "name": "Cell membrane",
+        "body": "A thin double layer of fat molecules studded with proteins. It controls what enters and leaves the cell. Receptor proteins in the membrane receive signals from outside, including growth signals that tell the cell to divide and contact signals from neighbouring cells that tell it to stop."
+      },
+      "dna": {
+        "name": "DNA double helix",
+        "body": "Two strands wound around each other, joined by pairs of bases: A always pairs with T, and G with C. The order of the bases is the genetic code. Because each strand can be rebuilt from its partner, the cell can copy its DNA and can often repair one damaged strand using the other as a template."
+      },
+      "mutatedGene": {
+        "name": "Mutated gene",
+        "body": "One base pair here has been permanently changed, so every cell descended from this one will inherit the change. Most mutations have little or no effect. A few fall in genes that control growth, repair or cell death, and those are the ones that matter for cancer. Mutations in DNA-repair genes are especially risky, because they let further mutations build up faster."
+      },
+      "oncogene": {
+        "name": "Proto-oncogene: the accelerator",
+        "body": "Proto-oncogenes are normal genes whose proteins tell a cell to grow and divide when the right signal arrives. The RAS genes are a well-known example. A mutation can leave such a protein switched on all the time; the altered gene is then called an oncogene. Usually a change in just one of the cell's two copies is enough to have this effect."
+      },
+      "suppressor": {
+        "name": "Tumour suppressor: the brakes",
+        "body": "Tumour-suppressor genes restrain cell division. TP53, which makes the p53 protein, is the most frequently mutated gene in human cancers. When DNA is damaged, p53 halts the cell cycle so that repair can take place and, if the damage is too severe, triggers apoptosis. Usually both copies of a tumour-suppressor gene must be lost before the brake fails."
+      },
+      "cancerCell": {
+        "name": "Cancer cell",
+        "body": "A cell that has collected several growth-controlling mutations. It divides without waiting for growth signals, ignores the stop signals from its neighbours, avoids apoptosis and can keep dividing far beyond the normal limit. Its descendants go on mutating, so the cells within one tumour are not all alike."
+      },
+      "cancerNucleus": {
+        "name": "Cancer cell nucleus",
+        "body": "The nucleus of a cancer cell is often enlarged, darker and irregular in shape, and takes up much more of the cell than normal. Inside, the chromosomes are frequently rearranged, with pieces missing, copied or in the wrong place. These visible changes are among the first things a pathologist looks for."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "In the DNA experiment, most of the damage you caused did not become a mutation. Why?",
+        "a0": "Damaged DNA is thrown out of the cell.",
+        "a1": "Repair enzymes found the damage and corrected it.",
+        "a2": "Only carcinogens can damage DNA, and copying is always perfect.",
+        "why": "Cells repair almost all DNA damage. A mutation is the rare change that escapes repair and becomes permanent."
+      },
+      "q2": {
+        "q": "With only the accelerator stuck on, the colony stayed under control. What held it back?",
+        "a0": "Working brakes: checkpoints stopped the over-driven cells, and many self-destructed.",
+        "a1": "The cells ran out of DNA.",
+        "a2": "Oncogenes make cells divide more slowly.",
+        "why": "An oncogene alone often trips the cell's own safeguards. Tumour suppressors such as p53 respond by halting the cell or triggering apoptosis."
+      },
+      "q3": {
+        "q": "What does the TP53 gene's protein, p53, do in a healthy cell?",
+        "a0": "It supplies the cell with energy.",
+        "a1": "It tells the cell to divide as quickly as possible.",
+        "a2": "It pauses the cell cycle when DNA is damaged and can trigger apoptosis.",
+        "why": "p53 is a tumour suppressor: a brake. Losing it lets cells with damaged DNA survive and keep dividing."
+      },
+      "q4": {
+        "q": "Why does cancer usually take many years to develop?",
+        "a0": "Cancer cells divide more slowly than healthy cells.",
+        "a1": "Several different mutations have to build up in the same family of cells.",
+        "a2": "A single mutation needs many years to take effect.",
+        "why": "One mutation is rarely enough. Runaway growth needs several hits, for example an accelerator stuck on and the brakes lost, and collecting them takes time."
+      },
+      "q5": {
+        "q": "Which feature helped you recognise the abnormal cells in the tissue?",
+        "a0": "A smaller, perfectly round nucleus.",
+        "a1": "No nucleus at all.",
+        "a2": "An enlarged, dark, irregular nucleus in an unevenly shaped cell.",
+        "why": "Cancer cells typically have a large, irregular nucleus that fills much of the cell, and they vary in size and shape."
+      }
+    },
+    "ui": {
+      "ofTotal": "{n} / {total}",
+      "lblNucleus": "Nucleus",
+      "lblMito": "Mitochondria",
+      "lblMembrane": "Cell membrane",
+      "btnCarcinogen": "Expose to a carcinogen",
+      "btnCopyError": "Cause a copying error",
+      "roDamage": "Damage events",
+      "roRepaired": "Repaired",
+      "roMutations": "Mutations kept",
+      "capDamage": "A base is damaged. Repair enzymes move in.",
+      "capMismatch": "The wrong base is inserted during copying. Repair enzymes move in.",
+      "capRepaired": "Repaired: the damaged base is cut out and replaced, using the other strand as the template.",
+      "capEscaped": "This time the damage is not repaired before the DNA is copied. The change is now permanent: a mutation.",
+      "lblRepair": "Repair enzymes",
+      "lblDamage": "Damaged base pair",
+      "lblMutation": "Mutation",
+      "ctlAccel": "Accelerator (proto-oncogene)",
+      "optAccelNormal": "Normal",
+      "optAccelStuck": "Stuck on",
+      "ctlBrakes": "Brakes (tumour suppressor)",
+      "optBrakesOn": "Working",
+      "optBrakesLost": "Lost",
+      "btnDamage": "Damage the DNA of some cells",
+      "btnReset": "Reset the colony",
+      "roCells": "Living cells",
+      "roMutated": "Cells carrying damage",
+      "roApoptosis": "Cells lost to apoptosis",
+      "roState": "Growth",
+      "roTried": "Experiments run",
+      "stControlled": "Under control",
+      "stStressed": "Held in check",
+      "stRunaway": "Runaway",
+      "capNormal": "Normal cells: they divide to fill the space, then stop. Damaged cells pause at a checkpoint and are repaired or removed.",
+      "capAccelOnly": "Accelerator stuck on, brakes working: the cells are pushed to divide, but checkpoints catch the stress and many self-destruct. The colony stays in check.",
+      "capBrakesOnly": "Brakes lost, accelerator normal: damaged cells are no longer stopped or removed, so damage builds up. But the cells still wait for growth signals and still stop when crowded.",
+      "capBoth": "Accelerator stuck on and brakes lost: nothing tells the cells to stop, and nothing removes the damaged ones. Division runs away.",
+      "capCheckpoint": "DNA damage detected: these cells stop at a checkpoint.",
+      "capNoCheckpoint": "DNA damage, but no working brakes: the damaged cells carry on dividing.",
+      "lblOncogene": "Accelerator gene",
+      "lblSuppressor": "Brake gene (TP53)",
+      "lblPaused": "Paused at a checkpoint",
+      "cmpBefore": "Healthy",
+      "cmpAfter": "Cancer",
+      "lblBigNucleus": "Large, irregular nucleus",
+      "lblOutline": "Uneven outline",
+      "lblNoStop": "Ignores stop signals",
+      "lblNoDeath": "Avoids apoptosis",
+      "lblSmallNucleus": "Small, round nucleus",
+      "lblRegular": "Regular shape",
+      "roFound": "Abnormal cells found",
+      "roMistakes": "Healthy cells flagged",
+      "btnHint": "Show a hint",
+      "toastRight": "Correct: an abnormal cell.",
+      "toastWrong": "That cell is healthy.",
+      "toastAll": "All abnormal cells found.",
+      "toastPerfect": "All found with no mistakes.",
+      "capHint": "Look at the pulsing cell: its nucleus is larger, darker and less round than its neighbours'."
+    }
+  },
+  "m2": {
+    "summary": "A tumour is not just a ball of cancer cells. It is an ecosystem: cancer cells live among fibroblasts, immune cells, matrix fibres and blood vessels, and they change all of these to suit themselves. To grow beyond a millimetre or two a tumour has to recruit its own blood supply, and a malignant tumour can send cells through that supply to start new tumours elsewhere.",
+    "steps": {
+      "mass": {
+        "title": "A tumour in its tissue",
+        "text": "This mass of cancer cells grew from one altered cell. It sits inside normal tissue, held in a mesh of protein fibres called the extracellular matrix, among support cells called fibroblasts. Cancer cells, the normal cells they have recruited, the matrix and the blood vessels together are known as the tumour microenvironment.",
+        "goal": "Fly around the tumour and inspect a cancer cell at its rim, a fibroblast and the matrix fibres."
+      },
+      "oxygen": {
+        "title": "Oxygen runs out",
+        "text": "Oxygen from the nearest blood vessel can only travel about a tenth to a fifth of a millimetre through packed tissue before the cells along the way use it up. Cells at the rim are well supplied. Deeper in, the cells are short of oxygen (hypoxic), and at the centre many have died, leaving a necrotic core.",
+        "goal": "Switch on the oxygen map, cut the tumour open with the slider and inspect its core."
+      },
+      "angio": {
+        "title": "Calling for blood vessels",
+        "text": "Without its own blood supply a solid tumour generally cannot grow beyond a millimetre or two. Hypoxic cells respond by releasing signals such as VEGF. When VEGF reaches a nearby vessel, the vessel sprouts new capillaries that grow towards the source. This is angiogenesis. Tumour vessels are disorganised and leaky, so parts of the tumour stay hypoxic even after they arrive.",
+        "goal": "Release VEGF until new vessels reach the tumour, then inspect a new capillary."
+      },
+      "immune": {
+        "title": "The immune neighbourhood",
+        "text": "Immune cells are part of the microenvironment too. Killer T cells can recognise and destroy cancer cells, but in many tumours they are held at the edge or switched off. Regulatory T cells and some macrophages, which normally stop immune attacks from going too far, end up protecting the tumour.",
+        "goal": "Find and inspect a killer T cell, a macrophage and a regulatory T cell."
+      },
+      "meta": {
+        "title": "Invasion and metastasis",
+        "text": "A benign tumour stays in one place inside its boundary. A malignant tumour invades: its cells break through the basement membrane, and some enter a blood vessel, a step called intravasation. The bloodstream is a harsh place and most of these cells die. Occasionally one survives, leaves the vessel at a distant site and starts a new tumour, a metastasis.",
+        "goal": "Send cells into the bloodstream until one seeds a distant site, then inspect the new colony."
+      }
+    },
+    "info": {
+      "rimCell": {
+        "name": "Cancer cell at the rim",
+        "body": "Cells at the outer edge of the tumour are closest to the surrounding blood vessels, so they receive the most oxygen and nutrients and divide the fastest. The rim is also where the tumour meets normal tissue and where invasion begins."
+      },
+      "fibroblast": {
+        "name": "Fibroblast",
+        "body": "Fibroblasts are long, spindle-shaped cells that build and maintain the extracellular matrix and help wounds to heal. Tumours recruit them and change their behaviour. These cancer-associated fibroblasts can stiffen the matrix and release signals that help cancer cells grow and spread."
+      },
+      "matrix": {
+        "name": "Extracellular matrix",
+        "body": "A mesh of protein fibres, mainly collagen, that fills the space between cells and gives a tissue its structure. Around a tumour the matrix is often denser and stiffer than normal. Cancer cells can cut paths through it with enzymes and travel along its fibres."
+      },
+      "core": {
+        "name": "Hypoxic and necrotic core",
+        "body": "The centre of the tumour is too far from any blood vessel. Cells here are starved of oxygen and nutrients, and many die in a disorderly way called necrosis. The surviving hypoxic cells divide slowly and release signals that call for new blood vessels. Hypoxic regions also tend to respond less well to radiotherapy and to some drugs."
+      },
+      "vessel": {
+        "name": "Blood vessel",
+        "body": "A small vessel in the tissue next to the tumour. Its wall is a single layer of endothelial cells resting on a basement membrane. Red blood cells flowing through it deliver oxygen. Endothelial cells carry receptors for VEGF, and when the signal arrives they begin to divide and sprout."
+      },
+      "sprout": {
+        "name": "New tumour capillary",
+        "body": "A capillary grown in response to the tumour's signals. Unlike normal capillaries, tumour vessels are twisted, uneven in width and leaky, and blood flows through them irregularly. They supply enough for the tumour to grow, yet leave patches of it hypoxic. They also give cancer cells a route into the circulation."
+      },
+      "tcell": {
+        "name": "Killer T cell",
+        "body": "A cytotoxic T cell, also called a CD8 T cell. It checks the surface of other cells for abnormal protein fragments and can kill cells that display them, including cancer cells. In many tumours these T cells gather at the margin but do not get in, or arrive and are switched off by signals in the microenvironment."
+      },
+      "macrophage": {
+        "name": "Tumour-associated macrophage",
+        "body": "Macrophages are large immune cells that engulf debris and microbes and direct other immune cells. They can attack tumour cells, but inside a tumour many are pushed into a wound-healing mode instead: they dampen immune attack, encourage new blood vessels and help cancer cells to invade."
+      },
+      "treg": {
+        "name": "Regulatory T cell",
+        "body": "Regulatory T cells normally prevent the immune system from attacking the body's own tissues. Tumours attract them. Inside the microenvironment they release signals that quieten killer T cells, which helps the tumour to escape immune attack."
+      },
+      "metastasis": {
+        "name": "Micrometastasis",
+        "body": "A cancer cell that survived the journey has left the vessel and begun to divide in a new tissue. It may stay dormant for a long time or grow into a secondary tumour. The secondary tumour is made of the original kind of cancer cell: breast cancer that has spread to bone is still breast cancer. Metastasis is the cause of most deaths from cancer."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Which list best describes what you found inside the tumour?",
+        "a0": "Only cancer cells, tightly packed together.",
+        "a1": "Cancer cells together with fibroblasts, immune cells, matrix fibres and blood vessels.",
+        "a2": "Cancer cells and bacteria.",
+        "why": "A tumour is an ecosystem. The cancer cells and the normal cells and structures around them form the tumour microenvironment."
+      },
+      "q2": {
+        "q": "When you cut the tumour open, why was the core hypoxic and partly dead?",
+        "a0": "It was too far from a blood vessel for oxygen to reach it.",
+        "a1": "The immune system had destroyed the centre first.",
+        "a2": "The oldest cells always die of old age.",
+        "why": "Oxygen only travels a short distance through packed tissue, so cells far from a vessel are starved and many die."
+      },
+      "q3": {
+        "q": "What happened after the hypoxic cells released VEGF?",
+        "a0": "The cancer cells started to move towards the blood vessel.",
+        "a1": "The blood vessel closed to cut the tumour off.",
+        "a2": "The nearby vessel sprouted new capillaries towards the tumour.",
+        "why": "VEGF is a signal that makes blood vessels sprout. This is angiogenesis, and it lets a tumour grow beyond a millimetre or two."
+      },
+      "q4": {
+        "q": "Killer T cells were present at the tumour's edge. Why were they not destroying it?",
+        "a0": "T cells cannot recognise cancer cells at all.",
+        "a1": "They were being held back by suppressing signals, including those from regulatory T cells and some macrophages.",
+        "a2": "They were waiting for the tumour to get bigger.",
+        "why": "T cells can kill cancer cells, but the microenvironment often keeps them out or switches them off. Immunotherapy, the next mission, aims to reverse this."
+      },
+      "q5": {
+        "q": "What happened to most of the cancer cells you sent into the bloodstream?",
+        "a0": "Every one of them started a new tumour.",
+        "a1": "They went back to the original tumour.",
+        "a2": "They died on the way; only a rare one seeded a distant site.",
+        "why": "Metastasis is inefficient for each single cell. But a tumour can shed very many cells over time, and it only takes a few survivors to spread the disease."
+      }
+    },
+    "ui": {
+      "pct": "{n}%",
+      "lblRim": "Well-supplied rim",
+      "lblFibro": "Fibroblast",
+      "lblMatrix": "Matrix fibres",
+      "lblNormal": "Normal tissue",
+      "ctlView": "View",
+      "optNatural": "Natural",
+      "optOxygen": "Oxygen map",
+      "ctlCut": "Cut-away depth",
+      "roRimO2": "Oxygen at the rim",
+      "roCoreO2": "Oxygen at the core",
+      "o2High": "High",
+      "o2Low": "Low",
+      "o2None": "Almost none",
+      "lblO2High": "Oxygen: high",
+      "lblO2Low": "Oxygen: low (hypoxic)",
+      "lblCore": "Necrotic core",
+      "capMap": "Oxygen map on. Bright red: well oxygenated. Blue: hypoxic. Grey: dead tissue.",
+      "capCut": "The near half of the tumour is hidden. The core is now in view.",
+      "btnVegf": "Release VEGF",
+      "roVessel": "New vessel growth",
+      "roTumour": "Living cells in this model tumour",
+      "roOxygen": "Cells short of oxygen",
+      "capVegf": "Hypoxic cells release VEGF. The signal spreads outwards through the tissue.",
+      "capSprout": "VEGF has reached the vessel. Endothelial cells divide and a sprout grows towards the signal.",
+      "capArrived": "The new capillaries have reached the tumour. With a blood supply, it starts to grow again.",
+      "lblVessel": "Blood vessel",
+      "lblVegf": "VEGF signal",
+      "lblSprout": "New, leaky capillaries",
+      "lblT": "Killer T cells held at the margin",
+      "lblMacro": "Macrophage",
+      "lblTreg": "Regulatory T cell",
+      "capHeld": "The T cells patrol the edge of the tumour, but few get in.",
+      "btnLaunch": "Follow a cell that breaks away",
+      "roEntered": "Cells that entered the blood",
+      "roDied": "Died in the bloodstream",
+      "roSeeded": "Seeded a distant site",
+      "capDetach": "A cancer cell lets go of its neighbours and cuts through the basement membrane.",
+      "capIntra": "Intravasation: the cell squeezes between the cells of the vessel wall and is swept away.",
+      "capDied": "The cell does not survive. Shear forces, loss of attachment and immune cells kill most cancer cells in the blood.",
+      "capSeeded": "This cell survives, lodges in a small vessel far away, crawls out and begins to divide.",
+      "lblBasement": "Basement membrane",
+      "lblSite": "Distant tissue",
+      "lblTraveller": "Circulating tumour cell",
+      "toastDied": "The cell died in the bloodstream.",
+      "toastSeeded": "A cell has seeded a distant site."
+    }
+  },
+  "m3": {
+    "summary": "Cytotoxic T cells check the fragments that every cell displays on MHC class I and destroy cells showing abnormal ones. Tumours can press the T cell's own safety brakes, such as PD-1, and checkpoint inhibitors are antibodies that cover those brakes so T cells can act again. They help only some patients, tumours can still hide, and freed T cells can inflame healthy tissue.",
+    "steps": {
+      "patrol": {
+        "title": "The patrol",
+        "text": "Cytotoxic T cells move through tissue checking other cells. Almost every cell displays small fragments of its own proteins on surface holders called MHC class I. A T cell reads those fragments with its T-cell receptor: normal fragments are ignored, while a fragment from an altered tumour protein can be recognised as foreign.",
+        "goal": "Inspect the T cell and its receptor, a tumour cell and its antigen, a healthy cell and its self peptide."
+      },
+      "recognise": {
+        "title": "Recognition and kill",
+        "text": "When the receptor matches a tumour antigen, the T cell seals a tight contact with the target, the immune synapse. Through it the T cell releases perforin, which makes pores in the target's membrane, and granzymes, enzymes that enter and trigger apoptosis, the cell's built-in self-destruct programme. A healthy cell gives no match, so the T cell moves on.",
+        "goal": "Click cells to send a T cell: destroy three tumour cells and check one healthy cell."
+      },
+      "brake": {
+        "title": "The brake",
+        "text": "T cells carry brakes called immune checkpoints, which normally stop immune attacks from damaging the body's own tissue. One brake is the receptor PD-1. Many tumours display its partner, PD-L1: when PD-L1 binds PD-1, the T cell receives a stop signal and switches off, even though it has recognised the tumour cell.",
+        "goal": "Send a T cell to a tumour cell, then open the molecular view and inspect PD-1 and PD-L1."
+      },
+      "inhibitor": {
+        "title": "Checkpoint inhibitor",
+        "text": "Checkpoint inhibitors are antibodies that sit on PD-1 or on PD-L1, so the two can no longer meet. The drug does not kill tumour cells itself: it removes the stop signal, and the T cell does the work. The amount here is in arbitrary model units, and in this model a small amount frees only some of the T cells.",
+        "goal": "Choose a target, release antibodies, and send a freed T cell to destroy a tumour cell."
+      },
+      "limits": {
+        "title": "Limits",
+        "text": "Checkpoint inhibitors help only some patients and some tumour types. A tumour cell that stops displaying MHC class I shows no antigen, so T cells cannot see it, with or without the drug. And because the brakes exist to protect healthy tissue, releasing them can let T cells inflame organs such as the gut, skin or thyroid.",
+        "goal": "Switch on each limit in turn: send a T cell to the hidden tumour cell, then watch the healthy tissue."
+      }
+    },
+    "info": {
+      "tcell": {
+        "name": "Cytotoxic T cell",
+        "body": "A white blood cell that kills infected or abnormal cells one at a time. Each T cell carries many copies of one receptor, and so recognises one particular fragment. A different, established treatment for certain blood cancers, CAR T-cell therapy, collects a patient's T cells and equips them with an engineered receptor for a chosen target before returning them."
+      },
+      "tcr": {
+        "name": "T-cell receptor (TCR)",
+        "body": "The sensor a T cell uses to read other cells. It does not bind free-floating molecules: it fits only a protein fragment held in an MHC molecule on another cell's surface. Drawn here far larger than life; a real T cell carries tens of thousands of them."
+      },
+      "tumourAntigen": {
+        "name": "MHC class I with a tumour antigen",
+        "body": "MHC class I molecules hold up short fragments of the proteins being made inside a cell. Mutations can produce altered proteins, and their fragments, called tumour antigens or neoantigens, may look foreign to a T cell. This is what allows the immune system to tell some cancer cells from healthy ones."
+      },
+      "selfPeptide": {
+        "name": "MHC class I with a self peptide",
+        "body": "A healthy cell also displays fragments, but they come from normal proteins. T cells that would react strongly to such self peptides are removed or silenced while the immune system develops, so a healthy cell is checked and left alone."
+      },
+      "tumourCell": {
+        "name": "Tumour cell",
+        "body": "A cancer cell with an enlarged, irregular nucleus. It still displays fragments of its proteins on MHC class I, including fragments of mutated proteins. Tumours that carry many mutations tend to offer more antigens for T cells to recognise."
+      },
+      "healthyCell": {
+        "name": "Healthy cell",
+        "body": "A normal tissue cell. It shows only self peptides, so a patrolling T cell finds no match and moves on. This restraint is essential: an immune system that attacked healthy cells would cause autoimmune disease."
+      },
+      "pd1": {
+        "name": "PD-1 receptor",
+        "body": "A checkpoint receptor on activated T cells. When its partner PD-L1 binds, PD-1 sends a signal into the T cell that damps down the activating signal from the T-cell receptor. Another checkpoint, CTLA-4, acts earlier, when T cells are first activated in lymph nodes."
+      },
+      "pdl1": {
+        "name": "PD-L1",
+        "body": "The partner of PD-1. Some healthy cells display it to calm immune reactions and protect tissue. Many tumours display it too, often in response to signals released by the attacking T cells, and so turn a safety mechanism into a shield."
+      },
+      "antibody": {
+        "name": "Checkpoint inhibitor antibody",
+        "body": "A manufactured antibody that binds one checkpoint protein and keeps it from meeting its partner. Pembrolizumab and nivolumab bind PD-1, atezolizumab binds PD-L1, and ipilimumab binds CTLA-4. These medicines are in routine use for several cancers, but they do not work for every patient or every tumour type."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "What does a T-cell receptor recognise?",
+        "a0": "Any cell that is dividing quickly",
+        "a1": "A protein fragment displayed on an MHC molecule",
+        "a2": "The PD-L1 protein on a tumour cell",
+        "why": "The receptor reads fragments presented on MHC. PD-L1 is not what it recognises: PD-L1 is the partner of the brake, PD-1."
+      },
+      "q2": {
+        "q": "How did the T cell destroy the tumour cell?",
+        "a0": "It released perforin and granzymes, which triggered apoptosis in the target",
+        "a1": "It engulfed and digested the whole cell",
+        "a2": "It cut off the cell's blood supply",
+        "why": "Perforin makes pores in the target's membrane and granzymes enter to start the cell's own self-destruct programme."
+      },
+      "q3": {
+        "q": "Why do T cells have checkpoints such as PD-1 at all?",
+        "a0": "To help tumours grow",
+        "a1": "To make T cells divide faster",
+        "a2": "To prevent immune attacks on the body's own healthy tissue",
+        "why": "Checkpoints are normal brakes that limit immune reactions. Tumours exploit them by displaying PD-L1."
+      },
+      "q4": {
+        "q": "What does a checkpoint inhibitor do?",
+        "a0": "It poisons tumour cells directly",
+        "a1": "It blocks PD-1, PD-L1 or CTLA-4 so that T cells are no longer switched off",
+        "a2": "It gives T cells a new receptor for the tumour",
+        "why": "The antibody only removes a brake; the killing is done by the patient's own T cells. Giving T cells a new receptor is a different approach, CAR T-cell therapy."
+      },
+      "q5": {
+        "q": "In the last step, why did the T cells still fail against one tumour cell even with the drug present?",
+        "a0": "The antibody amount was too small",
+        "a1": "The T cells had been used up",
+        "a2": "The tumour cell had stopped displaying MHC, so there was no antigen to recognise",
+        "why": "Checkpoint inhibitors release a brake, but T cells still need to see an antigen on MHC. Losing MHC is one way tumours escape."
+      }
+    },
+    "ui": {
+      "roTumour": "Tumour cells alive",
+      "roKilled": "Tumour cells destroyed",
+      "roActive": "Active T cells",
+      "roBlockade": "Checkpoint blockade (model)",
+      "roInflammation": "Healthy tissue inflammation",
+      "valOfTotal": "{n} / {total}",
+      "valPercent": "{n}%",
+      "btnSendNext": "Send a T cell to the next unchecked cell",
+      "btnMolView": "Molecular view",
+      "btnCellView": "Cell view",
+      "ctlTarget": "Antibody target",
+      "optPd1": "PD-1 (on T cells)",
+      "optPdl1": "PD-L1 (on tumour cells)",
+      "ctlAmount": "Antibody amount (arbitrary units)",
+      "btnRelease": "Release antibodies",
+      "ctlMhcLoss": "Limit 1: a tumour cell loses MHC",
+      "ctlOveractive": "Limit 2: over-active T cells",
+      "optOff": "Off",
+      "optOn": "On",
+      "cmpBefore": "Checkpoint engaged",
+      "cmpAfter": "Checkpoint blocked",
+      "toastNoMatch": "No match: this cell shows only self peptides. The T cell moves on.",
+      "toastMatch": "Match: the receptor fits the tumour antigen. Synapse formed.",
+      "toastKilled": "The tumour cell undergoes apoptosis.",
+      "toastExhausted": "PD-L1 has bound PD-1: the T cell is switched off.",
+      "toastNoActive": "No active T cell is available.",
+      "toastHidden": "No MHC, no antigen: the T cell finds nothing to recognise.",
+      "toastReactivated": "The stop signal is blocked: a T cell is active again.",
+      "toastPartial": "Some T cells are still switched off: not enough antibody has reached them.",
+      "toastReleased": "Antibodies released.",
+      "toastInflamed": "Without their brakes, T cells are irritating healthy cells.",
+      "toastCalm": "With the brakes restored, the inflammation settles.",
+      "capPatrol": "T cells patrol the tissue, reading the fragments each cell displays.",
+      "capBrake": "The surviving tumour cells have kept dividing and now display PD-L1.",
+      "capMol": "Magnified many thousands of times: the contact between a T cell and a tumour cell.",
+      "capInhibitor": "All three T cells have been switched off by PD-L1.",
+      "capFreed": "With the brake covered, the T cell's receptor signal gets through again.",
+      "capLimits": "Two reasons why checkpoint inhibitors do not work for everyone, or without cost.",
+      "lblTcell": "Cytotoxic T cell",
+      "lblTumour": "Tumour cells",
+      "lblHealthy": "Healthy cells",
+      "lblSynapse": "Immune synapse: perforin and granzymes",
+      "lblExhausted": "Switched off",
+      "lblPdl1Cells": "PD-L1 displayed",
+      "lblTMembrane": "T cell membrane",
+      "lblTumourMembrane": "Tumour cell membrane",
+      "lblPd1": "PD-1",
+      "lblPdl1": "PD-L1",
+      "lblTcrMhc": "TCR reading MHC + antigen",
+      "lblStop": "Stop signal",
+      "lblAntibody": "Antibody",
+      "lblHidden": "MHC lost: invisible to T cells",
+      "lblInflamed": "Inflamed healthy tissue"
+    }
+  },
+  "m4": {
+    "summary": "Some cancers depend on one altered signalling molecule, such as a receptor that is stuck in the on position. Targeted drugs are built for that molecule: small inhibitors that occupy the kinase's ATP pocket inside the cell, or antibodies that bind the receptor outside. They only help when the tumour carries the target, and tumours can become resistant, which is why they are tested and re-tested.",
+    "steps": {
+      "signal": {
+        "title": "A growth signal",
+        "text": "Receptor tyrosine kinases such as EGFR span the cell membrane. When a growth factor binds outside, two receptors pair up and their inner kinase domains add phosphate groups to each other, using ATP. That starts a relay inside the cell, RAS to RAF to MEK to ERK, which carries the message to the nucleus: divide. In a healthy cell the signal then switches off again.",
+        "goal": "Inspect the receptor, the growth factor and the kinase domain, then release a growth factor."
+      },
+      "mutation": {
+        "title": "Stuck in the on position",
+        "text": "In some lung cancers the EGFR gene carries a mutation, such as an exon 19 deletion or the change called L858R, that keeps the kinase active with no growth factor bound. The relay then runs without pause and the cell keeps dividing. A tumour that depends on one such altered signal is said to be addicted to it, and that dependence is also a weakness.",
+        "goal": "Switch the receptor to its mutant form and inspect RAS, RAF, MEK and ERK."
+      },
+      "lockKey": {
+        "title": "Lock and key",
+        "text": "A targeted drug is shaped for one molecule. Three candidates are waiting outside the cell, each built for a different target. Only a drug whose target is actually present in this tumour can help, which is why tumours are tested for biomarkers before a targeted drug is chosen.",
+        "goal": "Inspect the candidates, then dock the one that fits this receptor's ATP pocket."
+      },
+      "antibody": {
+        "title": "Outside or inside",
+        "text": "This is a different tumour: its HER2 gene has been copied many times, so the membrane is crowded with HER2 receptors that pair up and signal without any growth factor. An antibody is too large to enter the cell: it binds the receptor from outside, weakens its signal and flags the cell for immune cells. A small kinase inhibitor instead slips inside and blocks the ATP pocket.",
+        "goal": "Try the antibody and the kinase inhibitor, and use the slider to compare signalling before and after."
+      },
+      "resistance": {
+        "title": "Resistance",
+        "text": "Back in the EGFR-mutant tumour, under continued treatment. A tumour is a population of billions of cells, and a few may carry, or acquire, a further change. One well-known example, T790M, alters the ATP pocket so that first-generation inhibitors no longer block it. Cells with it survive and regrow, so the tumour is tested again and the treatment may be changed. Resistance remains a central limit of targeted therapy.",
+        "goal": "Watch the resistant cells emerge, re-test the tumour, then switch to the next-generation inhibitor."
+      }
+    },
+    "info": {
+      "receptor": {
+        "name": "EGFR, a receptor tyrosine kinase",
+        "body": "The epidermal growth factor receptor has a part outside the cell that binds growth factors, a single segment crossing the membrane, and a kinase domain inside. On its own it is inactive. When two receptors pair up, their kinase domains switch each other on. HER2 is a close relative in the same family."
+      },
+      "ligand": {
+        "name": "Growth factor (ligand)",
+        "body": "A small signalling protein, such as epidermal growth factor, released by nearby cells. It fits the outer part of the receptor and changes its shape so that two receptors can pair. In healthy tissue growth factors are released only when new cells are needed, for instance to heal a wound."
+      },
+      "kinase": {
+        "name": "Kinase domain and ATP pocket",
+        "body": "A kinase is an enzyme that moves a phosphate group from ATP onto a protein, here onto tyrosine amino acids of the partner receptor. ATP sits in a cleft between the two lobes of the domain, the ATP pocket. Without ATP in the pocket the kinase cannot send its signal, which makes the pocket a drug target."
+      },
+      "ras": {
+        "name": "RAS",
+        "body": "A small switch protein attached to the inner face of the membrane. An active receptor, through adaptor proteins, flips RAS into its on state. RAS genes are themselves among the most frequently mutated genes in human cancers. Drawn here as a simple relay; the real network has many more members and branches."
+      },
+      "raf": {
+        "name": "RAF",
+        "body": "A kinase switched on by active RAS. RAF phosphorylates the next kinase in the chain, MEK. One member of the family, BRAF, is mutated in many melanomas, and BRAF inhibitors are an established targeted therapy for tumours that carry such a mutation."
+      },
+      "mek": {
+        "name": "MEK",
+        "body": "The kinase in the middle of the relay. It is activated by RAF and in turn phosphorylates ERK. Because each active kinase can activate many copies of the next one, the signal grows stronger as it travels."
+      },
+      "erk": {
+        "name": "ERK",
+        "body": "The last kinase of this relay. Active ERK moves into the nucleus and switches on proteins that control genes for growth and division. When the relay never stops, neither does the instruction to divide."
+      },
+      "tki": {
+        "name": "Candidate C: EGFR kinase inhibitor",
+        "body": "A small molecule that crosses the membrane and occupies the ATP pocket of the EGFR kinase, so ATP cannot bind and the signal stops. Gefitinib, erlotinib and the newer osimertinib are drugs of this kind, used for lung cancers that carry an activating EGFR mutation. Normal skin and gut cells also rely on EGFR, which is why a rash and diarrhoea are common side effects."
+      },
+      "wrongDrug": {
+        "name": "Candidate B: BCR-ABL kinase inhibitor",
+        "body": "A small molecule shaped for the ATP pocket of a different kinase, BCR-ABL, the fused protein that drives chronic myeloid leukaemia. Imatinib, the first drug of this kind, changed the treatment of that disease. It does not fit the EGFR kinase, so it does nothing useful for this tumour."
+      },
+      "antibody": {
+        "name": "Candidate A: antibody against HER2",
+        "body": "A manufactured antibody that binds the outer part of the HER2 receptor. Trastuzumab is the best-known example, used for breast and stomach cancers with many extra copies of HER2; a related antibody, pertuzumab, covers the part of HER2 used for pairing. Its stem also acts as a flag that immune cells such as natural killer cells can recognise. It has nothing to bind on a cell without HER2."
+      },
+      "her2": {
+        "name": "HER2 receptor",
+        "body": "A relative of EGFR with no growth factor of its own: it is always ready to pair. A normal cell carries few copies. In some breast and stomach cancers the HER2 gene is amplified, present in many extra copies, so the crowded receptors pair up and signal constantly. Tumours are tested for HER2 before a HER2-targeted drug is used."
+      },
+      "population": {
+        "name": "Tumour cell population",
+        "body": "Each dot stands for many tumour cells. Pale cells are sensitive to the first inhibitor; golden cells carry a change that makes them resistant. The numbers and speeds are a teaching model: in patients this process usually takes months or longer and varies widely."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "In a healthy cell, what switches the EGFR signal on?",
+        "a0": "A growth factor binds, and two receptors pair up",
+        "a1": "ATP binds to the outside of the receptor",
+        "a2": "The nucleus sends ERK to the membrane",
+        "why": "The growth factor lets two receptors pair, their kinase domains activate each other, and the relay RAS, RAF, MEK, ERK carries the signal inward."
+      },
+      "q2": {
+        "q": "Where does a small-molecule kinase inhibitor such as the one you docked act?",
+        "a0": "On the growth factor, before it reaches the cell",
+        "a1": "On the outer part of the receptor",
+        "a2": "In the ATP pocket of the kinase domain, inside the cell",
+        "why": "It is small enough to cross the membrane and takes the place of ATP, so the kinase can no longer pass on the signal."
+      },
+      "q3": {
+        "q": "Why did the HER2 antibody do nothing for the EGFR-mutant cell?",
+        "a0": "Antibodies are too weak to affect cancer cells",
+        "a1": "Its target, HER2, was not what drove that tumour",
+        "a2": "It could not find the nucleus",
+        "why": "A targeted drug helps only if the tumour carries its target. That is why biomarker testing comes before the choice of drug."
+      },
+      "q4": {
+        "q": "How does an antibody such as trastuzumab differ from a kinase inhibitor?",
+        "a0": "It enters the cell and cuts the DNA",
+        "a1": "It binds the receptor outside the cell and can flag the cell for immune attack",
+        "a2": "It occupies the ATP pocket more tightly",
+        "why": "Antibodies are large proteins that stay outside the cell. Small-molecule inhibitors act inside, at the kinase."
+      },
+      "q5": {
+        "q": "In the last step the first inhibitor stopped working. What happened?",
+        "a0": "The drug was used up",
+        "a1": "The healthy cells absorbed it",
+        "a2": "Cells with a changed ATP pocket survived and multiplied",
+        "why": "Treatment removes the sensitive cells, and cells carrying a resistance change, such as T790M, take over. Re-testing shows which drug, if any, still fits."
+      }
+    },
+    "ui": {
+      "roSignal": "Signal reaching the nucleus",
+      "roDivisions": "Cell divisions triggered",
+      "roSensitive": "Sensitive tumour cells (model)",
+      "roResistant": "Resistant tumour cells (model)",
+      "valPercent": "{n}%",
+      "btnLigand": "Release a growth factor",
+      "ctlReceptor": "EGFR gene",
+      "optNormal": "Normal",
+      "optMutant": "Mutant (always on)",
+      "btnDockA": "Dock candidate A",
+      "btnDockB": "Dock candidate B",
+      "btnDockC": "Dock candidate C",
+      "ctlTreatment": "Treatment",
+      "optNone": "None",
+      "optAntibody": "Antibody (outside)",
+      "optInhibitor": "Kinase inhibitor (inside)",
+      "cmpBefore": "Untreated",
+      "cmpAfter": "Treated",
+      "btnRetest": "Re-test the tumour",
+      "btnNextGen": "Switch to the next-generation inhibitor",
+      "toastBound": "Growth factor bound: the receptors pair up and the relay fires.",
+      "toastOff": "The growth factor has left and the signal has switched off.",
+      "toastMutant": "Mutant receptor: signalling with no growth factor bound.",
+      "toastNormal": "Normal receptor: silent until a growth factor arrives.",
+      "toastNoTarget": "No HER2 on this cell: the antibody finds nothing to bind.",
+      "toastNoFit": "Wrong shape: this inhibitor does not fit the EGFR pocket.",
+      "toastFit": "It fits. ATP is shut out of the pocket and the relay falls silent.",
+      "toastAntibody": "Antibodies bound outside: the signal weakens and the cell is flagged.",
+      "toastInhibitor": "Inhibitors in the ATP pockets: the kinases stop signalling.",
+      "toastUntreated": "Untreated: the crowded HER2 receptors signal constantly.",
+      "toastResistant": "The inhibitor no longer blocks the changed pocket. The signal is back.",
+      "toastRetest": "The new test finds a further change in the EGFR pocket: T790M.",
+      "toastNextGen": "The next-generation inhibitor holds on despite the changed pocket.",
+      "capSignal": "The outside of a cell, at the scale of single molecules.",
+      "capMutant": "No growth factor, yet the relay keeps firing.",
+      "capLock": "Three drugs, three different targets. Which one belongs to this tumour?",
+      "capHer2": "A different tumour: far too many HER2 receptors.",
+      "capResist": "Treatment continues. Watch the cell population on the right.",
+      "capEmerged": "A resistant sub-clone has taken over.",
+      "capResidual": "The tumour shrinks again, but a few cells persist, and new resistance can arise.",
+      "lblOutside": "Outside the cell",
+      "lblInside": "Inside the cell",
+      "lblNucleus": "Nucleus: divide",
+      "lblCell": "The whole cell",
+      "lblNoLigand": "No growth factor bound",
+      "lblAtp": "ATP in the pocket",
+      "lblA": "Candidate A",
+      "lblB": "Candidate B",
+      "lblC": "Candidate C",
+      "lblFlag": "Flag for immune cells",
+      "lblNk": "Natural killer cell",
+      "lblPocket": "Changed pocket (T790M)",
+      "lblPopulation": "Tumour cell population"
+    }
+  },
+  "m5": {
+    "summary": "Chemotherapy drugs travel in the blood and mainly kill cells that are dividing: they damage DNA, cut off the building blocks needed to copy it, or wreck the spindle that separates the chromosomes. That is why fast-renewing healthy tissues are hit too, why treatment comes in cycles with time to recover, and why resting or resistant cancer cells can survive and regrow.",
+    "steps": {
+      "cycle": {
+        "title": "The cell cycle",
+        "text": "Before a cell divides it passes through four phases. In G1 it grows; in S it copies all of its DNA; in G2 it prepares; in M (mitosis) a spindle of microtubules pulls the two copies apart and the cell splits in two. Checkpoints pause the cycle if something is wrong. Most chemotherapy works by breaking one of these steps.",
+        "goal": "Hold the cycle at different phases and inspect the DNA being copied, the spindle and a checkpoint."
+      },
+      "mechanisms": {
+        "title": "Three ways to break a division",
+        "text": "Chemotherapy drugs are cytotoxic: they kill cells, mainly those that are dividing. Alkylating and platinum drugs bond to DNA and cross-link it. Antimetabolites cut off the building blocks needed to copy DNA in S phase. Taxanes and vinca alkaloids disable the spindle in M phase. A cell that cannot finish dividing usually destroys itself by apoptosis.",
+        "goal": "Apply each of the three drug classes to a dividing cell and watch where its cycle breaks."
+      },
+      "systemic": {
+        "title": "A drug that goes everywhere",
+        "text": "Chemotherapy is usually a systemic treatment: the drug travels in the blood and reaches almost every tissue. It cannot tell a cancer cell from a healthy one; it mostly hits whichever cells are dividing. Here are a tumour, where many cells are cycling, bone marrow, which constantly makes new blood cells, and muscle, where cells rarely divide.",
+        "goal": "Give one infusion and compare what happens in the three tissues."
+      },
+      "cycles": {
+        "title": "Treatment in cycles",
+        "text": "Because healthy tissues are hit too, chemotherapy is given in cycles: a treatment, then a pause that lets bone marrow and other tissues recover. Healthy tissue usually recovers faster and more completely than the tumour, so each cycle can leave the tumour smaller. In this simplified model you decide when to give an infusion and when to wait. All numbers are arbitrary units, not real doses or schedules.",
+        "goal": "Combine infusions and waiting to bring the tumour below its target line. Try to keep the marrow above its safety line."
+      },
+      "limits": {
+        "title": "What survives",
+        "text": "Chemotherapy can cure some cancers, but often it does not kill every cancer cell. Cells that are resting rather than dividing are largely spared, and some cells are resistant, for example because they pump the drug out or repair the damage. Survivors can regrow the tumour. This is one reason doctors combine drugs that act in different ways and repeat the cycles, and why chemotherapy does not work equally well for every cancer.",
+        "goal": "Inspect a resting cell and a resistant cell, then let time pass and watch what grows back."
+      }
+    },
+    "info": {
+      "cycleCell": {
+        "name": "Dividing cell",
+        "body": "A cell on its way to dividing in two. It passes through G1 (growth), S (DNA copying), G2 (preparation) and M (mitosis) in a fixed order. In adult tissues most cells divide rarely or not at all; in a tumour many cells keep cycling."
+      },
+      "replication": {
+        "name": "DNA replication (S phase)",
+        "body": "During S phase the cell copies its entire DNA, billions of base pairs, so that each daughter cell receives a full set. The copying machinery needs a steady supply of nucleotides, the building blocks of DNA. Antimetabolites such as 5-fluorouracil and methotrexate block the making of these building blocks, and copying stalls."
+      },
+      "spindle": {
+        "name": "Mitotic spindle",
+        "body": "A machine built of microtubules, thin protein tubes that constantly grow and shrink. In mitosis the spindle attaches to the duplicated chromosomes and pulls one copy to each side. Taxanes such as paclitaxel freeze microtubules so that they cannot shrink; vinca alkaloids such as vincristine stop them from assembling. Either way the chromosomes cannot be separated."
+      },
+      "checkpoint": {
+        "name": "Cell-cycle checkpoint",
+        "body": "A control point where the cell checks its own state before moving on. Is the DNA undamaged? Is it fully copied? Is every chromosome attached to the spindle? If not, the cycle pauses for repair. If the problem cannot be fixed, the cell may trigger apoptosis, its built-in self-destruct programme."
+      },
+      "adduct": {
+        "name": "DNA cross-link",
+        "body": "Alkylating agents such as cyclophosphamide and platinum drugs such as cisplatin attach chemical groups to DNA bases. They can tie the two strands together or tie neighbouring bases on one strand, so the helix cannot be opened and copied properly. Topoisomerase inhibitors such as doxorubicin and etoposide harm DNA in another way: they jam an enzyme that cuts and rejoins DNA, leaving breaks."
+      },
+      "vessel": {
+        "name": "Drug in the bloodstream",
+        "body": "Most chemotherapy is given into a vein or as tablets and is then carried by the blood through the whole body. This is what systemic means. It lets the drug reach cancer cells wherever they are, including cells that have spread, but it also exposes healthy tissues."
+      },
+      "marrow": {
+        "name": "Bone marrow",
+        "body": "The soft tissue inside bones where blood cells are made. Its cells divide constantly, so chemotherapy often lowers blood counts for a while: fewer white cells mean a higher risk of infection, fewer red cells cause tiredness, fewer platelets make bleeding easier. Hair follicles and the lining of the mouth and gut renew quickly too, which is why hair loss, mouth sores and nausea are common side effects. These tissues usually recover after treatment."
+      },
+      "quietTissue": {
+        "name": "Slowly renewing tissue",
+        "body": "Mature muscle cells almost never divide, so a drug that strikes dividing cells leaves most of them unharmed. This is a general pattern, not a guarantee: some chemotherapy drugs can still damage particular organs, such as the heart or the nerves, in other ways."
+      },
+      "quiescent": {
+        "name": "Resting cancer cell",
+        "body": "Not every cell in a tumour is dividing at a given moment. Some sit in a resting state called G0, often in regions short of oxygen and nutrients. Drugs that strike DNA copying or mitosis largely miss them. If such a cell later re-enters the cycle it can seed regrowth, which is one reason treatment is repeated over several cycles."
+      },
+      "resistant": {
+        "name": "Resistant cancer cell",
+        "body": "Cancer cells differ from one another, and some carry changes that protect them from a drug: pumps in the membrane that push the drug out (drawn here as studs on the surface), stronger DNA repair, or a broken self-destruct programme. Treatment removes the sensitive cells and leaves these behind, so the regrown tumour may respond less well. Combining drugs with different mechanisms makes it less likely that one cell resists them all."
+      }
+    },
+    "quiz": {
+      "dividing": {
+        "q": "Why does chemotherapy affect bone marrow and hair follicles more than muscle?",
+        "a0": "Because the blood carries the drug only to those tissues.",
+        "a1": "Because their cells divide often, and the drugs mainly hit dividing cells.",
+        "a2": "Because those tissues contain hidden cancer cells.",
+        "why": "The drug reaches nearly every tissue. What decides the damage is how many cells are dividing, and marrow and hair follicles renew constantly."
+      },
+      "taxane": {
+        "q": "You applied a taxane or vinca drug to the dividing cell. Where did its cycle break?",
+        "a0": "In M phase: the spindle could not pull the chromosomes apart.",
+        "a1": "In S phase: there were no building blocks for new DNA.",
+        "a2": "In G1: the cell could not grow.",
+        "why": "Taxanes and vinca alkaloids act on microtubules, which form the mitotic spindle. Without a working spindle, mitosis cannot be completed."
+      },
+      "pauses": {
+        "q": "Why is chemotherapy given in cycles with pauses in between?",
+        "a0": "Because the drug only works on the first day.",
+        "a1": "Because tumour cells divide only during the pauses.",
+        "a2": "So that healthy tissues such as bone marrow can recover before the next treatment.",
+        "why": "Healthy fast-renewing tissues are damaged too. The pauses give them time to recover, and they usually recover better than the tumour does."
+      },
+      "survivors": {
+        "q": "After several cycles a few tumour cells were left. What explains this best?",
+        "a0": "The drug never reached the tumour.",
+        "a1": "They were resting or resistant, so the drug missed them or could not kill them.",
+        "a2": "Chemotherapy turns cancer cells into healthy cells.",
+        "why": "Cells that are not dividing are largely spared, and resistant cells withstand the drug. These survivors can regrow the tumour."
+      },
+      "antimetabolite": {
+        "q": "What does an antimetabolite such as 5-fluorouracil do?",
+        "a0": "It ties the two strands of DNA together.",
+        "a1": "It freezes the mitotic spindle.",
+        "a2": "It cuts off the supply of DNA building blocks, so copying stalls in S phase.",
+        "why": "Antimetabolites block the making of nucleotides or take their place. Either way the cell cannot copy its DNA properly."
+      }
+    },
+    "ui": {
+      "phase_g1": "G1: growth",
+      "phase_s": "S: DNA copying",
+      "phase_g2": "G2: preparation",
+      "phase_m": "M: mitosis",
+      "lens": "Inside the nucleus (magnified)",
+      "hold": "Cell cycle",
+      "hold_run": "Run",
+      "hold_g1": "G1",
+      "hold_s": "S",
+      "hold_g2": "G2",
+      "hold_m": "M",
+      "r_phase": "Phase",
+      "r_divisions": "Divisions completed",
+      "cap_cycle": "Hold the cycle at any phase to look closely. The view on the right is a magnified look inside the nucleus.",
+      "r_state": "Cell state",
+      "state_cycling": "Cycling",
+      "state_arrest": "Arrested",
+      "state_apoptosis": "Apoptosis",
+      "r_tried": "Drug classes tried",
+      "of": "{n} of {total}",
+      "cap_alkyl": "An alkylating or platinum drug bonds to the DNA and cross-links it. Watch what happens when the cell tries to copy it in S phase.",
+      "cap_antimet": "An antimetabolite cuts off the supply of DNA building blocks. Watch the copying in S phase.",
+      "cap_mitotic": "A taxane or vinca alkaloid acts on microtubules. Watch the spindle when the cell reaches M phase.",
+      "arrest_alkyl": "Stalled: DNA cross-linked",
+      "arrest_antimet": "Stalled: no DNA building blocks",
+      "arrest_mitotic": "Stalled: spindle disabled",
+      "toast_tried": "Mechanism observed.",
+      "lbl_tumour": "Tumour",
+      "lbl_marrow": "Bone marrow",
+      "lbl_muscle": "Muscle",
+      "lbl_vessel": "Blood vessel",
+      "infuse_once": "Give one infusion",
+      "reset_tissues": "Reset the tissues",
+      "r_tumour_cells": "Tumour cells",
+      "r_marrow_cells": "Marrow cells",
+      "r_muscle_cells": "Muscle cells",
+      "cap_legend": "Bright cells are dividing; dim cells are resting.",
+      "cap_systemic": "The drug reached all three tissues. The dividing cells are the ones that die, wherever they are.",
+      "chart_title": "Tumour and marrow over time",
+      "chart_tumour": "Tumour",
+      "chart_marrow": "Marrow reserve",
+      "chart_safe": "Marrow safety line",
+      "chart_target": "Tumour target",
+      "chart_note": "A teaching model in arbitrary units, not a real dose or schedule.",
+      "infuse": "Give an infusion",
+      "restart": "Restart the model",
+      "r_tumour": "Tumour",
+      "r_marrow": "Marrow reserve",
+      "r_status": "Status",
+      "status_ready": "Ready",
+      "status_crash": "Paused: marrow recovering",
+      "status_won": "Target reached",
+      "r_infusions": "Infusions given",
+      "r_time": "Model time",
+      "toast_unsafe": "The marrow fell below its safety line.",
+      "toast_recovered": "The marrow has recovered: treatment can continue.",
+      "cap_crash": "The marrow reserve has fallen dangerously low. In a person this would mean a high risk of infection. Treatment pauses until the marrow recovers.",
+      "cap_won": "The tumour is below its target, but the marrow fell under its safety line on the way. Restart the model to look for a gentler rhythm.",
+      "cap_won_safe": "The tumour is below its target and the marrow never fell under its safety line: each pause was long enough for healthy tissue to recover.",
+      "lbl_quiescent": "Resting cell",
+      "lbl_resistant": "Resistant cell",
+      "cmp_before": "Before treatment",
+      "cmp_after": "After several cycles",
+      "regrow": "Let time pass",
+      "r_resistant": "Resistant cells",
+      "cap_limits": "After several cycles a few tumour cells are left. Drag the slider to compare with the tumour before treatment.",
+      "cap_regrow": "The survivors divide again. Many of the new cells descend from resistant cells, so the same drug may now work less well.",
+      "apply_alkyl": "Apply an alkylating / platinum drug",
+      "apply_antimet": "Apply an antimetabolite",
+      "apply_mitotic": "Apply a taxane / vinca drug",
+      "wait": "Wait and let tissues recover",
+      "status_busy": "Time passing",
+      "cap_cycles": "Each infusion hits the tumour and the marrow. Waiting lets both recover, the marrow faster than the tumour."
+    }
+  },
+  "m6": {
+    "summary": "Radiotherapy aims high-energy radiation at a tumour to break the DNA of its cells, mostly through free radicals made from water. It is a local treatment: beams from several directions overlap on the target, and the dose is split into many small fractions so that healthy tissue can repair in between. Oxygen-poor parts of a tumour are harder to kill, and side effects arise in the area that is treated.",
+    "steps": {
+      "photon": {
+        "title": "Radiation meets DNA",
+        "text": "Radiotherapy uses ionising radiation, most often high-energy X-ray photons from a machine called a linear accelerator. As the radiation passes through a cell it knocks electrons out of molecules. Sometimes this hits DNA directly; more often it splits water into highly reactive free radicals, which attack the DNA next to them. The result is breaks in one or both strands of the helix.",
+        "goal": "Fire at least three pulses, then inspect the beam, the water molecules and both kinds of strand break."
+      },
+      "repair": {
+        "title": "The repair race",
+        "text": "Cells repair DNA all the time. A single-strand break is usually mended quickly, using the intact strand as a template. A double-strand break is far more dangerous. Healthy cells generally repair better than many cancer cells, whose repair systems are often faulty. A cell left with unrepaired double-strand breaks dies when it next tries to divide, or destroys itself by apoptosis.",
+        "goal": "Fire the same dose at both cells, watch the repair, then let both cells try to divide."
+      },
+      "fractions": {
+        "title": "Many small doses",
+        "text": "The total radiation dose is usually not given at once. It is split into many small fractions spread over days or weeks. Between fractions healthy tissue repairs much of its damage, while many tumours recover less well, so the difference adds up with every fraction. In this simplified model the dose is in arbitrary units, and only the cells inside the beam are affected.",
+        "goal": "Deliver the same total dose as one large dose and as eight small fractions, and compare who survives."
+      },
+      "plan": {
+        "title": "Planning the beams",
+        "text": "Radiotherapy is planned on a 3D scan, usually CT. The team outlines the tumour with a safety margin and the sensitive organs nearby, called organs at risk. Beams are aimed from several angles so that they overlap on the tumour: the target adds up to a high dose while each path through healthy tissue receives only part of it. Techniques such as 3D-conformal radiotherapy and IMRT also shape each beam to the target. The dose here is in arbitrary units.",
+        "goal": "Set up to three beams so the tumour reaches its target dose while the organ at risk stays under its limit, then deliver the plan."
+      },
+      "oxygen": {
+        "title": "Limits: oxygen and place",
+        "text": "Oxygen makes radiation damage harder to undo: it reacts with the damaged DNA and makes the damage permanent. Parts of a tumour that are short of oxygen (hypoxic) are therefore more resistant. Radiotherapy is also a local treatment. It acts only where the beams go, so it cannot reach cancer cells elsewhere in the body, and its side effects, such as sore skin, depend on the area treated. Tiredness is common as well.",
+        "goal": "Deliver the course to a well-oxygenated tumour and to one with a hypoxic core, and compare the survivors."
+      }
+    },
+    "info": {
+      "beam": {
+        "name": "Photon beam",
+        "body": "A stream of high-energy X-ray photons made by a linear accelerator outside the body. Radiotherapy can also use protons or electrons, and in brachytherapy a small radioactive source is placed inside or next to the tumour. In every case the aim is the same: to deposit energy in the cells of the tumour. Real radiation cannot be seen or felt; the glow here is only a visual aid."
+      },
+      "radical": {
+        "name": "Water and free radicals",
+        "body": "Cells are mostly water. When radiation ionises a water molecule, the fragments include the hydroxyl radical, a molecule with an unpaired electron that reacts with almost anything it touches. It exists for a tiny fraction of a second and travels only a few nanometres, so only radicals formed right next to DNA can damage it. This indirect route causes most of the DNA damage done by X-rays."
+      },
+      "ssb": {
+        "name": "Single-strand break",
+        "body": "A cut in one of the two strands of the helix. The opposite strand still holds the molecule together and serves as a template, so repair enzymes usually fix the break quickly and accurately. Radiation causes many more single-strand breaks than double-strand breaks."
+      },
+      "dsb": {
+        "name": "Double-strand break",
+        "body": "Both strands are cut at nearly the same place, so the helix falls into two pieces. This is the most dangerous damage radiation does: repair is slower, can go wrong, and sometimes fails. A cell that enters division with broken chromosomes often cannot share them out correctly and dies, an outcome called mitotic catastrophe."
+      },
+      "repairEnzyme": {
+        "name": "DNA repair proteins",
+        "body": "Teams of proteins patrol the DNA, detect breaks, and rejoin or rebuild the damaged stretch. Healthy cells also pause their cycle at checkpoints to give repair more time. Many cancer cells have lost parts of this system. That helped them to collect mutations, but it also leaves them more vulnerable to radiation."
+      },
+      "target": {
+        "name": "Target volume",
+        "body": "The region planned to receive the full dose: the visible tumour plus a margin around it. The margin allows for cancer cells that may have spread just beyond what the scan shows, and for small movements of the body, such as breathing, between and during treatments."
+      },
+      "oar": {
+        "name": "Organ at risk",
+        "body": "A sensitive healthy structure close to the target, such as the spinal cord, a lung or the bowel, depending on where the tumour is. Each can tolerate only a certain dose before lasting damage becomes likely. Planners arrange the beams so that these limits are respected."
+      },
+      "linac": {
+        "name": "Linear accelerator",
+        "body": "The machine that makes the beam. It accelerates electrons and fires them into a metal target to produce high-energy X-rays. Its head rotates around the patient, so beams can enter from many angles, and movable metal leaves shape each beam to the outline of the tumour. The beam itself is not felt, though side effects can develop later."
+      },
+      "hypoxic": {
+        "name": "Hypoxic core",
+        "body": "Tumours often outgrow their blood supply, leaving regions with little oxygen. Without oxygen, more of the radical damage to DNA is chemically reversed before it becomes permanent, so these cells need a higher dose to be killed. Between fractions, as outer cells die, oxygen can reach deeper again. This reoxygenation is another benefit of splitting the dose into fractions."
+      }
+    },
+    "quiz": {
+      "indirect": {
+        "q": "How do X-rays most often damage a cell's DNA?",
+        "a0": "They heat the cell until it bursts.",
+        "a1": "They split water into free radicals, which attack the DNA.",
+        "a2": "They make the DNA radioactive.",
+        "why": "Cells are mostly water. Most of the damage is indirect: radiation ionises water, and the hydroxyl radicals formed next to the DNA break its strands."
+      },
+      "doublebreak": {
+        "q": "Why is a double-strand break more dangerous than a single-strand break?",
+        "a0": "No intact strand is left to hold the helix together and guide the repair, so repair is harder and can fail.",
+        "a1": "It gives off more radiation.",
+        "a2": "It can only happen in healthy cells.",
+        "why": "With one strand intact, repair is quick and accurate. When both are cut, the cell may be left with broken chromosomes and die when it tries to divide."
+      },
+      "fractions": {
+        "q": "Why is the total dose split into many small fractions?",
+        "a0": "The machine cannot produce the full dose in one session.",
+        "a1": "Tumour cells are sensitive only on certain days.",
+        "a2": "Healthy tissue repairs between fractions better than many tumours do.",
+        "why": "In the model, the same total dose spared far more healthy cells when it was fractionated, because they repaired between the small doses."
+      },
+      "crossing": {
+        "q": "In the planning step, why did crossing beams succeed where one strong beam could not?",
+        "a0": "Crossing beams cancel each other out in healthy tissue.",
+        "a1": "The doses add up where the beams overlap, on the tumour, while each path through healthy tissue gets a smaller share.",
+        "a2": "Several beams deliver the treatment faster.",
+        "why": "Every beam deposits dose along its whole path. Only where the beams overlap does the dose reach the target level, and that overlap is placed on the tumour."
+      },
+      "oxygen": {
+        "q": "More cells survived in the tumour with a hypoxic core. Why?",
+        "a0": "With little oxygen, radiation damage is more easily undone, so those cells are more resistant.",
+        "a1": "The beam cannot pass through tissue without oxygen.",
+        "a2": "Hypoxic cells have no DNA to damage.",
+        "why": "Oxygen makes the damage to DNA permanent. Where oxygen is scarce, more of the damage is reversed, and a higher dose is needed."
+      }
+    },
+    "ui": {
+      "none": "—",
+      "of": "{n} of {total}",
+      "off": "Off",
+      "deg": "{n}°",
+      "lbl_beam": "X-ray beam",
+      "lbl_water": "Water molecules",
+      "lbl_enzyme": "Repair protein",
+      "lbl_ssb": "Single-strand break",
+      "lbl_dsb": "Double-strand break",
+      "fire": "Fire a pulse",
+      "r_pulses": "Pulses fired",
+      "r_ssb": "Single-strand breaks",
+      "r_dsb": "Double-strand breaks",
+      "cap_photon": "Real radiation is invisible; the glow is a visual aid. Fire a pulse and watch the helix.",
+      "cap_direct": "Direct hit: the radiation ionised the DNA itself.",
+      "cap_indirect": "Indirect hit: the radiation split a water molecule, and the free radical it formed attacked the DNA.",
+      "lbl_healthy": "Healthy cell",
+      "lbl_tumourcell": "Tumour cell",
+      "lbl_repair_full": "Working repair team",
+      "lbl_repair_poor": "Faulty repair",
+      "fire_both": "Fire the same dose at both",
+      "divide": "Let both cells divide",
+      "reset": "Reset",
+      "r_healthy_breaks": "Healthy cell: open breaks",
+      "r_tumour_breaks": "Tumour cell: open breaks",
+      "r_tumour_dsb": "Tumour cell: double-strand breaks",
+      "cap_race": "The same dose, the same breaks. Now the repair proteins go to work.",
+      "cap_fate": "The healthy cell repaired its DNA and divided. The tumour cell entered division with broken chromosomes and died.",
+      "fate_ok": "Divides normally",
+      "fate_dead": "Mitotic catastrophe",
+      "lbl_tumour": "Tumour",
+      "lbl_inbeam": "Healthy tissue in the beam",
+      "lbl_outside": "Outside the beam: unaffected",
+      "r_fraction": "Fraction",
+      "r_tumour_left": "Tumour cells",
+      "r_healthy_left": "Healthy cells in the beam",
+      "r_res_single": "One large dose",
+      "r_res_fractions": "Eight small fractions",
+      "result": "tumour {tumour}, healthy {healthy}",
+      "cap_single_done": "One large dose delivered. Now deliver the same total as eight small fractions.",
+      "cap_fractions_done": "Eight small fractions delivered. Now compare with one large dose.",
+      "cap_fractions_both": "Both schedules destroyed almost all of the tumour cells in this model, but far more healthy cells in the beam survived the small fractions.",
+      "lbl_target": "Tumour and margin",
+      "lbl_oar": "Organ at risk",
+      "beam_pick": "Beam to adjust",
+      "beam1": "Beam 1",
+      "beam2": "Beam 2",
+      "beam3": "Beam 3",
+      "angle": "Beam angle",
+      "intensity": "Beam intensity",
+      "deliver": "Deliver the plan",
+      "suggest": "Show a plan that works",
+      "r_tumour_dose": "Tumour dose",
+      "r_oar_dose": "Organ at risk dose",
+      "r_path_dose": "Hottest healthy path",
+      "r_deliveries": "Deliveries",
+      "dose_min": "{n} (target {target})",
+      "dose_max": "{n} (limit {limit})",
+      "cap_plan": "One beam is set up, and it passes straight through the organ at risk. Change its angle, add more beams, and watch the dose map.",
+      "cap_plan_ok": "Plan delivered: the beams overlap on the tumour, and the organ at risk stays below its limit.",
+      "cap_plan_ok_hot": "Plan delivered. The targets are met, but one path through healthy tissue is quite hot: spreading the dose over more directions would lower it.",
+      "cap_hint": "Hint: a beam that passes through the organ at risk cannot be used. Try beams that enter from above and from below.",
+      "toast_low": "The tumour dose is below its target.",
+      "toast_oar": "The organ at risk is over its limit.",
+      "toast_suggest": "A workable plan: three beams that avoid the organ at risk and overlap on the tumour.",
+      "lbl_field": "Treated area: side effects arise here",
+      "lbl_core": "Hypoxic core",
+      "r_core_cells": "Hypoxic cells",
+      "r_res_oxic": "Survivors, oxygenated",
+      "r_res_hypoxic": "Survivors, hypoxic core",
+      "cap_oxygen": "Only cells inside the beam are affected: radiotherapy is a local treatment.",
+      "cap_oxic_done": "With oxygen throughout, the course destroyed almost all of the tumour cells in this model. Now give the tumour a hypoxic core.",
+      "cap_hypoxic_done": "Cells in the oxygen-poor core survived the same course. Hypoxia is one reason some tumours resist radiotherapy.",
+      "run_single": "Deliver 1 large dose",
+      "run_fractions": "Deliver 8 small fractions",
+      "run_oxic": "Treat a well-oxygenated tumour",
+      "run_hypoxic": "Treat a tumour with a hypoxic core"
+    }
+  },
+  "m7": {
+    "summary": "There is no single cure for cancer, because cancer is not a single disease. Treatment is chosen by a clinical team together with the patient, by matching the options to the cancer type, its stage, its biomarkers and the person's own health and goals, and by re-checking when the tumour changes. Progress comes from that matching, from clinical trials, from earlier detection and from prevention: the World Health Organization notes that a substantial share of cancers could be prevented by avoiding risk factors such as tobacco.",
+    "steps": {
+      "meet": {
+        "title": "A fictional case",
+        "text": "This is a teaching model of a tumour sample from an invented patient, shown as a floating specimen. A diagnosis starts with a biopsy: a small piece of tissue that a pathologist examines to name the cancer type and its grade. Scans then show how far it has spread, which gives the stage. Nothing here describes a real person.",
+        "goal": "Inspect the biopsy core, the pathology finding and the sub-clone."
+      },
+      "biomarkers": {
+        "title": "Run the biomarker panel",
+        "text": "Two tumours that look alike under the microscope can be driven by different molecular faults. Laboratories test the tumour tissue for biomarkers: features such as a gene mutation or a surface protein that help predict which treatments are likely to help. Each test answers one narrow question.",
+        "goal": "Run all three tests and read each result in the report."
+      },
+      "compare": {
+        "title": "Compare strategies",
+        "text": "A tumour board is a meeting of specialists who review a case together. Here are four kinds of strategy it might discuss. Selecting one plays an illustrative model on the specimen: it shows the idea behind each strategy and its limits, not a prediction for any person.",
+        "goal": "Try at least three strategies, and drag the before/after slider."
+      },
+      "fit": {
+        "title": "Fit to this person",
+        "text": "Biomarkers are only part of the picture. The team also weighs how fit the person is, their other illnesses, how well organs such as the kidneys and liver work, and above all what the person wants from treatment. In real care this decision is shared between the clinical team and the patient, following current guidelines and evidence.",
+        "goal": "Pick the strategy whose reasoning best fits these biomarkers and this person."
+      },
+      "second": {
+        "title": "A different tumour, a different answer",
+        "text": "A second invented case: a different cancer type with a different key biomarker. The list of strategies is the same, but the biology is not, so the reasoning changes. This is why no ranking of treatments is true for every cancer.",
+        "goal": "Read Patient B's report, then pick the strategy the biomarkers point to."
+      },
+      "progression": {
+        "title": "When the tumour changes",
+        "text": "Back to Patient A, some time after starting a matched targeted drug. A tumour is a mix of sub-clones, and treatment removes the sensitive ones first. If a sub-clone that can resist the drug survives, it may grow back, which is why tumours are often tested again when they progress.",
+        "goal": "Let time pass, run both re-tests and inspect the resistant sub-clone."
+      }
+    },
+    "info": {
+      "biopsy": {
+        "name": "Biopsy core",
+        "body": "A biopsy removes a small sample of the suspected tumour, often with a hollow needle guided by a scan. It is the standard way to confirm that a growth is cancer. The sample is small, so it may not capture every sub-clone in the tumour."
+      },
+      "pathology": {
+        "name": "Pathology finding",
+        "body": "A pathologist looks at thin, stained slices of the sample under a microscope. The shape and arrangement of the cells, such as large, irregular nuclei, show which tissue the cancer started in and its grade: how abnormal the cells look. The cancer type sets the starting point for every later decision."
+      },
+      "subclone": {
+        "name": "Sub-clone",
+        "body": "Cancer cells keep acquiring new mutations as they divide, so one tumour becomes a patchwork of related groups called sub-clones. This is tumour heterogeneity. The colours here are a teaching aid: real sub-clones look the same and are told apart by their DNA."
+      },
+      "vessel": {
+        "name": "Blood vessel",
+        "body": "Tumours need a blood supply, and blood is also how many drugs reach them. Dying tumour cells release fragments of their DNA into the blood, which is what a liquid biopsy looks for. Cancer cells that enter vessels can travel and seed metastases, which is the M in TNM staging."
+      },
+      "tcell": {
+        "name": "T cell",
+        "body": "T cells are immune cells that can recognise and kill cancer cells. Tumours often switch them off through checkpoint signals such as PD-L1 binding PD-1. How many T cells are present, and how visible the tumour is to them, helps explain why immunotherapy works well in some tumours and poorly in others."
+      },
+      "dna": {
+        "name": "Driver mutation",
+        "body": "Sequencing reads the tumour's DNA to find driver mutations: changes that push the cell to grow. In some non-small-cell lung cancers the EGFR gene is mutated so that its growth signal is stuck on. Such tumours often respond to EGFR inhibitors such as osimertinib, which is why this test is routine for this cancer type."
+      },
+      "pdl1": {
+        "name": "PD-L1 staining",
+        "body": "PD-L1 is a protein some tumour cells display to switch off T cells. A stain shows what fraction of the cells carry it. Higher PD-L1 makes benefit from PD-1 or PD-L1 inhibitors more likely in several cancers, but it is an imperfect guide: some people with low PD-L1 respond and some with high PD-L1 do not."
+      },
+      "healthy": {
+        "name": "Healthy tissue",
+        "body": "Every treatment also touches healthy cells, and each kind has its own typical side effects. Chemotherapy affects fast-dividing healthy cells, targeted drugs affect healthy cells that use the same signal, and checkpoint inhibitors can let the immune system inflame healthy organs. The glow here is a simple stress indicator, not a measurement."
+      },
+      "resistant": {
+        "name": "Resistant sub-clone",
+        "body": "These cells carry a change that lets them grow despite the drug. Known examples for EGFR inhibitors include a second mutation in EGFR that alters the drug's binding site, or extra copies of another receptor gene such as MET that provide a bypass signal. The drug does not create such cells so much as select them: the sensitive cells die and the resistant ones are left with room to grow."
+      },
+      "ctdna": {
+        "name": "Circulating tumour DNA",
+        "body": "A liquid biopsy is a blood test for fragments of tumour DNA. It is in established use for some purposes, such as looking for EGFR mutations in lung cancer when tissue is hard to obtain. Other uses, such as finding cancers early or tracking tiny amounts of remaining disease, are mostly still being studied. A negative result can miss a change, so a tissue biopsy may still be needed."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Why is tumour tissue tested for biomarkers before a treatment is chosen?",
+        "a0": "To find out which patient deserves the newest drug.",
+        "a1": "Because a biomarker can show which treatments are likely, or unlikely, to help that tumour.",
+        "a2": "Because the tests themselves shrink the tumour.",
+        "why": "A biomarker such as an EGFR mutation or MSI-high status helps predict benefit from a specific treatment. It guides the choice; it does not guarantee the result."
+      },
+      "q2": {
+        "q": "The same checkpoint inhibitor strategy ranked low for Patient A and high for Patient B. Why?",
+        "a0": "The two tumours have different biology: one is driven by an EGFR mutation with low PD-L1, the other is MSI-high.",
+        "a1": "Patient B is younger, and immunotherapy only works in younger people.",
+        "a2": "Checkpoint inhibitors only work in the bowel.",
+        "why": "MSI-high tumours carry many mutations and tend to be more visible to T cells, while EGFR-driven lung cancers have generally responded less well to checkpoint inhibitors given alone. The biology, not a fixed ranking, drives the reasoning."
+      },
+      "q3": {
+        "q": "Patient B's bowel cancer has a KRAS mutation. What does that predict?",
+        "a0": "That chemotherapy cannot work.",
+        "a1": "That the cancer is not really cancer.",
+        "a2": "That antibodies blocking the EGFR receptor are not expected to help.",
+        "why": "KRAS sits below EGFR in the growth pathway. If KRAS is stuck on, blocking the receptor above it does not stop the signal, so the test spares the patient a treatment with side effects and no expected benefit."
+      },
+      "q4": {
+        "q": "Patient A's tumour grew back during targeted therapy. Why is it tested again?",
+        "a0": "The first test was probably a laboratory mistake.",
+        "a1": "A resistant sub-clone may now dominate, and its biology can point to different options.",
+        "a2": "Because re-testing makes the first drug work again.",
+        "why": "Tumours are mixtures of sub-clones and keep evolving. Treatment removes the sensitive cells, so the tumour that returns can differ from the one first tested."
+      },
+      "q5": {
+        "q": "Which statement about an experimental drug in a clinical trial is accurate?",
+        "a0": "It has not yet been proven to work; the trial exists to find out.",
+        "a1": "It is always better than standard treatment because it is newer.",
+        "a2": "It is only offered when nothing else can be done.",
+        "why": "Trials are how treatments are tested fairly and how today's standards were established. A drug under study may turn out better, the same or worse, and trials can be an option at many points in care."
+      }
+    },
+    "ui": {
+      "fictional": "Fictional case · teaching model",
+      "notAdvice": "Not medical advice. Real decisions are made by a clinical team together with the patient, following current guidelines and evidence.",
+      "patientA": "Patient A, 61",
+      "patientB": "Patient B, 47",
+      "rowType": "Cancer type",
+      "rowStage": "Stage",
+      "rowGoal": "Goal of care",
+      "typeA": "Non-small-cell lung cancer (adenocarcinoma)",
+      "stageA": "Stage IV: spread to a distant site",
+      "goalA": "Control the cancer and keep life as good as possible; palliative care for symptoms runs alongside. Palliative care is active care, not giving up.",
+      "typeB": "Bowel (colorectal) cancer",
+      "stageB": "Stage IV: spread to a distant site",
+      "goalB": "Control the cancer and relieve symptoms",
+      "tnmTitle": "How staging works",
+      "tnmT": "T: how large the main tumour is and how far it has grown into nearby tissue.",
+      "tnmN": "N: whether cancer has reached nearby lymph nodes.",
+      "tnmM": "M: whether it has spread (metastasised) to distant parts of the body.",
+      "tnmStage": "Together these give a stage from I (small, local) to IV (distant spread). The stage shapes the goal: cure, long-term control, or relief of symptoms.",
+      "reportTitle": "Biomarker report",
+      "pending": "Not tested yet",
+      "running": "Analysing…",
+      "testEgfr": "Sequence EGFR",
+      "testAlk": "Test for ALK rearrangement",
+      "testPdl1": "Stain for PD-L1",
+      "nameEgfr": "EGFR gene",
+      "nameAlk": "ALK gene",
+      "namePdl1": "PD-L1 protein",
+      "resEgfr": "Activating mutation found",
+      "resAlk": "No rearrangement found",
+      "resPdl1": "Low expression",
+      "meanEgfr": "The growth signal from EGFR is stuck on. EGFR inhibitors are designed for exactly this target.",
+      "meanAlk": "ALK inhibitors are matched to a rearranged ALK gene. Without it, they are not expected to help.",
+      "meanPdl1": "Few cells display PD-L1, so benefit from a PD-1 or PD-L1 inhibitor alone is less likely, though not ruled out.",
+      "nameMsi": "Mismatch repair",
+      "resMsi": "MSI-high",
+      "meanMsi": "The cell's DNA spell-checker is broken, so the tumour carries very many mutations and is more visible to T cells. Checkpoint inhibitors are established for MSI-high tumours of several types.",
+      "nameKras": "KRAS gene",
+      "resKras": "Mutation found",
+      "meanKras": "KRAS sits below EGFR in the growth pathway. With KRAS stuck on, antibodies that block EGFR are not expected to help.",
+      "capEgfr": "Sequencing reads the EGFR gene letter by letter and finds a driver mutation.",
+      "capAlk": "The ALK gene is intact: no rearrangement in this sample.",
+      "capPdl1": "The stain marks only a few cells: PD-L1 expression is low.",
+      "labelMutation": "EGFR mutation",
+      "labelPdl1": "PD-L1 positive cells",
+      "labelSubclone": "Sub-clone",
+      "labelBiopsy": "Biopsy core",
+      "labelResistant": "Resistant sub-clone",
+      "labelCtdna": "Tumour DNA in blood",
+      "labelHealthy": "Healthy tissue",
+      "strategiesTitle": "Candidate strategies",
+      "stratTargeted": "Matched targeted therapy",
+      "stratImmuno": "Checkpoint inhibitor",
+      "stratChemo": "Chemotherapy",
+      "stratTrial": "Clinical trial of an experimental drug",
+      "barBenefit": "Fit to this biology",
+      "barBurden": "Side-effect burden",
+      "barEvidence": "How well tested here",
+      "barUnknown": "Not yet known",
+      "barsNote": "Bars are qualitative teaching estimates, not measurements.",
+      "forLabel": "For",
+      "limitsLabel": "Limits",
+      "selectPrompt": "Select a strategy to see the model respond.",
+      "triedCount": "Strategies explored: {n} of {total}",
+      "A_targeted_for": "An EGFR inhibitor such as osimertinib blocks the mutated receptor that drives this tumour. Taken as a tablet, and tested in randomised trials in exactly this group.",
+      "A_targeted_limits": "Controls rather than cures at this stage. A resistant sub-clone usually emerges in time. Side effects such as rash and diarrhoea are common.",
+      "A_immuno_for": "PD-1 inhibitors such as pembrolizumab release the brakes on T cells and are a mainstay for many lung cancers without a targetable driver.",
+      "A_immuno_limits": "PD-L1 is low here, and lung cancers driven by an EGFR mutation have generally responded less well to checkpoint inhibitors given alone. The immune system can also inflame healthy organs.",
+      "A_chemo_for": "Chemotherapy does not depend on the mutation and acts on dividing cells of every sub-clone. A long-established option, often used at a later point for a tumour like this one.",
+      "A_chemo_limits": "Fast-dividing healthy cells in bone marrow, gut lining and hair follicles are hit too. Given by infusion at a clinic. Responses are usually partial and temporary at this stage.",
+      "A_trial_for": "Trials give access to new approaches and are how today's standard treatments were tested. A tumour board routinely asks whether a suitable trial is open.",
+      "A_trial_limits": "An experimental drug is, by definition, not yet proven: it may work better, the same or worse, and its side effects are less well known. The model cannot show a result that nobody knows.",
+      "B_targeted_for": "Antibodies that block EGFR, such as cetuximab, are an established option for bowel cancers in which the RAS genes are not mutated.",
+      "B_targeted_limits": "This tumour has a KRAS mutation, which predicts no benefit from blocking EGFR: the signal continues below the block. The patient would get the side effects without the expected gain.",
+      "B_immuno_for": "MSI-high tumours carry very many mutations, so T cells have much to recognise. PD-1 inhibitors such as pembrolizumab are established for MSI-high bowel cancer that has spread.",
+      "B_immuno_limits": "Not every MSI-high tumour responds, and immune side effects can affect healthy organs.",
+      "B_chemo_for": "Combination chemotherapy is a long-established treatment for bowel cancer and does not depend on these biomarkers.",
+      "B_chemo_limits": "It affects fast-dividing healthy cells too, and responses at this stage are usually partial.",
+      "B_trial_for": "A trial may offer a new approach, and asking about open trials is part of good care at any point.",
+      "B_trial_limits": "The drug under study is unproven. When a well-tested, matched option exists, a trial is usually weighed alongside it rather than in place of it.",
+      "compareBefore": "Before",
+      "compareAfter": "After (model)",
+      "readTumour": "Tumour cells (model)",
+      "readResistant": "Resistant sub-clone",
+      "readStress": "Healthy cells under stress",
+      "readTcells": "Active T cells",
+      "unknown": "unknown",
+      "capTargeted": "The drug blocks the mutated receptor: sensitive cells die, but a small sub-clone is untouched.",
+      "capImmuno": "T cells are released, yet few find a target in this tumour.",
+      "capChemo": "Dividing cells of every clone are hit, and so are fast-dividing healthy cells.",
+      "capTrial": "An experimental drug: the outcome is unknown until the trial is done.",
+      "capTargetedB": "The receptor is blocked, but mutated KRAS keeps signalling below it: little changes.",
+      "capImmunoB": "With the brakes released, T cells recognise this heavily mutated tumour.",
+      "factorsTitle": "The person",
+      "factorFitness": "Fitness",
+      "factorFitnessA": "Active and independent in daily life (a good performance status).",
+      "factorIllness": "Other illness",
+      "factorIllnessA": "Reduced kidney function, which matters for drugs the kidneys must clear.",
+      "factorAge": "Age",
+      "factorAgeA": "61. Age is one factor among others; fitness and organ function matter more than the number.",
+      "factorWishes": "Own priorities",
+      "factorWishesA": "Wants to keep working part-time and spend as few days in hospital as reasonably possible.",
+      "factorFitnessB": "Fit and active.",
+      "factorWishesB": "Wants the option with the best-supported chance of long-lasting control.",
+      "pickTitle": "What would the board weigh most?",
+      "pickPrompt": "Choose one. Every option gets an explanation, and you can open the others afterwards.",
+      "boardWeighs": "What a tumour board would weigh",
+      "A_targeted_fb": "The tumour carries the exact target this drug class was designed for, and trials in this group support it. A tablet at home also fits the wish to keep working, and reduced kidney function is less of an obstacle for it than for some chemotherapy drugs. A board would usually weigh this option most heavily, while planning for resistance later.",
+      "A_immuno_fb": "The biomarkers argue against leading with this: PD-L1 is low and the tumour is driven by EGFR. The same drug class would be weighed very differently in a lung cancer with high PD-L1 and no driver mutation.",
+      "A_chemo_fb": "A real option that works regardless of the mutation, and it may well be used later. Here the reduced kidney function limits some drugs, and clinic infusions fit the person's priorities less well, so a board would usually not start with it when a matched drug exists.",
+      "A_trial_fb": "Worth asking about, always. But with a well-tested matched option available, an unproven drug is usually weighed as an addition or a later step, and only if the person wants it once the unknowns are explained.",
+      "B_targeted_fb": "The KRAS mutation is a signal against this option: blocking EGFR is not expected to help when KRAS is stuck on below it. In a bowel cancer without RAS mutations, the same antibody would be weighed very differently.",
+      "B_immuno_fb": "MSI-high is a well-established predictor of benefit from checkpoint inhibitors, across tumour types. A board would usually weigh this option most heavily here, the reverse of Patient A.",
+      "B_chemo_fb": "An established option that does not depend on the biomarkers. With an MSI-high result, a board would usually weigh the checkpoint inhibitor ahead of it.",
+      "B_trial_fb": "A reasonable question to raise. With a matched, well-tested option available, an experimental drug would usually be weighed alongside it, not instead of it.",
+      "toastMatched": "That is the option the biomarkers point to.",
+      "toastOther": "A board would weigh this differently. Read why, then open the others.",
+      "toastSecond": "Same list, different biology, different reasoning.",
+      "toastThree": "Three strategies explored. Compare them with the slider.",
+      "toastTestDone": "Result added to the report.",
+      "advance": "Let time pass",
+      "liquid": "Liquid biopsy (blood test)",
+      "rebiopsy": "Repeat tissue biopsy",
+      "progressTitle": "Re-test at progression",
+      "nameLiquid": "Liquid biopsy",
+      "resLiquid": "New change detected in tumour DNA from the blood",
+      "meanLiquid": "A blood sample can reveal a resistance change without a needle in the tumour. If it finds nothing, a tissue biopsy may still be needed.",
+      "nameRebiopsy": "Repeat biopsy",
+      "resRebiopsy": "Extra copies of the MET gene in the regrowing cells",
+      "meanRebiopsy": "Extra MET receptors give these cells a bypass around the blocked EGFR signal. The board now reconsiders: the answer depends on the new biology, the person's health and wishes, and the evidence, including open trials.",
+      "capResponse": "At first the matched drug works: the sensitive clones shrink.",
+      "capRegrow": "Under the drug, the resistant sub-clone has room to grow.",
+      "capLiquid": "Fragments of tumour DNA in the blood carry the new change.",
+      "capRebiopsy": "The regrowing cells show many extra receptor copies: a bypass signal.",
+      "needTime": "Let time pass first: the change appears as the tumour regrows."
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "summary": "Cytotoxic T cells check the fragments that every cell displays on MHC class I and destroy cells showing abnormal ones. Tumours can press the T cell's own safety brakes, such as PD-1, and checkpoint inhibitors are antibodies that cover those brakes so T cells can act again. They help only some patients, tumours can still hide, and freed T cells can inflame healthy tissue.",
+  "steps": {
+    "patrol": {
+      "title": "The patrol",
+      "text": "Cytotoxic T cells move through tissue checking other cells. Almost every cell displays small fragments of its own proteins on surface holders called MHC class I. A T cell reads those fragments with its T-cell receptor: normal fragments are ignored, while a fragment from an altered tumour protein can be recognised as foreign.",
+      "goal": "Inspect the T cell and its receptor, a tumour cell and its antigen, a healthy cell and its self peptide."
+    },
+    "recognise": {
+      "title": "Recognition and kill",
+      "text": "When the receptor matches a tumour antigen, the T cell seals a tight contact with the target, the immune synapse. Through it the T cell releases perforin, which makes pores in the target's membrane, and granzymes, enzymes that enter and trigger apoptosis, the cell's built-in self-destruct programme. A healthy cell gives no match, so the T cell moves on.",
+      "goal": "Click cells to send a T cell: destroy three tumour cells and check one healthy cell."
+    },
+    "brake": {
+      "title": "The brake",
+      "text": "T cells carry brakes called immune checkpoints, which normally stop immune attacks from damaging the body's own tissue. One brake is the receptor PD-1. Many tumours display its partner, PD-L1: when PD-L1 binds PD-1, the T cell receives a stop signal and switches off, even though it has recognised the tumour cell.",
+      "goal": "Send a T cell to a tumour cell, then open the molecular view and inspect PD-1 and PD-L1."
+    },
+    "inhibitor": {
+      "title": "Checkpoint inhibitor",
+      "text": "Checkpoint inhibitors are antibodies that sit on PD-1 or on PD-L1, so the two can no longer meet. The drug does not kill tumour cells itself: it removes the stop signal, and the T cell does the work. The amount here is in arbitrary model units, and in this model a small amount frees only some of the T cells.",
+      "goal": "Choose a target, release antibodies, and send a freed T cell to destroy a tumour cell."
+    },
+    "limits": {
+      "title": "Limits",
+      "text": "Checkpoint inhibitors help only some patients and some tumour types. A tumour cell that stops displaying MHC class I shows no antigen, so T cells cannot see it, with or without the drug. And because the brakes exist to protect healthy tissue, releasing them can let T cells inflame organs such as the gut, skin or thyroid.",
+      "goal": "Switch on each limit in turn: send a T cell to the hidden tumour cell, then watch the healthy tissue."
+    }
+  },
+  "info": {
+    "tcell": {
+      "name": "Cytotoxic T cell",
+      "body": "A white blood cell that kills infected or abnormal cells one at a time. Each T cell carries many copies of one receptor, and so recognises one particular fragment. A different, established treatment for certain blood cancers, CAR T-cell therapy, collects a patient's T cells and equips them with an engineered receptor for a chosen target before returning them."
+    },
+    "tcr": {
+      "name": "T-cell receptor (TCR)",
+      "body": "The sensor a T cell uses to read other cells. It does not bind free-floating molecules: it fits only a protein fragment held in an MHC molecule on another cell's surface. Drawn here far larger than life; a real T cell carries tens of thousands of them."
+    },
+    "tumourAntigen": {
+      "name": "MHC class I with a tumour antigen",
+      "body": "MHC class I molecules hold up short fragments of the proteins being made inside a cell. Mutations can produce altered proteins, and their fragments, called tumour antigens or neoantigens, may look foreign to a T cell. This is what allows the immune system to tell some cancer cells from healthy ones."
+    },
+    "selfPeptide": {
+      "name": "MHC class I with a self peptide",
+      "body": "A healthy cell also displays fragments, but they come from normal proteins. T cells that would react strongly to such self peptides are removed or silenced while the immune system develops, so a healthy cell is checked and left alone."
+    },
+    "tumourCell": {
+      "name": "Tumour cell",
+      "body": "A cancer cell with an enlarged, irregular nucleus. It still displays fragments of its proteins on MHC class I, including fragments of mutated proteins. Tumours that carry many mutations tend to offer more antigens for T cells to recognise."
+    },
+    "healthyCell": {
+      "name": "Healthy cell",
+      "body": "A normal tissue cell. It shows only self peptides, so a patrolling T cell finds no match and moves on. This restraint is essential: an immune system that attacked healthy cells would cause autoimmune disease."
+    },
+    "pd1": {
+      "name": "PD-1 receptor",
+      "body": "A checkpoint receptor on activated T cells. When its partner PD-L1 binds, PD-1 sends a signal into the T cell that damps down the activating signal from the T-cell receptor. Another checkpoint, CTLA-4, acts earlier, when T cells are first activated in lymph nodes."
+    },
+    "pdl1": {
+      "name": "PD-L1",
+      "body": "The partner of PD-1. Some healthy cells display it to calm immune reactions and protect tissue. Many tumours display it too, often in response to signals released by the attacking T cells, and so turn a safety mechanism into a shield."
+    },
+    "antibody": {
+      "name": "Checkpoint inhibitor antibody",
+      "body": "A manufactured antibody that binds one checkpoint protein and keeps it from meeting its partner. Pembrolizumab and nivolumab bind PD-1, atezolizumab binds PD-L1, and ipilimumab binds CTLA-4. These medicines are in routine use for several cancers, but they do not work for every patient or every tumour type."
+    }
+  },
+  "quiz": {
+    "q1": {
+      "q": "What does a T-cell receptor recognise?",
+      "a0": "Any cell that is dividing quickly",
+      "a1": "A protein fragment displayed on an MHC molecule",
+      "a2": "The PD-L1 protein on a tumour cell",
+      "why": "The receptor reads fragments presented on MHC. PD-L1 is not what it recognises: PD-L1 is the partner of the brake, PD-1."
+    },
+    "q2": {
+      "q": "How did the T cell destroy the tumour cell?",
+      "a0": "It released perforin and granzymes, which triggered apoptosis in the target",
+      "a1": "It engulfed and digested the whole cell",
+      "a2": "It cut off the cell's blood supply",
+      "why": "Perforin makes pores in the target's membrane and granzymes enter to start the cell's own self-destruct programme."
+    },
+    "q3": {
+      "q": "Why do T cells have checkpoints such as PD-1 at all?",
+      "a0": "To help tumours grow",
+      "a1": "To make T cells divide faster",
+      "a2": "To prevent immune attacks on the body's own healthy tissue",
+      "why": "Checkpoints are normal brakes that limit immune reactions. Tumours exploit them by displaying PD-L1."
+    },
+    "q4": {
+      "q": "What does a checkpoint inhibitor do?",
+      "a0": "It poisons tumour cells directly",
+      "a1": "It blocks PD-1, PD-L1 or CTLA-4 so that T cells are no longer switched off",
+      "a2": "It gives T cells a new receptor for the tumour",
+      "why": "The antibody only removes a brake; the killing is done by the patient's own T cells. Giving T cells a new receptor is a different approach, CAR T-cell therapy."
+    },
+    "q5": {
+      "q": "In the last step, why did the T cells still fail against one tumour cell even with the drug present?",
+      "a0": "The antibody amount was too small",
+      "a1": "The T cells had been used up",
+      "a2": "The tumour cell had stopped displaying MHC, so there was no antigen to recognise",
+      "why": "Checkpoint inhibitors release a brake, but T cells still need to see an antigen on MHC. Losing MHC is one way tumours escape."
+    }
+  },
+  "ui": {
+    "roTumour": "Tumour cells alive",
+    "roKilled": "Tumour cells destroyed",
+    "roActive": "Active T cells",
+    "roBlockade": "Checkpoint blockade (model)",
+    "roInflammation": "Healthy tissue inflammation",
+    "valOfTotal": "{n} / {total}",
+    "valPercent": "{n}%",
+    "btnSendNext": "Send a T cell to the next unchecked cell",
+    "btnMolView": "Molecular view",
+    "btnCellView": "Cell view",
+    "ctlTarget": "Antibody target",
+    "optPd1": "PD-1 (on T cells)",
+    "optPdl1": "PD-L1 (on tumour cells)",
+    "ctlAmount": "Antibody amount (arbitrary units)",
+    "btnRelease": "Release antibodies",
+    "ctlMhcLoss": "Limit 1: a tumour cell loses MHC",
+    "ctlOveractive": "Limit 2: over-active T cells",
+    "optOff": "Off",
+    "optOn": "On",
+    "cmpBefore": "Checkpoint engaged",
+    "cmpAfter": "Checkpoint blocked",
+    "toastNoMatch": "No match: this cell shows only self peptides. The T cell moves on.",
+    "toastMatch": "Match: the receptor fits the tumour antigen. Synapse formed.",
+    "toastKilled": "The tumour cell undergoes apoptosis.",
+    "toastExhausted": "PD-L1 has bound PD-1: the T cell is switched off.",
+    "toastNoActive": "No active T cell is available.",
+    "toastHidden": "No MHC, no antigen: the T cell finds nothing to recognise.",
+    "toastReactivated": "The stop signal is blocked: a T cell is active again.",
+    "toastPartial": "Some T cells are still switched off: not enough antibody has reached them.",
+    "toastReleased": "Antibodies released.",
+    "toastInflamed": "Without their brakes, T cells are irritating healthy cells.",
+    "toastCalm": "With the brakes restored, the inflammation settles.",
+    "capPatrol": "T cells patrol the tissue, reading the fragments each cell displays.",
+    "capBrake": "The surviving tumour cells have kept dividing and now display PD-L1.",
+    "capMol": "Magnified many thousands of times: the contact between a T cell and a tumour cell.",
+    "capInhibitor": "All three T cells have been switched off by PD-L1.",
+    "capFreed": "With the brake covered, the T cell's receptor signal gets through again.",
+    "capLimits": "Two reasons why checkpoint inhibitors do not work for everyone, or without cost.",
+    "lblTcell": "Cytotoxic T cell",
+    "lblTumour": "Tumour cells",
+    "lblHealthy": "Healthy cells",
+    "lblSynapse": "Immune synapse: perforin and granzymes",
+    "lblExhausted": "Switched off",
+    "lblPdl1Cells": "PD-L1 displayed",
+    "lblTMembrane": "T cell membrane",
+    "lblTumourMembrane": "Tumour cell membrane",
+    "lblPd1": "PD-1",
+    "lblPdl1": "PD-L1",
+    "lblTcrMhc": "TCR reading MHC + antigen",
+    "lblStop": "Stop signal",
+    "lblAntibody": "Antibody",
+    "lblHidden": "MHC lost: invisible to T cells",
+    "lblInflamed": "Inflamed healthy tissue"
+  }
+}

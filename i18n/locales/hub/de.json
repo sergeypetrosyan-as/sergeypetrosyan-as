@@ -777,6 +777,51 @@
           "action": "Pause"
         }
       ]
+    },
+    "cancer-cure-3d": {
+      "tagline": "Der Kampf im Inneren des menschlichen Körpers",
+      "description": "Eine lehrreiche 3D-Reise ins Innere des menschlichen Körpers. Sieben geführte Missionen zeigen, was Krebs ist, wie ein Tumor und seine Mikroumgebung wachsen und wie Immuntherapie, zielgerichtete Therapie, Chemotherapie, Strahlentherapie und personalisierte Medizin wirken – mit Wissenstests und Erfolgen unterwegs. Lehrreiche Visualisierung, keine medizinische Beratung.",
+      "alt": "Karte II, Die Hohepriesterin: Zwischen zwei DNA-Säulen hält eine beringte Linse unter einem achtzackigen Stern eine einzelne Zelle mit dunklem, unregelmäßigem Kern, umringt von kleinen, blassen Immunzellen",
+      "genre": [
+        "Lernspiel",
+        "3D",
+        "Wissenschaft"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Ziehen"
+          ],
+          "action": "Kamera drehen"
+        },
+        {
+          "keys": [
+            "Mausrad"
+          ],
+          "action": "Zoomen"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Bewegen"
+        },
+        {
+          "keys": [
+            "Klick"
+          ],
+          "action": "Zelle oder Molekül untersuchen"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

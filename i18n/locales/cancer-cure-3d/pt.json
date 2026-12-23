@@ -1,0 +1,1471 @@
+{
+  "meta": {
+    "title": "CANCER CURE 3D — A batalha dentro do corpo humano",
+    "description": "Uma jornada educativa interativa em 3D pela biologia do câncer: explore células e tumores e veja como funcionam a imunoterapia, a terapia-alvo, a quimioterapia e a radioterapia."
+  },
+  "app": {
+    "name": "CANCER CURE 3D",
+    "tagline": "A batalha dentro do corpo humano. Viaje até a escala das células e das moléculas e veja como o câncer começa, e como os tratamentos modernos agem contra ele.",
+    "loading": "Calibrando os instrumentos…",
+    "failed": "É necessário WebGL 2. Tente um navegador atual.",
+    "disclaimer": "Uma visualização educativa, não uma orientação médica. Ela simplifica a biologia real e não pode orientar o diagnóstico nem o tratamento de nenhuma pessoa. Para dúvidas de saúde, converse com um profissional de saúde qualificado."
+  },
+  "menu": {
+    "eyebrow": "Laboratório interativo de oncologia",
+    "begin": "Começar a jornada",
+    "continue": "Continuar",
+    "missions": "Missões",
+    "intro": "Assistir à abertura",
+    "achievements": "Conquistas",
+    "settings": "Configurações",
+    "about": "Ciência e fontes",
+    "back": "← Voltar",
+    "progress": "Missões concluídas: {done} / {total}",
+    "ready": "Disponível",
+    "locked": "Bloqueada",
+    "scoreLine": "Concluída · teste {score}%",
+    "unlockHint": "As missões são liberadas em ordem: cada uma se apoia na biologia da anterior."
+  },
+  "film": {
+    "skip": "Pular",
+    "c1": "Um corpo humano: cerca de trinta e sete trilhões de células trabalhando juntas.",
+    "c2": "Sob a pele, o sangue leva oxigênio e nutrientes a cada uma delas.",
+    "c3": "Cada célula segue instruções escritas em seu DNA: quando crescer, quando se dividir, quando morrer.",
+    "c4": "Às vezes essas instruções são danificadas, e uma célula deixa de obedecê-las.",
+    "c5": "É aqui que o câncer começa."
+  },
+  "missions": {
+    "m1": {
+      "name": "Entendendo o câncer",
+      "tagline": "Como as células saudáveis funcionam e como as mutações levam ao crescimento descontrolado."
+    },
+    "m2": {
+      "name": "Descubra o tumor",
+      "tagline": "Dentro de um tumor: novos vasos sanguíneos, regiões sem oxigênio e as células ao redor."
+    },
+    "m3": {
+      "name": "Imunoterapia",
+      "tagline": "Como as células T encontram as células cancerosas e como os inibidores de checkpoint soltam seus freios."
+    },
+    "m4": {
+      "name": "Terapia-alvo",
+      "tagline": "Medicamentos projetados para um único alvo molecular: receptores, sinais e resistência."
+    },
+    "m5": {
+      "name": "Quimioterapia",
+      "tagline": "Interromper a divisão celular, e por que as células saudáveis que se dividem rápido também são atingidas."
+    },
+    "m6": {
+      "name": "Radioterapia",
+      "tagline": "Radiação, danos ao DNA e o planejamento de uma dose que poupe o tecido saudável."
+    },
+    "m7": {
+      "name": "Medicina personalizada",
+      "tagline": "Leia o perfil de um tumor fictício e pondere estratégias de tratamento como faria um comitê de tumores."
+    }
+  },
+  "evidence": {
+    "established": "Estabelecido",
+    "establishedHint": "Biologia padrão dos livros-texto ou um tratamento de uso clínico rotineiro.",
+    "experimental": "Experimental",
+    "experimentalHint": "Em estudo em pesquisas ou ensaios clínicos; sem comprovação de que funciona.",
+    "theoretical": "Teórico",
+    "theoreticalHint": "Um mecanismo proposto que ainda não foi confirmado.",
+    "simplified": "Simplificado",
+    "simplifiedHint": "Uma simplificação didática deliberada de algo real: formas, cores, velocidades e quantidades não estão em escala."
+  },
+  "hud": {
+    "step": "Etapa {n} / {total}",
+    "next": "Continuar →",
+    "toQuiz": "Teste de conhecimentos →",
+    "pause": "Menu",
+    "specimen": "Amostra",
+    "closeInfo": "Voltar à visão geral",
+    "inspect": "Clique para examinar: {name}",
+    "achievement": "Conquista desbloqueada"
+  },
+  "pause": {
+    "title": "Em pausa",
+    "resume": "Retomar",
+    "restart": "Reiniciar a missão",
+    "skip": "Pular esta etapa",
+    "quit": "Sair da missão"
+  },
+  "quiz": {
+    "heading": "Teste de conhecimentos {n} / {total}",
+    "next": "Próxima pergunta",
+    "finish": "Ver resultados",
+    "correct": "Correto.",
+    "incorrect": "Não exatamente."
+  },
+  "complete": {
+    "eyebrow": "Missão concluída",
+    "score": "Pontuação no teste: {score}%",
+    "reminder": "Lembre-se: este é um modelo simplificado para aprendizagem. As decisões reais de tratamento são tomadas por equipes clínicas para cada paciente.",
+    "next": "Próxima missão →",
+    "replay": "Jogar de novo",
+    "missions": "Todas as missões",
+    "finale": "Você concluiu todas as missões. Obrigado por dedicar tempo a entender esta doença."
+  },
+  "settings": {
+    "quality": "Qualidade gráfica",
+    "quality_low": "Baixa",
+    "quality_medium": "Média",
+    "quality_high": "Alta",
+    "volume": "Volume geral",
+    "music": "Música",
+    "sfx": "Efeitos",
+    "language": "Idioma",
+    "reset": "Apagar todo o progresso",
+    "resetConfirm": "Apagar o progresso das missões e as conquistas neste dispositivo?",
+    "resetDone": "Progresso apagado."
+  },
+  "about": {
+    "purpose": "CANCER CURE 3D é uma visualização educativa da biologia do câncer e de como os principais tipos de tratamento do câncer funcionam no nível das células e das moléculas.",
+    "notAdvice": "Não é um dispositivo médico, um simulador de tratamento nem uma orientação médica. Nada aqui pode ser usado para diagnosticar ou tratar uma pessoa real. O paciente da última missão é fictício.",
+    "evidenceTitle": "Qual é o grau de certeza da ciência?",
+    "sourcesTitle": "Fontes",
+    "sourcesIntro": "As explicações seguem o material educativo público destas organizações e revisões. Siga os links para ver as informações completas e atualizadas.",
+    "limitsTitle": "O que está simplificado",
+    "limits": "Tamanhos, cores, velocidades e quantidades de células e moléculas não estão em escala; as moléculas reais não têm cor e se movem muito mais rápido. Cada cena mostra um mecanismo isolado, enquanto os tumores reais diferem de pessoa para pessoa e muitas vezes respondem de maneira diferente. Nenhum tratamento mostrado aqui funciona para todos os cânceres, e o título é uma aspiração, não uma afirmação: não existe uma cura única para o câncer.",
+    "controlsTitle": "Controles",
+    "controls": "Arraste para olhar ao redor · role ou faça o gesto de pinça para aproximar · arraste com o botão direito ou use W A S D para se mover · Q / E para descer e subir · clique em um objeto destacado para examiná-lo · Esc para o menu."
+  },
+  "sources": {
+    "nciWhat": "Instituto Nacional do Câncer dos EUA (NCI) — O que é o câncer?",
+    "nciTypes": "Instituto Nacional do Câncer dos EUA (NCI) — Tipos de tratamento do câncer",
+    "nciImmuno": "Instituto Nacional do Câncer dos EUA (NCI) — Inibidores de checkpoint imunológico",
+    "nciTargeted": "Instituto Nacional do Câncer dos EUA (NCI) — Terapia-alvo para tratar o câncer",
+    "nciChemo": "Instituto Nacional do Câncer dos EUA (NCI) — Quimioterapia para tratar o câncer",
+    "nciRadiation": "Instituto Nacional do Câncer dos EUA (NCI) — Radioterapia para tratar o câncer",
+    "nciBiomarker": "Instituto Nacional do Câncer dos EUA (NCI) — Testes de biomarcadores para o tratamento do câncer",
+    "nciMetastasis": "Instituto Nacional do Câncer dos EUA (NCI) — Câncer metastático",
+    "whoCancer": "Organização Mundial da Saúde (OMS) — Ficha informativa sobre o câncer",
+    "hallmarks": "Hanahan e Weinberg — Hallmarks of Cancer: The Next Generation (Cell, 2011)"
+  },
+  "ach": {
+    "firstLook": {
+      "name": "Primeiro olhar",
+      "desc": "Conclua a primeira missão."
+    },
+    "cartographer": {
+      "name": "Cartógrafo",
+      "desc": "Examine todos os objetos de uma missão."
+    },
+    "perfectQuiz": {
+      "name": "Compreensão clara",
+      "desc": "Acerte todas as perguntas de um teste de conhecimentos."
+    },
+    "m1_spotter": {
+      "name": "Olho atento",
+      "desc": "Identifique as células anormais em um tecido saudável sem cometer erros."
+    },
+    "m2_scout": {
+      "name": "Exploração profunda",
+      "desc": "Chegue ao centro sem oxigênio do tumor."
+    },
+    "m3_brakesOff": {
+      "name": "Sem freios",
+      "desc": "Liberte uma célula T exausta com um inibidor de checkpoint."
+    },
+    "m4_lockAndKey": {
+      "name": "Chave e fechadura",
+      "desc": "Combine um medicamento-alvo com o alvo molecular certo."
+    },
+    "m5_balance": {
+      "name": "Equilíbrio delicado",
+      "desc": "Reduza o tumor mantendo o tecido saudável dentro de limites seguros."
+    },
+    "m6_planner": {
+      "name": "Planejamento do tratamento",
+      "desc": "Entregue a dose completa ao tumor poupando o órgão de risco."
+    },
+    "m7_tumorBoard": {
+      "name": "Comitê de tumores",
+      "desc": "Escolha a estratégia que corresponde aos biomarcadores do paciente."
+    },
+    "scholar": {
+      "name": "Estudo exemplar",
+      "desc": "Obtenha 100% em todos os testes de conhecimentos."
+    },
+    "graduate": {
+      "name": "Formatura",
+      "desc": "Conclua as sete missões."
+    }
+  },
+  "m1": {
+    "summary": "As células saudáveis só se dividem quando recebem a ordem, conferem seu DNA antes de fazê-lo e se autodestroem se o dano for grande demais. O câncer começa quando várias mutações se acumulam em uma mesma família de células: os genes aceleradores ficam travados na posição ligada, os genes de freio e de reparo são perdidos, e as células deixam de obedecer aos sinais que mantêm um tecido em ordem.",
+    "steps": {
+      "tissue": {
+        "title": "Um tecido saudável",
+        "text": "Esta é uma camada de células epiteliais, o tipo que reveste a pele, o intestino e as vias respiratórias. Cada célula tem uma função, um lugar fixo entre suas vizinhas e uma cópia das mesmas instruções de DNA. As células saudáveis só se dividem quando o tecido precisa de células novas e param quando encostam nas vizinhas.",
+        "goal": "Examine a célula saudável e seu núcleo, uma mitocôndria e a membrana celular."
+      },
+      "dna": {
+        "title": "Dentro do núcleo: o DNA",
+        "text": "O DNA é uma longa dupla-hélice cujos degraus são pares de letras químicas chamadas bases. Um gene é um trecho de DNA que contém as instruções para uma proteína. Danos e erros de cópia acontecem em todas as células todos os dias, e as enzimas de reparo corrigem quase todos. Uma mutação é uma alteração que escapa do reparo e se torna permanente.",
+        "goal": "Danifique o DNA até que uma alteração escape do reparo e depois examine o gene mutado."
+      },
+      "cycle": {
+        "title": "Aceleradores e freios",
+        "text": "Uma célula se divide percorrendo o ciclo celular, e pontos de checagem ao longo do caminho a detêm se o DNA estiver danificado. Os proto-oncogenes impulsionam o ciclo como um acelerador. Os genes supressores de tumor, como o TP53, atuam como freios: fazem a célula parar para o reparo ou desencadeiam a apoptose, a autodestruição ordenada da célula. Quebre cada um separadamente, depois os dois juntos, e compare o que a colônia faz.",
+        "goal": "Faça os três experimentos: acelerador travado, freios perdidos e os dois ao mesmo tempo."
+      },
+      "compare": {
+        "title": "Célula saudável, célula cancerosa",
+        "text": "Depois de várias mutações, uma célula tem aparência e comportamento diferentes. Os patologistas reconhecem as células cancerosas ao microscópio por características como estas: um núcleo grande e irregular, um contorno desigual e células de tamanhos variados que não mantêm mais sua disposição ordenada.",
+        "goal": "Arraste o controle deslizante de saudável para cancerosa e depois examine a célula cancerosa e seu núcleo."
+      },
+      "spot": {
+        "title": "Encontre as células anormais",
+        "text": "Algumas células deste tecido começaram a mudar. Procure os sinais que você acabou de ver: um núcleo aumentado, escuro e irregular e um formato desigual. Esta é uma versão simplificada do que um patologista faz ao examinar uma biópsia.",
+        "goal": "Clique em cada célula anormal para marcá-la. Tente não marcar as saudáveis."
+      }
+    },
+    "info": {
+      "healthyCell": {
+        "name": "Célula epitelial saudável",
+        "body": "Uma célula comum do corpo, com alguns centésimos de milímetro de diâmetro. Ela absorve nutrientes, produz proteínas, cumpre sua função especializada e permanece ligada às vizinhas. Só se divide quando recebe sinais de crescimento e para quando o espaço ao redor está cheio."
+      },
+      "nucleus": {
+        "name": "Núcleo",
+        "body": "O compartimento que guarda o DNA da célula. O genoma humano tem cerca de três bilhões de pares de bases e contém aproximadamente vinte mil genes que codificam proteínas, e quase todas as células têm duas cópias dele. Em uma célula saudável, o núcleo é pequeno, redondo e regular. Antes de uma célula se dividir, todo esse DNA precisa ser copiado com precisão."
+      },
+      "mitochondria": {
+        "name": "Mitocôndria",
+        "body": "As mitocôndrias transformam nutrientes e oxigênio em ATP, a molécula que as células usam como fonte de energia. Elas também participam da apoptose: quando uma célula está muito danificada, sinais liberados por suas mitocôndrias ajudam a iniciar a autodestruição."
+      },
+      "membrane": {
+        "name": "Membrana celular",
+        "body": "Uma fina camada dupla de moléculas de gordura salpicada de proteínas. Ela controla o que entra e o que sai da célula. As proteínas receptoras da membrana recebem sinais de fora, incluindo sinais de crescimento que mandam a célula se dividir e sinais de contato das células vizinhas que a mandam parar."
+      },
+      "dna": {
+        "name": "Dupla-hélice de DNA",
+        "body": "Duas fitas enroladas uma na outra, unidas por pares de bases: A sempre pareia com T, e G com C. A ordem das bases é o código genético. Como cada fita pode ser reconstruída a partir da sua parceira, a célula consegue copiar seu DNA e muitas vezes consegue reparar uma fita danificada usando a outra como molde."
+      },
+      "mutatedGene": {
+        "name": "Gene mutado",
+        "body": "Um par de bases aqui foi alterado de forma permanente, de modo que todas as células descendentes desta herdarão a alteração. A maioria das mutações tem pouco ou nenhum efeito. Algumas poucas ocorrem em genes que controlam o crescimento, o reparo ou a morte celular, e são essas que importam para o câncer. Mutações em genes de reparo do DNA são especialmente arriscadas, porque permitem que novas mutações se acumulem mais depressa."
+      },
+      "oncogene": {
+        "name": "Proto-oncogene: o acelerador",
+        "body": "Os proto-oncogenes são genes normais cujas proteínas mandam a célula crescer e se dividir quando chega o sinal certo. Os genes RAS são um exemplo bem conhecido. Uma mutação pode deixar uma dessas proteínas ligada o tempo todo; o gene alterado passa então a ser chamado de oncogene. Em geral, basta uma alteração em apenas uma das duas cópias da célula para produzir esse efeito."
+      },
+      "suppressor": {
+        "name": "Gene supressor de tumor: os freios",
+        "body": "Os genes supressores de tumor contêm a divisão celular. O TP53, que produz a proteína p53, é o gene mais frequentemente mutado nos cânceres humanos. Quando o DNA está danificado, a p53 interrompe o ciclo celular para que o reparo possa acontecer e, se o dano for grave demais, desencadeia a apoptose. Em geral, as duas cópias de um gene supressor de tumor precisam ser perdidas para que o freio falhe."
+      },
+      "cancerCell": {
+        "name": "Célula cancerosa",
+        "body": "Uma célula que acumulou várias mutações que afetam o controle do crescimento. Ela se divide sem esperar sinais de crescimento, ignora os sinais de parada das vizinhas, evita a apoptose e pode continuar se dividindo muito além do limite normal. Suas descendentes continuam sofrendo mutações, de modo que as células de um mesmo tumor não são todas iguais."
+      },
+      "cancerNucleus": {
+        "name": "Núcleo da célula cancerosa",
+        "body": "O núcleo de uma célula cancerosa costuma ser aumentado, mais escuro e de formato irregular, e ocupa uma parte muito maior da célula do que o normal. Dentro dele, os cromossomos estão frequentemente rearranjados, com pedaços faltando, duplicados ou no lugar errado. Essas alterações visíveis estão entre as primeiras coisas que um patologista procura."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "No experimento com o DNA, a maior parte dos danos que você causou não virou mutação. Por quê?",
+        "a0": "O DNA danificado é jogado para fora da célula.",
+        "a1": "As enzimas de reparo encontraram o dano e o corrigiram.",
+        "a2": "Só carcinógenos podem danificar o DNA, e a cópia é sempre perfeita.",
+        "why": "As células reparam quase todos os danos ao DNA. Uma mutação é a rara alteração que escapa do reparo e se torna permanente."
+      },
+      "q2": {
+        "q": "Com apenas o acelerador travado, a colônia continuou sob controle. O que a segurou?",
+        "a0": "Freios funcionando: os pontos de checagem detiveram as células superestimuladas, e muitas se autodestruíram.",
+        "a1": "As células ficaram sem DNA.",
+        "a2": "Os oncogenes fazem as células se dividirem mais devagar.",
+        "why": "Um oncogene sozinho muitas vezes aciona as proteções da própria célula. Supressores de tumor como a p53 respondem interrompendo a célula ou desencadeando a apoptose."
+      },
+      "q3": {
+        "q": "O que a p53, a proteína do gene TP53, faz em uma célula saudável?",
+        "a0": "Fornece energia à célula.",
+        "a1": "Manda a célula se dividir o mais rápido possível.",
+        "a2": "Interrompe o ciclo celular quando o DNA está danificado e pode desencadear a apoptose.",
+        "why": "A p53 é um supressor de tumor: um freio. Sua perda permite que células com DNA danificado sobrevivam e continuem se dividindo."
+      },
+      "q4": {
+        "q": "Por que o câncer geralmente leva muitos anos para se desenvolver?",
+        "a0": "As células cancerosas se dividem mais devagar do que as células saudáveis.",
+        "a1": "Várias mutações diferentes precisam se acumular na mesma família de células.",
+        "a2": "Uma única mutação precisa de muitos anos para fazer efeito.",
+        "why": "Uma mutação raramente é suficiente. O crescimento descontrolado exige vários golpes, por exemplo um acelerador travado e a perda dos freios, e reuni-los leva tempo."
+      },
+      "q5": {
+        "q": "Que característica ajudou você a reconhecer as células anormais no tecido?",
+        "a0": "Um núcleo menor e perfeitamente redondo.",
+        "a1": "A ausência total de núcleo.",
+        "a2": "Um núcleo aumentado, escuro e irregular em uma célula de formato desigual.",
+        "why": "As células cancerosas costumam ter um núcleo grande e irregular que ocupa boa parte da célula, e variam em tamanho e formato."
+      }
+    },
+    "ui": {
+      "ofTotal": "{n} / {total}",
+      "lblNucleus": "Núcleo",
+      "lblMito": "Mitocôndrias",
+      "lblMembrane": "Membrana celular",
+      "btnCarcinogen": "Expor a um carcinógeno",
+      "btnCopyError": "Causar um erro de cópia",
+      "roDamage": "Danos causados",
+      "roRepaired": "Reparados",
+      "roMutations": "Mutações mantidas",
+      "capDamage": "Uma base está danificada. As enzimas de reparo chegam.",
+      "capMismatch": "A base errada é inserida durante a cópia. As enzimas de reparo chegam.",
+      "capRepaired": "Reparado: a base danificada é removida e substituída, usando a outra fita como molde.",
+      "capEscaped": "Desta vez o dano não é reparado antes de o DNA ser copiado. A alteração agora é permanente: uma mutação.",
+      "lblRepair": "Enzimas de reparo",
+      "lblDamage": "Par de bases danificado",
+      "lblMutation": "Mutação",
+      "ctlAccel": "Acelerador (proto-oncogene)",
+      "optAccelNormal": "Normal",
+      "optAccelStuck": "Travado",
+      "ctlBrakes": "Freios (supressor de tumor)",
+      "optBrakesOn": "Funcionando",
+      "optBrakesLost": "Perdidos",
+      "btnDamage": "Danificar o DNA de algumas células",
+      "btnReset": "Reiniciar a colônia",
+      "roCells": "Células vivas",
+      "roMutated": "Células com danos",
+      "roApoptosis": "Células perdidas por apoptose",
+      "roState": "Crescimento",
+      "roTried": "Experimentos feitos",
+      "stControlled": "Sob controle",
+      "stStressed": "Contido",
+      "stRunaway": "Descontrolado",
+      "capNormal": "Células normais: dividem-se até preencher o espaço e então param. As células danificadas param em um ponto de checagem e são reparadas ou eliminadas.",
+      "capAccelOnly": "Acelerador travado, freios funcionando: as células são forçadas a se dividir, mas os pontos de checagem percebem o estresse e muitas se autodestroem. A colônia continua contida.",
+      "capBrakesOnly": "Freios perdidos, acelerador normal: as células danificadas não são mais detidas nem eliminadas, e os danos se acumulam. Mas as células ainda esperam os sinais de crescimento e ainda param quando falta espaço.",
+      "capBoth": "Acelerador travado e freios perdidos: nada manda as células pararem e nada elimina as danificadas. A divisão sai do controle.",
+      "capCheckpoint": "Dano ao DNA detectado: estas células param em um ponto de checagem.",
+      "capNoCheckpoint": "Dano ao DNA, mas sem freios funcionando: as células danificadas continuam se dividindo.",
+      "lblOncogene": "Gene acelerador",
+      "lblSuppressor": "Gene de freio (TP53)",
+      "lblPaused": "Parada em um ponto de checagem",
+      "cmpBefore": "Saudável",
+      "cmpAfter": "Cancerosa",
+      "lblBigNucleus": "Núcleo grande e irregular",
+      "lblOutline": "Contorno desigual",
+      "lblNoStop": "Ignora os sinais de parada",
+      "lblNoDeath": "Evita a apoptose",
+      "lblSmallNucleus": "Núcleo pequeno e redondo",
+      "lblRegular": "Formato regular",
+      "roFound": "Células anormais encontradas",
+      "roMistakes": "Células saudáveis marcadas",
+      "btnHint": "Mostrar uma dica",
+      "toastRight": "Correto: uma célula anormal.",
+      "toastWrong": "Essa célula é saudável.",
+      "toastAll": "Todas as células anormais foram encontradas.",
+      "toastPerfect": "Todas encontradas sem erros.",
+      "capHint": "Observe a célula que está pulsando: o núcleo dela é maior, mais escuro e menos redondo que o das vizinhas."
+    }
+  },
+  "m2": {
+    "summary": "Um tumor não é apenas uma bola de células cancerosas. É um ecossistema: as células cancerosas vivem entre fibroblastos, células imunes, fibras da matriz e vasos sanguíneos, e modificam todos eles em benefício próprio. Para crescer além de um ou dois milímetros, um tumor precisa recrutar seu próprio suprimento de sangue, e um tumor maligno pode enviar células por esse caminho para iniciar novos tumores em outros lugares.",
+    "steps": {
+      "mass": {
+        "title": "Um tumor em seu tecido",
+        "text": "Esta massa de células cancerosas cresceu a partir de uma única célula alterada. Ela fica dentro do tecido normal, presa em uma malha de fibras de proteína chamada matriz extracelular, entre células de sustentação chamadas fibroblastos. As células cancerosas, as células normais que elas recrutaram, a matriz e os vasos sanguíneos são conhecidos, em conjunto, como microambiente tumoral.",
+        "goal": "Voe ao redor do tumor e examine uma célula cancerosa da borda, um fibroblasto e as fibras da matriz."
+      },
+      "oxygen": {
+        "title": "O oxigênio acaba",
+        "text": "O oxigênio do vaso sanguíneo mais próximo só consegue percorrer cerca de um décimo a um quinto de milímetro em um tecido compacto antes de ser consumido pelas células do caminho. As células da borda são bem abastecidas. Mais para dentro, falta oxigênio às células (elas estão hipóxicas), e no centro muitas morreram, deixando um núcleo necrótico.",
+        "goal": "Ative o mapa de oxigênio, abra o tumor com o controle deslizante e examine seu centro."
+      },
+      "angio": {
+        "title": "Chamando vasos sanguíneos",
+        "text": "Sem um suprimento de sangue próprio, um tumor sólido em geral não consegue crescer além de um ou dois milímetros. As células hipóxicas respondem liberando sinais como o VEGF. Quando o VEGF chega a um vaso próximo, o vaso emite novos capilares que crescem em direção à origem do sinal. Isso é a angiogênese. Os vasos tumorais são desorganizados e permeáveis, de modo que partes do tumor continuam hipóxicas mesmo depois da chegada deles.",
+        "goal": "Libere VEGF até que os novos vasos cheguem ao tumor e depois examine um capilar novo."
+      },
+      "immune": {
+        "title": "A vizinhança imune",
+        "text": "As células imunes também fazem parte do microambiente. As células T assassinas conseguem reconhecer e destruir células cancerosas, mas em muitos tumores elas ficam retidas na borda ou são desligadas. As células T reguladoras e alguns macrófagos, que normalmente impedem que os ataques imunes vão longe demais, acabam protegendo o tumor.",
+        "goal": "Encontre e examine uma célula T assassina, um macrófago e uma célula T reguladora."
+      },
+      "meta": {
+        "title": "Invasão e metástase",
+        "text": "Um tumor benigno fica em um só lugar, dentro de seus limites. Um tumor maligno invade: suas células atravessam a membrana basal, e algumas entram em um vaso sanguíneo, uma etapa chamada intravasamento. A corrente sanguínea é um ambiente hostil, e a maioria dessas células morre. De vez em quando uma sobrevive, sai do vaso em um local distante e inicia um novo tumor, uma metástase.",
+        "goal": "Envie células para a corrente sanguínea até que uma se instale em um local distante e depois examine a nova colônia."
+      }
+    },
+    "info": {
+      "rimCell": {
+        "name": "Célula cancerosa da borda",
+        "body": "As células da borda externa do tumor estão mais perto dos vasos sanguíneos ao redor, por isso recebem mais oxigênio e nutrientes e se dividem mais rápido. A borda é também onde o tumor encontra o tecido normal e onde a invasão começa."
+      },
+      "fibroblast": {
+        "name": "Fibroblasto",
+        "body": "Os fibroblastos são células alongadas, em forma de fuso, que constroem e mantêm a matriz extracelular e ajudam na cicatrização de feridas. Os tumores os recrutam e mudam seu comportamento. Esses fibroblastos associados ao câncer podem enrijecer a matriz e liberar sinais que ajudam as células cancerosas a crescer e a se espalhar."
+      },
+      "matrix": {
+        "name": "Matriz extracelular",
+        "body": "Uma malha de fibras de proteína, principalmente colágeno, que preenche o espaço entre as células e dá estrutura ao tecido. Ao redor de um tumor, a matriz costuma ser mais densa e rígida do que o normal. As células cancerosas conseguem abrir caminhos nela com enzimas e se deslocar ao longo de suas fibras."
+      },
+      "core": {
+        "name": "Núcleo hipóxico e necrótico",
+        "body": "O centro do tumor fica longe demais de qualquer vaso sanguíneo. Aqui faltam oxigênio e nutrientes às células, e muitas morrem de um modo desordenado chamado necrose. As células hipóxicas sobreviventes se dividem devagar e liberam sinais que chamam novos vasos sanguíneos. As regiões hipóxicas também tendem a responder pior à radioterapia e a alguns medicamentos."
+      },
+      "vessel": {
+        "name": "Vaso sanguíneo",
+        "body": "Um pequeno vaso no tecido ao lado do tumor. Sua parede é uma única camada de células endoteliais apoiada em uma membrana basal. As hemácias que passam por ele levam oxigênio. As células endoteliais têm receptores para o VEGF e, quando o sinal chega, começam a se dividir e a formar brotos."
+      },
+      "sprout": {
+        "name": "Novo capilar tumoral",
+        "body": "Um capilar que cresceu em resposta aos sinais do tumor. Diferentemente dos capilares normais, os vasos tumorais são tortuosos, de largura irregular e permeáveis, e o sangue flui por eles de forma irregular. Eles fornecem o suficiente para o tumor crescer, mas deixam trechos dele hipóxicos. Também dão às células cancerosas um caminho para a circulação."
+      },
+      "tcell": {
+        "name": "Célula T assassina",
+        "body": "Uma célula T citotóxica, também chamada de célula T CD8. Ela verifica a superfície de outras células em busca de fragmentos de proteínas anormais e pode matar as células que os exibem, incluindo células cancerosas. Em muitos tumores, essas células T se acumulam na margem mas não entram, ou chegam e são desligadas por sinais do microambiente."
+      },
+      "macrophage": {
+        "name": "Macrófago associado ao tumor",
+        "body": "Os macrófagos são células imunes grandes que englobam detritos e micróbios e orientam outras células imunes. Eles podem atacar células tumorais, mas dentro de um tumor muitos são levados a um modo de cicatrização: atenuam o ataque imune, estimulam novos vasos sanguíneos e ajudam as células cancerosas a invadir."
+      },
+      "treg": {
+        "name": "Célula T reguladora",
+        "body": "As células T reguladoras normalmente impedem que o sistema imunológico ataque os tecidos do próprio corpo. Os tumores as atraem. Dentro do microambiente, elas liberam sinais que acalmam as células T assassinas, o que ajuda o tumor a escapar do ataque imune."
+      },
+      "metastasis": {
+        "name": "Micrometástase",
+        "body": "Uma célula cancerosa que sobreviveu à viagem saiu do vaso e começou a se dividir em um novo tecido. Ela pode ficar dormente por muito tempo ou crescer até formar um tumor secundário. O tumor secundário é feito do tipo original de célula cancerosa: um câncer de mama que se espalhou para o osso continua sendo câncer de mama. A metástase é a causa da maioria das mortes por câncer."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Qual lista descreve melhor o que você encontrou dentro do tumor?",
+        "a0": "Apenas células cancerosas, bem apertadas umas contra as outras.",
+        "a1": "Células cancerosas junto com fibroblastos, células imunes, fibras da matriz e vasos sanguíneos.",
+        "a2": "Células cancerosas e bactérias.",
+        "why": "Um tumor é um ecossistema. As células cancerosas e as células e estruturas normais ao redor delas formam o microambiente tumoral."
+      },
+      "q2": {
+        "q": "Quando você abriu o tumor, por que o centro estava hipóxico e parcialmente morto?",
+        "a0": "Ele estava longe demais de um vaso sanguíneo para o oxigênio chegar até lá.",
+        "a1": "O sistema imunológico tinha destruído o centro primeiro.",
+        "a2": "As células mais antigas sempre morrem de velhice.",
+        "why": "O oxigênio só percorre uma distância curta em um tecido compacto, então as células distantes de um vaso ficam desabastecidas e muitas morrem."
+      },
+      "q3": {
+        "q": "O que aconteceu depois que as células hipóxicas liberaram VEGF?",
+        "a0": "As células cancerosas começaram a se mover em direção ao vaso sanguíneo.",
+        "a1": "O vaso sanguíneo se fechou para isolar o tumor.",
+        "a2": "O vaso próximo emitiu novos capilares em direção ao tumor.",
+        "why": "O VEGF é um sinal que faz os vasos sanguíneos formarem brotos. Isso é a angiogênese, e permite que um tumor cresça além de um ou dois milímetros."
+      },
+      "q4": {
+        "q": "Havia células T assassinas na borda do tumor. Por que elas não o destruíam?",
+        "a0": "As células T não conseguem reconhecer células cancerosas de jeito nenhum.",
+        "a1": "Elas estavam sendo contidas por sinais supressores, incluindo os das células T reguladoras e de alguns macrófagos.",
+        "a2": "Elas estavam esperando o tumor ficar maior.",
+        "why": "As células T conseguem matar células cancerosas, mas o microambiente muitas vezes as mantém do lado de fora ou as desliga. A imunoterapia, a próxima missão, busca reverter isso."
+      },
+      "q5": {
+        "q": "O que aconteceu com a maioria das células cancerosas que você enviou para a corrente sanguínea?",
+        "a0": "Todas elas iniciaram um novo tumor.",
+        "a1": "Elas voltaram ao tumor original.",
+        "a2": "Morreram no caminho; só uma, raramente, se instalou em um local distante.",
+        "why": "A metástase é ineficiente para cada célula isolada. Mas um tumor pode liberar muitíssimas células ao longo do tempo, e bastam algumas sobreviventes para espalhar a doença."
+      }
+    },
+    "ui": {
+      "pct": "{n}%",
+      "lblRim": "Borda bem abastecida",
+      "lblFibro": "Fibroblasto",
+      "lblMatrix": "Fibras da matriz",
+      "lblNormal": "Tecido normal",
+      "ctlView": "Visualização",
+      "optNatural": "Natural",
+      "optOxygen": "Mapa de oxigênio",
+      "ctlCut": "Profundidade do corte",
+      "roRimO2": "Oxigênio na borda",
+      "roCoreO2": "Oxigênio no centro",
+      "o2High": "Alto",
+      "o2Low": "Baixo",
+      "o2None": "Quase nenhum",
+      "lblO2High": "Oxigênio: alto",
+      "lblO2Low": "Oxigênio: baixo (hipóxia)",
+      "lblCore": "Núcleo necrótico",
+      "capMap": "Mapa de oxigênio ativado. Vermelho vivo: bem oxigenado. Azul: hipóxico. Cinza: tecido morto.",
+      "capCut": "A metade mais próxima do tumor está oculta. O centro agora está visível.",
+      "btnVegf": "Liberar VEGF",
+      "roVessel": "Crescimento de novos vasos",
+      "roTumour": "Células vivas neste tumor-modelo",
+      "roOxygen": "Células com falta de oxigênio",
+      "capVegf": "As células hipóxicas liberam VEGF. O sinal se espalha para fora pelo tecido.",
+      "capSprout": "O VEGF chegou ao vaso. As células endoteliais se dividem e um broto cresce em direção ao sinal.",
+      "capArrived": "Os novos capilares chegaram ao tumor. Com suprimento de sangue, ele volta a crescer.",
+      "lblVessel": "Vaso sanguíneo",
+      "lblVegf": "Sinal de VEGF",
+      "lblSprout": "Capilares novos e permeáveis",
+      "lblT": "Células T assassinas retidas na margem",
+      "lblMacro": "Macrófago",
+      "lblTreg": "Célula T reguladora",
+      "capHeld": "As células T patrulham a borda do tumor, mas poucas entram.",
+      "btnLaunch": "Seguir uma célula que se desprende",
+      "roEntered": "Células que entraram no sangue",
+      "roDied": "Morreram na corrente sanguínea",
+      "roSeeded": "Instalaram-se em um local distante",
+      "capDetach": "Uma célula cancerosa se solta das vizinhas e atravessa a membrana basal.",
+      "capIntra": "Intravasamento: a célula se espreme entre as células da parede do vaso e é levada pela corrente.",
+      "capDied": "A célula não sobrevive. As forças de cisalhamento, a perda de ancoragem e as células imunes matam a maioria das células cancerosas no sangue.",
+      "capSeeded": "Esta célula sobrevive, aloja-se em um pequeno vaso bem longe, sai dele e começa a se dividir.",
+      "lblBasement": "Membrana basal",
+      "lblSite": "Tecido distante",
+      "lblTraveller": "Célula tumoral circulante",
+      "toastDied": "A célula morreu na corrente sanguínea.",
+      "toastSeeded": "Uma célula se instalou em um local distante."
+    }
+  },
+  "m3": {
+    "summary": "As células T citotóxicas verificam os fragmentos que toda célula exibe no MHC de classe I e destroem as que mostram fragmentos anormais. Os tumores podem acionar os freios de segurança da própria célula T, como o PD-1, e os inibidores de checkpoint são anticorpos que cobrem esses freios para que as células T possam voltar a agir. Eles ajudam apenas alguns pacientes, os tumores ainda podem se esconder, e as células T liberadas podem inflamar tecidos saudáveis.",
+    "steps": {
+      "patrol": {
+        "title": "A patrulha",
+        "text": "As células T citotóxicas percorrem os tecidos verificando outras células. Quase toda célula exibe pequenos fragmentos de suas próprias proteínas em suportes de superfície chamados MHC de classe I. Uma célula T lê esses fragmentos com seu receptor de célula T: os fragmentos normais são ignorados, enquanto um fragmento de uma proteína tumoral alterada pode ser reconhecido como estranho.",
+        "goal": "Examine a célula T e seu receptor, uma célula tumoral e seu antígeno, uma célula saudável e seu peptídeo próprio."
+      },
+      "recognise": {
+        "title": "Reconhecimento e destruição",
+        "text": "Quando o receptor corresponde a um antígeno tumoral, a célula T forma um contato firme com o alvo, a sinapse imunológica. Por ela, a célula T libera perforina, que abre poros na membrana do alvo, e granzimas, enzimas que entram e desencadeiam a apoptose, o programa de autodestrução embutido na célula. Uma célula saudável não dá correspondência, então a célula T segue adiante.",
+        "goal": "Clique nas células para enviar uma célula T: destrua três células tumorais e verifique uma célula saudável."
+      },
+      "brake": {
+        "title": "O freio",
+        "text": "As células T têm freios chamados checkpoints imunológicos (pontos de controle), que normalmente impedem que os ataques imunes danifiquem os tecidos do próprio corpo. Um desses freios é o receptor PD-1. Muitos tumores exibem seu parceiro, o PD-L1: quando o PD-L1 se liga ao PD-1, a célula T recebe um sinal de parada e se desliga, mesmo tendo reconhecido a célula tumoral.",
+        "goal": "Envie uma célula T a uma célula tumoral, depois abra a visualização molecular e examine o PD-1 e o PD-L1."
+      },
+      "inhibitor": {
+        "title": "Inibidor de checkpoint",
+        "text": "Os inibidores de checkpoint são anticorpos que se fixam no PD-1 ou no PD-L1, de modo que os dois não conseguem mais se encontrar. O medicamento não mata as células tumorais por si só: ele remove o sinal de parada, e a célula T faz o trabalho. A quantidade aqui está em unidades arbitrárias do modelo, e neste modelo uma quantidade pequena liberta apenas algumas das células T.",
+        "goal": "Escolha um alvo, libere anticorpos e envie uma célula T libertada para destruir uma célula tumoral."
+      },
+      "limits": {
+        "title": "Limites",
+        "text": "Os inibidores de checkpoint ajudam apenas alguns pacientes e alguns tipos de tumor. Uma célula tumoral que deixa de exibir o MHC de classe I não mostra nenhum antígeno, então as células T não conseguem vê-la, com ou sem o medicamento. E, como os freios existem para proteger o tecido saudável, soltá-los pode permitir que as células T inflamem órgãos como o intestino, a pele ou a tireoide.",
+        "goal": "Ative cada limite, um de cada vez: envie uma célula T à célula tumoral escondida e depois observe o tecido saudável."
+      }
+    },
+    "info": {
+      "tcell": {
+        "name": "Célula T citotóxica",
+        "body": "Um glóbulo branco que mata células infectadas ou anormais, uma de cada vez. Cada célula T carrega muitas cópias de um mesmo receptor e, por isso, reconhece um fragmento específico. Um tratamento diferente, já estabelecido para certos cânceres do sangue, a terapia com células CAR T, coleta células T de um paciente e as equipa com um receptor projetado para um alvo escolhido antes de devolvê-las."
+      },
+      "tcr": {
+        "name": "Receptor de célula T (TCR)",
+        "body": "O sensor que uma célula T usa para ler outras células. Ele não se liga a moléculas soltas: encaixa-se apenas em um fragmento de proteína preso a uma molécula de MHC na superfície de outra célula. Aqui ele está desenhado muito maior do que na realidade; uma célula T real carrega dezenas de milhares deles."
+      },
+      "tumourAntigen": {
+        "name": "MHC de classe I com um antígeno tumoral",
+        "body": "As moléculas de MHC de classe I expõem fragmentos curtos das proteínas produzidas dentro de uma célula. As mutações podem gerar proteínas alteradas, e seus fragmentos, chamados antígenos tumorais ou neoantígenos, podem parecer estranhos a uma célula T. É isso que permite ao sistema imunológico distinguir algumas células cancerosas das saudáveis."
+      },
+      "selfPeptide": {
+        "name": "MHC de classe I com um peptídeo próprio",
+        "body": "Uma célula saudável também exibe fragmentos, mas eles vêm de proteínas normais. As células T que reagiriam fortemente a esses peptídeos próprios são eliminadas ou silenciadas enquanto o sistema imunológico se desenvolve, de modo que uma célula saudável é verificada e deixada em paz."
+      },
+      "tumourCell": {
+        "name": "Célula tumoral",
+        "body": "Uma célula cancerosa com núcleo aumentado e irregular. Ela ainda exibe fragmentos de suas proteínas no MHC de classe I, incluindo fragmentos de proteínas mutadas. Tumores com muitas mutações tendem a oferecer mais antígenos para as células T reconhecerem."
+      },
+      "healthyCell": {
+        "name": "Célula saudável",
+        "body": "Uma célula normal do tecido. Ela mostra apenas peptídeos próprios, então uma célula T em patrulha não encontra correspondência e segue adiante. Essa contenção é essencial: um sistema imunológico que atacasse células saudáveis causaria doença autoimune."
+      },
+      "pd1": {
+        "name": "Receptor PD-1",
+        "body": "Um receptor de checkpoint presente nas células T ativadas. Quando seu parceiro PD-L1 se liga a ele, o PD-1 envia para dentro da célula T um sinal que enfraquece o sinal ativador do receptor de célula T. Outro checkpoint, o CTLA-4, age mais cedo, quando as células T são ativadas pela primeira vez nos linfonodos."
+      },
+      "pdl1": {
+        "name": "PD-L1",
+        "body": "O parceiro do PD-1. Algumas células saudáveis o exibem para acalmar as reações imunes e proteger o tecido. Muitos tumores também o exibem, muitas vezes em resposta a sinais liberados pelas células T que os atacam, e assim transformam um mecanismo de segurança em um escudo."
+      },
+      "antibody": {
+        "name": "Anticorpo inibidor de checkpoint",
+        "body": "Um anticorpo fabricado que se liga a uma proteína de checkpoint e a impede de encontrar seu parceiro. O pembrolizumabe e o nivolumabe se ligam ao PD-1, o atezolizumabe se liga ao PD-L1 e o ipilimumabe se liga ao CTLA-4. Esses medicamentos são de uso rotineiro em vários cânceres, mas não funcionam para todos os pacientes nem para todos os tipos de tumor."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "O que um receptor de célula T reconhece?",
+        "a0": "Qualquer célula que esteja se dividindo rápido",
+        "a1": "Um fragmento de proteína exibido em uma molécula de MHC",
+        "a2": "A proteína PD-L1 de uma célula tumoral",
+        "why": "O receptor lê fragmentos apresentados no MHC. O PD-L1 não é o que ele reconhece: o PD-L1 é o parceiro do freio, o PD-1."
+      },
+      "q2": {
+        "q": "Como a célula T destruiu a célula tumoral?",
+        "a0": "Liberou perforina e granzimas, que desencadearam a apoptose no alvo",
+        "a1": "Englobou e digeriu a célula inteira",
+        "a2": "Cortou o suprimento de sangue da célula",
+        "why": "A perforina abre poros na membrana do alvo e as granzimas entram para iniciar o programa de autodestruição da própria célula."
+      },
+      "q3": {
+        "q": "Afinal, por que as células T têm checkpoints como o PD-1?",
+        "a0": "Para ajudar os tumores a crescer",
+        "a1": "Para fazer as células T se dividirem mais rápido",
+        "a2": "Para evitar ataques imunes ao tecido saudável do próprio corpo",
+        "why": "Os checkpoints são freios normais que limitam as reações imunes. Os tumores se aproveitam deles exibindo PD-L1."
+      },
+      "q4": {
+        "q": "O que um inibidor de checkpoint faz?",
+        "a0": "Envenena diretamente as células tumorais",
+        "a1": "Bloqueia o PD-1, o PD-L1 ou o CTLA-4 para que as células T deixem de ser desligadas",
+        "a2": "Dá às células T um novo receptor para o tumor",
+        "why": "O anticorpo apenas remove um freio; a destruição é feita pelas células T do próprio paciente. Dar às células T um novo receptor é uma abordagem diferente, a terapia com células CAR T."
+      },
+      "q5": {
+        "q": "Na última etapa, por que as células T ainda falharam contra uma célula tumoral mesmo com o medicamento presente?",
+        "a0": "A quantidade de anticorpo era pequena demais",
+        "a1": "As células T tinham se esgotado",
+        "a2": "A célula tumoral tinha deixado de exibir o MHC, então não havia antígeno para reconhecer",
+        "why": "Os inibidores de checkpoint soltam um freio, mas as células T ainda precisam ver um antígeno no MHC. Perder o MHC é uma das formas de os tumores escaparem."
+      }
+    },
+    "ui": {
+      "roTumour": "Células tumorais vivas",
+      "roKilled": "Células tumorais destruídas",
+      "roActive": "Células T ativas",
+      "roBlockade": "Bloqueio do checkpoint (modelo)",
+      "roInflammation": "Inflamação do tecido saudável",
+      "valOfTotal": "{n} / {total}",
+      "valPercent": "{n}%",
+      "btnSendNext": "Enviar uma célula T à próxima célula não verificada",
+      "btnMolView": "Visualização molecular",
+      "btnCellView": "Visualização celular",
+      "ctlTarget": "Alvo do anticorpo",
+      "optPd1": "PD-1 (nas células T)",
+      "optPdl1": "PD-L1 (nas células tumorais)",
+      "ctlAmount": "Quantidade de anticorpo (unidades arbitrárias)",
+      "btnRelease": "Liberar anticorpos",
+      "ctlMhcLoss": "Limite 1: uma célula tumoral perde o MHC",
+      "ctlOveractive": "Limite 2: células T hiperativas",
+      "optOff": "Desligado",
+      "optOn": "Ligado",
+      "cmpBefore": "Checkpoint acionado",
+      "cmpAfter": "Checkpoint bloqueado",
+      "toastNoMatch": "Sem correspondência: esta célula mostra apenas peptídeos próprios. A célula T segue adiante.",
+      "toastMatch": "Correspondência: o receptor se encaixa no antígeno tumoral. Sinapse formada.",
+      "toastKilled": "A célula tumoral entra em apoptose.",
+      "toastExhausted": "O PD-L1 se ligou ao PD-1: a célula T foi desligada.",
+      "toastNoActive": "Não há nenhuma célula T ativa disponível.",
+      "toastHidden": "Sem MHC, sem antígeno: a célula T não encontra nada para reconhecer.",
+      "toastReactivated": "O sinal de parada está bloqueado: uma célula T voltou a ficar ativa.",
+      "toastPartial": "Algumas células T continuam desligadas: não chegou anticorpo suficiente até elas.",
+      "toastReleased": "Anticorpos liberados.",
+      "toastInflamed": "Sem seus freios, as células T estão irritando células saudáveis.",
+      "toastCalm": "Com os freios restabelecidos, a inflamação diminui.",
+      "capPatrol": "As células T patrulham o tecido, lendo os fragmentos que cada célula exibe.",
+      "capBrake": "As células tumorais sobreviventes continuaram se dividindo e agora exibem PD-L1.",
+      "capMol": "Ampliado muitos milhares de vezes: o contato entre uma célula T e uma célula tumoral.",
+      "capInhibitor": "As três células T foram desligadas pelo PD-L1.",
+      "capFreed": "Com o freio coberto, o sinal do receptor da célula T volta a passar.",
+      "capLimits": "Dois motivos pelos quais os inibidores de checkpoint não funcionam para todos nem são isentos de custo.",
+      "lblTcell": "Célula T citotóxica",
+      "lblTumour": "Células tumorais",
+      "lblHealthy": "Células saudáveis",
+      "lblSynapse": "Sinapse imunológica: perforina e granzimas",
+      "lblExhausted": "Desligada",
+      "lblPdl1Cells": "PD-L1 exibido",
+      "lblTMembrane": "Membrana da célula T",
+      "lblTumourMembrane": "Membrana da célula tumoral",
+      "lblPd1": "PD-1",
+      "lblPdl1": "PD-L1",
+      "lblTcrMhc": "TCR lendo MHC + antígeno",
+      "lblStop": "Sinal de parada",
+      "lblAntibody": "Anticorpo",
+      "lblHidden": "MHC perdido: invisível para as células T",
+      "lblInflamed": "Tecido saudável inflamado"
+    }
+  },
+  "m4": {
+    "summary": "Alguns cânceres dependem de uma única molécula de sinalização alterada, como um receptor travado na posição ligada. Os medicamentos-alvo são construídos para essa molécula: pequenos inibidores que ocupam o bolsão de ATP da quinase dentro da célula, ou anticorpos que se ligam ao receptor por fora. Eles só ajudam quando o tumor tem o alvo, e os tumores podem se tornar resistentes, e é por isso que são testados e testados de novo.",
+    "steps": {
+      "signal": {
+        "title": "Um sinal de crescimento",
+        "text": "Os receptores tirosina-quinase, como o EGFR, atravessam a membrana celular. Quando um fator de crescimento se liga por fora, dois receptores formam um par e seus domínios quinase internos adicionam grupos fosfato um ao outro, usando ATP. Isso dá início a um revezamento dentro da célula, de RAS para RAF, para MEK e para ERK, que leva a mensagem ao núcleo: divida-se. Em uma célula saudável, o sinal depois se desliga.",
+        "goal": "Examine o receptor, o fator de crescimento e o domínio quinase e depois libere um fator de crescimento."
+      },
+      "mutation": {
+        "title": "Travado na posição ligada",
+        "text": "Em alguns cânceres de pulmão, o gene EGFR tem uma mutação, como uma deleção no éxon 19 ou a alteração chamada L858R, que mantém a quinase ativa sem nenhum fator de crescimento ligado. O revezamento então funciona sem pausa, e a célula continua se dividindo. Diz-se que um tumor que depende de um sinal alterado como esse é viciado nele, e essa dependência é também uma fraqueza.",
+        "goal": "Mude o receptor para a forma mutante e examine RAS, RAF, MEK e ERK."
+      },
+      "lockKey": {
+        "title": "Chave e fechadura",
+        "text": "Um medicamento-alvo tem o formato certo para uma única molécula. Três candidatos esperam do lado de fora da célula, cada um construído para um alvo diferente. Só pode ajudar um medicamento cujo alvo esteja realmente presente neste tumor, e é por isso que os tumores são testados quanto a biomarcadores antes de se escolher um medicamento-alvo.",
+        "goal": "Examine os candidatos e depois encaixe aquele que cabe no bolsão de ATP deste receptor."
+      },
+      "antibody": {
+        "title": "Por fora ou por dentro",
+        "text": "Este é um tumor diferente: seu gene HER2 foi copiado muitas vezes, então a membrana está lotada de receptores HER2 que formam pares e sinalizam sem nenhum fator de crescimento. Um anticorpo é grande demais para entrar na célula: ele se liga ao receptor por fora, enfraquece seu sinal e marca a célula para as células imunes. Já um pequeno inibidor de quinase entra na célula e bloqueia o bolsão de ATP.",
+        "goal": "Experimente o anticorpo e o inibidor de quinase, e use o controle deslizante para comparar a sinalização antes e depois."
+      },
+      "resistance": {
+        "title": "Resistência",
+        "text": "De volta ao tumor com EGFR mutado, em tratamento contínuo. Um tumor é uma população de bilhões de células, e algumas poucas podem ter, ou adquirir, mais uma alteração. Um exemplo bem conhecido, a T790M, altera o bolsão de ATP de modo que os inibidores de primeira geração não o bloqueiam mais. As células que a têm sobrevivem e voltam a crescer, então o tumor é testado de novo e o tratamento pode ser mudado. A resistência continua sendo um limite central da terapia-alvo.",
+        "goal": "Observe as células resistentes surgirem, teste o tumor de novo e depois mude para o inibidor de nova geração."
+      }
+    },
+    "info": {
+      "receptor": {
+        "name": "EGFR, um receptor tirosina-quinase",
+        "body": "O receptor do fator de crescimento epidérmico tem uma parte fora da célula que se liga a fatores de crescimento, um único segmento que atravessa a membrana e um domínio quinase do lado de dentro. Sozinho, ele é inativo. Quando dois receptores formam um par, seus domínios quinase ligam um ao outro. O HER2 é um parente próximo, da mesma família."
+      },
+      "ligand": {
+        "name": "Fator de crescimento (ligante)",
+        "body": "Uma pequena proteína de sinalização, como o fator de crescimento epidérmico, liberada por células próximas. Ela se encaixa na parte externa do receptor e muda seu formato para que dois receptores possam formar um par. No tecido saudável, os fatores de crescimento só são liberados quando são necessárias células novas, por exemplo para cicatrizar uma ferida."
+      },
+      "kinase": {
+        "name": "Domínio quinase e bolsão de ATP",
+        "body": "Uma quinase é uma enzima que transfere um grupo fosfato do ATP para uma proteína, aqui para aminoácidos tirosina do receptor parceiro. O ATP fica em uma fenda entre os dois lobos do domínio, o bolsão de ATP. Sem ATP no bolsão, a quinase não consegue enviar seu sinal, o que faz do bolsão um alvo para medicamentos."
+      },
+      "ras": {
+        "name": "RAS",
+        "body": "Uma pequena proteína-interruptor presa à face interna da membrana. Um receptor ativo, por meio de proteínas adaptadoras, coloca a RAS no estado ligado. Os próprios genes RAS estão entre os genes mais frequentemente mutados nos cânceres humanos. Aqui ela é desenhada como um revezamento simples; a rede real tem muito mais membros e ramificações."
+      },
+      "raf": {
+        "name": "RAF",
+        "body": "Uma quinase ligada pela RAS ativa. A RAF fosforila a próxima quinase da cadeia, a MEK. Um membro da família, o BRAF, está mutado em muitos melanomas, e os inibidores de BRAF são uma terapia-alvo estabelecida para tumores que têm uma mutação desse tipo."
+      },
+      "mek": {
+        "name": "MEK",
+        "body": "A quinase do meio do revezamento. Ela é ativada pela RAF e, por sua vez, fosforila a ERK. Como cada quinase ativa pode ativar muitas cópias da seguinte, o sinal fica mais forte à medida que avança."
+      },
+      "erk": {
+        "name": "ERK",
+        "body": "A última quinase deste revezamento. A ERK ativa vai para o núcleo e liga proteínas que controlam genes de crescimento e divisão. Quando o revezamento nunca para, a instrução de se dividir também não para."
+      },
+      "tki": {
+        "name": "Candidato C: inibidor da quinase do EGFR",
+        "body": "Uma molécula pequena que atravessa a membrana e ocupa o bolsão de ATP da quinase do EGFR, de modo que o ATP não consegue se ligar e o sinal para. O gefitinibe, o erlotinibe e o mais recente osimertinibe são medicamentos desse tipo, usados em cânceres de pulmão que têm uma mutação ativadora do EGFR. As células normais da pele e do intestino também dependem do EGFR, e é por isso que erupções na pele e diarreia são efeitos colaterais comuns."
+      },
+      "wrongDrug": {
+        "name": "Candidato B: inibidor da quinase BCR-ABL",
+        "body": "Uma molécula pequena com o formato certo para o bolsão de ATP de outra quinase, a BCR-ABL, a proteína de fusão que impulsiona a leucemia mieloide crônica. O imatinibe, o primeiro medicamento desse tipo, mudou o tratamento dessa doença. Ele não se encaixa na quinase do EGFR, então não faz nada de útil para este tumor."
+      },
+      "antibody": {
+        "name": "Candidato A: anticorpo contra o HER2",
+        "body": "Um anticorpo fabricado que se liga à parte externa do receptor HER2. O trastuzumabe é o exemplo mais conhecido, usado em cânceres de mama e de estômago com muitas cópias extras de HER2; um anticorpo relacionado, o pertuzumabe, cobre a parte do HER2 usada para formar pares. Sua haste também funciona como uma marca que células imunes, como as células natural killer, conseguem reconhecer. Ele não tem a que se ligar em uma célula sem HER2."
+      },
+      "her2": {
+        "name": "Receptor HER2",
+        "body": "Um parente do EGFR sem fator de crescimento próprio: está sempre pronto para formar um par. Uma célula normal tem poucas cópias. Em alguns cânceres de mama e de estômago, o gene HER2 está amplificado, presente em muitas cópias extras, de modo que os receptores, amontoados, formam pares e sinalizam o tempo todo. Os tumores são testados quanto ao HER2 antes de se usar um medicamento direcionado ao HER2."
+      },
+      "population": {
+        "name": "População de células tumorais",
+        "body": "Cada ponto representa muitas células tumorais. As células claras são sensíveis ao primeiro inibidor; as douradas têm uma alteração que as torna resistentes. Os números e as velocidades são um modelo didático: nos pacientes, esse processo geralmente leva meses ou mais e varia muito."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Em uma célula saudável, o que liga o sinal do EGFR?",
+        "a0": "Um fator de crescimento se liga, e dois receptores formam um par",
+        "a1": "O ATP se liga à parte externa do receptor",
+        "a2": "O núcleo envia ERK para a membrana",
+        "why": "O fator de crescimento permite que dois receptores formem um par, seus domínios quinase se ativam mutuamente, e o revezamento RAS, RAF, MEK, ERK leva o sinal para dentro."
+      },
+      "q2": {
+        "q": "Onde age um inibidor de quinase de molécula pequena, como o que você encaixou?",
+        "a0": "No fator de crescimento, antes que ele chegue à célula",
+        "a1": "Na parte externa do receptor",
+        "a2": "No bolsão de ATP do domínio quinase, dentro da célula",
+        "why": "Ele é pequeno o bastante para atravessar a membrana e ocupa o lugar do ATP, de modo que a quinase não consegue mais transmitir o sinal."
+      },
+      "q3": {
+        "q": "Por que o anticorpo contra o HER2 não fez nada pela célula com EGFR mutado?",
+        "a0": "Os anticorpos são fracos demais para afetar células cancerosas",
+        "a1": "Seu alvo, o HER2, não era o que impulsionava aquele tumor",
+        "a2": "Ele não conseguiu encontrar o núcleo",
+        "why": "Um medicamento-alvo só ajuda se o tumor tiver o alvo dele. É por isso que o teste de biomarcadores vem antes da escolha do medicamento."
+      },
+      "q4": {
+        "q": "Em que um anticorpo como o trastuzumabe difere de um inibidor de quinase?",
+        "a0": "Ele entra na célula e corta o DNA",
+        "a1": "Ele se liga ao receptor fora da célula e pode marcar a célula para o ataque imune",
+        "a2": "Ele ocupa o bolsão de ATP com mais força",
+        "why": "Os anticorpos são proteínas grandes que ficam fora da célula. Os inibidores de molécula pequena agem dentro, na quinase."
+      },
+      "q5": {
+        "q": "Na última etapa, o primeiro inibidor parou de funcionar. O que aconteceu?",
+        "a0": "O medicamento acabou",
+        "a1": "As células saudáveis o absorveram",
+        "a2": "As células com um bolsão de ATP alterado sobreviveram e se multiplicaram",
+        "why": "O tratamento elimina as células sensíveis, e as células que têm uma alteração de resistência, como a T790M, assumem o lugar. Um novo teste mostra qual medicamento, se houver algum, ainda se encaixa."
+      }
+    },
+    "ui": {
+      "roSignal": "Sinal que chega ao núcleo",
+      "roDivisions": "Divisões celulares desencadeadas",
+      "roSensitive": "Células tumorais sensíveis (modelo)",
+      "roResistant": "Células tumorais resistentes (modelo)",
+      "valPercent": "{n}%",
+      "btnLigand": "Liberar um fator de crescimento",
+      "ctlReceptor": "Gene EGFR",
+      "optNormal": "Normal",
+      "optMutant": "Mutante (sempre ligado)",
+      "btnDockA": "Encaixar o candidato A",
+      "btnDockB": "Encaixar o candidato B",
+      "btnDockC": "Encaixar o candidato C",
+      "ctlTreatment": "Tratamento",
+      "optNone": "Nenhum",
+      "optAntibody": "Anticorpo (por fora)",
+      "optInhibitor": "Inibidor de quinase (por dentro)",
+      "cmpBefore": "Sem tratamento",
+      "cmpAfter": "Tratado",
+      "btnRetest": "Testar o tumor de novo",
+      "btnNextGen": "Mudar para o inibidor de nova geração",
+      "toastBound": "Fator de crescimento ligado: os receptores formam um par e o revezamento dispara.",
+      "toastOff": "O fator de crescimento se soltou e o sinal se desligou.",
+      "toastMutant": "Receptor mutante: sinaliza sem nenhum fator de crescimento ligado.",
+      "toastNormal": "Receptor normal: em silêncio até chegar um fator de crescimento.",
+      "toastNoTarget": "Não há HER2 nesta célula: o anticorpo não encontra a que se ligar.",
+      "toastNoFit": "Formato errado: este inibidor não se encaixa no bolsão do EGFR.",
+      "toastFit": "Encaixa. O ATP fica fora do bolsão e o revezamento se cala.",
+      "toastAntibody": "Anticorpos ligados por fora: o sinal enfraquece e a célula fica marcada.",
+      "toastInhibitor": "Inibidores nos bolsões de ATP: as quinases param de sinalizar.",
+      "toastUntreated": "Sem tratamento: os receptores HER2, amontoados, sinalizam o tempo todo.",
+      "toastResistant": "O inibidor não bloqueia mais o bolsão alterado. O sinal voltou.",
+      "toastRetest": "O novo teste encontra mais uma alteração no bolsão do EGFR: T790M.",
+      "toastNextGen": "O inibidor de nova geração se mantém ligado apesar do bolsão alterado.",
+      "capSignal": "O lado de fora de uma célula, na escala de moléculas individuais.",
+      "capMutant": "Nenhum fator de crescimento, e mesmo assim o revezamento continua disparando.",
+      "capLock": "Três medicamentos, três alvos diferentes. Qual deles corresponde a este tumor?",
+      "capHer2": "Um tumor diferente: receptores HER2 em número excessivo.",
+      "capResist": "O tratamento continua. Observe a população de células à direita.",
+      "capEmerged": "Um subclone resistente assumiu o lugar.",
+      "capResidual": "O tumor volta a diminuir, mas algumas células persistem, e uma nova resistência pode surgir.",
+      "lblOutside": "Fora da célula",
+      "lblInside": "Dentro da célula",
+      "lblNucleus": "Núcleo: divida-se",
+      "lblCell": "A célula inteira",
+      "lblNoLigand": "Nenhum fator de crescimento ligado",
+      "lblAtp": "ATP no bolsão",
+      "lblA": "Candidato A",
+      "lblB": "Candidato B",
+      "lblC": "Candidato C",
+      "lblFlag": "Marca para as células imunes",
+      "lblNk": "Célula natural killer",
+      "lblPocket": "Bolsão alterado (T790M)",
+      "lblPopulation": "População de células tumorais"
+    }
+  },
+  "m5": {
+    "summary": "Os medicamentos de quimioterapia viajam pelo sangue e matam principalmente as células que estão se dividindo: danificam o DNA, cortam o fornecimento das peças necessárias para copiá-lo ou destroem o fuso que separa os cromossomos. É por isso que os tecidos saudáveis de renovação rápida também são atingidos, que o tratamento é feito em ciclos com tempo para recuperação e que células cancerosas em repouso ou resistentes podem sobreviver e voltar a crescer.",
+    "steps": {
+      "cycle": {
+        "title": "O ciclo celular",
+        "text": "Antes de se dividir, uma célula passa por quatro fases. Em G1 ela cresce; em S copia todo o seu DNA; em G2 se prepara; em M (mitose) um fuso de microtúbulos separa as duas cópias e a célula se divide em duas. Pontos de checagem pausam o ciclo se algo estiver errado. A maior parte da quimioterapia funciona interrompendo uma dessas etapas.",
+        "goal": "Segure o ciclo em diferentes fases e examine o DNA sendo copiado, o fuso e um ponto de checagem."
+      },
+      "mechanisms": {
+        "title": "Três maneiras de interromper uma divisão",
+        "text": "Os medicamentos de quimioterapia são citotóxicos: matam células, principalmente as que estão se dividindo. Os alquilantes e os compostos de platina se ligam ao DNA e formam ligações cruzadas nele. Os antimetabólitos cortam o fornecimento das peças necessárias para copiar o DNA na fase S. Os taxanos e os alcaloides da vinca inutilizam o fuso na fase M. Uma célula que não consegue terminar a divisão geralmente se autodestrói por apoptose.",
+        "goal": "Aplique cada uma das três classes de medicamentos a uma célula em divisão e observe onde o ciclo dela se interrompe."
+      },
+      "systemic": {
+        "title": "Um medicamento que vai a toda parte",
+        "text": "A quimioterapia geralmente é um tratamento sistêmico: o medicamento viaja pelo sangue e chega a quase todos os tecidos. Ele não distingue uma célula cancerosa de uma saudável; atinge principalmente as células que estiverem se dividindo. Aqui estão um tumor, onde muitas células estão em ciclo, a medula óssea, que produz células do sangue o tempo todo, e o músculo, onde as células raramente se dividem.",
+        "goal": "Aplique uma infusão e compare o que acontece nos três tecidos."
+      },
+      "cycles": {
+        "title": "Tratamento em ciclos",
+        "text": "Como os tecidos saudáveis também são atingidos, a quimioterapia é feita em ciclos: um tratamento e depois uma pausa que permite a recuperação da medula óssea e de outros tecidos. O tecido saudável geralmente se recupera mais rápido e de forma mais completa do que o tumor, então cada ciclo pode deixar o tumor menor. Neste modelo simplificado, você decide quando aplicar uma infusão e quando esperar. Todos os números são unidades arbitrárias, não doses nem esquemas reais.",
+        "goal": "Combine infusões e esperas para levar o tumor abaixo da linha-alvo. Tente manter a medula acima da linha de segurança."
+      },
+      "limits": {
+        "title": "O que sobrevive",
+        "text": "A quimioterapia pode curar alguns cânceres, mas muitas vezes não mata todas as células cancerosas. As células que estão em repouso, em vez de se dividir, são em grande parte poupadas, e algumas células são resistentes, por exemplo porque bombeiam o medicamento para fora ou reparam o dano. As sobreviventes podem fazer o tumor crescer de novo. Esse é um dos motivos pelos quais os médicos combinam medicamentos que agem de maneiras diferentes e repetem os ciclos, e pelos quais a quimioterapia não funciona igualmente bem para todos os cânceres.",
+        "goal": "Examine uma célula em repouso e uma célula resistente, depois deixe o tempo passar e observe o que volta a crescer."
+      }
+    },
+    "info": {
+      "cycleCell": {
+        "name": "Célula em divisão",
+        "body": "Uma célula a caminho de se dividir em duas. Ela passa por G1 (crescimento), S (cópia do DNA), G2 (preparação) e M (mitose) em uma ordem fixa. Nos tecidos adultos, a maioria das células se divide raramente ou nunca; em um tumor, muitas células continuam em ciclo."
+      },
+      "replication": {
+        "name": "Replicação do DNA (fase S)",
+        "body": "Durante a fase S, a célula copia todo o seu DNA, bilhões de pares de bases, para que cada célula-filha receba um conjunto completo. A maquinaria de cópia precisa de um fornecimento constante de nucleotídeos, as peças que formam o DNA. Antimetabólitos como o 5-fluorouracil e o metotrexato bloqueiam a produção dessas peças, e a cópia trava."
+      },
+      "spindle": {
+        "name": "Fuso mitótico",
+        "body": "Uma máquina feita de microtúbulos, finos tubos de proteína que crescem e encolhem o tempo todo. Na mitose, o fuso se prende aos cromossomos duplicados e puxa uma cópia para cada lado. Taxanos como o paclitaxel congelam os microtúbulos para que não possam encolher; alcaloides da vinca como a vincristina impedem que eles se montem. Nos dois casos, os cromossomos não podem ser separados."
+      },
+      "checkpoint": {
+        "name": "Ponto de checagem do ciclo celular",
+        "body": "Um ponto de controle em que a célula confere seu próprio estado antes de seguir adiante. O DNA está sem danos? Foi copiado por inteiro? Todos os cromossomos estão presos ao fuso? Se não, o ciclo pausa para o reparo. Se o problema não puder ser resolvido, a célula pode desencadear a apoptose, seu programa de autodestruição embutido."
+      },
+      "adduct": {
+        "name": "Ligação cruzada no DNA",
+        "body": "Agentes alquilantes como a ciclofosfamida e compostos de platina como a cisplatina prendem grupos químicos às bases do DNA. Eles podem amarrar as duas fitas uma à outra ou amarrar bases vizinhas de uma mesma fita, de modo que a hélice não pode ser aberta e copiada corretamente. Inibidores da topoisomerase como a doxorrubicina e o etoposídeo prejudicam o DNA de outro modo: emperram uma enzima que corta e religa o DNA, deixando quebras."
+      },
+      "vessel": {
+        "name": "Medicamento na corrente sanguínea",
+        "body": "A maior parte da quimioterapia é aplicada em uma veia ou tomada em comprimidos e depois é levada pelo sangue por todo o corpo. É isso que significa sistêmico. Isso permite que o medicamento chegue às células cancerosas onde quer que estejam, incluindo as que se espalharam, mas também expõe os tecidos saudáveis."
+      },
+      "marrow": {
+        "name": "Medula óssea",
+        "body": "O tecido mole do interior dos ossos onde as células do sangue são produzidas. Suas células se dividem o tempo todo, então a quimioterapia muitas vezes reduz as contagens sanguíneas por algum tempo: menos glóbulos brancos significam maior risco de infecção, menos glóbulos vermelhos causam cansaço, menos plaquetas facilitam sangramentos. Os folículos pilosos e o revestimento da boca e do intestino também se renovam rápido, e é por isso que queda de cabelo, feridas na boca e náusea são efeitos colaterais comuns. Esses tecidos geralmente se recuperam depois do tratamento."
+      },
+      "quietTissue": {
+        "name": "Tecido de renovação lenta",
+        "body": "As células musculares maduras quase nunca se dividem, então um medicamento que atinge células em divisão deixa a maioria delas ilesa. Esse é um padrão geral, não uma garantia: alguns medicamentos de quimioterapia ainda podem danificar órgãos específicos, como o coração ou os nervos, de outras maneiras."
+      },
+      "quiescent": {
+        "name": "Célula cancerosa em repouso",
+        "body": "Nem todas as células de um tumor estão se dividindo em um dado momento. Algumas ficam em um estado de repouso chamado G0, muitas vezes em regiões com pouco oxigênio e poucos nutrientes. Os medicamentos que atingem a cópia do DNA ou a mitose em grande parte não as alcançam. Se uma célula dessas voltar mais tarde ao ciclo, ela pode dar início a um novo crescimento, e esse é um dos motivos pelos quais o tratamento é repetido ao longo de vários ciclos."
+      },
+      "resistant": {
+        "name": "Célula cancerosa resistente",
+        "body": "As células cancerosas diferem umas das outras, e algumas têm alterações que as protegem de um medicamento: bombas na membrana que empurram o medicamento para fora (desenhadas aqui como saliências na superfície), um reparo de DNA mais forte ou um programa de autodestruição quebrado. O tratamento elimina as células sensíveis e deixa essas para trás, de modo que o tumor que volta a crescer pode responder pior. Combinar medicamentos com mecanismos diferentes torna menos provável que uma mesma célula resista a todos."
+      }
+    },
+    "quiz": {
+      "dividing": {
+        "q": "Por que a quimioterapia afeta mais a medula óssea e os folículos pilosos do que o músculo?",
+        "a0": "Porque o sangue leva o medicamento apenas a esses tecidos.",
+        "a1": "Porque suas células se dividem com frequência, e os medicamentos atingem principalmente células em divisão.",
+        "a2": "Porque esses tecidos contêm células cancerosas escondidas.",
+        "why": "O medicamento chega a quase todos os tecidos. O que determina o dano é quantas células estão se dividindo, e a medula e os folículos pilosos se renovam o tempo todo."
+      },
+      "taxane": {
+        "q": "Você aplicou um taxano ou um alcaloide da vinca à célula em divisão. Onde o ciclo dela se interrompeu?",
+        "a0": "Na fase M: o fuso não conseguiu separar os cromossomos.",
+        "a1": "Na fase S: não havia peças para o DNA novo.",
+        "a2": "Em G1: a célula não conseguiu crescer.",
+        "why": "Os taxanos e os alcaloides da vinca agem nos microtúbulos, que formam o fuso mitótico. Sem um fuso funcionando, a mitose não pode ser concluída."
+      },
+      "pauses": {
+        "q": "Por que a quimioterapia é feita em ciclos com pausas entre eles?",
+        "a0": "Porque o medicamento só funciona no primeiro dia.",
+        "a1": "Porque as células tumorais só se dividem durante as pausas.",
+        "a2": "Para que tecidos saudáveis, como a medula óssea, possam se recuperar antes do próximo tratamento.",
+        "why": "Os tecidos saudáveis de renovação rápida também são danificados. As pausas dão a eles tempo para se recuperar, e eles geralmente se recuperam melhor do que o tumor."
+      },
+      "survivors": {
+        "q": "Depois de vários ciclos, sobraram algumas células tumorais. O que explica melhor isso?",
+        "a0": "O medicamento nunca chegou ao tumor.",
+        "a1": "Elas estavam em repouso ou eram resistentes, então o medicamento não as alcançou ou não conseguiu matá-las.",
+        "a2": "A quimioterapia transforma células cancerosas em células saudáveis.",
+        "why": "As células que não estão se dividindo são em grande parte poupadas, e as células resistentes suportam o medicamento. Essas sobreviventes podem fazer o tumor crescer de novo."
+      },
+      "antimetabolite": {
+        "q": "O que faz um antimetabólito como o 5-fluorouracil?",
+        "a0": "Amarra as duas fitas do DNA uma à outra.",
+        "a1": "Congela o fuso mitótico.",
+        "a2": "Corta o fornecimento das peças do DNA, de modo que a cópia trava na fase S.",
+        "why": "Os antimetabólitos bloqueiam a produção de nucleotídeos ou tomam o lugar deles. Nos dois casos, a célula não consegue copiar seu DNA corretamente."
+      }
+    },
+    "ui": {
+      "phase_g1": "G1: crescimento",
+      "phase_s": "S: cópia do DNA",
+      "phase_g2": "G2: preparação",
+      "phase_m": "M: mitose",
+      "lens": "Dentro do núcleo (ampliado)",
+      "hold": "Ciclo celular",
+      "hold_run": "Rodar",
+      "hold_g1": "G1",
+      "hold_s": "S",
+      "hold_g2": "G2",
+      "hold_m": "M",
+      "r_phase": "Fase",
+      "r_divisions": "Divisões concluídas",
+      "cap_cycle": "Segure o ciclo em qualquer fase para olhar de perto. A imagem à direita é uma visão ampliada do interior do núcleo.",
+      "r_state": "Estado da célula",
+      "state_cycling": "Em ciclo",
+      "state_arrest": "Parada",
+      "state_apoptosis": "Apoptose",
+      "r_tried": "Classes de medicamentos testadas",
+      "of": "{n} de {total}",
+      "cap_alkyl": "Um alquilante ou um composto de platina se liga ao DNA e forma ligações cruzadas nele. Observe o que acontece quando a célula tenta copiá-lo na fase S.",
+      "cap_antimet": "Um antimetabólito corta o fornecimento das peças do DNA. Observe a cópia na fase S.",
+      "cap_mitotic": "Um taxano ou um alcaloide da vinca age nos microtúbulos. Observe o fuso quando a célula chega à fase M.",
+      "arrest_alkyl": "Travada: DNA com ligações cruzadas",
+      "arrest_antimet": "Travada: sem peças para o DNA",
+      "arrest_mitotic": "Travada: fuso inutilizado",
+      "toast_tried": "Mecanismo observado.",
+      "lbl_tumour": "Tumor",
+      "lbl_marrow": "Medula óssea",
+      "lbl_muscle": "Músculo",
+      "lbl_vessel": "Vaso sanguíneo",
+      "infuse_once": "Aplicar uma infusão",
+      "reset_tissues": "Reiniciar os tecidos",
+      "r_tumour_cells": "Células tumorais",
+      "r_marrow_cells": "Células da medula",
+      "r_muscle_cells": "Células musculares",
+      "cap_legend": "As células brilhantes estão se dividindo; as apagadas estão em repouso.",
+      "cap_systemic": "O medicamento chegou aos três tecidos. As células em divisão são as que morrem, onde quer que estejam.",
+      "chart_title": "Tumor e medula ao longo do tempo",
+      "chart_tumour": "Tumor",
+      "chart_marrow": "Reserva medular",
+      "chart_safe": "Linha de segurança da medula",
+      "chart_target": "Meta para o tumor",
+      "chart_note": "Um modelo didático em unidades arbitrárias, não uma dose nem um esquema real.",
+      "infuse": "Aplicar uma infusão",
+      "restart": "Reiniciar o modelo",
+      "r_tumour": "Tumor",
+      "r_marrow": "Reserva medular",
+      "r_status": "Situação",
+      "status_ready": "Pronto",
+      "status_crash": "Em pausa: medula em recuperação",
+      "status_won": "Meta atingida",
+      "r_infusions": "Infusões aplicadas",
+      "r_time": "Tempo do modelo",
+      "toast_unsafe": "A medula caiu abaixo da linha de segurança.",
+      "toast_recovered": "A medula se recuperou: o tratamento pode continuar.",
+      "cap_crash": "A reserva medular caiu a um nível perigosamente baixo. Em uma pessoa, isso significaria alto risco de infecção. O tratamento é pausado até a medula se recuperar.",
+      "cap_won": "O tumor está abaixo da meta, mas a medula caiu abaixo da linha de segurança no caminho. Reinicie o modelo para procurar um ritmo mais suave.",
+      "cap_won_safe": "O tumor está abaixo da meta e a medula nunca caiu abaixo da linha de segurança: cada pausa foi longa o bastante para o tecido saudável se recuperar.",
+      "lbl_quiescent": "Célula em repouso",
+      "lbl_resistant": "Célula resistente",
+      "cmp_before": "Antes do tratamento",
+      "cmp_after": "Depois de vários ciclos",
+      "regrow": "Deixar o tempo passar",
+      "r_resistant": "Células resistentes",
+      "cap_limits": "Depois de vários ciclos, sobram algumas células tumorais. Arraste o controle deslizante para comparar com o tumor antes do tratamento.",
+      "cap_regrow": "As sobreviventes voltam a se dividir. Muitas das novas células descendem de células resistentes, então o mesmo medicamento pode agora funcionar pior.",
+      "apply_alkyl": "Aplicar um alquilante / composto de platina",
+      "apply_antimet": "Aplicar um antimetabólito",
+      "apply_mitotic": "Aplicar um taxano / alcaloide da vinca",
+      "wait": "Esperar e deixar os tecidos se recuperarem",
+      "status_busy": "O tempo está passando",
+      "cap_cycles": "Cada infusão atinge o tumor e a medula. Esperar permite que os dois se recuperem, a medula mais rápido do que o tumor."
+    }
+  },
+  "m6": {
+    "summary": "A radioterapia direciona radiação de alta energia a um tumor para quebrar o DNA de suas células, principalmente por meio de radicais livres formados a partir da água. É um tratamento local: feixes vindos de várias direções se sobrepõem no alvo, e a dose é dividida em muitas frações pequenas para que o tecido saudável possa se reparar entre uma e outra. As partes de um tumor pobres em oxigênio são mais difíceis de destruir, e os efeitos colaterais surgem na área tratada.",
+    "steps": {
+      "photon": {
+        "title": "A radiação encontra o DNA",
+        "text": "A radioterapia usa radiação ionizante, na maioria das vezes fótons de raios X de alta energia produzidos por uma máquina chamada acelerador linear. Ao atravessar uma célula, a radiação arranca elétrons das moléculas. Às vezes isso atinge o DNA diretamente; com mais frequência, divide a água em radicais livres altamente reativos, que atacam o DNA ao lado deles. O resultado são quebras em uma ou nas duas fitas da hélice.",
+        "goal": "Dispare pelo menos três pulsos e depois examine o feixe, as moléculas de água e os dois tipos de quebra de fita."
+      },
+      "repair": {
+        "title": "A corrida do reparo",
+        "text": "As células reparam o DNA o tempo todo. Uma quebra de fita simples geralmente é consertada rápido, usando a fita intacta como molde. Uma quebra de fita dupla é muito mais perigosa. As células saudáveis em geral reparam melhor do que muitas células cancerosas, cujos sistemas de reparo costumam ser defeituosos. Uma célula que fica com quebras de fita dupla não reparadas morre na próxima vez que tenta se dividir, ou se autodestrói por apoptose.",
+        "goal": "Dispare a mesma dose nas duas células, observe o reparo e depois deixe as duas tentarem se dividir."
+      },
+      "fractions": {
+        "title": "Muitas doses pequenas",
+        "text": "A dose total de radiação geralmente não é aplicada de uma só vez. Ela é dividida em muitas frações pequenas distribuídas ao longo de dias ou semanas. Entre as frações, o tecido saudável repara boa parte de seus danos, enquanto muitos tumores se recuperam pior, então a diferença se acumula a cada fração. Neste modelo simplificado, a dose está em unidades arbitrárias, e apenas as células dentro do feixe são afetadas.",
+        "goal": "Aplique a mesma dose total como uma única dose grande e como oito frações pequenas, e compare quais células sobrevivem."
+      },
+      "plan": {
+        "title": "Planejando os feixes",
+        "text": "A radioterapia é planejada sobre um exame de imagem em 3D, geralmente uma tomografia computadorizada. A equipe delimita o tumor com uma margem de segurança e os órgãos sensíveis próximos, chamados órgãos de risco. Os feixes são direcionados de vários ângulos para que se sobreponham no tumor: no alvo soma-se uma dose alta, enquanto cada trajeto pelo tecido saudável recebe apenas parte dela. Técnicas como a radioterapia conformacional 3D e a IMRT também moldam cada feixe ao alvo. A dose aqui está em unidades arbitrárias.",
+        "goal": "Configure até três feixes para que o tumor atinja a dose-alvo enquanto o órgão de risco fica abaixo do limite, e depois aplique o plano."
+      },
+      "oxygen": {
+        "title": "Limites: oxigênio e local",
+        "text": "O oxigênio torna os danos da radiação mais difíceis de desfazer: ele reage com o DNA danificado e torna o dano permanente. Por isso, as partes de um tumor com falta de oxigênio (hipóxicas) são mais resistentes. A radioterapia também é um tratamento local. Ela age apenas por onde os feixes passam, então não alcança células cancerosas em outras partes do corpo, e seus efeitos colaterais, como irritação da pele, dependem da área tratada. O cansaço também é comum.",
+        "goal": "Aplique o tratamento em um tumor bem oxigenado e em um com núcleo hipóxico, e compare as células sobreviventes."
+      }
+    },
+    "info": {
+      "beam": {
+        "name": "Feixe de fótons",
+        "body": "Um fluxo de fótons de raios X de alta energia produzido por um acelerador linear fora do corpo. A radioterapia também pode usar prótons ou elétrons, e na braquiterapia uma pequena fonte radioativa é colocada dentro do tumor ou ao lado dele. Em todos os casos o propósito é o mesmo: depositar energia nas células do tumor. A radiação real não pode ser vista nem sentida; o brilho aqui é apenas um recurso visual."
+      },
+      "radical": {
+        "name": "Água e radicais livres",
+        "body": "As células são compostas principalmente de água. Quando a radiação ioniza uma molécula de água, os fragmentos incluem o radical hidroxila, uma molécula com um elétron desemparelhado que reage com quase tudo em que toca. Ele existe por uma fração minúscula de segundo e percorre apenas alguns nanômetros, então só os radicais formados bem ao lado do DNA podem danificá-lo. Essa via indireta causa a maior parte dos danos que os raios X produzem no DNA."
+      },
+      "ssb": {
+        "name": "Quebra de fita simples",
+        "body": "Um corte em uma das duas fitas da hélice. A fita oposta ainda mantém a molécula unida e serve de molde, então as enzimas de reparo geralmente consertam a quebra com rapidez e precisão. A radiação causa muito mais quebras de fita simples do que de fita dupla."
+      },
+      "dsb": {
+        "name": "Quebra de fita dupla",
+        "body": "As duas fitas são cortadas quase no mesmo lugar, então a hélice se separa em dois pedaços. É o dano mais perigoso que a radiação causa: o reparo é mais lento, pode dar errado e às vezes falha. Uma célula que entra em divisão com cromossomos quebrados muitas vezes não consegue reparti-los corretamente e morre, um desfecho chamado catástrofe mitótica."
+      },
+      "repairEnzyme": {
+        "name": "Proteínas de reparo do DNA",
+        "body": "Equipes de proteínas patrulham o DNA, detectam quebras e religam ou reconstroem o trecho danificado. As células saudáveis também pausam seu ciclo nos pontos de checagem para dar mais tempo ao reparo. Muitas células cancerosas perderam partes desse sistema. Isso as ajudou a acumular mutações, mas também as deixa mais vulneráveis à radiação."
+      },
+      "target": {
+        "name": "Volume-alvo",
+        "body": "A região planejada para receber a dose completa: o tumor visível mais uma margem ao redor dele. A margem leva em conta células cancerosas que possam ter se espalhado um pouco além do que o exame mostra, e pequenos movimentos do corpo, como a respiração, entre os tratamentos e durante eles."
+      },
+      "oar": {
+        "name": "Órgão de risco",
+        "body": "Uma estrutura saudável e sensível próxima ao alvo, como a medula espinhal, um pulmão ou o intestino, dependendo de onde o tumor está. Cada uma só tolera certa dose antes que um dano duradouro se torne provável. Quem planeja dispõe os feixes de modo que esses limites sejam respeitados."
+      },
+      "linac": {
+        "name": "Acelerador linear",
+        "body": "A máquina que produz o feixe. Ela acelera elétrons e os dispara contra um alvo metálico para produzir raios X de alta energia. Seu cabeçote gira ao redor do paciente, de modo que os feixes podem entrar por muitos ângulos, e lâminas metálicas móveis moldam cada feixe ao contorno do tumor. O feixe em si não é sentido, embora efeitos colaterais possam surgir mais tarde."
+      },
+      "hypoxic": {
+        "name": "Núcleo hipóxico",
+        "body": "Os tumores muitas vezes crescem mais do que seu suprimento de sangue consegue abastecer, deixando regiões com pouco oxigênio. Sem oxigênio, uma parte maior dos danos que os radicais causam ao DNA é revertida quimicamente antes de se tornar permanente, então essas células precisam de uma dose mais alta para serem destruídas. Entre as frações, à medida que as células externas morrem, o oxigênio pode voltar a chegar mais fundo. Essa reoxigenação é outro benefício de dividir a dose em frações."
+      }
+    },
+    "quiz": {
+      "indirect": {
+        "q": "Como os raios X danificam com mais frequência o DNA de uma célula?",
+        "a0": "Aquecem a célula até ela estourar.",
+        "a1": "Dividem a água em radicais livres, que atacam o DNA.",
+        "a2": "Tornam o DNA radioativo.",
+        "why": "As células são compostas principalmente de água. A maior parte do dano é indireta: a radiação ioniza a água, e os radicais hidroxila formados ao lado do DNA quebram suas fitas."
+      },
+      "doublebreak": {
+        "q": "Por que uma quebra de fita dupla é mais perigosa do que uma quebra de fita simples?",
+        "a0": "Não sobra nenhuma fita intacta para manter a hélice unida e orientar o reparo, então o reparo é mais difícil e pode falhar.",
+        "a1": "Ela emite mais radiação.",
+        "a2": "Ela só pode acontecer em células saudáveis.",
+        "why": "Com uma fita intacta, o reparo é rápido e preciso. Quando as duas são cortadas, a célula pode ficar com cromossomos quebrados e morrer ao tentar se dividir."
+      },
+      "fractions": {
+        "q": "Por que a dose total é dividida em muitas frações pequenas?",
+        "a0": "A máquina não consegue produzir a dose completa em uma única sessão.",
+        "a1": "As células tumorais só são sensíveis em certos dias.",
+        "a2": "O tecido saudável se repara entre as frações melhor do que muitos tumores.",
+        "why": "No modelo, a mesma dose total poupou muito mais células saudáveis quando foi fracionada, porque elas se repararam entre as doses pequenas."
+      },
+      "crossing": {
+        "q": "Na etapa de planejamento, por que os feixes cruzados conseguiram o que um único feixe forte não conseguia?",
+        "a0": "Os feixes cruzados se anulam no tecido saudável.",
+        "a1": "As doses se somam onde os feixes se sobrepõem, no tumor, enquanto cada trajeto pelo tecido saudável recebe uma parcela menor.",
+        "a2": "Vários feixes aplicam o tratamento mais rápido.",
+        "why": "Cada feixe deposita dose ao longo de todo o seu trajeto. Só onde os feixes se sobrepõem a dose atinge o nível-alvo, e essa sobreposição é posicionada no tumor."
+      },
+      "oxygen": {
+        "q": "Mais células sobreviveram no tumor com núcleo hipóxico. Por quê?",
+        "a0": "Com pouco oxigênio, os danos da radiação são desfeitos com mais facilidade, então essas células são mais resistentes.",
+        "a1": "O feixe não consegue atravessar um tecido sem oxigênio.",
+        "a2": "As células hipóxicas não têm DNA para danificar.",
+        "why": "O oxigênio torna permanente o dano ao DNA. Onde o oxigênio é escasso, uma parte maior do dano é revertida, e é necessária uma dose mais alta."
+      }
+    },
+    "ui": {
+      "none": "—",
+      "of": "{n} de {total}",
+      "off": "Desligado",
+      "deg": "{n}°",
+      "lbl_beam": "Feixe de raios X",
+      "lbl_water": "Moléculas de água",
+      "lbl_enzyme": "Proteína de reparo",
+      "lbl_ssb": "Quebra de fita simples",
+      "lbl_dsb": "Quebra de fita dupla",
+      "fire": "Disparar um pulso",
+      "r_pulses": "Pulsos disparados",
+      "r_ssb": "Quebras de fita simples",
+      "r_dsb": "Quebras de fita dupla",
+      "cap_photon": "A radiação real é invisível; o brilho é um recurso visual. Dispare um pulso e observe a hélice.",
+      "cap_direct": "Impacto direto: a radiação ionizou o próprio DNA.",
+      "cap_indirect": "Impacto indireto: a radiação dividiu uma molécula de água, e o radical livre formado atacou o DNA.",
+      "lbl_healthy": "Célula saudável",
+      "lbl_tumourcell": "Célula tumoral",
+      "lbl_repair_full": "Equipe de reparo funcionando",
+      "lbl_repair_poor": "Reparo defeituoso",
+      "fire_both": "Disparar a mesma dose nas duas",
+      "divide": "Deixar as duas células se dividirem",
+      "reset": "Reiniciar",
+      "r_healthy_breaks": "Célula saudável: quebras abertas",
+      "r_tumour_breaks": "Célula tumoral: quebras abertas",
+      "r_tumour_dsb": "Célula tumoral: quebras de fita dupla",
+      "cap_race": "A mesma dose, as mesmas quebras. Agora as proteínas de reparo entram em ação.",
+      "cap_fate": "A célula saudável reparou seu DNA e se dividiu. A célula tumoral entrou em divisão com cromossomos quebrados e morreu.",
+      "fate_ok": "Divide-se normalmente",
+      "fate_dead": "Catástrofe mitótica",
+      "lbl_tumour": "Tumor",
+      "lbl_inbeam": "Tecido saudável dentro do feixe",
+      "lbl_outside": "Fora do feixe: não afetado",
+      "r_fraction": "Fração",
+      "r_tumour_left": "Células tumorais",
+      "r_healthy_left": "Células saudáveis dentro do feixe",
+      "r_res_single": "Uma dose grande",
+      "r_res_fractions": "Oito frações pequenas",
+      "result": "tumor {tumour}, saudáveis {healthy}",
+      "cap_single_done": "Uma dose grande aplicada. Agora aplique o mesmo total em oito frações pequenas.",
+      "cap_fractions_done": "Oito frações pequenas aplicadas. Agora compare com uma única dose grande.",
+      "cap_fractions_both": "Os dois esquemas destruíram quase todas as células tumorais neste modelo, mas muito mais células saudáveis dentro do feixe sobreviveram às frações pequenas.",
+      "lbl_target": "Tumor e margem",
+      "lbl_oar": "Órgão de risco",
+      "beam_pick": "Feixe a ajustar",
+      "beam1": "Feixe 1",
+      "beam2": "Feixe 2",
+      "beam3": "Feixe 3",
+      "angle": "Ângulo do feixe",
+      "intensity": "Intensidade do feixe",
+      "deliver": "Aplicar o plano",
+      "suggest": "Mostrar um plano que funciona",
+      "r_tumour_dose": "Dose no tumor",
+      "r_oar_dose": "Dose no órgão de risco",
+      "r_path_dose": "Trajeto saudável com mais dose",
+      "r_deliveries": "Aplicações",
+      "dose_min": "{n} (meta {target})",
+      "dose_max": "{n} (limite {limit})",
+      "cap_plan": "Há um feixe configurado, e ele passa direto pelo órgão de risco. Mude o ângulo dele, adicione mais feixes e observe o mapa de dose.",
+      "cap_plan_ok": "Plano aplicado: os feixes se sobrepõem no tumor, e o órgão de risco fica abaixo do limite.",
+      "cap_plan_ok_hot": "Plano aplicado. As metas foram atingidas, mas um trajeto pelo tecido saudável recebe bastante dose: distribuir a dose por mais direções a reduziria.",
+      "cap_hint": "Dica: um feixe que passa pelo órgão de risco não pode ser usado. Experimente feixes que entrem por cima e por baixo.",
+      "toast_low": "A dose no tumor está abaixo da meta.",
+      "toast_oar": "O órgão de risco está acima do limite.",
+      "toast_suggest": "Um plano viável: três feixes que evitam o órgão de risco e se sobrepõem no tumor.",
+      "lbl_field": "Área tratada: os efeitos colaterais surgem aqui",
+      "lbl_core": "Núcleo hipóxico",
+      "r_core_cells": "Células hipóxicas",
+      "r_res_oxic": "Sobreviventes, tumor oxigenado",
+      "r_res_hypoxic": "Sobreviventes, núcleo hipóxico",
+      "cap_oxygen": "Apenas as células dentro do feixe são afetadas: a radioterapia é um tratamento local.",
+      "cap_oxic_done": "Com oxigênio em todo o tumor, o tratamento destruiu quase todas as células tumorais neste modelo. Agora dê ao tumor um núcleo hipóxico.",
+      "cap_hypoxic_done": "As células do núcleo pobre em oxigênio sobreviveram ao mesmo tratamento. A hipóxia é um dos motivos pelos quais alguns tumores resistem à radioterapia.",
+      "run_single": "Aplicar 1 dose grande",
+      "run_fractions": "Aplicar 8 frações pequenas",
+      "run_oxic": "Tratar um tumor bem oxigenado",
+      "run_hypoxic": "Tratar um tumor com núcleo hipóxico"
+    }
+  },
+  "m7": {
+    "summary": "Não existe uma cura única para o câncer, porque o câncer não é uma doença única. O tratamento é escolhido por uma equipe clínica junto com o paciente, ajustando as opções ao tipo de câncer, ao seu estádio, aos seus biomarcadores e à saúde e aos objetivos da própria pessoa, e reavaliando quando o tumor muda. O progresso vem desse ajuste, dos ensaios clínicos, da detecção mais precoce e da prevenção: a Organização Mundial da Saúde observa que uma parcela considerável dos cânceres poderia ser prevenida evitando fatores de risco como o tabaco.",
+    "steps": {
+      "meet": {
+        "title": "Um caso fictício",
+        "text": "Este é um modelo didático de uma amostra de tumor de um paciente inventado, mostrada como uma peça flutuante. Um diagnóstico começa com uma biópsia: um pequeno fragmento de tecido que um patologista examina para identificar o tipo de câncer e seu grau. Depois, os exames de imagem mostram até onde ele se espalhou, o que define o estádio. Nada aqui descreve uma pessoa real.",
+        "goal": "Examine o fragmento de biópsia, o achado da patologia e o subclone."
+      },
+      "biomarkers": {
+        "title": "Faça o painel de biomarcadores",
+        "text": "Dois tumores que parecem iguais ao microscópio podem ser impulsionados por falhas moleculares diferentes. Os laboratórios testam o tecido tumoral em busca de biomarcadores: características como uma mutação em um gene ou uma proteína de superfície que ajudam a prever quais tratamentos provavelmente ajudarão. Cada teste responde a uma única pergunta específica.",
+        "goal": "Faça os três testes e leia cada resultado no laudo."
+      },
+      "compare": {
+        "title": "Compare estratégias",
+        "text": "Um comitê de tumores é uma reunião de especialistas que analisam juntos um caso. Aqui estão quatro tipos de estratégia que ele poderia discutir. Selecionar uma reproduz um modelo ilustrativo na amostra: ele mostra a ideia por trás de cada estratégia e seus limites, não uma previsão para qualquer pessoa.",
+        "goal": "Experimente pelo menos três estratégias e arraste o controle deslizante de antes/depois."
+      },
+      "fit": {
+        "title": "Ajuste a esta pessoa",
+        "text": "Os biomarcadores são só uma parte do quadro. A equipe também pondera a condição física da pessoa, suas outras doenças, o funcionamento de órgãos como os rins e o fígado e, acima de tudo, o que a pessoa espera do tratamento. No cuidado real, essa decisão é compartilhada entre a equipe clínica e o paciente, seguindo as diretrizes e as evidências atuais.",
+        "goal": "Escolha a estratégia cujo raciocínio melhor se ajusta a estes biomarcadores e a esta pessoa."
+      },
+      "second": {
+        "title": "Um tumor diferente, uma resposta diferente",
+        "text": "Um segundo caso inventado: um tipo de câncer diferente com um biomarcador-chave diferente. A lista de estratégias é a mesma, mas a biologia não, então o raciocínio muda. É por isso que nenhuma classificação de tratamentos vale para todos os cânceres.",
+        "goal": "Leia o laudo do paciente B e depois escolha a estratégia para a qual os biomarcadores apontam."
+      },
+      "progression": {
+        "title": "Quando o tumor muda",
+        "text": "De volta ao paciente A, algum tempo depois de começar um medicamento-alvo compatível com o tumor. Um tumor é uma mistura de subclones, e o tratamento elimina primeiro os sensíveis. Se um subclone capaz de resistir ao medicamento sobreviver, ele pode voltar a crescer, e é por isso que os tumores muitas vezes são testados de novo quando progridem.",
+        "goal": "Deixe o tempo passar, faça os dois novos testes e examine o subclone resistente."
+      }
+    },
+    "info": {
+      "biopsy": {
+        "name": "Fragmento de biópsia",
+        "body": "Uma biópsia retira uma pequena amostra do tumor suspeito, muitas vezes com uma agulha oca guiada por um exame de imagem. É a forma padrão de confirmar que uma lesão é câncer. A amostra é pequena, então pode não captar todos os subclones do tumor."
+      },
+      "pathology": {
+        "name": "Achado da patologia",
+        "body": "Um patologista observa ao microscópio fatias finas e coradas da amostra. O formato e a disposição das células, como núcleos grandes e irregulares, mostram em qual tecido o câncer começou e seu grau: o quanto as células parecem anormais. O tipo de câncer define o ponto de partida de todas as decisões posteriores."
+      },
+      "subclone": {
+        "name": "Subclone",
+        "body": "As células cancerosas continuam adquirindo novas mutações à medida que se dividem, então um tumor se torna um mosaico de grupos aparentados chamados subclones. Isso é a heterogeneidade tumoral. As cores aqui são um recurso didático: os subclones reais têm a mesma aparência e são distinguidos pelo DNA."
+      },
+      "vessel": {
+        "name": "Vaso sanguíneo",
+        "body": "Os tumores precisam de suprimento de sangue, e o sangue é também o caminho pelo qual muitos medicamentos chegam até eles. As células tumorais que morrem liberam fragmentos de seu DNA no sangue, e é isso que uma biópsia líquida procura. As células cancerosas que entram nos vasos podem viajar e dar origem a metástases, que são o M do estadiamento TNM."
+      },
+      "tcell": {
+        "name": "Célula T",
+        "body": "As células T são células imunes que conseguem reconhecer e matar células cancerosas. Os tumores muitas vezes as desligam por meio de sinais de checkpoint, como a ligação do PD-L1 ao PD-1. Quantas células T estão presentes, e o quanto o tumor é visível para elas, ajuda a explicar por que a imunoterapia funciona bem em alguns tumores e mal em outros."
+      },
+      "dna": {
+        "name": "Mutação condutora",
+        "body": "O sequenciamento lê o DNA do tumor para encontrar mutações condutoras (driver): alterações que levam a célula a crescer. Em alguns cânceres de pulmão de células não pequenas, o gene EGFR está mutado de modo que seu sinal de crescimento fica travado na posição ligada. Esses tumores muitas vezes respondem a inibidores do EGFR, como o osimertinibe, e é por isso que esse teste é rotina para esse tipo de câncer."
+      },
+      "pdl1": {
+        "name": "Coloração para PD-L1",
+        "body": "O PD-L1 é uma proteína que algumas células tumorais exibem para desligar as células T. Uma coloração mostra que fração das células a tem. Um PD-L1 mais alto torna mais provável o benefício dos inibidores de PD-1 ou de PD-L1 em vários cânceres, mas é um guia imperfeito: algumas pessoas com PD-L1 baixo respondem e algumas com PD-L1 alto não."
+      },
+      "healthy": {
+        "name": "Tecido saudável",
+        "body": "Todo tratamento também atinge células saudáveis, e cada tipo tem seus próprios efeitos colaterais típicos. A quimioterapia afeta as células saudáveis que se dividem rápido, os medicamentos-alvo afetam as células saudáveis que usam o mesmo sinal, e os inibidores de checkpoint podem permitir que o sistema imunológico inflame órgãos saudáveis. O brilho aqui é um simples indicador de estresse, não uma medição."
+      },
+      "resistant": {
+        "name": "Subclone resistente",
+        "body": "Estas células têm uma alteração que lhes permite crescer apesar do medicamento. Exemplos conhecidos para os inibidores do EGFR incluem uma segunda mutação no EGFR que altera o local de ligação do medicamento, ou cópias extras de outro gene de receptor, como o MET, que fornecem um sinal alternativo. O medicamento não cria essas células, e sim as seleciona: as células sensíveis morrem e as resistentes ficam com espaço para crescer."
+      },
+      "ctdna": {
+        "name": "DNA tumoral circulante",
+        "body": "Uma biópsia líquida é um exame de sangue que procura fragmentos de DNA tumoral. Seu uso está estabelecido para alguns fins, como procurar mutações do EGFR no câncer de pulmão quando é difícil obter tecido. Outros usos, como detectar cânceres precocemente ou acompanhar quantidades mínimas de doença residual, em sua maioria ainda estão em estudo. Um resultado negativo pode deixar passar uma alteração, então uma biópsia de tecido ainda pode ser necessária."
+      }
+    },
+    "quiz": {
+      "q1": {
+        "q": "Por que o tecido tumoral é testado quanto a biomarcadores antes de se escolher um tratamento?",
+        "a0": "Para descobrir qual paciente merece o medicamento mais novo.",
+        "a1": "Porque um biomarcador pode mostrar quais tratamentos têm probabilidade, ou pouca probabilidade, de ajudar naquele tumor.",
+        "a2": "Porque os próprios testes reduzem o tumor.",
+        "why": "Um biomarcador como uma mutação do EGFR ou o status de MSI alta ajuda a prever o benefício de um tratamento específico. Ele orienta a escolha; não garante o resultado."
+      },
+      "q2": {
+        "q": "A mesma estratégia com inibidor de checkpoint ficou embaixo para o paciente A e em cima para o paciente B. Por quê?",
+        "a0": "Os dois tumores têm biologias diferentes: um é impulsionado por uma mutação do EGFR e tem PD-L1 baixo, o outro tem MSI alta.",
+        "a1": "O paciente B é mais jovem, e a imunoterapia só funciona em pessoas mais jovens.",
+        "a2": "Os inibidores de checkpoint só funcionam no intestino.",
+        "why": "Os tumores com MSI alta têm muitas mutações e tendem a ser mais visíveis para as células T, enquanto os cânceres de pulmão impulsionados pelo EGFR em geral responderam pior aos inibidores de checkpoint usados isoladamente. É a biologia, não uma classificação fixa, que conduz o raciocínio."
+      },
+      "q3": {
+        "q": "O câncer de intestino do paciente B tem uma mutação do KRAS. O que isso prevê?",
+        "a0": "Que a quimioterapia não pode funcionar.",
+        "a1": "Que o câncer não é realmente câncer.",
+        "a2": "Que não se espera que os anticorpos que bloqueiam o receptor EGFR ajudem.",
+        "why": "O KRAS fica abaixo do EGFR na via de crescimento. Se o KRAS está travado na posição ligada, bloquear o receptor acima dele não interrompe o sinal, então o teste poupa o paciente de um tratamento com efeitos colaterais e sem benefício esperado."
+      },
+      "q4": {
+        "q": "O tumor do paciente A voltou a crescer durante a terapia-alvo. Por que ele é testado de novo?",
+        "a0": "O primeiro teste provavelmente foi um erro de laboratório.",
+        "a1": "Um subclone resistente pode agora predominar, e a biologia dele pode apontar para opções diferentes.",
+        "a2": "Porque testar de novo faz o primeiro medicamento voltar a funcionar.",
+        "why": "Os tumores são misturas de subclones e continuam evoluindo. O tratamento elimina as células sensíveis, então o tumor que volta pode ser diferente daquele que foi testado primeiro."
+      },
+      "q5": {
+        "q": "Qual afirmação sobre um medicamento experimental em um ensaio clínico é correta?",
+        "a0": "Ainda não foi comprovado que ele funciona; o ensaio existe para descobrir.",
+        "a1": "Ele é sempre melhor do que o tratamento padrão porque é mais novo.",
+        "a2": "Ele só é oferecido quando não há mais nada a fazer.",
+        "why": "Os ensaios são a forma de testar tratamentos com rigor, e foi assim que os padrões atuais foram estabelecidos. Um medicamento em estudo pode se revelar melhor, igual ou pior, e os ensaios podem ser uma opção em muitos momentos do cuidado."
+      }
+    },
+    "ui": {
+      "fictional": "Caso fictício · modelo didático",
+      "notAdvice": "Não é uma orientação médica. As decisões reais são tomadas por uma equipe clínica junto com o paciente, seguindo as diretrizes e as evidências atuais.",
+      "patientA": "Paciente A, 61 anos",
+      "patientB": "Paciente B, 47 anos",
+      "rowType": "Tipo de câncer",
+      "rowStage": "Estádio",
+      "rowGoal": "Objetivo do cuidado",
+      "typeA": "Câncer de pulmão de células não pequenas (adenocarcinoma)",
+      "stageA": "Estádio IV: espalhado para um local distante",
+      "goalA": "Controlar o câncer e manter a vida tão boa quanto possível; os cuidados paliativos para os sintomas acontecem em paralelo. Cuidados paliativos são cuidado ativo, não desistência.",
+      "typeB": "Câncer de intestino (colorretal)",
+      "stageB": "Estádio IV: espalhado para um local distante",
+      "goalB": "Controlar o câncer e aliviar os sintomas",
+      "tnmTitle": "Como funciona o estadiamento",
+      "tnmT": "T: o tamanho do tumor principal e o quanto ele cresceu para dentro do tecido próximo.",
+      "tnmN": "N: se o câncer chegou aos linfonodos próximos.",
+      "tnmM": "M: se ele se espalhou (fez metástase) para partes distantes do corpo.",
+      "tnmStage": "Juntos, eles dão um estádio de I (pequeno, local) a IV (disseminação à distância). O estádio molda o objetivo: cura, controle a longo prazo ou alívio dos sintomas.",
+      "reportTitle": "Laudo de biomarcadores",
+      "pending": "Ainda não testado",
+      "running": "Analisando…",
+      "testEgfr": "Sequenciar o EGFR",
+      "testAlk": "Testar rearranjo do ALK",
+      "testPdl1": "Corar para PD-L1",
+      "nameEgfr": "Gene EGFR",
+      "nameAlk": "Gene ALK",
+      "namePdl1": "Proteína PD-L1",
+      "resEgfr": "Mutação ativadora encontrada",
+      "resAlk": "Nenhum rearranjo encontrado",
+      "resPdl1": "Expressão baixa",
+      "meanEgfr": "O sinal de crescimento do EGFR está travado na posição ligada. Os inibidores do EGFR são projetados exatamente para esse alvo.",
+      "meanAlk": "Os inibidores do ALK correspondem a um gene ALK rearranjado. Sem ele, não se espera que ajudem.",
+      "meanPdl1": "Poucas células exibem PD-L1, então o benefício de um inibidor de PD-1 ou de PD-L1 isolado é menos provável, embora não esteja descartado.",
+      "nameMsi": "Reparo de erros de pareamento",
+      "resMsi": "MSI alta",
+      "meanMsi": "O corretor ortográfico do DNA da célula está quebrado, então o tumor tem muitíssimas mutações e é mais visível para as células T. Os inibidores de checkpoint estão estabelecidos para tumores com MSI alta de vários tipos.",
+      "nameKras": "Gene KRAS",
+      "resKras": "Mutação encontrada",
+      "meanKras": "O KRAS fica abaixo do EGFR na via de crescimento. Com o KRAS travado na posição ligada, não se espera que os anticorpos que bloqueiam o EGFR ajudem.",
+      "capEgfr": "O sequenciamento lê o gene EGFR letra por letra e encontra uma mutação condutora.",
+      "capAlk": "O gene ALK está intacto: nenhum rearranjo nesta amostra.",
+      "capPdl1": "A coloração marca apenas algumas células: a expressão de PD-L1 é baixa.",
+      "labelMutation": "Mutação do EGFR",
+      "labelPdl1": "Células positivas para PD-L1",
+      "labelSubclone": "Subclone",
+      "labelBiopsy": "Fragmento de biópsia",
+      "labelResistant": "Subclone resistente",
+      "labelCtdna": "DNA tumoral no sangue",
+      "labelHealthy": "Tecido saudável",
+      "strategiesTitle": "Estratégias candidatas",
+      "stratTargeted": "Terapia-alvo compatível com o tumor",
+      "stratImmuno": "Inibidor de checkpoint",
+      "stratChemo": "Quimioterapia",
+      "stratTrial": "Ensaio clínico de um medicamento experimental",
+      "barBenefit": "Ajuste a esta biologia",
+      "barBurden": "Carga de efeitos colaterais",
+      "barEvidence": "Grau de estudo neste caso",
+      "barUnknown": "Ainda não se sabe",
+      "barsNote": "As barras são estimativas qualitativas para fins didáticos, não medições.",
+      "forLabel": "A favor",
+      "limitsLabel": "Limites",
+      "selectPrompt": "Selecione uma estratégia para ver o modelo responder.",
+      "triedCount": "Estratégias exploradas: {n} de {total}",
+      "A_targeted_for": "Um inibidor do EGFR, como o osimertinibe, bloqueia o receptor mutado que impulsiona este tumor. É tomado em comprimido e foi testado em ensaios randomizados exatamente neste grupo.",
+      "A_targeted_limits": "Neste estádio, controla em vez de curar. Com o tempo, um subclone resistente geralmente surge. Efeitos colaterais como erupções na pele e diarreia são comuns.",
+      "A_immuno_for": "Os inibidores de PD-1, como o pembrolizumabe, soltam os freios das células T e são um pilar do tratamento de muitos cânceres de pulmão sem uma mutação condutora tratável com terapia-alvo.",
+      "A_immuno_limits": "O PD-L1 é baixo aqui, e os cânceres de pulmão impulsionados por uma mutação do EGFR em geral responderam pior aos inibidores de checkpoint usados isoladamente. O sistema imunológico também pode inflamar órgãos saudáveis.",
+      "A_chemo_for": "A quimioterapia não depende da mutação e age nas células em divisão de todos os subclones. Uma opção estabelecida há muito tempo, muitas vezes usada em um momento posterior em um tumor como este.",
+      "A_chemo_limits": "As células saudáveis que se dividem rápido na medula óssea, no revestimento do intestino e nos folículos pilosos também são atingidas. É aplicada por infusão em um serviço de saúde. Neste estádio, as respostas geralmente são parciais e temporárias.",
+      "A_trial_for": "Os ensaios dão acesso a novas abordagens, e foi assim que os tratamentos padrão de hoje foram testados. Um comitê de tumores pergunta rotineiramente se há um ensaio adequado aberto.",
+      "A_trial_limits": "Um medicamento experimental, por definição, ainda não está comprovado: pode funcionar melhor, igual ou pior, e seus efeitos colaterais são menos conhecidos. O modelo não pode mostrar um resultado que ninguém conhece.",
+      "B_targeted_for": "Os anticorpos que bloqueiam o EGFR, como o cetuximabe, são uma opção estabelecida para cânceres de intestino em que os genes RAS não estão mutados.",
+      "B_targeted_limits": "Este tumor tem uma mutação do KRAS, que prevê ausência de benefício com o bloqueio do EGFR: o sinal continua abaixo do bloqueio. O paciente teria os efeitos colaterais sem o ganho esperado.",
+      "B_immuno_for": "Os tumores com MSI alta têm muitíssimas mutações, então as células T têm muito o que reconhecer. Os inibidores de PD-1, como o pembrolizumabe, estão estabelecidos para o câncer de intestino com MSI alta que se espalhou.",
+      "B_immuno_limits": "Nem todo tumor com MSI alta responde, e os efeitos colaterais imunes podem afetar órgãos saudáveis.",
+      "B_chemo_for": "A quimioterapia combinada é um tratamento estabelecido há muito tempo para o câncer de intestino e não depende destes biomarcadores.",
+      "B_chemo_limits": "Ela também afeta as células saudáveis que se dividem rápido, e neste estádio as respostas geralmente são parciais.",
+      "B_trial_for": "Um ensaio pode oferecer uma nova abordagem, e perguntar sobre ensaios abertos faz parte de um bom cuidado em qualquer momento.",
+      "B_trial_limits": "O medicamento em estudo não está comprovado. Quando existe uma opção bem testada e compatível com o tumor, um ensaio geralmente é ponderado junto com ela, e não no lugar dela.",
+      "compareBefore": "Antes",
+      "compareAfter": "Depois (modelo)",
+      "readTumour": "Células tumorais (modelo)",
+      "readResistant": "Subclone resistente",
+      "readStress": "Células saudáveis sob estresse",
+      "readTcells": "Células T ativas",
+      "unknown": "desconhecido",
+      "capTargeted": "O medicamento bloqueia o receptor mutado: as células sensíveis morrem, mas um pequeno subclone fica intacto.",
+      "capImmuno": "As células T são liberadas, mas poucas encontram um alvo neste tumor.",
+      "capChemo": "As células em divisão de todos os clones são atingidas, assim como as células saudáveis que se dividem rápido.",
+      "capTrial": "Um medicamento experimental: o resultado é desconhecido até o ensaio ser concluído.",
+      "capTargetedB": "O receptor está bloqueado, mas o KRAS mutado continua sinalizando abaixo dele: pouco muda.",
+      "capImmunoB": "Com os freios soltos, as células T reconhecem este tumor com muitas mutações.",
+      "factorsTitle": "A pessoa",
+      "factorFitness": "Condição física",
+      "factorFitnessA": "Ativa e independente no dia a dia (um bom estado funcional).",
+      "factorIllness": "Outras doenças",
+      "factorIllnessA": "Função renal reduzida, o que importa para medicamentos que os rins precisam eliminar.",
+      "factorAge": "Idade",
+      "factorAgeA": "61 anos. A idade é um fator entre outros; a condição física e a função dos órgãos importam mais do que o número.",
+      "factorWishes": "Prioridades próprias",
+      "factorWishesA": "Quer continuar trabalhando em meio período e passar o menor número de dias no hospital que seja razoavelmente possível.",
+      "factorFitnessB": "Em boa forma e ativa.",
+      "factorWishesB": "Quer a opção com a chance mais bem fundamentada de um controle duradouro.",
+      "pickTitle": "O que pesaria mais para o comitê?",
+      "pickPrompt": "Escolha uma. Toda opção recebe uma explicação, e você pode abrir as outras depois.",
+      "boardWeighs": "O que um comitê de tumores ponderaria",
+      "A_targeted_fb": "O tumor tem exatamente o alvo para o qual essa classe de medicamentos foi projetada, e os ensaios neste grupo a sustentam. Um comprimido em casa também combina com o desejo de continuar trabalhando, e a função renal reduzida é um obstáculo menor para ele do que para alguns medicamentos de quimioterapia. Um comitê geralmente daria mais peso a esta opção, sem deixar de se planejar para uma resistência futura.",
+      "A_immuno_fb": "Os biomarcadores pesam contra começar por esta opção: o PD-L1 é baixo e o tumor é impulsionado pelo EGFR. A mesma classe de medicamentos seria ponderada de forma muito diferente em um câncer de pulmão com PD-L1 alto e sem mutação condutora.",
+      "A_chemo_fb": "Uma opção real que funciona independentemente da mutação, e é bem possível que seja usada mais tarde. Aqui a função renal reduzida limita alguns medicamentos, e as infusões em um serviço de saúde combinam menos com as prioridades da pessoa, então um comitê geralmente não começaria por ela quando existe um medicamento compatível com o tumor.",
+      "A_trial_fb": "Vale sempre a pena perguntar. Mas, havendo uma opção bem testada e compatível com o tumor, um medicamento não comprovado geralmente é ponderado como um acréscimo ou uma etapa posterior, e só se a pessoa quiser depois de explicadas as incertezas.",
+      "B_targeted_fb": "A mutação do KRAS é um sinal contra esta opção: não se espera que bloquear o EGFR ajude quando o KRAS está travado na posição ligada abaixo dele. Em um câncer de intestino sem mutações do RAS, o mesmo anticorpo seria ponderado de forma muito diferente.",
+      "B_immuno_fb": "A MSI alta é um preditor bem estabelecido de benefício dos inibidores de checkpoint, em diferentes tipos de tumor. Aqui um comitê geralmente daria mais peso a esta opção, o inverso do paciente A.",
+      "B_chemo_fb": "Uma opção estabelecida que não depende dos biomarcadores. Com um resultado de MSI alta, um comitê geralmente colocaria o inibidor de checkpoint à frente dela.",
+      "B_trial_fb": "Uma pergunta razoável a levantar. Havendo uma opção compatível com o tumor e bem testada, um medicamento experimental geralmente seria ponderado junto com ela, não no lugar dela.",
+      "toastMatched": "Essa é a opção para a qual os biomarcadores apontam.",
+      "toastOther": "Um comitê ponderaria isso de outra forma. Leia o porquê e depois abra as outras.",
+      "toastSecond": "Mesma lista, biologia diferente, raciocínio diferente.",
+      "toastThree": "Três estratégias exploradas. Compare-as com o controle deslizante.",
+      "toastTestDone": "Resultado adicionado ao laudo.",
+      "advance": "Deixar o tempo passar",
+      "liquid": "Biópsia líquida (exame de sangue)",
+      "rebiopsy": "Repetir a biópsia de tecido",
+      "progressTitle": "Novo teste na progressão",
+      "nameLiquid": "Biópsia líquida",
+      "resLiquid": "Nova alteração detectada no DNA tumoral do sangue",
+      "meanLiquid": "Uma amostra de sangue pode revelar uma alteração de resistência sem uma agulha no tumor. Se não encontrar nada, uma biópsia de tecido ainda pode ser necessária.",
+      "nameRebiopsy": "Biópsia repetida",
+      "resRebiopsy": "Cópias extras do gene MET nas células que voltaram a crescer",
+      "meanRebiopsy": "Os receptores MET extras dão a essas células um desvio em torno do sinal bloqueado do EGFR. O comitê agora reavalia: a resposta depende da nova biologia, da saúde e dos desejos da pessoa e das evidências, incluindo os ensaios abertos.",
+      "capResponse": "No início, o medicamento compatível funciona: os clones sensíveis diminuem.",
+      "capRegrow": "Sob o medicamento, o subclone resistente tem espaço para crescer.",
+      "capLiquid": "Fragmentos de DNA tumoral no sangue carregam a nova alteração.",
+      "capRebiopsy": "As células que voltam a crescer mostram muitas cópias extras do receptor: um sinal alternativo.",
+      "needTime": "Primeiro deixe o tempo passar: a alteração aparece quando o tumor volta a crescer."
+    }
+  }
+}

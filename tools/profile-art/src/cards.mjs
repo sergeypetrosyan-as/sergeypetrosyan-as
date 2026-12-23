@@ -870,6 +870,138 @@ const scenes = {
     fighter(w * 0.68, -1, 'brim');
     stampStar(g, w * 0.5, hy - 58, 9, { fill: P.bone, edge: P.red });
   },
+  // II The High Priestess — between two pillars of DNA, a lens holds one cell under a star.
+  'cancer-cure-3d'(g, w, h) {
+    sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.wine, 0.4) });
+    starfield(g, 0, 0, w, h * 0.7, { seed: 211, count: 46, alpha: 0.4, max: 1.2, color: P.ash });
+    grain(g, 0, 0, w, h, { seed: 213, density: 1.1, alpha: 0.07 });
+    const hy = h * 0.86;
+    const cx = w * 0.5, cy = h * 0.5, R = 62;
+    mesa(g, -10, w + 10, hy, { seed: 215, height: 26, fill: mix(P.dusk, P.wine, 0.5), plateaus: 2, strataAlpha: 0.2, bottom: hy + 4 });
+    ground(g, w, h, hy, { seed: 216 });
+    // the two pillars: a double helix each, rungs engraved between the strands
+    const helix = (x) => {
+      const top = h * 0.1, bot = hy + 2, amp = 12, turns = 3.5;
+      const at = (y, ph) => x + Math.sin(((y - top) / (bot - top)) * turns * TAU + ph) * amp;
+      g.lineCap = 'round';
+      g.strokeStyle = rgba(P.ash, 0.7);
+      g.lineWidth = 1.4;
+      for (let y = top + 5; y < bot; y += 9) {
+        g.beginPath();
+        g.moveTo(at(y, 0), y);
+        g.lineTo(at(y, Math.PI), y);
+        g.stroke();
+      }
+      for (const [ph, col] of [[Math.PI, P.ember], [0, P.bone]]) {
+        g.strokeStyle = col;
+        g.lineWidth = 3.4;
+        g.beginPath();
+        for (let y = top; y <= bot; y += 2) (y === top ? g.moveTo(at(y, ph), y) : g.lineTo(at(y, ph), y));
+        g.stroke();
+      }
+      g.lineCap = 'butt';
+    };
+    helix(w * 0.07);
+    helix(w * 0.93);
+    // the star the lens is turned toward
+    const glow = g.createRadialGradient(cx, h * 0.13, 0, cx, h * 0.13, 70);
+    glow.addColorStop(0, rgba(P.bone, 0.38));
+    glow.addColorStop(1, rgba(P.bone, 0));
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h * 0.4);
+    stampStar(g, cx, h * 0.13, 20, { fill: P.bone, edge: P.ember, points: 8, inner: 0.42 });
+    g.strokeStyle = rgba(P.bone, 0.5);
+    g.lineWidth = 1;
+    g.setLineDash([2, 5]);
+    g.beginPath();
+    g.moveTo(cx, h * 0.13 + 24);
+    g.lineTo(cx, cy - R - 16);
+    g.stroke();
+    g.setLineDash([]);
+    // the lens: a halo and a brass ring with graduations
+    const halo = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.9);
+    halo.addColorStop(0, rgba(P.rose, 0.3));
+    halo.addColorStop(1, rgba(P.rose, 0));
+    g.fillStyle = halo;
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = rgba(P.ink, 0.55);
+    g.beginPath();
+    g.arc(cx, cy, R + 14, 0, TAU);
+    g.fill();
+    g.strokeStyle = P.ember;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(cx, cy, R + 14, 0, TAU);
+    g.stroke();
+    g.lineWidth = 1;
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * TAU, r0 = R + 14, r1 = R + (i % 4 === 0 ? 22 : 18);
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      g.stroke();
+    }
+    // the cell: a pale body with an uneven edge
+    const r = rng(219);
+    const blob = (x, y, rad, wob, n, seedR) => {
+      const k = Array.from({ length: n }, () => 1 + (seedR() - 0.5) * wob);
+      g.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const a0 = (i / n) * TAU, a1 = ((i + 0.5) / n) * TAU;
+        const p = (a, m) => [x + Math.cos(a) * rad * m, y + Math.sin(a) * rad * m];
+        const [mx, my] = p(a1, (k[i % n] + k[(i + 1) % n]) / 2);
+        const [qx, qy] = p(a0, k[i % n]);
+        if (i === 0) { const [sx, sy] = p(-0.5 / n * TAU, (k[n - 1] + k[0]) / 2); g.moveTo(sx, sy); }
+        g.quadraticCurveTo(qx, qy, mx, my);
+      }
+      g.closePath();
+    };
+    blob(cx, cy, 48, 0.16, 14, r);
+    g.fillStyle = P.rose;
+    g.fill();
+    hatchClip(g, (c) => c.arc(cx, cy, 54, 0, TAU), { angle: -0.5, gap: 5, color: P.wine, alpha: 0.3, bounds: [cx - 54, cy - 6, 108, 60] });
+    blob(cx, cy, 48, 0.16, 14, rng(219));
+    g.strokeStyle = P.bone;
+    g.lineWidth = 2.2;
+    g.stroke();
+    // organelles
+    g.fillStyle = rgba(P.wine, 0.55);
+    for (const [dx, dy, s] of [[-29, -19, 3.5], [25, -26, 3], [32, 10, 4], [-32, 17, 3], [7, 34, 3.5], [-10, -35, 2.6]]) {
+      g.beginPath();
+      g.ellipse(cx + dx, cy + dy, s * 1.5, s, dx * 0.05, 0, TAU);
+      g.fill();
+    }
+    // the dark, irregular nucleus
+    blob(cx - 3, cy + 2, 21, 0.5, 9, rng(223));
+    g.fillStyle = P.ink;
+    g.fill();
+    g.strokeStyle = P.red;
+    g.lineWidth = 2;
+    g.stroke();
+    g.fillStyle = P.red;
+    g.beginPath(); g.arc(cx - 8, cy - 2, 3.4, 0, TAU); g.fill();
+    g.beginPath(); g.arc(cx + 4, cy + 8, 2.6, 0, TAU); g.fill();
+    // the ring of small pale immune cells keeping watch
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU + 0.39, d = R + 40;
+      const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 1.12;
+      g.strokeStyle = P.bone;
+      g.lineWidth = 1.6;
+      for (const da of [-0.5, 0, 0.5]) {
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x - Math.cos(a + da) * 15, y - Math.sin(a + da) * 15);
+        g.stroke();
+      }
+      g.fillStyle = P.bone;
+      g.beginPath(); g.arc(x, y, 9, 0, TAU); g.fill();
+      g.strokeStyle = P.ember;
+      g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, 9, 0, TAU); g.stroke();
+      g.fillStyle = mix(P.dusk, P.wine, 0.5);
+      g.beginPath(); g.arc(x - Math.cos(a) * 1.5, y - Math.sin(a) * 1.5, 4.6, 0, TAU); g.fill();
+    }
+  },
 };
 
 /** Same order as the hub catalogue (site/src/data/games.ts). */
@@ -888,6 +1020,7 @@ export const CARDS = [
   { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance', still: true },
   { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement', still: true },
   { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice', still: true },
+  { id: 'cancer-cure-3d', title: 'CANCER CURE 3D', n: 2, arcana: 'The High Priestess', still: true },
 ];
 
 /* ------------------------------------------------------------- card frame */

@@ -1,0 +1,168 @@
+{
+  "summary": "Healthy cells divide only when told to, check their DNA before they do, and destroy themselves if the damage is too great. Cancer begins when several mutations build up in one family of cells: accelerator genes get stuck on, brake and repair genes are lost, and the cells stop obeying the signals that keep a tissue in order.",
+  "steps": {
+    "tissue": {
+      "title": "A healthy tissue",
+      "text": "This is a sheet of epithelial cells, the kind that lines the skin, the gut and the airways. Each cell has a job, a fixed place among its neighbours, and a copy of the same DNA instructions. Healthy cells divide only when the tissue needs new ones, and stop when they touch their neighbours.",
+      "goal": "Inspect the healthy cell and its nucleus, a mitochondrion and the cell membrane."
+    },
+    "dna": {
+      "title": "Inside the nucleus: DNA",
+      "text": "DNA is a long double helix whose rungs are pairs of chemical letters called bases. A gene is a stretch of DNA that carries the instructions for one protein. Damage and copying errors happen in every cell every day, and repair enzymes correct almost all of them. A mutation is a change that escapes repair and becomes permanent.",
+      "goal": "Damage the DNA until one change escapes repair, then inspect the mutated gene."
+    },
+    "cycle": {
+      "title": "Accelerators and brakes",
+      "text": "A cell divides by passing through the cell cycle, and checkpoints along the way stop it if its DNA is damaged. Proto-oncogenes push the cycle forward like an accelerator. Tumour-suppressor genes such as TP53 act as brakes: they pause the cell for repair, or trigger apoptosis, the cell's orderly self-destruction. Break each one alone, then both together, and compare what the colony does.",
+      "goal": "Run all three experiments: accelerator stuck on, brakes lost, and both at once."
+    },
+    "compare": {
+      "title": "Healthy cell, cancer cell",
+      "text": "After several mutations a cell looks and behaves differently. Pathologists recognise cancer cells under the microscope by features like these: a large, irregular nucleus, an uneven outline, and cells that vary in size and no longer keep their orderly arrangement.",
+      "goal": "Drag the slider from healthy to cancer, then inspect the cancer cell and its nucleus."
+    },
+    "spot": {
+      "title": "Spot the abnormal cells",
+      "text": "A few cells in this tissue have started to change. Look for the signs you have just seen: an enlarged, dark, irregular nucleus and an uneven shape. This is a simplified version of what a pathologist does when examining a biopsy.",
+      "goal": "Click every abnormal cell to flag it. Try not to flag healthy ones."
+    }
+  },
+  "info": {
+    "healthyCell": {
+      "name": "Healthy epithelial cell",
+      "body": "An ordinary body cell, a few hundredths of a millimetre across. It takes in nutrients, makes proteins, does its specialised job and stays attached to its neighbours. It divides only when it receives growth signals, and stops when the space around it is full."
+    },
+    "nucleus": {
+      "name": "Nucleus",
+      "body": "The compartment that holds the cell's DNA. The human genome is about three billion base pairs long and carries roughly twenty thousand protein-coding genes, and almost every cell holds two copies of it. In a healthy cell the nucleus is small, round and regular. Before a cell divides, all of this DNA must be copied accurately."
+    },
+    "mitochondria": {
+      "name": "Mitochondrion",
+      "body": "Mitochondria turn nutrients and oxygen into ATP, the molecule cells use as their energy supply. They also take part in apoptosis: when a cell is badly damaged, signals released from its mitochondria help to start its self-destruction."
+    },
+    "membrane": {
+      "name": "Cell membrane",
+      "body": "A thin double layer of fat molecules studded with proteins. It controls what enters and leaves the cell. Receptor proteins in the membrane receive signals from outside, including growth signals that tell the cell to divide and contact signals from neighbouring cells that tell it to stop."
+    },
+    "dna": {
+      "name": "DNA double helix",
+      "body": "Two strands wound around each other, joined by pairs of bases: A always pairs with T, and G with C. The order of the bases is the genetic code. Because each strand can be rebuilt from its partner, the cell can copy its DNA and can often repair one damaged strand using the other as a template."
+    },
+    "mutatedGene": {
+      "name": "Mutated gene",
+      "body": "One base pair here has been permanently changed, so every cell descended from this one will inherit the change. Most mutations have little or no effect. A few fall in genes that control growth, repair or cell death, and those are the ones that matter for cancer. Mutations in DNA-repair genes are especially risky, because they let further mutations build up faster."
+    },
+    "oncogene": {
+      "name": "Proto-oncogene: the accelerator",
+      "body": "Proto-oncogenes are normal genes whose proteins tell a cell to grow and divide when the right signal arrives. The RAS genes are a well-known example. A mutation can leave such a protein switched on all the time; the altered gene is then called an oncogene. Usually a change in just one of the cell's two copies is enough to have this effect."
+    },
+    "suppressor": {
+      "name": "Tumour suppressor: the brakes",
+      "body": "Tumour-suppressor genes restrain cell division. TP53, which makes the p53 protein, is the most frequently mutated gene in human cancers. When DNA is damaged, p53 halts the cell cycle so that repair can take place and, if the damage is too severe, triggers apoptosis. Usually both copies of a tumour-suppressor gene must be lost before the brake fails."
+    },
+    "cancerCell": {
+      "name": "Cancer cell",
+      "body": "A cell that has collected several growth-controlling mutations. It divides without waiting for growth signals, ignores the stop signals from its neighbours, avoids apoptosis and can keep dividing far beyond the normal limit. Its descendants go on mutating, so the cells within one tumour are not all alike."
+    },
+    "cancerNucleus": {
+      "name": "Cancer cell nucleus",
+      "body": "The nucleus of a cancer cell is often enlarged, darker and irregular in shape, and takes up much more of the cell than normal. Inside, the chromosomes are frequently rearranged, with pieces missing, copied or in the wrong place. These visible changes are among the first things a pathologist looks for."
+    }
+  },
+  "quiz": {
+    "q1": {
+      "q": "In the DNA experiment, most of the damage you caused did not become a mutation. Why?",
+      "a0": "Damaged DNA is thrown out of the cell.",
+      "a1": "Repair enzymes found the damage and corrected it.",
+      "a2": "Only carcinogens can damage DNA, and copying is always perfect.",
+      "why": "Cells repair almost all DNA damage. A mutation is the rare change that escapes repair and becomes permanent."
+    },
+    "q2": {
+      "q": "With only the accelerator stuck on, the colony stayed under control. What held it back?",
+      "a0": "Working brakes: checkpoints stopped the over-driven cells, and many self-destructed.",
+      "a1": "The cells ran out of DNA.",
+      "a2": "Oncogenes make cells divide more slowly.",
+      "why": "An oncogene alone often trips the cell's own safeguards. Tumour suppressors such as p53 respond by halting the cell or triggering apoptosis."
+    },
+    "q3": {
+      "q": "What does the TP53 gene's protein, p53, do in a healthy cell?",
+      "a0": "It supplies the cell with energy.",
+      "a1": "It tells the cell to divide as quickly as possible.",
+      "a2": "It pauses the cell cycle when DNA is damaged and can trigger apoptosis.",
+      "why": "p53 is a tumour suppressor: a brake. Losing it lets cells with damaged DNA survive and keep dividing."
+    },
+    "q4": {
+      "q": "Why does cancer usually take many years to develop?",
+      "a0": "Cancer cells divide more slowly than healthy cells.",
+      "a1": "Several different mutations have to build up in the same family of cells.",
+      "a2": "A single mutation needs many years to take effect.",
+      "why": "One mutation is rarely enough. Runaway growth needs several hits, for example an accelerator stuck on and the brakes lost, and collecting them takes time."
+    },
+    "q5": {
+      "q": "Which feature helped you recognise the abnormal cells in the tissue?",
+      "a0": "A smaller, perfectly round nucleus.",
+      "a1": "No nucleus at all.",
+      "a2": "An enlarged, dark, irregular nucleus in an unevenly shaped cell.",
+      "why": "Cancer cells typically have a large, irregular nucleus that fills much of the cell, and they vary in size and shape."
+    }
+  },
+  "ui": {
+    "ofTotal": "{n} / {total}",
+    "lblNucleus": "Nucleus",
+    "lblMito": "Mitochondria",
+    "lblMembrane": "Cell membrane",
+    "btnCarcinogen": "Expose to a carcinogen",
+    "btnCopyError": "Cause a copying error",
+    "roDamage": "Damage events",
+    "roRepaired": "Repaired",
+    "roMutations": "Mutations kept",
+    "capDamage": "A base is damaged. Repair enzymes move in.",
+    "capMismatch": "The wrong base is inserted during copying. Repair enzymes move in.",
+    "capRepaired": "Repaired: the damaged base is cut out and replaced, using the other strand as the template.",
+    "capEscaped": "This time the damage is not repaired before the DNA is copied. The change is now permanent: a mutation.",
+    "lblRepair": "Repair enzymes",
+    "lblDamage": "Damaged base pair",
+    "lblMutation": "Mutation",
+    "ctlAccel": "Accelerator (proto-oncogene)",
+    "optAccelNormal": "Normal",
+    "optAccelStuck": "Stuck on",
+    "ctlBrakes": "Brakes (tumour suppressor)",
+    "optBrakesOn": "Working",
+    "optBrakesLost": "Lost",
+    "btnDamage": "Damage the DNA of some cells",
+    "btnReset": "Reset the colony",
+    "roCells": "Living cells",
+    "roMutated": "Cells carrying damage",
+    "roApoptosis": "Cells lost to apoptosis",
+    "roState": "Growth",
+    "roTried": "Experiments run",
+    "stControlled": "Under control",
+    "stStressed": "Held in check",
+    "stRunaway": "Runaway",
+    "capNormal": "Normal cells: they divide to fill the space, then stop. Damaged cells pause at a checkpoint and are repaired or removed.",
+    "capAccelOnly": "Accelerator stuck on, brakes working: the cells are pushed to divide, but checkpoints catch the stress and many self-destruct. The colony stays in check.",
+    "capBrakesOnly": "Brakes lost, accelerator normal: damaged cells are no longer stopped or removed, so damage builds up. But the cells still wait for growth signals and still stop when crowded.",
+    "capBoth": "Accelerator stuck on and brakes lost: nothing tells the cells to stop, and nothing removes the damaged ones. Division runs away.",
+    "capCheckpoint": "DNA damage detected: these cells stop at a checkpoint.",
+    "capNoCheckpoint": "DNA damage, but no working brakes: the damaged cells carry on dividing.",
+    "lblOncogene": "Accelerator gene",
+    "lblSuppressor": "Brake gene (TP53)",
+    "lblPaused": "Paused at a checkpoint",
+    "cmpBefore": "Healthy",
+    "cmpAfter": "Cancer",
+    "lblBigNucleus": "Large, irregular nucleus",
+    "lblOutline": "Uneven outline",
+    "lblNoStop": "Ignores stop signals",
+    "lblNoDeath": "Avoids apoptosis",
+    "lblSmallNucleus": "Small, round nucleus",
+    "lblRegular": "Regular shape",
+    "roFound": "Abnormal cells found",
+    "roMistakes": "Healthy cells flagged",
+    "btnHint": "Show a hint",
+    "toastRight": "Correct: an abnormal cell.",
+    "toastWrong": "That cell is healthy.",
+    "toastAll": "All abnormal cells found.",
+    "toastPerfect": "All found with no mistakes.",
+    "capHint": "Look at the pulsing cell: its nucleus is larger, darker and less round than its neighbours'."
+  }
+}
