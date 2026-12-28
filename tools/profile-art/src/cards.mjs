@@ -1002,6 +1002,71 @@ const scenes = {
       g.beginPath(); g.arc(x - Math.cos(a) * 1.5, y - Math.sin(a) * 1.5, 4.6, 0, TAU); g.fill();
     }
   },
+  // VIII Strength — a lion holds its jaws open for a dentist's mirror under a carved moon.
+  'molar-moon'(g, w, h) {
+    sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.wine, 0.5) });
+    starfield(g, 0, 0, w, h * 0.6, { seed: 231, count: 40, alpha: 0.45, max: 1.2, color: P.ash });
+    grain(g, 0, 0, w, h, { seed: 233, density: 1.1, alpha: 0.07 });
+    disc(g, w * 0.2, h * 0.15, 25, { phase: 0.05, glow: 0.8, hatch: true });
+    const cx = w * 0.5, cy = h * 0.55;
+    // mane: three rings of carved flames
+    for (const [n, r0, r1, col] of [[26, 92, 142, P.wine], [22, 80, 122, P.red], [19, 66, 100, P.ember]]) {
+      g.fillStyle = col;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + n, d = 0.5 * (TAU / n) * 1.35, l = r1 * (0.94 + 0.1 * Math.sin(i * 2.7));
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a - d) * r0, cy + Math.sin(a - d) * r0);
+        g.quadraticCurveTo(cx + Math.cos(a - d * 0.7) * l * 0.92, cy + Math.sin(a - d * 0.7) * l * 0.92, cx + Math.cos(a + 0.05) * l, cy + Math.sin(a + 0.05) * l);
+        g.quadraticCurveTo(cx + Math.cos(a + d * 0.8) * l * 0.85, cy + Math.sin(a + d * 0.8) * l * 0.85, cx + Math.cos(a + d) * r0, cy + Math.sin(a + d) * r0);
+        g.fill();
+      }
+    }
+    const oval = (x, y, rx, ry, fill, rot = 0) => { g.fillStyle = fill; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, TAU); g.fill(); };
+    // ears and face
+    for (const s of [-1, 1]) { oval(cx + s * 57, cy - 62, 19, 21, P.ember, s * 0.5); oval(cx + s * 56, cy - 60, 10, 12, P.wine, s * 0.5); }
+    oval(cx, cy - 4, 73, 84, mix(P.ember, P.bone, 0.32));
+    oval(cx, cy + 58, 52, 40, mix(P.ember, P.bone, 0.32));
+    // open jaws
+    g.fillStyle = P.ink;
+    g.beginPath();
+    g.moveTo(cx - 45, cy + 6);
+    g.quadraticCurveTo(cx, cy - 12, cx + 45, cy + 6);
+    g.quadraticCurveTo(cx + 53, cy + 62, cx + 25, cy + 84);
+    g.quadraticCurveTo(cx, cy + 93, cx - 25, cy + 84);
+    g.quadraticCurveTo(cx - 53, cy + 62, cx - 45, cy + 6);
+    g.fill();
+    oval(cx, cy + 70, 23, 17, P.red);
+    // teeth: small ones in a row, four great canines, one of them shining
+    g.fillStyle = P.bone;
+    const tooth = (x, y, tw, th, up) => { g.beginPath(); g.moveTo(x - tw, y); g.quadraticCurveTo(x - tw * 0.6, y + th * up * 0.8, x, y + th * up); g.quadraticCurveTo(x + tw * 0.6, y + th * up * 0.8, x + tw, y); g.fill(); };
+    for (let i = -2; i <= 2; i++) { tooth(cx + i * 9, cy + 1 + Math.abs(i) * 0.8, 4.4, 9, 1); tooth(cx + i * 7.5, cy + 86 - Math.abs(i), 3.8, 8, -1); }
+    for (const s of [-1, 1]) { tooth(cx + s * 31, cy + 2, 8, 33, 1); tooth(cx + s * 25, cy + 82, 6.5, 25, -1); }
+    // muzzle, nose, brow and eyes
+    for (const s of [-1, 1]) oval(cx + s * 21, cy - 10, 26, 16, mix(P.bone, P.ember, 0.18), s * 0.18);
+    g.fillStyle = P.ink;
+    g.beginPath(); g.moveTo(cx - 15, cy - 30); g.quadraticCurveTo(cx, cy - 36, cx + 15, cy - 30); g.quadraticCurveTo(cx + 8, cy - 15, cx, cy - 13); g.quadraticCurveTo(cx - 8, cy - 15, cx - 15, cy - 30); g.fill();
+    for (const s of [-1, 1]) {
+      oval(cx + s * 32, cy - 45, 12, 8, P.bone, s * -0.22); oval(cx + s * 30, cy - 45, 5.5, 6.5, P.ink);
+      g.strokeStyle = P.wine; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + s * 16, cy - 60); g.quadraticCurveTo(cx + s * 33, cy - 69, cx + s * 47, cy - 56); g.stroke();
+      g.fillStyle = P.wine; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(cx + s * (17 + k * 7), cy - 8 + (k % 2) * 5, 1.5, 0, TAU); g.fill(); }
+    }
+    // carving lines across the cheeks
+    g.strokeStyle = rgba(P.wine, 0.55); g.lineWidth = 1.2;
+    for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(cx + s * (54 - k), cy - 22 + k * 9); g.lineTo(cx + s * (68 - k * 2), cy - 25 + k * 9); g.stroke(); }
+    // the mirror reaches in from the lower right
+    const mx = cx + 13, my = cy + 42;
+    g.strokeStyle = P.ink; g.lineWidth = 9; g.beginPath(); g.moveTo(mx + 14, my + 10); g.lineTo(w + 8, h * 0.93); g.stroke();
+    g.strokeStyle = P.ash; g.lineWidth = 5; g.beginPath(); g.moveTo(mx + 14, my + 10); g.lineTo(w + 8, h * 0.93); g.stroke();
+    g.strokeStyle = P.bone; g.lineWidth = 1.4; g.beginPath(); g.moveTo(mx + 16, my + 8); g.lineTo(w + 8, h * 0.922); g.stroke();
+    oval(mx, my, 18, 15, P.ink, 0.5); oval(mx, my, 15.5, 12.5, P.ash, 0.5); oval(mx, my, 12.5, 9.8, P.night, 0.5);
+    g.save(); g.beginPath(); g.ellipse(mx, my, 12.5, 9.8, 0.5, 0, TAU); g.clip(); g.fillStyle = P.bone; tooth(mx + 1, my - 10, 6, 15, 1); g.restore();
+    // infinity of Strength, stamped as the smile's gleam
+    g.strokeStyle = P.bone; g.lineWidth = 3; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const a = (i / 60) * TAU, q = 1 + Math.sin(a) ** 2, x = cx + (28 * Math.cos(a)) / q, y = h * 0.1 + (28 * Math.sin(a) * Math.cos(a)) / q; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.stroke();
+    stampStar(g, cx - 31, cy + 30, 9, { fill: P.bone, edge: P.red, points: 4, inner: 0.3 });
+    g.lineCap = 'butt';
+  },
 };
 
 /** Same order as the hub catalogue (site/src/data/games.ts). */
@@ -1021,6 +1086,7 @@ export const CARDS = [
   { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement', still: true },
   { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice', still: true },
   { id: 'cancer-cure-3d', title: 'CANCER CURE 3D', n: 2, arcana: 'The High Priestess', still: true },
+  { id: 'molar-moon', title: 'MOLAR MOON', n: 8, arcana: 'Strength', still: true },
 ];
 
 /* ------------------------------------------------------------- card frame */

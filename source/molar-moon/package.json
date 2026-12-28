@@ -1,0 +1,31 @@
+{
+  "name": "molar-moon",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MOLAR MOON — a hands-on 3D dentist simulator set in the last clinic open after dark.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0",
+    "zustand": "5.0.2"
+  },
+  "devDependencies": {
+    "@fontsource/sofia-sans": "5.1.0",
+    "@fontsource/sofia-sans-extra-condensed": "5.1.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.170.0",
+    "@vitejs/plugin-react": "4.3.4",
+    "sass": "1.83.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

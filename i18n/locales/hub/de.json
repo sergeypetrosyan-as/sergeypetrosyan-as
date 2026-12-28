@@ -822,6 +822,54 @@
           "action": "Pause"
         }
       ]
+    },
+    "molar-moon": {
+      "tagline": "Nachtdienst beim Zahnarzt",
+      "description": "Ein 3D-Zahnarztsimulator zum Anpacken, in der letzten Praxis, die nach Einbruch der Dunkelheit noch geöffnet hat. Untersuche jeden Mund mit der Sonde, dann entferne Zahnstein, poliere, bohre, fülle, ziehe, helle auf und setze Implantate – mit fünfzehn Instrumenten, die sich alle anders bedienen. Behandle zwölf Nachbarn und endlos viele Patienten ohne Termin, kauf Ausstattung und eröffne neue Räume.",
+      "alt": "Karte VIII, Kraft: Ein Löwe mit geschnitzter Mähne hält unter dem Vollmond sein Maul für einen Zahnarztspiegel weit offen, ein Zahn blitzt",
+      "genre": [
+        "Simulation",
+        "3D",
+        "Medizin"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Halten"
+          ],
+          "action": "Instrument benutzen"
+        },
+        {
+          "keys": [
+            "Ziehen"
+          ],
+          "action": "Ansicht drehen"
+        },
+        {
+          "keys": [
+            "Mausrad"
+          ],
+          "action": "Zoomen"
+        },
+        {
+          "keys": [
+            "1–0"
+          ],
+          "action": "Instrument wählen"
+        },
+        {
+          "keys": [
+            "H"
+          ],
+          "action": "Nächsten Schritt zeigen"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

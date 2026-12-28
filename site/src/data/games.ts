@@ -344,6 +344,29 @@ export const GAMES: Game[] = [
     platforms: ['desktop', 'mobile'],
     tech: ['Three.js', 'TypeScript', 'Web Audio', 'Vite'],
   },
+  {
+    id: 'molar-moon',
+    title: 'MOLAR MOON',
+    tagline: 'The Late Dentist',
+    description:
+      'A hands-on 3D dentist simulator set in the last clinic open after dark. Examine each mouth with a probe, then scale, polish, drill, fill, extract, whiten and place implants with fifteen instruments that each work differently. Treat twelve neighbours and endless walk-ins, buy equipment and open new rooms.',
+    genre: ['Simulation', '3D', 'Medical'],
+    thumbnail: './arcade/media/molar-moon-card.webp',
+    thumbnailAlt: 'Card VIII, Strength: a lion with a carved mane holds its jaws wide open for a dentist\'s mirror, one tooth gleaming, under a full moon',
+    status: 'playable',
+    playUrl: './games/molar-moon/',
+    sourceUrl: `${REPO}/tree/main/source/molar-moon`,
+    controls: [
+      { keys: ['Hold'], action: 'Use the instrument' },
+      { keys: ['Drag'], action: 'Turn the view' },
+      { keys: ['Wheel'], action: 'Zoom' },
+      { keys: ['1–0'], action: 'Pick an instrument' },
+      { keys: ['H'], action: 'Show the next step' },
+      { keys: ['Esc'], action: 'Pause' },
+    ],
+    platforms: ['desktop', 'mobile'],
+    tech: ['Three.js', 'React', 'TypeScript', 'Web Audio', 'Vite'],
+  },
 ];
 
 export const featuredGame = GAMES.find((g) => g.featured && g.status === 'playable') ?? GAMES.find((g) => g.status === 'playable');

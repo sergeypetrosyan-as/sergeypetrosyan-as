@@ -822,6 +822,54 @@
           "action": "Pause"
         }
       ]
+    },
+    "molar-moon": {
+      "tagline": "The Late Dentist",
+      "description": "A hands-on 3D dentist simulator set in the last clinic open after dark. Examine each mouth with a probe, then scale, polish, drill, fill, extract, whiten and place implants with fifteen instruments that each work differently. Treat twelve neighbours and endless walk-ins, buy equipment and open new rooms.",
+      "alt": "Card VIII, Strength: a lion with a carved mane holds its jaws wide open for a dentist's mirror, one tooth gleaming, under a full moon",
+      "genre": [
+        "Simulation",
+        "3D",
+        "Medical"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Hold"
+          ],
+          "action": "Use the instrument"
+        },
+        {
+          "keys": [
+            "Drag"
+          ],
+          "action": "Turn the view"
+        },
+        {
+          "keys": [
+            "Wheel"
+          ],
+          "action": "Zoom"
+        },
+        {
+          "keys": [
+            "1–0"
+          ],
+          "action": "Pick an instrument"
+        },
+        {
+          "keys": [
+            "H"
+          ],
+          "action": "Show the next step"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
     }
   }
 }

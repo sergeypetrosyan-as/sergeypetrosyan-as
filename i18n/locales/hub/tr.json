@@ -822,6 +822,54 @@
           "action": "Duraklat"
         }
       ]
+    },
+    "molar-moon": {
+      "tagline": "Gece Dişçisi",
+      "description": "Hava karardıktan sonra açık kalan son klinikte geçen, her işi kendi elinizle yaptığınız bir 3D dişçi simülatörü. Her ağzı sondayla muayene edin; sonra her biri farklı çalışan on beş aletle diş taşı temizleyin, parlatın, oyun, doldurun, çekin, beyazlatın ve implant takın. On iki komşuyu ve sonu gelmeyen randevusuz hastaları tedavi edin, ekipman alın, yeni odalar açın.",
+      "alt": "Kart VIII, Güç: dolunayın altında oyma yeleli bir aslan, dişçi aynası için ağzını kocaman açık tutuyor; dişlerinden biri parlıyor",
+      "genre": [
+        "Simülasyon",
+        "3D",
+        "Tıp"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Basılı tut"
+          ],
+          "action": "Aleti kullan"
+        },
+        {
+          "keys": [
+            "Sürükle"
+          ],
+          "action": "Görünümü döndür"
+        },
+        {
+          "keys": [
+            "Tekerlek"
+          ],
+          "action": "Yakınlaştır"
+        },
+        {
+          "keys": [
+            "1–0"
+          ],
+          "action": "Alet seç"
+        },
+        {
+          "keys": [
+            "H"
+          ],
+          "action": "Sonraki adımı göster"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Duraklat"
+        }
+      ]
     }
   }
 }

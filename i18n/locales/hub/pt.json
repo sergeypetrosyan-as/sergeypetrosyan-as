@@ -822,6 +822,54 @@
           "action": "Pausar"
         }
       ]
+    },
+    "molar-moon": {
+      "tagline": "Dentista da Noite",
+      "description": "Um simulador de dentista em 3D para pôr a mão na massa, na última clínica aberta depois que escurece. Examine cada boca com a sonda e depois raspe, faça polimento, perfure, restaure, extraia, clareie e coloque implantes com quinze instrumentos que funcionam cada um do seu jeito. Trate doze vizinhos e um sem-fim de pacientes sem hora marcada, compre equipamentos e abra novas salas.",
+      "alt": "Carta VIII, a Força: um leão de juba entalhada escancara a boca diante do espelho de um dentista, com um dente reluzente, sob a lua cheia",
+      "genre": [
+        "Simulação",
+        "3D",
+        "Medicina"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "Segurar"
+          ],
+          "action": "Usar o instrumento"
+        },
+        {
+          "keys": [
+            "Arrastar"
+          ],
+          "action": "Girar a visão"
+        },
+        {
+          "keys": [
+            "Roda"
+          ],
+          "action": "Aproximar / afastar"
+        },
+        {
+          "keys": [
+            "1–0"
+          ],
+          "action": "Escolher um instrumento"
+        },
+        {
+          "keys": [
+            "H"
+          ],
+          "action": "Mostrar o próximo passo"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausar"
+        }
+      ]
     }
   }
 }

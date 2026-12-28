@@ -1,0 +1,57 @@
+name: MOLAR MOON build check
+
+# Type-checks and builds MOLAR MOON. GitHub Pages serves this repository
+# straight from `main`, so this workflow never deploys — it only verifies that
+# the source compiles and that the committed `games/molar-moon/` bundle is current.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'i18n/**'
+      - 'source/molar-moon/**'
+      - 'games/molar-moon/**'
+      - '.github/workflows/molar-moon-build.yml'
+  pull_request:
+    paths:
+      - 'i18n/**'
+      - 'source/molar-moon/**'
+      - 'games/molar-moon/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/molar-moon
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/molar-moon/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Check committed bundle is up to date
+        working-directory: .
+        run: |
+          if git status --porcelain -- games/molar-moon | grep -q .; then
+            echo "::warning::The committed games/molar-moon/ bundle differs from a fresh build. Run 'npm run build' in source/molar-moon and commit games/molar-moon/."
+            git status --short -- games/molar-moon
+          else
+            echo "games/molar-moon/ matches a fresh build."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: molar-moon-dist
+          path: games/molar-moon
+          retention-days: 7

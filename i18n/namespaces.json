@@ -250,6 +250,35 @@
         "quiz.",
         "complete."
       ]
+    },
+    "molar-moon": {
+      "entry": "source/molar-moon/src/main.tsx",
+      "sources": [
+        "source/molar-moon/src",
+        "source/molar-moon/index.html"
+      ],
+      "scan": [
+        "source/molar-moon/src"
+      ],
+      "dynamic": [
+        "p.",
+        "walkin.",
+        "rank.",
+        "react.ow",
+        "item.",
+        "award.",
+        "awards.",
+        "finding.",
+        "tool.",
+        "gauge.",
+        "toast.",
+        "error.",
+        "settings.",
+        "shop.",
+        "hud.",
+        "coach.",
+        "results."
+      ]
     }
   }
 }

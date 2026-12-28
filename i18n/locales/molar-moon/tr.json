@@ -1,0 +1,596 @@
+{
+  "meta": {
+    "title": "MOLAR MOON: Gece Dişçisi",
+    "description": "Her işi kendi elinizle yaptığınız bir 3D dişçi simülatörü. Hava karardıktan sonra açık kalan son klinikte muayene edin, taş temizleyin, oyun, doldurun, çekin ve onarın."
+  },
+  "loading": {
+    "label": "Klinik açılıyor",
+    "retry": "Sayfayı yenile"
+  },
+  "error": {
+    "webgl": "Bu oyun için WebGL 2 gerekiyor; bu tarayıcı veya ekran kartı desteklemiyor. Donanım hızlandırma açıkken Chrome, Edge, Firefox veya Safari'nin güncel bir sürümünü deneyin.",
+    "context": "Ekran kartı yanıt vermeyi kesti. İlerlemeniz kaydedildi.",
+    "boot": "Klinik açılamadı. Yeniden denemek için sayfayı yenileyin."
+  },
+  "menu": {
+    "tagline": "Karanlık çökünce açık kalan son dişçi",
+    "continue": "Devam et",
+    "new": "Yeni oyun",
+    "clinic": "Klinik",
+    "awards": "Sertifikalar",
+    "settings": "Ayarlar",
+    "confirmTitle": "Sıfırdan başlansın mı?",
+    "confirmText": "Paranız, ekipmanınız, hastalarınız ve sertifikalarınız silinecek. Bu işlem geri alınamaz.",
+    "confirmYes": "Sil ve başla",
+    "confirmNo": "Kliniğim kalsın"
+  },
+  "nav": {
+    "back": "Geri",
+    "patients": "Hastalar",
+    "menu": "Ana menü"
+  },
+  "bank": {
+    "money": "{amount} kr",
+    "level": "Seviye {level}",
+    "xp": "{have} / {need} XP"
+  },
+  "rank": {
+    "0": "Gece çırağı",
+    "1": "Liman dişçisi",
+    "2": "Titremeyen el",
+    "3": "Kıdemli dişçi",
+    "4": "Azı dişi ustası",
+    "5": "Ayın bekçisi"
+  },
+  "book": {
+    "title": "Bu gecenin hastaları",
+    "daily": "Günün vakası",
+    "walkin": "Randevusuz",
+    "begin": "Koltuğa al",
+    "again": "Yeniden tedavi et",
+    "difficulty": "Zorluk",
+    "fee": "Ücret",
+    "par": "Hedef süre",
+    "nerves": "Sinirler",
+    "calm": "Sakin",
+    "uneasy": "Huzursuz",
+    "anxious": "Kaygılı",
+    "needs": "Önce satın alın: {items}",
+    "locked": "Önce bir önceki hastayı tedavi edin",
+    "best": "En iyi puan {score}",
+    "streak": {
+      "one": "Üst üste {count} gün",
+      "other": "Üst üste {count} gün"
+    },
+    "goalSwift": "Bonus: hedef süre içinde bitirin",
+    "goalGentle": "Bonus: konforu 85 veya üstünde tutun",
+    "goalExact": "Bonus: isabette 92 puana ulaşın",
+    "dailyDone": "Bugünlük tamam. Alıştırma için yeniden oynayın.",
+    "toShop": "Klinik mağazasına git"
+  },
+  "shop": {
+    "title": "Klinik",
+    "kit": "Aletler",
+    "upgrade": "Geliştirmeler",
+    "room": "Odalar",
+    "buy": "Satın al",
+    "owned": "Kurulu",
+    "level": "Gereken seviye: {level}",
+    "short": "{amount} kr eksik"
+  },
+  "item": {
+    "restorative": {
+      "name": "Dolgu seti",
+      "text": "Matkap, kompozit ve ışın cihazı. Çürükleri tedavi eder."
+    },
+    "anaesthetic": {
+      "name": "Anestezi",
+      "text": "Şırınga ve ampuller. Derin işlemler ağrısız geçer."
+    },
+    "laser": {
+      "name": "Diş eti lazeri",
+      "text": "İltihaplı diş etlerini iyileştirir."
+    },
+    "surgical": {
+      "name": "Çekim seti",
+      "text": "Kerpeten ve gazlı bez. Kurtarılamayan dişleri çeker."
+    },
+    "whitening": {
+      "name": "Beyazlatma seti",
+      "text": "Jel ve ışın cihazı. Derin lekeleri çıkarır."
+    },
+    "endo": {
+      "name": "Kanal tedavisi seti",
+      "text": "Kanal eğeleri ve seramik kronlar. Enfekte dişleri kurtarır."
+    },
+    "implant": {
+      "name": "İmplant seti",
+      "text": "Tork anahtarı, titanyum vidalar ve kronlar. Boşlukları doldurur."
+    },
+    "sonic": {
+      "name": "Sonik kazıyıcı",
+      "text": "Diş taşını neredeyse iki kat hızlı temizler."
+    },
+    "foam": {
+      "name": "Bulut minderler",
+      "text": "Hastalar daha az rahatsız olur, daha çabuk sakinleşir."
+    },
+    "needle": {
+      "name": "İnce iğneler",
+      "text": "Daha nazik iğneler, daha geniş güvenli basınç aralığı."
+    },
+    "turbine": {
+      "name": "Sessiz türbin",
+      "text": "Matkap daha serin ve sessiz çalışır."
+    },
+    "led": {
+      "name": "Çift LED ışık",
+      "text": "İki kat hızlı sertleştirir ve beyazlatır."
+    },
+    "lounge": {
+      "name": "Bekleme salonu",
+      "text": "Hastalar rahatlamış gelir, daha çok bahşiş bırakır."
+    },
+    "imaging": {
+      "name": "Röntgen odası",
+      "text": "Röntgen görünümünü açar. Muayene ipuçları ücretsiz olur."
+    },
+    "surgery": {
+      "name": "Ameliyathane",
+      "text": "Daha sarsıntısız çekim, daha kolay implant hizalama."
+    }
+  },
+  "awards": {
+    "title": "Sertifikalar",
+    "treated": "Tedavi edilen hasta",
+    "cavities": "Doldurulan çürük",
+    "extractions": "Çekilen diş",
+    "canals": "Kanal tedavisi",
+    "implants": "Takılan implant",
+    "stars": "Kazanılan yıldız",
+    "locked": "Henüz kazanılmadı"
+  },
+  "award": {
+    "first": {
+      "name": "Kepenkler açıldı",
+      "text": "İlk hastanızı tedavi edin"
+    },
+    "perfect": {
+      "name": "Dolunay",
+      "text": "Beş yıldız kazanın"
+    },
+    "painless": {
+      "name": "Tüy gibi eller",
+      "text": "Konfor 96 veya üstündeyken bitirin"
+    },
+    "swift": {
+      "name": "Çay demlenmeden",
+      "text": "Hedef sürenin %60'ında bitirin"
+    },
+    "eye": {
+      "name": "Gözden kaçmaz",
+      "text": "Üç sorunu hatasız ve ipucusuz bulun"
+    },
+    "filler": {
+      "name": "Beş sağlam dolgu",
+      "text": "Beş çürük doldurun"
+    },
+    "puller": {
+      "name": "Tereyağından kıl çeker gibi",
+      "text": "Üç diş çekin"
+    },
+    "gardener": {
+      "name": "Diş eti bahçıvanı",
+      "text": "İltihaplı diş etini üç kez iyileştirin"
+    },
+    "bright": {
+      "name": "Deniz feneri gülüşü",
+      "text": "Bir gülüşü beyazlatın"
+    },
+    "roots": {
+      "name": "Köküne kadar",
+      "text": "Bir kanal tedavisi tamamlayın"
+    },
+    "titan": {
+      "name": "Titanyum",
+      "text": "Bir implant takın"
+    },
+    "landlord": {
+      "name": "Bütün bina",
+      "text": "Bütün odaları açın"
+    },
+    "streak": {
+      "name": "Üst üste üç gece",
+      "text": "Günün vakasını üç gün üst üste tedavi edin"
+    },
+    "finale": {
+      "name": "Başkanın gülüşü",
+      "text": "Augusta'nın tedavisini tamamlayın"
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "sound": "Ses",
+    "master": "Genel ses düzeyi",
+    "music": "Müzik",
+    "effects": "Aletler ve oda",
+    "voices": "Sesler",
+    "picture": "Görüntü",
+    "quality": "Kalite",
+    "auto": "Otomatik",
+    "low": "Düşük",
+    "medium": "Orta",
+    "high": "Yüksek",
+    "calm": "Kamera hareketini azalt",
+    "hands": "Eller",
+    "sensitivity": "Döndürme hızı",
+    "invertY": "Dikey dönüşü ters çevir",
+    "leftHanded": "Solak",
+    "hints": "Tedavi edilecek dişleri vurgula",
+    "language": "Dil"
+  },
+  "pause": {
+    "title": "Duraklatıldı",
+    "resume": "Sürdür",
+    "restart": "Bu hastaya baştan başla",
+    "leave": "Hastayı eve gönder"
+  },
+  "hud": {
+    "exam": "Muayene",
+    "treat": "Tedavi",
+    "found": "Bulunan sorun: {found}/{total}",
+    "comfort": "Konfor",
+    "time": "Süre",
+    "tooth": "Diş {fdi}",
+    "both": "İki çene",
+    "upper": "Üst çene",
+    "lower": "Alt çene",
+    "xray": "Röntgen",
+    "hint": "Göster",
+    "pause": "Duraklat",
+    "tray": "Aletler",
+    "chart": "Diş şeması",
+    "next": "İleri",
+    "notOwned": "Bu klinikte henüz yok",
+    "work": "Yapılacaklar"
+  },
+  "coach": {
+    "title": "Nasıl çalışılır",
+    "look": "Görünümü döndürmek için arka planı sürükleyin",
+    "zoom": "Yaklaşmak için tekerleği kaydırın",
+    "hold": "Bir aleti kullanmak için dişin üzerinde basılı tutun",
+    "switch": "Bir dişe gitmek için şemada ona tıklayın",
+    "ok": "Anladım"
+  },
+  "diagnosis": {
+    "title": "{fdi} numaralı dişte ne görüyorsunuz?",
+    "later": "Tekrar bak"
+  },
+  "finding": {
+    "deposits": {
+      "name": "Plak ve diş taşı",
+      "text": "Sarı tabaka veya kireçli kabuk"
+    },
+    "cavity": {
+      "name": "Çürük",
+      "text": "Tek noktada koyu bir oyuk"
+    },
+    "pulp": {
+      "name": "Enfekte kök",
+      "text": "Derin çürük, şiş diş eti"
+    },
+    "fracture": {
+      "name": "Kurtarılamaz kırık",
+      "text": "Dibinden kırılmış bir diş"
+    },
+    "gum": {
+      "name": "İltihaplı diş eti",
+      "text": "Kızarmış, şişmiş kenar"
+    },
+    "stain": {
+      "name": "Derin leke",
+      "text": "Kahverengi renk, pürüzsüz yüzey"
+    },
+    "gap": {
+      "name": "Eksik diş",
+      "text": "Dişler arasında çıplak diş eti"
+    }
+  },
+  "tool": {
+    "probe": {
+      "name": "Sonda",
+      "how": "Okuma tamamlanana kadar şüpheli dişin üzerinde tutun."
+    },
+    "scaler": {
+      "name": "Kazıyıcı",
+      "how": "Kabuğun üzerinde ileri geri gezdirin. Diş etine değdirmeyin."
+    },
+    "polisher": {
+      "name": "Parlatıcı",
+      "how": "Parlayana kadar lastiği bütün dişin üzerinde gezdirin."
+    },
+    "rinse": {
+      "name": "Su spreyi",
+      "how": "Bölgeyi yıkamak için basılı tutup gezdirin."
+    },
+    "syringe": {
+      "name": "Şırınga",
+      "how": "Dişin yanındaki diş etine bastırın. Basıncı yeşilde tutmak için düğmeye aralıklarla basın."
+    },
+    "drill": {
+      "name": "Matkap",
+      "how": "Yalnızca koyu çürüğü oyun. Isınınca kaldırın."
+    },
+    "composite": {
+      "name": "Kompozit",
+      "how": "Temiz oyuk dolana kadar üzerinde tutun."
+    },
+    "lamp": {
+      "name": "Işın cihazı",
+      "how": "Mavi ışığı yumuşak dolgunun veya jelin üzerinde tutun."
+    },
+    "laser": {
+      "name": "Lazer",
+      "how": "Diş etinin kırmızı kenarı boyunca gezdirin."
+    },
+    "forceps": {
+      "name": "Kerpeten",
+      "how": "Diş etine yakın, alttan kavrayın. Gevşeyene kadar yavaşça sağa sola oynatın, sonra çekip çıkarın."
+    },
+    "gauze": {
+      "name": "Gazlı bez",
+      "how": "Yaraya bastırın ve kıpırdatmadan tutun."
+    },
+    "gel": {
+      "name": "Beyazlatma jeli",
+      "how": "Lekeli her dişin ön yüzüne sürün."
+    },
+    "file": {
+      "name": "Kanal eğesi",
+      "how": "Dişin üzerinde tutun. Yeşile kadar aşağı sürükleyin, sonra yukarı çekin. Beş kez tekrarlayın."
+    },
+    "driver": {
+      "name": "Tork anahtarı",
+      "how": "Boşluğun ortasında basılı tutun. Tork yeşile gelince bırakın."
+    },
+    "crown": {
+      "name": "Seramik kron",
+      "how": "Dişe veya implanta yerleştirin, tutana kadar kıpırdatmayın."
+    }
+  },
+  "gauge": {
+    "reading": "Okuma",
+    "tartar": "Diş taşı",
+    "excess": "Fazlalık",
+    "plaque": "Plak",
+    "gel": "Jel",
+    "heat": "Isı",
+    "filling": "Doluluk",
+    "light": "Etkinleşme",
+    "curing": "Sertleşme",
+    "depth": "Derinlik",
+    "pressure": "Basınç",
+    "loosen": "Gevşeme",
+    "pull": "Çekiş",
+    "bleeding": "Kanama",
+    "inflamed": "İltihap",
+    "torque": "Tork",
+    "seating": "Oturma"
+  },
+  "toast": {
+    "healthy": "Bu diş sağlıklı",
+    "known": "Zaten şemada",
+    "charted": "Şemaya eklendi",
+    "misread": "Bu değil. Daha yakından bakın.",
+    "examDone": "Hepsi bulundu. Tedavi zamanı.",
+    "jobDone": "Bitti",
+    "lookHere": "Buraya dikkatle bakın",
+    "examFirst": "Önce muayeneyi sondayla bitirin",
+    "gumScraped": "Diş etini çizdiniz. Dişin üzerinde kalın.",
+    "gumDrilled": "Orası diş eti! Matkabı kaldırın.",
+    "scaleFirst": "Diş taşı parlatılamayacak kadar sert. Önce kazıyın.",
+    "noGelHere": "Bu dişe beyazlatma gerekmiyor",
+    "cannotSave": "Bu diş oyularak kurtarılamaz",
+    "soundTooth": "Orası sağlıklı mine. Yalnızca çürüğü oyun.",
+    "overheat": "Aşırı ısındı! Matkabın soğumasını bekleyin.",
+    "nothingToFill": "Burada doldurulacak oyuk yok",
+    "decayLeft": "Biraz çürük kaldı. Önce onu oyun.",
+    "rinseFirst": "Önce kalıntıları yıkayın",
+    "canalFirst": "Önce kök kanalını temizleyin",
+    "nothingToCure": "Burada sertleştirilecek bir şey yok",
+    "noCanal": "Bu dişe kanal tedavisi gerekmiyor",
+    "openFirst": "Önce kanala kadar oyun",
+    "tooDeep": "Çok derin! Yeşilde durun.",
+    "tooFast": "Basınç fazla. Bir an bırakın.",
+    "numb": "Uyuştu. Artık burada hiçbir şey acımaz.",
+    "aimGum": "Dişe değil, diş etine nişan alın",
+    "alreadyNumb": "Burası zaten uyuşuk",
+    "notNumb": "Bu bölge henüz uyuşmadı",
+    "tooRough": "Çok sert. Yavaşça oynatın.",
+    "nowPull": "Gevşedi! Şimdi çekip çıkarın.",
+    "keepTooth": "O dişe dokunmayın. Kurtarılabilir.",
+    "gripLower": "Kaydı. Diş etine daha yakın kavrayın.",
+    "extracted": "Çıktı",
+    "gumHealthy": "Bu diş eti sağlıklı",
+    "noImplantHere": "Burada boşluk yok",
+    "implantFirm": "İmplant sağlam",
+    "centre": "Boşluğun ortasına gelin",
+    "overTorque": "Fazla sıktınız! Daha erken bırakın.",
+    "noCrownHere": "Burada krona gerek yok",
+    "implantFirst": "Önce implantı takın",
+    "finishFilling": "Önce dolguyu bitirin",
+    "crowned": "Kron yerine oturdu"
+  },
+  "react": {
+    "ow1": "Ay!",
+    "ow2": "Ah! Bunu hissettim.",
+    "ow3": "Mmf! Yavaş!",
+    "ow4": "Acıması normal mi?",
+    "walkout": "Yeter! Ben eve gidiyorum.",
+    "soso": "Eh. En azından bitti."
+  },
+  "results": {
+    "title": "Tedavi raporu",
+    "failed": "Hasta gitti",
+    "failedText": "Konfor tükendi. Önce bölgeyi uyuşturun, diş etinden uzak durun ve ara verin.",
+    "health": "Diş sağlığı",
+    "before": "Önce",
+    "after": "Sonra",
+    "accuracy": "İsabet",
+    "speed": "Hız",
+    "technique": "Teknik",
+    "quality": "İş kalitesi",
+    "comfort": "Konfor",
+    "pay": "Ücret",
+    "tip": "Bahşiş",
+    "bonus": "Günlük bonus",
+    "xp": "Deneyim",
+    "total": "Kazanç",
+    "best": "Yeni rekor",
+    "levelUp": "Yeni seviyeniz: {level}",
+    "certificate": "Sertifika kazanıldı",
+    "next": "Sıradaki hasta",
+    "again": "Tekrar dene",
+    "stars": {
+      "one": "{count} yıldız",
+      "other": "{count} yıldız"
+    }
+  },
+  "p": {
+    "pip": {
+      "name": "Pip Marlow",
+      "trade": "Gazete dağıtıcısı",
+      "note": "Üç yıldır ilk ziyaret. Annesi ısrar etmiş.",
+      "hello": "Her gün fırçalıyorum! Çoğu gün. Yani, bazen.",
+      "bye": "Yalayınca gıcırdıyorlar!"
+    },
+    "odile": {
+      "name": "Odile Fournier",
+      "trade": "Gece fırıncısı",
+      "note": "Alt dudağın arkasında pürüzlü yerler.",
+      "hello": "Havada şeker, dişte şeker. Meslek icabı.",
+      "bye": "Şeker hamuru gibi pürüzsüz. Ekmekler benden."
+    },
+    "bruno": {
+      "name": "Bruno Halloran",
+      "trade": "Liman vinç operatörü",
+      "note": "Çok kahve içiyor. Altta ve üstte birikinti var.",
+      "hello": "Ekip, gülüşümün martıları kaçırdığını söylüyor.",
+      "bye": "Şuna bak. Martılar eski hâlini özleyecek."
+    },
+    "wren": {
+      "name": "Wren Adeyemi",
+      "trade": "Gece radyocusu",
+      "note": "Tatlı yerken sağ altta keskin bir sızı.",
+      "hello": "Her karamel parazit gibi çarpıyor. Şu frekansı ayarlar mısınız?",
+      "bye": "Yayın tertemiz. Bu gece size bir şarkı çalacağım."
+    },
+    "rook": {
+      "name": "Kaptan Rook",
+      "trade": "Emekli vapur kaptanı",
+      "note": "Sağ üstte diş ağrısı. İğne sevmiyor, bunu da söylüyor.",
+      "hello": "Kırk yıl denizde kaldım, beni batıran bir diş oldu.",
+      "bye": "Eliniz hiç titremiyor. Sizi köprü üstünde yanımda isterdim."
+    },
+    "mirabel": {
+      "name": "Mirabel Voss",
+      "trade": "Botanikçi",
+      "note": "Alt ön dişleri fırçalarken diş eti kanıyor.",
+      "hello": "Bir yaprak bu kadar kızarsa endişelenirdim.",
+      "bye": "Sağlıklı bir pembe. Eliniz bereketliymiş, ne dokunsanız yeşerir."
+    },
+    "tobias": {
+      "name": "Tobias Okoro",
+      "trade": "Gemi ustası",
+      "note": "Boşta savrulan bumbayı çenesiyle durdurmuş. Sol üst.",
+      "hello": "Tekne iyi. Diş için aynısını söyleyemem.",
+      "bye": "Bende kalabilir mi? Gemi başı heykeline takacağım."
+    },
+    "celestine": {
+      "name": "Celestine Duval",
+      "trade": "Tiyatro şarkıcısı",
+      "note": "Yarın gala var. Üst ön dişlerde çay lekesi.",
+      "hello": "Ön sıra her şeyi görür, canım. Her şeyi.",
+      "bye": "Bravo! Seyirciye güneş gözlüğü gerekecek."
+    },
+    "dov": {
+      "name": "Dov Lindqvist",
+      "trade": "Saat tamircisi",
+      "note": "Sol üstte zonklama, geceleri artıyor. Diş eti şiş.",
+      "hello": "Tıkırdıyor. Dişim tıkırdıyor. Sabaha kadar sayıyorum.",
+      "bye": "Sessizlik. Ne güzel bir ses."
+    },
+    "zuzu": {
+      "name": "Zuzu Castellane",
+      "trade": "Tango öğretmeni",
+      "note": "Sağ alttaki dişini yıllar önce kaybetmiş. Geri istiyor.",
+      "hello": "Ritmi hiç kaybetmedim. Yalnızca bir diş kaybettim.",
+      "bye": "Takım tamam! Şimdi dans zamanı."
+    },
+    "sal": {
+      "name": "Sal Montero",
+      "trade": "Boksör",
+      "note": "Kırık bir ön diş, kötü bir azı ve bir boşluk. Uzun bir gece.",
+      "hello": "Siz bir de ötekini görün.",
+      "bye": "Şampiyon gülüşü. Bir dahaki maça dişliğimi takacağım."
+    },
+    "augusta": {
+      "name": "Başkan Augusta Bell",
+      "trade": "Limanın belediye başkanı",
+      "note": "On yıldır ertelediği her şey.",
+      "hello": "Bu kliniği ben açık tuttum. Şimdi neden tuttuğumu gösterin.",
+      "bye": "Her oya değdi. Işık açık kalıyor."
+    }
+  },
+  "walkin": {
+    "note": "Randevusu yok. Her dişi muayene edin.",
+    "0": {
+      "name": "Ines",
+      "trade": "Fener bekçisi",
+      "hello": "Işığınızı kendi fenerimden gördüm.",
+      "bye": "Artık ikimiz de parlıyoruz."
+    },
+    "1": {
+      "name": "Marek",
+      "trade": "Tramvay sürücüsü",
+      "hello": "Vardiyam bir saat sonra başlıyor. Deneyelim mi?",
+      "bye": "Tam tarifesinde."
+    },
+    "2": {
+      "name": "Lune",
+      "trade": "Sokak ressamı",
+      "hello": "Dişlerimi yalnızca boya tüplerini açmak için kullanıyorum.",
+      "bye": "Size bir diş resmi yapacağım."
+    },
+    "3": {
+      "name": "Hollis",
+      "trade": "Balıkçı",
+      "hello": "Ringa kokusunun kusuruna bakmayın.",
+      "bye": "Sabah tutulan balık kadar taze."
+    },
+    "4": {
+      "name": "Priya",
+      "trade": "Gemi doktoru",
+      "hello": "Doktordan berbat hasta olur. Benden söylemesi.",
+      "bye": "Elinize sağlık, meslektaşım."
+    },
+    "5": {
+      "name": "Anselm",
+      "trade": "Org akortçusu",
+      "hello": "İçeride bir şeyin akordu bozuk.",
+      "bye": "Yeniden uyum içinde."
+    },
+    "6": {
+      "name": "Nadia",
+      "trade": "Gece hemşiresi",
+      "hello": "Siz de mi uyanıksınız? Harika.",
+      "bye": "Bugün güzel uyuyacağım."
+    },
+    "7": {
+      "name": "Otto",
+      "trade": "Şekerci",
+      "hello": "Evet, biliyorum. Malı kendim yiyorum.",
+      "bye": "Yediğimden çoğunu satmaya çalışacağım."
+    }
+  }
+}
