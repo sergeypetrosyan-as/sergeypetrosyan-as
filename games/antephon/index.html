@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="ANTEPHON — a first-person horror game about a salt monastery that returns every sound you make, and some you have not made yet." />
+    <meta name="theme-color" content="#0b0607" />
+    <link rel="icon" href="./assets/favicon-nB3lYBkf.svg" type="image/svg+xml" />
+    <title>ANTEPHON — What You Hear Is Owed</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0607; overflow: hidden; }
+      #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+      #ui { position: fixed; inset: 0; }
+      #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; background: #0b0607; color: #a08e81; font: italic 20px/1.4 Georgia, serif; text-align: center; padding: 24px; z-index: 50; transition: opacity 1.2s; }
+      #loading.gone { opacity: 0; pointer-events: none; }
+      #loading .marks { display: flex; gap: 12px; } #loading .marks i { width: 5px; height: 34px; background: #a08e81; opacity: 0.14; transition: opacity 0.4s; } #loading .marks i.on { opacity: 1; } #loading .marks i:nth-child(4) { margin: 0 26px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CtJZ4eNA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-gVa0jFO6.css">
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1"></canvas>
+    <div id="ui"></div>
+    <div id="loading" role="status"><div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="loadtext">Lowering the lamp</div></div>
+  </body>
+</html>
