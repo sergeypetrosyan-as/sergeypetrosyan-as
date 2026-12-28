@@ -31,7 +31,7 @@ A game build empties and rewrites `games/<game>/`. The frontier and hub builds c
 ## 3. Check the result
 
 - `git status --short` should show new changes only in the outputs you built. The hub build may also rewrite the `games` section of `i18n/locales/hub/en.json`: that is intended, and means the other 14 languages need the same change.
-- On Windows, files that differ only in line endings are noise. `git diff --stat` shows whether content changed.
+- A one-line change should give a small diff: `git diff --stat`. Many changed files with no content difference mean CRLF crept in.
 - Open the built page (`pages-static` in `.claude/launch.json`), not just the dev server, and check the console.
 
 Report which outputs changed and anything you left stale.

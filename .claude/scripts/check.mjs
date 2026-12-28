@@ -8,13 +8,10 @@
  *   node .claude/scripts/check.mjs --bundles       also build to a temp folder and compare with the
  *                                                  committed bundle (what Pages actually serves)
  *   node .claude/scripts/check.mjs --no-tests | --list
- *
- * The "generated files" checks (design tokens, READMEs, frontier English) compare text byte for byte,
- * so they report every file as stale in a CRLF checkout. Here they run against an LF copy instead.
  */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { ROOT, affectsTypes, namespacesOf, packageOf, packages, pool, run, tail, testScript, typecheckTask, validateTask } from './lib.mjs';
 
 const args = process.argv.slice(2);
@@ -62,22 +59,10 @@ if (flag('--all')) {
 pkgs = [...new Set(pkgs)];
 namespaces = [...new Set(namespaces)];
 
-// ---- LF copy for the byte-for-byte checks
-let mirror;
 const temp = [];
 const makeTemp = (name) => { const d = mkdtempSync(join(tmpdir(), name)); temp.push(d); return d; };
 process.on('exit', () => { for (const d of temp) rmSync(d, { recursive: true, force: true }); });
-async function lfMirror() {
-  const dir = makeTemp('arcade-lf-');
-  const files = await git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'i18n', 'design', 'docs/arcade-90', 'assets/flags', 'README*.md', 'source/frontier-games/concepts.mjs', 'source/frontier-games/src/meta');
-  for (const f of new Set(files)) {
-    if (!existsSync(join(ROOT, f))) continue;
-    mkdirSync(dirname(join(dir, f)), { recursive: true });
-    writeFileSync(join(dir, f), readFileSync(join(ROOT, f), 'utf8').replaceAll('\r\n', '\n'));
-  }
-  return dir;
-}
-const inMirror = (name, script) => ({ name, exec: async () => run(process.execPath, [join(await mirror, script), '--check'], { cwd: await mirror }) });
+const generatedTask = (name, script) => ({ name, exec: () => run(process.execPath, [script, '--check']) });
 
 // ---- bundle freshness
 function listFiles(dir, prefix = '') {
@@ -120,14 +105,13 @@ if (!flag('--no-tests')) {
 }
 if (fullI18n) tasks.push({ name: 'i18n all namespaces', exec: () => run(process.execPath, ['i18n/scripts/validate.mjs']) });
 else if (namespaces.length) tasks.push(validateTask(namespaces));
-if (generated.tokens) tasks.push(inMirror('design tokens', 'design/19_mystical-western/build-tokens.mjs'));
-if (generated.readmes) tasks.push(inMirror('READMEs', 'i18n/scripts/readmes.mjs'));
-if (generated.frontier) tasks.push(inMirror('frontier English', 'i18n/scripts/sync-frontier.mjs'));
+if (generated.tokens) tasks.push(generatedTask('design tokens', 'design/19_mystical-western/build-tokens.mjs'));
+if (generated.readmes) tasks.push(generatedTask('READMEs', 'i18n/scripts/readmes.mjs'));
+if (generated.frontier) tasks.push(generatedTask('frontier English', 'i18n/scripts/sync-frontier.mjs'));
 if (flag('--bundles')) tasks.push(...pkgs.map(bundleTask));
 
 if (!tasks.length) { console.log('Nothing to check.'); process.exit(0); }
 if (flag('--list')) { for (const t of tasks) console.log(`${t.skip ? 'skip' : 'run '}  ${t.name}${t.skip ? ` (${t.skip})` : ''}`); process.exit(0); }
-if (Object.values(generated).some(Boolean)) mirror = lfMirror();
 
 const results = await pool(tasks.map((t) => async () => {
   if (t.skip) { console.log(`SKIP  ${t.name}: ${t.skip}`); return { ...t, code: 0 }; }

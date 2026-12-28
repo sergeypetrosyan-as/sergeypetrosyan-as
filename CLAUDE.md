@@ -31,7 +31,7 @@ A Stop hook already typechecks and validates what you edited with Edit or Write.
 
 ## Gotchas
 
-- **CRLF.** On Windows checkouts, `build-tokens.mjs --check`, `readmes.mjs --check` and `sync-frontier.mjs --check` report everything as stale because they compare bytes. That is not drift: `check.mjs` runs them on an LF copy. Don't "fix" it by regenerating.
+- **Line endings are LF everywhere** (`.gitattributes`). The generated-file checks compare bytes and CRLF sources corrupt built HTML, so scripts must write `\n`. If a check reports *every* file as stale, look for an old CRLF checkout: `git ls-files --eol`.
 - **Fifteen languages.** Any user-visible string needs a key in all 15 locale files, or CI fails.
 - **Ports collide.** `strictPort` is on, and 5210, 5220 and 5230 are each shared by several packages. If a dev server won't start, look for another one before changing the port.
 - **Pages runs Jekyll** (there is no `.nojekyll`). Files and folders whose name starts with `_` are not served, and Liquid tags in any `.md` file can break the site build.

@@ -1,0 +1,11 @@
+# LF everywhere, on every platform. The generators and their --check modes compare files byte for
+# byte, and Vite writes mixed line endings into built HTML when its source has CRLF.
+* text=auto eol=lf
+
+# Never convert these, whatever their content looks like.
+*.gif   binary
+*.jpg   binary
+*.png   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
