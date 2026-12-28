@@ -1,5 +1,73 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "enabledPlugins": {
     "web-engines@awesome-gamedev-agent-skills": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node .claude/scripts/check.mjs *)",
+      "PowerShell(node .claude/scripts/check.mjs *)",
+      "Bash(node i18n/scripts/validate.mjs)",
+      "PowerShell(node i18n/scripts/validate.mjs)",
+      "Bash(node i18n/scripts/validate.mjs --ns *)",
+      "PowerShell(node i18n/scripts/validate.mjs --ns *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)",
+      "Bash(git reset --hard *)",
+      "PowerShell(git reset --hard *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.p12)",
+      "Read(*.pfx)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-generated.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/check-touched.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/check-touched.mjs"],
+            "timeout": 180,
+            "statusMessage": "Checking edited packages"
+          }
+        ]
+      }
+    ]
   }
 }

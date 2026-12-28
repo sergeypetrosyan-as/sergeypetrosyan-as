@@ -119,6 +119,28 @@
         "dev"
       ],
       "port": 5250
+    },
+    {
+      "name": "molar-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/molar-moon",
+        "run",
+        "dev"
+      ],
+      "port": 5260
+    },
+    {
+      "name": "antephon-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/antephon",
+        "run",
+        "dev"
+      ],
+      "port": 5270
     }
   ]
 }
