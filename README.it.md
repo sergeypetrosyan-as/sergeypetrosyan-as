@@ -27,7 +27,7 @@
 ![Ingegneria UI/UX](https://img.shields.io/badge/Ingegneria%20UI%2FUX-150607?style=flat-square)
 ![Prestazioni](https://img.shields.io/badge/Prestazioni-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Entra nel MYSTICAL WESTERN ARCADE: tutti e dieci i giochi per browser" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Entra nel MYSTICAL WESTERN ARCADE: tutti e quindici i giochi per browser" width="380" /></a>
 
 [Chi sono](#chi-sono) · [La sala giochi](#la-sala-giochi) · [Di cosa mi occupo](#di-cosa-mi-occupo) · [Stack tecnologico](#stack-tecnologico) · [Principi](#principi-di-ingegneria) · [Lavoro](#lavoro)
 
@@ -53,7 +53,7 @@ Tratto la chiarezza come una funzionalità: codice che si legge senza fatica, co
 
 ## La sala giochi
 
-Dieci giochi per browser, ognuno costruito da zero. Scegli una carta per giocare: girano tutti nel browser, senza installare nulla. L’intera collezione si trova su **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, e altri novanta piccoli giochi (tempismo, deduzione, rompicapi, pianificazione, simulazione, esplorazione, azione, memoria, duelli e mestieri) sono raccolti nel suo **[Catalogo dell’Osservatorio](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
+Sedici giochi per browser, ognuno costruito da zero. Scegli una carta per giocare: girano tutti nel browser, senza installare nulla. L’intera collezione si trova su **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, e altri novanta piccoli giochi (tempismo, deduzione, rompicapi, pianificazione, simulazione, esplorazione, azione, memoria, duelli e mestieri) sono raccolti nel suo **[Catalogo dell’Osservatorio](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="Gioca a UNFALL — carta XII, L’Appeso: una lente scolpita sopra un ponte spezzato rimette al suo posto l’asse caduta mentre Ilo cammina con la sua lanterna" width="168" /></a>
@@ -66,6 +66,12 @@ Dieci giochi per browser, ognuno costruito da zero. Scegli una carta per giocare
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="Gioca a BLACKOUT PROTOCOL — carta IX, L’Eremita: il cono rosso della lanterna di una guardia spazza una planimetria mentre l’agente aspetta dietro una cassa" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="Gioca a VOID SURVIVOR — carta XIX, Il Sole: anelli di segni rossi dello sciame circondano il sopravvissuto all’interno di un Campo Baluardo scolpito" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="Gioca a MYSTICAL WESTERN JUMP: CYBERWORLD — carta 0, Il Matto: Vee salta da una sporgenza di adobe fino a una stella stampata" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="Gioca a TIDEWRIT — carta XIV, La Temperanza: case su palafitte si alzano sul fango bagnato con la bassa marea mentre una donna con una lanterna passa accanto a un'asta di marea a strisce sotto la luna" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="Gioca a SKYHINGE — carta XX, Il Giudizio: una campana oscilla in una torre il cui orologio tiene la lancetta sulle dodici, mentre un campanaro osserva un sole rosso bloccato a metà sotto l'orizzonte" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="Gioca a BRIMSTONE CAUCUS — carta XI, la Giustizia: le sagome di due candidati si fronteggiano sotto una luna di sangue mentre una bilancia storta pesa una scheda elettorale contro una manciata di monete" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="Gioca a CANCER CURE 3D — carta II, la Papessa: tra due colonne di DNA, una lente cerchiata regge una singola cellula dal nucleo scuro e irregolare sotto una stella a otto punte, circondata da piccole cellule immunitarie pallide" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="Gioca a MOLAR MOON — carta VIII, la Forza: sotto la luna piena, un leone dalla criniera intagliata tiene le fauci spalancate davanti allo specchietto di un dentista, con un dente che brilla" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="Gioca ad ANTEPHON — carta V, Lo Ierofante: un colpo si propaga ad anelli da una donna con una lampada in una navata di sale, dove una campana si regge su quattro lunghe braccia" width="168" /></a>
 </p>
 
 ### UNFALL — un gioco con una lente del tempo
@@ -300,6 +306,146 @@ Dieci giochi per browser, ognuno costruito da zero. Scegli una carta per giocare
 | `Shift` | Scattare |
 | `E` | Leggere un terminale |
 | `Esc` · `R` | Pausa · Checkpoint |
+
+</details>
+
+### TIDEWRIT
+
+*Il libro mastro della Lunga Bassa Marea*
+
+**[Gioca a TIDEWRIT](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [Codice sorgente](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un open world in 3D dove la marea è l'orologio, la mappa e il denaro. Rastrella il sale e taglia le alghe finché il mare è basso, commercia fra quattro mercati che l'alta marea tiene separati, prendi in prestito in buoni fluttuanti o emetti cambiali a tuo nome — poi scopri chi ha manovrato le paratoie della Chiusa contro le File Basse.
+
+| Input | Azione |
+|---|---|
+| `W` `A` `S` `D` | Cammina / naviga |
+| Mouse | Guarda |
+| `E` | Usa, parla; tieni premuto per rastrellare |
+| `F` | Sali sul pattino da fango |
+| `Tab` | Libro mastro e almanacco |
+| `Esc` | Pausa |
+
+</details>
+
+### SKYHINGE
+
+*Le campane del Crepuscolo Fermo*
+
+**[Gioca a SKYHINGE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [Codice sorgente](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un gioco di carte che si gioca su un orologio. Appendi campane a un quadrante condiviso di dodici ore; a ogni turno la Lancetta avanza di un'ora e ciò che vi è appeso rintocca, trascinando un cielo bloccato al crepuscolo verso l'Alba o più a fondo nella notte. Le campane pesanti vanno appese molto più avanti, quelle leggere suonano subito. Cinque fonderie, 45 carte, una campagna di otto notti e una sfida giornaliera.
+
+| Input | Azione |
+|---|---|
+| Clic · Trascina | Prendi una carta, appendila a un'ora accesa |
+| Clic destro | Esamina una carta o una campana |
+| `1–6` | Seleziona una carta |
+| Spazio | Lascia avanzare la Lancetta |
+| `R` | Rifondi |
+| `Esc` | Pausa |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*I voti si esprimono col sangue*
+
+**[Gioca a BRIMSTONE CAUCUS](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [Codice sorgente](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un picchiaduro cinematografico in 3D. Nel territorio maledetto di Perdition Flats ogni elezione si decide con un combattimento rituale. Otto candidati immaginari — un governatore perpetuo, un magnate dalle mani d’oro, un predicatore populista e altri cinque — ciascuno con serie di colpi leggeri e pesanti, parate, launcher, mosse speciali, mosse finali e un’arringa conclusiva. Una campagna in sette dibattiti, una modalità versus per due sulla stessa tastiera e una sala prove.
+
+| Input | Azione |
+|---|---|
+| `W` `A` `S` `D` | Muoviti e passo laterale |
+| `J` `K` | Attacco leggero e pesante |
+| `L` `U` | Mossa speciale e mossa finale |
+| `I` | Presa |
+| `Shift` · Spazio | Parata e schivata |
+| `Esc` | Pausa |
+
+</details>
+
+### CANCER CURE 3D
+
+*La battaglia dentro il corpo umano*
+
+**[Gioca a CANCER CURE 3D](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [Codice sorgente](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un viaggio educativo in 3D all’interno del corpo umano. Sette missioni guidate mostrano che cos’è il cancro, come crescono un tumore e il suo microambiente e come agiscono l’immunoterapia, la terapia mirata, la chemioterapia, la radioterapia e la medicina personalizzata, con verifiche delle conoscenze e obiettivi lungo il percorso. Visualizzazione educativa, non un consiglio medico.
+
+| Input | Azione |
+|---|---|
+| Trascina | Ruota la visuale |
+| Rotellina | Ingrandisci / riduci |
+| `W` `A` `S` `D` | Muoviti |
+| Clic | Esamina una cellula o una molecola |
+| `Esc` | Pausa |
+
+</details>
+
+### MOLAR MOON
+
+*Dentista di notte*
+
+**[Gioca a MOLAR MOON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [Codice sorgente](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un simulatore di dentista in 3D tutto da maneggiare, ambientato nell’ultimo studio aperto dopo il tramonto. Esamina ogni bocca con la sonda, poi togli il tartaro, lucida, trapana, ottura, estrai, sbianca e inserisci impianti con quindici strumenti, ognuno con un funzionamento diverso. Cura dodici vicini e infiniti pazienti senza appuntamento, compra attrezzature e apri nuove stanze.
+
+| Input | Azione |
+|---|---|
+| Tieni premuto | Usa lo strumento |
+| Trascina | Ruota la visuale |
+| Rotellina | Ingrandisci / riduci |
+| `1–0` | Scegli uno strumento |
+| `H` | Mostra il prossimo passo |
+| `Esc` | Pausa |
+
+</details>
+
+### ANTEPHON
+
+*Ciò che senti è dovuto*
+
+**[Gioca ad ANTEPHON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [Codice sorgente](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Come si gioca · Comandi</b></summary>
+<br/>
+
+Un gioco horror in prima persona in un monastero di sale che restituisce ogni suono che fai, nello stesso punto, quattordici secondi dopo. I tuoi echi aprono porte e sviano ciò che si aggira nelle gallerie. Poi il sale comincia a restituire suoni che non hai ancora fatto. Tre finali, uno dei quali nascosto.
+
+Nuovo e ancora in sviluppo: solo in inglese e non ancora presente nella pagina dell’arcade. Richiede un browser desktop, tastiera e mouse. Usa le cuffie.
+
+| Input | Azione |
+|---|---|
+| `W` `A` `S` `D` | Muoviti |
+| Mouse | Guarda |
+| Clic sinistro | Battere con il martello |
+| Tenere premuto il clic destro | Tapparsi le orecchie |
+| `E` | Usare, leggere |
+| `C` · `Shift` | Muoversi in silenzio · Correre |
+| `Esc` | Pausa |
 
 </details>
 

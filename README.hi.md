@@ -27,7 +27,7 @@
 ![UI/UX इंजीनियरिंग](https://img.shields.io/badge/UI%2FUX%20%E0%A4%87%E0%A4%82%E0%A4%9C%E0%A5%80%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%A4%82%E0%A4%97-150607?style=flat-square)
 ![परफ़ॉर्मेंस](https://img.shields.io/badge/%E0%A4%AA%E0%A4%B0%E0%A4%AB%E0%A4%BC%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%B8-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE में प्रवेश करें: सभी दस ब्राउज़र गेम" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE में प्रवेश करें: सभी पंद्रह ब्राउज़र गेम" width="380" /></a>
 
 [मेरे बारे में](#मेरे-बारे-में) · [आर्केड](#आर्केड) · [मैं क्या करता हूँ](#मैं-क्या-करता-हूँ) · [टेक स्टैक](#टेक-स्टैक) · [सिद्धांत](#इंजीनियरिंग-सिद्धांत) · [काम](#काम)
 
@@ -53,7 +53,7 @@
 
 ## आर्केड
 
-दस ब्राउज़र गेम, हर एक शून्य से बनाया गया। खेलने के लिए कोई कार्ड चुनें — सब ब्राउज़र में चलते हैं, कुछ इंस्टॉल नहीं करना पड़ता। पूरा संग्रह **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** पर है, और नब्बे और छोटे गेम (टाइमिंग, तर्क, पहेलियाँ, योजना, सिमुलेशन, खोज, एक्शन, स्मृति, द्वंद्व और शिल्प) उसके **[वेधशाला कैटलॉग](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** में हैं।
+सोलह ब्राउज़र गेम, हर एक शून्य से बनाया गया। खेलने के लिए कोई कार्ड चुनें — सब ब्राउज़र में चलते हैं, कुछ इंस्टॉल नहीं करना पड़ता। पूरा संग्रह **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** पर है, और नब्बे और छोटे गेम (टाइमिंग, तर्क, पहेलियाँ, योजना, सिमुलेशन, खोज, एक्शन, स्मृति, द्वंद्व और शिल्प) उसके **[वेधशाला कैटलॉग](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** में हैं।
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="UNFALL खेलें — कार्ड XII, लटका हुआ आदमी: टूटे पुल के ऊपर एक नक़्क़ाशीदार लेंस गिरे हुए तख़्ते को वापस उसकी जगह उठा देता है, जबकि Ilo अपनी लालटेन लिए चलती है" width="168" /></a>
@@ -66,6 +66,12 @@
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="BLACKOUT PROTOCOL खेलें — कार्ड IX, संन्यासी: एक गार्ड की लालटेन का लाल प्रकाश-शंकु फ़्लोर प्लान पर घूमता है, जबकि एजेंट एक क्रेट के पीछे इंतज़ार करता है" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="VOID SURVIVOR खेलें — कार्ड XIX, सूर्य: नक़्क़ाशीदार बुलवार्क फ़ील्ड के भीतर खड़े उत्तरजीवी के चारों ओर लाल झुंड-चिह्नों के घेरे घूमते हैं" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="MYSTICAL WESTERN JUMP: CYBERWORLD खेलें — कार्ड 0, मूर्ख: Vee कच्ची ईंटों के एक छज्जे से उछलकर ठप्पे वाले तारे तक पहुँचती है" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="TIDEWRIT खेलें — कार्ड XIV, टेम्परेंस: भाटे के समय गीली कीचड़ के ऊपर खंभों पर बने घर खड़े हैं, और लालटेन लिए एक महिला चाँद के नीचे धारीदार ज्वार-खंभे के पास से गुज़रती है" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="SKYHINGE खेलें — कार्ड XX, जजमेंट: एक मीनार में घंटी झूल रही है जिसकी घड़ी की सुई बारह पर थमी है, और एक घंटी बजाने वाला क्षितिज के नीचे आधे अटके लाल सूरज को देख रहा है" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="BRIMSTONE CAUCUS खेलें — कार्ड XI, न्याय: रक्तिम चाँद के नीचे दो उम्मीदवारों की छायाकृतियाँ आमने-सामने खड़ी हैं, जबकि एक टेढ़ा तराज़ू एक मतपत्र को मुट्ठी भर सिक्कों के मुक़ाबले तौल रहा है" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="CANCER CURE 3D खेलें — कार्ड II, महापुजारिन: DNA के दो स्तंभों के बीच एक छल्लेदार लेंस आठ-नोक वाले तारे के नीचे गहरे, अनियमित केंद्रक वाली एक कोशिका को थामे है, जिसे छोटी, फीकी प्रतिरक्षा कोशिकाएँ घेरे हुए हैं" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="MOLAR MOON खेलें — कार्ड VIII, शक्ति: पूरे चाँद के नीचे तराशी हुई अयाल वाला एक शेर डेंटिस्ट के शीशे के सामने अपने जबड़े पूरे खोले हुए है, और उसका एक दाँत चमक रहा है" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="ANTEPHON खेलें — कार्ड V, धर्मगुरु: लैंप लिए एक स्त्री से दस्तक की आवाज़ छल्लों में नमक के गलियारे में फैलती है, जहाँ एक घंटा चार लंबी बाँहों पर खड़ा है" width="168" /></a>
 </p>
 
 ### UNFALL — समय-लेंस गेम
@@ -300,6 +306,146 @@
 | `Shift` | तेज़ दौड़ें |
 | `E` | टर्मिनल पढ़ें |
 | `Esc` · `R` | रोकें · चेकपॉइंट |
+
+</details>
+
+### TIDEWRIT
+
+*लंबे भाटे का बहीखाता*
+
+**[TIDEWRIT खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [सोर्स कोड](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+एक 3D ओपन वर्ल्ड, जहाँ ज्वार ही घड़ी है, नक्शा है और पैसा भी। समुद्र उतरा हो तब नमक बटोरें और समुद्री घास काटें, ज्वार से अलग हुए चार बाज़ारों के बीच व्यापार करें, तैरती हुंडियों में उधार लें या अपने नाम से रुक्के जारी करें — फिर पता लगाएँ कि बाँध के फाटकों को निचली कतारों के ख़िलाफ़ कौन मोड़ता रहा है।
+
+| इनपुट | क्रिया |
+|---|---|
+| `W` `A` `S` `D` | चलें / नाव चलाएँ |
+| माउस | देखें |
+| `E` | इस्तेमाल करें, बात करें; बटोरने के लिए दबाए रखें |
+| `F` | कीचड़-स्केट पर चढ़ें |
+| `Tab` | बहीखाता और पंचांग |
+| `Esc` | रोकें |
+
+</details>
+
+### SKYHINGE
+
+*थमी हुई साँझ की घंटियाँ*
+
+**[SKYHINGE खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [सोर्स कोड](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+घड़ी पर खेला जाने वाला कार्ड गेम। साझा बारह-घंटे के डायल पर घंटियाँ टाँगें; हर टर्न में सुई एक घंटा आगे बढ़ती है और वहाँ जो टँगा हो वह बजता है, साँझ में अटके आसमान को भोर की ओर या रात में और गहरे खींचता है। भारी घंटियाँ बहुत आगे टाँगनी पड़ती हैं, हल्की तुरंत बजती हैं। पाँच ढलाईघर, 45 कार्ड, आठ रातों का कैंपेन और रोज़ का चैलेंज।
+
+| इनपुट | क्रिया |
+|---|---|
+| क्लिक · ड्रैग | कार्ड चुनें, जलते घंटे पर टाँगें |
+| राइट-क्लिक | कार्ड या घंटी देखें |
+| `1–6` | कार्ड चुनें |
+| स्पेस | सुई को आगे बढ़ने दें |
+| `R` | फिर से ढालें |
+| `Esc` | रोकें |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*वोट ख़ून से डाले जाते हैं*
+
+**[BRIMSTONE CAUCUS खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [सोर्स कोड](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+एक सिनेमाई 3D फ़ाइटिंग गेम। Perdition Flats के शापित इलाक़े में हर चुनाव का फ़ैसला अनुष्ठानिक द्वंद्व से होता है। आठ काल्पनिक उम्मीदवार — एक सदाबहार गवर्नर, सोने के हाथों वाला धनकुबेर, एक लोकलुभावन उपदेशक और पाँच अन्य — हर एक के पास हल्के और भारी वारों की कड़ियाँ, पैरी, लॉन्चर, स्पेशल, अल्टीमेट और एक समापन दलील है। सात बहसों का चुनाव अभियान, एक ही कीबोर्ड पर दो खिलाड़ियों का वर्सस मोड और एक रिहर्सल रूम।
+
+| इनपुट | क्रिया |
+|---|---|
+| `W` `A` `S` `D` | चलें और बगल में हटें |
+| `J` `K` | हल्का और भारी हमला |
+| `L` `U` | स्पेशल और अल्टीमेट |
+| `I` | पकड़ |
+| `Shift` · स्पेस | ब्लॉक और डॉज |
+| `Esc` | पॉज़ |
+
+</details>
+
+### CANCER CURE 3D
+
+*मानव शरीर के भीतर की लड़ाई*
+
+**[CANCER CURE 3D खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [सोर्स कोड](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+मानव शरीर के भीतर की एक शैक्षिक 3D यात्रा। सात निर्देशित मिशन दिखाते हैं कि कैंसर क्या है, ट्यूमर और उसका सूक्ष्म-परिवेश कैसे बढ़ते हैं, और इम्यूनोथेरेपी, टार्गेटेड थेरेपी, कीमोथेरेपी, रेडियोथेरेपी और व्यक्तिगत चिकित्सा कैसे काम करती हैं — साथ में ज्ञान-जाँच और उपलब्धियाँ। यह शैक्षिक दृश्य-प्रस्तुति है, चिकित्सा सलाह नहीं।
+
+| इनपुट | क्रिया |
+|---|---|
+| ड्रैग | कैमरा घुमाएँ |
+| व्हील | ज़ूम |
+| `W` `A` `S` `D` | चलें |
+| क्लिक | किसी कोशिका या अणु को देखें |
+| `Esc` | पॉज़ |
+
+</details>
+
+### MOLAR MOON
+
+*देर रात का डेंटिस्ट*
+
+**[MOLAR MOON खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [सोर्स कोड](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+अँधेरा होने के बाद खुले आख़िरी क्लिनिक में अपने हाथों से खेलने वाला 3D डेंटिस्ट सिमुलेटर। हर मुँह को प्रोब से जाँचें, फिर पंद्रह औज़ारों से स्केलिंग, पॉलिश, ड्रिलिंग, फ़िलिंग और वाइटनिंग करें, दाँत निकालें और इम्प्लांट लगाएँ — हर औज़ार अलग ढंग से चलता है। बारह पड़ोसियों और बिना अपॉइंटमेंट आने वाले अनगिनत मरीज़ों का इलाज करें, उपकरण ख़रीदें और नए कमरे खोलें।
+
+| इनपुट | क्रिया |
+|---|---|
+| दबाए रखें | औज़ार चलाएँ |
+| ड्रैग | दृश्य घुमाएँ |
+| व्हील | ज़ूम |
+| `1–0` | औज़ार चुनें |
+| `H` | अगला कदम दिखाएँ |
+| `Esc` | पॉज़ |
+
+</details>
+
+### ANTEPHON
+
+*जो सुना, वह उधार है*
+
+**[ANTEPHON खेलें](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [सोर्स कोड](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>कैसे खेलें · नियंत्रण</b></summary>
+<br/>
+
+नमक के एक मठ में सेट फ़र्स्ट-पर्सन हॉरर गेम, जो आपकी हर आवाज़ को चौदह सेकंड बाद उसी जगह लौटा देता है। आपकी गूँज दरवाज़े खोलती है और गलियारों में भटकती चीज़ को भरमाती है। फिर नमक वे आवाज़ें लौटाने लगता है जो आपने अभी की ही नहीं। तीन अंत, जिनमें से एक छिपा हुआ है।
+
+नया गेम, अभी बन रहा है: केवल अंग्रेज़ी में, और अभी आर्केड पेज पर नहीं है। डेस्कटॉप ब्राउज़र, कीबोर्ड और माउस चाहिए। हेडफ़ोन लगाकर खेलें।
+
+| इनपुट | क्रिया |
+|---|---|
+| `W` `A` `S` `D` | चलें |
+| माउस | देखें |
+| बायाँ क्लिक | हथौड़े से दस्तक दें |
+| दायाँ क्लिक दबाए रखें | कान बंद करें |
+| `E` | इस्तेमाल करें, पढ़ें |
+| `C` · `Shift` | चुपचाप चलें · दौड़ें |
+| `Esc` | रोकें |
 
 </details>
 

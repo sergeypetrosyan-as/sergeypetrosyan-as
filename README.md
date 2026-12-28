@@ -27,7 +27,7 @@
 ![UI/UX Engineering](https://img.shields.io/badge/UI%2FUX%20Engineering-150607?style=flat-square)
 ![Performance](https://img.shields.io/badge/Performance-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Enter the MYSTICAL WESTERN ARCADE: all ten browser games" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Enter the MYSTICAL WESTERN ARCADE: all fifteen browser games" width="380" /></a>
 
 [About](#about) · [The Arcade](#the-arcade) · [What I Do](#what-i-do) · [Tech Stack](#tech-stack) · [Principles](#engineering-principles) · [Work](#work)
 
@@ -53,7 +53,7 @@ I treat clarity as a feature: code that reads plainly, boundaries that are obvio
 
 ## The Arcade
 
-Ten browser games, each built from scratch. Pick a card to play — every one runs in the browser, no install. The whole collection lives at **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, and ninety more small games (timing, deduction, puzzles, planning, simulation, exploration, action, memory, duels and craft) are in its **[Observatory Catalog](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
+Sixteen browser games, each built from scratch. Pick a card to play — every one runs in the browser, no install. The whole collection lives at **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, and ninety more small games (timing, deduction, puzzles, planning, simulation, exploration, action, memory, duels and craft) are in its **[Observatory Catalog](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="Play UNFALL — card XII, The Hanged Man: a carved lens over a broken bridge lifts the fallen plank back into place while Ilo walks with her lantern" width="168" /></a>
@@ -66,6 +66,12 @@ Ten browser games, each built from scratch. Pick a card to play — every one ru
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="Play BLACKOUT PROTOCOL — card IX, The Hermit: a guard's red lantern cone sweeps a floor plan while the operative waits behind a crate" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="Play VOID SURVIVOR — card XIX, The Sun: rings of red swarm marks circle the survivor inside a carved Bulwark Field" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="Play MYSTICAL WESTERN JUMP: CYBERWORLD — card 0, The Fool: Vee hops from an adobe ledge up to a stamped star" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="Play TIDEWRIT — card XIV, Temperance: stilt houses stand over the wet mud at low water while a woman with a lantern walks past a banded tide pole under the moon" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="Play SKYHINGE — card XX, Judgement: a bell swings in a tower whose clock holds its hand at twelve, while a ringer watches a red sun stuck half under the horizon" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="Play BRIMSTONE CAUCUS — card XI, Justice: two silhouetted candidates square up under a blood moon while a crooked pair of scales weighs a ballot against a handful of coin" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="Play CANCER CURE 3D — card II, The High Priestess: between two pillars of DNA a ringed lens holds a single cell with a dark, irregular nucleus under an eight-pointed star, circled by small pale immune cells" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="Play MOLAR MOON — card VIII, Strength: a lion with a carved mane holds its jaws wide open for a dentist's mirror, one tooth gleaming, under a full moon" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="Play ANTEPHON — card V, The Hierophant: a knock spreads in rings from a woman with a lamp through a salt nave, where a bell stands on four long arms" width="168" /></a>
 </p>
 
 ### UNFALL — a time-lens game
@@ -300,6 +306,146 @@ Ten browser games, each built from scratch. Pick a card to play — every one ru
 | `Shift` | Sprint |
 | `E` | Read a terminal |
 | `Esc` · `R` | Pause · Checkpoint |
+
+</details>
+
+### TIDEWRIT
+
+*Ledger of the Long Ebb*
+
+**[Play TIDEWRIT](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [Source code](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+A 3D open world where the tide is the clock, the map and the money. Rake salt and cut kelp while the sea is out, trade between four markets the flood keeps apart, borrow in floating scrip or issue notes in your own name — then find out who has been setting the Weir gates against the Low Rows.
+
+| Input | Action |
+|---|---|
+| `W` `A` `S` `D` | Walk / sail |
+| Mouse | Look |
+| `E` | Use, talk; hold to rake |
+| `F` | Board the mudskate |
+| `Tab` | Ledger and almanac |
+| `Esc` | Pause |
+
+</details>
+
+### SKYHINGE
+
+*Bells of the Stalled Dusk*
+
+**[Play SKYHINGE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [Source code](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+A card game played on a clock. Hang bells on a shared twelve-hour dial; each turn the Hand moves one hour and whatever hangs there strikes, pulling a sky stuck at dusk toward Dawn or deeper into night. Heavy bells must hang far ahead, light ones strike now. Five foundries, 45 cards, an eight-night campaign and a daily challenge.
+
+| Input | Action |
+|---|---|
+| Click · Drag | Pick a card, hang it on a lit hour |
+| Right-click | Inspect a card or bell |
+| `1–6` | Select a card |
+| `Space` | Let the Hand move |
+| `R` | Recast |
+| `Esc` | Pause |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*Ballots Are Cast in Blood*
+
+**[Play BRIMSTONE CAUCUS](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [Source code](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+A cinematic 3D fighting game. In the cursed territory of Perdition Flats every election is settled by ritual combat. Eight fictional candidates — a perpetual governor, a golden-handed tycoon, a populist preacher and five more — with light and heavy strings, parries, launchers, specials, ultimates and a closing argument each. A seven-debate campaign, versus for two on one keyboard, and a rehearsal room.
+
+| Input | Action |
+|---|---|
+| `W` `A` `S` `D` | Move and sidestep |
+| `J` `K` | Light and heavy attack |
+| `L` `U` | Special and ultimate |
+| `I` | Grab |
+| `Shift` `Space` | Block and dodge |
+| `Esc` | Pause |
+
+</details>
+
+### CANCER CURE 3D
+
+*The Battle Inside the Human Body*
+
+**[Play CANCER CURE 3D](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [Source code](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+An educational 3D journey inside the human body. Seven guided missions show what cancer is, how a tumour and its microenvironment grow, and how immunotherapy, targeted therapy, chemotherapy, radiotherapy and personalised medicine work, with knowledge checks and achievements along the way. Educational visualisation, not medical advice.
+
+| Input | Action |
+|---|---|
+| Drag | Orbit the camera |
+| Wheel | Zoom |
+| `W` `A` `S` `D` | Move |
+| Click | Inspect a cell or molecule |
+| `Esc` | Pause |
+
+</details>
+
+### MOLAR MOON
+
+*The Late Dentist*
+
+**[Play MOLAR MOON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [Source code](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+A hands-on 3D dentist simulator set in the last clinic open after dark. Examine each mouth with a probe, then scale, polish, drill, fill, extract, whiten and place implants with fifteen instruments that each work differently. Treat twelve neighbours and endless walk-ins, buy equipment and open new rooms.
+
+| Input | Action |
+|---|---|
+| Hold | Use the instrument |
+| Drag | Turn the view |
+| Wheel | Zoom |
+| `1–0` | Pick an instrument |
+| `H` | Show the next step |
+| `Esc` | Pause |
+
+</details>
+
+### ANTEPHON
+
+*What You Hear Is Owed*
+
+**[Play ANTEPHON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [Source code](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>How it plays · Controls</b></summary>
+<br/>
+
+A first-person horror game in a salt monastery that gives back every sound you make, in the same place, fourteen seconds later. Your echoes open doors and lead the thing in the galleries astray. Then the salt starts to return sounds you have not made yet. Three endings, one of them hidden.
+
+New and still in progress: English only, not on the hub page yet. Needs a desktop browser with a keyboard and mouse. Wear headphones.
+
+| Input | Action |
+|---|---|
+| `W` `A` `S` `D` | Move |
+| Mouse | Look |
+| Left click | Knock with the hammer |
+| Hold right click | Stop your ears |
+| `E` | Use, read |
+| `C` · `Shift` | Go quietly · Run |
+| `Esc` | Pause |
 
 </details>
 

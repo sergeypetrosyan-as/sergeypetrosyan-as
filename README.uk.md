@@ -27,7 +27,7 @@
 ![Інженерія UI/UX](https://img.shields.io/badge/%D0%86%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D1%96%D1%8F%20UI%2FUX-150607?style=flat-square)
 ![Продуктивність](https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%96%D1%81%D1%82%D1%8C-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Увійти до MYSTICAL WESTERN ARCADE: усі десять браузерних ігор" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="Увійти до MYSTICAL WESTERN ARCADE: усі п'ятнадцять браузерних ігор" width="380" /></a>
 
 [Про мене](#про-мене) · [Аркада](#аркада) · [Чим я займаюся](#чим-я-займаюся) · [Технологічний стек](#технологічний-стек) · [Принципи](#інженерні-принципи) · [Робота](#робота)
 
@@ -53,7 +53,7 @@
 
 ## Аркада
 
-Десять браузерних ігор, кожну написано з нуля. Оберіть карту й грайте — усі вони запускаються просто в браузері, без встановлення. Уся колекція зібрана в **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, а ще дев'яносто невеликих ігор (на реакцію, дедукцію, головоломки, планування, симуляцію, дослідження, екшен, пам'ять, дуелі та ремесло) чекають у її **[Каталозі Обсерваторії](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
+Шістнадцять браузерних ігор, кожну написано з нуля. Оберіть карту й грайте — усі вони запускаються просто в браузері, без встановлення. Уся колекція зібрана в **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**, а ще дев'яносто невеликих ігор (на реакцію, дедукцію, головоломки, планування, симуляцію, дослідження, екшен, пам'ять, дуелі та ремесло) чекають у її **[Каталозі Обсерваторії](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)**.
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="Грати в UNFALL — карта XII, Повішений: різьблена лінза над зруйнованим мостом повертає впалу дошку на місце, поки Ilo йде зі своїм ліхтарем" width="168" /></a>
@@ -66,6 +66,12 @@
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="Грати в BLACKOUT PROTOCOL — карта IX, Відлюдник: червоний конус світла від ліхтаря охоронця ковзає планом поверху, а оперативник вичікує за ящиком" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="Грати в VOID SURVIVOR — карта XIX, Сонце: кільця червоних позначок рою кружляють довкола вцілілого всередині різьбленого Поля-заслону" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="Грати в MYSTICAL WESTERN JUMP: CYBERWORLD — карта 0, Блазень: Vee стрибає з глинобитного виступу до відтиснутої зірки" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="Грати в TIDEWRIT — карта XIV, Поміркованість: будинки на палях стоять над мокрим мулом під час відпливу, а жінка з ліхтарем проходить під місяцем повз смугасту припливну віху" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="Грати в SKYHINGE — карта XX, Суд: у вежі гойдається дзвін, стрілка її годинника завмерла на дванадцятій, а дзвонар дивиться на червоне сонце, що застрягло наполовину за обрієм" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="Грати в BRIMSTONE CAUCUS — карта XI, Справедливість: силуети двох кандидатів сходяться під кривавим місяцем, а криві терези зважують бюлетень проти жмені монет" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="Грати в CANCER CURE 3D — карта II, Верховна Жриця: між двома колонами ДНК лінза в кільці тримає під восьмикутною зіркою одну клітину з темним нерівним ядром, оточену маленькими блідими імунними клітинами" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="Грати в MOLAR MOON — карта VIII, Сила: лев із різьбленою гривою широко роззявляє пащу перед дзеркальцем дантиста, один зуб виблискує під повним місяцем" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="Грати в ANTEPHON — карта V, Ієрофант: стукіт колами розходиться від жінки з лампою соляною навою, де на чотирьох довгих руках стоїть дзвін" width="168" /></a>
 </p>
 
 ### UNFALL — гра з лінзою часу
@@ -300,6 +306,146 @@
 | `Shift` | Спринт |
 | `E` | Прочитати термінал |
 | `Esc` · `R` | Пауза · Контрольна точка |
+
+</details>
+
+### TIDEWRIT
+
+*Книга Довгого відпливу*
+
+**[Грати в TIDEWRIT](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [Вихідний код](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+Відкритий 3D-світ, де приплив — це і годинник, і мапа, і гроші. Згрібайте сіль і зрізайте ламінарію, поки море відступило, торгуйте між чотирма ринками, які розділяє приплив, позичайте під плаваючі розписки або випускайте векселі на власне ім’я — а потім з’ясуйте, хто виставляв затвори Загати проти Нижніх Рядів.
+
+| Введення | Дія |
+|---|---|
+| `W` `A` `S` `D` | Іти / плисти |
+| Миша | Огляд |
+| `E` | Використати, говорити; утримувати, щоб згрібати |
+| `F` | Стати на мулохід |
+| `Tab` | Книга й альманах |
+| `Esc` | Пауза |
+
+</details>
+
+### SKYHINGE
+
+*Дзвони завмерлих сутінків*
+
+**[Грати в SKYHINGE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [Вихідний код](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+Карткова гра на циферблаті. Вішайте дзвони на спільний дванадцятигодинний циферблат: щоходу Стрілка зсувається на годину, і дзвін на цій годині б'є, тягнучи застигле в сутінках небо до Світанку або глибше в ніч. Важкі дзвони доводиться вішати далеко наперед, легкі б'ють одразу. П'ять ливарень, 45 карт, кампанія на вісім ночей і щоденне випробування.
+
+| Введення | Дія |
+|---|---|
+| Клік · Перетягування | Взяти карту, повісити на освітлену годину |
+| Правий клік | Оглянути карту або дзвін |
+| `1–6` | Вибрати карту |
+| Пробіл | Пропустити хід Стрілці |
+| `R` | Переплавка |
+| `Esc` | Пауза |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*Голоси віддають кров’ю*
+
+**[Грати в BRIMSTONE CAUCUS](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [Вихідний код](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+Кінематографічний 3D-файтинг. На проклятій території Perdition Flats кожні вибори вирішує ритуальний двобій. Вісім вигаданих кандидатів — незмінний губернатор, золоторукий магнат, проповідник-популіст і ще п’ятеро — кожен має легкі й важкі серії, парирування, підкидальні удари, спецприйоми, ультимативну атаку та заключний аргумент. Кампанія із семи дебатів, режим «версус» для двох на одній клавіатурі та репетиційна зала.
+
+| Введення | Дія |
+|---|---|
+| `W` `A` `S` `D` | Рух і крок убік |
+| `J` `K` | Легка й важка атака |
+| `L` `U` | Спецприйом і ультимативна атака |
+| `I` | Захват |
+| `Shift` · Пробіл | Блок і ухиляння |
+| `Esc` | Пауза |
+
+</details>
+
+### CANCER CURE 3D
+
+*Битва всередині людського тіла*
+
+**[Грати в CANCER CURE 3D](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [Вихідний код](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+Пізнавальна 3D-подорож усередину людського тіла. Сім місій із супроводом показують, що таке рак, як ростуть пухлина та її мікрооточення і як працюють імунотерапія, таргетна терапія, хімієтерапія, променева терапія та персоналізована медицина, — з перевірками знань і досягненнями. Освітня візуалізація, а не медична порада.
+
+| Введення | Дія |
+|---|---|
+| Перетягування | Обертання камери |
+| Коліщатко | Масштаб |
+| `W` `A` `S` `D` | Рух |
+| Клік | Оглянути клітину або молекулу |
+| `Esc` | Пауза |
+
+</details>
+
+### MOLAR MOON
+
+*Нічний дантист*
+
+**[Грати в MOLAR MOON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [Вихідний код](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+3D-симулятор стоматолога, де все робиш власноруч, — в останній клініці, відчиненій після заходу сонця. Оглядайте пацієнтів зондом, а потім чистьте, поліруйте, свердліть, пломбуйте, видаляйте, відбілюйте й ставте імпланти: п’ятнадцять інструментів, і кожен працює по-своєму. Лікуйте дванадцятьох сусідів і нескінченний потік пацієнтів без запису, купуйте обладнання та відкривайте нові кабінети.
+
+| Введення | Дія |
+|---|---|
+| Утримання | Робота інструментом |
+| Перетягування | Поворот вигляду |
+| Коліщатко | Масштаб |
+| `1–0` | Вибір інструмента |
+| `H` | Показати наступний крок |
+| `Esc` | Пауза |
+
+</details>
+
+### ANTEPHON
+
+*За все почуте доведеться платити*
+
+**[Грати в ANTEPHON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [Вихідний код](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Як грати · Керування</b></summary>
+<br/>
+
+Горор від першої особи в соляному монастирі, який повертає кожен ваш звук на те саме місце через чотирнадцять секунд. Ваше відлуння відчиняє двері й збиває зі сліду те, що блукає галереями. А потім сіль починає повертати звуки, яких ви ще не видали. Три кінцівки, одна з них прихована.
+
+Нова гра, ще в розробці: лише англійською, на сторінці аркади її поки немає. Потрібен браузер на комп'ютері, клавіатура й миша. Грайте в навушниках.
+
+| Введення | Дія |
+|---|---|
+| `W` `A` `S` `D` | Рух |
+| Миша | Огляд |
+| Ліва кнопка миші | Стукнути молотком |
+| Утримувати праву кнопку | Затулити вуха |
+| `E` | Використати, читати |
+| `C` · `Shift` | Іти тихо · Бігти |
+| `Esc` | Пауза |
 
 </details>
 

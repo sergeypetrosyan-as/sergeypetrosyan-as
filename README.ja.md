@@ -27,7 +27,7 @@
 ![UI/UX エンジニアリング](https://img.shields.io/badge/UI%2FUX%20%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0-150607?style=flat-square)
 ![パフォーマンス](https://img.shields.io/badge/%E3%83%91%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B9-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE に入る：10 本のブラウザゲームすべて" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE に入る：15 本のブラウザゲームすべて" width="380" /></a>
 
 [自己紹介](#自己紹介) · [アーケード](#アーケード) · [専門分野](#専門分野) · [技術スタック](#技術スタック) · [原則](#エンジニアリングの原則) · [現在の仕事](#現在の仕事)
 
@@ -53,7 +53,7 @@ TypeScript と React のエコシステムで、本番運用される Web アプ
 
 ## アーケード
 
-すべてゼロから作った 10 本のブラウザゲームです。カードを選べばすぐに遊べます。どれもブラウザで動き、インストールは不要です。コレクション全体は **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** にあり、さらに 90 本の小さなゲーム（タイミング、推理、パズル、計画、シミュレーション、探索、アクション、記憶、対決、クラフト）がその **[天文台カタログ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** に収められています。
+すべてゼロから作った 16 本のブラウザゲームです。カードを選べばすぐに遊べます。どれもブラウザで動き、インストールは不要です。コレクション全体は **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** にあり、さらに 90 本の小さなゲーム（タイミング、推理、パズル、計画、シミュレーション、探索、アクション、記憶、対決、クラフト）がその **[天文台カタログ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** に収められています。
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="UNFALL をプレイ — カード XII「吊るされた男」：壊れた橋の上の彫られたレンズが落ちた板を元の位置へ持ち上げ、Ilo がランタンを手に歩いていく" width="168" /></a>
@@ -66,6 +66,12 @@ TypeScript と React のエコシステムで、本番運用される Web アプ
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="BLACKOUT PROTOCOL をプレイ — カード IX「隠者」：警備員の赤いランタンの光が見取り図を照らし、工作員は木箱の陰で待つ" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="VOID SURVIVOR をプレイ — カード XIX「太陽」：彫られたブルワーク・フィールドの中のサバイバーを、赤い群れの印が幾重にも取り囲む" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="MYSTICAL WESTERN JUMP: CYBERWORLD をプレイ — カード 0「愚者」：Vee が日干しレンガの出っ張りからスタンプの星へと跳び上がる" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="TIDEWRIT をプレイ — カード XIV「節制」：引き潮の濡れた泥の上に高床の家々が立ち、ランタンを持つ女性が月明かりの下、縞模様の潮位標の横を通り過ぎる" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="SKYHINGE をプレイ — カード XX「審判」：針を十二に留めた時計のある塔で鐘が揺れ、鐘撞きが地平線に半分沈んだまま止まった赤い太陽を見つめている" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="BRIMSTONE CAUCUS をプレイ — カードXI「正義」：血の月の下で2人の候補者のシルエットが向かい合い、歪んだ天秤が1枚の投票用紙とひとつかみの硬貨を量っている" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="CANCER CURE 3D をプレイ — カードII「女教皇」：2本のDNAの柱のあいだで、輪のついたレンズが八芒星の下に暗くいびつな核をもつ1個の細胞をとらえ、小さく淡い免疫細胞がそのまわりを囲んでいる" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="MOLAR MOON をプレイ — カードVIII「力」：満月の下、彫刻のようなたてがみのライオンが歯科医のミラーに向かって大きく口を開け、1本の歯がきらめいている" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="ANTEPHON をプレイ — カード V「教皇」：ランプを持つ女から打音が輪になって塩の身廊に広がり、その先で鐘が 4 本の長い腕で立っている" width="168" /></a>
 </p>
 
 ### UNFALL — 時間レンズのゲーム
@@ -300,6 +306,146 @@ TypeScript と React のエコシステムで、本番運用される Web アプ
 | `Shift` | ダッシュ |
 | `E` | 端末を読む |
 | `Esc` · `R` | ポーズ · チェックポイント |
+
+</details>
+
+### TIDEWRIT
+
+*長き引き潮の帳簿*
+
+**[TIDEWRIT をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [ソースコード](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+潮が時計であり、地図であり、お金でもある3Dオープンワールド。潮が引いているうちに塩をかき集め、昆布を刈り、満ち潮に隔てられた4つの市場の間で交易しよう。変動する手形で借金をするも、自分の名前で証書を発行するも自由——そして、堰の水門を下段区に不利なよう操っていたのは誰なのかを突き止めよう。
+
+| 入力 | アクション |
+|---|---|
+| `W` `A` `S` `D` | 歩く / 航行 |
+| マウス | 見回す |
+| `E` | 使う・話す（長押しでかき集め） |
+| `F` | 泥スケートに乗る |
+| `Tab` | 帳簿と暦 |
+| `Esc` | ポーズ |
+
+</details>
+
+### SKYHINGE
+
+*止まった黄昏の鐘*
+
+**[SKYHINGE をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [ソースコード](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+時計の上で遊ぶカードゲーム。共有の十二時間の文字盤に鐘を吊るそう。毎ターン「針」が一時間進み、そこに吊るされた鐘が鳴って、黄昏で止まった空を「夜明け」へ、あるいはさらに深い夜へと引き寄せる。重い鐘ははるか先に吊るす必要があり、軽い鐘はすぐに鳴る。5つの鋳造所、45枚のカード、8夜のキャンペーン、そしてデイリーチャレンジ。
+
+| 入力 | アクション |
+|---|---|
+| クリック · ドラッグ | カードを取り、灯った時刻に吊るす |
+| 右クリック | カードや鐘を調べる |
+| `1–6` | カードを選択 |
+| スペース | 針を進める |
+| `R` | 鋳直し |
+| `Esc` | ポーズ |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*票は血で投じられる*
+
+**[BRIMSTONE CAUCUS をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [ソースコード](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+映画的な演出の3D対戦格闘ゲーム。呪われた土地 Perdition Flats では、あらゆる選挙が儀式の決闘で決着する。万年知事、黄金の手を持つ大富豪、ポピュリストの説教師、さらに5人を加えた架空の候補者8人。それぞれが弱・強の連係、パリィ、打ち上げ技、必殺技、超必殺技、そして最終弁論を備える。7つの討論会を戦い抜くキャンペーン、1台のキーボードで遊ぶ2人対戦、そしてリハーサルルームを収録。
+
+| 入力 | アクション |
+|---|---|
+| `W` `A` `S` `D` | 移動とサイドステップ |
+| `J` `K` | 弱攻撃と強攻撃 |
+| `L` `U` | 必殺技と超必殺技 |
+| `I` | 投げ |
+| `Shift` · スペース | ガードと回避 |
+| `Esc` | ポーズ |
+
+</details>
+
+### CANCER CURE 3D
+
+*人体の内側で起きている戦い*
+
+**[CANCER CURE 3D をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [ソースコード](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+人体の内側をめぐる3Dの学習体験。7つのガイド付きミッションで、がんとは何か、腫瘍とその微小環境がどう成長するか、そして免疫療法、分子標的治療、化学療法、放射線治療、個別化医療がどのように働くかを、理解度チェックや実績とともに学べます。教育目的の可視化であり、医療上の助言ではありません。
+
+| 入力 | アクション |
+|---|---|
+| ドラッグ | カメラを回す |
+| ホイール | ズーム |
+| `W` `A` `S` `D` | 移動 |
+| クリック | 細胞や分子を調べる |
+| `Esc` | ポーズ |
+
+</details>
+
+### MOLAR MOON
+
+*真夜中の歯医者さん*
+
+**[MOLAR MOON をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [ソースコード](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+日が暮れても開いている最後の診療所を舞台に、自分の手で治療する3D歯科医シミュレーター。探針で口の中を調べたら、使い心地がそれぞれ異なる15種の器具で、歯石取り、研磨、切削、詰め物、抜歯、美白、インプラントをこなす。12人のご近所さんと尽きることのない飛び込みの患者を治療し、設備を買いそろえ、新しい部屋を開こう。
+
+| 入力 | アクション |
+|---|---|
+| 長押し | 器具を使う |
+| ドラッグ | 視点を回す |
+| ホイール | ズーム |
+| `1–0` | 器具を選ぶ |
+| `H` | 次の手順を表示 |
+| `Esc` | ポーズ |
+
+</details>
+
+### ANTEPHON
+
+*聞いた音は、借りになる*
+
+**[ANTEPHON をプレイ](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [ソースコード](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>遊び方 · 操作方法</b></summary>
+<br/>
+
+塩の修道院を舞台にした一人称視点のホラーゲームです。立てた音はすべて、14 秒後に同じ場所で返ってきます。自分の残響は扉を開き、回廊をさまようものを惑わせます。やがて塩は、まだ立てていない音まで返しはじめます。エンディングは 3 種類、うち 1 つは隠されています。
+
+新作で、まだ開発中です。英語のみで、アーケードのページにはまだ載っていません。デスクトップブラウザ、キーボード、マウスが必要です。ヘッドホンの使用をおすすめします。
+
+| 入力 | アクション |
+|---|---|
+| `W` `A` `S` `D` | 移動 |
+| マウス | 見回す |
+| 左クリック | ハンマーで叩く |
+| 右クリック長押し | 耳をふさぐ |
+| `E` | 使う・読む |
+| `C` · `Shift` | 静かに歩く · 走る |
+| `Esc` | ポーズ |
 
 </details>
 

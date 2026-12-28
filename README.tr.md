@@ -27,7 +27,7 @@
 ![UI/UX Mühendisliği](https://img.shields.io/badge/UI%2FUX%20M%C3%BChendisli%C4%9Fi-150607?style=flat-square)
 ![Performans](https://img.shields.io/badge/Performans-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE'a girin: on tarayıcı oyununun tamamı" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE'a girin: on beş tarayıcı oyununun tamamı" width="380" /></a>
 
 [Hakkımda](#hakkımda) · [Oyun Salonu](#oyun-salonu) · [Ne Yapıyorum](#ne-yapıyorum) · [Teknoloji Yığını](#teknoloji-yığını) · [İlkeler](#mühendislik-ilkeleri) · [Kariyer](#kariyer)
 
@@ -53,7 +53,7 @@ Netliği bir özellik olarak görürüm: sade okunan kod, apaçık sınırlar, a
 
 ## Oyun Salonu
 
-Her biri sıfırdan yazılmış on tarayıcı oyunu. Oynamak için bir kart seçin; hepsi tarayıcıda çalışır, kurulum gerekmez. Koleksiyonun tamamı **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** adresinde; doksan küçük oyun daha (zamanlama, çıkarım, bulmaca, planlama, simülasyon, keşif, aksiyon, hafıza, düello ve zanaat) ise **[Gözlemevi Kataloğu](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** bölümünde.
+Her biri sıfırdan yazılmış on altı tarayıcı oyunu. Oynamak için bir kart seçin; hepsi tarayıcıda çalışır, kurulum gerekmez. Koleksiyonun tamamı **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** adresinde; doksan küçük oyun daha (zamanlama, çıkarım, bulmaca, planlama, simülasyon, keşif, aksiyon, hafıza, düello ve zanaat) ise **[Gözlemevi Kataloğu](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** bölümünde.
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="UNFALL oyna — XII numaralı kart, Asılan Adam: kırık bir köprünün üzerindeki oyma bir mercek düşen kalası yerine kaldırırken Ilo feneriyle yürüyor" width="168" /></a>
@@ -66,6 +66,12 @@ Her biri sıfırdan yazılmış on tarayıcı oyunu. Oynamak için bir kart seç
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="BLACKOUT PROTOCOL oyna — IX numaralı kart, Ermiş: bir bekçinin kırmızı fener ışığı kat planını tararken ajan bir sandığın arkasında bekliyor" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="VOID SURVIVOR oyna — XIX numaralı kart, Güneş: oyma bir Siper Alanı içindeki hayatta kalanın çevresinde kırmızı sürü işaretlerinden halkalar dönüyor" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="MYSTICAL WESTERN JUMP: CYBERWORLD oyna — 0 numaralı kart, Deli: Vee kerpiç bir çıkıntıdan damgalı bir yıldıza zıplıyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="TIDEWRIT oyna — kart XIV, Denge: alçak suda kazıklı evler ıslak çamurun üzerinde dururken elinde fener olan bir kadın ay ışığında çizgili bir gelgit direğinin önünden geçiyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="SKYHINGE oyna — kart XX, Yargı: akrebi on ikide duran bir saat kulesinde bir çan sallanırken bir çancı, yarısı ufkun altında takılı kalmış kızıl bir güneşi izliyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="BRIMSTONE CAUCUS oyna — kart XI, Adalet: kanlı ayın altında iki adayın silüeti karşı karşıya gelirken eğri bir terazi, bir oy pusulasını bir avuç bozuk parayla tartıyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="CANCER CURE 3D oyna — kart II, Başrahibe: iki DNA sütunu arasında halkalı bir mercek, sekiz köşeli bir yıldızın altında koyu ve düzensiz çekirdekli tek bir hücreyi tutuyor; çevresinde küçük, soluk bağışıklık hücreleri diziliyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="MOLAR MOON oyna — kart VIII, Güç: dolunayın altında oyma yeleli bir aslan, dişçi aynası için ağzını kocaman açık tutuyor; dişlerinden biri parlıyor" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="ANTEPHON oyna — V numaralı kart, Aziz: bir vuruş, lambalı bir kadından tuzdan bir nefe halkalar hâlinde yayılıyor; orada dört uzun kolun üzerinde bir çan duruyor" width="168" /></a>
 </p>
 
 ### UNFALL — zaman merceği oyunu
@@ -300,6 +306,146 @@ Her biri sıfırdan yazılmış on tarayıcı oyunu. Oynamak için bir kart seç
 | `Shift` | Hızlı koş |
 | `E` | Terminali oku |
 | `Esc` · `R` | Duraklat · Kontrol noktası |
+
+</details>
+
+### TIDEWRIT
+
+*Uzun Cezir'in Defteri*
+
+**[TIDEWRIT oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [Kaynak kod](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+Gelgitin hem saat, hem harita, hem de para olduğu 3D bir açık dünya. Deniz çekilmişken tuz tırmıkla ve yosun kes, med suyunun birbirinden ayırdığı dört pazar arasında ticaret yap, dalgalı senetlerle borç al ya da kendi adına bono çıkar — sonra Bent kapaklarını Alçak Sıralar'ın aleyhine kimin ayarladığını bul.
+
+| Girdi | Eylem |
+|---|---|
+| `W` `A` `S` `D` | Yürü / yelken aç |
+| Fare | Etrafa bak |
+| `E` | Kullan, konuş; tırmıklamak için basılı tut |
+| `F` | Çamur kızağına bin |
+| `Tab` | Defter ve almanak |
+| `Esc` | Duraklat |
+
+</details>
+
+### SKYHINGE
+
+*Donmuş Alacakaranlığın Çanları*
+
+**[SKYHINGE oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [Kaynak kod](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+Bir saatin üzerinde oynanan kart oyunu. Ortak on iki saatlik kadrana çanlar asın; her turda Akrep bir saat ilerler ve orada asılı ne varsa çalar, alacakaranlıkta takılı kalmış göğü Şafak'a doğru ya da gecenin daha derinine çeker. Ağır çanlar çok ileriye asılmalı, hafifler hemen çalar. Beş dökümhane, 45 kart, sekiz gecelik bir sefer ve günlük meydan okuma.
+
+| Girdi | Eylem |
+|---|---|
+| Tıkla · Sürükle | Kart seç, yanan bir saate as |
+| Sağ tıkla | Karta veya çana bak |
+| `1–6` | Kart seç |
+| Boşluk | Akrebi ilerlet |
+| `R` | Yeniden dök |
+| `Esc` | Duraklat |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*Oylar Kanla Verilir*
+
+**[BRIMSTONE CAUCUS oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [Kaynak kod](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+Sinematik bir 3D dövüş oyunu. Lanetli Perdition Flats topraklarında her seçim ayinsel bir dövüşle sonuçlanır. Sekiz kurgusal aday — ebedî bir vali, altın elli bir patron, popülist bir vaiz ve beş kişi daha — her birinin hafif ve ağır kombo zincirleri, savuşturmaları, havaya kaldıran vuruşları, özel hareketleri, ulti saldırısı ve bir kapanış argümanı var. Yedi münazaralık bir kampanya, tek klavyede iki kişilik karşılaşma modu ve bir prova odası.
+
+| Girdi | Eylem |
+|---|---|
+| `W` `A` `S` `D` | Hareket et ve yana adım at |
+| `J` `K` | Hafif ve ağır saldırı |
+| `L` `U` | Özel hareket ve ulti |
+| `I` | Yakala |
+| `Shift` · Boşluk | Blok ve kaçınma |
+| `Esc` | Duraklat |
+
+</details>
+
+### CANCER CURE 3D
+
+*İnsan Vücudunun İçindeki Savaş*
+
+**[CANCER CURE 3D oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [Kaynak kod](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+İnsan vücudunun içine eğitici bir 3D yolculuk. Yedi rehberli görev, kanserin ne olduğunu, bir tümörün ve mikroçevresinin nasıl büyüdüğünü ve immünoterapi, hedefe yönelik tedavi, kemoterapi, radyoterapi ile kişiselleştirilmiş tıbbın nasıl işlediğini bilgi testleri ve başarımlarla gösterir. Eğitim amaçlı görselleştirmedir, tıbbi tavsiye değildir.
+
+| Girdi | Eylem |
+|---|---|
+| Sürükle | Kamerayı döndür |
+| Tekerlek | Yakınlaştır |
+| `W` `A` `S` `D` | Hareket et |
+| Tıkla | Bir hücreyi veya molekülü incele |
+| `Esc` | Duraklat |
+
+</details>
+
+### MOLAR MOON
+
+*Gece Dişçisi*
+
+**[MOLAR MOON oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [Kaynak kod](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+Hava karardıktan sonra açık kalan son klinikte geçen, her işi kendi elinizle yaptığınız bir 3D dişçi simülatörü. Her ağzı sondayla muayene edin; sonra her biri farklı çalışan on beş aletle diş taşı temizleyin, parlatın, oyun, doldurun, çekin, beyazlatın ve implant takın. On iki komşuyu ve sonu gelmeyen randevusuz hastaları tedavi edin, ekipman alın, yeni odalar açın.
+
+| Girdi | Eylem |
+|---|---|
+| Basılı tut | Aleti kullan |
+| Sürükle | Görünümü döndür |
+| Tekerlek | Yakınlaştır |
+| `1–0` | Alet seç |
+| `H` | Sonraki adımı göster |
+| `Esc` | Duraklat |
+
+</details>
+
+### ANTEPHON
+
+*Duyduğun Her Şey Borçtur*
+
+**[ANTEPHON oyna](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [Kaynak kod](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>Nasıl oynanır · Kontroller</b></summary>
+<br/>
+
+Çıkardığınız her sesi on dört saniye sonra aynı yerde geri veren bir tuz manastırında geçen, birinci şahıs bir korku oyunu. Yankılarınız kapıları açar ve galerilerde dolaşan şeyi yanıltır. Sonra tuz, henüz çıkarmadığınız sesleri geri vermeye başlar. Biri gizli üç son.
+
+Yeni ve hâlâ geliştiriliyor: yalnızca İngilizce, henüz arcade sayfasında değil. Masaüstü tarayıcı, klavye ve fare gerekir. Kulaklıkla oynayın.
+
+| Girdi | Eylem |
+|---|---|
+| `W` `A` `S` `D` | Hareket et |
+| Fare | Etrafa bak |
+| Sol tık | Çekiçle vur |
+| Sağ tıkı basılı tut | Kulaklarını kapat |
+| `E` | Kullan, oku |
+| `C` · `Shift` | Sessiz yürü · Koş |
+| `Esc` | Duraklat |
 
 </details>
 

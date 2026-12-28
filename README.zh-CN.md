@@ -27,7 +27,7 @@
 ![UI/UX 工程](https://img.shields.io/badge/UI%2FUX%20%E5%B7%A5%E7%A8%8B-150607?style=flat-square)
 ![性能优化](https://img.shields.io/badge/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="进入 MYSTICAL WESTERN ARCADE：全部十款浏览器游戏" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="进入 MYSTICAL WESTERN ARCADE：全部十五款浏览器游戏" width="380" /></a>
 
 [关于我](#关于我) · [游戏厅](#游戏厅) · [我做什么](#我做什么) · [技术栈](#技术栈) · [原则](#工程原则) · [工作](#工作)
 
@@ -53,7 +53,7 @@
 
 ## 游戏厅
 
-十款浏览器游戏，每一款都从零构建。选一张卡牌开始游戏——全部在浏览器中运行，无需安装。完整合集位于 **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**，另有九十款小游戏（计时、推理、谜题、规划、模拟、探索、动作、记忆、对决和手艺）收录在它的 **[天文台目录](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** 中。
+十六款浏览器游戏，每一款都从零构建。选一张卡牌开始游戏——全部在浏览器中运行，无需安装。完整合集位于 **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**，另有九十款小游戏（计时、推理、谜题、规划、模拟、探索、动作、记忆、对决和手艺）收录在它的 **[天文台目录](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** 中。
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="开玩 UNFALL —— 第 XII 号牌「倒吊人」：断桥上方一枚雕刻的透镜把坠落的木板抬回原位，Ilo 提着灯笼前行" width="168" /></a>
@@ -66,6 +66,12 @@
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="开玩 BLACKOUT PROTOCOL —— 第 IX 号牌「隐士」：守卫红色的灯笼光锥扫过平面图，特工躲在一只木箱后面等待" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="开玩 VOID SURVIVOR —— 第 XIX 号牌「太阳」：一圈圈红色虫群标记环绕着雕刻的壁垒力场中的幸存者" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="开玩 MYSTICAL WESTERN JUMP: CYBERWORLD —— 第 0 号牌「愚人」：Vee 从土坯檐台跃向一颗印章般的星星" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="开玩 TIDEWRIT —— 第 XIV 号牌，节制：退潮时高脚屋立在湿泥之上，一名提灯女子在月光下走过一根带刻度条纹的潮位杆" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="开玩 SKYHINGE —— 第 XX 号牌，审判：钟楼里一口钟在摆动，楼上的时钟指针停在十二点，一名敲钟人凝望着一轮半陷在地平线下的红日" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="开玩 BRIMSTONE CAUCUS —— 第十一号牌“正义”：血月之下，两位候选人的剪影相互对峙，一架歪斜的天平正用一张选票去称一把硬币" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="开玩 CANCER CURE 3D —— 第二号牌“女祭司”：两根 DNA 立柱之间，一枚带环的透镜在八角星下托着一个细胞核深暗而不规则的细胞，四周环绕着细小苍白的免疫细胞" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="开玩 MOLAR MOON —— 第八号牌“力量”：满月之下，一头鬃毛如雕刻的狮子对着牙医的口镜张开大口，一颗牙闪闪发亮" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="开玩 ANTEPHON —— 第 V 号牌「教皇」：敲击声从提灯女子身边一圈圈荡开，穿过盐砌的中殿，一口钟以四条长臂立在那里" width="168" /></a>
 </p>
 
 ### UNFALL —— 时间透镜游戏
@@ -300,6 +306,146 @@
 | `Shift` | 冲刺 |
 | `E` | 阅读终端 |
 | `Esc` · `R` | 暂停 · 检查点 |
+
+</details>
+
+### TIDEWRIT
+
+*长退潮账簿*
+
+**[开玩 TIDEWRIT](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [源代码](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一个 3D 开放世界，潮汐既是时钟，也是地图，更是金钱。趁海水退去耙盐、割海带，在被涨潮隔开的四个市场之间做买卖，用浮动票券借贷，或以自己的名义发行票据——然后查出是谁一直在调整堰闸，与下排区作对。
+
+| 输入 | 操作 |
+|---|---|
+| `W` `A` `S` `D` | 行走 / 航行 |
+| 鼠标 | 观察 |
+| `E` | 使用、交谈；按住以耙取 |
+| `F` | 登上泥橇 |
+| `Tab` | 账簿与历书 |
+| `Esc` | 暂停 |
+
+</details>
+
+### SKYHINGE
+
+*停滞黄昏之钟*
+
+**[开玩 SKYHINGE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [源代码](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一款在时钟上进行的卡牌游戏。在共享的十二小时表盘上挂钟；每回合指针前进一小时，挂在那里的钟便会敲响，把停在黄昏的天空拉向黎明，或推入更深的夜色。重钟必须挂在很远的前方，轻钟则立刻敲响。五座铸钟坊、45 张卡牌、八夜战役和每日挑战。
+
+| 输入 | 操作 |
+|---|---|
+| 点击 · 拖拽 | 选取卡牌，挂到亮起的钟点上 |
+| 右键点击 | 查看卡牌或钟 |
+| `1–6` | 选择卡牌 |
+| 空格 | 让指针前进 |
+| `R` | 重铸 |
+| `Esc` | 暂停 |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*选票以血投下*
+
+**[开玩 BRIMSTONE CAUCUS](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [源代码](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一款电影质感的 3D 格斗游戏。在被诅咒的 Perdition Flats 领地，每一场选举都以仪式决斗定胜负。八位虚构的候选人——一位万年州长、一位金手大亨、一位民粹布道者，还有另外五位——各自拥有轻重连段、招架、挑空技、特殊技、终极技和一记结案陈词。七场辩论组成的竞选战役、同一键盘双人对战，还有一间排练室。
+
+| 输入 | 操作 |
+|---|---|
+| `W` `A` `S` `D` | 移动与侧移 |
+| `J` `K` | 轻攻击与重攻击 |
+| `L` `U` | 特殊技与终极技 |
+| `I` | 投技 |
+| `Shift` · 空格 | 格挡与闪避 |
+| `Esc` | 暂停 |
+
+</details>
+
+### CANCER CURE 3D
+
+*人体之内的战斗*
+
+**[开玩 CANCER CURE 3D](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [源代码](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一场深入人体内部的 3D 科普之旅。七个引导式任务依次展示癌症是什么、肿瘤及其微环境如何生长，以及免疫治疗、靶向治疗、化疗、放疗和个体化医疗如何起效，途中还有知识测验与成就。仅为科普可视化，不构成医疗建议。
+
+| 输入 | 操作 |
+|---|---|
+| 拖拽 | 环绕视角 |
+| 滚轮 | 缩放 |
+| `W` `A` `S` `D` | 移动 |
+| 点击 | 查看细胞或分子 |
+| `Esc` | 暂停 |
+
+</details>
+
+### MOLAR MOON
+
+*深夜牙医*
+
+**[开玩 MOLAR MOON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [源代码](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一款亲自动手的 3D 牙医模拟游戏，发生在入夜后最后一家亮着灯的诊所。先用探针检查口腔，再用十五种手感各异的器械洁牙、抛光、钻牙、补牙、拔牙、美白和种植。治疗十二位街坊和源源不断的临时来诊患者，购置设备，开放新房间。
+
+| 输入 | 操作 |
+|---|---|
+| 按住 | 使用器械 |
+| 拖拽 | 转动视角 |
+| 滚轮 | 缩放 |
+| `1–0` | 选择器械 |
+| `H` | 显示下一步 |
+| `Esc` | 暂停 |
+
+</details>
+
+### ANTEPHON
+
+*所闻皆是所欠*
+
+**[开玩 ANTEPHON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [源代码](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>玩法 · 操作</b></summary>
+<br/>
+
+一款第一人称恐怖游戏。在一座盐修道院里，你发出的每个声音都会在十四秒后于原处重现。你的回声能打开门，也能引开在回廊中游荡的东西。后来，盐开始传回你尚未发出的声音。共有三个结局，其中一个是隐藏结局。
+
+新作，仍在开发中：仅有英文版，尚未登上街机主页。需要桌面浏览器、键盘和鼠标。请佩戴耳机。
+
+| 输入 | 操作 |
+|---|---|
+| `W` `A` `S` `D` | 移动 |
+| 鼠标 | 观察 |
+| 左键单击 | 用锤子敲击 |
+| 按住右键 | 捂住耳朵 |
+| `E` | 使用、阅读 |
+| `C` · `Shift` | 轻声行走 · 奔跑 |
+| `Esc` | 暂停 |
 
 </details>
 

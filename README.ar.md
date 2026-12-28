@@ -27,7 +27,7 @@
 ![هندسة UI/UX](https://img.shields.io/badge/%D9%87%D9%86%D8%AF%D8%B3%D8%A9%20UI%2FUX-150607?style=flat-square)
 ![الأداء](https://img.shields.io/badge/%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="ادخل إلى MYSTICAL WESTERN ARCADE: ألعاب المتصفح العشر كلها" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="ادخل إلى MYSTICAL WESTERN ARCADE: ألعاب المتصفح الخمس عشرة كلها" width="380" /></a>
 
 [نبذة عني](#نبذة-عني) · [صالة الألعاب](#صالة-الألعاب) · [ماذا أفعل](#ماذا-أفعل) · [التقنيات](#التقنيات-المستخدمة) · [المبادئ](#مبادئ-هندسية) · [العمل](#العمل)
 
@@ -53,7 +53,7 @@
 
 ## صالة الألعاب
 
-عشر ألعاب للمتصفح، بُنيت كل واحدة منها من الصفر. اختر بطاقة لتلعب، فكلها تعمل في المتصفح دون أي تثبيت. تجد المجموعة كاملة في **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**، وفي **[فهرس المرصد](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** التابع لها تسعون لعبة صغيرة أخرى (توقيت، واستنتاج، وألغاز، وتخطيط، ومحاكاة، واستكشاف، وحركة، وذاكرة، ومبارزات، وحِرف).
+ست عشرة لعبة للمتصفح، بُنيت كل واحدة منها من الصفر. اختر بطاقة لتلعب، فكلها تعمل في المتصفح دون أي تثبيت. تجد المجموعة كاملة في **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)**، وفي **[فهرس المرصد](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** التابع لها تسعون لعبة صغيرة أخرى (توقيت، واستنتاج، وألغاز، وتخطيط، ومحاكاة، واستكشاف، وحركة، وذاكرة، ومبارزات، وحِرف).
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="العب UNFALL — البطاقة XII، الرجل المعلّق: عدسة منقوشة فوق جسر مكسور تعيد اللوح الساقط إلى مكانه بينما تمشي Ilo حاملة فانوسها" width="168" /></a>
@@ -66,6 +66,12 @@
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="العب BLACKOUT PROTOCOL — البطاقة IX، الناسك: مخروط الضوء الأحمر لفانوس حارس يمسح مخطط الطابق بينما ينتظر العميل خلف صندوق" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="العب VOID SURVIVOR — البطاقة XIX، الشمس: حلقات من علامات السرب الحمراء تدور حول الناجي داخل حقل حصن منقوش" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="العب MYSTICAL WESTERN JUMP: CYBERWORLD — البطاقة 0، الأحمق: Vee تقفز من حافة من الطوب اللبن إلى نجمة مختومة" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="العب TIDEWRIT — البطاقة XIV، الاعتدال: بيوت على ركائز تقف فوق الطين المبتل عند الجزر بينما تمر امرأة تحمل فانوسًا بجانب عمود مقياس مد مخطط تحت القمر" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="العب SKYHINGE — البطاقة XX، الحُكم: جرس يتأرجح في برج تُبقي ساعته العقرب عند الثانية عشرة، بينما يراقب قارع الأجراس شمسًا حمراء عالقة نصفها تحت الأفق" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="العب BRIMSTONE CAUCUS — البطاقة الحادية عشرة، العدالة: ظلّا مرشحَين يتواجهان تحت قمر دموي، بينما يزن ميزان أعوج بطاقة اقتراع مقابل حفنة من العملات" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="العب CANCER CURE 3D — البطاقة الثانية، الكاهنة العليا: بين عمودين من الحمض النووي، عدسة مطوَّقة تحمل تحت نجمة ثمانية خلية واحدة ذات نواة داكنة غير منتظمة، تحيط بها خلايا مناعية صغيرة شاحبة" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="العب MOLAR MOON — البطاقة الثامنة، القوة: أسد ذو لبدة منحوتة يفتح فكّيه على اتساعهما أمام مرآة طبيب أسنان، وسنّ واحد يلمع، تحت قمر مكتمل" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="العب ANTEPHON — البطاقة V، الكاهن الأعظم: طَرقة تنتشر في حلقات من امرأة تحمل مصباحًا عبر صحن من الملح، حيث يقف جرس على أربع أذرع طويلة" width="168" /></a>
 </p>
 
 ### لعبة عدسة الزمن — UNFALL
@@ -300,6 +306,146 @@
 | `Shift` | العدو السريع |
 | `E` | قراءة طرفية |
 | `Esc` · `R` | إيقاف مؤقت · نقطة التفتيش |
+
+</details>
+
+### TIDEWRIT
+
+*سجلّ الجزر الطويل*
+
+**[العب TIDEWRIT](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [الشيفرة المصدرية](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+عالم مفتوح ثلاثي الأبعاد يكون فيه المد والجزر هو الساعة والخريطة والمال. اجرف الملح واقطع عشب البحر حين ينحسر البحر، وتاجر بين أربعة أسواق يفصل المد بينها، واقترض بصكوك عائمة أو أصدر سندات باسمك — ثم اكتشف من كان يضبط بوابات السدّ ضد الصفوف السفلى.
+
+| المُدخل | الإجراء |
+|---|---|
+| `W` `A` `S` `D` | المشي / الإبحار |
+| الفأرة | النظر |
+| `E` | الاستخدام والتحدث؛ اضغط مطولًا للجرف |
+| `F` | ركوب زلاجة الطين |
+| `Tab` | السجل والتقويم |
+| `Esc` | إيقاف مؤقت |
+
+</details>
+
+### SKYHINGE
+
+*أجراس الغسق المتوقّف*
+
+**[العب SKYHINGE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [الشيفرة المصدرية](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+لعبة ورق تُلعب على ساعة. علّق الأجراس على قرص مشترك من اثنتي عشرة ساعة؛ في كل دور يتقدّم العقرب ساعة واحدة فيدقّ ما عُلّق عندها، ساحبًا سماءً عالقة عند الغسق نحو الفجر أو أعمق في الليل. الأجراس الثقيلة يجب أن تُعلّق بعيدًا إلى الأمام، والخفيفة تدقّ في الحال. خمسة مسابك، و45 بطاقة، وحملة من ثماني ليالٍ، وتحدٍّ يومي.
+
+| المُدخل | الإجراء |
+|---|---|
+| نقرة · سحب | اختيار بطاقة وتعليقها على ساعة مضيئة |
+| نقرة يمنى | فحص بطاقة أو جرس |
+| `1–6` | تحديد بطاقة |
+| المسافة | ترك العقرب يتقدّم |
+| `R` | إعادة السبك |
+| `Esc` | إيقاف مؤقت |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*الأصوات تُدلى بالدم*
+
+**[العب BRIMSTONE CAUCUS](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [الشيفرة المصدرية](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+لعبة قتال سينمائية ثلاثية الأبعاد. في إقليم Perdition Flats الملعون تُحسم كل انتخابات بنزال طقسي. ثمانية مرشحين خياليين — حاكم أبدي، وقطب مال ذهبي اليدين، وواعظ شعبوي وخمسة آخرون — لكل منهم سلاسل ضربات خفيفة وثقيلة، وصدّات مرتدة، وضربات رافعة، وحركات خاصة، وضربة قاضية، ومرافعة ختامية. حملة من سبع مناظرات، ونزال لاعبَين على لوحة مفاتيح واحدة، وقاعة للتمرين.
+
+| المُدخل | الإجراء |
+|---|---|
+| `W` `A` `S` `D` | التحرك والخطوة الجانبية |
+| `J` `K` | هجوم خفيف وثقيل |
+| `L` `U` | الحركة الخاصة والضربة القاضية |
+| `I` | إمساك |
+| `Shift` · المسافة | الصد والمراوغة |
+| `Esc` | إيقاف مؤقت |
+
+</details>
+
+### CANCER CURE 3D
+
+*المعركة داخل جسم الإنسان*
+
+**[العب CANCER CURE 3D](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [الشيفرة المصدرية](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+رحلة تعليمية ثلاثية الأبعاد داخل جسم الإنسان. سبع مهام موجَّهة تشرح ما هو السرطان، وكيف ينمو الورم وبيئته المجهرية، وكيف يعمل العلاج المناعي والعلاج الموجَّه والعلاج الكيميائي والعلاج الإشعاعي والطب الشخصي، مع اختبارات للمعلومات وإنجازات على الطريق. عرض بصري تعليمي وليس نصيحة طبية.
+
+| المُدخل | الإجراء |
+|---|---|
+| سحب | تدوير الكاميرا |
+| عجلة الفأرة | التكبير والتصغير |
+| `W` `A` `S` `D` | التحرك |
+| نقرة | فحص خلية أو جزيء |
+| `Esc` | إيقاف مؤقت |
+
+</details>
+
+### MOLAR MOON
+
+*طبيب الأسنان الساهر*
+
+**[العب MOLAR MOON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [الشيفرة المصدرية](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+محاكاة عملية ثلاثية الأبعاد لطب الأسنان في آخر عيادة مفتوحة بعد حلول الظلام. افحص كل فم بالمسبار، ثم أزل الجير ولمّع واحفر واحشُ واخلع وبيّض وثبّت الزرعات بخمس عشرة أداة، لكل منها طريقة عمل مختلفة. عالِج اثني عشر من أهل الجوار وعددًا لا ينتهي من المرضى بلا موعد، واشترِ المعدات وافتح غرفًا جديدة.
+
+| المُدخل | الإجراء |
+|---|---|
+| ضغط مطوّل | استخدام الأداة |
+| سحب | تدوير المشهد |
+| عجلة الفأرة | التكبير والتصغير |
+| `1–0` | اختيار أداة |
+| `H` | إظهار الخطوة التالية |
+| `Esc` | إيقاف مؤقت |
+
+</details>
+
+### ANTEPHON
+
+*ما تسمعه دَين عليك*
+
+**[العب ANTEPHON](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [الشيفرة المصدرية](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>طريقة اللعب · أزرار التحكم</b></summary>
+<br/>
+
+لعبة رعب من منظور الشخص الأول في دير من الملح يعيد كل صوت تصدره إلى المكان نفسه بعد أربع عشرة ثانية. أصداؤك تفتح الأبواب وتضلّل ما يجوب الأروقة. ثم يبدأ الملح بإعادة أصوات لم تصدرها بعد. ثلاث نهايات، إحداها مخفية.
+
+لعبة جديدة ما زالت قيد التطوير: بالإنجليزية فقط، وليست على صفحة الأركيد بعد. تحتاج إلى متصفح على حاسوب ولوحة مفاتيح وفأرة. استخدم سماعات الرأس.
+
+| المُدخل | الإجراء |
+|---|---|
+| `W` `A` `S` `D` | التحرك |
+| الفأرة | النظر |
+| نقرة يسرى | الطرق بالمطرقة |
+| الضغط المستمر بالزر الأيمن | سدّ الأذنين |
+| `E` | الاستخدام والقراءة |
+| `C` · `Shift` | السير بهدوء · الركض |
+| `Esc` | إيقاف مؤقت |
 
 </details>
 

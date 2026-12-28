@@ -27,7 +27,7 @@
 ![UI/UX 엔지니어링](https://img.shields.io/badge/UI%2FUX%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81-150607?style=flat-square)
 ![성능 최적화](https://img.shields.io/badge/%EC%84%B1%EB%8A%A5%20%EC%B5%9C%EC%A0%81%ED%99%94-150607?style=flat-square)
 
-<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE 입장: 브라우저 게임 열 편 전체" width="380" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/"><img src="./assets/arcade-button.png" alt="MYSTICAL WESTERN ARCADE 입장: 브라우저 게임 열다섯 편 전체" width="380" /></a>
 
 [소개](#소개) · [아케이드](#아케이드) · [하는 일](#하는-일) · [기술 스택](#기술-스택) · [원칙](#엔지니어링-원칙) · [현재 업무](#현재-업무)
 
@@ -53,7 +53,7 @@
 
 ## 아케이드
 
-하나하나 처음부터 만든 브라우저 게임 열 편입니다. 카드를 골라 바로 플레이하세요. 모두 브라우저에서 실행되며 설치가 필요 없습니다. 전체 컬렉션은 **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** 에 있고, 아흔 편의 작은 게임(타이밍, 추리, 퍼즐, 계획, 시뮬레이션, 탐험, 액션, 기억, 대결, 공예)이 **[천문대 카탈로그](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** 에 더 있습니다.
+하나하나 처음부터 만든 브라우저 게임 열여섯 편입니다. 카드를 골라 바로 플레이하세요. 모두 브라우저에서 실행되며 설치가 필요 없습니다. 전체 컬렉션은 **[MYSTICAL WESTERN ARCADE](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/)** 에 있고, 아흔 편의 작은 게임(타이밍, 추리, 퍼즐, 계획, 시뮬레이션, 탐험, 액션, 기억, 대결, 공예)이 **[천문대 카탈로그](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/frontier/)** 에 더 있습니다.
 
 <p align="center">
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/unfall/"><img src="./assets/cards/unfall.gif" alt="UNFALL 플레이 — XII번 카드, 매달린 사람: 부서진 다리 위의 조각된 렌즈가 떨어진 판자를 제자리로 들어 올리고, Ilo가 등불을 들고 걸어간다" width="168" /></a>
@@ -66,6 +66,12 @@
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/blackout-protocol/"><img src="./assets/cards/blackout-protocol.gif" alt="BLACKOUT PROTOCOL 플레이 — IX번 카드, 은둔자: 경비원의 붉은 등불 시야가 평면도를 훑는 동안 요원은 상자 뒤에서 기다린다" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/void-survivor/"><img src="./assets/cards/void-survivor.gif" alt="VOID SURVIVOR 플레이 — XIX번 카드, 태양: 조각된 방벽 필드 안의 생존자를 붉은 무리 표식의 고리들이 에워싼다" width="168" /></a>
 <a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/mystical-western-jump/"><img src="./assets/cards/mystical-western-jump.gif" alt="MYSTICAL WESTERN JUMP: CYBERWORLD 플레이 — 0번 카드, 바보: Vee가 어도비 난간에서 도장처럼 찍힌 별로 뛰어오른다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/"><img src="./assets/cards/tidewrit.gif" alt="TIDEWRIT 플레이 — 카드 XIV, 절제: 썰물 때 젖은 갯벌 위로 수상 가옥이 서 있고, 등불을 든 여인이 달빛 아래 줄무늬 조위 막대 옆을 지나간다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/"><img src="./assets/cards/skyhinge.gif" alt="SKYHINGE 플레이 — 카드 XX, 심판: 바늘이 열두 시에 멈춘 시계탑에서 종이 흔들리고, 종지기가 지평선 아래로 반쯤 걸린 붉은 해를 바라본다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/"><img src="./assets/cards/brimstone-caucus.gif" alt="BRIMSTONE CAUCUS 플레이 — 카드 XI 정의: 핏빛 달 아래 두 후보의 실루엣이 맞서 있고, 비뚤어진 저울이 투표용지 한 장과 동전 한 줌의 무게를 달고 있다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/"><img src="./assets/cards/cancer-cure-3d.gif" alt="CANCER CURE 3D 플레이 — 카드 II 여사제: 두 개의 DNA 기둥 사이에서 고리 달린 렌즈가 팔각별 아래 어둡고 불규칙한 핵을 가진 세포 하나를 담고 있고, 작고 창백한 면역세포들이 그 둘레를 에워싸고 있다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/"><img src="./assets/cards/molar-moon.gif" alt="MOLAR MOON 플레이 — 카드 VIII 힘: 보름달 아래 조각한 듯한 갈기의 사자가 치과 의사의 거울 앞에서 입을 크게 벌리고 있고, 이빨 하나가 반짝인다" width="168" /></a>
+<a href="https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/"><img src="./assets/cards/antephon.gif" alt="ANTEPHON 플레이 — V번 카드, 교황: 등불을 든 여자에게서 두드리는 소리가 고리처럼 소금 신랑으로 퍼져 나가고, 그곳에 종이 긴 팔 네 개로 서 있다" width="168" /></a>
 </p>
 
 ### UNFALL — 시간 렌즈 게임
@@ -300,6 +306,146 @@
 | `Shift` | 전력 질주 |
 | `E` | 단말기 읽기 |
 | `Esc` · `R` | 일시정지 · 체크포인트 |
+
+</details>
+
+### TIDEWRIT
+
+*긴 썰물의 장부*
+
+**[TIDEWRIT 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/tidewrit/)** · [소스 코드](./source/tidewrit) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+조수가 곧 시계이자 지도이고 돈인 3D 오픈 월드. 바다가 빠진 동안 소금을 긁어모으고 다시마를 베고, 밀물이 갈라놓은 네 시장 사이에서 거래하세요. 변동 어음으로 돈을 빌리거나 내 이름으로 증서를 발행할 수도 있습니다. 그리고 누가 둑의 수문을 아랫줄 마을에 불리하게 조작해 왔는지 밝혀내세요.
+
+| 입력 | 동작 |
+|---|---|
+| `W` `A` `S` `D` | 걷기 / 항해 |
+| 마우스 | 둘러보기 |
+| `E` | 사용, 대화; 길게 눌러 긁어모으기 |
+| `F` | 갯벌 스케이트 타기 |
+| `Tab` | 장부와 책력 |
+| `Esc` | 일시 정지 |
+
+</details>
+
+### SKYHINGE
+
+*멈춘 황혼의 종*
+
+**[SKYHINGE 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/skyhinge/)** · [소스 코드](./source/skyhinge) · TypeScript · Web Workers · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+시계 위에서 펼치는 카드 게임. 함께 쓰는 열두 시간 문자판에 종을 거세요. 매 턴 바늘이 한 시간씩 움직이고, 그 자리에 걸린 종이 울려 황혼에 멈춘 하늘을 새벽 쪽으로, 혹은 더 깊은 밤으로 끌어당깁니다. 무거운 종은 훨씬 앞에 걸어야 하고, 가벼운 종은 바로 울립니다. 다섯 주조소, 카드 45장, 8일 밤 캠페인과 일일 도전.
+
+| 입력 | 동작 |
+|---|---|
+| 클릭 · 드래그 | 카드를 골라 불 켜진 시각에 걸기 |
+| 우클릭 | 카드나 종 살펴보기 |
+| `1–6` | 카드 선택 |
+| 스페이스 | 바늘 움직이기 |
+| `R` | 재주조 |
+| `Esc` | 일시 정지 |
+
+</details>
+
+### BRIMSTONE CAUCUS
+
+*표는 피로 던져진다*
+
+**[BRIMSTONE CAUCUS 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/brimstone-caucus/)** · [소스 코드](./source/brimstone-caucus) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+영화 같은 연출의 3D 대전 격투 게임. 저주받은 땅 Perdition Flats에서는 모든 선거가 의식 결투로 결판난다. 만년 주지사, 황금 손의 재벌, 포퓰리스트 설교자와 다섯 명이 더해진 가상의 후보 여덟 명. 저마다 약·강 연계기, 패링, 띄우기, 특수기, 궁극기, 그리고 최후 변론을 갖추고 있다. 일곱 번의 토론으로 이어지는 캠페인, 키보드 하나로 즐기는 2인 대전, 그리고 리허설 룸.
+
+| 입력 | 동작 |
+|---|---|
+| `W` `A` `S` `D` | 이동 및 사이드스텝 |
+| `J` `K` | 약공격과 강공격 |
+| `L` `U` | 특수기와 궁극기 |
+| `I` | 잡기 |
+| `Shift` · 스페이스 | 방어와 회피 |
+| `Esc` | 일시 정지 |
+
+</details>
+
+### CANCER CURE 3D
+
+*인체 내부의 전투*
+
+**[CANCER CURE 3D 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/cancer-cure-3d/)** · [소스 코드](./source/cancer-cure-3d) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+인체 내부로 떠나는 교육용 3D 여정. 일곱 개의 안내형 미션이 암이란 무엇인지, 종양과 종양 미세환경이 어떻게 자라는지, 그리고 면역치료, 표적치료, 항암화학요법, 방사선치료, 맞춤의학이 어떻게 작용하는지를 지식 확인 퀴즈와 업적과 함께 보여 줍니다. 교육용 시각화이며 의학적 조언이 아닙니다.
+
+| 입력 | 동작 |
+|---|---|
+| 드래그 | 카메라 회전 |
+| 휠 | 확대/축소 |
+| `W` `A` `S` `D` | 이동 |
+| 클릭 | 세포나 분자 살펴보기 |
+| `Esc` | 일시 정지 |
+
+</details>
+
+### MOLAR MOON
+
+*심야의 치과 의사*
+
+**[MOLAR MOON 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/molar-moon/)** · [소스 코드](./source/molar-moon) · TypeScript · React · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+해가 진 뒤에도 문을 여는 마지막 치과를 무대로, 직접 손으로 치료하는 3D 치과 의사 시뮬레이터. 탐침으로 입안을 검진한 다음, 저마다 다르게 다루는 열다섯 가지 기구로 치석 제거, 연마, 드릴, 충전, 발치, 미백, 임플란트까지 해낸다. 이웃 열두 명과 끝없이 찾아오는 예약 없는 환자를 치료하고, 장비를 사고, 새로운 방을 열어 보자.
+
+| 입력 | 동작 |
+|---|---|
+| 길게 누르기 | 기구 사용 |
+| 드래그 | 시점 회전 |
+| 휠 | 확대/축소 |
+| `1–0` | 기구 선택 |
+| `H` | 다음 단계 보기 |
+| `Esc` | 일시 정지 |
+
+</details>
+
+### ANTEPHON
+
+*들은 것은 빚이 된다*
+
+**[ANTEPHON 플레이](https://sergeypetrosyan-as.github.io/sergeypetrosyan-as/games/antephon/)** · [소스 코드](./source/antephon) · TypeScript · Three.js · Vite · Web Audio
+
+<details>
+<summary><b>플레이 방식 · 조작법</b></summary>
+<br/>
+
+당신이 낸 모든 소리를 14초 뒤 같은 자리에서 되돌려주는 소금 수도원을 배경으로 한 1인칭 공포 게임입니다. 당신의 메아리는 문을 열고, 회랑을 떠도는 것을 따돌립니다. 그러다 소금은 아직 내지 않은 소리까지 돌려주기 시작합니다. 엔딩은 세 가지이며 그중 하나는 숨겨져 있습니다.
+
+아직 개발 중인 신작입니다. 영어만 지원하며 아케이드 페이지에는 아직 없습니다. 데스크톱 브라우저와 키보드, 마우스가 필요합니다. 헤드폰을 착용하세요.
+
+| 입력 | 동작 |
+|---|---|
+| `W` `A` `S` `D` | 이동 |
+| 마우스 | 둘러보기 |
+| 왼쪽 클릭 | 망치로 두드리기 |
+| 오른쪽 클릭 유지 | 귀 막기 |
+| `E` | 사용, 읽기 |
+| `C` · `Shift` | 조용히 걷기 · 달리기 |
+| `Esc` | 일시 정지 |
 
 </details>
 

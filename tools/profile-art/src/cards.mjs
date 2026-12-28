@@ -595,8 +595,8 @@ const scenes = {
   },
 
   // XIV Temperance — the Shelf at the turn of the tide: stilt houses over the wet mud,
-  // a banded tide pole, the moon that pulls the water. Drawn still (the hub shows no loop).
-  tidewrit(g, w, h) {
+  // a banded tide pole, the moon that pulls the water. The tide comes in over the mud and goes out again.
+  tidewrit(g, w, h, t) {
     sky(g, 0, 0, w, h);
     starfield(g, 0, 0, w, h * 0.55, { seed: 141, count: 60, alpha: 0.45, max: 1.3, color: P.ash });
     grain(g, 0, 0, w, h, { seed: 143, density: 1.2, alpha: 0.07 });
@@ -629,6 +629,22 @@ const scenes = {
       g.stroke();
     }
     ground(g, w, h, mud, { seed: 146 });
+    const flood = ((1 - Math.cos(TAU * t)) / 2) * h * 0.135;
+    if (flood > 0.5) {
+      const edge = (x) => mud + flood + Math.sin(x * 0.045) * Math.min(3, flood * 0.2);
+      g.fillStyle = mix(P.night, P.wine, 0.25);
+      g.beginPath();
+      g.moveTo(0, mud);
+      for (let x = 0; x <= w; x += 6) g.lineTo(x, edge(x));
+      g.lineTo(w, mud);
+      g.fill();
+      g.strokeStyle = rgba(P.bone, 0.55);
+      g.lineWidth = 1.5;
+      g.beginPath();
+      for (let x = 0; x <= w; x += 6) (x ? g.lineTo(x, edge(x)) : g.moveTo(x, edge(x)));
+      g.stroke();
+      g.lineWidth = 1;
+    }
     // moon road on the water
     g.fillStyle = rgba(P.bone, 0.25);
     for (let i = 0; i < 7; i++) g.fillRect(w * 0.26 - 14 + (i % 2) * 6, sea + 4 + i * 9, 28 - i * 2, 2);
@@ -673,7 +689,7 @@ const scenes = {
   },
 
   // XX Judgement — the stalled dusk over a bell tower whose dial holds the Hand at XII.
-  skyhinge(g, w, h) {
+  skyhinge(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.ember, 0.35) });
     starfield(g, 0, 0, w, h * 0.5, { seed: 151, count: 55, alpha: 0.4, max: 1.3, color: P.ash });
     grain(g, 0, 0, w, h, { seed: 153, density: 1.1, alpha: 0.07 });
@@ -728,7 +744,7 @@ const scenes = {
     g.fillRect(tx - 22, top + 18, 44, 36);
     g.save();
     g.translate(tx, top + 22);
-    g.rotate(-0.28);
+    g.rotate(-0.28 * Math.cos(TAU * t));
     g.fillStyle = P.tan;
     g.beginPath();
     g.moveTo(-5, 0);
@@ -743,7 +759,7 @@ const scenes = {
     g.fill();
     g.restore();
     // sound rings going out toward the dawn
-    g.strokeStyle = rgba(P.bone, 0.4);
+    g.strokeStyle = rgba(P.bone, 0.08 + 0.32 * Math.cos(TAU * t) ** 2);
     g.lineWidth = 1.4;
     for (const r of [44, 62, 82]) {
       g.beginPath();
@@ -803,7 +819,7 @@ const scenes = {
     // the survivor
     disc(g, cx, cy, 16, { face: P.bone, rim: P.ember, rings: 1, hatch: false, glow: 0.3 });
   },
-  'brimstone-caucus'(g, w, h) {
+  'brimstone-caucus'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.wine, P.red, 0.35) });
     starfield(g, 0, 0, w, h * 0.45, { seed: 171, count: 40, alpha: 0.4, max: 1.2, color: P.ash });
     grain(g, 0, 0, w, h, { seed: 173, density: 1.1, alpha: 0.07 });
@@ -817,19 +833,20 @@ const scenes = {
     disc(g, w * 0.5, h * 0.36, 74, { face: P.rose, rim: P.red, rings: 2, hatch: true, glow: 0.2, shadow: P.wine, phase: 0 });
     mesa(g, -10, w + 10, hy, { seed: 175, height: 34, fill: mix(P.dusk, P.wine, 0.5), plateaus: 2, strataAlpha: 0.2, bottom: hy + 4 });
     ground(g, w, h, hy, { seed: 176 });
-    // the scales of the caucus: one pan holds a ballot, the other a fist of coin
+    // the scales of the caucus: one pan holds a ballot, the other a fist of coin; they tip and tip back
+    const tilt = 0.03 * Math.cos(TAU * t), ly = 0.2 + tilt, ry = 0.2 - tilt;
     g.strokeStyle = P.ink;
     g.fillStyle = P.ink;
     g.lineWidth = 4;
     g.beginPath();
     g.moveTo(w * 0.5, h * 0.1);
     g.lineTo(w * 0.5, h * 0.2);
-    g.moveTo(w * 0.2, h * 0.23);
-    g.lineTo(w * 0.8, h * 0.17);
+    g.moveTo(w * 0.2, h * ly);
+    g.lineTo(w * 0.8, h * ry);
     g.stroke();
     stampStar(g, w * 0.5, h * 0.2, 8, { fill: P.red, edge: P.bone });
     g.lineWidth = 1.5;
-    for (const [px, py, drop] of [[0.2, 0.23, 0.2], [0.8, 0.17, 0.16]]) {
+    for (const [px, py, drop] of [[0.2, ly, 0.2], [0.8, ry, 0.16]]) {
       const x = w * px, y = h * py, by = y + h * drop;
       g.beginPath();
       g.moveTo(x, y); g.lineTo(x - 22, by);
@@ -840,9 +857,9 @@ const scenes = {
       g.fill();
     }
     g.fillStyle = P.bone;
-    g.fillRect(w * 0.2 - 9, h * 0.43 - 15, 18, 13);
+    g.fillRect(w * 0.2 - 9, h * (ly + 0.2) - 15, 18, 13);
     g.fillStyle = P.ember;
-    for (const dx of [-8, 0, 8]) { g.beginPath(); g.arc(w * 0.8 + dx, h * 0.33 - 4, 4.5, 0, TAU); g.fill(); }
+    for (const dx of [-8, 0, 8]) { g.beginPath(); g.arc(w * 0.8 + dx, h * (ry + 0.16) - 4, 4.5, 0, TAU); g.fill(); }
     // two candidates settle it the old way
     const fighter = (x, dir, hat) => {
       g.fillStyle = P.ink;
@@ -871,7 +888,7 @@ const scenes = {
     stampStar(g, w * 0.5, hy - 58, 9, { fill: P.bone, edge: P.red });
   },
   // II The High Priestess — between two pillars of DNA, a lens holds one cell under a star.
-  'cancer-cure-3d'(g, w, h) {
+  'cancer-cure-3d'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.wine, 0.4) });
     starfield(g, 0, 0, w, h * 0.7, { seed: 211, count: 46, alpha: 0.4, max: 1.2, color: P.ash });
     grain(g, 0, 0, w, h, { seed: 213, density: 1.1, alpha: 0.07 });
@@ -983,7 +1000,7 @@ const scenes = {
     g.beginPath(); g.arc(cx + 4, cy + 8, 2.6, 0, TAU); g.fill();
     // the ring of small pale immune cells keeping watch
     for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * TAU + 0.39, d = R + 40;
+      const a = ((i + t) / 8) * TAU + 0.39, d = R + 40;
       const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 1.12;
       g.strokeStyle = P.bone;
       g.lineWidth = 1.6;
@@ -1003,7 +1020,7 @@ const scenes = {
     }
   },
   // VIII Strength — a lion holds its jaws open for a dentist's mirror under a carved moon.
-  'molar-moon'(g, w, h) {
+  'molar-moon'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.dusk, P.wine, 0.5) });
     starfield(g, 0, 0, w, h * 0.6, { seed: 231, count: 40, alpha: 0.45, max: 1.2, color: P.ash });
     grain(g, 0, 0, w, h, { seed: 233, density: 1.1, alpha: 0.07 });
@@ -1055,17 +1072,137 @@ const scenes = {
     for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(cx + s * (54 - k), cy - 22 + k * 9); g.lineTo(cx + s * (68 - k * 2), cy - 25 + k * 9); g.stroke(); }
     // the mirror reaches in from the lower right
     const mx = cx + 13, my = cy + 42;
+    const back = ((1 - Math.cos(TAU * t)) / 2) * 0.42;
+    g.save();
+    g.translate((w + 8 - mx - 14) * back, (h * 0.93 - my - 10) * back);
     g.strokeStyle = P.ink; g.lineWidth = 9; g.beginPath(); g.moveTo(mx + 14, my + 10); g.lineTo(w + 8, h * 0.93); g.stroke();
     g.strokeStyle = P.ash; g.lineWidth = 5; g.beginPath(); g.moveTo(mx + 14, my + 10); g.lineTo(w + 8, h * 0.93); g.stroke();
     g.strokeStyle = P.bone; g.lineWidth = 1.4; g.beginPath(); g.moveTo(mx + 16, my + 8); g.lineTo(w + 8, h * 0.922); g.stroke();
     oval(mx, my, 18, 15, P.ink, 0.5); oval(mx, my, 15.5, 12.5, P.ash, 0.5); oval(mx, my, 12.5, 9.8, P.night, 0.5);
     g.save(); g.beginPath(); g.ellipse(mx, my, 12.5, 9.8, 0.5, 0, TAU); g.clip(); g.fillStyle = P.bone; tooth(mx + 1, my - 10, 6, 15, 1); g.restore();
+    g.restore();
     // infinity of Strength, stamped as the smile's gleam
     g.strokeStyle = P.bone; g.lineWidth = 3; g.beginPath();
     for (let i = 0; i <= 60; i++) { const a = (i / 60) * TAU, q = 1 + Math.sin(a) ** 2, x = cx + (28 * Math.cos(a)) / q, y = h * 0.1 + (28 * Math.sin(a) * Math.cos(a)) / q; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
     g.stroke();
     stampStar(g, cx - 31, cy + 30, 9, { fill: P.bone, edge: P.red, points: 4, inner: 0.3 });
     g.lineCap = 'butt';
+  },
+  // V The Hierophant — a knock spreads through a salt nave where a bell walks on four long arms.
+  antephon(g, w, h, t) {
+    sky(g, 0, 0, w, h, { deep: P.ink, top: P.ink, bottom: mix(P.wine, P.night, 0.45) });
+    grain(g, 0, 0, w, h, { seed: 253, density: 1.4, alpha: 0.08 });
+    const cx = w * 0.5, floor = h * 0.8;
+    // the far door, the only light the Brothers left burning
+    const glow = g.createRadialGradient(cx, h * 0.5, 0, cx, h * 0.5, w * 0.55);
+    glow.addColorStop(0, rgba(P.ember, 0.6));
+    glow.addColorStop(1, rgba(P.ember, 0));
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+    // receding arches of banded salt, each frame cut from the last
+    const arch = (half, top, inset, fill, line) => {
+      const shape = (c) => {
+        c.rect(0, 0, w, floor + 2);
+        c.moveTo(cx - half, floor + 2);
+        c.lineTo(cx - half, top + half);
+        c.quadraticCurveTo(cx - half * 0.9, top + half * 0.35, cx, top);
+        c.quadraticCurveTo(cx + half * 0.9, top + half * 0.35, cx + half, top + half);
+        c.lineTo(cx + half, floor + 2);
+        c.closePath();
+      };
+      g.save();
+      g.beginPath();
+      shape(g);
+      g.clip('evenodd');
+      g.fillStyle = fill;
+      g.fillRect(0, 0, w, floor + 2);
+      g.strokeStyle = line;
+      g.lineWidth = 1.2;
+      for (let y = 8; y < floor; y += inset) {
+        g.beginPath();
+        for (let x = 0; x <= w; x += 8) (x ? g.lineTo(x, y + Math.sin(x * 0.05 + y) * 2) : g.moveTo(x, y));
+        g.stroke();
+      }
+      g.restore();
+    };
+    arch(66, h * 0.2, 9, mix(P.wine, P.red, 0.18), rgba(P.rose, 0.22));
+    arch(98, h * 0.115, 12, mix(P.wine, P.ink, 0.35), rgba(P.rose, 0.2));
+    arch(130, h * 0.03, 15, mix(P.wine, P.ink, 0.68), rgba(P.rose, 0.16));
+    ground(g, w, h, floor, { fill: P.mesa, seed: 256 });
+    // the knock: rings leave the hammer, and each takes the next one's place
+    const kx = w * 0.27, ky = h * 0.83;
+    for (let k = 0; k < 6; k++) {
+      const u = (k + t) / 6;
+      g.strokeStyle = rgba(P.bone, 0.75 * Math.min(1, u * 8) * (1 - u));
+      g.lineWidth = 2.4 - 1.6 * u;
+      g.beginPath();
+      g.arc(kx, ky, 8 + u * 270, 0, TAU);
+      g.stroke();
+    }
+    // the bell that walks: four arms, too long, with hands on the salt
+    const bx = w * 0.56, top = h * 0.3, lip = h * 0.57;
+    g.strokeStyle = P.ink;
+    g.fillStyle = P.ink;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (const [sx, ex, ey, hx, hy] of [[-30, -78, 0.36, -62, 0.815], [32, 84, 0.35, 72, 0.825], [-18, -46, 0.45, -26, 0.79], [20, 50, 0.44, 30, 0.795]]) {
+      g.lineWidth = 9;
+      g.beginPath();
+      g.moveTo(bx + sx, h * 0.42);
+      g.lineTo(bx + ex, h * ey);
+      g.stroke();
+      g.lineWidth = 6.5;
+      g.beginPath();
+      g.moveTo(bx + ex, h * ey);
+      g.lineTo(bx + hx, h * hy);
+      g.stroke();
+      g.lineWidth = 2.6;
+      for (const f of [-11, -5, 2, 9]) {
+        g.beginPath();
+        g.moveTo(bx + hx, h * hy - 3);
+        g.lineTo(bx + hx + f, h * hy + 9 - Math.abs(f) * 0.25);
+        g.stroke();
+      }
+    }
+    const bell = (c) => {
+      c.moveTo(bx - 9, top);
+      c.quadraticCurveTo(bx - 38, top + 10, bx - 40, top + 58);
+      c.quadraticCurveTo(bx - 42, lip - 20, bx - 58, lip);
+      c.quadraticCurveTo(bx, lip + 13, bx + 58, lip);
+      c.quadraticCurveTo(bx + 42, lip - 20, bx + 40, top + 58);
+      c.quadraticCurveTo(bx + 38, top + 10, bx + 9, top);
+      c.closePath();
+    };
+    g.beginPath();
+    bell(g);
+    g.fillStyle = mix(P.saddle, P.ink, 0.35);
+    g.fill();
+    hatchClip(g, bell, { angle: 0.5, gap: 4, color: P.ink, alpha: 0.55, bounds: [bx - 60, top, 120, lip - top + 14] });
+    g.strokeStyle = P.ink;
+    g.lineWidth = 3;
+    g.beginPath();
+    bell(g);
+    g.stroke();
+    // ribs cast into the bronze, and the dark of its mouth
+    g.strokeStyle = rgba(P.tan, 0.75);
+    g.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const y = top + 26 + i * 15, r = 27 + i * 2.6;
+      for (const s of [-1, 1]) {
+        g.beginPath();
+        g.moveTo(bx + s * 4, y - 5);
+        g.quadraticCurveTo(bx + s * r * 0.8, y - 6, bx + s * r, y + 8);
+        g.stroke();
+      }
+    }
+    g.fillStyle = P.ink;
+    g.beginPath();
+    g.ellipse(bx, lip + 1, 55, 8, 0, 0, TAU);
+    g.fill();
+    // the sounder with her lamp, hammer to the floor
+    figure(g, w * 0.17, h * 0.88, 25, { fill: P.bone, hat: false, coat: true, lantern: true });
+    g.lineCap = 'butt';
+    g.lineJoin = 'miter';
   },
 };
 
@@ -1081,12 +1218,14 @@ export const CARDS = [
   { id: 'blackout-protocol', title: 'BLACKOUT PROTOCOL', n: 9, arcana: 'The Hermit' },
   { id: 'void-survivor', title: 'VOID SURVIVOR', n: 19, arcana: 'The Sun' },
   { id: 'mystical-western-jump', title: 'MYSTICAL WESTERN JUMP: CYBERWORLD', n: 0, arcana: 'The Fool' },
-  // A still card: it has no hover loop in the hub, so the `cards` group skips it.
-  { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance', still: true },
-  { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement', still: true },
-  { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice', still: true },
-  { id: 'cancer-cure-3d', title: 'CANCER CURE 3D', n: 2, arcana: 'The High Priestess', still: true },
-  { id: 'molar-moon', title: 'MOLAR MOON', n: 8, arcana: 'Strength', still: true },
+  // From here on the loops are shown in the README only; the hub shows the still.
+  { id: 'tidewrit', title: 'TIDEWRIT', n: 14, arcana: 'Temperance' },
+  { id: 'skyhinge', title: 'SKYHINGE', n: 20, arcana: 'Judgement' },
+  { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice' },
+  { id: 'cancer-cure-3d', title: 'CANCER CURE 3D', n: 2, arcana: 'The High Priestess' },
+  { id: 'molar-moon', title: 'MOLAR MOON', n: 8, arcana: 'Strength' },
+  // Not on the hub yet.
+  { id: 'antephon', title: 'ANTEPHON', n: 5, arcana: 'The Hierophant' },
 ];
 
 /* ------------------------------------------------------------- card frame */
