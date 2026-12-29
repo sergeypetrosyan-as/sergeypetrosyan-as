@@ -69,55 +69,162 @@ export interface PbrMaps {
   roughnessMap: THREE.Texture;
 }
 
-/** Horizontal strakes with butt joints, grain, tar seams, nail heads and salt weathering. */
-export function planks(base: [number, number, number], seed: number, rows = 8): PbrMaps {
+/** A normal map from heights already laid out on a tiling grid. */
+function normalFromGrid(size: number, h: Float32Array, strength: number): THREE.DataTexture {
+  const at = (x: number, y: number): number => h[((y + size) % size) * size + ((x + size) % size)]!;
+  return dataTexture(size, (u, v, o) => {
+    const x = Math.round(u * size);
+    const y = Math.round(v * size);
+    const dx = (at(x + 1, y) - at(x - 1, y)) * strength * (size / 512);
+    const dy = (at(x, y + 1) - at(x, y - 1)) * strength * (size / 512);
+    const l = Math.hypot(dx, dy, 1);
+    o[0] = (-dx / l) * 127 + 128;
+    o[1] = (-dy / l) * 127 + 128;
+    o[2] = (1 / l) * 127 + 128;
+  }, false);
+}
+
+/**
+ * Horizontal strakes with butt joints, grain, knots, checks, tar seams, nail heads and salt
+ * weathering. Every plank is sampled once and the colour, relief and gloss are all cut from that.
+ */
+export function planks(base: [number, number, number], seed: number, rows = 8, size = 1024): PbrMaps {
   const rng = new Rng(seed);
   const shade: number[] = [];
   const joint: number[] = [];
+  const knot: number[] = [];
+  const warm: number[] = [];
   for (let i = 0; i < rows; i++) {
     shade.push(rng.range(0.72, 1.18));
     joint.push(rng.next());
+    knot.push(rng.next());
+    warm.push(rng.range(-0.06, 0.06));
   }
-  const sample = (u: number, v: number): { seam: number; row: number; grain: number; wear: number; nail: number } => {
+  const height = new Float32Array(size * size);
+  const rough = new Float32Array(size * size);
+  const map = dataTexture(size, (u, v, o) => {
     const fv = ((v % 1) + 1) % 1;
     const row = Math.floor(fv * rows) % rows;
     const inRow = fv * rows - row;
     const ju = (((u - joint[row]!) % 0.5) + 0.5) % 0.5;
-    const seam = inRow < 0.07 || inRow > 0.95 || ju < 0.006 ? 1 : 0;
-    const grain = tileFbm(u * 6 + tileNoise(u * 12, v * 48, 12, seed) * 0.8, v * 96, 6, seed + row, 3);
+    // Seams are caulked and tarred; plank edges are worn round, so the relief eases into them.
+    const edge = Math.min(inRow, 1 - inRow);
+    const seam = edge < 0.055 || ju < 0.005 ? 1 : 0;
+    const round = clamp(edge / 0.16, 0, 1);
+    // A knot bends the grain round itself and stands dark and proud.
+    const ku = ((((u - knot[row]!) % 1) + 1.5) % 1) - 0.5;
+    const kd = Math.hypot(ku * 26, (inRow - 0.5) * 2.4);
+    const swirl = Math.exp(-kd * kd * 1.6);
+    const grain = tileFbm(u * 6 + tileNoise(u * 12, v * 48, 12, seed) * 0.8, v * 96 + swirl * 5 * Math.sin(kd * 9), 6, seed + row, 3);
+    const fine = tileNoise(u * 40, v * 512, 40, seed + 31);
     const wear = tileFbm(u * 7, v * 7, 7, seed + 7, 4);
     const nail = Math.hypot((ju - 0.022) * 40, (Math.abs(inRow - 0.5) - 0.25) * 6) < 0.28 ? 1 : 0;
-    return { seam, row, grain, wear, nail };
-  };
-  const map = dataTexture(512, (u, v, o) => {
-    const s = sample(u, v);
-    const k = shade[s.row]! * (0.66 + s.grain * 0.68) * (s.seam ? 0.3 : 1) * (s.nail ? 0.45 : 1);
-    const salt = clamp((s.wear - 0.58) * 2.4, 0, 0.55);
-    for (let c = 0; c < 3; c++) o[c] = base[c]! * k * (1 - salt) + 150 * salt;
+    // Checks: short dark splits running with the grain, opening from the butt ends.
+    const check = tileNoise(u * 9, v * rows * 5, 9, seed + 53) > 0.83 && fine > 0.55 ? 1 : 0;
+    const k = shade[row]! * (0.62 + grain * 0.6 + fine * 0.14) * (seam ? 0.26 : 0.82 + round * 0.18) * (nail ? 0.4 : 1) * (1 - swirl * 0.5) * (check ? 0.6 : 1);
+    const salt = seam ? 0 : clamp((wear - 0.58) * 2.4, 0, 0.55);
+    const rust = nail ? 0 : clamp(1 - Math.hypot((ju - 0.022) * 22, (Math.abs(inRow - 0.5) - 0.32) * 5), 0, 1) * 0.3;
+    o[0] = (base[0] * k * (1 + warm[row]!) + rust * 40) * (1 - salt) + 150 * salt;
+    o[1] = base[1] * k * (1 - rust * 0.3) * (1 - salt) + 150 * salt;
+    o[2] = base[2] * k * (1 - warm[row]!) * (1 - rust * 0.6) * (1 - salt) + 150 * salt;
+    const i = Math.round(v * size) * size + Math.round(u * size);
+    height[i] = (seam ? 0 : 0.7 + round * 0.3) + grain * 0.4 + fine * 0.12 + nail * 0.3 + swirl * 0.25 - check * 0.3;
+    rough[i] = 150 + wear * 100 - grain * 40 - nail * 60 + (seam ? 30 : 0);
   }, true);
-  const height = (u: number, v: number): number => {
-    const s = sample(u, v);
-    return (s.seam ? 0 : 1) + s.grain * 0.45 + s.nail * 0.3;
-  };
-  const roughnessMap = dataTexture(256, (u, v, o) => {
-    const s = sample(u, v);
-    o[0] = o[1] = o[2] = 150 + s.wear * 100 - s.grain * 40;
+  const roughnessMap = dataTexture(size / 2, (u, v, o) => {
+    o[0] = o[1] = o[2] = rough[Math.round(v * size) * size + Math.round(u * size)]!;
   }, false);
-  return { map, normalMap: normalFromHeight(512, height, 2.2), roughnessMap };
+  return { map, normalMap: normalFromGrid(size, height, 2.2), roughnessMap };
 }
 
+/**
+ * Sailcloth: cloths seamed with twin rows of stitches, tabling round the edges, reef bands with
+ * their points hanging, patches, and the stains of a long commission.
+ */
 export function cloth(tint: [number, number, number], seed: number): THREE.Texture {
-  return dataTexture(512, (u, v, o) => {
-    const weave = 0.94 + 0.06 * Math.sin(u * 900) * Math.sin(v * 900);
-    const panel = (u * 9) % 1 < 0.03 ? 0.72 : 1;
-    const reefBand = Math.abs(v - 0.7) < 0.006 || Math.abs(v - 0.46) < 0.006 ? 0.75 : 1;
+  const rng = new Rng(seed);
+  const patches = Array.from({ length: 5 }, () => ({ u: rng.range(0.08, 0.8), v: rng.range(0.08, 0.8), w: rng.range(0.05, 0.11), h: rng.range(0.04, 0.09), k: rng.range(0.84, 1.12) }));
+  const size = 1024;
+  return dataTexture(size, (u, v, o) => {
+    const weave = 0.93 + 0.07 * Math.sin(u * size * 1.2) * Math.sin(v * size * 1.2);
+    // Twelve cloths across, each a slightly different bolt of canvas.
+    const strip = Math.floor(u * 12);
+    const inStrip = u * 12 - strip;
+    const bolt = 0.94 + tileNoise(strip * 1.7, 3, 64, seed) * 0.12;
+    const stitch = (d: number, along: number): number => (Math.abs(d) < 0.0016 && (along * 240) % 1 < 0.6 ? 0.62 : 1);
+    const seam = (inStrip < 0.07 ? 0.9 : 1) * stitch((inStrip - 0.012) / 12, v) * stitch((inStrip - 0.058) / 12, v + 0.002);
+    let reef = 1;
+    for (const band of [0.46, 0.7]) {
+      const d = v - band;
+      if (Math.abs(d) < 0.011) reef *= 0.86 * stitch(Math.abs(d) - 0.009, u);
+      // A reef point through every cloth, hanging below the band.
+      if (d > -0.038 && d < 0.012 && Math.abs(inStrip - 0.5) < 0.035) reef *= 0.55;
+    }
+    const border = Math.min(u, 1 - u, v, 1 - v);
+    const tabling = border < 0.022 ? 0.8 * stitch(border - 0.019, u + v) : 1;
+    const rope = border < 0.006 ? 0.5 : 1;
+    let patch = 1;
+    for (const p of patches) {
+      const du = Math.abs(u - p.u) / p.w;
+      const dv = Math.abs(v - p.v) / p.h;
+      if (du < 1 && dv < 1) patch = p.k * (du > 0.9 || dv > 0.88 ? stitch(0, (u + v) * 1.4) * 0.92 : 1);
+    }
     const stain = 0.72 + tileFbm(u * 5, v * 5, 5, seed, 5) * 0.56;
-    const edge = u < 0.02 || u > 0.98 || v < 0.02 || v > 0.98 ? 0.65 : 1;
-    const k = weave * panel * reefBand * stain * edge;
+    // Rain and rust run down from the head.
+    const streak = 1 - clamp(tileNoise(u * 70, v * 2.5, 70, seed + 5) - 0.62, 0, 1) * 0.5 * (1 - v);
+    const k = weave * bolt * seam * reef * tabling * rope * patch * stain * streak;
     o[0] = tint[0] * k;
-    o[1] = tint[1] * k;
-    o[2] = tint[2] * k;
+    o[1] = tint[1] * k * (0.985 + streak * 0.015);
+    o[2] = tint[2] * k * (0.95 + streak * 0.05);
   }, true);
+}
+
+/** Three-strand laid rope: `u` runs round the line and `v` along it. */
+export function ropeTexture(): THREE.Texture {
+  return dataTexture(64, (u, v, o) => {
+    const lay = (((u + v) * 3) % 1 + 1) % 1;
+    const strand = Math.sin(lay * Math.PI);
+    const yarn = 0.9 + 0.1 * Math.sin((u - v * 2) * 6.2831853 * 8);
+    o[0] = o[1] = o[2] = (70 + 185 * Math.pow(strand, 0.7)) * yarn;
+  }, true);
+}
+
+/** Palm bark: the ringed scars of fallen fronds, cracked and fibrous. */
+export function barkTexture(): { map: THREE.Texture; normalMap: THREE.Texture } {
+  const h = (u: number, v: number): number => {
+    const ring = (((v * 14 + tileNoise(u * 6, v * 3, 6, 61) * 0.7) % 1) + 1) % 1;
+    return Math.pow(ring, 0.5) * 0.8 + tileFbm(u * 16, v * 48, 16, 67, 3) * 0.5;
+  };
+  const map = dataTexture(256, (u, v, o) => {
+    const k = 0.45 + h(u, v) * 0.55;
+    const moss = clamp(tileFbm(u * 4, v * 4, 4, 71, 3) - 0.55, 0, 1) * 1.2;
+    o[0] = 150 * k * (1 - moss * 0.4);
+    o[1] = 128 * k * (1 + moss * 0.15);
+    o[2] = 98 * k * (1 - moss * 0.5);
+  }, true);
+  return { map, normalMap: normalFromHeight(256, h, 3) };
+}
+
+/** Courses of clay pantiles, each a little differently fired, with lichen in the shade of the laps. */
+export function roofTiles(): { map: THREE.Texture; normalMap: THREE.Texture } {
+  const h = (u: number, v: number): number => {
+    const row = Math.floor(v * 10);
+    const fu = (((u * 9 + (row % 2) * 0.5) % 1) + 1) % 1;
+    const fv = v * 10 - row;
+    return Math.sin(fu * Math.PI) * 0.7 + fv * 0.6 + tileNoise(u * 60, v * 60, 60, 43) * 0.12;
+  };
+  const map = dataTexture(256, (u, v, o) => {
+    const row = Math.floor(v * 10);
+    const col = Math.floor(u * 9 + (row % 2) * 0.5);
+    const fired = 0.78 + tileNoise(col * 1.3 + 0.5, row * 1.7 + 0.5, 32, 47) * 0.44;
+    const lap = v * 10 - row < 0.14 ? 0.5 : 1;
+    const lichen = clamp(tileFbm(u * 6, v * 6, 6, 59, 4) - 0.6, 0, 1) * 1.6;
+    const k = fired * lap * (0.75 + h(u, v) * 0.25);
+    o[0] = 255 * k * (1 - lichen * 0.35);
+    o[1] = 255 * k * (1 - lichen * 0.1);
+    o[2] = 255 * k * (1 - lichen * 0.4);
+  }, true);
+  return { map, normalMap: normalFromHeight(256, h, 2.4) };
 }
 
 export function stone(seed: number): PbrMaps {
@@ -164,7 +271,7 @@ export const foamTexture = (): THREE.DataTexture => dataTexture(512, (u, v, o) =
  * droplets, and a tongue of flame. Colour holds the shading, alpha the shape.
  */
 export function particleAtlas(): THREE.DataTexture {
-  const t = dataTexture(256, (U, V, o) => {
+  const t = dataTexture(512, (U, V, o) => {
     const tile = (U < 0.5 ? 0 : 1) + (V < 0.5 ? 0 : 2);
     const u = (U * 2) % 1;
     const v = (V * 2) % 1;
@@ -206,41 +313,96 @@ const toTexture = (c: HTMLCanvasElement): THREE.CanvasTexture => {
 };
 
 export function frondTexture(): THREE.Texture {
-  const [c, g] = canvas(256, 128);
+  const [c, g] = canvas(512, 256);
   const rng = new Rng(3);
-  g.lineCap = 'round';
-  for (let x = 8; x < 250; x += 5) {
-    const len = 62 * Math.sin((x / 256) * Math.PI * 0.92 + 0.15);
+  // Each leaflet is a tapered blade off the midrib; some are split, browned or missing.
+  for (let x = 14; x < 500; x += 7) {
+    const len = 124 * Math.pow(Math.sin((x / 512) * Math.PI * 0.9 + 0.2), 0.8);
     for (const s of [-1, 1]) {
-      g.strokeStyle = `hsl(${rng.range(78, 112)}, ${rng.range(32, 52)}%, ${rng.range(15, 30)}%)`;
-      g.lineWidth = rng.range(2.5, 5);
+      if (rng.chance(0.06)) continue;
+      const dry = rng.chance(0.1);
+      const tipX = x + rng.range(40, 72);
+      const tipY = 128 + s * len * rng.range(0.82, 1.05);
+      const w = rng.range(4, 7);
+      const fill = g.createLinearGradient(x, 128, tipX, tipY);
+      const hue = dry ? rng.range(38, 56) : rng.range(74, 112);
+      fill.addColorStop(0, `hsl(${hue}, ${rng.range(34, 52)}%, ${rng.range(13, 20)}%)`);
+      fill.addColorStop(1, `hsl(${hue - 8}, ${rng.range(36, 56)}%, ${dry ? 34 : rng.range(24, 36)}%)`);
+      g.fillStyle = fill;
       g.beginPath();
-      g.moveTo(x, 64);
-      g.quadraticCurveTo(x + 18, 64 + s * len * 0.45, x + rng.range(22, 38), 64 + s * len);
-      g.stroke();
+      g.moveTo(x - w, 128);
+      g.quadraticCurveTo(x + 22, 128 + s * len * 0.5 - s * w, tipX, tipY);
+      g.quadraticCurveTo(x + 30, 128 + s * len * 0.42 + s * w, x + w, 128);
+      g.fill();
     }
   }
-  g.strokeStyle = '#5a5326';
-  g.lineWidth = 4;
+  g.strokeStyle = '#6b6130';
+  g.lineWidth = 7;
+  g.lineCap = 'round';
   g.beginPath();
-  g.moveTo(0, 64);
-  g.lineTo(250, 64);
+  g.moveTo(4, 128);
+  g.lineTo(500, 128);
+  g.stroke();
+  g.strokeStyle = '#8a8046';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(4, 126.5);
+  g.lineTo(500, 126.5);
   g.stroke();
   return toTexture(c);
 }
 
+/** A spray of broad leaves: pointed blades with a midrib, thinning to open air at the edge of the card. */
 export function leafTexture(): THREE.Texture {
-  const [c, g] = canvas(256, 256);
+  const [c, g] = canvas(512, 512);
   const rng = new Rng(17);
-  for (let i = 0; i < 620; i++) {
+  for (let i = 0; i < 420; i++) {
     const a = rng.range(0, 7);
-    const r = Math.sqrt(rng.next()) * 112;
-    g.fillStyle = `hsl(${rng.range(74, 125)}, ${rng.range(28, 50)}%, ${rng.range(13, 36)}%)`;
+    const r = Math.pow(rng.next(), 0.75) * 232;
+    const x = 256 + Math.cos(a) * r;
+    const y = 256 + Math.sin(a) * r;
+    const len = rng.range(22, 46) * (1 - r / 520);
+    const wide = len * rng.range(0.28, 0.42);
+    const turn = a + rng.range(-1.1, 1.1);
+    // Leaves deep in the spray are in shade; those at the surface catch the sun.
+    const light = 12 + (i / 420) * 20 + rng.range(-4, 6);
+    g.save();
+    g.translate(x, y);
+    g.rotate(turn);
+    g.fillStyle = `hsl(${rng.range(76, 124)}, ${rng.range(30, 54)}%, ${light}%)`;
     g.beginPath();
-    g.ellipse(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, rng.range(8, 16), rng.range(4, 7), rng.range(0, 3.2), 0, 7);
+    g.moveTo(-len, 0);
+    g.quadraticCurveTo(0, -wide * 1.5, len, 0);
+    g.quadraticCurveTo(0, wide * 1.5, -len, 0);
     g.fill();
+    g.strokeStyle = `hsla(${rng.range(70, 100)}, 40%, ${light + 12}%, 0.7)`;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(-len * 0.9, 0);
+    g.lineTo(len * 0.9, 0);
+    g.stroke();
+    g.restore();
   }
   return toTexture(c);
+}
+
+/** Living rock: bedded, jointed, pitted, with lichen on its weather side. */
+export function rockTexture(seed: number): { map: THREE.Texture; normalMap: THREE.Texture } {
+  const h = (u: number, v: number): number => {
+    const warp = tileFbm(u * 3, v * 3, 3, seed + 1, 3);
+    const beds = 1 - Math.abs(tileFbm(u * 4 + warp * 0.6, v * 14 + warp * 2.2, 4, seed, 4) * 2 - 1);
+    const joint = Math.abs(tileFbm(u * 5 + 0.3, v * 5, 5, seed + 9, 3) * 2 - 1);
+    return beds * 0.7 + tileFbm(u * 24, v * 24, 24, seed + 3, 3) * 0.45 - Math.pow(clamp(1 - joint * 9, 0, 1), 2) * 0.9;
+  };
+  const map = dataTexture(512, (u, v, o) => {
+    const k = 0.5 + h(u, v) * 0.42 + (tileNoise(u * 128, v * 128, 128, seed + 5) - 0.5) * 0.12;
+    const lichen = clamp(tileFbm(u * 6, v * 6, 6, seed + 13, 4) - 0.58, 0, 1) * 2.2;
+    const rust = clamp(tileFbm(u * 3, v * 9, 3, seed + 17, 3) - 0.6, 0, 1) * 1.5;
+    o[0] = 150 * k * (1 - lichen * 0.25 + rust * 0.25) + lichen * 30;
+    o[1] = 142 * k * (1 + lichen * 0.05 - rust * 0.05) + lichen * 34;
+    o[2] = 130 * k * (1 - lichen * 0.45 - rust * 0.3);
+  }, true);
+  return { map, normalMap: normalFromHeight(512, h, 3.2) };
 }
 
 export type FlagKind = 'player' | 'crown' | 'ledger' | 'choir';
@@ -293,4 +455,72 @@ export function flagTexture(kind: FlagKind): THREE.Texture {
     g.fillRect((i * 97) % 256, (i * 57) % 160, 3, 3);
   }
   return toTexture(c);
+}
+
+/** A tuft of grass blades on a clear ground. */
+export function grassTexture(): THREE.Texture {
+  const [c, g] = canvas(128, 128);
+  const rng = new Rng(29);
+  g.lineCap = 'round';
+  for (let i = 0; i < 46; i++) {
+    const x = rng.range(14, 114);
+    const lean = rng.range(-30, 30);
+    const tall = rng.range(50, 122);
+    g.strokeStyle = `hsl(${rng.range(58, 104)}, ${rng.range(28, 52)}%, ${rng.range(20, 44)}%)`;
+    g.lineWidth = rng.range(2, 4.5);
+    g.beginPath();
+    g.moveTo(x, 128);
+    g.quadraticCurveTo(x + lean * 0.2, 128 - tall * 0.6, x + lean, 128 - tall);
+    g.stroke();
+  }
+  return toTexture(c);
+}
+
+/** A hanging curtain of vines and aerial roots. */
+export function vineTexture(): THREE.Texture {
+  const [c, g] = canvas(128, 256);
+  const rng = new Rng(37);
+  g.lineCap = 'round';
+  for (let i = 0; i < 11; i++) {
+    let x = rng.range(10, 118);
+    const len = rng.range(110, 250);
+    g.strokeStyle = `hsl(${rng.range(70, 100)}, 30%, ${rng.range(14, 24)}%)`;
+    g.lineWidth = rng.range(1.5, 3);
+    g.beginPath();
+    g.moveTo(x, 0);
+    for (let y = 0; y < len; y += 12) {
+      x += rng.range(-4, 4);
+      g.lineTo(x, y);
+      if (rng.chance(0.75)) {
+        g.save();
+        g.fillStyle = `hsl(${rng.range(80, 122)}, ${rng.range(34, 52)}%, ${rng.range(18, 36)}%)`;
+        g.beginPath();
+        g.ellipse(x + rng.range(-7, 7), y, rng.range(4, 8), rng.range(2.5, 4), rng.range(0, 3.1), 0, 7);
+        g.fill();
+        g.restore();
+      }
+    }
+    g.stroke();
+  }
+  return toTexture(c);
+}
+
+/** Knotted fishing net, open between the meshes. */
+export function netTexture(): THREE.Texture {
+  const [c, g] = canvas(128, 128);
+  g.strokeStyle = '#9b8a66';
+  g.lineWidth = 2.2;
+  for (let i = -128; i < 256; i += 16) {
+    g.beginPath();
+    g.moveTo(i, 0);
+    g.lineTo(i + 128, 128);
+    g.moveTo(i + 128, 0);
+    g.lineTo(i, 128);
+    g.stroke();
+  }
+  g.fillStyle = '#5d5138';
+  for (let x = 0; x <= 128; x += 8) for (let y = (x / 8) % 2 ? 8 : 0; y <= 128; y += 16) g.fillRect(x - 2, y - 2, 4, 4);
+  const t = toTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
 }

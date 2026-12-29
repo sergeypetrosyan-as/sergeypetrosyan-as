@@ -12,6 +12,9 @@ import { SHIPS } from '../sim/ships.ts';
 import type { Game, SimEvent } from '../sim/types.ts';
 import { seaHeight } from '../sim/waves.ts';
 import { ISLANDS } from '../sim/world.ts';
+import { barrel, crate } from './props.ts';
+import type { Kit } from './props.ts';
+import { Builder } from './ship-model.ts';
 import { particleAtlas } from './textures.ts';
 
 interface Particle {
@@ -289,6 +292,70 @@ export interface FxLight {
 }
 
 const SHARDS = 320;
+const GULLS = 40;
+const FLOTSAM = 16;
+const ONE: Kit<'a'> = { wood: 'a', dark: 'a', iron: 'a', rope: 'a', glass: 'a', brass: 'a', cloth: 'a', skin: 'a', black: 'a' };
+
+/** One of the deck props as a single geometry, shaded per vertex, for instancing. */
+function propGeometry(make: (b: Builder<'a'>) => void): THREE.BufferGeometry {
+  const b = new Builder<'a'>();
+  make(b);
+  const group = b.build({ a: new THREE.Material() }, false);
+  const mesh = group.children[0] as THREE.Mesh;
+  (mesh.material as THREE.Material).dispose();
+  return mesh.geometry;
+}
+
+/** A gull in two parts, so the wings can beat without the body breathing with them. */
+function gullGeometry(): { body: THREE.BufferGeometry; wings: THREE.BufferGeometry } {
+  const body = new THREE.SphereGeometry(0.16, 8, 6);
+  body.scale(0.8, 0.75, 2.6);
+  const head = new THREE.SphereGeometry(0.1, 7, 5);
+  head.translate(0, 0.05, 0.44);
+  const beak = new THREE.ConeGeometry(0.035, 0.17, 5);
+  beak.rotateX(Math.PI / 2);
+  beak.translate(0, 0.03, 0.6);
+  const tail = new THREE.ConeGeometry(0.13, 0.36, 4);
+  tail.scale(1, 0.25, 1);
+  tail.rotateX(-Math.PI / 2);
+  tail.translate(0, 0.01, -0.52);
+  const parts = [body, head, beak, tail].map((g) => {
+    const flat = g.toNonIndexed();
+    g.dispose();
+    flat.deleteAttribute('uv');
+    return flat;
+  });
+  const colour = (g: THREE.BufferGeometry, c: (x: number, z: number) => number): void => {
+    const p = g.getAttribute('position');
+    const col = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) col.fill(c(p.getX(i), p.getZ(i)), i * 3, i * 3 + 3);
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  };
+  parts.forEach((g, i) => colour(g, () => (i === 2 ? 0.75 : i === 3 ? 0.55 : 1)));
+  // Each wing in two panels: the arm rising from the shoulder, the hand swept back and down to a dark tip.
+  const pos: number[] = [];
+  const quad = (a: number[], b: number[], c: number[], d: number[]): void => {
+    pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+  };
+  for (const s of [-1, 1]) {
+    quad([s * 0.08, 0.04, 0.26], [s * 0.72, 0.2, 0.2], [s * 0.72, 0.2, -0.1], [s * 0.08, 0.04, -0.2]);
+    quad([s * 0.72, 0.2, 0.2], [s * 1.5, 0.08, -0.06], [s * 1.42, 0.08, -0.26], [s * 0.72, 0.2, -0.1]);
+  }
+  const wings = new THREE.BufferGeometry();
+  wings.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  wings.computeVertexNormals();
+  colour(wings, (x) => (Math.abs(x) > 1.15 ? 0.12 : Math.abs(x) > 0.3 ? 0.72 : 0.9));
+  const merged = new THREE.BufferGeometry();
+  const all = parts.flatMap((g) => Array.from(g.getAttribute('position').array as Float32Array));
+  const cols = parts.flatMap((g) => Array.from(g.getAttribute('color').array as Float32Array));
+  merged.setAttribute('position', new THREE.Float32BufferAttribute(all, 3));
+  merged.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  merged.computeVertexNormals();
+  for (const g of parts) g.dispose();
+  return { body: merged, wings };
+}
+
+interface Drift { x: number; z: number; ry: number; kind: number; s: number }
 const SIDES = [-1, 1] as const;
 const CHURN = [-0.25, 0.05, 0.3] as const;
 
@@ -314,6 +381,12 @@ export class Effects {
   private readonly lamps: THREE.PointLight[] = [];
   private lamp = 0;
   private readonly gulls: THREE.InstancedMesh;
+  private readonly gullWings: THREE.InstancedMesh;
+  private readonly casks: THREE.InstancedMesh;
+  private readonly planks: THREE.InstancedMesh;
+  private readonly weed: THREE.InstancedMesh;
+  private readonly flotsam: Drift[] = [];
+  private smokers: readonly { p: THREE.Vector3; fire: boolean }[] = [];
   private readonly trail: THREE.LineSegments;
   private readonly markers: THREE.Group;
   private readonly dummy = new THREE.Object3D();
@@ -333,8 +406,15 @@ export class Effects {
 
     this.balls = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.45, metalness: 0.8 }), 400);
     this.splinters = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x8a6a44, roughness: 0.9 }), SHARDS);
-    this.crates = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 1.1, 1.3), new THREE.MeshStandardMaterial({ color: 0x8d6b3f, roughness: 0.85, emissive: 0x3a2806 }), 40);
-    for (const m of [this.balls, this.splinters, this.crates]) {
+    // Salvage is real cargo: cases and casks, alternating. The faint glow marks them out at night.
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x9a7a4e, roughness: 0.85, vertexColors: true });
+    this.crates = new THREE.InstancedMesh(propGeometry((b) => crate(b, ONE, 1.2, 1, 1.2)), new THREE.MeshStandardMaterial({ color: 0x9a7444, roughness: 0.85, emissive: 0x3a2806, vertexColors: true }), 40);
+    this.casks = new THREE.InstancedMesh(propGeometry((b) => barrel(b, ONE, 0.42, 1.1, 1)), woodMat, 6);
+    this.planks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x74583a, roughness: 0.95 }), 6);
+    const mat = new THREE.SphereGeometry(1, 9, 5);
+    mat.scale(1, 0.05, 0.7);
+    this.weed = new THREE.InstancedMesh(mat, new THREE.MeshStandardMaterial({ color: 0x4a4a1c, roughness: 0.5 }), 4);
+    for (const m of [this.balls, this.splinters, this.crates, this.casks, this.planks, this.weed]) {
       m.frustumCulled = false;
       m.count = 0;
       m.castShadow = m !== this.balls;
@@ -388,12 +468,14 @@ export class Effects {
       this.group.add(light);
     }
 
-    const wing = new THREE.BufferGeometry();
-    wing.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.3, -1.3, 0.35, -0.2, 0, 0, -0.15, 0, 0, 0.3, 0, 0, -0.15, 1.3, 0.35, -0.2], 3));
-    wing.computeVertexNormals();
-    this.gulls = new THREE.InstancedMesh(wing, new THREE.MeshStandardMaterial({ color: 0xd8d4c8, side: THREE.DoubleSide, roughness: 0.8 }), 24);
-    this.gulls.frustumCulled = false;
-    this.solids.add(this.gulls);
+    const gull = gullGeometry();
+    const feathers = new THREE.MeshStandardMaterial({ color: 0xe4e0d6, side: THREE.DoubleSide, roughness: 0.8, vertexColors: true });
+    this.gulls = new THREE.InstancedMesh(gull.body, feathers, GULLS);
+    this.gullWings = new THREE.InstancedMesh(gull.wings, feathers, GULLS);
+    for (const m of [this.gulls, this.gullWings]) {
+      m.frustumCulled = false;
+      this.solids.add(m);
+    }
 
     this.trail = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.75, depthWrite: false }));
     this.trail.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(1200), 3));
@@ -413,6 +495,11 @@ export class Effects {
     }
     this.group.add(this.markers);
     this.solids.traverse((o) => o.layers.set(1));
+  }
+
+  /** Hearths and camp fires ashore; each sends up its own smoke while the eye is near enough to see it. */
+  setSmokers(list: readonly { p: THREE.Vector3; fire: boolean }[]): void {
+    this.smokers = list;
   }
 
   /** The solid pass's depth, so sprites can fade where they meet a hull or a cliff. */
@@ -478,8 +565,19 @@ export class Effects {
         tile: WISP, floor: y, delay: 0.25,
       });
     }
+    // What went up comes down: a ring of secondary splashes as the column collapses, then drifting spindrift.
+    for (let i = 0; i < Math.ceil(9 * size * this.density); i++) {
+      const a = r.range(0, 6.283);
+      const out = r.range(0.8, 2.6) * root;
+      this.spray.add({
+        x: x + Math.cos(a) * out, y: y + 0.05, z: z + Math.sin(a) * out, vx: Math.cos(a) * 1.5, vy: r.range(1.5, 4) * root, vz: Math.sin(a) * 1.5,
+        gravity: 13, drag: 0.6, life: r.range(0.35, 0.7), size: r.range(0.1, 0.24) * size, grow: 0.6, a: 0.8, tile: DROPS, stretch: 0.12, floor: y, delay: r.range(0.7, 1.3) * Math.min(root, 1.6),
+      });
+    }
+    this.spray.add({ x, y: y + 0.25, z, life: 1.6, size: 1.1 * size, grow: 3.4 * size, a: 0.38, tile: BILLOW, floor: y - 0.2, wind: 0.2 });
     this.wake.add(x, z, 2 * size, 1.3, 2.2, 7 * root);
     this.wake.add(x, z, 3.2 * size, 0.5, 6.5, 1.4);
+    this.wake.add(x, z, 1.2 * size, 0.9, 3.4, 11 * root);
   }
 
   event(e: SimEvent, g: Game, camera: THREE.Camera): void {
@@ -517,6 +615,28 @@ export class Effects {
             tile: i % 3 === 0 ? WISP : BILLOW,
           });
         }
+        // Hot gas rolling inside the first of the smoke, lit from within for a moment after the flash.
+        for (let i = 0; i < Math.ceil(3 * d); i++) {
+          const v = r.range(8, 20);
+          this.glow.add({
+            x: e.x + dx * 1.2, y: e.y, z: e.z + dz * 1.2, vx: dx * v + r.range(-2, 2), vy: r.range(-0.5, 1.5), vz: dz * v + r.range(-2, 2),
+            drag: 4, life: r.range(0.18, 0.34), size: r.range(0.7, 1.1), grow: 6, r: 2.6, g: 1.0, b: 0.28, tile: BILLOW, delay: 0.03,
+          });
+        }
+        // The vent spits straight up as the charge goes, and the smouldering wad tumbles away end over end.
+        this.glow.add({ x: e.x - dx * 1.6, y: e.y + 0.3, z: e.z - dz * 1.6, vy: r.range(5, 9), drag: 6, life: 0.14, size: 0.3, grow: 2, r: 9, g: 5, b: 1.6, tile: FLAME, stretch: 0.1 });
+        this.smoke.add({ x: e.x - dx * 1.6, y: e.y + 0.5, z: e.z - dz * 1.6, vy: r.range(1.5, 3), drag: 1.5, wind: 0.2, life: r.range(1.6, 2.8), size: 0.25, grow: 1.4, r: 0.8, g: 0.8, b: 0.78, a: 0.4, tile: WISP });
+        this.glow.add({
+          x: e.x + dx * 1.5, y: e.y, z: e.z + dz * 1.5, vx: dx * r.range(14, 24) + r.range(-3, 3), vy: r.range(1, 5), vz: dz * r.range(14, 24) + r.range(-3, 3),
+          drag: 1.1, gravity: 9, life: r.range(0.9, 1.5), size: 0.13, r: 6, g: 2.2, b: 0.4, stretch: 0.02,
+        });
+        // Long after the report a thread of smoke still curls from the muzzle.
+        for (let i = 0; i < Math.ceil(3 * d); i++) {
+          this.smoke.add({
+            x: e.x + dx * 1.1, y: e.y + 0.1, z: e.z + dz * 1.1, vx: dx * 0.6, vy: r.range(0.5, 1.4), vz: dz * 0.6, drag: 0.8, wind: 0.25,
+            life: r.range(2.2, 3.6), size: 0.22, grow: 0.9, r: 0.78, g: 0.78, b: 0.76, a: 0.34, tile: WISP, delay: 0.5 + i * 0.55,
+          });
+        }
         this.light(e.x + dx * 2, e.y + 1, e.z + dz * 2, 1300);
         this.wake.add(e.x + dx * 9, e.z + dz * 9, 3.5, 0.5, 1.6, 5);
         this.shake = Math.max(this.shake, near * 0.5);
@@ -544,6 +664,13 @@ export class Effects {
             x: e.x, y: e.y + 0.3, z: e.z, vx: r.range(-6, 6), vy: r.range(0, 5), vz: r.range(-6, 6), drag: 3, wind: 0.2,
             life: r.range(1.2, 3), size: 0.5, grow: r.range(2.4, 4), r: land ? 0.56 : 0.5, g: land ? 0.5 : 0.4, b: land ? 0.4 : 0.28, a: 0.55,
             tile: i % 2 ? WISP : BILLOW,
+          });
+        }
+        // Grit and fine splinters hang a moment, then rain down over the water or the deck.
+        for (let i = 0; i < Math.ceil(10 * k * d); i++) {
+          this.smoke.add({
+            x: e.x, y: e.y + 0.4, z: e.z, vx: r.range(-7, 7), vy: r.range(2, 9), vz: r.range(-7, 7), gravity: 11, drag: 1.1, wind: 0.15,
+            life: r.range(0.6, 1.3), size: r.range(0.04, 0.1), r: land ? 0.5 : 0.62, g: land ? 0.44 : 0.48, b: land ? 0.36 : 0.3, a: 0.95, tile: DROPS, stretch: 0.06,
           });
         }
         if (e.kind === 'hitGun' || e.kind === 'hitHull') {
@@ -586,6 +713,39 @@ export class Effects {
           this.glow.add({ x: e.x, y: e.y + 1, z: e.z, vx: Math.cos(a) * out, vy: r.range(6, 26), vz: Math.sin(a) * out, gravity: 11, drag: 0.5, wind: 0.2, life: r.range(1.2, 3.4), size: r.range(0.06, 0.14), r: 9, g: 3.4, b: 0.6, stretch: 0.05 });
         }
         for (let i = 0; i < Math.ceil(16 * s * d); i++) this.shard(e.x + r.range(-s, s), e.y + 1, e.z + r.range(-s, s), r.range(8, 20), i % 3 === 0);
+        // The magazine goes in stages: smaller bursts follow the first, each throwing its own fire.
+        for (let i = 0; i < 3; i++) {
+          const px = e.x + r.range(-2, 2) * s;
+          const pz = e.z + r.range(-2, 2) * s;
+          const when = 0.18 + i * r.range(0.16, 0.3);
+          this.glow.add({ x: px, y: e.y + r.range(1, 3), z: pz, life: 0.14, size: 1.6 * s, grow: 16 * s, r: 13, g: 8, b: 3.4, delay: when });
+          for (let j = 0; j < Math.ceil(4 * d); j++) {
+            this.glow.add({
+              x: px, y: e.y + 1.5, z: pz, vx: r.range(-5, 5) * s, vy: r.range(3, 9), vz: r.range(-5, 5) * s, drag: 2.4, gravity: -1.5,
+              life: r.range(0.3, 0.8), size: r.range(0.5, 0.9) * s, grow: 3 * s, r: 8, g: 2.8, b: 0.5, tile: j % 2 ? FLAME : BILLOW, delay: when + r.range(0, 0.08),
+            });
+          }
+        }
+        // A ring of spray and vapour driven flat across the sea by the blast.
+        for (let i = 0; i < Math.ceil(22 * d); i++) {
+          const a = (i / Math.ceil(22 * d)) * 6.283 + r.range(-0.1, 0.1);
+          const out = r.range(16, 26) * Math.sqrt(s);
+          this.spray.add({
+            x: e.x + Math.cos(a) * s, y: 0.5, z: e.z + Math.sin(a) * s, vx: Math.cos(a) * out, vy: r.range(0.5, 2), vz: Math.sin(a) * out,
+            drag: 2.6, gravity: 2, life: r.range(0.7, 1.2), size: 0.8 * s, grow: 4 * s, a: 0.42, tile: WISP, floor: -0.3,
+          });
+        }
+        // Burning brands arc out trailing fire, and smoulder where they fall.
+        for (let i = 0; i < Math.ceil(7 * s * d); i++) {
+          const a = r.range(0, 6.283);
+          const out = r.range(6, 16);
+          for (let j = 0; j < 5; j++) {
+            this.glow.add({
+              x: e.x, y: e.y + 1.5, z: e.z, vx: Math.cos(a) * out, vy: 14 + i % 3 * 3, vz: Math.sin(a) * out, gravity: 12, drag: 0.35,
+              life: 2.2 - j * 0.12, size: 0.3 - j * 0.04, r: 8 - j, g: 2.8 - j * 0.3, b: 0.5, tile: j ? BILLOW : FLAME, stretch: 0.06, delay: j * 0.035,
+            });
+          }
+        }
         this.light(e.x, e.y + 3, e.z, 3600 * s);
         this.wake.add(e.x, e.z, 3 * s, 1.2, 2.4, 26);
         this.wake.add(e.x, e.z, 4.5 * s, 0.75, 9, 2);
@@ -718,6 +878,19 @@ export class Effects {
             wind: 0.4, life: r.range(0.35, 0.85), size: r.range(0.5, 1.3) * (0.5 + heat), grow: -0.5, r: 5.2, g: 1.9, b: 0.34, tile: FLAME, stretch: 0.12,
           });
         }
+        // A white-yellow heart inside the red tongues, and the shimmer of hot air standing over them.
+        if (r.next() < dt * 20 * heat * d) {
+          this.glow.add({
+            x: x + r.range(-0.6, 0.6) * reach, y: y + r.range(0, 0.3), z: z + r.range(-0.6, 0.6) * reach, vx: s.vx + wx * 0.08, vy: r.range(2, 4.5) * (0.6 + heat), vz: s.vz + wz * 0.08,
+            wind: 0.3, life: r.range(0.2, 0.45), size: r.range(0.3, 0.7) * (0.5 + heat), grow: -0.4, r: 7.5, g: 4.6, b: 1.3, tile: FLAME, stretch: 0.1,
+          });
+        }
+        if (r.next() < dt * 5 * heat * d) {
+          this.glow.add({
+            x: x + r.range(-1, 1) * reach, y: y + 1.2 + heat * 1.5, z: z + r.range(-1, 1) * reach, vx: s.vx + wx * 0.2, vy: r.range(1.5, 3), vz: s.vz + wz * 0.2,
+            wind: 0.4, life: r.range(0.7, 1.3), size: 1.6 + heat * 1.4, grow: 1.5, r: 0.55, g: 0.2, b: 0.05, a: 0.5, tile: BILLOW,
+          });
+        }
         if (r.next() < dt * 10 * heat * d) {
           this.glow.add({ x: x + r.range(-1, 1) * reach, y: y + 1, z: z + r.range(-1, 1) * reach, vx: s.vx + r.range(-2, 2), vy: r.range(4, 10), vz: s.vz + r.range(-2, 2), wind: 0.5, gravity: 2.5, drag: 0.3, life: r.range(1.2, 3), size: r.range(0.05, 0.1), r: 9, g: 3.2, b: 0.5, stretch: 0.05 });
         }
@@ -729,6 +902,18 @@ export class Effects {
           fireLamp = true;
           this.light(x, y + 2, z, 420 * heat * r.range(0.6, 1.25), 0xff8a3c);
         }
+      }
+      // A holed ship bleeds: water she has shipped runs from her scuppers and shot-holes down the side.
+      const hurt = 1 - s.hp / s.maxHp;
+      if (hurt > 0.2 && s.sinking === 0 && r.next() < dt * 26 * hurt * d && Math.hypot(s.x - camera.position.x, s.z - camera.position.z) < 220) {
+        const side = r.next() < 0.5 ? -1 : 1;
+        const lz = r.range(-0.4, 0.38) * spec.length;
+        const x = atX(side * spec.beam * 0.47, lz);
+        const z = atZ(side * spec.beam * 0.47, lz);
+        this.spray.add({
+          x, y: s.y + spec.free * r.range(0.35, 0.95), z, vx: s.vx * 0.9 + cos * side * 0.5, vy: -0.5, vz: s.vz * 0.9 - sin * side * 0.5,
+          gravity: 10, life: r.range(0.35, 0.6), size: r.range(0.05, 0.12), a: 0.75, tile: DROPS, stretch: 0.22, floor: s.y - 0.4,
+        });
       }
       if (s.sinking > 0 && s.sinking < 30) {
         // Air driven out of the flooding hull, and timber breaking loose as she goes.
@@ -834,20 +1019,98 @@ export class Effects {
     this.crates.count = c;
     this.crates.instanceMatrix.needsUpdate = true;
 
-    // Gulls circle whichever coast is closest.
+    // Gulls circle whichever coast is closest; a few follow the ship for scraps, and some ride high and far.
     let isle = ISLANDS[0]!;
     for (const i of ISLANDS) if (Math.hypot(i.x - camera.position.x, i.z - camera.position.z) < Math.hypot(isle.x - camera.position.x, isle.z - camera.position.z)) isle = i;
-    this.gulls.count = daylight > 0.3 && g.weather.rain < 0.4 ? 24 : 0;
-    for (let i = 0; i < this.gulls.count; i++) {
-      const a = g.time * (0.11 + (i % 5) * 0.014) * (i % 3 ? 1 : -1) + i * 1.9;
-      const rad = isle.r * (0.5 + (i % 7) * 0.13);
-      this.dummy.position.set(isle.x + Math.cos(a) * rad, 24 + (i % 9) * 5 + Math.sin(g.time * 0.6 + i) * 3, isle.z + Math.sin(a) * rad);
-      this.dummy.rotation.set(0, -a + (i % 3 ? 0 : Math.PI), 0);
-      this.dummy.scale.set(1, 1 + Math.sin(g.time * (5 + (i % 4)) + i) * 1.6, 1);
-      this.dummy.updateMatrix();
-      this.gulls.setMatrixAt(i, this.dummy.matrix);
+    const flying = daylight > 0.3 && g.weather.rain < 0.4 ? GULLS : 0;
+    this.gulls.count = this.gullWings.count = flying;
+    const mast = SHIPS[g.player.cls].masts[0]!.height;
+    for (let i = 0; i < flying; i++) {
+      const turn = i % 3 ? 1 : -1;
+      const d = this.dummy;
+      let a: number;
+      if (i < 24) {
+        a = g.time * (0.11 + (i % 5) * 0.014) * turn + i * 1.9;
+        const rad = isle.r * (0.5 + (i % 7) * 0.13);
+        d.position.set(isle.x + Math.cos(a) * rad, 24 + (i % 9) * 5 + Math.sin(g.time * 0.6 + i) * 3, isle.z + Math.sin(a) * rad);
+      } else if (i < 33) {
+        a = g.time * (0.3 + (i % 4) * 0.05) * turn + i * 2.3;
+        const rad = 14 + (i % 5) * 7 + Math.sin(g.time * 0.23 + i) * 5;
+        d.position.set(g.player.x + Math.cos(a) * rad, g.player.y + mast * (0.55 + (i % 4) * 0.17) + Math.sin(g.time * 0.5 + i * 1.7) * 2.5, g.player.z + Math.sin(a) * rad);
+      } else {
+        a = g.time * 0.05 * turn + i * 0.9;
+        const rad = 260 + (i % 4) * 120;
+        d.position.set(camera.position.x + Math.cos(a) * rad, 90 + (i % 3) * 35, camera.position.z + Math.sin(a) * rad);
+      }
+      // Banked into the turn; mostly gliding, with a few beats every so often.
+      d.rotation.set(Math.sin(g.time * 0.5 + i) * 0.08, -a + (turn > 0 ? 0 : Math.PI), turn * (i < 33 ? -0.32 : -0.12), 'YXZ');
+      d.scale.setScalar(1);
+      d.updateMatrix();
+      this.gulls.setMatrixAt(i, d.matrix);
+      const beat = Math.max(0, Math.sin(g.time * 0.37 + i * 2.1));
+      d.scale.set(1, 1 + Math.sin(g.time * (7 + (i % 4)) + i) * 2.2 * beat + Math.sin(g.time * 1.3 + i) * 0.25, 1);
+      d.updateMatrix();
+      this.gullWings.setMatrixAt(i, d.matrix);
     }
-    this.gulls.instanceMatrix.needsUpdate = true;
+    this.gulls.instanceMatrix.needsUpdate = this.gullWings.instanceMatrix.needsUpdate = true;
+
+    // Flotsam: stray casks, planks and rafts of weed, always somewhere around the ship and never in the same place.
+    while (this.flotsam.length < FLOTSAM) this.flotsam.push({ x: camera.position.x + r.range(-260, 260), z: camera.position.z + r.range(-260, 260), ry: r.range(0, 6.3), kind: this.flotsam.length % 3, s: r.range(0.7, 1.3) });
+    let nc = 0;
+    let np = 0;
+    let nw = 0;
+    for (let i = 0; i < this.flotsam.length; i++) {
+      const f = this.flotsam[i]!;
+      if (Math.hypot(f.x - camera.position.x, f.z - camera.position.z) > 300) {
+        // Lost astern; another turns up somewhere ahead.
+        const a = r.range(0, 6.283);
+        f.x = camera.position.x + Math.cos(a) * r.range(200, 280);
+        f.z = camera.position.z + Math.sin(a) * r.range(200, 280);
+      }
+      f.x += wx * 0.01 * dt;
+      f.z += wz * 0.01 * dt;
+      const y = seaHeight(g.waves, f.x, f.z, g.time);
+      const slopeX = seaHeight(g.waves, f.x + 1, f.z, g.time) - y;
+      const slopeZ = seaHeight(g.waves, f.x, f.z + 1, g.time) - y;
+      this.dummy.position.set(f.x, y, f.z);
+      this.dummy.rotation.set(slopeZ, f.ry, -slopeX, 'YXZ');
+      if (f.kind === 0) {
+        this.dummy.position.y = y - 0.12;
+        this.dummy.rotation.set(Math.PI / 2 + slopeZ, f.ry, Math.sin(g.time * 0.7 + i) * 0.3, 'YXZ');
+        this.dummy.scale.setScalar(f.s);
+        this.dummy.updateMatrix();
+        this.casks.setMatrixAt(nc++, this.dummy.matrix);
+      } else if (f.kind === 1) {
+        this.dummy.scale.set(0.24 * f.s, 0.07, 2.6 * f.s);
+        this.dummy.updateMatrix();
+        this.planks.setMatrixAt(np++, this.dummy.matrix);
+      } else {
+        this.dummy.position.y = y + 0.02;
+        this.dummy.scale.setScalar(1.6 * f.s);
+        this.dummy.updateMatrix();
+        this.weed.setMatrixAt(nw++, this.dummy.matrix);
+      }
+    }
+    this.casks.count = nc;
+    this.planks.count = np;
+    this.weed.count = nw;
+    this.casks.instanceMatrix.needsUpdate = this.planks.instanceMatrix.needsUpdate = this.weed.instanceMatrix.needsUpdate = true;
+
+    // Smoke from the chimneys and fires ashore, leaning with the wind.
+    for (const sm of this.smokers) {
+      const far = Math.hypot(sm.p.x - camera.position.x, sm.p.z - camera.position.z);
+      if (far > 1300 || r.next() > dt * (sm.fire ? 4.5 : 2.6) * d) continue;
+      const tone = sm.fire ? r.range(0.26, 0.4) : r.range(0.5, 0.66);
+      this.smoke.add({
+        x: sm.p.x + r.range(-0.2, 0.2), y: sm.p.y, z: sm.p.z + r.range(-0.2, 0.2), vx: r.range(-0.3, 0.3), vy: r.range(1.6, 2.8), vz: r.range(-0.3, 0.3),
+        wind: 0.07, drag: 0.12, gravity: -0.25, life: r.range(9, 16), size: sm.fire ? 0.6 : 0.4, grow: sm.fire ? 1.5 : 1.1, r: tone, g: tone, b: tone * 1.03,
+        a: sm.fire ? 0.5 : 0.36, tile: r.next() < 0.5 ? WISP : BILLOW,
+      });
+      if (sm.fire && far < 500) {
+        this.glow.add({ x: sm.p.x + r.range(-0.3, 0.3), y: sm.p.y, z: sm.p.z + r.range(-0.3, 0.3), vy: r.range(1.5, 3), life: r.range(0.35, 0.7), size: r.range(0.35, 0.7), grow: -0.3, r: 5.2, g: 1.9, b: 0.34, tile: FLAME, stretch: 0.14 });
+        if (r.next() < 0.3) this.glow.add({ x: sm.p.x, y: sm.p.y + 0.5, z: sm.p.z, vx: r.range(-0.8, 0.8), vy: r.range(2, 4), vz: r.range(-0.8, 0.8), wind: 0.3, life: r.range(1, 2.4), size: 0.05, r: 9, g: 3.2, b: 0.5, stretch: 0.05 });
+      }
+    }
 
     this.markers.children.forEach((m, i) => {
       const map = g.profile.maps[i];

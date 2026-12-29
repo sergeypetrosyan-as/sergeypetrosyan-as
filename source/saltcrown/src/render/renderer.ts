@@ -11,7 +11,7 @@ import { buildIslands } from './islands.ts';
 import type { Islands } from './islands.ts';
 import { Ocean } from './ocean.ts';
 import { Post } from './post.ts';
-import { ShipView, createShipMaterials } from './ship-model.ts';
+import { DETAIL_LAYER, ShipView, createShipMaterials } from './ship-model.ts';
 import { Sky } from './sky.ts';
 
 export type Quality = 'low' | 'medium' | 'high' | 'ultra';
@@ -119,6 +119,7 @@ export class Renderer {
     this.ocean = new Ocean(this.quality.tier);
     this.islands = buildIslands(this.mats, this.quality.density);
     this.fx = new Effects(this.quality.density, this.quality.tier > 0);
+    this.fx.setSmokers(this.islands.smokes);
 
     const s = this.sun.shadow;
     this.sun.castShadow = this.quality.shadow > 0;
@@ -222,8 +223,11 @@ export class Renderer {
         this.scene.add(view.root);
         this.ships.set(s.id, view);
       }
-      view.root.visible = s === g.player || dist2d(s.x, s.z, this.camera.position.x, this.camera.position.z) < 2600;
+      const range = dist2d(s.x, s.z, this.camera.position.x, this.camera.position.z);
+      view.root.visible = s === g.player || range < 2600;
       if (!view.root.visible) continue;
+      // Fittings and rope come in while they are still a pixel or two across, so nothing pops.
+      view.setDetail(range < 380 * this.quality.density + SHIPS[s.cls].length * 2);
       view.update(s, g.time, g.weather.windHeading, g.weather.windSpeed, dt);
       // Only hulls inside the shadow frustum are worth a shadow pass.
       view.setShadows(dist2d(s.x, s.z, g.player.x, g.player.z) < 110);
@@ -477,7 +481,7 @@ export class Renderer {
     bounce.setRGB(bounce.r + 0.02, bounce.g + 0.05, bounce.b + 0.06);
     this.hemi.intensity = 0.22 + sky.night * 0.5 + flash * 3;
     this.mats.setNight(sky.night);
-    this.islands.update(g.time, sky.night);
+    this.islands.update(g.time, sky.night, this.camera.position);
     this.fx.update(gl, g, dt, this.camera, day, sky);
 
     const aim = aimAmmo ? this.aim(g, view, aimAmmo) : null;
@@ -517,6 +521,7 @@ export class Renderer {
 
     this.camera.layers.set(0);
     this.camera.layers.enable(1);
+    this.camera.layers.enable(DETAIL_LAYER);
     gl.setRenderTarget(this.solid);
     gl.setClearColor(0x000000, 1);
     gl.clear();

@@ -151,7 +151,27 @@ const fragmentShader = /* glsl */ `
     vec2 detail = n1 * chop * (1.0 - smoothstep(300.0, 2200.0, dist)) + n2 * chop * 0.65 * fine + n3 * chop * 0.55;
     float closeUp = 1.0 - smoothstep(8.0, 60.0, dist);
     if (closeUp > 0.0) detail += chopSlope(vSource, uTime) * closeUp * (0.35 + clamp(uWind / 13.0, 0.0, 1.6)) * vDamp;
+    // The finest wrinkles, cat's-paws a hand's breadth across, only where the eye is close enough to read them.
+    float micro = 1.0 - smoothstep(5.0, 38.0, dist);
+    if (micro > 0.0) {
+      vec2 n4 = texture2D(uRipple, (vSource + drift * 2.3) / 2.3).xy * 2.0 - 1.0;
+      vec2 n5 = texture2D(uRipple, (vSource.yx - drift * 3.1) / 0.83).xy * 2.0 - 1.0;
+      detail += (n4 * 0.5 + n5 * 0.28) * chop * micro;
+    }
     if (uRain > 0.02 && dist < 110.0) detail += rainRipple(vSource) * uRain * 0.55 * (1.0 - dist / 110.0);
+    // Wakes are water too: the foam map's own slope raises the bow wave and the furrows spreading astern.
+    vec2 wuv = (vSource - uWakeCentre) / uWakeSize + 0.5;
+    float wake = 0.0;
+    if (wuv.x > 0.004 && wuv.x < 0.996 && wuv.y > 0.004 && wuv.y < 0.996) {
+      float e = 1.6 / 1024.0;
+      wake = clamp(texture2D(uWake, wuv).r, 0.0, 1.4);
+      float wx0 = texture2D(uWake, wuv - vec2(e, 0.0)).r, wx1 = texture2D(uWake, wuv + vec2(e, 0.0)).r;
+      float wy0 = texture2D(uWake, wuv - vec2(0.0, e)).r, wy1 = texture2D(uWake, wuv + vec2(0.0, e)).r;
+      vec2 edge = vec2(wx1 - wx0, wy1 - wy0);
+      detail += clamp(edge * 0.55, -0.5, 0.5) + n2 * min(wake, 1.0) * 0.3;
+      // Transverse ripples riding inside the wake, spreading out and dying with it.
+      detail += normalize(edge + 1e-4) * sin(wake * 26.0 - uTime * 5.0) * min(length(edge) * 3.0, 0.12) * (1.0 - smoothstep(30.0, 260.0, dist));
+    }
     vec3 N = normalize(vec3(-slope.x - detail.x, 1.0, -slope.y - detail.y));
     bool under = !gl_FrontFacing;
     if (under) N = -N;
@@ -167,22 +187,39 @@ const fragmentShader = /* glsl */ `
     if (rDist < surfaceDist) { ruv = screen; rDist = bedDist; }
     vec3 seen = texture2D(uScene, ruv).rgb;
     float through = max(rDist - surfaceDist, 0.0);
-
     float sunUp = clamp(uSunDir.y * 2.5 + 0.15, 0.05, 1.0);
     // Direct light reaches the water only between hulls, cliffs and clouds.
     float lit = sunShadow(vWorld + vec3(N.x, 0.0, N.z) * 0.8);
     if (uCloud > 0.02) lit *= cloudShadow(vWorld - cameraPosition, uSunDir, uCloud, uCloudTime);
-    vec3 light = uSunColor * uSunPower * 0.16 * sunUp * (0.25 + 0.75 * lit) + uAmbient * 0.62;
+    // Sunlight focused by the ripples plays across a shallow bed in a shifting net of bright lines.
+    if (through > 0.15 && through < 26.0) {
+      vec2 bed = vSource - V.xz / max(V.y, 0.2) * through * 0.75 + uSunDir.xz * through * 0.3;
+      float c1 = texture2D(uRipple, bed / 7.3 + drift * 0.021).r;
+      float c2 = texture2D(uRipple, bed.yx / 5.1 - drift * 0.027).g;
+      float net = pow(clamp(1.0 - abs(c1 + c2 - 1.0) * 5.5, 0.0, 1.0), 3.0);
+      seen *= 1.0 + net * 1.1 * lit * sunUp * exp(-through * 0.2) * smoothstep(0.15, 1.2, through);
+    }
+
+    vec3 light = uSunColor * uSunPower * 0.16 * sunUp * (0.38 + 0.62 * lit) + uAmbient * 0.62;
     // Heavy weather stirs the sea grey-green; a calm tropical sea stays clear and blue.
     float storm = clamp((uWind - 12.0) / 10.0, 0.0, 1.0);
     vec3 deep = mix(vec3(0.004, 0.034, 0.062), vec3(0.016, 0.042, 0.044), storm) * light * 1.7;
     vec3 absorb = exp(-through * vec3(0.42, 0.11, 0.085));
     vec3 shallow = mix(vec3(0.02, 0.21, 0.2), vec3(0.05, 0.13, 0.11), storm) * light;
     float murk = 1.0 - exp(-through * 0.11);
+    // A bed moves under the eye as the surface does; a hull, a pile or a cliff stands still, however far the ray runs to reach it.
+    // Measured up the screen only: across it, the round of a pile would pass for a bed.
+    vec2 bedAt = vSource - V.xz * thick;
+    float bedRun = length(dFdy(bedAt)) / (length(dFdy(vSource)) + 1e-4);
+    float level = smoothstep(0.2, 0.6, bedRun);
+    // Timber and weed under water stand in their own shade, where an open bed lies full in the light.
+    seen *= mix(0.4, 1.0, max(level, 1.0 - smoothstep(0.3, 2.0, through)));
     vec3 body = seen * absorb * (1.0 - murk * 0.6) + mix(shallow, deep, clamp(through * 0.055, 0.0, 1.0)) * murk;
     // Over a pale bed the light comes back up through the water: the turquoise of the shallows.
     float sound = through * max(V.y, 0.12);
-    body += vec3(0.012, 0.21, 0.185) * light * exp(-sound * 0.16) * smoothstep(0.0, 1.2, sound) * (1.0 - storm * 0.6) * step(through, 400.0);
+    // Only a pale bed does it: sand throws the light back, while weed, timber and dark rock swallow it.
+    float pale = level * smoothstep(0.12, 0.42, dot(seen, vec3(0.3333)) / max(dot(light, vec3(0.3333)), 0.02));
+    body += vec3(0.012, 0.21, 0.185) * light * exp(-sound * 0.16) * smoothstep(0.0, 1.2, sound) * (1.0 - storm * 0.6) * step(through, 400.0) * (0.12 + 0.88 * pale);
     // Light scattering through the thin crests when looking toward the sun.
     float sss = pow(max(dot(V, -normalize(vec3(uSunDir.x, -0.15, uSunDir.z))), 0.0), 3.0) * clamp(vHeight * 0.45 + 0.35, 0.0, 1.0);
     body += vec3(0.02, 0.21, 0.17) * uSunColor * sss * sunUp * uSunPower * 0.2 * lit;
@@ -229,6 +266,9 @@ const fragmentShader = /* glsl */ `
     vec4 lace = texture2D(uFoam, (vSource - drift * 0.8) / 27.0);
     float lace2 = texture2D(uFoam, (vSource.yx + drift * 0.35) / 8.5).r;
     float grain = lace.r * 0.75 + lace2 * 0.55;
+    // Up close the lace resolves into bubbles: a third, finer layer that slides over the others.
+    float froth = texture2D(uFoam, (vSource + drift * 0.5) / 2.3).r;
+    grain = mix(grain, grain * (0.55 + froth * 0.9) + froth * 0.12, 1.0 - smoothstep(10.0, 70.0, dist));
     float breaking = smoothstep(0.34, 0.62, pinch + (n3.x + n3.y) * 0.1) * smoothstep(6.0, 16.0, uWind);
     float caps = breaking * smoothstep(0.18, 0.75, grain + breaking * 0.25);
     // In a gale the wind drags spent foam into long streaks down the backs of the seas.
@@ -238,15 +278,17 @@ const fragmentShader = /* glsl */ `
     float column = thick * max(V.y, 0.08);
     float surfBand = 0.5 + 0.5 * sin(column * 4.2 - uTime * 1.9 + n3.x * 3.0);
     float surf = (1.0 - smoothstep(0.0, 2.6, column)) * smoothstep(0.55, 1.0, surfBand * 0.6 + grain * 0.8);
-    surf = max(surf, (1.0 - smoothstep(0.0, 0.5, column)) * clamp(grain * 1.1 - 0.12, 0.0, 0.75));
-    vec2 wuv = (vSource - uWakeCentre) / uWakeSize + 0.5;
-    float wake = 0.0;
-    if (wuv.x > 0.0 && wuv.x < 1.0 && wuv.y > 0.0 && wuv.y < 1.0) wake = clamp(texture2D(uWake, wuv).r, 0.0, 1.4);
+    // Swash runs far up a shelving beach, but against a pile, a hull or a cliff it is only a ring at the waterline.
+    float shelf = max(level, 1.0 - smoothstep(0.08, 0.3, thick));
+    surf *= shelf;
+    surf = max(surf, (1.0 - smoothstep(0.0, 0.5, column)) * clamp(grain * 1.1 - 0.12, 0.0, 0.75) * shelf);
     float wakeFoam = smoothstep(0.3, 1.3, wake * (0.1 + grain * 1.3));
     float foam = clamp(caps + surf + wakeFoam, 0.0, 1.0);
     vec3 foamColor = (uSunColor * uSunPower * 0.2 * sunUp * (0.2 + 0.8 * lit) + uAmbient * 0.85) * (0.72 + 0.28 * grain);
     // Aerated water under and around the foam is paler than the sea it floats on.
     col += vec3(0.03, 0.14, 0.13) * light * smoothstep(0.0, 0.7, caps + wakeFoam + surf * 0.6) * (1.0 - foam);
+    // Thick foam is white; where it thins the green water shows through its holes.
+    foamColor = mix(foamColor * vec3(0.62, 0.82, 0.8), foamColor, smoothstep(0.25, 0.85, foam));
     col = mix(col, foamColor, foam * 0.92);
     col += vec3(0.02, 0.09, 0.085) * light * clamp(wake, 0.0, 1.0) * (1.0 - foam);
     col += uFlash * vec3(0.16, 0.2, 0.27) * (F + 0.1);
