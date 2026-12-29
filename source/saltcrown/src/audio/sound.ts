@@ -12,6 +12,11 @@ export interface Ambience {
   coast: number;
   night: number;
   muffled: boolean;
+  /** 0..1 heat of the nearest fire as heard from the camera, and which side it is on (-1 left, 1 right). */
+  fire: number;
+  firePan: number;
+  /** How hard the bow is driving down into the sea, 0..1. */
+  plunge: number;
 }
 
 export interface Listener { x: number; y: number; z: number; fx: number; fz: number }
@@ -24,10 +29,13 @@ export class Sound {
   private muffle!: BiquadFilterNode;
   private noise!: AudioBuffer;
   private brown!: AudioBuffer;
-  private loops!: { surf: Loop; wash: Loop; wind: Loop; whistle: Loop; rain: Loop; harbour: Loop };
+  private loops!: { surf: Loop; wash: Loop; wind: Loop; whistle: Loop; rain: Loop; harbour: Loop; deck: Loop; fire: Loop; roar: Loop };
+  private firePan!: StereoPannerNode;
   private volume = 0.8;
   private listener: Listener = { x: 0, y: 0, z: 0, fx: 0, fz: 1 };
-  private next = { creak: 2, gull: 4, bell: 3, flap: 0, chant: 12, swell: 0 };
+  private next = { creak: 2, gull: 4, bell: 3, flap: 0, chant: 12, swell: 0, crackle: 0, drip: 0, slam: 0, gust: 6, rope: 3 };
+  private gust = 0;
+  private lastEcho = -10;
   private voices = 0;
 
   /** Browsers only allow audio after a gesture. */
@@ -55,7 +63,9 @@ export class Sound {
       v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02;
       b[i] = v * 3.4;
     }
-    const loop = (buffer: AudioBuffer, type: BiquadFilterType, frequency: number, q: number): Loop => {
+    this.firePan = ctx.createStereoPanner();
+    this.firePan.connect(this.master);
+    const loop = (buffer: AudioBuffer, type: BiquadFilterType, frequency: number, q: number, out: AudioNode = this.master): Loop => {
       const src = ctx.createBufferSource();
       src.buffer = buffer;
       src.loop = true;
@@ -65,7 +75,7 @@ export class Sound {
       filter.Q.value = q;
       const gain = ctx.createGain();
       gain.gain.value = 0;
-      src.connect(filter).connect(gain).connect(this.master);
+      src.connect(filter).connect(gain).connect(out);
       src.start(0, Math.random() * 2);
       return { gain, filter };
     };
@@ -76,7 +86,19 @@ export class Sound {
       whistle: loop(this.noise, 'bandpass', 900, 9),
       rain: loop(this.noise, 'highpass', 2600, 0.3),
       harbour: loop(this.brown, 'bandpass', 330, 2.5),
+      // Rain drumming on the deck planks, under the hiss of it on the sea.
+      deck: loop(this.brown, 'bandpass', 240, 0.8),
+      fire: loop(this.noise, 'bandpass', 2100, 0.6, this.firePan),
+      roar: loop(this.brown, 'lowpass', 300, 0.5, this.firePan),
     };
+  }
+
+  /** Leaving the sea for a menu: the burning stops with the voyage. */
+  quiet(): void {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.loops.fire.gain.gain.setTargetAtTime(0, t, 0.2);
+    this.loops.roar.gain.gain.setTargetAtTime(0, t, 0.2);
   }
 
   setVolume(v: number): void {
@@ -167,6 +189,60 @@ export class Sound {
     this.burst(p.out, t, this.noise, 'lowpass', 5000 * k, 300, p.level * 0.9, 0.004, 0.22);
     this.burst(p.out, t, this.brown, 'lowpass', 700 * k, 60, p.level * 1.5, 0.008, 1.7);
     this.tone(p.out, t, 'sine', 95 * k, 28, p.level * 1.1, 0.005, 0.55);
+    // The report rolls back off the water a moment later, and the carriage rumbles in across the deck.
+    // One echo serves a whole broadside, and the extras give way when many guns speak at once.
+    if (t - this.lastEcho > 0.5 && this.voices < 50) {
+      this.lastEcho = t;
+      this.burst(p.out, t + 0.32 + Math.random() * 0.12, this.brown, 'lowpass', 420, 70, p.level * 0.7, 0.2, 2.6);
+    }
+    if (p.level > 0.45 && this.voices < 45) this.burst(p.out, t + 0.05, this.brown, 'bandpass', 150, 90, p.level * 0.35, 0.03, 0.5, 2);
+  }
+
+  /** Canvas torn through by shot. */
+  rip(x: number, z: number): void {
+    if (!this.ctx) return;
+    const p = this.place(x, z, 60);
+    if (!p) return;
+    const t = this.ctx.currentTime + p.delay;
+    this.burst(p.out, t, this.noise, 'bandpass', 3800, 1100, p.level * 0.4, 0.004, 0.32, 1.2);
+    this.burst(p.out, t + 0.02, this.brown, 'lowpass', 800, 180, p.level * 0.35, 0.01, 0.2);
+  }
+
+  /** A mast going by the board: the crack, the long tearing fall, the crash. */
+  mastFall(x: number, z: number): void {
+    if (!this.ctx) return;
+    const p = this.place(x, z, 110);
+    if (!p) return;
+    const t = this.ctx.currentTime + p.delay;
+    this.burst(p.out, t, this.noise, 'bandpass', 1700, 500, p.level * 1.1, 0.002, 0.12, 3);
+    this.tone(p.out, t, 'triangle', 240, 70, p.level * 0.6, 0.003, 0.25);
+    for (let i = 0; i < 14; i++) {
+      const at = t + 0.15 + Math.pow(Math.random(), 0.7) * 1.9;
+      this.burst(p.out, at, this.noise, 'bandpass', 700 + Math.random() * 2400, 500, p.level * 0.4, 0.002, 0.04 + Math.random() * 0.06, 6);
+    }
+    const f = 85 + Math.random() * 30;
+    this.tone(p.out, t + 0.2, 'sawtooth', f * 1.5, f * 0.6, p.level * 0.25, 0.3, 1.9, 420);
+    this.burst(p.out, t + 2.2, this.brown, 'lowpass', 600, 60, p.level * 1.3, 0.02, 1.4);
+    this.burst(p.out, t + 2.25, this.noise, 'bandpass', 900, 2400, p.level * 0.45, 0.06, 1.3, 0.6);
+  }
+
+  /** A hull going down: timbers groaning under the load, and the air boiling out of her. */
+  sinking(x: number, z: number): void {
+    if (!this.ctx) return;
+    const p = this.place(x, z, 150);
+    if (!p) return;
+    const t = this.ctx.currentTime + p.delay;
+    for (let i = 0; i < 5; i++) {
+      const f = 48 + Math.random() * 55;
+      const at = t + 0.6 + i * 1.7 + Math.random() * 0.8;
+      this.tone(p.out, at, 'sawtooth', f * (0.9 + Math.random() * 0.5), f * (0.6 + Math.random() * 0.5), p.level * 0.3, 0.5, 1.6 + Math.random() * 1.2, 260 + Math.random() * 260);
+    }
+    for (let i = 0; i < 26 && this.voices < 60; i++) {
+      const at = t + 1 + Math.random() * 9;
+      const f = 180 + Math.random() * 500;
+      this.tone(p.out, at, 'sine', f, f * 1.9, p.level * 0.09, 0.01, 0.07 + Math.random() * 0.08);
+    }
+    this.burst(p.out, t + 1, this.noise, 'bandpass', 500, 1500, p.level * 0.3, 2.5, 9, 0.5);
   }
 
   impact(x: number, z: number, size: number): void {
@@ -197,6 +273,12 @@ export class Sound {
     this.burst(p.out, t, this.noise, 'lowpass', 7000, 200, p.level, 0.004, 0.7);
     this.burst(p.out, t, this.brown, 'lowpass', 900, 35, p.level * 1.8, 0.01, 3.2);
     this.tone(p.out, t, 'sine', 70, 22, p.level * 1.2, 0.008, 1.3);
+    // Wreckage coming back down into the sea.
+    for (let i = 0; i < 9; i++) {
+      const at = t + 0.9 + Math.random() * 2.2;
+      this.burst(p.out, at, this.noise, 'bandpass', 600 + Math.random() * 500, 2200, p.level * 0.14, 0.03, 0.5, 0.7);
+      if (i % 3 === 0) this.tone(p.out, at, 'triangle', 150 + Math.random() * 90, 60, p.level * 0.16, 0.003, 0.18);
+    }
   }
 
   thunder(x: number, z: number): void {
@@ -243,9 +325,54 @@ export class Sound {
     const wind = Math.min(1, a.wind / 22);
     set(this.loops.surf, (0.14 + a.sea * 0.09 + a.coast * 0.08) * swell, 420 + a.sea * 160);
     set(this.loops.wash, Math.min(0.16, a.speed * 0.011) + a.coast * 0.03 * swell);
-    set(this.loops.wind, 0.05 + wind * wind * 0.55, 260 + wind * 420 + Math.sin(this.next.swell * 1.3) * 90);
-    set(this.loops.whistle, Math.max(0, wind - 0.55) * 0.07, 800 + Math.sin(this.next.swell * 0.9) * 240);
+    // Gusts arrive every so often, swell for a few seconds and die away.
+    this.next.gust -= dt;
+    if (this.next.gust <= 0) {
+      this.next.gust = 5 + Math.random() * 11;
+      this.gust = 0.5 + Math.random() * 0.5;
+    }
+    this.gust = Math.max(0, this.gust - dt * 0.22);
+    const blow = Math.min(1.25, wind * (1 + Math.sin(Math.min(1, this.gust) * Math.PI) * 0.45));
+    set(this.loops.wind, 0.05 + blow * blow * 0.55, 260 + blow * 420 + Math.sin(this.next.swell * 1.3) * 90);
+    set(this.loops.whistle, Math.max(0, blow - 0.55) * 0.07, 800 + blow * 160 + Math.sin(this.next.swell * 0.9) * 240);
     set(this.loops.rain, a.rain * 0.16);
+    set(this.loops.deck, a.rain * 0.11, 200 + a.rain * 90);
+    const flicker = 0.75 + 0.25 * Math.sin(this.next.swell * 13.7) * Math.sin(this.next.swell * 5.1);
+    set(this.loops.fire, a.fire * 0.05 * flicker, 1700 + a.fire * 900);
+    set(this.loops.roar, a.fire * a.fire * 0.3 * flicker, 220 + a.fire * 160);
+    this.firePan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, a.firePan)), t, 0.2);
+    if (a.fire > 0.03) {
+      this.next.crackle -= dt;
+      if (this.next.crackle <= 0) {
+        this.next.crackle = (0.02 + Math.random() * 0.16) / (0.4 + a.fire);
+        const f = 1200 + Math.random() * 4200;
+        this.burst(this.firePan, t, this.noise, 'bandpass', f, f * 0.6, a.fire * (0.05 + Math.random() * 0.16), 0.001, 0.012 + Math.random() * 0.03, 4);
+        if (Math.random() < 0.06) this.tone(this.firePan, t, 'triangle', 300 + Math.random() * 200, 90, a.fire * 0.2, 0.002, 0.12);
+      }
+    }
+    if (a.rain > 0.05 && !a.muffled) {
+      this.next.drip -= dt;
+      if (this.next.drip <= 0) {
+        this.next.drip = (0.03 + Math.random() * 0.1) / a.rain;
+        const f = 1500 + Math.random() * 3500;
+        this.burst(this.master, t, this.noise, 'bandpass', f, f * 0.8, a.rain * (0.01 + Math.random() * 0.025), 0.001, 0.02, 9);
+      }
+    }
+    // The bow coming down into a sea: a thump through the hull and the hiss of thrown water.
+    this.next.slam -= dt;
+    if (a.plunge > 0.35 && this.next.slam <= 0) {
+      this.next.slam = 1.6 + Math.random() * 1.2;
+      this.burst(this.master, t, this.brown, 'lowpass', 300, 50, a.plunge * 0.5, 0.03, 0.7);
+      this.burst(this.master, t + 0.08, this.noise, 'bandpass', 900, 3200, a.plunge * 0.16, 0.12, 1.5, 0.5);
+    }
+    // Standing rigging working as she rolls: blocks knocking, hemp stretching.
+    this.next.rope -= dt;
+    if (this.next.rope <= 0) {
+      this.next.rope = 1.5 + Math.random() * 5 / (0.4 + a.strain * 2 + wind);
+      const f = 300 + Math.random() * 260;
+      this.tone(this.master, t, 'sawtooth', f, f * (1.05 + Math.random() * 0.2), 0.008 + a.strain * 0.02, 0.06, 0.2 + Math.random() * 0.25, 1300 + Math.random() * 900);
+      if (Math.random() < 0.5) this.burst(this.master, t + 0.1 + Math.random() * 0.3, this.noise, 'bandpass', 520 + Math.random() * 300, 400, 0.02 + a.strain * 0.04, 0.002, 0.03, 8);
+    }
     set(this.loops.harbour, a.harbour * 0.12 * (0.7 + 0.3 * Math.sin(this.next.swell * 5.3) * Math.sin(this.next.swell * 2.1)));
 
     this.next.creak -= dt;

@@ -4,16 +4,19 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { Rng, clamp, lerp, smooth, wrapAngle } from '../sim/math.ts';
 import { SHIPS, hullWidth } from '../sim/ships.ts';
 import type { ShipClass, ShipSpec } from '../sim/ships.ts';
-import type { Faction, Ship } from '../sim/types.ts';
+import type { Faction, Ship, SimEvent } from '../sim/types.ts';
 import { cloth, flagTexture, planks } from './textures.ts';
 
-type MatKey = 'hull' | 'deck' | 'trim' | 'band' | 'gilt' | 'iron' | 'spar' | 'window' | 'dark';
+type MatKey = 'hull' | 'deck' | 'trim' | 'band' | 'gilt' | 'iron' | 'spar' | 'window' | 'dark' | 'cloth' | 'skin';
 
 export interface ShipMaterials {
   get(faction: Faction): Record<MatKey, THREE.MeshStandardMaterial>;
   sail(faction: Faction, damage: number): THREE.MeshStandardMaterial;
   flag(faction: Faction): THREE.MeshStandardMaterial;
   rope: THREE.LineBasicMaterial;
+  /** Shot holes and the raw timber torn out around them. */
+  scar: THREE.MeshStandardMaterial;
+  raw: THREE.MeshStandardMaterial;
   setNight(n: number): void;
   dispose(): void;
 }
@@ -39,6 +42,33 @@ function holeMap(level: number): THREE.Texture | null {
   return new THREE.CanvasTexture(c);
 }
 
+/** Timber near the waterline is soaked: darker, and glossy enough to carry the sky. */
+function soak(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vShipY;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShipY = position.y;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vShipY;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat wetHull = 1.0 - smoothstep(0.1, 1.5, vShipY);\ndiffuseColor.rgb *= 1.0 - wetHull * 0.45;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor *= 1.0 - wetHull * 0.66;');
+  };
+  m.customProgramCacheKey = () => 'soak';
+  return m;
+}
+
+/** Canvas is thin: with the sun behind a sail, the far side glows instead of going black. */
+function translucent(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+      #if NUM_DIR_LIGHTS > 0
+        reflectedLight.directDiffuse += directionalLights[0].color * diffuseColor.rgb * max(dot(-normal, directionalLights[0].direction), 0.0) * 0.14;
+      #endif`);
+  };
+  m.customProgramCacheKey = () => 'translucent';
+  return m;
+}
+
 export function createShipMaterials(): ShipMaterials {
   const hullMaps = planks([104, 70, 44], 4);
   const deckMaps = planks([158, 124, 86], 9, 14);
@@ -61,19 +91,26 @@ export function createShipMaterials(): ShipMaterials {
   const cloths = new Map<Faction, THREE.Texture>();
   const flags = new Map<Faction, THREE.MeshStandardMaterial>();
   const rope = new THREE.LineBasicMaterial({ color: 0x14100c });
+  const scar = std({ color: 0x050403, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  const raw = std({ color: 0xb48c58, roughness: 0.85 });
+  const detail = new THREE.Vector2(1.5, 1.5);
 
   return {
     rope,
+    scar,
+    raw,
     get(faction) {
       let set = sets.get(faction);
       if (!set) {
         const p = paint[faction];
         const wood = { ...hullMaps, roughness: 1, vertexColors: true };
         set = {
-          hull: std({ ...wood, color: p.hull, side: THREE.DoubleSide }),
-          deck: std({ ...deckMaps, color: 0xffffff, roughness: 1, vertexColors: true }),
-          trim: std({ ...wood, color: p.trim }),
-          band: std({ color: p.band, roughness: 0.62, normalMap: hullMaps.normalMap, vertexColors: true }),
+          hull: soak(std({ ...wood, color: p.hull, side: THREE.DoubleSide, normalScale: detail })),
+          deck: std({ ...deckMaps, color: 0xffffff, roughness: 1, vertexColors: true, normalScale: detail }),
+          trim: soak(std({ ...wood, color: p.trim, normalScale: detail })),
+          band: soak(std({ color: p.band, roughness: 0.62, normalMap: hullMaps.normalMap, roughnessMap: hullMaps.roughnessMap, vertexColors: true, normalScale: detail })),
+          cloth: std({ color: 0xffffff, roughness: 0.95, vertexColors: true }),
+          skin: std({ color: 0xb07a56, roughness: 0.8, vertexColors: true }),
           gilt: std({ color: 0x8a6a30, roughness: 0.42, metalness: 0.9, vertexColors: true }),
           iron: std({ color: 0x1b1c1e, roughness: 0.48, metalness: 0.85, vertexColors: true }),
           spar: std({ color: 0x6a4c30, roughness: 0.74, normalMap: hullMaps.normalMap, vertexColors: true }),
@@ -96,10 +133,10 @@ export function createShipMaterials(): ShipMaterials {
           disposables.push(map);
         }
         // The faint self-light stands in for sun passing through the canvas.
-        m = std({
+        m = translucent(std({
           map, roughness: 0.93, side: THREE.DoubleSide, alphaMap: holes[damage] ?? null, alphaTest: damage ? 0.5 : 0,
-          emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.07,
-        });
+          bumpMap: map, bumpScale: 1.4, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.03,
+        }));
         sails.set(key, m);
       }
       return m;
@@ -116,7 +153,7 @@ export function createShipMaterials(): ShipMaterials {
     },
     setNight(n) {
       for (const w of windows) w.emissiveIntensity = n * 2.4;
-      for (const m of sails.values()) m.emissiveIntensity = 0.07 * (1 - n * 0.8);
+      for (const m of sails.values()) m.emissiveIntensity = 0.03 * (1 - n * 0.8);
     },
     dispose() {
       for (const d of disposables) d.dispose();
@@ -270,7 +307,35 @@ function deckPlane(spec: ShipSpec, u0: number, u1: number, y: (u: number) => num
 }
 
 /** The hull shell and everything fixed to it. Also used, broken and canted, for wrecks. */
-export function buildHull(spec: ShipSpec, mats: Record<MatKey, THREE.MeshStandardMaterial>): THREE.Group {
+/** Paints a part one flat colour before it is merged. */
+function tinted(g: THREE.BufferGeometry, r: number, gr: number, b: number): THREE.BufferGeometry {
+  const out = g.index ? g.toNonIndexed() : g;
+  if (out !== g) g.dispose();
+  const n = out.getAttribute('position').count;
+  const c = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) c.set([r, gr, b], i * 3);
+  out.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  return out;
+}
+
+/** A hand on deck: enough of a figure to give the ship her scale. */
+function sailor(b: Builder<MatKey>, rng: Rng, x: number, y: number, z: number, lean: number): void {
+  const shirts = [[0.82, 0.78, 0.68], [0.5, 0.2, 0.17], [0.22, 0.3, 0.42], [0.62, 0.55, 0.4], [0.3, 0.28, 0.26]] as const;
+  const shirt = rng.pick(shirts);
+  const h = rng.range(0.92, 1.06);
+  const part = (g: THREE.BufferGeometry, px: number, py: number, pz: number): THREE.BufferGeometry => {
+    g.rotateX(lean);
+    g.translate(x + px, y + py * h, z + pz);
+    return g;
+  };
+  b.add('dark', part(new THREE.BoxGeometry(0.3, 0.86, 0.2), 0, 0.43, 0), 2.2);
+  b.add('cloth', tinted(part(new THREE.CylinderGeometry(0.17, 0.2, 0.62, 6), 0, 1.16, 0), shirt[0], shirt[1], shirt[2]));
+  for (const side of [-1, 1]) b.add('cloth', tinted(part(new THREE.BoxGeometry(0.1, 0.58, 0.12), side * 0.25, 1.14, 0.04), shirt[0] * 0.9, shirt[1] * 0.9, shirt[2] * 0.9));
+  b.add('skin', part(new THREE.SphereGeometry(0.125, 7, 6), 0, 1.6, 0));
+  if (rng.chance(0.6)) b.add('dark', part(new THREE.CylinderGeometry(0.2, 0.22, 0.07, 8), 0, 1.72, 0), rng.chance(0.5) ? 2 : 6);
+}
+
+export function buildHull(spec: ShipSpec, mats: Record<MatKey, THREE.MeshStandardMaterial>, crewed = true): THREE.Group {
   const b = new Builder<MatKey>();
   const L = spec.length;
   const rng = new Rng(L * 7);
@@ -375,6 +440,43 @@ export function buildHull(spec: ShipSpec, mats: Record<MatKey, THREE.MeshStandar
     const a = (i / 8) * Math.PI * 2;
     b.rod('spar', v3(0, wy + 1.25, wz - 0.2), v3(Math.cos(a) * 0.95, wy + 1.25 + Math.sin(a) * 0.95, wz - 0.2), 0.04, 0.035, 5);
   }
+  if (crewed) {
+    // The helmsman, a lookout forward, and hands along the rails and at the guns.
+    sailor(b, rng, 0, wy, wz - 1.05, 0.05);
+    sailor(b, rng, 0.4, sheer(spec, 0.4), 0.4 * L, -0.1);
+    const hands = clamp(Math.round(spec.crew / 11), 3, 20);
+    for (let i = 0; i < hands; i++) {
+      const u = rng.range(-0.46, 0.36);
+      const aft = u < -0.24;
+      const side = rng.chance(0.5) ? -1 : 1;
+      const y = sheer(spec, u) + (aft ? spec.castle : 0);
+      const reach = breadth(spec, u, y) - 0.75;
+      sailor(b, rng, side * (rng.chance(0.65) ? reach : rng.range(0.2, 0.7) * reach), y + 0.1, u * L, rng.range(-0.12, 0.12));
+    }
+  }
+  // A boat lashed down amidships on anything big enough to carry one.
+  if (L > 28) {
+    const boat = new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+    boat.scale(0.85, 0.6, 2.5);
+    boat.translate(0, sheer(spec, 0.0) + 1.05, 0.0 * L);
+    b.add('trim', boat, 1.25);
+    for (const z of [-1.4, 1.4]) b.box('spar', 2, 0.14, 0.2, 0, sheer(spec, 0) + 0.45, z);
+  }
+  // Channels and deadeyes where the shrouds come down, and scrollwork at the head.
+  for (const m of spec.masts) {
+    for (const side of [-1, 1]) {
+      const u = m.at - 0.04;
+      const y = sheer(spec, m.at) + castleAt(spec, m.at) + 0.25;
+      b.box('trim', 0.5, 0.1, L * 0.1, side * (breadth(spec, u, y) + 0.22), y, u * L);
+      for (let k = 0; k < 5; k++) b.rod('iron', v3(side * (breadth(spec, u, y) + 0.3), y + 0.05, m.at * L - k * L * 0.019 - 0.2), v3(side * (breadth(spec, u, y) + 0.3), y + 0.5, m.at * L - k * L * 0.019 - 0.2), 0.07, 0.07, 5);
+    }
+  }
+  for (const side of [-1, 1]) {
+    const scroll = new THREE.TorusGeometry(0.42 + L / 140, 0.07, 5, 14, Math.PI * 1.5);
+    scroll.rotateY(Math.PI / 2);
+    scroll.translate(side * 0.22, sheer(spec, 0.5) + 0.15, L * 0.52);
+    b.add('gilt', scroll);
+  }
   for (const x of [-sw * 0.38, sw * 0.38]) {
     b.rod('iron', v3(x, top, stern), v3(x, top + 1.1, stern - 0.3), 0.06, 0.05, 5);
     b.box('window', 0.34, 0.5, 0.34, x, top + 1.3, stern - 0.3);
@@ -433,8 +535,8 @@ interface Sail {
 
 /** A four-cornered sheet; corners run head-left, head-right, foot-left, foot-right. */
 function sheet(c: THREE.Vector3[], material: THREE.Material, belly: number, phase: number): Sail {
-  const nx = 10;
-  const ny = 8;
+  const nx = 14;
+  const ny = 12;
   const g = new THREE.PlaneGeometry(1, 1, nx, ny);
   const pos = g.getAttribute('position') as THREE.BufferAttribute;
   const weight = new Float32Array(pos.count);
@@ -447,7 +549,8 @@ function sheet(c: THREE.Vector3[], material: THREE.Material, belly: number, phas
     b.lerpVectors(c[2]!, c[3]!, s);
     a.lerp(b, t);
     pos.setXYZ(i, a.x, a.y, a.z);
-    weight[i] = Math.sin(s * Math.PI) * Math.sin(Math.min(1, t * 0.9) * Math.PI);
+    // Held along the head and at the two clews; the foot is free to belly out between them.
+    weight[i] = Math.pow(Math.sin(s * Math.PI), 0.8) * Math.sin(Math.PI * Math.pow(t, 0.9) * 0.74);
   }
   g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, material);
@@ -455,6 +558,8 @@ function sheet(c: THREE.Vector3[], material: THREE.Material, belly: number, phas
   mesh.receiveShadow = true;
   return { mesh, base: Float32Array.from(pos.array as Float32Array), weight, belly, phase };
 }
+
+const MAX_SCARS = 36;
 
 interface Mast {
   group: THREE.Group;
@@ -473,6 +578,12 @@ export class ShipView {
   private readonly flags: Sail[] = [];
   private damageLevel = 0;
   private shadows = true;
+  private readonly holes: THREE.InstancedMesh;
+  private readonly slivers: THREE.InstancedMesh;
+  private scars = 0;
+  private readonly dummy = new THREE.Object3D();
+  private readonly local = new THREE.Vector3();
+  private readonly rng = new Rng(77);
   private readonly mats: ShipMaterials;
   private readonly faction: Faction;
   private readonly spec: ShipSpec;
@@ -490,6 +601,21 @@ export class ShipView {
     this.guns = { port: port.guns, starboard: star.guns };
     this.root.add(port.ports, star.ports, port.guns, star.guns);
     spec.masts.forEach((m, i) => this.addMast(m, i, set));
+    // A ragged hole, and splinters standing out around it, for every shot that comes aboard.
+    const jag = new THREE.Shape();
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      const rad = i % 2 ? this.rng.range(0.45, 0.7) : this.rng.range(0.85, 1.25);
+      if (i === 0) jag.moveTo(Math.cos(a) * rad, Math.sin(a) * rad * 0.7);
+      else jag.lineTo(Math.cos(a) * rad, Math.sin(a) * rad * 0.7);
+    }
+    this.holes = new THREE.InstancedMesh(new THREE.ShapeGeometry(jag), mats.scar, MAX_SCARS);
+    this.slivers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.05, 1), mats.raw, MAX_SCARS * 4);
+    for (const m of [this.holes, this.slivers]) {
+      m.count = 0;
+      m.frustumCulled = false;
+      this.root.add(m);
+    }
     this.root.traverse((o) => o.layers.set(1));
   }
 
@@ -507,6 +633,7 @@ export class ShipView {
     const b = new Builder<MatKey>();
     const yb = new Builder<MatKey>();
     const sails: Sail[] = [];
+    const yrope: number[] = [];
     b.rod('spar', v3(0, -spec.free, 0), v3(0, h * 0.62, 0), r, r * 0.78, 10);
     b.rod('spar', v3(0, h * 0.57, 0.28), v3(0, h, 0.28), r * 0.6, r * 0.25, 8);
     const platform = h * 0.57;
@@ -525,6 +652,12 @@ export class ShipView {
         yb.rod('spar', v3(-wTop / 2 - 0.6, top, 0.62), v3(wTop / 2 + 0.6, top, 0.62), r * 0.2, r * 0.2, 6);
         yb.rod('spar', v3(0, top, 0.62), v3(wTop / 2 + 0.6, top, 0.62), r * 0.3, r * 0.14, 6);
         yb.rod('spar', v3(0, top, 0.62), v3(-wTop / 2 - 0.6, top, 0.62), r * 0.3, r * 0.14, 6);
+        // Lifts from the mast down to each yardarm, clew lines to the corners, and a brace led aft.
+        for (const side of [-1, 1]) {
+          yrope.push(side * (wTop / 2 + 0.5), top, 0.62, 0, top + height * 0.42, 0.3);
+          yrope.push(side * wLow / 2, y + 0.5, 0.75, side * (wLow / 2 + 0.3), y - 0.1, 0.62);
+          yrope.push(side * (wTop / 2 + 0.55), top, 0.62, side * spec.beam * 0.42, 1.2 - h * 0.02, -L * 0.2);
+        }
         const sail = sheet([v3(-wTop / 2, top - 0.15, 0.75), v3(wTop / 2, top - 0.15, 0.75), v3(-wLow / 2, y + 0.5, 0.75), v3(wLow / 2, y + 0.5, 0.75)],
           this.mats.sail(this.faction, 0), height * 0.24, index * 1.7 + s);
         sails.push(sail);
@@ -569,6 +702,9 @@ export class ShipView {
       for (let t = 0.08; t < 0.93; t += 0.055) line(feet[0]!.clone().lerp(top, t), feet[4]!.clone().lerp(top, t));
       line(v3(side * chain, 0.9, -L * 0.1), v3(0, h * 0.97, 0.28));
       line(v3(side * r * 3, platform, 0), v3(0, h * 0.95, 0.28));
+      // Backstays, led well aft to hold the topmast against the pull of the canvas.
+      line(v3(side * chain, 0.9, -L * 0.17), v3(0, h * 0.8, 0.2));
+      line(v3(side * chain, 0.9, -L * 0.21), v3(0, h * 0.99, 0.28));
     }
     const forward = index === 0 ? v3(0, sheer(spec, 0.5) - deck + L * 0.14, L * 0.72 - z) : v3(0, h * 0.2, (spec.masts[index - 1]!.at - m.at) * L);
     line(v3(0, h * 0.98, 0.28), forward);
@@ -577,6 +713,11 @@ export class ShipView {
     lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(rope, 3));
     group.add(b.build(set), lines);
     yardGroup.add(yb.build(set));
+    if (yrope.length) {
+      const running = new THREE.LineSegments(new THREE.BufferGeometry(), this.mats.rope);
+      running.geometry.setAttribute('position', new THREE.Float32BufferAttribute(yrope, 3));
+      yardGroup.add(running);
+    }
 
     const tall = index === (spec.masts.length > 1 ? 1 : 0);
     const flag = sheet([v3(0, h + 1.9, 0.2), v3(0, h + 1.9, -3.4), v3(0, h + 0.1, 0.2), v3(0, h + 0.1, -3.4)], this.mats.flag(this.faction), 0, 0);
@@ -613,7 +754,9 @@ export class ShipView {
     const rel = wrapAngle(windHeading - s.heading);
     const set = clamp(s.sailSet / 3, 0, 1);
     // How full the canvas draws; luffing when the wind is ahead or the trim is poor.
-    const draw = clamp(windSpeed / 14, 0.25, 1.2) * s.trimEfficiency;
+    // Gusts come through as a slow surge with a quicker shiver on top of it.
+    const gust = 1 + (Math.sin(time * 0.43 + s.id) * Math.sin(time * 0.91 + 1.3) * 0.16 + Math.sin(time * 2.3 + s.id * 2) * 0.04) * clamp(windSpeed / 10, 0.4, 1.6);
+    const draw = clamp((windSpeed * gust) / 14, 0.25, 1.3) * s.trimEfficiency;
     const luff = smooth(2.1, 2.9, Math.abs(rel)) + (1 - s.trimEfficiency) * 0.8;
     this.masts.forEach((m, i) => {
       const fallen = (s.masts[i] ?? 0) <= 0;
@@ -622,20 +765,27 @@ export class ShipView {
       m.group.rotation.x = m.fall * -0.22;
       m.yardGroup.rotation.y = m.square ? s.yard * 0.85 : clamp(rel * 0.42, -1.1, 1.1) * (1 - Math.abs(rel) / 3.6);
       for (const sail of m.sails) {
-        const open = m.square ? clamp(set * 1.25 - 0.02, 0.07, 1) : set > 0.05 ? clamp(0.35 + set * 0.65, 0.35, 1) : 0.07;
+        const open = m.square ? clamp(set * 1.25 - 0.02, 0.07, 1) : set > 0.05 ? clamp(0.35 + set * 0.65, 0.35, 1) : 0.045;
         const pos = sail.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
         const arr = pos.array as Float32Array;
         const flip = m.square ? (Math.cos(rel - s.yard * 0.85) > -0.2 ? 1 : -0.35) : Math.sin(rel) > 0 ? 1 : -1;
         let headY = -Infinity;
-        for (let k = 1; k < sail.base.length; k += 3) headY = Math.max(headY, sail.base[k]!);
+        let footY = Infinity;
+        for (let k = 1; k < sail.base.length; k += 3) {
+          headY = Math.max(headY, sail.base[k]!);
+          footY = Math.min(footY, sail.base[k]!);
+        }
+        // Square sails clew up to the yard; fore-and-aft canvas is lowered and lies along its foot.
+        const anchor = m.square ? headY : footY;
         for (let v = 0; v < pos.count; v++) {
           const bx = sail.base[v * 3]!;
           const by = sail.base[v * 3 + 1]!;
           const bz = sail.base[v * 3 + 2]!;
           const w = sail.weight[v]!;
-          const flutter = Math.sin(time * 9 + by * 1.3 + bx * 0.9 + bz * 0.7 + sail.phase) * luff * 0.45 + Math.sin(time * 1.7 + sail.phase + by * 0.2) * 0.07;
-          const belly = w * sail.belly * open * (draw * flip + flutter);
-          arr[v * 3 + 1] = headY - (headY - by) * open;
+          const flutter = Math.sin(time * 9 + by * 1.3 + bx * 0.9 + bz * 0.7 + sail.phase) * luff * 0.45 + Math.sin(time * 1.7 + sail.phase + by * 0.2) * 0.07
+            + Math.sin(time * 5.2 - by * 0.9 + sail.phase * 3) * 0.035 * clamp(windSpeed / 12, 0.2, 1.5);
+          const belly = w * sail.belly * open * Math.min(1, open * 2.5) * (draw * flip + flutter);
+          arr[v * 3 + 1] = anchor + (by - anchor) * open;
           if (m.square) arr[v * 3 + 2] = bz + belly;
           else arr[v * 3] = bx + belly;
         }
@@ -657,6 +807,37 @@ export class ShipView {
     });
   }
 
+  /** Marks the hull where a shot struck it. The wound stays for as long as the ship is in sight. */
+  event(e: SimEvent): void {
+    if (e.kind !== 'hitHull' && e.kind !== 'hitGun') return;
+    const spec = this.spec;
+    this.root.updateMatrixWorld();
+    const l = this.root.worldToLocal(this.local.set(e.x, e.y, e.z));
+    const u = clamp(l.z / spec.length, -0.47, 0.44);
+    const side = l.x >= 0 ? 1 : -1;
+    const y = clamp(l.y, 0.3, sheer(spec, u) + castleAt(spec, u) + 0.4);
+    const i = this.scars % MAX_SCARS;
+    const size = clamp(e.size, 0.4, 1.2) * this.rng.range(0.4, 0.62);
+    const d = this.dummy;
+    d.position.set(side * (breadth(spec, u, y) + 0.05), y, u * spec.length);
+    d.rotation.set(0, (side * Math.PI) / 2, this.rng.range(-0.5, 0.5));
+    d.scale.setScalar(size);
+    d.updateMatrix();
+    this.holes.setMatrixAt(i, d.matrix);
+    for (let k = 0; k < 4; k++) {
+      const a = this.rng.range(0, Math.PI * 2);
+      d.position.set(side * (breadth(spec, u, y) + 0.1), y + Math.sin(a) * size * 0.6, u * spec.length + Math.cos(a) * size * 0.8);
+      d.rotation.set(Math.sin(a) * 0.9, side * this.rng.range(0.5, 1.1), this.rng.range(0, 3));
+      d.scale.set(1, 1, size * this.rng.range(0.5, 1.1));
+      d.updateMatrix();
+      this.slivers.setMatrixAt(i * 4 + k, d.matrix);
+    }
+    this.scars++;
+    this.holes.count = Math.min(this.scars, MAX_SCARS);
+    this.slivers.count = this.holes.count * 4;
+    this.holes.instanceMatrix.needsUpdate = this.slivers.instanceMatrix.needsUpdate = true;
+  }
+
   /** World position of the lookout used by the deck camera. */
   deckEye(out: THREE.Vector3): THREE.Vector3 {
     const spec = this.spec;
@@ -667,6 +848,8 @@ export class ShipView {
     this.root.traverse((o) => {
       if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments) o.geometry.dispose();
     });
+    this.holes.dispose();
+    this.slivers.dispose();
     this.root.removeFromParent();
   }
 }

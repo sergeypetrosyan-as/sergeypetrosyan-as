@@ -159,14 +159,36 @@ export const foamTexture = (): THREE.DataTexture => dataTexture(512, (u, v, o) =
   o[0] = o[1] = o[2] = Math.pow(a, 5) * 190 + Math.pow(b, 6) * 120 + tileNoise(u * 180, v * 180, 180, 4) * 30;
 }, false);
 
-export function puffTexture(): THREE.DataTexture {
-  return dataTexture(128, (u, v, o) => {
+/**
+ * Four sprites in one sheet, clockwise from bottom-left: a soft billow, a torn wisp, a burst of
+ * droplets, and a tongue of flame. Colour holds the shading, alpha the shape.
+ */
+export function particleAtlas(): THREE.DataTexture {
+  const t = dataTexture(256, (U, V, o) => {
+    const tile = (U < 0.5 ? 0 : 1) + (V < 0.5 ? 0 : 2);
+    const u = (U * 2) % 1;
+    const v = (V * 2) % 1;
     const d = Math.hypot(u - 0.5, v - 0.5) * 2;
-    const n = tileFbm(u * 6, v * 6, 6, 77, 4);
-    const a = clamp(1 - d * (0.75 + n * 0.75), 0, 1);
+    const n = tileFbm(u * 6, v * 6, 6, 77 + tile * 13, 4);
+    let a: number;
+    if (tile === 0) a = Math.pow(clamp(1 - d * (0.75 + n * 0.75), 0, 1), 1.25) * 1.3;
+    else if (tile === 1) {
+      const ridge = 1 - Math.abs(tileFbm(u * 5, v * 5, 5, 131, 4) * 2 - 1);
+      a = Math.pow(clamp(1 - d * 1.05, 0, 1), 0.8) * clamp(ridge * 1.9 - 0.75 + n * 0.5, 0, 1) * 1.25;
+    } else if (tile === 2) {
+      const drops = tileFbm(u * 22, v * 22, 22, 211, 2);
+      a = Math.pow(clamp(1 - d * 1.08, 0, 1), 1.1) * (0.22 + clamp((drops - 0.42) * 5, 0, 1) * 0.95 + n * 0.25);
+    } else {
+      // Wide at the foot, licking up to a ragged point.
+      const width = (0.16 + 0.34 * Math.pow(1 - v, 0.7)) * (0.75 + n * 0.5);
+      const lick = Math.abs(u - 0.5 + (tileNoise(v * 5, 3, 5, 9) - 0.5) * 0.22 * v);
+      a = clamp(1 - lick / width, 0, 1) * clamp(v * 9, 0, 1) * clamp((1 - v) * 3, 0, 1) * (0.6 + n * 0.8);
+    }
     o[0] = o[1] = o[2] = 150 + n * 105;
-    o[3] = Math.pow(a, 1.25) * 330;
+    o[3] = a * 255;
   }, false);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
 }
 
 function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -213,7 +235,7 @@ export function leafTexture(): THREE.Texture {
   for (let i = 0; i < 620; i++) {
     const a = rng.range(0, 7);
     const r = Math.sqrt(rng.next()) * 112;
-    g.fillStyle = `hsl(${rng.range(74, 125)}, ${rng.range(28, 48)}%, ${rng.range(10, 30)}%)`;
+    g.fillStyle = `hsl(${rng.range(74, 125)}, ${rng.range(28, 50)}%, ${rng.range(13, 36)}%)`;
     g.beginPath();
     g.ellipse(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, rng.range(8, 16), rng.range(4, 7), rng.range(0, 3.2), 0, 7);
     g.fill();

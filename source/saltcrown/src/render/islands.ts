@@ -83,20 +83,33 @@ function palmGeometry(): { trunk: THREE.BufferGeometry; crown: THREE.BufferGeome
 }
 
 /** A broadleaf canopy: leaf cards scattered through an ellipsoid. */
-function canopyGeometry(): THREE.BufferGeometry {
-  const rng = new Rng(5);
+function canopyGeometry(seed: number, count: number, spread: number, base: number, lift: number): THREE.BufferGeometry {
+  const rng = new Rng(seed);
   const cards: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 16; i++) {
-    const card = new THREE.PlaneGeometry(4.4, 4.4);
+  for (let i = 0; i < count; i++) {
+    const size = rng.range(2.6, 4.6);
+    const card = new THREE.PlaneGeometry(size, size);
     card.rotateX(rng.range(-1.4, 0.2));
     card.rotateY(rng.range(0, 6.3));
-    const at = new THREE.Vector3(rng.range(-2.6, 2.6), 5.4 + rng.range(-1.6, 2.4), rng.range(-2.6, 2.6));
+    // Boughs fill a rounded crown that is widest a little below its middle.
+    const h = rng.next();
+    const reach = spread * Math.sqrt(1 - (h * 1.25 - 0.4) ** 2 * 0.9) * Math.sqrt(rng.next());
+    const a = rng.range(0, 6.283);
+    const at = new THREE.Vector3(Math.cos(a) * reach, base + h * lift, Math.sin(a) * reach);
     card.translate(at.x, at.y, at.z);
-    // Normals point out from the crown so the whole mass shades as one volume.
+    // Normals point out and up from the crown so the whole mass shades as one sunlit volume.
     const n = card.getAttribute('normal') as THREE.BufferAttribute;
-    const out = at.clone().setY(at.y - 4.2).normalize();
+    const out = at.clone().setY(at.y - base - lift * 0.2 + spread * 0.55).normalize();
     for (let k = 0; k < n.count; k++) n.setXYZ(k, out.x, out.y, out.z);
-    cards.push(card);
+    // Each card is drawn from both sides with the same outward normal, so its back never goes black.
+    const back = card.clone();
+    const idx = back.getIndex()!;
+    for (let k = 0; k < idx.count; k += 3) {
+      const a = idx.getX(k);
+      idx.setX(k, idx.getX(k + 2));
+      idx.setX(k + 2, a);
+    }
+    cards.push(card, back);
   }
   const g = mergeGeometries(cards, false)!;
   for (const c of cards) c.dispose();
@@ -141,13 +154,17 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
   const fronds = frondTexture();
   const leaves = leafTexture();
   const frondMat = new THREE.MeshStandardMaterial({ map: fronds, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.8 });
-  const leafMat = new THREE.MeshStandardMaterial({ map: leaves, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.85 });
+  const leafMat = new THREE.MeshStandardMaterial({ map: leaves, alphaTest: 0.4, roughness: 0.85, shadowSide: THREE.DoubleSide });
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x6e5a40, roughness: 0.95 });
   const rockMat = new THREE.MeshStandardMaterial({ map: stoneMaps.map, normalMap: stoneMaps.normalMap, color: 0xb0a89c, roughness: 0.95 });
   const palm = palmGeometry();
-  const canopy = canopyGeometry();
+  const canopy = canopyGeometry(5, 22, 3.1, 3.9, 4.4);
+  const tall = canopyGeometry(9, 20, 2.3, 4.2, 6.2);
+  const bush = canopyGeometry(13, 9, 2.2, 0.3, 1.9);
   const bole = new THREE.CylinderGeometry(0.22, 0.4, 6, 6);
   bole.translate(0, 3, 0);
+  const trunk = new THREE.CylinderGeometry(0.2, 0.46, 8.5, 6);
+  trunk.translate(0, 4.25, 0);
   const rock = rockGeometry(3);
   const flames: THREE.Vector3[] = [];
 
@@ -246,7 +263,8 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
   };
 
   const dummy = new THREE.Object3D();
-  const scatter = (parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: THREE.Material, places: { p: THREE.Vector3; ry: number; s: number; tilt: number }[], shadows: boolean): void => {
+  const tint = new THREE.Color();
+  const scatter = (parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: THREE.Material, places: { p: THREE.Vector3; ry: number; s: number; tilt: number }[], shadows: boolean, foliage = false): void => {
     if (!places.length) return;
     const mesh = new THREE.InstancedMesh(geometry, material, places.length);
     places.forEach((q, i) => {
@@ -255,9 +273,16 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
       dummy.scale.setScalar(q.s);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (foliage) {
+        // No two crowns are the same green: some sun-bleached, some deep, a few turning.
+        const k = (Math.sin(q.ry * 37.7 + q.s * 91.3) + 1) / 2;
+        const dry = (Math.sin(q.ry * 13.1 + q.p.x * 0.37) + 1) / 2;
+        mesh.setColorAt(i, tint.setRGB(0.68 + k * 0.36 + dry * 0.2, 0.76 + k * 0.32, 0.5 + k * 0.3 - dry * 0.12));
+      }
     });
     mesh.castShadow = shadows;
-    mesh.receiveShadow = true;
+    // Leaf cards shadowing one another read as black holes; the crown's own shading carries its form.
+    mesh.receiveShadow = !foliage;
     mesh.computeBoundingSphere();
     parent.add(mesh);
   };
@@ -276,6 +301,8 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
     const lush = { haven: 1, port: 0.6, fort: 0.45, tropical: 1.5, rocky: 0.15, hideout: 0.45, ruins: 0.8, wreck: 0.25, cave: 0.6 }[isle.kind];
     const palms: { p: THREE.Vector3; ry: number; s: number; tilt: number }[] = [];
     const trees: typeof palms = [];
+    const giants: typeof palms = [];
+    const scrub: typeof palms = [];
     const rocks: typeof palms = [];
     for (let i = 0; i < 160 * lush * density; i++) {
       const p = site(isle, rng, 1.2, 9);
@@ -283,7 +310,12 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
     }
     for (let i = 0; i < 720 * lush * density; i++) {
       const p = site(isle, rng, 6, isle.peak);
-      if (p) trees.push({ p: p.setY(p.y - 0.8), ry: rng.range(0, 6.3), s: rng.range(0.7, 1.5), tilt: rng.range(-0.08, 0.08) });
+      if (p) (i % 4 === 3 ? giants : trees).push({ p: p.setY(p.y - 0.8), ry: rng.range(0, 6.3), s: rng.range(0.7, 1.5), tilt: rng.range(-0.08, 0.08) });
+    }
+    // Undergrowth from the back of the beach up into the trees.
+    for (let i = 0; i < 520 * (0.25 + lush) * density; i++) {
+      const p = site(isle, rng, 2.4, isle.peak * 0.8);
+      if (p) scrub.push({ p: p.setY(p.y - 0.25), ry: rng.range(0, 6.3), s: rng.range(0.45, 1.25), tilt: rng.range(-0.15, 0.15) });
     }
     const boulders = (isle.kind === 'rocky' || isle.kind === 'cave' || isle.kind === 'hideout' ? 130 : 45) * density;
     for (let i = 0; i < boulders; i++) {
@@ -296,11 +328,15 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
       rocks.push({ p: new THREE.Vector3(x, islandHeight(isle, x, z), z), ry: rng.range(0, 6.3), s: rng.range(1, rng.chance(0.08) ? 13 : 5), tilt: rng.range(-0.4, 0.4) });
     }
     scatter(near, palm.trunk, barkMat, palms, true);
-    scatter(near, palm.crown, frondMat, palms, true);
+    scatter(near, palm.crown, frondMat, palms, true, true);
     scatter(near, bole, barkMat, trees, false);
-    scatter(near, canopy, leafMat, trees, true);
+    scatter(near, canopy, leafMat, trees, true, true);
+    scatter(near, trunk, barkMat, giants, false);
+    scatter(near, tall, leafMat, giants, true, true);
+    scatter(near, bush, leafMat, scrub, false, true);
     scatter(near, rock, rockMat, rocks, true);
-    scatter(far, canopy, leafMat, trees.filter((_, i) => i % 3 === 0).map((t) => ({ ...t, s: t.s * 1.7 })), false);
+    scatter(far, canopy, leafMat, trees.filter((_, i) => i % 3 === 0).map((t) => ({ ...t, s: t.s * 1.7 })), false, true);
+    scatter(far, tall, leafMat, giants.filter((_, i) => i % 2 === 0).map((t) => ({ ...t, s: t.s * 1.5 })), false, true);
     scatter(far, rock, rockMat, rocks.filter((q) => q.s > 4), false);
 
     const b = new Builder<Key>();
@@ -374,7 +410,7 @@ export function buildIslands(shipMats: ShipMaterials, density: number): Islands 
       for (let i = 0; i < 4; i++) {
         const a = i * 1.7 + 0.4;
         const r = isle.r * rng.range(0.85, 1.25);
-        const wreck = buildHull(SHIPS[i % 2 ? 'frigate' : 'brigantine'], shipMats.get(i % 2 ? 'choir' : 'crown'));
+        const wreck = buildHull(SHIPS[i % 2 ? 'frigate' : 'brigantine'], shipMats.get(i % 2 ? 'choir' : 'crown'), false);
         wreck.position.set(isle.x + Math.cos(a) * r, rng.range(-1.8, 0.4), isle.z + Math.sin(a) * r);
         wreck.rotation.set(rng.range(-0.25, 0.25), rng.range(0, 6.3), rng.range(0.25, 0.75) * (i % 2 ? 1 : -1));
         near.add(wreck);

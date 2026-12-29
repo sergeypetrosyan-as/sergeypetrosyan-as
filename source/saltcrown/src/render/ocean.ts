@@ -4,7 +4,7 @@ import { clamp } from '../sim/math.ts';
 import { WAVES } from '../sim/waves.ts';
 import type { WaveParams } from '../sim/waves.ts';
 import { ISLANDS } from '../sim/world.ts';
-import { SKY_GLSL } from './sky.ts';
+import { CLOUD_GLSL, SKY_GLSL } from './sky.ts';
 import { foamTexture, rippleNormals } from './textures.ts';
 
 const N = WAVES.length;
@@ -64,7 +64,9 @@ const fragmentShader = /* glsl */ `
   uniform vec2 uResolution, uWakeCentre, uWindDir;
   uniform float uWakeSize, uNear, uFar, uWind, uRain, uReflOn, uFlash;
   uniform vec3 uSunDir, uSunColor, uAmbient;
-  uniform float uSunPower;
+  uniform float uSunPower, uCloud, uCloudTime, uShadowOn, uShadowTexel;
+  uniform sampler2D uShadowMap;
+  uniform mat4 uShadowMatrix;
   varying vec3 vWorld;
   varying vec2 vSource;
   varying float vDamp;
@@ -72,6 +74,37 @@ const fragmentShader = /* glsl */ `
   varying vec4 vRefl;
   ${waveChunk}
   ${SKY_GLSL}
+  ${CLOUD_GLSL}
+  #include <packing>
+
+  /** Hulls, sails and cliffs shade the water beside them. */
+  float sunShadow(vec3 w) {
+    if (uShadowOn < 0.5) return 1.0;
+    vec4 c = uShadowMatrix * vec4(w, 1.0);
+    vec3 p = c.xyz / c.w;
+    if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+    float s = 0.0;
+    for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++)
+      s += step(p.z - 0.0012, unpackRGBAToDepth(texture2D(uShadowMap, p.xy + vec2(x, y) * uShadowTexel * 1.4)));
+    vec2 e = min(p.xy, 1.0 - p.xy);
+    return mix(1.0, s / 9.0, smoothstep(0.0, 0.08, min(e.x, e.y)));
+  }
+
+  /** Wind chop too short for the mesh or the swell table: crisp, directional, and only up close. */
+  vec2 chopSlope(vec2 p, float t) {
+    vec2 s = vec2(0.0);
+    float len = 4.1;
+    float a = 0.3;
+    for (int i = 0; i < 6; i++) {
+      float ang = a * (mod(float(i), 2.0) < 0.5 ? 1.0 : -1.0) + float(i) * 0.17;
+      vec2 d = vec2(uWindDir.x * cos(ang) - uWindDir.y * sin(ang), uWindDir.x * sin(ang) + uWindDir.y * cos(ang));
+      float k = 6.2831853 / len;
+      s += d * cos(k * dot(d, p) - sqrt(9.81 * k) * t + float(i) * 1.9) * 0.05;
+      len *= 0.71;
+      a += 0.37;
+    }
+    return s;
+  }
 
   float linearDepth(float d) { return uNear * uFar / (uFar - d * (uFar - uNear)); }
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -116,6 +149,8 @@ const fragmentShader = /* glsl */ `
     vec2 n3 = texture2D(uRipple, (vSource - drift * 4.1) / 91.0).xy * 2.0 - 1.0;
     float fine = 1.0 - smoothstep(40.0, 420.0, dist);
     vec2 detail = n1 * chop * (1.0 - smoothstep(300.0, 2200.0, dist)) + n2 * chop * 0.65 * fine + n3 * chop * 0.55;
+    float closeUp = 1.0 - smoothstep(8.0, 60.0, dist);
+    if (closeUp > 0.0) detail += chopSlope(vSource, uTime) * closeUp * (0.35 + clamp(uWind / 13.0, 0.0, 1.6)) * vDamp;
     if (uRain > 0.02 && dist < 110.0) detail += rainRipple(vSource) * uRain * 0.55 * (1.0 - dist / 110.0);
     vec3 N = normalize(vec3(-slope.x - detail.x, 1.0, -slope.y - detail.y));
     bool under = !gl_FrontFacing;
@@ -134,22 +169,33 @@ const fragmentShader = /* glsl */ `
     float through = max(rDist - surfaceDist, 0.0);
 
     float sunUp = clamp(uSunDir.y * 2.5 + 0.15, 0.05, 1.0);
-    vec3 light = uSunColor * uSunPower * 0.16 * sunUp + uAmbient;
-    vec3 deep = vec3(0.006, 0.042, 0.058) * light * 1.7;
+    // Direct light reaches the water only between hulls, cliffs and clouds.
+    float lit = sunShadow(vWorld + vec3(N.x, 0.0, N.z) * 0.8);
+    if (uCloud > 0.02) lit *= cloudShadow(vWorld - cameraPosition, uSunDir, uCloud, uCloudTime);
+    vec3 light = uSunColor * uSunPower * 0.16 * sunUp * (0.25 + 0.75 * lit) + uAmbient * 0.62;
+    // Heavy weather stirs the sea grey-green; a calm tropical sea stays clear and blue.
+    float storm = clamp((uWind - 12.0) / 10.0, 0.0, 1.0);
+    vec3 deep = mix(vec3(0.004, 0.034, 0.062), vec3(0.016, 0.042, 0.044), storm) * light * 1.7;
     vec3 absorb = exp(-through * vec3(0.42, 0.11, 0.085));
-    vec3 shallow = vec3(0.03, 0.2, 0.19) * light;
+    vec3 shallow = mix(vec3(0.02, 0.21, 0.2), vec3(0.05, 0.13, 0.11), storm) * light;
     float murk = 1.0 - exp(-through * 0.11);
     vec3 body = seen * absorb * (1.0 - murk * 0.6) + mix(shallow, deep, clamp(through * 0.055, 0.0, 1.0)) * murk;
+    // Over a pale bed the light comes back up through the water: the turquoise of the shallows.
+    float sound = through * max(V.y, 0.12);
+    body += vec3(0.012, 0.21, 0.185) * light * exp(-sound * 0.16) * smoothstep(0.0, 1.2, sound) * (1.0 - storm * 0.6) * step(through, 400.0);
     // Light scattering through the thin crests when looking toward the sun.
     float sss = pow(max(dot(V, -normalize(vec3(uSunDir.x, -0.15, uSunDir.z))), 0.0), 3.0) * clamp(vHeight * 0.45 + 0.35, 0.0, 1.0);
-    body += vec3(0.02, 0.21, 0.17) * uSunColor * sss * sunUp * uSunPower * 0.2;
+    body += vec3(0.02, 0.21, 0.17) * uSunColor * sss * sunUp * uSunPower * 0.2 * lit;
+    // Steep faces turned to the eye show the lit water inside the wave rather than the sky on it.
+    float steepness = clamp(length(slope) * 1.6, 0.0, 1.0);
+    body += vec3(0.012, 0.085, 0.082) * light * steepness * clamp(vHeight * 0.5 + 0.5, 0.0, 1.0);
 
     vec3 col;
     if (under) {
       float window = smoothstep(0.62, 0.78, abs(dot(V, N)));
       vec3 above = texture2D(uSky, skyUv(normalize(vec3(-V.x * 0.7, abs(V.y) + 0.3, -V.z * 0.7)))).rgb;
       col = mix(vec3(0.004, 0.05, 0.066) * light * 2.0, above * vec3(0.55, 0.85, 0.9), window);
-      gl_FragColor = vec4(col, 1.0);
+      gl_FragColor = vec4(col, 0.0);
       return;
     }
 
@@ -158,8 +204,13 @@ const fragmentShader = /* glsl */ `
     R.y = abs(R.y);
     vec3 refl = texture2D(uSky, skyUv(R)).rgb;
     if (uReflOn > 0.5) {
-      vec4 r = texture2DProj(uRefl, vRefl + vec4(N.xz * 1.4 * vRefl.w / max(8.0, dist * 0.22), 0.0, 0.0));
-      refl = mix(refl, r.rgb, clamp(r.a, 0.0, 1.0));
+      // Ruffled water smears a mirror image down toward the eye: three taps, each pulled further.
+      vec4 bendR = vec4(N.xz * 2.6 * vRefl.w / max(8.0, dist * 0.13), 0.0, 0.0);
+      float pull = vRefl.w * (0.02 + rough * 0.3);
+      vec4 r = texture2DProj(uRefl, vRefl + bendR) * 0.5
+             + texture2DProj(uRefl, vRefl + bendR * 1.7 + vec4(0.0, pull, 0.0, 0.0)) * 0.3
+             + texture2DProj(uRefl, vRefl + bendR * 2.5 + vec4(0.0, pull * 2.3, 0.0, 0.0)) * 0.2;
+      refl = mix(refl, r.rgb / max(r.a, 0.001), clamp(r.a, 0.0, 1.0) * (1.0 - rough * 1.2));
     }
     float NdotV = max(dot(N, V), 0.0);
     float F = 0.02 + 0.98 * pow(1.0 - NdotV, 5.0);
@@ -172,7 +223,7 @@ const fragmentShader = /* glsl */ `
     float NdotH = max(dot(N, H), 0.0);
     float denom = NdotH * NdotH * (a2 - 1.0) + 1.0;
     float spec = a2 / (3.14159 * denom * denom);
-    col += uSunColor * uSunPower * min(spec * 0.025, 14.0) * (0.02 + 0.98 * pow(1.0 - max(dot(V, H), 0.0), 5.0)) * smoothstep(-0.02, 0.06, uSunDir.y);
+    col += uSunColor * uSunPower * min(spec * 0.025, 14.0) * (0.02 + 0.98 * pow(1.0 - max(dot(V, H), 0.0), 5.0)) * smoothstep(-0.02, 0.06, uSunDir.y) * lit;
 
     // Foam: breaking crests, surf along the coast, wakes and splashes.
     vec4 lace = texture2D(uFoam, (vSource - drift * 0.8) / 27.0);
@@ -180,6 +231,10 @@ const fragmentShader = /* glsl */ `
     float grain = lace.r * 0.75 + lace2 * 0.55;
     float breaking = smoothstep(0.34, 0.62, pinch + (n3.x + n3.y) * 0.1) * smoothstep(6.0, 16.0, uWind);
     float caps = breaking * smoothstep(0.18, 0.75, grain + breaking * 0.25);
+    // In a gale the wind drags spent foam into long streaks down the backs of the seas.
+    vec2 across = vec2(-uWindDir.y, uWindDir.x);
+    float streak = texture2D(uFoam, vec2(dot(vSource, across) / 19.0, dot(vSource - drift * 1.6, uWindDir) / 120.0)).r;
+    caps = max(caps, smoothstep(0.6, 1.08, streak * (0.7 + n3.x * 0.5 + lace.r * 0.5)) * storm * 0.26 * vDamp * (1.0 - smoothstep(180.0, 700.0, dist)));
     float column = thick * max(V.y, 0.08);
     float surfBand = 0.5 + 0.5 * sin(column * 4.2 - uTime * 1.9 + n3.x * 3.0);
     float surf = (1.0 - smoothstep(0.0, 2.6, column)) * smoothstep(0.55, 1.0, surfBand * 0.6 + grain * 0.8);
@@ -187,13 +242,15 @@ const fragmentShader = /* glsl */ `
     vec2 wuv = (vSource - uWakeCentre) / uWakeSize + 0.5;
     float wake = 0.0;
     if (wuv.x > 0.0 && wuv.x < 1.0 && wuv.y > 0.0 && wuv.y < 1.0) wake = clamp(texture2D(uWake, wuv).r, 0.0, 1.4);
-    float wakeFoam = smoothstep(0.16, 1.25, wake * (0.22 + grain * 1.35));
+    float wakeFoam = smoothstep(0.3, 1.3, wake * (0.1 + grain * 1.3));
     float foam = clamp(caps + surf + wakeFoam, 0.0, 1.0);
-    vec3 foamColor = (uSunColor * uSunPower * 0.14 * sunUp + uAmbient * 1.3) * (0.7 + 0.3 * grain);
+    vec3 foamColor = (uSunColor * uSunPower * 0.2 * sunUp * (0.2 + 0.8 * lit) + uAmbient * 0.85) * (0.72 + 0.28 * grain);
+    // Aerated water under and around the foam is paler than the sea it floats on.
+    col += vec3(0.03, 0.14, 0.13) * light * smoothstep(0.0, 0.7, caps + wakeFoam + surf * 0.6) * (1.0 - foam);
     col = mix(col, foamColor, foam * 0.92);
     col += vec3(0.02, 0.09, 0.085) * light * clamp(wake, 0.0, 1.0) * (1.0 - foam);
     col += uFlash * vec3(0.16, 0.2, 0.27) * (F + 0.1);
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col, 0.0);
   }
 `;
 
@@ -247,6 +304,8 @@ export class Ocean {
       uWind: { value: 8 }, uWindDir: { value: new THREE.Vector2(0, 1) }, uRain: { value: 0 }, uFlash: { value: 0 },
       uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color() },
       uSunPower: { value: 3 }, uAmbient: { value: new THREE.Color() },
+      uCloud: { value: 0 }, uCloudTime: { value: 0 }, uShadowOn: { value: 0 }, uShadowTexel: { value: 1 / 2048 },
+      uShadowMap: { value: null as THREE.Texture | null }, uShadowMatrix: { value: new THREE.Matrix4() },
     };
     const detail = quality >= 2 ? { radial: 360, step: 0.75 } : quality === 1 ? { radial: 240, step: 1.1 } : { radial: 160, step: 1.7 };
     this.mesh = new THREE.Mesh(seaGrid(detail.radial, detail.step), new THREE.ShaderMaterial({

@@ -9,9 +9,9 @@ import { Input } from './input.ts';
 import { Renderer } from './render/renderer.ts';
 import type { Aim, CameraMode, View } from './render/renderer.ts';
 import { Sound } from './audio/sound.ts';
-import { boardable, bearing } from './sim/combat.ts';
+import { boardable, bearing, fireBroadside } from './sim/combat.ts';
 import { PORTS, newProfile } from './sim/economy.ts';
-import { STEP, createGame, digSite, drainEvents, fieldRepair, playerFire, portInReach, salvage, salvageProfile, startBoarding, startDig, stepGame, stepIdle } from './sim/game.ts';
+import { STEP, createGame, digSite, makeShip, drainEvents, fieldRepair, playerFire, portInReach, salvage, salvageProfile, startBoarding, startDig, stepGame, stepIdle } from './sim/game.ts';
 import { clamp, dist2d, wrapAngle } from './sim/math.ts';
 import { bestYard } from './sim/sailing.ts';
 import { SHIPS } from './sim/ships.ts';
@@ -144,6 +144,7 @@ async function boot(): Promise<void> {
     input.active = false;
     input.release();
     menus.open(screen);
+    sound.quiet();
     input.unlock();
     save();
   };
@@ -335,8 +336,11 @@ async function boot(): Promise<void> {
       case 'aground':
         sound.impact(e.x, e.z, 1.4);
         break;
+      case 'hitSail':
+        if (Math.random() < 0.5) sound.rip(e.x, e.z);
+        break;
       case 'mastFall': {
-        sound.impact(e.x, e.z, 1.8);
+        sound.mastFall(e.x, e.z);
         const name = game.ships.find((s) => s.id === e.ship)?.name ?? '';
         hud.toast(ours ? t('msg.ourMast') : t('msg.mastFell', { name }), ours ? 'bad' : 'good');
         break;
@@ -355,7 +359,7 @@ async function boot(): Promise<void> {
         }
         break;
       case 'sink': {
-        sound.explosion(e.x, e.z);
+        sound.sinking(e.x, e.z);
         const name = game.ships.find((s) => s.id === e.ship)?.name ?? '';
         if (!ours) {
           hud.toast(t('msg.enemySunk', { name }), 'good');
@@ -409,12 +413,28 @@ async function boot(): Promise<void> {
     let harbour = 0;
     for (const spot of PORTS) harbour = Math.max(harbour, clamp(1 - (dist2d(p.x, p.z, spot.x, spot.z) - 60) / 250, 0, 1));
     const off = Math.abs(wrapAngle(game.weather.windHeading - p.heading));
+    let fire = 0;
+    let firePan = 0;
+    for (const s of game.ships) {
+      if (!s.fires.length) continue;
+      let heat = 0;
+      for (const f of s.fires) heat += f.heat;
+      const dx = s.x - cam.position.x;
+      const dz = s.z - cam.position.z;
+      const d = Math.hypot(dx, dz);
+      const heard = clamp(heat * 0.6, 0, 1) / (1 + d / 45);
+      if (heard > fire) {
+        fire = heard;
+        firePan = (-dx * dir.z + dz * dir.x) / flat / (d + 20);
+      }
+    }
     sound.update({
       wind: game.weather.windSpeed, sea: game.weather.sea, speed: Math.hypot(p.vx, p.vz), rain: game.weather.rain,
       strain: clamp(Math.abs(p.rollRate) * 5 + Math.abs(p.pitchRate) * 6, 0, 1),
       luff: p.sailSet > 0.5 ? clamp((off - 2.1) * 2 + (1 - p.trimEfficiency), 0, 1) : 0,
       harbour, coast, night: game.hour < 6 || game.hour > 19 ? 1 : 0,
       muffled: cam.position.y < seaHeight(game.waves, cam.position.x, cam.position.z, game.time),
+      fire, firePan, plunge: clamp(-p.pitchRate * 4 + (game.weather.sea - 1) * 0.15, 0, 1),
     }, dt);
   };
 
@@ -506,7 +526,16 @@ async function boot(): Promise<void> {
   });
 
   if (import.meta.env.DEV) {
-    Object.assign(window, { saltcrown: { get game() { return game; }, view, renderer } });
+    Object.assign(window, { saltcrown: { get game() { return game; }, view, renderer, resume: () => { load(loadVoyage()); start(); }, makeShip, fireBroadside,
+      /** Runs the voyage forward regardless of the frame clock, drawing every other step. */
+      advance: (seconds: number) => {
+        for (let i = 0; i < seconds * 60; i++) {
+          stepGame(game);
+          for (const e of drainEvents(game)) onEvent(e);
+          if (i % 2) renderer.render(game, view, null, STEP * 2);
+        }
+      },
+    } });
   }
 }
 

@@ -17,11 +17,27 @@ import { Sky } from './sky.ts';
 export type Quality = 'low' | 'medium' | 'high' | 'ultra';
 export type CameraMode = 'chase' | 'deck' | 'cinematic';
 
-export const QUALITY: Readonly<Record<Quality, { tier: number; ratio: number; shadow: number; reflect: number; bloom: boolean; sky: number; density: number }>> = {
-  low: { tier: 0, ratio: 0.75, shadow: 0, reflect: 0, bloom: false, sky: 512, density: 0.4 },
-  medium: { tier: 1, ratio: 1, shadow: 1024, reflect: 0.35, bloom: true, sky: 768, density: 0.65 },
-  high: { tier: 2, ratio: 1.25, shadow: 2048, reflect: 0.5, bloom: true, sky: 768, density: 1 },
-  ultra: { tier: 2, ratio: 2, shadow: 4096, reflect: 0.75, bloom: true, sky: 1536, density: 1.4 },
+interface Preset {
+  tier: number;
+  ratio: number;
+  shadow: number;
+  reflect: number;
+  bloom: boolean;
+  sky: number;
+  density: number;
+  /** Ray-march steps through the cloud deck. */
+  clouds: number;
+  /** Screen-space ambient occlusion, light shafts, depth of field. */
+  ao: boolean;
+  rays: boolean;
+  dof: boolean;
+}
+
+export const QUALITY: Readonly<Record<Quality, Preset>> = {
+  low: { tier: 0, ratio: 0.75, shadow: 0, reflect: 0, bloom: false, sky: 512, density: 0.4, clouds: 12, ao: false, rays: false, dof: false },
+  medium: { tier: 1, ratio: 1, shadow: 1024, reflect: 0.35, bloom: true, sky: 768, density: 0.65, clouds: 16, ao: false, rays: true, dof: false },
+  high: { tier: 2, ratio: 1.25, shadow: 2048, reflect: 0.5, bloom: true, sky: 1024, density: 1, clouds: 22, ao: true, rays: true, dof: true },
+  ultra: { tier: 2, ratio: 2, shadow: 4096, reflect: 0.75, bloom: true, sky: 1536, density: 1.4, clouds: 30, ao: true, rays: true, dof: true },
 };
 
 export interface View {
@@ -59,6 +75,21 @@ export class Renderer {
   private readonly ships = new Map<number, ShipView>();
   private readonly sun = new THREE.DirectionalLight(0xffffff, 3);
   private readonly hemi = new THREE.HemisphereLight(0xbfd4ff, 0x223038, 0.4);
+  private readonly lightRight = new THREE.Vector3();
+  private readonly lightUp = new THREE.Vector3();
+  /** Haze for the mirrored pass only: a far island must be as pale in the water as in the air. */
+  private readonly mirrorFog = new THREE.FogExp2(0xffffff, 0);
+  private mirrorDensity = 0.0002;
+  private readonly clipPlane = new THREE.Plane();
+  private readonly clip = new THREE.Vector4();
+  private readonly clipQ = new THREE.Vector4();
+  private readonly waterUp = new THREE.Vector3(0, 1, 0);
+  /** The ship's height as the camera follows it: slow, so the hull is seen to heave. */
+  private followY = 0;
+  private speedEase = 0;
+  private punch = 0;
+  private dof = 0;
+  private focus = 60;
   private solid!: THREE.WebGLRenderTarget;
   private main!: THREE.WebGLRenderTarget;
   private reflection!: THREE.WebGLRenderTarget;
@@ -82,12 +113,12 @@ export class Renderer {
     this.quality = QUALITY[quality];
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     this.gl.shadowMap.enabled = this.quality.shadow > 0;
-    this.gl.shadowMap.type = THREE.PCFShadowMap;
+    this.gl.shadowMap.type = this.quality.tier === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.gl.info.autoReset = false;
-    this.sky = new Sky(this.gl, this.quality.sky);
+    this.sky = new Sky(this.gl, this.quality.sky, this.quality.clouds);
     this.ocean = new Ocean(this.quality.tier);
     this.islands = buildIslands(this.mats, this.quality.density);
-    this.fx = new Effects(this.quality.density);
+    this.fx = new Effects(this.quality.density, this.quality.tier > 0);
 
     const s = this.sun.shadow;
     this.sun.castShadow = this.quality.shadow > 0;
@@ -97,7 +128,9 @@ export class Renderer {
     s.camera.near = 10;
     s.camera.far = 500;
     s.bias = -0.0004;
-    s.normalBias = 0.6;
+    s.normalBias = 0.45;
+    s.radius = 1.6;
+    this.ocean.uniforms.uShadowTexel.value = 1 / (this.quality.shadow || 512);
     this.sun.layers.enableAll();
     this.hemi.layers.enableAll();
     this.sky.dome.layers.set(0);
@@ -135,6 +168,7 @@ export class Renderer {
     const r = this.quality.reflect || 0.1;
     this.reflection = new THREE.WebGLRenderTarget(Math.max(2, Math.round(bw * r)), Math.max(2, Math.round(bh * r)), { type: THREE.HalfFloatType });
     this.post.setSize(bw, bh);
+    this.fx.setScene(this.solid.depthTexture, bw, bh, this.camera.near, this.camera.far);
     this.ocean.uniforms.uResolution.value.set(bw, bh);
   }
 
@@ -161,10 +195,17 @@ export class Renderer {
     this.shown = null;
     this.lastHp = g.player.hp;
     this.hurt = 0;
+    this.followY = g.player.y;
+    this.punch = 0;
   }
 
   event(e: SimEvent, g: Game): void {
     this.fx.event(e, g, this.camera);
+    this.ships.get(e.ship)?.event(e);
+    // The player's own broadside, and anything that strikes her, nudges the lens.
+    if (e.ship !== g.player.id) return;
+    if (e.kind === 'fire') this.punch = Math.min(1, this.punch + 0.22);
+    else if (e.kind === 'hitHull' || e.kind === 'collide' || e.kind === 'aground' || e.kind === 'mastFall') this.punch = Math.min(1.4, this.punch + 0.5);
   }
 
   private syncShips(g: Game, dt: number): void {
@@ -200,8 +241,14 @@ export class Renderer {
     const cam = this.camera;
     const jump = this.shown !== view.mode;
     this.shown = view.mode;
-    const fov = view.spyglass ? 16 : view.mode === 'deck' ? 68 : 55;
+    const speed = clamp(Math.hypot(p.vx, p.vz) / spec.speed, 0, 1.2);
+    this.speedEase += (speed - this.speedEase) * clamp(dt * 0.8, 0, 1);
+    this.punch = Math.max(0, this.punch - dt * 2.4);
+    const motion = view.shake ? 1 : 0;
+    const fov = view.spyglass ? 16 : (view.mode === 'deck' ? 68 : 52 + this.speedEase * 5 * motion) + this.punch * 2.2 * motion;
     cam.fov += (fov - cam.fov) * clamp(dt * 8, 0, 1);
+    if (jump) this.followY = p.y;
+    this.followY += (p.y - this.followY) * clamp(dt * 0.9, 0, 1);
 
     if (view.orbit || view.mode === 'cinematic') {
       // Slow passes that change side and height every few seconds.
@@ -214,6 +261,7 @@ export class Renderer {
       this.eye.set(p.x + Math.sin(a) * r, p.y + h, p.z + Math.cos(a) * r);
       this.target.set(p.x, p.y + spec.masts[0]!.height * 0.32, p.z);
       cam.position.copy(this.eye);
+      this.focus = cam.position.distanceTo(this.target);
     } else if (view.mode === 'deck') {
       const ship = this.ships.get(p.id);
       if (ship) {
@@ -224,8 +272,9 @@ export class Renderer {
       const yaw = view.yaw;
       this.target.set(this.eye.x + Math.sin(yaw) * Math.cos(view.pitch), this.eye.y - Math.sin(view.pitch), this.eye.z + Math.cos(yaw) * Math.cos(view.pitch));
     } else {
-      const r = spec.length * 1.9 * view.zoom + 8;
-      const look = p.y + spec.free + spec.length * 0.2;
+      // Under way the camera eases back and the horizon opens up.
+      const r = (spec.length * 1.9 * view.zoom + 8) * (1 + this.speedEase * 0.1 * motion);
+      const look = this.followY + spec.free + spec.length * 0.2;
       this.eye.set(
         p.x - Math.sin(view.yaw) * Math.cos(view.pitch) * r,
         look + Math.sin(view.pitch) * r,
@@ -239,8 +288,13 @@ export class Renderer {
       const floor = Math.max(seaHeight(g.waves, cam.position.x, cam.position.z, g.time) + 1.4, terrainHeight(cam.position.x, cam.position.z) + 3);
       cam.position.y = Math.max(cam.position.y, floor);
     }
-    // In heavy weather the deck view heels with the ship.
+    // In heavy weather the deck view heels with the ship; the chase view leans a little with her.
     cam.up.set(0, 1, 0);
+    if (view.mode === 'chase' && view.shake && !view.orbit) {
+      const rel = wrapAngle(view.yaw - p.heading);
+      const tilt = (p.roll * Math.cos(rel) - p.pitch * Math.sin(rel)) * 0.14;
+      cam.up.set(Math.cos(view.yaw) * tilt, 1, -Math.sin(view.yaw) * tilt).normalize();
+    }
     if (view.mode === 'deck' && view.shake && !view.orbit) {
       const rel = wrapAngle(view.yaw - p.heading);
       const tilt = p.roll * Math.cos(rel) - p.pitch * Math.sin(rel);
@@ -248,10 +302,12 @@ export class Renderer {
     }
     cam.lookAt(this.target);
     if (view.shake) {
-      const k = this.fx.shake * this.fx.shake * 0.02 + g.weather.lightning * 0.0012;
-      cam.rotateX(Math.sin(this.clock * 61) * k);
-      cam.rotateY(Math.sin(this.clock * 47) * k);
-      cam.rotateZ(Math.sin(this.clock * 53) * k * 0.6);
+      // Trauma squared, driven by layered sines: sharp at the blow, gone within a second.
+      const k = this.fx.shake * this.fx.shake * 0.016 + g.weather.lightning * 0.001 + clamp(g.weather.sea - 1.6, 0, 1.5) * 0.0012;
+      const c = this.clock;
+      cam.rotateX((Math.sin(c * 61) + Math.sin(c * 23.7 + 1.3) * 0.6) * k);
+      cam.rotateY((Math.sin(c * 47) + Math.sin(c * 31.1 + 4.1) * 0.6) * k);
+      cam.rotateZ((Math.sin(c * 53) + Math.sin(c * 17.3 + 2.2) * 0.5) * k * 0.6);
     }
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
@@ -367,10 +423,10 @@ export class Renderer {
     tm.multiply(m.projectionMatrix).multiply(m.matrixWorldInverse);
 
     // Tilt the near plane onto the water so nothing below it is mirrored.
-    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.3).applyMatrix4(m.matrixWorldInverse);
-    const clip = new THREE.Vector4(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const plane = this.clipPlane.set(this.waterUp, 0.3).applyMatrix4(m.matrixWorldInverse);
+    const clip = this.clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
     const e = m.projectionMatrix.elements;
-    const q = new THREE.Vector4((Math.sign(clip.x) + e[8]!) / e[0]!, (Math.sign(clip.y) + e[9]!) / e[5]!, -1, (1 + e[10]!) / e[14]!);
+    const q = this.clipQ.set((Math.sign(clip.x) + e[8]!) / e[0]!, (Math.sign(clip.y) + e[9]!) / e[5]!, -1, (1 + e[10]!) / e[14]!);
     clip.multiplyScalar(2 / clip.dot(q));
     e[2] = clip.x;
     e[6] = clip.y;
@@ -382,7 +438,11 @@ export class Renderer {
     this.gl.setRenderTarget(this.reflection);
     this.gl.setClearColor(0x000000, 0);
     this.gl.clear();
+    // The fog stays on the scene with no density outside this pass, so no material changes program.
+    this.scene.fog = this.mirrorFog;
+    this.mirrorFog.density = this.mirrorDensity;
     this.gl.render(this.scene, m);
+    this.mirrorFog.density = 0;
     this.gl.shadowMap.autoUpdate = true;
   }
 
@@ -397,17 +457,28 @@ export class Renderer {
     const sky = this.sky;
     const day = 1 - sky.night;
     this.scene.environment = sky.environment;
-    this.scene.environmentIntensity = 0.75 + sky.night * 0.5;
+    this.scene.environmentIntensity = 1 + sky.night * 0.6;
     this.sun.color.copy(sky.lightColor);
     this.sun.intensity = sky.lightPower + flash * 5;
-    this.sun.target.position.set(g.player.x, 0, g.player.z);
-    this.sun.position.copy(sky.lightDir).multiplyScalar(220).add(this.sun.target.position);
-    this.sun.position.y = Math.max(this.sun.position.y, 25);
+    // Step the shadow frustum a whole texel at a time, so shadow edges do not crawl as she sails.
+    const texel = 150 / (this.quality.shadow || 512);
+    const right = this.lightRight.set(0, 1, 0).cross(sky.lightDir).normalize();
+    const upAxis = this.lightUp.copy(sky.lightDir).cross(right);
+    const at = this.sun.target.position.set(g.player.x, 0, g.player.z);
+    const sx = Math.round(at.dot(right) / texel) * texel;
+    const sy = Math.round(at.dot(upAxis) / texel) * texel;
+    const sz = at.dot(sky.lightDir);
+    at.set(0, 0, 0).addScaledVector(right, sx).addScaledVector(upAxis, sy).addScaledVector(sky.lightDir, sz);
+    this.sun.position.copy(sky.lightDir).multiplyScalar(220).add(at);
+    // The sky already lights every surface through the environment map; this only lifts the
+    // undersides, which see dark sea in the map but in life catch light bounced off the water.
     this.hemi.color.copy(sky.zenith).lerp(sky.horizon, 0.5);
-    this.hemi.intensity = 0.35 + sky.night * 0.5 + flash * 3;
+    const bounce = this.hemi.groundColor.copy(sky.lightColor).multiplyScalar(0.08 * day);
+    bounce.setRGB(bounce.r + 0.02, bounce.g + 0.05, bounce.b + 0.06);
+    this.hemi.intensity = 0.22 + sky.night * 0.5 + flash * 3;
     this.mats.setNight(sky.night);
     this.islands.update(g.time, sky.night);
-    this.fx.update(gl, g, dt, this.camera, day);
+    this.fx.update(gl, g, dt, this.camera, day, sky);
 
     const aim = aimAmmo ? this.aim(g, view, aimAmmo) : null;
     this.trajectory(g, aim && view.mode !== 'cinematic' ? aim : null, aimAmmo ?? 'round');
@@ -420,6 +491,12 @@ export class Renderer {
     ou.uSunColor.value.copy(sky.lightColor);
     ou.uSunPower.value = sky.lightPower;
     ou.uAmbient.value.copy(sky.zenith).lerp(sky.horizon, 0.4).multiplyScalar(0.9);
+    ou.uCloud.value = g.weather.cloud;
+    ou.uCloudTime.value = g.time;
+    const shadow = this.sun.shadow;
+    ou.uShadowOn.value = this.quality.shadow > 0 && shadow.map ? 1 : 0;
+    ou.uShadowMap.value = shadow.map?.texture ?? null;
+    ou.uShadowMatrix.value.copy(shadow.matrix);
     ou.uWind.value = g.weather.windSpeed;
     ou.uWindDir.value.set(Math.sin(g.weather.windHeading), Math.cos(g.weather.windHeading));
     // Ripple textures scroll along the fixed swell so they never jump when the wind veers.
@@ -432,6 +509,8 @@ export class Renderer {
     ou.uNear.value = this.camera.near;
     ou.uFar.value = this.camera.far;
 
+    this.mirrorFog.color.copy(sky.horizon);
+    this.mirrorDensity = (0.00012 + Math.pow(clamp(g.weather.fog, 0, 1), 2) * 0.0036 + g.weather.rain * 0.0004) * 1.5;
     ou.uReflOn.value = this.quality.reflect > 0 ? 1 : 0;
     if (this.quality.reflect > 0) this.reflect();
     ou.uRefl.value = this.reflection.texture;
@@ -469,16 +548,28 @@ export class Renderer {
     u.uInvProj!.value.copy(this.camera.projectionMatrixInverse);
     u.uCamWorld!.value.copy(this.camera.matrixWorld);
     u.uFogColor!.value.copy(sky.horizon).multiplyScalar(1 + flash);
-    u.uSunColor!.value.copy(sky.lightColor).multiplyScalar(day * (1 - g.weather.cloud * 0.8));
+    u.uSunColor!.value.copy(sky.lightColor).multiplyScalar(0.7 * day * (1 - g.weather.cloud * 0.8));
     u.uSunDir!.value.copy(sky.lightDir);
-    u.uFogDensity!.value = 0.00009 + Math.pow(clamp(g.weather.fog, 0, 1), 2) * 0.0036 + g.weather.rain * 0.0004;
+    u.uFogDensity!.value = 0.00012 + Math.pow(clamp(g.weather.fog, 0, 1), 2) * 0.0036 + g.weather.rain * 0.0004;
     u.uTime!.value = this.clock % 1000;
     u.uRain!.value = g.weather.rain;
     u.uUnder!.value = this.camera.position.y < seaHeight(g.waves, this.camera.position.x, this.camera.position.z, g.time) ? 1 : 0;
     u.uNight!.value = sky.night;
     u.uHurt!.value = this.hurt + (g.player.hp < g.player.maxHp * 0.25 ? 0.25 : 0);
-    u.uExposure!.value = 0.95 + sky.night * 0.9;
-    this.post.render(gl, this.main, this.quality.bloom);
+    u.uExposure!.value = 0.74 + sky.night * 1.3 + sky.grey * 0.25 * day;
+    u.uCloud!.value = g.weather.cloud;
+    u.uCloudTime!.value = g.time;
+    u.uShade!.value = 0.55 * day * (1 - sky.grey * 0.75);
+    // Depth of field belongs to the composed shots: the title, the cinematic camera, the spyglass.
+    const composed = view.orbit || view.mode === 'cinematic';
+    const wantDof = !this.quality.dof ? 0 : composed ? 0.75 : view.spyglass ? 0.5 : 0;
+    this.dof += (wantDof - this.dof) * clamp(dt * 3, 0, 1);
+    if (!composed) this.focus = aim ? this.camera.position.distanceTo(this.tmp.set(aim.x, aim.y, aim.z)) : 300;
+    u.uDof!.value = this.dof;
+    u.uFocus!.value = this.focus;
+    u.uSpy!.value += ((view.spyglass ? 1 : 0) - u.uSpy!.value) * clamp(dt * 9, 0, 1);
+    const shaft = day * (1 - sky.grey) * clamp(sky.lightPower / 3, 0, 1) * (1 - clamp(g.weather.fog, 0, 1) * 0.6);
+    this.post.render(gl, this.main, this.camera, sky.lightDir, shaft, this.quality);
     return aim;
   }
 
