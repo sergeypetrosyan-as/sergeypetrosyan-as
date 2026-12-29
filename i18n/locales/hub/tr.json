@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "Taç’ın Tutamadığını Deniz Saklar",
+      "description": "Açık denizde geçen 3D bir korsan deniz savaşı oyunu. Gemini rüzgârın, dalgaların ve havanın hareket ettirdiği canlı bir okyanusta yüzdür; yuvarlak gülle, zincirli gülle, salkım ve ateş mermisiyle borda bordaya savaş, zayıf düşen gemilere rampa et, kıyı kalelerini sustur, gömülü altınları çıkar ve Taç’ın amiral gemisi dibi boylayana dek bir şalopadan hat gemisine yüksel.",
+      "alt": "Kart IV, İmparator: kırmızı bayraklı iki direkli bir korsan gemisi, hilalin altında gravür dalgalar üzerinde yan yatıyor",
+      "genre": [
+        "Deniz savaşı",
+        "3D",
+        "Açık dünya"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Dümen kır"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Yelken aç veya camadana vur"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Hedefe bakan bordadan ateş et"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Gülle seç"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Kamerayı değiştir"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Duraklat"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Oylar Kanla Verilir",
       "description": "Sinematik bir 3D dövüş oyunu. Lanetli Perdition Flats topraklarında her seçim ayinsel bir dövüşle sonuçlanır. Sekiz kurgusal aday — ebedî bir vali, altın elli bir patron, popülist bir vaiz ve beş kişi daha — her birinin hafif ve ağır kombo zincirleri, savuşturmaları, havaya kaldıran vuruşları, özel hareketleri, ulti saldırısı ve bir kapanış argümanı var. Yedi münazaralık bir kampanya, tek klavyede iki kişilik karşılaşma modu ve bir prova odası.",

@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "Die See behält, was die Krone nicht halten kann",
+      "description": "Ein 3D-Spiel mit Piraten-Seeschlachten auf offener See. Befahre einen lebendigen Ozean, auf dem Wind, Dünung und Wetter dein Schiff bewegen, kämpfe Breitseite gegen Breitseite mit Vollkugeln, Kettenkugeln, Kartätschen und Brandgranaten, entere geschwächte Prisen, bring Küstenforts zum Schweigen, grabe vergrabenes Gold aus und arbeite dich von der Schaluppe zum Linienschiff hoch, bis das Flaggschiff der Krone auf dem Grund liegt.",
+      "alt": "Karte IV, Der Herrscher: Ein zweimastiges Piratenschiff unter roter Flagge krängt auf gravierten Wogen unter einer Mondsichel",
+      "genre": [
+        "Seeschlacht",
+        "3D",
+        "Offene Welt"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Steuern"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Segel setzen oder reffen"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Die Breitseite mit freiem Schussfeld abfeuern"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Munition wählen"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Kamera wechseln"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Gewählt wird mit Blut",
       "description": "Ein filmreifes 3D-Kampfspiel. Im verfluchten Territorium Perdition Flats wird jede Wahl im rituellen Zweikampf entschieden. Acht fiktive Kandidaten – ein ewiger Gouverneur, ein Magnat mit goldenen Händen, ein populistischer Prediger und fünf weitere – jeweils mit leichten und schweren Schlagfolgen, Paraden, Launchern, Spezialangriffen, Ultimates und einem Schlussplädoyer. Eine Kampagne aus sieben Debatten, Versus für zwei an einer Tastatur und ein Probenraum.",

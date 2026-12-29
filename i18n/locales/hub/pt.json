@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "O mar guarda o que a Coroa não consegue segurar",
+      "description": "Um jogo de combate naval pirata em 3D em mar aberto. Navegue um oceano vivo onde o vento, as ondas e o tempo movem o seu navio, lute costado a costado com bala maciça, encadeada, metralha e granada ígnea, aborde presas enfraquecidas, silencie fortes costeiros, desenterre ouro e suba de uma chalupa a uma nau de guerra até a capitânia da Coroa jazer no fundo.",
+      "alt": "Carta IV, o Imperador: um navio pirata de dois mastros sob bandeira vermelha aderna sobre ondas gravadas, abaixo de uma lua crescente",
+      "genre": [
+        "Combate naval",
+        "3D",
+        "Mundo aberto"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Virar o leme"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Largar ou rizar as velas"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Disparar a salva que alcança o alvo"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Escolher munição"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Trocar de câmera"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausar"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Os votos são dados com sangue",
       "description": "Um jogo de luta cinematográfico em 3D. No território amaldiçoado de Perdition Flats, toda eleição é decidida em combate ritual. Oito candidatos fictícios — um governador perpétuo, um magnata de mãos de ouro, um pregador populista e mais cinco —, cada um com sequências leves e pesadas, aparadas, lançadores, especiais, supremos e um argumento final. Uma campanha de sete debates, um modo versus para dois no mesmo teclado e uma sala de ensaio.",

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="SALTCROWN — command a pirate ship on a living ocean: sail with the wind, fight broadside to broadside and hunt treasure." />
+    <meta name="theme-color" content="#0b1418" />
+    <link rel="icon" href="./assets/favicon-YzivzQVJ.svg" type="image/svg+xml" />
+    <title data-i18n="doc.title">SALTCROWN — Pirate Naval Combat</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b1418; overflow: hidden; }
+      #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+      #ui { position: fixed; inset: 0; pointer-events: none; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b1418; color: #d9c9a0; font: 600 15px/1.6 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 24px; z-index: 50; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-nQ7yuWir.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DYEh-Y5n.css">
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1"></canvas>
+    <div id="ui"></div>
+    <!-- arcade-back: link to the MYSTICAL WESTERN ARCADE hub -->
+    <a id="arcade-back" href="../../" aria-label="Back to the MYSTICAL WESTERN ARCADE">&larr; Arcade</a>
+    <div id="loading" data-i18n="title.loading">Raising the anchor…</div>
+  </body>
+</html>

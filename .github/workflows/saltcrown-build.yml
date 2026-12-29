@@ -1,0 +1,58 @@
+name: SALTCROWN build check
+
+# Type-checks, tests and builds SALTCROWN. GitHub Pages serves this repository
+# straight from `main`, so this workflow never deploys — it only verifies that
+# the source compiles and that the committed `games/saltcrown/` bundle is current.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'i18n/**'
+      - 'source/saltcrown/**'
+      - 'games/saltcrown/**'
+      - '.github/workflows/saltcrown-build.yml'
+  pull_request:
+    paths:
+      - 'i18n/**'
+      - 'source/saltcrown/**'
+      - 'games/saltcrown/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/saltcrown
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/saltcrown/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Check committed bundle is up to date
+        working-directory: .
+        run: |
+          if git status --porcelain -- games/saltcrown | grep -q .; then
+            echo "::warning::The committed games/saltcrown/ bundle differs from a fresh build. Run 'npm run build' in source/saltcrown and commit games/saltcrown/."
+            git status --short -- games/saltcrown
+          else
+            echo "games/saltcrown/ matches a fresh build."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saltcrown-dist
+          path: games/saltcrown
+          retention-days: 7

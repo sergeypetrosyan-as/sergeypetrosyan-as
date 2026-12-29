@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "The Sea Keeps What the Crown Cannot Hold",
+      "description": "An open-sea pirate naval combat game in 3D. Sail a living ocean where wind, swell and weather move your ship, fight broadside to broadside with round, chain, grape and fire shot, board weakened prizes, silence coastal forts, dig up buried gold and work up from a sloop to a man-of-war until the Crown’s flagship lies on the bottom.",
+      "alt": "Card IV, The Emperor: a two-masted pirate ship under a red flag heels on engraved swells beneath a crescent moon",
+      "genre": [
+        "Naval combat",
+        "3D",
+        "Open world"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Steer"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Set or reef sail"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Fire the broadside that bears"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Choose shot"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Change camera"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Ballots Are Cast in Blood",
       "description": "A cinematic 3D fighting game. In the cursed territory of Perdition Flats every election is settled by ritual combat. Eight fictional candidates — a perpetual governor, a golden-handed tycoon, a populist preacher and five more — with light and heavy strings, parries, launchers, specials, ultimates and a closing argument each. A seven-debate campaign, versus for two on one keyboard, and a rehearsal room.",

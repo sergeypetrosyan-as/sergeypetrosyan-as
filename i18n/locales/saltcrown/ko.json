@@ -1,0 +1,295 @@
+{
+  "doc": {
+    "title": "SALTCROWN — 해적 해전",
+    "description": "살아 숨 쉬는 바다에서 해적선을 지휘하라. 바람을 타고 항해하고, 현측 포격전을 벌이고, 보물을 찾아 바다를 쥔 왕실의 손아귀를 부숴라."
+  },
+  "title": {
+    "loading": "닻을 올리는 중…",
+    "failed": "이 브라우저에서는 3D 그래픽을 시작할 수 없습니다. SALTCROWN에는 WebGL 2가 필요합니다.",
+    "tagline": "왕관이 쥘 수 없는 것은 바다가 품는다",
+    "lore": "왕실은 밀물과 썰물에까지 세금을 매긴다. 교수대 항구에서 작은 슬루프 한 척이 바다를 되찾으러 나선다.",
+    "newGame": "새 항해",
+    "continue": "항해 계속하기",
+    "settings": "설정",
+    "help": "조작법",
+    "confirmNew": "새로 시작하면 저장된 항해가 지워집니다. 확인하려면 다시 누르세요."
+  },
+  "menu": {
+    "paused": "무풍 정지",
+    "resume": "계속하기",
+    "quit": "타이틀로 돌아가기",
+    "back": "뒤로",
+    "close": "닫기"
+  },
+  "settings": {
+    "quality": "화질",
+    "low": "낮음",
+    "medium": "중간",
+    "high": "높음",
+    "ultra": "최상",
+    "qualityNote": "화질을 바꾸면 게임을 다시 불러옵니다. 먼저 항해를 저장합니다.",
+    "volume": "음량",
+    "sensitivity": "마우스 감도",
+    "shake": "카메라 흔들림",
+    "stats": "성능 표시",
+    "language": "언어"
+  },
+  "help": {
+    "helm": "조타",
+    "sail": "돛 펴기 또는 줄이기",
+    "trim": "활대를 직접 조절 / 선원에게 맡기기",
+    "anchor": "닻 내리기 또는 올리기",
+    "look": "시점과 조준",
+    "fire": "조준 가능한 현의 포를 일제 사격",
+    "spyglass": "망원경",
+    "ammo": "탄종 선택",
+    "camera": "카메라 전환",
+    "interact": "항구에 들어가기 / 상륙조 보내기",
+    "board": "갈고리를 걸고 승선",
+    "repair": "배 수리 (목재 5)",
+    "chart": "해도",
+    "log": "항해 일지",
+    "pause": "일시 정지",
+    "keys": {
+      "mouse": "마우스",
+      "leftClick": "왼쪽 클릭",
+      "rightClick": "오른쪽 버튼 누르기",
+      "space": "스페이스"
+    },
+    "tip": "바람이 곧 엔진이다. 바람을 정면으로 거슬러 갈 수는 없으니 지그재그로 나아가라. 적에게 옆구리를 돌려야 쏠 수 있다. 사슬탄은 높이 겨눠 돛을 찢고, 가까이 붙어 포도탄으로 갑판을 쓸어라."
+  },
+  "hud": {
+    "gold": "금화",
+    "day": "{day}일째",
+    "knots": "{speed}노트",
+    "wind": "바람",
+    "hull": "선체",
+    "sails": "돛",
+    "rudder": "키",
+    "crew": "선원",
+    "water": "침수",
+    "morale": "사기",
+    "timber": "목재",
+    "fire": "선상 화재!",
+    "leak": "물이 샌다",
+    "aground": "좌초!",
+    "furled": "돛 접음",
+    "reefed": "축범",
+    "battle": "전투 돛",
+    "full": "전개 돛",
+    "anchored": "정박 중",
+    "autoTrim": "선원 조절",
+    "handTrim": "수동 조절",
+    "trim": "돛 효율 {percent}%",
+    "port": "좌현 포",
+    "starboard": "우현 포",
+    "ready": "준비",
+    "noBear": "포를 겨눌 수 없음: 옆구리를 목표로",
+    "noShot": "{ammo} 없음",
+    "range": "{range}m",
+    "lockHint": "클릭하여 키 잡기"
+  },
+  "prompt": {
+    "dock": "F — {place} 입항",
+    "dig": "F — 상륙조 보내기",
+    "digging": "발굴 중… {percent}%",
+    "board": "B — {name}에 승선",
+    "loot": "떠다니는 화물 위로 지나가면 건져 올린다"
+  },
+  "ammo": {
+    "round": "원형탄",
+    "chain": "사슬탄",
+    "grape": "포도탄",
+    "shell": "소이탄"
+  },
+  "ammoNote": {
+    "round": "선체와 돛대를 부순다",
+    "chain": "돛과 삭구를 찢는다",
+    "grape": "선원을 휩쓴다, 사거리 짧음",
+    "shell": "폭발하며 불을 지른다"
+  },
+  "ship": {
+    "sloop": "슬루프",
+    "brigantine": "브리건틴",
+    "merchant": "플류트 상선",
+    "frigate": "프리깃",
+    "galleon": "갤리언",
+    "warship": "전열함"
+  },
+  "faction": {
+    "player": "아군 선박",
+    "crown": "왕실 해군",
+    "ledger": "장부 상회",
+    "choir": "익사자 성가대"
+  },
+  "weather": {
+    "clear": "맑음",
+    "cloudy": "흐림",
+    "fog": "안개",
+    "rain": "비",
+    "storm": "폭풍",
+    "thunder": "뇌우"
+  },
+  "isle": {
+    "gallows": "교수대 항구",
+    "ambergate": "앰버게이트",
+    "mangrove": "맹그로브 섬",
+    "teeth": "이빨 바위",
+    "bastion": "바스티온 요새",
+    "palmreach": "팜리치",
+    "hollow": "속 빈 바위",
+    "saltmere": "솔트미어 폐허",
+    "graveyard": "묘지",
+    "blackreef": "블랙리프",
+    "crownwatch": "크라운워치",
+    "widow": "과부의 첨탑"
+  },
+  "port": {
+    "welcome": "{place}에 정박 중",
+    "supplies": "선구점",
+    "shipyard": "조선소",
+    "vessels": "선박",
+    "tavern": "선술집",
+    "sail": "출항",
+    "buy": "{count}개 구매 · {price}G",
+    "stock": "보유: {count}",
+    "hold": "선창 {used} / {room}",
+    "timber": "선박용 목재",
+    "rum": "럼주와 식량",
+    "hire": "선원 고용",
+    "repair": "배 수리 · {price}G",
+    "sound": "배는 멀쩡하다",
+    "upgradeLevel": "장착 {level} / 3",
+    "upgradeBuy": "장착 · {price}G",
+    "maxed": "장착 완료",
+    "command": "지휘 맡기",
+    "current": "현재 지휘 중",
+    "buyShip": "구매 · {price}G",
+    "needRank": "명성 {rank} 필요",
+    "shipStats": "선체 {hull} · 현당 포 {guns}문 · 선원 {crew} · {speed}노트",
+    "mapOffer": "낯선 이가 보물 지도를 내민다",
+    "buyMap": "지도 구매 · {price}G",
+    "noMaps": "지도를 더 지닐 수 없다",
+    "rumours": "술잔 너머의 소문",
+    "rumourWind": "바람을 거슬러 뒤쫓지 마라, 애송이. 저쪽이 바람을 거슬러 오게 둬.",
+    "rumourRake": "배를 앞뒤로 꿰뚫는 한 발은 세 발 몫을 하지.",
+    "rumourFort": "돌은 가라앉지 않아. 요새가 불을 뿜으면 거리를 두고 계속 움직여.",
+    "rumourStorm": "파도가 거칠 땐 배가 솟구칠 때 쏴. 아니면 화약만 버려."
+  },
+  "upgrade": {
+    "hull": "참나무 보강재",
+    "sails": "고급 범포",
+    "guns": "정밀 포신",
+    "reload": "포 도르래",
+    "rudder": "깊은 키",
+    "pumps": "사슬 펌프"
+  },
+  "upgradeNote": {
+    "hull": "선체 강화, 받는 피해 감소",
+    "sails": "최고 속도 증가",
+    "guns": "현측 포격 위력 증가",
+    "reload": "재장전 속도 증가",
+    "rudder": "더 날카로운 선회",
+    "pumps": "배수 속도 증가"
+  },
+  "log": {
+    "title": "항해 일지",
+    "renown": "명성 {rank}",
+    "nextRenown": "다음 등급까지 {xp}",
+    "sunk": "나포·격침한 배: {count}",
+    "standing": "평판",
+    "charts": "보물 지도",
+    "noCharts": "아직 지도가 없다. 약탈선에게서 빼앗거나 선술집에서 사라.",
+    "chartAt": "{place} 앞바다에 묻힌 금화",
+    "shot": "탄약고"
+  },
+  "chart": {
+    "title": "해도",
+    "you": "나",
+    "objective": "목표",
+    "treasure": "보물"
+  },
+  "quest": {
+    "heading": "목표",
+    "firstBlood": {
+      "title": "첫 피",
+      "brief": "맹그로브 섬 앞바다에서 익사자 성가대의 약탈선을 격침하거나 나포하라."
+    },
+    "ledger": {
+      "title": "장부 상회의 항구",
+      "brief": "동쪽으로 항해해 앰버게이트에 도착하라."
+    },
+    "treasure": {
+      "title": "죽은 자가 묻은 것",
+      "brief": "보물 지도를 따라가 표시 지점에 닻을 내리고 파라."
+    },
+    "bastion": {
+      "title": "요새를 침묵시켜라",
+      "brief": "바스티온 요새의 포가 잠잠해질 때까지 두들겨라. 더 강한 배를 몰고 가라."
+    },
+    "blackreef": {
+      "title": "성가대의 소굴",
+      "brief": "블랙리프 해역에서 약탈선 두 척을 격침하라."
+    },
+    "sovereign": {
+      "title": "군주의 비탄",
+      "brief": "크라운워치 앞바다에서 왕실 기함을 격침하라."
+    },
+    "done": {
+      "title": "바다의 지배자",
+      "brief": "왕실은 무너졌다. 이제 바다는 마음껏 누빌 그대의 것."
+    },
+    "count": "{count}/{goal}"
+  },
+  "msg": {
+    "questDone": "목표 달성: 금화 +{gold}",
+    "newMap": "보물 지도다! {place} 앞바다를 가리킨다",
+    "captured": "{name}을(를) 손에 넣었다: 금화 +{gold}",
+    "fortSilenced": "요새가 침묵했다: 금화 +{gold}",
+    "loot": "화물 회수: 금화 {gold}, 목재 {timber}, 포탄 {shot}",
+    "treasure": "보물이다! 금화 {gold}",
+    "discovered": "해도에 기록: {place}",
+    "enemySunk": "{name}이(가) 가라앉는다!",
+    "mastFell": "{name}의 돛대가 쓰러졌다!",
+    "ourMast": "우리 돛대가 부러졌다!",
+    "ourFire": "선상 화재!",
+    "repaired": "목수들이 배를 수리했다",
+    "noRepair": "수리하려면 목재 5와 고칠 곳이 필요하다",
+    "noBoard": "승선하려면 나란히 붙어 속도를 맞춰라",
+    "saved": "항해 저장됨"
+  },
+  "board": {
+    "title": "{name} 승선전",
+    "ours": "아군 선원: {count}",
+    "theirs": "적 선원: {count}",
+    "charge": "돌격",
+    "chargeNote": "빠르지만 피비린내",
+    "volley": "머스킷 일제 사격",
+    "volleyNote": "포도탄을 써서 목숨을 아낀다",
+    "hold": "난간 사수",
+    "holdNote": "느리지만 신중"
+  },
+  "over": {
+    "sunkTitle": "배와 함께 가라앉다",
+    "sunkBody": "생존자들은 교수대 항구로 떠밀려 왔다. 바다는 금화의 5분의 2를 가져갔다.",
+    "rise": "재정비 후 다시 출항",
+    "wonTitle": "소금 왕관은 그대의 것",
+    "wonBody": "Sovereign's Grief는 바다 밑에 잠들었다. 모든 항구에 그대의 깃발이 휘날린다.",
+    "keepSailing": "계속 항해"
+  },
+  "touch": {
+    "left": "좌현",
+    "right": "우현",
+    "more": "돛 더",
+    "less": "돛 덜",
+    "fire": "발사",
+    "act": "행동",
+    "camera": "시점",
+    "shot": "탄종",
+    "menu": "메뉴"
+  },
+  "a11y": {
+    "view": "바다 위 당신의 배를 보여 주는 3D 화면",
+    "compass": "나침반과 바람"
+  }
+}

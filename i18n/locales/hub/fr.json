@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "La mer garde ce que la Couronne ne peut retenir",
+      "description": "Un jeu de combat naval de pirates en 3D en haute mer. Navigue sur un océan vivant où le vent, la houle et la météo font bouger ton navire, combats bord à bord au boulet plein, au boulet ramé, à la mitraille et à l’obus à feu, aborde les proies affaiblies, réduis au silence les forts côtiers, déterre l’or enfoui et passe du sloop au vaisseau de ligne jusqu’à envoyer par le fond le navire amiral de la Couronne.",
+      "alt": "Carte IV, l’Empereur : un navire pirate à deux mâts sous pavillon rouge gîte sur des vagues gravées, sous un croissant de lune",
+      "genre": [
+        "Combat naval",
+        "3D",
+        "Monde ouvert"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Barrer"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Établir ou ariser les voiles"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Tirer la bordée qui porte"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Choisir le projectile"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Changer de caméra"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pause"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Les bulletins se déposent dans le sang",
       "description": "Un jeu de combat cinématographique en 3D. Dans le territoire maudit de Perdition Flats, chaque élection se règle par un combat rituel. Huit candidats fictifs — un gouverneur perpétuel, un magnat aux mains d’or, un prédicateur populiste et cinq autres — avec chacun ses enchaînements légers et lourds, ses parades, ses projections en l’air, ses coups spéciaux, son attaque ultime et sa plaidoirie finale. Une campagne en sept débats, un mode versus à deux sur un même clavier et une salle de répétition.",

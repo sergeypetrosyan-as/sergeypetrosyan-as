@@ -141,6 +141,17 @@
         "dev"
       ],
       "port": 5270
+    },
+    {
+      "name": "saltcrown-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "source/saltcrown",
+        "run",
+        "dev"
+      ],
+      "port": 5280
     }
   ]
 }

@@ -200,6 +200,20 @@
         "match.plays."
       ]
     },
+    "saltcrown": {
+      "entry": "source/saltcrown/src",
+      "sources": [
+        "source/saltcrown/src",
+        "source/saltcrown/index.html"
+      ],
+      "scan": [
+        "source/saltcrown/src"
+      ],
+      "dynamic": [
+        "isle.", "ship.", "ammo.", "ammoNote.", "upgrade.", "upgradeNote.", "weather.", "faction.", "quest.", "msg.",
+        "settings.", "help.", "port.", "hud.", "touch.", "board."
+      ]
+    },
     "brimstone-caucus": {
       "entry": "source/brimstone-caucus/src",
       "sources": [

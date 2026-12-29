@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "El mar se queda lo que la Corona no puede retener",
+      "description": "Un juego de combate naval pirata en 3D en mar abierto. Navega un océano vivo donde el viento, el oleaje y el tiempo mueven tu barco, combate costado contra costado con bala rasa, encadenada, metralla y bomba ígnea, aborda presas debilitadas, silencia fuertes costeros, desentierra oro y asciende de una balandra a un navío de línea hasta que el buque insignia de la Corona yazca en el fondo.",
+      "alt": "Carta IV, el Emperador: un barco pirata de dos mástiles bajo una bandera roja escora sobre olas grabadas bajo una luna creciente",
+      "genre": [
+        "Combate naval",
+        "3D",
+        "Mundo abierto"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Gobernar el timón"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Dar o rizar vela"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Disparar la andanada que alcance"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Elegir munición"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Cambiar de cámara"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausa"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "Los votos se emiten con sangre",
       "description": "Un juego de lucha cinematográfico en 3D. En el territorio maldito de Perdition Flats, cada elección se decide en un combate ritual. Ocho candidatos ficticios —un gobernador perpetuo, un magnate de manos de oro, un predicador populista y cinco más—, cada uno con cadenas de golpes ligeros y fuertes, paradas, lanzadores, especiales, definitivas y un alegato final. Una campaña de siete debates, un modo versus para dos en un mismo teclado y una sala de ensayo.",

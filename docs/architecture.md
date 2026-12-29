@@ -1,6 +1,6 @@
 # Architecture
 
-One repository holds a GitHub profile README, a hub page and 104 published browser games (14 large, 90 small). GitHub Pages serves the root of `main` directly, so production bundles are committed next to their source. There is no server, database, account system or API: every page is static, and progress is kept in the browser's `localStorage`.
+One repository holds a GitHub profile README, a hub page and 105 published browser games (15 large, 90 small). GitHub Pages serves the root of `main` directly, so production bundles are committed next to their source. There is no server, database, account system or API: every page is static, and progress is kept in the browser's `localStorage`.
 
 ```
 design/19_mystical-western/   palette, tokens, canvas primitives ──┐
@@ -33,6 +33,7 @@ Packages do not depend on each other. Each has its own lockfile and `node_module
 | `source/mystical-western-tanks` | Three.js | 5230 | `check` |
 | `source/mystical-western-vice` | Three.js | 5199 | |
 | `source/paradox-room` | Three.js | 5232 | `check:levels` |
+| `source/saltcrown` | Three.js | 5280 | `test` |
 | `source/skyhinge` | DOM and SVG, AI in a Web Worker | 5220 | `test`, `sim` for balance |
 | `source/tidewrit` | Three.js | 5210 | `test:sim` |
 | `source/unfall` | Canvas 2D | 5220 | |

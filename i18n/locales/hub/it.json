@@ -724,6 +724,59 @@
         }
       ]
     },
+    "saltcrown": {
+      "tagline": "Il mare si tiene ciò che la Corona non può trattenere",
+      "description": "Un gioco di battaglie navali tra pirati in 3D in mare aperto. Solca un oceano vivo dove vento, onde e meteo muovono la tua nave, combatti bordata contro bordata con palle piene, incatenate, mitraglia e bombe ardenti, abborda le prede indebolite, zittisci i forti costieri, dissotterra l’oro sepolto e passa da uno sloop a un vascello di linea finché l’ammiraglia della Corona non giace sul fondo.",
+      "alt": "Carta IV, l’Imperatore: una nave pirata a due alberi sotto una bandiera rossa sbanda su onde incise, sotto una falce di luna",
+      "genre": [
+        "Battaglia navale",
+        "3D",
+        "Mondo aperto"
+      ],
+      "controls": [
+        {
+          "keys": [
+            "A",
+            "D"
+          ],
+          "action": "Governare il timone"
+        },
+        {
+          "keys": [
+            "W",
+            "S"
+          ],
+          "action": "Spiegare o terzarolare le vele"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Far fuoco con la bordata in punteria"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "action": "Scegliere le munizioni"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Cambiare visuale"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Pausa"
+        }
+      ]
+    },
     "brimstone-caucus": {
       "tagline": "I voti si esprimono col sangue",
       "description": "Un picchiaduro cinematografico in 3D. Nel territorio maledetto di Perdition Flats ogni elezione si decide con un combattimento rituale. Otto candidati immaginari — un governatore perpetuo, un magnate dalle mani d’oro, un predicatore populista e altri cinque — ciascuno con serie di colpi leggeri e pesanti, parate, launcher, mosse speciali, mosse finali e un’arringa conclusiva. Una campagna in sette dibattiti, una modalità versus per due sulla stessa tastiera e una sala prove.",

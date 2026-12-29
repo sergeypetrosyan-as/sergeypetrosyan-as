@@ -1,0 +1,295 @@
+{
+  "doc": {
+    "title": "SALTCROWN——海盗海战",
+    "description": "在生机勃勃的大海上指挥海盗船：乘风航行，舷炮对轰，寻找宝藏，打破王权对海洋的掌控。"
+  },
+  "title": {
+    "loading": "正在起锚…",
+    "failed": "此浏览器无法启动 3D 图形。SALTCROWN 需要 WebGL 2。",
+    "tagline": "王权握不住的，大海自会收藏",
+    "lore": "王权对每一次潮汐征税。一艘小小的单桅帆船从绞架港启航，要夺回这片大海。",
+    "newGame": "新的航程",
+    "continue": "继续航程",
+    "settings": "设置",
+    "help": "操作说明",
+    "confirmNew": "重新开始会抹去已保存的航程。再按一次以确认。"
+  },
+  "menu": {
+    "paused": "无风停泊",
+    "resume": "继续",
+    "quit": "返回标题画面",
+    "back": "返回",
+    "close": "关闭"
+  },
+  "settings": {
+    "quality": "画质",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "ultra": "极高",
+    "qualityNote": "更改画质会重新载入游戏。航程会先行保存。",
+    "volume": "音量",
+    "sensitivity": "鼠标灵敏度",
+    "shake": "镜头晃动",
+    "stats": "显示性能",
+    "language": "语言"
+  },
+  "help": {
+    "helm": "操舵",
+    "sail": "张帆或缩帆",
+    "trim": "手动调整帆桁；或交还给船员",
+    "anchor": "抛锚或起锚",
+    "look": "观察与瞄准",
+    "fire": "齐射对准目标一侧的舷炮",
+    "spyglass": "望远镜",
+    "ammo": "选择弹种",
+    "camera": "切换视角",
+    "interact": "进港，或派人上岸",
+    "board": "抛钩接舷",
+    "repair": "修补船只（5 木材）",
+    "chart": "海图",
+    "log": "航海日志",
+    "pause": "暂停",
+    "keys": {
+      "mouse": "鼠标",
+      "leftClick": "单击左键",
+      "rightClick": "按住右键",
+      "space": "空格键"
+    },
+    "tip": "风就是你的引擎：无法正顶风航行，所以要走之字形。侧舷对敌才能开火。用链弹瞄高处撕碎船帆，靠近后用葡萄弹清扫甲板。"
+  },
+  "hud": {
+    "gold": "金币",
+    "day": "第 {day} 天",
+    "knots": "{speed} 节",
+    "wind": "风",
+    "hull": "船体",
+    "sails": "船帆",
+    "rudder": "舵",
+    "crew": "船员",
+    "water": "进水",
+    "morale": "士气",
+    "timber": "木材",
+    "fire": "船上起火！",
+    "leak": "正在进水",
+    "aground": "搁浅了！",
+    "furled": "收帆",
+    "reefed": "缩帆",
+    "battle": "战斗帆",
+    "full": "满帆",
+    "anchored": "已抛锚",
+    "autoTrim": "船员调帆",
+    "handTrim": "手动调帆",
+    "trim": "帆力 {percent}%",
+    "port": "左舷炮",
+    "starboard": "右舷炮",
+    "ready": "就绪",
+    "noBear": "舷炮无法瞄准：请侧舷对敌",
+    "noShot": "{ammo}已用尽",
+    "range": "{range} 米",
+    "lockHint": "点击接管船舵"
+  },
+  "prompt": {
+    "dock": "F — 进入{place}",
+    "dig": "F — 派人上岸",
+    "digging": "挖掘中… {percent}%",
+    "board": "B — 接舷攻占{name}",
+    "loot": "驶过漂浮的货物即可打捞上船"
+  },
+  "ammo": {
+    "round": "实心弹",
+    "chain": "链弹",
+    "grape": "葡萄弹",
+    "shell": "燃烧弹"
+  },
+  "ammoNote": {
+    "round": "击碎船体与桅杆",
+    "chain": "撕碎船帆与索具",
+    "grape": "扫射船员，射程短",
+    "shell": "爆裂并引发火灾"
+  },
+  "ship": {
+    "sloop": "单桅帆船",
+    "brigantine": "双桅帆船",
+    "merchant": "弗鲁特商船",
+    "frigate": "护卫舰",
+    "galleon": "盖伦帆船",
+    "warship": "风帆战列舰"
+  },
+  "faction": {
+    "player": "你的船",
+    "crown": "王室海军",
+    "ledger": "账簿公司",
+    "choir": "溺亡唱诗班"
+  },
+  "weather": {
+    "clear": "晴朗",
+    "cloudy": "阴天",
+    "fog": "雾",
+    "rain": "雨",
+    "storm": "风暴",
+    "thunder": "雷暴"
+  },
+  "isle": {
+    "gallows": "绞架港",
+    "ambergate": "琥珀门",
+    "mangrove": "红树礁",
+    "teeth": "利齿礁",
+    "bastion": "堡垒要塞",
+    "palmreach": "棕榈角",
+    "hollow": "空心岩",
+    "saltmere": "盐沼遗迹",
+    "graveyard": "坟场",
+    "blackreef": "黑礁",
+    "crownwatch": "王冠哨塔",
+    "widow": "寡妇尖塔"
+  },
+  "port": {
+    "welcome": "停泊于{place}",
+    "supplies": "船具店",
+    "shipyard": "船坞",
+    "vessels": "船只",
+    "tavern": "酒馆",
+    "sail": "启航",
+    "buy": "购买 {count} · {price} 金",
+    "stock": "船上：{count}",
+    "hold": "货舱 {used} / {room}",
+    "timber": "船用木材",
+    "rum": "朗姆酒与给养",
+    "hire": "水手",
+    "repair": "修理船只 · {price} 金",
+    "sound": "船况完好",
+    "upgradeLevel": "已改装 {level} / 3",
+    "upgradeBuy": "改装 · {price} 金",
+    "maxed": "已全部改装",
+    "command": "接掌指挥",
+    "current": "当前座舰",
+    "buyShip": "购买 · {price} 金",
+    "needRank": "需要声望 {rank}",
+    "shipStats": "船体 {hull} · 每舷 {guns} 炮 · 船员 {crew} · {speed} 节",
+    "mapOffer": "一个陌生人兜售藏宝图",
+    "buyMap": "购买地图 · {price} 金",
+    "noMaps": "无法携带更多藏宝图",
+    "rumours": "酒桌闲话",
+    "rumourWind": "小子，千万别顶风追敌。让他们逆风朝你驶来。",
+    "rumourRake": "顺着船身纵射的一发炮弹，抵得上三发。",
+    "rumourFort": "石头可不会沉。要塞开火时，保持距离，别停下。",
+    "rumourStorm": "风高浪急时，要在船身上扬时开火，否则白费火药。"
+  },
+  "upgrade": {
+    "hull": "橡木加固",
+    "sails": "优质帆布",
+    "guns": "精镗火炮",
+    "reload": "火炮滑车",
+    "rudder": "加深舵叶",
+    "pumps": "链式水泵"
+  },
+  "upgradeNote": {
+    "hull": "船体更坚固，所受伤害更低",
+    "sails": "最高航速提升",
+    "guns": "舷炮齐射威力更强",
+    "reload": "装填更快",
+    "rudder": "转向更灵敏",
+    "pumps": "排水更快"
+  },
+  "log": {
+    "title": "航海日志",
+    "renown": "声望 {rank}",
+    "nextRenown": "距下一级还需 {xp}",
+    "sunk": "俘获或击沉船只：{count}",
+    "standing": "阵营关系",
+    "charts": "藏宝图",
+    "noCharts": "还没有藏宝图。从劫掠者手中赢取，或在酒馆购买。",
+    "chartAt": "{place}外海埋藏的黄金",
+    "shot": "弹药库"
+  },
+  "chart": {
+    "title": "海图",
+    "you": "你",
+    "objective": "目标",
+    "treasure": "宝藏"
+  },
+  "quest": {
+    "heading": "目标",
+    "firstBlood": {
+      "title": "初次见血",
+      "brief": "在红树礁外击沉或俘获一艘溺亡唱诗班的劫掠船。"
+    },
+    "ledger": {
+      "title": "账簿公司的港口",
+      "brief": "向东航行，抵达琥珀门。"
+    },
+    "treasure": {
+      "title": "亡者所埋",
+      "brief": "循藏宝图前往，在标记处抛锚挖掘。"
+    },
+    "bastion": {
+      "title": "让堡垒噤声",
+      "brief": "猛轰堡垒要塞，直到它的火炮哑火。记得换一艘更强的船。"
+    },
+    "blackreef": {
+      "title": "唱诗班的巢穴",
+      "brief": "在黑礁海域击沉两艘劫掠船。"
+    },
+    "sovereign": {
+      "title": "君主之恸",
+      "brief": "在王冠哨塔外海击沉王室旗舰。"
+    },
+    "done": {
+      "title": "海洋之主",
+      "brief": "王权已破。大海任你遨游。"
+    },
+    "count": "{count}/{goal}"
+  },
+  "msg": {
+    "questDone": "目标完成：+{gold} 金币",
+    "newMap": "藏宝图！上面标记着{place}附近海域",
+    "captured": "{name}归我们了：+{gold} 金币",
+    "fortSilenced": "要塞哑火了：+{gold} 金币",
+    "loot": "打捞到货物：金币 {gold}、木材 {timber}、炮弹 {shot}",
+    "treasure": "宝藏！{gold} 金币",
+    "discovered": "已绘入海图：{place}",
+    "enemySunk": "{name}正在下沉！",
+    "mastFell": "{name}的桅杆倒了！",
+    "ourMast": "我们的桅杆断了！",
+    "ourFire": "船上起火！",
+    "repaired": "船匠已修补好船只",
+    "noRepair": "修理需要 5 木材，且要有可修之处",
+    "noBoard": "并舷靠拢并匹配航速才能接舷",
+    "saved": "航程已保存"
+  },
+  "board": {
+    "title": "接舷攻占{name}",
+    "ours": "我方船员：{count}",
+    "theirs": "敌方船员：{count}",
+    "charge": "冲锋",
+    "chargeNote": "迅猛而血腥",
+    "volley": "火枪齐射",
+    "volleyNote": "消耗葡萄弹，减少伤亡",
+    "hold": "固守船舷",
+    "holdNote": "缓慢而稳妥"
+  },
+  "over": {
+    "sunkTitle": "与船同沉",
+    "sunkBody": "幸存者被冲到绞架港。大海夺走了你五分之二的金币。",
+    "rise": "整备后再次启航",
+    "wonTitle": "盐之王冠归你所有",
+    "wonBody": "Sovereign's Grief 已沉入海底。每座港口都飘扬着你的旗帜。",
+    "keepSailing": "继续航行"
+  },
+  "touch": {
+    "left": "左舷",
+    "right": "右舷",
+    "more": "增帆",
+    "less": "减帆",
+    "fire": "开火",
+    "act": "行动",
+    "camera": "视角",
+    "shot": "弹种",
+    "menu": "菜单"
+  },
+  "a11y": {
+    "view": "你的船在海上的 3D 画面",
+    "compass": "罗盘与风向"
+  }
+}

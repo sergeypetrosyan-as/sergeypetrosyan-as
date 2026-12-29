@@ -819,6 +819,65 @@ const scenes = {
     // the survivor
     disc(g, cx, cy, 16, { face: P.bone, rim: P.ember, rings: 1, hatch: false, glow: 0.3 });
   },
+  saltcrown(g, w, h, t) {
+    backdrop(g, w, h, { moon: [0.74, 0.2, 34], horizon: 0.64, seed: 191, mesaH: 26 });
+    const hy = h * 0.66;
+    g.fillStyle = mix(P.night, P.ink, 0.4);
+    g.fillRect(0, hy, w, h - hy);
+    // the ship rides the swell, heeling as each sea passes under her
+    const roll = 0.06 * Math.sin(TAU * t), lift = 5 * Math.sin(TAU * t + 1.4);
+    g.save();
+    g.translate(w * 0.48, hy + 6 + lift);
+    g.rotate(roll);
+    g.fillStyle = P.ink;
+    g.strokeStyle = P.bone;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(-92, -30); g.lineTo(-62, -30); g.lineTo(-58, -14); g.lineTo(78, -18); g.lineTo(100, -34);
+    g.quadraticCurveTo(82, 22, 40, 26); g.lineTo(-58, 26); g.quadraticCurveTo(-86, 12, -92, -30);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = P.red;
+    g.fillRect(-72, -4, 144, 7);
+    g.fillStyle = P.ember;
+    for (let x = -56; x <= 56; x += 22) g.fillRect(x, -3, 6, 5);
+    for (const [x, top, half] of [[-34, -170, 34], [30, -194, 42]]) {
+      g.strokeStyle = P.tan;
+      g.lineWidth = 3;
+      g.beginPath(); g.moveTo(x, -16); g.lineTo(x, top); g.stroke();
+      for (const [a, b, k] of [[top + 18, top + 74, 0.72], [top + 82, -38, 1]]) {
+        g.fillStyle = mix(P.bone, P.tan, 0.25);
+        g.beginPath();
+        g.moveTo(x - half * k, a);
+        g.lineTo(x + half * k, a);
+        g.quadraticCurveTo(x + half * k + 14, (a + b) / 2, x + half * k + 4, b);
+        g.quadraticCurveTo(x, b - 12, x - half * k + 4, b);
+        g.quadraticCurveTo(x - half * k + 16, (a + b) / 2, x - half * k, a);
+        g.fill();
+      }
+    }
+    g.strokeStyle = P.tan;
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(82, -24); g.lineTo(142, -58); g.moveTo(30, -194); g.lineTo(142, -58); g.moveTo(-34, -170); g.lineTo(-92, -30); g.stroke();
+    g.fillStyle = P.red;
+    g.beginPath();
+    g.moveTo(30, -196);
+    g.quadraticCurveTo(10, -204 + 4 * Math.sin(TAU * t * 2), -12, -196);
+    g.lineTo(-12, -180);
+    g.quadraticCurveTo(10, -188 + 4 * Math.sin(TAU * t * 2), 30, -180);
+    g.fill();
+    stampStar(g, 9, -189, 5, { fill: P.rose, edge: P.bone });
+    g.restore();
+    // engraved seas, each band rolling one full wavelength per loop
+    for (let i = 0; i < 9; i++) {
+      const y = hy + 16 + i * i * 1.6 + i * 9;
+      const len = 46 + i * 10;
+      g.strokeStyle = rgba(i < 3 ? P.bone : P.ash, 0.55 - i * 0.04);
+      g.lineWidth = 1.2 + i * 0.25;
+      g.beginPath();
+      for (let x = -4; x <= w + 4; x += 4) g.lineTo(x, y + Math.sin((x / len + t * (i % 2 ? 1 : -1) + i * 0.37) * TAU) * (2 + i * 0.6));
+      g.stroke();
+    }
+  },
   'brimstone-caucus'(g, w, h, t) {
     sky(g, 0, 0, w, h, { deep: P.ink, top: P.night, bottom: mix(P.wine, P.red, 0.35) });
     starfield(g, 0, 0, w, h * 0.45, { seed: 171, count: 40, alpha: 0.4, max: 1.2, color: P.ash });
@@ -1224,6 +1283,7 @@ export const CARDS = [
   { id: 'brimstone-caucus', title: 'BRIMSTONE CAUCUS', n: 11, arcana: 'Justice' },
   { id: 'cancer-cure-3d', title: 'CANCER CURE 3D', n: 2, arcana: 'The High Priestess' },
   { id: 'molar-moon', title: 'MOLAR MOON', n: 8, arcana: 'Strength' },
+  { id: 'saltcrown', title: 'SALTCROWN', n: 4, arcana: 'The Emperor' },
   // Not on the hub yet.
   { id: 'antephon', title: 'ANTEPHON', n: 5, arcana: 'The Hierophant' },
 ];
